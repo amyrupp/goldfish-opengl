@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775bac26_d3b89f2e",
+        "filename": "system/egl/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1050647
+      },
+      "writtenOn": "2017-08-31T12:29:22Z",
+      "side": 1,
+      "message": "Where should this header library be defined?\n\nI cherry-picked all changes from the topic, but I got build failure (example for arm):\n\nninja: error: \u0027out/target/product/generic/obj/HEADER_LIBRARIES/libnativebase_headers_intermediates/export_includes\u0027, needed by \u0027out/target/product/generic/obj/SHARED_LIBRARIES/libEGL_emulation_intermediates/import_includes\u0027, missing and no known rule to make it\n14:00:49 ninja failed with: exit status 1\nmake: *** [run_soong_ui] Error 1\n\nAm I missing something?",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "f9339c996c4d73f7ea490a9d84289bcd866d07e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
