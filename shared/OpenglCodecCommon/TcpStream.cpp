@@ -28,7 +28,11 @@
 #include <ws2tcpip.h>
 #endif
 
+<<<<<<< HEAD   (30d875 Update for libcutils socket_loopback_server removal.)
 static int socket_loopback_server(int port, int type)
+=======
+static int _socket_loopback_server(int port, int type)
+>>>>>>> BRANCH (eafdfc goldfish-opengl: update to 4153dd9ab6a14)
 {
     struct sockaddr_in addr;
 
@@ -81,7 +85,7 @@ TcpStream::TcpStream(int sock, size_t bufSize) :
 
 int TcpStream::listen(unsigned short port)
 {
-    m_sock = socket_loopback_server(port, SOCK_STREAM);
+    m_sock = _socket_loopback_server(port, SOCK_STREAM);
     if (!valid()) return int(ERR_INVALID_SOCKET);
 
     return 0;
