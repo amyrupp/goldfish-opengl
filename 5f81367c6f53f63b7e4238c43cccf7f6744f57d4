@@ -1,0 +1,8 @@
+Code-Review+2: Andrew Hsieh <andrewhsieh@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Isaac Chen <ycchen@google.com>
+Submitted-by: Isaac Chen <ycchen@google.com>
+Submitted-at: Tue, 12 Dec 2017 04:13:01 +0000
+Reviewed-on: https://android-review.googlesource.com/559459
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
