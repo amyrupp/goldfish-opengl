@@ -11,7 +11,12 @@ LOCAL_SRC_FILES := \
     gl2_enc.cpp \
     gl2_entry.cpp \
 
-LOCAL_CFLAGS += -DLOG_TAG=\"emuglGLESv2_enc\"
+LOCAL_CFLAGS += \
+    -DLOG_TAG=\"emuglGLESv2_enc\" \
+    -Wno-sign-compare \
+    -Wno-tautological-compare \
+    -Wno-unused-parameter \
+    -Wno-unused-variable \
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-import,libOpenglCodecCommon)

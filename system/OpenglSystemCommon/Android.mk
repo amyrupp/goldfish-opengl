@@ -11,6 +11,10 @@ LOCAL_SRC_FILES := \
     QemuPipeStream.cpp \
     ThreadInfo.cpp
 
+LOCAL_CFLAGS := \
+    -Wno-unused-parameter \
+    -Wno-unused-variable \
+
 ifdef IS_AT_LEAST_OPD1
 LOCAL_HEADER_LIBRARIES += libnativebase_headers
 
