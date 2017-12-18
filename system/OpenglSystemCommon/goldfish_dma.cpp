@@ -54,7 +54,7 @@ int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
 
         res->sz = sz;
         ALOGV("%s: successfully allocated goldfish DMA region with size %lu cxt=%p",
-              __FUNCTION__, sz, res);
+              __FUNCTION__, (unsigned long) sz, res);
         return 0;
     } else {
         ALOGE("%s: could not obtain fd to device! fd %d errno=%d\n",

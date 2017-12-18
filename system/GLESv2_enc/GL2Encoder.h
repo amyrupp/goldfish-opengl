@@ -421,7 +421,7 @@ private:
     glGetBufferPointerv_client_proc_t m_glGetBufferPointerv_enc;
     static void s_glGetBufferPointerv(void* self, GLenum target, GLenum pname, GLvoid** params);
 
-    glGetUniformIndices_client_proc_t m_glGetUniformIndices_enc;
+    glGetUniformIndices_client_proc_t m_glGetUniformIndices_enc __unused;
     static void s_glGetUniformIndices(void* self, GLuint program, GLsizei uniformCount, const GLchar ** uniformNames, GLuint* uniformIndices);
 
     glUniform1ui_client_proc_t m_glUniform1ui_enc;
@@ -522,7 +522,7 @@ private:
 
     static void s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei count, GLenum type, const void* indices, GLsizei primcount);
 
-    glDrawRangeElements_client_proc_t m_glDrawRangeElements_enc;
+    glDrawRangeElements_client_proc_t m_glDrawRangeElements_enc __unused;
     static void s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void* indices);
 
     static const GLubyte* s_glGetStringi(void* self, GLenum name, GLuint index);

@@ -8,7 +8,11 @@ $$(call emugl-import,libGLESv1_enc lib_renderControl_enc libOpenglSystemCommon)
 $$(call emugl-set-shared-library-subpath,hw)
 
 LOCAL_CFLAGS += -DLOG_TAG=\"gralloc_$(1)\"
+LOCAL_CFLAGS += -Wno-gnu-designator
 LOCAL_CFLAGS += -Wno-missing-field-initializers
+LOCAL_CFLAGS += -Wno-unused-function
+LOCAL_CFLAGS += -Wno-unused-parameter
+LOCAL_CFLAGS += -Wno-unused-variable
 
 LOCAL_SRC_FILES := gralloc.cpp
 
