@@ -12,11 +12,6 @@
 
 namespace {
 
-void enc_unsupported()
-{
-	ALOGE("Function is unsupported\n");
-}
-
 GLint rcGetRendererVersion_enc(void *self )
 {
 
