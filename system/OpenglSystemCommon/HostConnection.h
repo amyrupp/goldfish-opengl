@@ -22,6 +22,7 @@
 #include "goldfish_dma.h"
 
 #include <string>
+#include <cinttypes>
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -95,7 +96,7 @@ public:
         goldfish_dma_lock(m_dmaCxt);
         goldfish_dma_write(m_dmaCxt, data, size);
         uint64_t paddr = goldfish_dma_guest_paddr(m_dmaCxt);
-        ALOGV("%s: paddr=0x%llx", __FUNCTION__, paddr);
+        ALOGV("%s: paddr=0x%" PRIx64, __FUNCTION__, paddr);
         return paddr;
     }
     void setGLESMaxVersion(GLESMaxVersion ver) { m_glesMaxVersion = ver; }
