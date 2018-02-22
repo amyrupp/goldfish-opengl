@@ -56,6 +56,7 @@ bool bufferTarget(GL2Encoder* ctx, GLenum target) {
 bool bufferParam(GL2Encoder* ctx, GLenum pname) {
     int glesMajorVersion = ctx->majorVersion();
     int glesMinorVersion = ctx->minorVersion();
+    (void)glesMinorVersion;
     switch (pname) {
     case GL_BUFFER_SIZE:
     case GL_BUFFER_USAGE:
@@ -294,6 +295,7 @@ bool readPixelsFboFormatMatch(GLenum format, GLenum type, GLenum fboTexType) {
     if (type == x && fboTexType == y) return false; \
     if (type == y && fboTexType == x) return false; \
 
+    (void)format;
     // These are meant to reject additional format/type mismatches
     // not caught by underlying system.
     INVALID_TYPE_MATCH(GL_FLOAT, GL_BYTE)
@@ -587,6 +589,7 @@ bool colorRenderableFormat(GL2Encoder* ctx, GLenum internalformat) {
 }
 
 bool depthRenderableFormat(GL2Encoder* ctx, GLenum internalformat) {
+    (void)ctx;
     switch (internalformat) {
     case GL_DEPTH_COMPONENT:
     case GL_DEPTH_STENCIL:
@@ -601,6 +604,7 @@ bool depthRenderableFormat(GL2Encoder* ctx, GLenum internalformat) {
 }
 
 bool stencilRenderableFormat(GL2Encoder* ctx, GLenum internalformat) {
+    (void)ctx;
     switch (internalformat) {
     case GL_DEPTH_STENCIL:
     case GL_STENCIL_INDEX8:

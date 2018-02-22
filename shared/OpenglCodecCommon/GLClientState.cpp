@@ -103,6 +103,7 @@ void GLClientState::init() {
     mFboState.readFboCheckStatus = GL_NONE;
 
     m_maxVertexAttribsDirty = true;
+    (void)m_glesMinorVersion;
 }
 
 GLClientState::GLClientState()
@@ -219,7 +220,7 @@ void GLClientState::addVertexArrayObject(GLuint name) {
 
     VertexAttribBindingVector& bindingState =
         m_vaoMap.find(name)->second.bindingState;
-    for (int i = 0; i < bindingState.size(); i++) {
+    for (int i = 0; i < (int)bindingState.size(); i++) {
         bindingState[i].effectiveStride = 16;
     }
 }
@@ -544,7 +545,7 @@ void GLClientState::getClientStatePointer(GLenum pname, GLvoid** params)
         break;
         }
     }
-    if (which_state != -1)
+    if ((int)which_state != -1)
         *params = getState(which_state).data;
 }
 
@@ -802,6 +803,7 @@ GLenum GLClientState::bindTexture(GLenum target, GLuint texture,
 void GLClientState::setBoundEGLImage(GLenum target, GLeglImageOES image) {
     GLuint texture = getBoundTexture(target);
     TextureRec* texrec = getTextureRec(texture);
+    (void)image;
     if (!texrec) return;
     texrec->boundEGLImage = true;
 }
@@ -1046,7 +1048,7 @@ void GLClientState::addFreshRenderbuffer(GLuint name) {
 }
 
 void GLClientState::addRenderbuffers(GLsizei n, GLuint* renderbuffers) {
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < (size_t)n; i++) {
         addFreshRenderbuffer(renderbuffers[i]);
     }
 }
@@ -1064,7 +1066,7 @@ void GLClientState::removeRenderbuffers(GLsizei n, const GLuint* renderbuffers) 
     size_t bound_rbo_idx = getRboIndex(boundRboProps_const().name);
 
     std::vector<GLuint> to_remove;
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < (size_t)n; i++) {
         if (renderbuffers[i] != 0) { // Never remove the zero rb.
             to_remove.push_back(getRboIndex(renderbuffers[i]));
         }
@@ -1342,13 +1344,13 @@ void GLClientState::addFreshFramebuffer(GLuint name) {
 }
 
 void GLClientState::addFramebuffers(GLsizei n, GLuint* framebuffers) {
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < (size_t)n; i++) {
         addFreshFramebuffer(framebuffers[i]);
     }
 }
 
 void GLClientState::removeFramebuffers(GLsizei n, const GLuint* framebuffers) {
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < (size_t)n; i++) {
         if (framebuffers[i] != 0) { // Never remove the zero fb.
             if (framebuffers[i] == mFboState.boundDrawFramebuffer) {
                 bindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);

@@ -21,7 +21,7 @@
 
 #include <bionic_tls.h>
 struct EGLContext_t;
-struct HostConnection;
+class HostConnection;
 
 struct EGLThreadInfo
 {
