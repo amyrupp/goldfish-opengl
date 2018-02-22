@@ -483,6 +483,9 @@ static int gralloc_alloc(alloc_device_t* dev,
 
     // Keep around original requested format for later validation
     int frameworkFormat = format;
+
+    (void) hw_write;
+
     // Pick the right concrete pixel format given the endpoints as encoded in
     // the usage bits.  Every end-point pair needs explicit listing here.
 #if PLATFORM_SDK_VERSION >= 17
@@ -910,6 +913,8 @@ static int fb_post(struct framebuffer_device_t* dev, buffer_handle_t buffer)
 }
 
 static int fb_setUpdateRect(struct framebuffer_device_t* dev,
+        int l, int t, int w, int h) __unused;
+static int fb_setUpdateRect(struct framebuffer_device_t* dev,
         int l, int t, int w, int h)
 {
     fb_device_t *fbdev = (fb_device_t *)dev;
@@ -1076,7 +1081,6 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
 
         DEFINE_AND_VALIDATE_HOST_CONNECTION;
 
-        void *vaddr;
         int err = munmap((void *)cb->ashmemBase, cb->ashmemSize);
         if (err) {
             ERR("gralloc_unregister_buffer(%p): unmap failed", cb);
@@ -1159,7 +1163,7 @@ static int gralloc_lock(gralloc_module_t const* module,
         //return -EINVAL;
     }
 
-    intptr_t postCount = 0;
+    EGLint postCount = 0;
     void *cpu_addr = NULL;
 
     //
@@ -1283,7 +1287,7 @@ static int gralloc_unlock(gralloc_module_t const* module,
 
 #if PLATFORM_SDK_VERSION >= 18
 static int gralloc_lock_ycbcr(gralloc_module_t const* module,
-                        buffer_handle_t handle, int usage,
+                        buffer_handle_t handle, int usage __unused,
                         int l, int t, int w, int h,
                         android_ycbcr *ycbcr)
 {
@@ -1508,37 +1512,37 @@ static int gralloc_device_open(const hw_module_t* module,
 // define the HMI symbol - our module interface
 //
 static struct hw_module_methods_t gralloc_module_methods = {
-        open: gralloc_device_open
+        .open = gralloc_device_open
 };
 
 struct private_module_t HAL_MODULE_INFO_SYM = {
-    base: {
-        common: {
-            tag: HARDWARE_MODULE_TAG,
+    .base = {
+        .common = {
+            .tag = HARDWARE_MODULE_TAG,
 #if PLATFORM_SDK_VERSION >= 18
-            module_api_version: GRALLOC_MODULE_API_VERSION_0_2,
-            hal_api_version: 0,
+            .module_api_version = GRALLOC_MODULE_API_VERSION_0_2,
+            .hal_api_version = 0,
 #elif PLATFORM_SDK_VERSION >= 16
-            module_api_version: 1,
-            hal_api_version: 0,
+            .module_api_version = 1,
+            .hal_api_version = 0,
 #else // PLATFORM_SDK_VERSION
-            version_major: 1,
-            version_minor: 0,
+            .version_major = 1,
+            .version_minor = 0,
 #endif // PLATFORM_SDK_VERSION
-            id: GRALLOC_HARDWARE_MODULE_ID,
-            name: "Graphics Memory Allocator Module",
-            author: "The Android Open Source Project",
-            methods: &gralloc_module_methods,
-            dso: NULL,
-            reserved: {0, }
+            .id = GRALLOC_HARDWARE_MODULE_ID,
+            .name = "Graphics Memory Allocator Module",
+            .author = "The Android Open Source Project",
+            .methods = &gralloc_module_methods,
+            .dso = NULL,
+            .reserved = {0, }
         },
-        registerBuffer: gralloc_register_buffer,
-        unregisterBuffer: gralloc_unregister_buffer,
-        lock: gralloc_lock,
-        unlock: gralloc_unlock,
-        perform: NULL,
+        .registerBuffer = gralloc_register_buffer,
+        .unregisterBuffer = gralloc_unregister_buffer,
+        .lock = gralloc_lock,
+        .unlock = gralloc_unlock,
+        .perform = NULL,
 #if PLATFORM_SDK_VERSION >= 18
-        lock_ycbcr: gralloc_lock_ycbcr,
+        .lock_ycbcr = gralloc_lock_ycbcr,
 #endif // PLATFORM_SDK_VERSION >= 18
     }
 };

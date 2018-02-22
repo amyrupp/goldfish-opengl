@@ -23,6 +23,7 @@
 
 #include <cutils/native_handle.h>
 #include <string>
+#include <cinttypes>
 
 class GLEncoder;
 struct gl_client_context_t;

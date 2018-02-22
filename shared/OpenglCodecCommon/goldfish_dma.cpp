@@ -25,6 +25,7 @@
 #include <stdlib.h>
 #include <stdlib.h>
 #include <string.h>
+#include <cinttypes>
 
 /* There is an ioctl associated with goldfish dma driver.
  * Make it conflict with ioctls that are not likely to be used
@@ -77,7 +78,7 @@ int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
         }
 
         res->size = sz;
-        ALOGV("%s: successfully allocated goldfish DMA region with size %u cxt=%p fd=%d",
+        ALOGV("%s: successfully allocated goldfish DMA region with size %" PRIu32  " cxt=%p fd=%d",
               __FUNCTION__, sz, res, res->fd);
         return 0;
     } else {
