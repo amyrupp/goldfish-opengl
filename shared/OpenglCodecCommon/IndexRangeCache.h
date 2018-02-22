@@ -80,6 +80,8 @@ private:
             size_t end = offset + count * glSizeof(type);
             size_t end_other = rhs.offset + rhs.count * glSizeof(rhs.type);
 
+	    (void)start;
+	    (void)end_other;
             if (end <= start_other) {
                 return true;
             }

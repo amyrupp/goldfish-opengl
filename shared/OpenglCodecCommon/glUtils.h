@@ -78,8 +78,8 @@ namespace GLUtils {
         *max = -1;
         const T *ptr = indices;
         for (int i = 0; i < count; i++) {
-            if (*min == -1 || *ptr < *min) *min = *ptr;
-            if (*max == -1 || *ptr > *max) *max = *ptr;
+            if (*min == -1 || *ptr < (T)*min) *min = *ptr;
+            if (*max == -1 || *ptr > (T)*max) *max = *ptr;
             ptr++;
         }
     }
@@ -95,8 +95,8 @@ namespace GLUtils {
         const T *ptr = indices;
         for (int i = 0; i < count; i++) {
             if (*ptr != whatExclude) {
-                if (*min == -1 || *ptr < *min) *min = *ptr;
-                if (*max == -1 || *ptr > *max) *max = *ptr;
+                if (*min == -1 || *ptr < (T)*min) *min = *ptr;
+                if (*max == -1 || *ptr > (T)*max) *max = *ptr;
             }
             ptr++;
         }
