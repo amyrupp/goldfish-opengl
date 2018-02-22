@@ -19,6 +19,7 @@
 #include <sys/mman.h>
 #include <stdlib.h>
 #include <string.h>
+#include <cinttypes>
 
 int goldfish_dma_lock(struct goldfish_dma_context* cxt) {
     struct goldfish_dma_ioctl_info info;
@@ -53,7 +54,7 @@ int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
         }
 
         res->sz = sz;
-        ALOGV("%s: successfully allocated goldfish DMA region with size %lu cxt=%p",
+        ALOGV("%s: successfully allocated goldfish DMA region with size %" PRIu32  " cxt=%p",
               __FUNCTION__, sz, res);
         return 0;
     } else {
@@ -90,6 +91,7 @@ void goldfish_dma_write(struct goldfish_dma_context* cxt,
 
 void goldfish_dma_free(goldfish_dma_context* cxt) {
     struct goldfish_dma_ioctl_info info;
+    (void)info;
     close(cxt->fd);
 }
 

@@ -346,6 +346,9 @@ GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
     OVERRIDE_CUSTOM(glDrawElementsIndirect);
 
     OVERRIDE(glTexStorage2DMultisample);
+
+    (void)m_glGetUniformIndices_enc;
+    (void)m_glDrawRangeElements_enc;
 }
 
 GL2Encoder::~GL2Encoder()
@@ -576,7 +579,7 @@ static bool isValidVertexAttribIndex(void *self, GLuint indx)
     GL2Encoder *ctx = (GL2Encoder *)self;
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    return indx < maxIndex;
+    return indx < (GLuint)maxIndex;
 }
 
 #define VALIDATE_VERTEX_ATTRIB_INDEX(index) \
@@ -883,7 +886,7 @@ void GL2Encoder::s_glGetVertexAttribiv(void *self, GLuint index, GLenum pname, G
     assert(ctx->m_state);
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    SET_ERROR_IF(!(index < maxIndex), GL_INVALID_VALUE);
+    SET_ERROR_IF(!(index < (GLuint)maxIndex), GL_INVALID_VALUE);
 
     if (!ctx->m_state->getVertexAttribParameter<GLint>(index, pname, params)) {
         ctx->m_glGetVertexAttribiv_enc(self, index, pname, params);
@@ -896,7 +899,7 @@ void GL2Encoder::s_glGetVertexAttribfv(void *self, GLuint index, GLenum pname, G
     assert(ctx->m_state);
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    SET_ERROR_IF(!(index < maxIndex), GL_INVALID_VALUE);
+    SET_ERROR_IF(!(index < (GLuint)maxIndex), GL_INVALID_VALUE);
 
     if (!ctx->m_state->getVertexAttribParameter<GLfloat>(index, pname, params)) {
         ctx->m_glGetVertexAttribfv_enc(self, index, pname, params);
@@ -909,7 +912,7 @@ void GL2Encoder::s_glGetVertexAttribPointerv(void *self, GLuint index, GLenum pn
     if (ctx->m_state == NULL) return;
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    SET_ERROR_IF(!(index < maxIndex), GL_INVALID_VALUE);
+    SET_ERROR_IF(!(index < (GLuint)maxIndex), GL_INVALID_VALUE);
     SET_ERROR_IF(pname != GL_VERTEX_ATTRIB_ARRAY_POINTER, GL_INVALID_ENUM);
     (void)pname;
 
@@ -1044,6 +1047,8 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
 
     GLuint currentVao = m_state->currentVertexArrayObject();
     GLuint lastBoundVbo = m_state->currentArrayVbo();
+
+    (void)currentVao;
     for (int i = 0; i < m_state->nLocations(); i++) {
         bool enableDirty;
         const GLClientState::VertexAttribState& state = m_state->getStateAndEnableDirty(i, &enableDirty);
@@ -1109,7 +1114,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
                     int actual_count = std::max(1, (int)((primcount + divisor - 1) / divisor));
                     bufLen = effectiveStride * (actual_count ? (actual_count - 1) : 0) + state.elementSize;
                 }
-                if (buf && firstIndex >= 0 && firstIndex + bufLen <= buf->m_size) {
+                if (buf && firstIndex >= 0 && firstIndex + bufLen <= (unsigned int)buf->m_size) {
                     if (hasClientArrays) {
                         m_glEnableVertexAttribArray_enc(this, i);
                         if (state.isInt) {
@@ -1123,7 +1128,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
                     if (buf) {
                         ALOGE("Out of bounds vertex attribute info: "
                                 "clientArray? %d attribute %d vbo %u allocedBufferSize %u bufferDataSpecified? %d wantedStart %u wantedEnd %u",
-                                hasClientArrays, i, bufferObject, buf->m_size, buf != NULL, firstIndex, firstIndex + bufLen);
+                                hasClientArrays, i, bufferObject, (GLuint)buf->m_size, buf != NULL, firstIndex, firstIndex + bufLen);
                     }
                     m_glDisableVertexAttribArray_enc(this, i);
                 }
@@ -1206,6 +1211,7 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
     int nLocations = ctx->m_state->nLocations();
     GLintptr offset = 0;
 
+    (void)nLocations;
     ctx->getVBOUsage(&has_client_vertex_arrays, &has_indirect_arrays);
 
     if (!has_client_vertex_arrays && !has_indirect_arrays) {
@@ -1255,6 +1261,7 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
+            (void)buf;
             ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
@@ -1386,6 +1393,11 @@ static bool replaceSamplerExternalWith2D(char* const str, ShaderData* const data
 void GL2Encoder::s_glShaderBinary(void *self, GLsizei n, const GLuint *shaders, GLenum binaryformat, const void* binary, GLsizei length)
 {
     GL2Encoder* ctx = (GL2Encoder*)self;
+    (void)n;
+    (void)shaders;
+    (void)binaryformat;
+    (void)binary;
+    (void)length;
     // Although it is not supported, need to set proper error code.
     SET_ERROR_IF(1, GL_INVALID_ENUM);
 }
@@ -1537,8 +1549,8 @@ void GL2Encoder::s_glGetShaderSource(void *self, GLuint shader, GLsizei bufsize,
     if (shaderData) {
         std::string returned;
         int curr_len = 0;
-        for (int i = 0; i < shaderData->sources.size(); i++) {
-            if (curr_len + shaderData->sources[i].size() < bufsize - 1) {
+        for (unsigned int i = 0; i < shaderData->sources.size(); i++) {
+            if (curr_len + shaderData->sources[i].size() < (unsigned int)(bufsize - 1)) {
                 returned += shaderData->sources[i];
             } else {
                 returned += shaderData->sources[i].substr(0, bufsize - 1 - curr_len);
@@ -1895,6 +1907,7 @@ void GL2Encoder::s_glGetTexParameterfv(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     if (target == GL_TEXTURE_2D || target == GL_TEXTURE_EXTERNAL_OES) {
         ctx->override2DTextureTarget(target);
         ctx->m_glGetTexParameterfv_enc(ctx, GL_TEXTURE_2D, pname, params);
@@ -1910,6 +1923,7 @@ void GL2Encoder::s_glGetTexParameteriv(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     switch (pname) {
     case GL_REQUIRED_TEXTURE_IMAGE_UNITS_OES:
         *params = 1;
@@ -1949,6 +1963,7 @@ void GL2Encoder::s_glTexParameterf(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF((target == GL_TEXTURE_EXTERNAL_OES &&
             !isValidTextureExternalParam(pname, (GLenum)param)),
             GL_INVALID_ENUM);
@@ -1968,6 +1983,7 @@ void GL2Encoder::s_glTexParameterfv(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF((target == GL_TEXTURE_EXTERNAL_OES &&
             !isValidTextureExternalParam(pname, (GLenum)params[0])),
             GL_INVALID_ENUM);
@@ -1987,6 +2003,7 @@ void GL2Encoder::s_glTexParameteri(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF((target == GL_TEXTURE_EXTERNAL_OES &&
             !isValidTextureExternalParam(pname, (GLenum)param)),
             GL_INVALID_ENUM);
@@ -2038,7 +2055,7 @@ void GL2Encoder::s_glTexImage2D(void* self, GLenum target, GLint level,
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
                  (ctx->m_state->pboNeededDataSize(width, height, 1, format, type, 0) >
-                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
+                  (size_t)ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
                  GL_INVALID_OPERATION);
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
@@ -2127,7 +2144,7 @@ void GL2Encoder::s_glTexSubImage2D(void* self, GLenum target, GLint level,
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
                  (state->pboNeededDataSize(width, height, 1, format, type, 0) >
-                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
+                  (size_t)ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
                  GL_INVALID_OPERATION);
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
@@ -2190,6 +2207,7 @@ void GL2Encoder::s_glTexParameteriv(void* self,
     GL2Encoder* ctx = (GL2Encoder*)self;
     const GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF((target == GL_TEXTURE_EXTERNAL_OES &&
             !isValidTextureExternalParam(pname, (GLenum)params[0])),
             GL_INVALID_ENUM);
@@ -2583,6 +2601,8 @@ void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset,
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
+
     // begin validation (lots)
     
     RET_AND_SET_ERROR_IF(!GLESv2Validation::bufferTarget(ctx, target), GL_INVALID_ENUM, NULL);
@@ -2631,6 +2651,7 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     RET_AND_SET_ERROR_IF(!GLESv2Validation::bufferTarget(ctx, target), GL_INVALID_ENUM, GL_FALSE);
 
     GLuint boundBuffer = ctx->m_state->getBuffer(target);
@@ -2672,6 +2693,7 @@ void GL2Encoder::s_glFlushMappedBufferRange(void* self, GLenum target, GLintptr 
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF(!GLESv2Validation::bufferTarget(ctx, target), GL_INVALID_ENUM);
 
     GLuint boundBuffer = ctx->m_state->getBuffer(target);
@@ -2756,6 +2778,7 @@ void GL2Encoder::s_glCompressedTexSubImage2D(void* self, GLenum target, GLint le
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF(!GLESv2Validation::textureTarget(ctx, target), GL_INVALID_ENUM);
     // If unpack buffer is nonzero, verify unmapped state.
     SET_ERROR_IF(ctx->isBufferTargetMapped(GL_PIXEL_UNPACK_BUFFER), GL_INVALID_OPERATION);
@@ -2805,7 +2828,7 @@ void GL2Encoder::s_glBindBufferRange(void* self, GLenum target, GLuint index, GL
 
     // Can't exceed range
     SET_ERROR_IF(index < 0 ||
-                 index >= state->getMaxIndexedBufferBindings(target),
+                 index >= (GLuint)state->getMaxIndexedBufferBindings(target),
                  GL_INVALID_VALUE);
     SET_ERROR_IF(buffer && size <= 0, GL_INVALID_VALUE);
     SET_ERROR_IF((target == GL_ATOMIC_COUNTER_BUFFER ||
@@ -2844,7 +2867,7 @@ void GL2Encoder::s_glBindBufferBase(void* self, GLenum target, GLuint index, GLu
         GL_INVALID_ENUM);
     // Can't exceed range
     SET_ERROR_IF(index < 0 ||
-                 index >= state->getMaxIndexedBufferBindings(target),
+                 index >= (GLuint)state->getMaxIndexedBufferBindings(target),
                  GL_INVALID_VALUE);
 
     state->bindBuffer(target, buffer);
@@ -2858,6 +2881,7 @@ void GL2Encoder::s_glCopyBufferSubData(void *self , GLenum readtarget, GLenum wr
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF(!GLESv2Validation::bufferTarget(ctx, readtarget), GL_INVALID_ENUM);
     SET_ERROR_IF(!GLESv2Validation::bufferTarget(ctx, writetarget), GL_INVALID_ENUM);
     SET_ERROR_IF((readtarget == GL_ATOMIC_COUNTER_BUFFER ||
@@ -3053,7 +3077,7 @@ void GL2Encoder::s_glGetUniformIndices(void* self, GLuint program, GLsizei unifo
 
     bool needLocationWAR = ctx->m_shared->needUniformLocationWAR(program);
     std::vector<int> arrIndices;
-    for (size_t i = 0; i < uniformCount; i++) {
+    for (size_t i = 0; i < (size_t)uniformCount; i++) {
         int err;
         arrIndices.push_back(sArrIndexOfUniformExpr(uniformNames[i], &err));
         if (err) {
@@ -3182,6 +3206,7 @@ void GL2Encoder::s_glGetActiveUniformBlockiv(void* self, GLuint program, GLuint 
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     // refresh client state's # active uniforms in this block
     if (pname == GL_UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES) {
         // TODO if worth it: cache uniform count and other params,
@@ -3205,7 +3230,7 @@ void GL2Encoder::s_glGetVertexAttribIiv(void* self, GLuint index, GLenum pname, 
     assert(ctx->m_state);
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    SET_ERROR_IF(!(index < maxIndex), GL_INVALID_VALUE);
+    SET_ERROR_IF(!(index < (GLuint)maxIndex), GL_INVALID_VALUE);
 
     if (!ctx->m_state->getVertexAttribParameter<GLint>(index, pname, params)) {
         ctx->m_glGetVertexAttribIiv_enc(self, index, pname, params);
@@ -3217,7 +3242,7 @@ void GL2Encoder::s_glGetVertexAttribIuiv(void* self, GLuint index, GLenum pname,
     assert(ctx->m_state);
     GLint maxIndex;
     ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    SET_ERROR_IF(!(index < maxIndex), GL_INVALID_VALUE);
+    SET_ERROR_IF(!(index < (GLuint)maxIndex), GL_INVALID_VALUE);
 
     if (!ctx->m_state->getVertexAttribParameter<GLuint>(index, pname, params)) {
         ctx->m_glGetVertexAttribIuiv_enc(self, index, pname, params);
@@ -3323,7 +3348,7 @@ void GL2Encoder::s_glReadBuffer(void* self, GLenum src) {
         src > GL_COLOR_ATTACHMENT0 &&
         src < GL_DEPTH_ATTACHMENT &&
         (src - GL_COLOR_ATTACHMENT0) >
-        ctx->m_state->getMaxColorAttachments(),
+        (unsigned int)ctx->m_state->getMaxColorAttachments(),
         GL_INVALID_OPERATION);
     SET_ERROR_IF(
         src != GL_NONE &&
@@ -3475,7 +3500,7 @@ void GL2Encoder::s_glTexImage3D(void* self, GLenum target, GLint level, GLint in
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
                  (ctx->m_state->pboNeededDataSize(width, height, depth, format, type, 0) >
-                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
+                  (size_t)ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
                  GL_INVALID_OPERATION);
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
@@ -3536,7 +3561,7 @@ void GL2Encoder::s_glTexSubImage3D(void* self, GLenum target, GLint level, GLint
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
                  (ctx->m_state->pboNeededDataSize(width, height, depth, format, type, 0) >
-                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
+                  (size_t)ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER)->m_size),
                  GL_INVALID_OPERATION);
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_UNPACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_UNPACK_BUFFER) &&
@@ -3599,6 +3624,7 @@ void GL2Encoder::s_glCompressedTexSubImage3D(void* self, GLenum target, GLint le
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
+    (void)state;
     SET_ERROR_IF(!GLESv2Validation::textureTarget(ctx, target), GL_INVALID_ENUM);
     // If unpack buffer is nonzero, verify unmapped state.
     SET_ERROR_IF(ctx->isBufferTargetMapped(GL_PIXEL_UNPACK_BUFFER), GL_INVALID_OPERATION);
@@ -3686,6 +3712,7 @@ void GL2Encoder::s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei coun
     int nLocations = ctx->m_state->nLocations();
     GLintptr offset = 0;
 
+    (void)nLocations;
     ctx->getVBOUsage(&has_client_vertex_arrays, &has_indirect_arrays);
 
     if (!has_client_vertex_arrays && !has_indirect_arrays) {
@@ -3735,6 +3762,7 @@ void GL2Encoder::s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei coun
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
+	    (void)buf;
             ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
@@ -3777,6 +3805,7 @@ void GL2Encoder::s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GL
     int nLocations = ctx->m_state->nLocations();
     GLintptr offset = 0;
 
+    (void)nLocations;
     ctx->getVBOUsage(&has_client_vertex_arrays, &has_indirect_arrays);
 
     if (!has_client_vertex_arrays && !has_indirect_arrays) {
@@ -3826,6 +3855,7 @@ void GL2Encoder::s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GL
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
+	    (void)buf;
             ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
@@ -3936,7 +3966,7 @@ void GL2Encoder::s_glReadPixels(void* self, GLint x, GLint y, GLsizei width, GLs
     SET_ERROR_IF(ctx->boundBuffer(GL_PIXEL_PACK_BUFFER) &&
                  ctx->getBufferData(GL_PIXEL_PACK_BUFFER) &&
                  (ctx->m_state->pboNeededDataSize(width, height, 1, format, type, 1) >
-                  ctx->getBufferData(GL_PIXEL_PACK_BUFFER)->m_size),
+                  (size_t)ctx->getBufferData(GL_PIXEL_PACK_BUFFER)->m_size),
                  GL_INVALID_OPERATION);
     /*
 GL_INVALID_OPERATION is generated if the readbuffer of the currently bound framebuffer is a fixed point normalized surface and format and type are neither GL_RGBA and GL_UNSIGNED_BYTE, respectively, nor the format/type pair returned by querying GL_IMPLEMENTATION_COLOR_READ_FORMAT and GL_IMPLEMENTATION_COLOR_READ_TYPE.
@@ -4155,6 +4185,7 @@ void GL2Encoder::s_glGenerateMipmap(void* self, GLenum target) {
     GLenum internalformat = state->queryTexInternalFormat(tex);
     GLenum format = state->queryTexFormat(tex);
 
+    (void)format;
     SET_ERROR_IF(tex && GLESv2Validation::isCompressedFormat(internalformat),
                  GL_INVALID_OPERATION);
     SET_ERROR_IF(tex &&
@@ -4170,7 +4201,7 @@ void GL2Encoder::s_glBindSampler(void* self, GLuint unit, GLuint sampler) {
     GL2Encoder *ctx = (GL2Encoder *)self;
     GLint maxCombinedUnits;
     ctx->glGetIntegerv(ctx, GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &maxCombinedUnits);
-    SET_ERROR_IF(unit >= maxCombinedUnits, GL_INVALID_VALUE);
+    SET_ERROR_IF(unit >= (GLuint)maxCombinedUnits, GL_INVALID_VALUE);
 
     ctx->m_glBindSampler_enc(ctx, unit, sampler);
 }
@@ -4215,7 +4246,7 @@ void GL2Encoder::s_glGetSynciv(void* self, GLsync sync, GLenum pname, GLsizei bu
 #define LIMIT_CASE(target, lim) \
     case target: \
         ctx->glGetIntegerv(ctx, lim, &limit); \
-        SET_ERROR_IF(index < 0 || index >= limit, GL_INVALID_VALUE); \
+        SET_ERROR_IF(index < 0 || index >= (GLuint)limit, GL_INVALID_VALUE); \
         break; \
 
 void GL2Encoder::s_glGetIntegeri_v(void* self, GLenum target, GLuint index, GLint* params) {
@@ -4333,7 +4364,7 @@ void GL2Encoder::s_glGetShaderiv(void* self, GLuint shader, GLenum pname, GLint*
         ShaderData* shaderData = ctx->m_shared->getShaderData(shader);
         if (shaderData) {
             int totalLen = 0;
-            for (int i = 0; i < shaderData->sources.size(); i++) {
+            for (int i = 0; i < (int)shaderData->sources.size(); i++) {
                 totalLen += shaderData->sources[i].size();
             }
             if (totalLen != 0) {

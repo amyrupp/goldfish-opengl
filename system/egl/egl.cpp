@@ -280,7 +280,7 @@ struct egl_surface_t {
     void        setTextureTarget(EGLint _texTarget) { texTarget = _texTarget; }
     EGLint      getTextureTarget() { return texTarget; }
 
-    virtual     void setCollectingTimestamps(EGLint collect) { }
+    virtual     void setCollectingTimestamps(EGLint collect __unused) { }
     virtual     EGLint isCollectingTimestamps() const { return EGL_FALSE; }
 
 private:
@@ -463,6 +463,7 @@ static uint64_t createNativeSync(EGLenum type,
                     thread_handle,
                     fd_out);
 
+	(void)queue_work_err;
         DPRINT("got native fence fd=%d queue_work_err=%d",
                *fd_out, queue_work_err);
     }
@@ -700,8 +701,8 @@ static const char *getGLString(int glEnum)
 // ----------------------------------------------------------------------------
 
 static EGLClient_eglInterface s_eglIface = {
-    getThreadInfo: getEGLThreadInfo,
-    getGLString: getGLString
+    .getThreadInfo = getEGLThreadInfo,
+    .getGLString = getGLString
 };
 
 #define DBG_FUNC DBG("%s\n", __FUNCTION__)
