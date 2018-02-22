@@ -83,6 +83,7 @@ ChecksumCalculator::ChecksumCalculator()
 }
 
 void ChecksumCalculator::addBuffer(const void* buf, size_t packetLen) {
+    (void)buf;
     m_isEncodingChecksum = true;
     switch (m_version) {
         case 1:
