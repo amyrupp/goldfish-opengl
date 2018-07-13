@@ -16,8 +16,9 @@
 #ifndef __SMART_PTR_H
 #define __SMART_PTR_H
 
-#include <cutils/threads.h>
 #include <cutils/atomic.h>
+
+#include <mutex>
 
 template <class T, bool threadSafe = false>
 class SmartPtr
@@ -25,8 +26,7 @@ class SmartPtr
 public:
     explicit SmartPtr(T* ptr = (T*)NULL) {
         if (threadSafe) {
-            m_lock = new mutex_t;
-            mutex_init(m_lock);
+            m_lock = new std::mutex;
         }
         else m_lock = NULL;
 
@@ -39,8 +39,7 @@ public:
 
     SmartPtr<T,threadSafe>(const SmartPtr<T,false>& rhs) {
         if (threadSafe) {
-            m_lock = new mutex_t;
-            mutex_init(m_lock);
+            m_lock = new std::mutex;
         }
         else m_lock = NULL;
 
@@ -51,25 +50,23 @@ public:
 
     SmartPtr<T,threadSafe>(SmartPtr<T,true>& rhs) {
         if (threadSafe) {
-            m_lock = new mutex_t;
-            mutex_init(m_lock);
+            m_lock = new std::mutex;
         }
         else m_lock = NULL;
 
-        if (rhs.m_lock) mutex_lock(rhs.m_lock);
+        if (rhs.m_lock) rhs.m_lock.lock();
         m_pRefCount = rhs.m_pRefCount;
         m_ptr       = rhs.m_ptr;
         use();
-        if (rhs.m_lock) mutex_unlock(rhs.m_lock);
+        if (rhs.m_lock) rhs.m_lock.unlock();
     }
 
     ~SmartPtr() {
-        if (m_lock) mutex_lock(m_lock);
+        if (m_lock) m_lock.lock();
         release();
         if (m_lock)
         {
-            mutex_unlock(m_lock);
-            mutex_destroy(m_lock);
+            m_lock.unlock();
             delete m_lock;
         }
     }
@@ -105,12 +102,12 @@ public:
         if (m_ptr == rhs.m_ptr)
             return *this;
 
-        if (m_lock) mutex_lock(m_lock);
+        if (m_lock) m_lock.lock();
         release();
         m_pRefCount = rhs.m_pRefCount;
         m_ptr       = rhs.m_ptr;
         use();
-        if (m_lock) mutex_unlock(m_lock);
+        if (m_lock) m_lock.unlock();
 
         return *this;
     }
@@ -120,21 +117,21 @@ public:
         if (m_ptr == rhs.m_ptr)
             return *this;
 
-        if (m_lock) mutex_lock(m_lock);
+        if (m_lock) m_lock.lock();
         release();
-        if (rhs.m_lock) mutex_lock(rhs.m_lock);
+        if (rhs.m_lock) rhs.m_lock.lock();
         m_pRefCount = rhs.m_pRefCount;
         m_ptr       = rhs.m_ptr;
         use();
-        if (rhs.m_lock) mutex_unlock(rhs.m_lock);
-        if (m_lock) mutex_unlock(m_lock);
+        if (rhs.m_lock) rhs.m_lock.unlock();
+        if (m_lock) m_lock.unlock();
 
         return *this;
     }
 
 private:
-    int32_t  *m_pRefCount;
-    mutex_t  *m_lock;
+    int32_t* m_pRefCount;
+    std::mutex* m_lock;
     T* m_ptr;
 
     // Increment the reference count on this pointer by 1.
