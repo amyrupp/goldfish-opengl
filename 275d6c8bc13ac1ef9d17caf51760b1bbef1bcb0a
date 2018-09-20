@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fc004592_9d3d0baf",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-09-20T21:06:28Z",
+      "side": 1,
+      "message": "In bionic on a 32 bit build mmap -\u003e mmap64 -\u003e mmap2\n\nhttps://android.googlesource.com/platform/bionic/+/master/libc/bionic/mmap.cpp\n\nThere are some variants in older branches (K is mmap -\u003e mmap2), but what\u0027s constant is that everything is mmap2 before it hits the kernel in 32 bit.\n\nIt looks like mmap goes directly to the kernel in x86_64 bit, but the first thing that the kernel is going to do is check that the bits are clear in the offset:\n\nhttps://android.googlesource.com/kernel/common/+/refs/heads/cuttlefish-4.4/arch/x86/kernel/sys_x86_64.c#92\n\nIn any case, this needs to come out.",
+      "parentUuid": "fd745a74_a728fb94",
+      "revId": "275d6c8bc13ac1ef9d17caf51760b1bbef1bcb0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37ca0e7c_cc1fceb5",
         "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
         "patchSetId": 2
