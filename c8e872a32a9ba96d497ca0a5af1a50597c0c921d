@@ -22,6 +22,30 @@
       "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7e8ab1_012984a0",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2018-09-20T01:25:48Z",
+      "side": 1,
+      "message": "It\u0027s not.\nAdding \u003d0",
+      "parentUuid": "d008ffbd_52962f79",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
