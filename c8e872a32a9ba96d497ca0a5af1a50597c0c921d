@@ -46,6 +46,30 @@
       "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b875a8ba_80d1a171",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-09-20T17:10:45Z",
+      "side": 1,
+      "message": "Same for ProcessPipe::processPipeInit",
+      "parentUuid": "ab7e8ab1_012984a0",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
