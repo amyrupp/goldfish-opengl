@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f10d6fb_ee30cb4d",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-09-20T17:39:29Z",
+      "side": 1,
+      "message": "Greg suggested to me that we might want to remove _FILE_OFFSET_BITS and just use mmap64() instead. The problem was, mmap64 wasn\u0027t implemented in older versions of bionic. But it could theoretically be dangerous having bits of the framework compiled with -D_FILE_OFFSET_BITS\u003d64 linking against bits that were not.",
+      "revId": "275d6c8bc13ac1ef9d17caf51760b1bbef1bcb0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ca0e7c_cc1fceb5",
+        "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-09-20T17:39:29Z",
+      "side": 1,
+      "message": "The \u0027map.offset\u0027 here is the problematic thing _FILE_OFFSET_BITS\u003d64 worked around. Using mmap64() would work around it without changing the size of off_t.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 72
+      },
+      "revId": "275d6c8bc13ac1ef9d17caf51760b1bbef1bcb0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e19402_b9faf47a",
+        "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-09-20T17:39:29Z",
+      "side": 1,
+      "message": "I found after writing this code that the \u0027buffer\u0027 passed to EXECBUFFER is allowed to contain a chain of commands, so we don\u0027t need a while loop here and can just submit all of the pending commands at the same time. This would be quite a complicated change, so I think it would be best done in a follow-up CL.",
+      "revId": "275d6c8bc13ac1ef9d17caf51760b1bbef1bcb0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
