@@ -70,6 +70,30 @@
       "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b11484ed_47ce5cd3",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2018-09-20T17:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b875a8ba_80d1a171",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
