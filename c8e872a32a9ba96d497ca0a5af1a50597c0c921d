@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d008ffbd_52962f79",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-09-20T00:18:42Z",
+      "side": 1,
+      "message": "Could you please point where it is implemented?",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "c8e872a32a9ba96d497ca0a5af1a50597c0c921d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
