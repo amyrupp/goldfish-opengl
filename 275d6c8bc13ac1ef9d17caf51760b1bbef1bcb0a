@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fd745a74_a728fb94",
+        "filename": "Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-09-20T18:07:56Z",
+      "side": 1,
+      "message": "I would be wary of trying to use mmap2() here. The \"offset\" being returned here is really a TTM handle, not a byte offset into a file. I\u0027m not sure the handle is page aligned (it needn\u0027t be) but I know that it *will* use bits outside of the first 32.",
+      "parentUuid": "0f5502c6_7d58e9bc",
+      "revId": "275d6c8bc13ac1ef9d17caf51760b1bbef1bcb0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37ca0e7c_cc1fceb5",
         "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
         "patchSetId": 2
