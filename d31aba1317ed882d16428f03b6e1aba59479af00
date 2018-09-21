@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9cc5dc0_35354579",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-09-21T20:28:26Z",
+      "side": 1,
+      "message": "Do we need this variable mutable?",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "d31aba1317ed882d16428f03b6e1aba59479af00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
