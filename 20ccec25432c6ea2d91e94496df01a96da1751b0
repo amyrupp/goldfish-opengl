@@ -1,0 +1,8 @@
+Verified+1: Logan Chien <loganchien@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Submitted-by: Logan Chien <loganchien@google.com>
+Submitted-at: Fri, 21 Sep 2018 03:24:32 +0000
+Reviewed-on: https://android-review.googlesource.com/672970
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
