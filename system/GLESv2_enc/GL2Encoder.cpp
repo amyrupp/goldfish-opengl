@@ -1414,8 +1414,13 @@ static bool replaceExternalSamplerUniformDefinition(char* str, const std::string
         do {
             c++;
         } while (isalnum(*c) || *c == '_');
+
+        uintptr_t nameLen = (uintptr_t)(c - name_start);
+        std::vector<char> externalNameBuf(nameLen + 1, 0);
+        memcpy(&externalNameBuf[0], name_start, nameLen);
+
         data->samplerExternalNames.push_back(
-                android::String8(name_start, c - name_start));
+            std::string(&externalNameBuf[0]));
 
         // We only need to perform a string replacement for the original
         // occurrence of samplerExternalOES if a #define was used.
@@ -4021,9 +4026,9 @@ const GLubyte* GL2Encoder::s_glGetStringi(void* self, GLenum name, GLuint index)
         retval);
 
     RET_AND_SET_ERROR_IF(
-        name == GL_VENDOR ||
-        name == GL_RENDERER ||
-        name == GL_VERSION ||
+        (name == GL_VENDOR ||
+         name == GL_RENDERER ||
+         name == GL_VERSION) &&
         index != 0,
         GL_INVALID_VALUE,
         retval);
