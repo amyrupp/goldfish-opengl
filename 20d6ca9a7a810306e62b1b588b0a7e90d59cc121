@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af0ebac1_4ac2c5e7",
+        "filename": "system/egl/eglDisplay.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-09-21T17:58:09Z",
+      "side": 1,
+      "message": "Something seems to have gone wrong here during the build.",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "20d6ca9a7a810306e62b1b588b0a7e90d59cc121",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
