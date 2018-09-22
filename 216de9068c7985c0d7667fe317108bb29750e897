@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf8259ab_9f2c7677",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T16:51:37Z",
+      "side": 1,
+      "message": "Nit: pData/sData looks like hungarian notation, I would spell it out to programData and shaderDATA.  ALSO, pointers attached to the type for consistency.",
+      "range": {
+        "startLine": 374,
+        "startChar": 15,
+        "endLine": 374,
+        "endChar": 19
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8997b6_8379b84a",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T16:51:37Z",
+      "side": 1,
+      "message": "Just an observation, but do these even need to be pointers?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9b151d_1683dd0b",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T16:51:37Z",
+      "side": 1,
+      "message": "This is a much larger change, so feel free to skip, but I typically use a std::unique_ptr here.  This would avoid the extra logic to delete the item and make it less error-prone.",
+      "range": {
+        "startLine": 134,
+        "startChar": 21,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47ec19f_01a285b7",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T16:51:37Z",
+      "side": 1,
+      "message": "This could be std::string(name_start, c);",
+      "range": {
+        "startLine": 1423,
+        "startChar": 24,
+        "endLine": 1423,
+        "endChar": 43
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
