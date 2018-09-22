@@ -1,0 +1,9 @@
+Autosubmit+1: Jorge Moreira Broche <jemoreira@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Sat, 22 Sep 2018 05:56:14 +0000
+Reviewed-on: https://android-review.googlesource.com/764795
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
