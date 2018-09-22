@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3d208b1d_525572cb",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T18:06:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "469a2fbb_6f7ace75",
+      "range": {
+        "startLine": 134,
+        "startChar": 21,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f47ec19f_01a285b7",
         "filename": "system/GLESv2_enc/GL2Encoder.cpp",
         "patchSetId": 4
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f47ec19f_01a285b7",
+      "range": {
+        "startLine": 1423,
+        "startChar": 24,
+        "endLine": 1423,
+        "endChar": 43
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72671073_b51ae777",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1233742
+      },
+      "writtenOn": "2018-09-22T18:06:04Z",
+      "side": 1,
+      "message": "Different constructor, but that works too :-)",
+      "parentUuid": "a155e314_c52d7e52",
       "range": {
         "startLine": 1423,
         "startChar": 24,
