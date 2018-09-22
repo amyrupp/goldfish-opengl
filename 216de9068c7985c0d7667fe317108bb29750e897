@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ee991c9_309a5a39",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-22T17:52:43Z",
+      "side": 1,
+      "message": "I kinda like pData/sData for the compactness, so will leave them like that for now. Point taken on other style issues though; did a rough pass on that.",
+      "parentUuid": "cf8259ab_9f2c7677",
+      "range": {
+        "startLine": 374,
+        "startChar": 15,
+        "endLine": 374,
+        "endChar": 19
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb8997b6_8379b84a",
         "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "216de9068c7985c0d7667fe317108bb29750e897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6de5241_7e3fec6a",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-22T17:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8997b6_8379b84a",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "469a2fbb_6f7ace75",
+        "filename": "shared/OpenglCodecCommon/GLSharedGroup.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-22T17:52:43Z",
+      "side": 1,
+      "message": "Noted; I believe it either requires C++11 or the way we typically are used to using it would require C++11, so I\u0027ll pass for now.",
+      "parentUuid": "fd9b151d_1683dd0b",
+      "range": {
+        "startLine": 134,
+        "startChar": 21,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f47ec19f_01a285b7",
         "filename": "system/GLESv2_enc/GL2Encoder.cpp",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "216de9068c7985c0d7667fe317108bb29750e897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a155e314_c52d7e52",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-22T17:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47ec19f_01a285b7",
+      "range": {
+        "startLine": 1423,
+        "startChar": 24,
+        "endLine": 1423,
+        "endChar": 43
+      },
+      "revId": "216de9068c7985c0d7667fe317108bb29750e897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
