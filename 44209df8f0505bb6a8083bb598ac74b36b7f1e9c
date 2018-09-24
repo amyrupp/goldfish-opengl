@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72de43b_d9843ae0",
+        "filename": "shared/OpenglCodecCommon/KeyedVectorUtils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2018-09-24T23:39:30Z",
+      "side": 1,
+      "message": "what about storing std::unique_ptr\u003cV*\u003e in the map instead, so it gets deleted automatically?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "44209df8f0505bb6a8083bb598ac74b36b7f1e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dfc68f5_1a000df8",
+        "filename": "shared/OpenglCodecCommon/KeyedVectorUtils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2018-09-24T23:39:30Z",
+      "side": 1,
+      "message": "can you use android/base/containers/Lookup.h? there\u0027s findOrDefault() function there that does exactly this",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "44209df8f0505bb6a8083bb598ac74b36b7f1e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb04c482_8ec2306a",
+        "filename": "system/egl/eglDisplay.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2018-09-24T23:39:30Z",
+      "side": 1,
+      "message": "unordered_map\u003c\u003e is generally faster, unless you need the ordering. Same for other classes",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "44209df8f0505bb6a8083bb598ac74b36b7f1e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
