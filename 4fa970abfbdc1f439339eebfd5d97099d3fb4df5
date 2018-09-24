@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Mon, 24 Sep 2018 23:22:22 +0000
+Reviewed-on: https://android-review.googlesource.com/765601
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
