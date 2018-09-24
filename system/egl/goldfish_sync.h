@@ -15,9 +15,13 @@
 #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_SYNC_H
 #define ANDROID_INCLUDE_HARDWARE_GOLDFISH_SYNC_H
 
+#include <errno.h>
 #include <linux/ioctl.h>
 #include <linux/types.h>
 #include <sys/cdefs.h>
+#ifndef EMULATOR_OPENGL_POST_O
+#error
+#endif
 #ifdef EMULATOR_OPENGL_POST_O
 #include <sys/ioctl.h>
 #include <sys/unistd.h>
