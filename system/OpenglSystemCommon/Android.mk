@@ -4,12 +4,23 @@ $(call emugl-begin-shared-library,libOpenglSystemCommon)
 $(call emugl-import,libGLESv1_enc libGLESv2_enc lib_renderControl_enc)
 
 LOCAL_SRC_FILES := \
-    goldfish_dma.cpp \
     FormatConversions.cpp \
     HostConnection.cpp \
-    ProcessPipe.cpp    \
+
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
+LOCAL_SRC_FILES += \
+    goldfish_dma_host.cpp \
+
+else
+
+LOCAL_SRC_FILES += \
+    goldfish_dma.cpp \
     QemuPipeStream.cpp \
-    ThreadInfo.cpp
+    ThreadInfo.cpp \
+    ProcessPipe.cpp    \
+
+endif
 
 ifneq ($(filter virgl, $(BOARD_GPU_DRIVERS)),)
 LOCAL_CFLAGS += -DVIRTIO_GPU
