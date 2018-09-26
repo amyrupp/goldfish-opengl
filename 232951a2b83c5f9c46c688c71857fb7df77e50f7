@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8623d5d_9128f3c2",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-09-26T17:05:18Z",
+      "side": 1,
+      "message": "Will \"QEMU_PIPE_HANDLE(-1)\" work here? Or just \"-1\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "232951a2b83c5f9c46c688c71857fb7df77e50f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d32aeb1_eb49255d",
+        "filename": "system/OpenglSystemCommon/goldfish_dma.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-09-26T17:05:18Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to split ioctls and driver\u0027s data types because them come together in the uapi file, which we should be using unmodified.",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "232951a2b83c5f9c46c688c71857fb7df77e50f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
