@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b70b9a42_d1df06df",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-26T17:35:36Z",
+      "side": 1,
+      "message": "It\u0027s possible QEMU_PIPE_HANDLE could be void*, so it wouldn\u0027t cast right for the host build and \"-1\" would not be a valid value for it.",
+      "parentUuid": "b8623d5d_9128f3c2",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "232951a2b83c5f9c46c688c71857fb7df77e50f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d32aeb1_eb49255d",
         "filename": "system/OpenglSystemCommon/goldfish_dma.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "232951a2b83c5f9c46c688c71857fb7df77e50f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fcb6b3_21ec0c89",
+        "filename": "system/OpenglSystemCommon/goldfish_dma.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-26T17:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d32aeb1_eb49255d",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "232951a2b83c5f9c46c688c71857fb7df77e50f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
