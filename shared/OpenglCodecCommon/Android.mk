@@ -4,6 +4,7 @@
 LOCAL_PATH := $(call my-dir)
 
 commonSources := \
+        goldfish_dma.cpp \
         GLClientState.cpp \
         GLESTextureUtils.cpp \
         ChecksumCalculator.cpp \
