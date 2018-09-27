@@ -22,6 +22,30 @@
       "revId": "5ccd7f489076868b3b238b2ddcf05c753f49114f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0566f449_d9ec3027",
+        "filename": "system/OpenglSystemCommon/ThreadInfo_host.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-27T20:05:37Z",
+      "side": 1,
+      "message": "Currently, we only support clang/gcc with this, so I think it\u0027s fine. Even a future windows build will be clang based.",
+      "parentUuid": "10cacd5d_cfa0de65",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 69
+      },
+      "revId": "5ccd7f489076868b3b238b2ddcf05c753f49114f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
