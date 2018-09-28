@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16aac959_8bf049ad",
+        "filename": "system/egl/eglDisplay.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-09-28T02:15:33Z",
+      "side": 1,
+      "message": "Probably should do some getProgramDirectory style things here instead of \"objs\"",
+      "revId": "bd339f9f65e2db1a6ff3a1b0af257a70397285b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
