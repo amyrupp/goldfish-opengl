@@ -83,10 +83,47 @@ eglDisplay::~eglDisplay()
     pthread_mutex_destroy(&m_surfaceLock);
 }
 
+#ifdef __APPLE__
+
+#define LIBSUFFIX ".dylib"
+
+#else
+
+#ifdef _WIN32
+
+#define LIBSUFFIX ".dll"
+
+#else
+
+#define LIBSUFFIX ".so"
+
+#endif
+
+#endif
+
+#ifdef HOST_BUILD
+
+#define PARTITION "objs"
+#define LIBDIR "/lib64/"
+
+#else
+
 #if PLATFORM_SDK_VERSION >= 26
 #define PARTITION "/vendor"
 #else
 #define PARTITION "/system"
+#endif
+
+#if __LP64__
+
+#define LIBDIR "/lib64/egl/"
+
+#else
+
+#define LIBDIR "/lib/egl/"
+
+#endif
+
 #endif
 
 bool eglDisplay::initialize(EGLClient_eglInterface *eglIface)
@@ -97,15 +134,9 @@ bool eglDisplay::initialize(EGLClient_eglInterface *eglIface)
         //
         // load GLES client API
         //
-#if __LP64__
-        m_gles_iface = loadGLESClientAPI(PARTITION "/lib64/egl/libGLESv1_CM_emulation.so",
+        m_gles_iface = loadGLESClientAPI(PARTITION LIBDIR "libGLESv1_CM_emulation" LIBSUFFIX,
                                          eglIface,
                                          &s_gles_lib);
-#else
-        m_gles_iface = loadGLESClientAPI(PARTITION "/lib/egl/libGLESv1_CM_emulation.so",
-                                         eglIface,
-                                         &s_gles_lib);
-#endif
         if (!m_gles_iface) {
             pthread_mutex_unlock(&m_lock);
             ALOGE("Failed to load gles1 iface");
@@ -113,15 +144,9 @@ bool eglDisplay::initialize(EGLClient_eglInterface *eglIface)
         }
 
 #ifdef WITH_GLES2
-#if __LP64__
-        m_gles2_iface = loadGLESClientAPI(PARTITION "/lib64/egl/libGLESv2_emulation.so",
+        m_gles2_iface = loadGLESClientAPI(PARTITION LIBDIR "libGLESv2_emulation" LIBSUFFIX,
                                           eglIface,
                                           &s_gles2_lib);
-#else
-        m_gles2_iface = loadGLESClientAPI(PARTITION "/lib/egl/libGLESv2_emulation.so",
-                                          eglIface,
-                                          &s_gles2_lib);
-#endif
         // Note that if loading gles2 failed, we can still run with no
         // GLES2 support, having GLES2 is not mandatory.
 #endif
