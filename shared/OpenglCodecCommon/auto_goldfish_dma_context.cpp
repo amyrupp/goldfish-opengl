@@ -39,8 +39,10 @@ AutoGoldfishDmaContext::~AutoGoldfishDmaContext() {
 
 void AutoGoldfishDmaContext::reset(goldfish_dma_context *ctx) {
     destroy(&m_ctx);
-    m_ctx = *ctx;
-    *ctx = empty();
+    if (ctx) {
+        m_ctx = *ctx;
+        *ctx = empty();
+    }
 }
 
 goldfish_dma_context AutoGoldfishDmaContext::release() {

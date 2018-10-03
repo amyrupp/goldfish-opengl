@@ -2731,14 +2731,36 @@ void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset,
     buf->m_mappedOffset = offset;
     buf->m_mappedLength = length;
 
-    char* todo = (char*)buf->m_fixedBuffer.ptr() + offset;
-    ctx->glMapBufferRangeAEMU(
-            ctx, target,
-            offset, length,
-            access,
-            todo);
+    const bool support_dma = true;  // TODO
+    if (support_dma) {
+        goldfish_dma_context region;
+        const int res = goldfish_dma_create_region(length, &region);
+        if (res) {
+            // TODO: report res somewhere
+            return NULL;
+        } else {
+            goldfish_dma_map(&region);
+            const uint64_t paddr = goldfish_dma_guest_paddr(&region);
+            void* dma_mem = reinterpret_cast<void*>(region.mapped_addr);
 
-    return todo;
+            /*TODO ctx->glMapBufferRangeDMA(
+                    ctx, target,
+                    offset, length,
+                    access,
+                    paddr);*/
+
+            buf->dma_buffer.reset(&region);
+            return dma_mem;
+        }
+    } else {
+        char* bits = (char*)buf->m_fixedBuffer.ptr() + offset;
+        ctx->glMapBufferRangeAEMU(
+                ctx, target,
+                offset, length,
+                access,
+                bits);
+        return bits;
+    }
 }
 
 GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
@@ -2766,13 +2788,24 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
 
     GLboolean host_res = GL_TRUE;
 
-    ctx->glUnmapBufferAEMU(
-            ctx, target,
-            buf->m_mappedOffset,
-            buf->m_mappedLength,
-            buf->m_mappedAccess,
-            (void*)((char*)buf->m_fixedBuffer.ptr() + buf->m_mappedOffset),
-            &host_res);
+    if (buf->dma_buffer.get().mapped_addr) {
+        /*TODO ctx->glUnmapBufferDMA(
+                ctx, target,
+                buf->m_mappedOffset,
+                buf->m_mappedLength,
+                buf->m_mappedAccess,
+                &host_res);*/
+
+        buf->dma_buffer.reset(NULL);
+    } else {
+        ctx->glUnmapBufferAEMU(
+                ctx, target,
+                buf->m_mappedOffset,
+                buf->m_mappedLength,
+                buf->m_mappedAccess,
+                (void*)((char*)buf->m_fixedBuffer.ptr() + buf->m_mappedOffset),
+                &host_res);
+    }
 
     buf->m_mapped = false;
     buf->m_mappedAccess = 0;
