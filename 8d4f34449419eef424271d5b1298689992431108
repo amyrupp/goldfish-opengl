@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b192e7c5_54fd0c01",
+        "filename": "system/GLESv2_enc/gl2_enc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-10-03T21:09:53Z",
+      "side": 0,
+      "message": "this will cause a regression",
+      "range": {
+        "startLine": 3031,
+        "startChar": 0,
+        "endLine": 3034,
+        "endChar": 0
+      },
+      "revId": "8d4f34449419eef424271d5b1298689992431108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
