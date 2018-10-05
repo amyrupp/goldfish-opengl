@@ -22,6 +22,30 @@
       "revId": "8d4f34449419eef424271d5b1298689992431108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1a5034_9c39b0cc",
+        "filename": "system/GLESv2_enc/gl2_enc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-10-05T05:20:55Z",
+      "side": 0,
+      "message": "Reverted.",
+      "parentUuid": "b192e7c5_54fd0c01",
+      "range": {
+        "startLine": 3031,
+        "startChar": 0,
+        "endLine": 3034,
+        "endChar": 0
+      },
+      "revId": "8d4f34449419eef424271d5b1298689992431108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
