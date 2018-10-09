@@ -68,6 +68,11 @@ static bool isHidlGralloc = true;
 static bool isHidlGralloc = false;
 #endif
 
+// Fix Mac MAP_ANONYMOUS undefined
+#ifndef MAP_ANONYMOUS
+#define MAP_ANONYMOUS 0x20
+#endif
+
 int32_t* getOpenCountPtr(cb_handle_t* cb) {
     return ((int32_t*)cb->ashmemBase) + 1;
 }
