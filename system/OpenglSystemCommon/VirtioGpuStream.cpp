@@ -24,6 +24,7 @@
 #include <sys/mman.h>
 
 #include <cassert>
+#include <errno.h>
 #include <unistd.h>
 
 #ifndef PAGE_SIZE
