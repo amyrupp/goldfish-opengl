@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e28ec1ba_bbea5fd4",
+        "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-10-15T21:02:27Z",
+      "side": 1,
+      "message": "Can this be \u003ccerrno\u003e to match \u003ccassert\u003e?\n\nhttps://en.cppreference.com/w/cpp/error/errno\n\nIt looks like the cerrno header doesn\u0027t impose a std:: namespace on its members, unlike most of the c++ versions of c headers.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "054f3aeb9e55aba248167b341d05876d709d75b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
