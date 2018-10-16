@@ -1,0 +1,6 @@
+set(renderControl_enc_src renderControl_client_context.cpp renderControl_enc.cpp renderControl_entry.cpp)
+android_add_shared_library(renderControl_enc)
+android_target_link_libraries(renderControl_enc all PUBLIC OpenglCodecCommon_host)
+android_target_include_directories(renderControl_enc all PUBLIC .)
+android_target_link_libraries(renderControl_enc all PRIVATE goldfish)
+android_target_compile_options(renderControl_enc all PRIVATE -fvisibility=default)
