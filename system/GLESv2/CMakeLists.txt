@@ -1,0 +1,6 @@
+set(GLESv2_emulation_src gl2.cpp)
+android_add_shared_library(GLESv2_emulation)
+android_target_link_libraries(GLESv2_emulation all PUBLIC OpenglSystemCommon GLESv2_enc renderControl_enc)
+android_target_link_libraries(GLESv2_emulation all PRIVATE goldfish)
+android_target_compile_options(GLESv2_emulation all PRIVATE -fvisibility=default)
+android_target_compile_definitions(GLESv2_emulation all PRIVATE -DLOG_TAG=\"GLESv2_emulation\" -DGL_GLEXT_PROTOTYPES)

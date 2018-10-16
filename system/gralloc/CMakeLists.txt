@@ -1,0 +1,11 @@
+set(gralloc.goldfish_src gralloc.cpp)
+android_add_shared_library(gralloc.goldfish)
+android_target_link_libraries(gralloc.goldfish all PUBLIC GLESv1_enc renderControl_enc OpenglSystemCommon)
+android_target_link_libraries(gralloc.goldfish all PRIVATE goldfish)
+android_target_compile_definitions(gralloc.goldfish all PRIVATE -DLOG_TAG=\"gralloc_goldfish\")
+
+set(gralloc.ranchu_src gralloc.cpp)
+android_add_shared_library(gralloc.ranchu)
+android_target_link_libraries(gralloc.ranchu all PUBLIC GLESv1_enc renderControl_enc OpenglSystemCommon)
+android_target_link_libraries(gralloc.ranchu all PRIVATE goldfish)
+android_target_compile_definitions(gralloc.ranchu all PRIVATE -DLOG_TAG=\"gralloc_ranchu\")

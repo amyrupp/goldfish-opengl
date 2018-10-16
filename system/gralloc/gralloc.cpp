@@ -44,7 +44,7 @@
 #include <sstream>
 
 /* Set to 1 or 2 to enable debug traces */
-#define DEBUG  0
+#define DEBUG  2
 
 #if DEBUG >= 1
 #  define D(...)   ALOGD(__VA_ARGS__)
