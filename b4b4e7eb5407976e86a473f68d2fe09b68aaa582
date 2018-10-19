@@ -46,6 +46,30 @@
       "revId": "b4b4e7eb5407976e86a473f68d2fe09b68aaa582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5715b94a_64ef6d30",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-10-19T20:32:27Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "6c3391f9_56dd97fb",
+      "range": {
+        "startLine": 2749,
+        "startChar": 0,
+        "endLine": 2750,
+        "endChar": 24
+      },
+      "revId": "b4b4e7eb5407976e86a473f68d2fe09b68aaa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
