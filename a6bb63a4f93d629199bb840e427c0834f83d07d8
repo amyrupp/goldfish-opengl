@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6d44144_1e8a4656",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2018-10-19T15:10:51Z",
+      "side": 1,
+      "message": "can all those capability be set during encoder initialization in one shot ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "a6bb63a4f93d629199bb840e427c0834f83d07d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
