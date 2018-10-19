@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4ff33ee_5f0b55b7",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-10-19T18:52:04Z",
+      "side": 1,
+      "message": "We can fall back to the previous path here with glMapBufferRangeAEMU instead of setting error.\n\nIn the version where goldfish_dma_create_region / map is only done once, if the region creation or map fails, fall back to the previous size, and service the larger request with glMapBufferRangeAEMU,\n\n and attempt to recover the previous size, and if that fail;s, go back to glMapBufferRangeAEMU globally.",
+      "range": {
+        "startLine": 2749,
+        "startChar": 0,
+        "endLine": 2750,
+        "endChar": 24
+      },
+      "revId": "b4b4e7eb5407976e86a473f68d2fe09b68aaa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
