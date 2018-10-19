@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a969a711_170b63ac",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-10-19T22:11:53Z",
+      "side": 1,
+      "message": "also fall back if map fails?",
+      "range": {
+        "startLine": 2768,
+        "startChar": 0,
+        "endLine": 2768,
+        "endChar": 38
+      },
+      "revId": "5460b30a0aa12745f36cb4d72b82ffdeb3a1443f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
