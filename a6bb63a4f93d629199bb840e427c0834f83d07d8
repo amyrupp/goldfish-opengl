@@ -22,6 +22,30 @@
       "revId": "a6bb63a4f93d629199bb840e427c0834f83d07d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e6abee_a4fe9ad0",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-10-19T15:11:37Z",
+      "side": 1,
+      "message": "In the next CL, they are all set in one shot",
+      "parentUuid": "f6d44144_1e8a4656",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "a6bb63a4f93d629199bb840e427c0834f83d07d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
