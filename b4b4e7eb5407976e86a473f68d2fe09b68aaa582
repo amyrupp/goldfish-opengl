@@ -22,6 +22,30 @@
       "revId": "b4b4e7eb5407976e86a473f68d2fe09b68aaa582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3391f9_56dd97fb",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-10-19T20:31:29Z",
+      "side": 1,
+      "message": "I am not sure if I understood you correctly. Could you please comment on #8?",
+      "parentUuid": "b4ff33ee_5f0b55b7",
+      "range": {
+        "startLine": 2749,
+        "startChar": 0,
+        "endLine": 2750,
+        "endChar": 24
+      },
+      "revId": "b4b4e7eb5407976e86a473f68d2fe09b68aaa582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
