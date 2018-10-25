@@ -18,6 +18,8 @@
 #include <errno.h>
 #include <string.h>
 
+#include "VulkanStream.h"
+
 namespace {
 
 int OpenDevice(const hw_module_t* module, const char* id, hw_device_t** device);
@@ -65,6 +67,7 @@ VkResult CreateInstance(const VkInstanceCreateInfo* create_info,
                         const VkAllocationCallbacks* allocator,
                         VkInstance* out_instance) {
     ALOGD("%s: goldfish vkCreateInstance\n", __func__);
+
     return VK_ERROR_OUT_OF_HOST_MEMORY;
 }
 
