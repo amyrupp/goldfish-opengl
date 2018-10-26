@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6666f5b0_933df9da",
+        "filename": "cmake_transform.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-10-26T13:37:49Z",
+      "side": 1,
+      "message": "nit: remove trailing whitespace (ad in ohter places)",
+      "revId": "82790a1fd0c24025a030c5b6069655d71fb9fd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
