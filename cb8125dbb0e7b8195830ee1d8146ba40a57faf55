@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d538d5_e4076fbd",
+        "filename": "android-emu/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-01T19:21:27Z",
+      "side": 1,
+      "message": "nit: mix space and tab",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274aae9e_66383eb5",
+        "filename": "system/vulkan/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-01T19:21:27Z",
+      "side": 1,
+      "message": "nit: mix space and tab?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1898aea_44bff47f",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-01T19:21:27Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
