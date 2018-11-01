@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed092487_2c036374",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-01T19:15:41Z",
+      "side": 1,
+      "message": "nit: mix space and tab?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 4
+      },
+      "revId": "09cf27ee95fe5970495376b891489d1a02377978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
