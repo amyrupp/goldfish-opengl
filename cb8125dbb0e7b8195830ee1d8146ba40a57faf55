@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2cf17726_83da8cc0",
+        "filename": "android-emu/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T19:54:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d538d5_e4076fbd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "274aae9e_66383eb5",
         "filename": "system/vulkan/Android.mk",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "aac5f86a_399204c0",
+        "filename": "system/vulkan/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T19:54:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274aae9e_66383eb5",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1898aea_44bff47f",
         "filename": "system/vulkan/goldfish_vulkan.cpp",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c257484_190f0ecc",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-01T19:54:59Z",
+      "side": 1,
+      "message": "Done (removed)",
+      "parentUuid": "f1898aea_44bff47f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "cb8125dbb0e7b8195830ee1d8146ba40a57faf55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
