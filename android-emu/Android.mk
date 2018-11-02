@@ -13,7 +13,6 @@ LOCAL_SRC_FILES := \
     android/base/files/MemStream.cpp \
     android/base/files/Stream.cpp \
     android/base/files/StreamSerializing.cpp \
-    android/base/Log.cpp \
     android/base/Pool.cpp \
     android/base/StringFormat.cpp \
     android/utils/debug.c \
