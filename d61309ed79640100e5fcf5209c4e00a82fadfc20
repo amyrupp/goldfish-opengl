@@ -22,6 +22,29 @@
       "revId": "d61309ed79640100e5fcf5209c4e00a82fadfc20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7ce45a_92926382",
+        "filename": "system/vulkan_enc/VulkanStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-02T20:07:10Z",
+      "side": 1,
+      "message": ".reset is not required here.",
+      "range": {
+        "startLine": 132,
+        "startChar": 32,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "d61309ed79640100e5fcf5209c4e00a82fadfc20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
