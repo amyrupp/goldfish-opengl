@@ -18,6 +18,12 @@ ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 LOCAL_SRC_FILES += \
     ThreadInfo_host.cpp \
 
+ifeq (true,$(BUILD_EMULATOR_VULKAN))
+
+LOCAL_HEADER_LIBRARIES += vulkan_headers
+
+endif
+
 else
 
 LOCAL_SRC_FILES += \
