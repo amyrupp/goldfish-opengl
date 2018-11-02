@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981d7fc6_6fbccc8b",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2018-11-02T21:17:04Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "4c09c291ed9dc0cc697587162259104b3507ec49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
