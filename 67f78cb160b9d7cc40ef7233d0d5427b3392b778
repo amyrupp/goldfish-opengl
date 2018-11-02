@@ -22,6 +22,30 @@
       "revId": "67f78cb160b9d7cc40ef7233d0d5427b3392b778",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71590b2_e378aae1",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-02T19:56:26Z",
+      "side": 1,
+      "message": "change it later",
+      "parentUuid": "2085cc6b_aad18ef1",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "67f78cb160b9d7cc40ef7233d0d5427b3392b778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
