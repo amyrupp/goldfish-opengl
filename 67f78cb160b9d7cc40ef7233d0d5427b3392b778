@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2085cc6b_aad18ef1",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-02T19:55:01Z",
+      "side": 1,
+      "message": "always return OOM? or you plan to change it later?",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "67f78cb160b9d7cc40ef7233d0d5427b3392b778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
