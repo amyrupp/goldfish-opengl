@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "790d0176_a03e62fc",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-03T16:58:57Z",
+      "side": 1,
+      "message": "The HostConnection itself should be accessed only from thread local storage, so multiple threads should not disrupt this scheme.",
+      "parentUuid": "df96b2cf_eb9632be",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 16
+      },
+      "revId": "d61309ed79640100e5fcf5209c4e00a82fadfc20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c7ce45a_92926382",
         "filename": "system/vulkan_enc/VulkanStream.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "d61309ed79640100e5fcf5209c4e00a82fadfc20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eda4ccd_76f5905b",
+        "filename": "system/vulkan_enc/VulkanStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-03T16:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c7ce45a_92926382",
+      "range": {
+        "startLine": 132,
+        "startChar": 32,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "d61309ed79640100e5fcf5209c4e00a82fadfc20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

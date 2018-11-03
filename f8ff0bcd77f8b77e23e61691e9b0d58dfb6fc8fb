@@ -22,6 +22,30 @@
       "revId": "f8ff0bcd77f8b77e23e61691e9b0d58dfb6fc8fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f1c7dd_539f181e",
+        "filename": "system/vulkan_enc/VkEncoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-03T16:58:57Z",
+      "side": 1,
+      "message": "This is a pattern for minimizing compile times and header include noise:\n\nhttps://cpppatterns.com/patterns/pimpl.html",
+      "parentUuid": "c99666a0_b28b9152",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "f8ff0bcd77f8b77e23e61691e9b0d58dfb6fc8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
