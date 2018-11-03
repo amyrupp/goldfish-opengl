@@ -102,9 +102,9 @@ private:
         int written =
             mStream->writeFully(mWriteBuffer.data(), mWritePos);
 
-        if (written != mWritePos) {
-            ALOGE("FATAL: Did not write exactly %zu bytes! (Got %d)",
-                  mWritePos, written);
+        if (written) {
+            ALOGE("FATAL: Did not write exactly %zu bytes!",
+                  mWritePos);
             abort();
         }
         mWritePos = 0;
