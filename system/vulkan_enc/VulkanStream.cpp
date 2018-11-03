@@ -77,7 +77,7 @@ public:
 
     ssize_t read(void *buffer, size_t size) override {
         commitWrite();
-        if (!mStream->readback(buffer, size)) {
+        if (!mStream->readFully(buffer, size)) {
             ALOGE("FATAL: Could not read back %zu bytes", size);
             abort();
         }
@@ -102,9 +102,9 @@ private:
         int written =
             mStream->writeFully(mWriteBuffer.data(), mWritePos);
 
-        if (written != mWritePos) {
-            ALOGE("FATAL: Did not write exactly %zu bytes! (Got %d)",
-                  mWritePos, written);
+        if (written) {
+            ALOGE("FATAL: Did not write exactly %zu bytes!",
+                  mWritePos);
             abort();
         }
         mWritePos = 0;
@@ -112,7 +112,7 @@ private:
 
     ssize_t bufferedWrite(const void *buffer, size_t size) {
         if (size > remainingWriteBufferSize()) {
-            mWriteBuffer.resize(1 << (mWritePos + size));
+            mWriteBuffer.resize((mWritePos + size) << 1);
         }
         memcpy(mWriteBuffer.data() + mWritePos, buffer, size);
         mWritePos += size;
