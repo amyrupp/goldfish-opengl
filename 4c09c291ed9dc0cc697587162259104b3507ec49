@@ -22,6 +22,30 @@
       "revId": "4c09c291ed9dc0cc697587162259104b3507ec49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d44c51_24cf0474",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-03T16:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981d7fc6_6fbccc8b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "4c09c291ed9dc0cc697587162259104b3507ec49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
