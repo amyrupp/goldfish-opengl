@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e056140b_925de9bd",
+        "filename": "system/vulkan_enc/CContainer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-08T20:00:05Z",
+      "side": 1,
+      "message": "Could you please introduce a\n\nstruct container {\n    void *ptr;\n};\n\nfor readability and little bit better type safety?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "92d88bba585dda897e9dbdda259f5dfe6a28a597",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
