@@ -21,6 +21,7 @@ namespace goldfish_vk {
 class VulkanHandleMapping {
 public:
     VulkanHandleMapping() = default;
+    virtual ~VulkanHandleMapping() { }
 
     virtual void mapHandles_VkInstance(VkInstance* handles, size_t count = 1) = 0;
     virtual void mapHandles_VkDevice(VkDevice* handles, size_t count = 1) = 0;
@@ -49,26 +50,32 @@ public:
     virtual void mapHandles_VkEvent(VkEvent* handles, size_t count = 1) = 0;
     virtual void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count = 1) = 0;
 
-    // virtual void mapHandles_VkSamplerYcbcrConversion(VkSamplerYcbcrConversion* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkSamplerYcbcrConversion(VkSamplerYcbcrConversion* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkDescriptorUpdateTemplate(VkDescriptorUpdateTemplate* handles, size_t count = 1) = 0;
 
-// #ifdef VK_KHR_swapchain
-//     virtual void mapHandles_VkSurfaceKHR(VkSurfaceKHR* handles, size_t count = 1) = 0;
-//     virtual void mapHandles_VkSwapchainKHR(VkSwapchainKHR* handles, size_t count = 1) = 0;
-// #endif
-// 
-// #ifdef VK_KHR_display
-//     virtual void mapHandles_VkDisplayKHR(VkDisplayKHR* handles, size_t count = 1) = 0;
-//     virtual void mapHandles_VkDisplayModeKHR(VkDisplayModeKHR* handles, size_t count = 1) = 0;
-// #endif
-// 
-// #ifdef VK_NVX_device_generated_commands
-//     virtual void mapHandles_VkObjectTableNVX(VkObjectTableNVX* handles, size_t count = 1) = 0;
-//     virtual void mapHandles_VkIndirectCommandsLayoutNVX(VkIndirectCommandsLayoutNVX* handles, size_t count = 1) = 0;
-// #endif
-// 
-// #ifdef VK_EXT_validation_cache
-//     virtual void mapHandles_VkValidationCacheEXT(VkValidationCacheEXT* handles, size_t count = 1) = 0;
-// #endif
+#ifdef VK_KHR_swapchain
+    virtual void mapHandles_VkSurfaceKHR(VkSurfaceKHR* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkSwapchainKHR(VkSwapchainKHR* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_KHR_display
+    virtual void mapHandles_VkDisplayKHR(VkDisplayKHR* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkDisplayModeKHR(VkDisplayModeKHR* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_NVX_device_generated_commands
+    virtual void mapHandles_VkObjectTableNVX(VkObjectTableNVX* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkIndirectCommandsLayoutNVX(VkIndirectCommandsLayoutNVX* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_EXT_validation_cache
+    virtual void mapHandles_VkValidationCacheEXT(VkValidationCacheEXT* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_EXT_debug_report
+    virtual void mapHandles_VkDebugReportCallbackEXT(VkDebugReportCallbackEXT* handles, size_t count = 1) = 0;
+    virtual void mapHandles_VkDebugUtilsMessengerEXT(VkDebugUtilsMessengerEXT* handles, size_t count = 1) = 0;
+#endif
 
 };
 

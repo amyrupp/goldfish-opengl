@@ -38,6 +38,7 @@ class ResourceTracker {
 public:
     ResourceTracker();
     ~ResourceTracker();
+    static ResourceTracker* get();
     VulkanHandleMapping* createMapping();
     VulkanHandleMapping* unwrapMapping();
     VulkanHandleMapping* destroyMapping();

@@ -30,48 +30,14 @@
 
 namespace goldfish_vk {
 
-class CreateMapping : public VulkanHandleMapping{
+class CreateMapping : public VulkanHandleMapping {
 public:
-    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    virtual ~CreateMapping() { }
+    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkFence(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkDescriptorSet(handles[i]);
-        }
-    }
-    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkPipelineCache(handles[i]);
-        }
-    }
-    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkRenderPass(handles[i]);
-        }
-    }
-    void mapHandles_VkSemaphore(VkSemaphore* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkSemaphore(handles[i]);
-        }
-    }
-    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkPhysicalDevice(handles[i]);
+            handles[i] = new_from_host_VkBuffer(handles[i]);
         }
     }
     void mapHandles_VkBufferView(VkBufferView* handles, size_t count) override
@@ -81,53 +47,11 @@ public:
             handles[i] = new_from_host_VkBufferView(handles[i]);
         }
     }
-    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkQueue(handles[i]);
-        }
-    }
-    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkShaderModule(handles[i]);
-        }
-    }
-    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkDescriptorPool(handles[i]);
-        }
-    }
-    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkQueryPool(handles[i]);
-        }
-    }
     void mapHandles_VkCommandBuffer(VkCommandBuffer* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             handles[i] = new_from_host_VkCommandBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = new_from_host_VkImageView(handles[i]);
         }
     }
     void mapHandles_VkCommandPool(VkCommandPool* handles, size_t count) override
@@ -137,32 +61,32 @@ public:
             handles[i] = new_from_host_VkCommandPool(handles[i]);
         }
     }
-    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
+    void mapHandles_VkDebugReportCallbackEXT(VkDebugReportCallbackEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkDeviceMemory(handles[i]);
+            handles[i] = new_from_host_VkDebugReportCallbackEXT(handles[i]);
         }
     }
-    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    void mapHandles_VkDebugUtilsMessengerEXT(VkDebugUtilsMessengerEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkPipelineLayout(handles[i]);
+            handles[i] = new_from_host_VkDebugUtilsMessengerEXT(handles[i]);
         }
     }
-    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkFramebuffer(handles[i]);
+            handles[i] = new_from_host_VkDescriptorPool(handles[i]);
         }
     }
-    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkInstance(handles[i]);
+            handles[i] = new_from_host_VkDescriptorSet(handles[i]);
         }
     }
     void mapHandles_VkDescriptorSetLayout(VkDescriptorSetLayout* handles, size_t count) override
@@ -172,6 +96,13 @@ public:
             handles[i] = new_from_host_VkDescriptorSetLayout(handles[i]);
         }
     }
+    void mapHandles_VkDescriptorUpdateTemplate(VkDescriptorUpdateTemplate* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkDescriptorUpdateTemplate(handles[i]);
+        }
+    }
     void mapHandles_VkDevice(VkDevice* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
@@ -179,11 +110,25 @@ public:
             handles[i] = new_from_host_VkDevice(handles[i]);
         }
     }
-    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = new_from_host_VkPipeline(handles[i]);
+            handles[i] = new_from_host_VkDeviceMemory(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayKHR(VkDisplayKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkDisplayKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayModeKHR(VkDisplayModeKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkDisplayModeKHR(handles[i]);
         }
     }
     void mapHandles_VkEvent(VkEvent* handles, size_t count) override
@@ -193,11 +138,102 @@ public:
             handles[i] = new_from_host_VkEvent(handles[i]);
         }
     }
+    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkFence(handles[i]);
+        }
+    }
+    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkFramebuffer(handles[i]);
+        }
+    }
     void mapHandles_VkImage(VkImage* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             handles[i] = new_from_host_VkImage(handles[i]);
+        }
+    }
+    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkImageView(handles[i]);
+        }
+    }
+    void mapHandles_VkIndirectCommandsLayoutNVX(VkIndirectCommandsLayoutNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkIndirectCommandsLayoutNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkInstance(handles[i]);
+        }
+    }
+    void mapHandles_VkObjectTableNVX(VkObjectTableNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkObjectTableNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkPhysicalDevice(handles[i]);
+        }
+    }
+    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkPipeline(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkPipelineCache(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkPipelineLayout(handles[i]);
+        }
+    }
+    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkQueryPool(handles[i]);
+        }
+    }
+    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkQueue(handles[i]);
+        }
+    }
+    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkRenderPass(handles[i]);
         }
     }
     void mapHandles_VkSampler(VkSampler* handles, size_t count) override
@@ -207,49 +243,57 @@ public:
             handles[i] = new_from_host_VkSampler(handles[i]);
         }
     }
-};
-class UnwrapMapping : public VulkanHandleMapping{
-public:
-    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    void mapHandles_VkSamplerYcbcrConversion(VkSamplerYcbcrConversion* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkFence(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkDescriptorSet(handles[i]);
-        }
-    }
-    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkPipelineCache(handles[i]);
-        }
-    }
-    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkRenderPass(handles[i]);
+            handles[i] = new_from_host_VkSamplerYcbcrConversion(handles[i]);
         }
     }
     void mapHandles_VkSemaphore(VkSemaphore* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkSemaphore(handles[i]);
+            handles[i] = new_from_host_VkSemaphore(handles[i]);
         }
     }
-    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
+    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkPhysicalDevice(handles[i]);
+            handles[i] = new_from_host_VkShaderModule(handles[i]);
+        }
+    }
+    void mapHandles_VkSurfaceKHR(VkSurfaceKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkSurfaceKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkSwapchainKHR(VkSwapchainKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkSwapchainKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkValidationCacheEXT(VkValidationCacheEXT* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = new_from_host_VkValidationCacheEXT(handles[i]);
+        }
+    }
+};
+class UnwrapMapping : public VulkanHandleMapping {
+public:
+    virtual ~UnwrapMapping() { }
+    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkBuffer(handles[i]);
         }
     }
     void mapHandles_VkBufferView(VkBufferView* handles, size_t count) override
@@ -259,53 +303,11 @@ public:
             handles[i] = get_host_VkBufferView(handles[i]);
         }
     }
-    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkQueue(handles[i]);
-        }
-    }
-    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkShaderModule(handles[i]);
-        }
-    }
-    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkDescriptorPool(handles[i]);
-        }
-    }
-    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkQueryPool(handles[i]);
-        }
-    }
     void mapHandles_VkCommandBuffer(VkCommandBuffer* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             handles[i] = get_host_VkCommandBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            handles[i] = get_host_VkImageView(handles[i]);
         }
     }
     void mapHandles_VkCommandPool(VkCommandPool* handles, size_t count) override
@@ -315,32 +317,32 @@ public:
             handles[i] = get_host_VkCommandPool(handles[i]);
         }
     }
-    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
+    void mapHandles_VkDebugReportCallbackEXT(VkDebugReportCallbackEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkDeviceMemory(handles[i]);
+            handles[i] = get_host_VkDebugReportCallbackEXT(handles[i]);
         }
     }
-    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    void mapHandles_VkDebugUtilsMessengerEXT(VkDebugUtilsMessengerEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkPipelineLayout(handles[i]);
+            handles[i] = get_host_VkDebugUtilsMessengerEXT(handles[i]);
         }
     }
-    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkFramebuffer(handles[i]);
+            handles[i] = get_host_VkDescriptorPool(handles[i]);
         }
     }
-    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkInstance(handles[i]);
+            handles[i] = get_host_VkDescriptorSet(handles[i]);
         }
     }
     void mapHandles_VkDescriptorSetLayout(VkDescriptorSetLayout* handles, size_t count) override
@@ -350,6 +352,13 @@ public:
             handles[i] = get_host_VkDescriptorSetLayout(handles[i]);
         }
     }
+    void mapHandles_VkDescriptorUpdateTemplate(VkDescriptorUpdateTemplate* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkDescriptorUpdateTemplate(handles[i]);
+        }
+    }
     void mapHandles_VkDevice(VkDevice* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
@@ -357,11 +366,25 @@ public:
             handles[i] = get_host_VkDevice(handles[i]);
         }
     }
-    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            handles[i] = get_host_VkPipeline(handles[i]);
+            handles[i] = get_host_VkDeviceMemory(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayKHR(VkDisplayKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkDisplayKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayModeKHR(VkDisplayModeKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkDisplayModeKHR(handles[i]);
         }
     }
     void mapHandles_VkEvent(VkEvent* handles, size_t count) override
@@ -371,11 +394,102 @@ public:
             handles[i] = get_host_VkEvent(handles[i]);
         }
     }
+    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkFence(handles[i]);
+        }
+    }
+    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkFramebuffer(handles[i]);
+        }
+    }
     void mapHandles_VkImage(VkImage* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             handles[i] = get_host_VkImage(handles[i]);
+        }
+    }
+    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkImageView(handles[i]);
+        }
+    }
+    void mapHandles_VkIndirectCommandsLayoutNVX(VkIndirectCommandsLayoutNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkIndirectCommandsLayoutNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkInstance(handles[i]);
+        }
+    }
+    void mapHandles_VkObjectTableNVX(VkObjectTableNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkObjectTableNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkPhysicalDevice(handles[i]);
+        }
+    }
+    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkPipeline(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkPipelineCache(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkPipelineLayout(handles[i]);
+        }
+    }
+    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkQueryPool(handles[i]);
+        }
+    }
+    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkQueue(handles[i]);
+        }
+    }
+    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkRenderPass(handles[i]);
         }
     }
     void mapHandles_VkSampler(VkSampler* handles, size_t count) override
@@ -385,49 +499,57 @@ public:
             handles[i] = get_host_VkSampler(handles[i]);
         }
     }
-};
-class DestroyMapping : public VulkanHandleMapping{
-public:
-    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    void mapHandles_VkSamplerYcbcrConversion(VkSamplerYcbcrConversion* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkFence(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkDescriptorSet(handles[i]);
-        }
-    }
-    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkPipelineCache(handles[i]);
-        }
-    }
-    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkRenderPass(handles[i]);
+            handles[i] = get_host_VkSamplerYcbcrConversion(handles[i]);
         }
     }
     void mapHandles_VkSemaphore(VkSemaphore* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkSemaphore(handles[i]);
+            handles[i] = get_host_VkSemaphore(handles[i]);
         }
     }
-    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
+    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkPhysicalDevice(handles[i]);
+            handles[i] = get_host_VkShaderModule(handles[i]);
+        }
+    }
+    void mapHandles_VkSurfaceKHR(VkSurfaceKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkSurfaceKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkSwapchainKHR(VkSwapchainKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkSwapchainKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkValidationCacheEXT(VkValidationCacheEXT* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            handles[i] = get_host_VkValidationCacheEXT(handles[i]);
+        }
+    }
+};
+class DestroyMapping : public VulkanHandleMapping {
+public:
+    virtual ~DestroyMapping() { }
+    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkBuffer(handles[i]);
         }
     }
     void mapHandles_VkBufferView(VkBufferView* handles, size_t count) override
@@ -437,53 +559,11 @@ public:
             delete_goldfish_VkBufferView(handles[i]);
         }
     }
-    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkQueue(handles[i]);
-        }
-    }
-    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkShaderModule(handles[i]);
-        }
-    }
-    void mapHandles_VkBuffer(VkBuffer* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkDescriptorPool(handles[i]);
-        }
-    }
-    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkQueryPool(handles[i]);
-        }
-    }
     void mapHandles_VkCommandBuffer(VkCommandBuffer* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             delete_goldfish_VkCommandBuffer(handles[i]);
-        }
-    }
-    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
-    {
-        for (size_t i = 0; i < count; ++i)
-        {
-            delete_goldfish_VkImageView(handles[i]);
         }
     }
     void mapHandles_VkCommandPool(VkCommandPool* handles, size_t count) override
@@ -493,32 +573,32 @@ public:
             delete_goldfish_VkCommandPool(handles[i]);
         }
     }
-    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
+    void mapHandles_VkDebugReportCallbackEXT(VkDebugReportCallbackEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkDeviceMemory(handles[i]);
+            delete_goldfish_VkDebugReportCallbackEXT(handles[i]);
         }
     }
-    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    void mapHandles_VkDebugUtilsMessengerEXT(VkDebugUtilsMessengerEXT* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkPipelineLayout(handles[i]);
+            delete_goldfish_VkDebugUtilsMessengerEXT(handles[i]);
         }
     }
-    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    void mapHandles_VkDescriptorPool(VkDescriptorPool* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkFramebuffer(handles[i]);
+            delete_goldfish_VkDescriptorPool(handles[i]);
         }
     }
-    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    void mapHandles_VkDescriptorSet(VkDescriptorSet* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkInstance(handles[i]);
+            delete_goldfish_VkDescriptorSet(handles[i]);
         }
     }
     void mapHandles_VkDescriptorSetLayout(VkDescriptorSetLayout* handles, size_t count) override
@@ -528,6 +608,13 @@ public:
             delete_goldfish_VkDescriptorSetLayout(handles[i]);
         }
     }
+    void mapHandles_VkDescriptorUpdateTemplate(VkDescriptorUpdateTemplate* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkDescriptorUpdateTemplate(handles[i]);
+        }
+    }
     void mapHandles_VkDevice(VkDevice* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
@@ -535,11 +622,25 @@ public:
             delete_goldfish_VkDevice(handles[i]);
         }
     }
-    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    void mapHandles_VkDeviceMemory(VkDeviceMemory* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
-            delete_goldfish_VkPipeline(handles[i]);
+            delete_goldfish_VkDeviceMemory(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayKHR(VkDisplayKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkDisplayKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkDisplayModeKHR(VkDisplayModeKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkDisplayModeKHR(handles[i]);
         }
     }
     void mapHandles_VkEvent(VkEvent* handles, size_t count) override
@@ -549,6 +650,20 @@ public:
             delete_goldfish_VkEvent(handles[i]);
         }
     }
+    void mapHandles_VkFence(VkFence* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkFence(handles[i]);
+        }
+    }
+    void mapHandles_VkFramebuffer(VkFramebuffer* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkFramebuffer(handles[i]);
+        }
+    }
     void mapHandles_VkImage(VkImage* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
@@ -556,11 +671,130 @@ public:
             delete_goldfish_VkImage(handles[i]);
         }
     }
+    void mapHandles_VkImageView(VkImageView* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkImageView(handles[i]);
+        }
+    }
+    void mapHandles_VkIndirectCommandsLayoutNVX(VkIndirectCommandsLayoutNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkIndirectCommandsLayoutNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkInstance(VkInstance* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkInstance(handles[i]);
+        }
+    }
+    void mapHandles_VkObjectTableNVX(VkObjectTableNVX* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkObjectTableNVX(handles[i]);
+        }
+    }
+    void mapHandles_VkPhysicalDevice(VkPhysicalDevice* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkPhysicalDevice(handles[i]);
+        }
+    }
+    void mapHandles_VkPipeline(VkPipeline* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkPipeline(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineCache(VkPipelineCache* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkPipelineCache(handles[i]);
+        }
+    }
+    void mapHandles_VkPipelineLayout(VkPipelineLayout* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkPipelineLayout(handles[i]);
+        }
+    }
+    void mapHandles_VkQueryPool(VkQueryPool* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkQueryPool(handles[i]);
+        }
+    }
+    void mapHandles_VkQueue(VkQueue* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkQueue(handles[i]);
+        }
+    }
+    void mapHandles_VkRenderPass(VkRenderPass* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkRenderPass(handles[i]);
+        }
+    }
     void mapHandles_VkSampler(VkSampler* handles, size_t count) override
     {
         for (size_t i = 0; i < count; ++i)
         {
             delete_goldfish_VkSampler(handles[i]);
+        }
+    }
+    void mapHandles_VkSamplerYcbcrConversion(VkSamplerYcbcrConversion* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkSamplerYcbcrConversion(handles[i]);
+        }
+    }
+    void mapHandles_VkSemaphore(VkSemaphore* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkSemaphore(handles[i]);
+        }
+    }
+    void mapHandles_VkShaderModule(VkShaderModule* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkShaderModule(handles[i]);
+        }
+    }
+    void mapHandles_VkSurfaceKHR(VkSurfaceKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkSurfaceKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkSwapchainKHR(VkSwapchainKHR* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkSwapchainKHR(handles[i]);
+        }
+    }
+    void mapHandles_VkValidationCacheEXT(VkValidationCacheEXT* handles, size_t count) override
+    {
+        for (size_t i = 0; i < count; ++i)
+        {
+            delete_goldfish_VkValidationCacheEXT(handles[i]);
         }
     }
 };
@@ -586,6 +820,17 @@ VulkanHandleMapping* ResourceTracker::unwrapMapping() {
 
 VulkanHandleMapping* ResourceTracker::destroyMapping() {
     return &mImpl->destroyMapping;
+}
+
+static ResourceTracker* sTracker = nullptr;
+
+// static
+ResourceTracker* ResourceTracker::get() {
+    if (!sTracker) {
+        // To be initialized once on vulkan device open.
+        sTracker = new ResourceTracker;
+    }
+    return sTracker;
 }
 #ifdef VK_VERSION_1_0
 #endif
