@@ -27,7 +27,6 @@ extern "C" {
         struct goldfish_##type* res = \
             static_cast<goldfish_##type*>(malloc(sizeof(goldfish_##type))); \
         res->dispatch.magic = HWVULKAN_DISPATCH_MAGIC; \
-        res->dispatch.vtbl = nullptr; \
         res->underlying = underlying; \
         return reinterpret_cast<type>(res); \
     } \
