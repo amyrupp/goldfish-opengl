@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3dba5bf_846afca3",
+        "filename": "system/vulkan_enc/Resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2018-11-08T18:40:04Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 4
+      },
+      "revId": "52e6dde54f9c10a492be90e13d6ac1d215a6a712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
