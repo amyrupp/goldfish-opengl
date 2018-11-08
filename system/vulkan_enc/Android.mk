@@ -43,6 +43,8 @@ LOCAL_SRC_FILES := Resources.cpp VulkanStream.cpp \
     ResourceTracker.cpp \
 VkEncoder.cpp \
 goldfish_vk_marshaling_guest.cpp \
+goldfish_vk_deepcopy_guest.cpp \
+goldfish_vk_handlemap_guest.cpp \
 
 
 $(call emugl-end-module)
