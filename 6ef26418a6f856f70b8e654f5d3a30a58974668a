@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57494e8f_26eb4796",
+        "filename": "system/vulkan_enc/VulkanHandleMapping.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-08T19:36:10Z",
+      "side": 1,
+      "message": "Do we want to have default values in virtual functions? It might be confusing.\n\nhttp://www.gotw.ca/gotw/005.htm",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "6ef26418a6f856f70b8e654f5d3a30a58974668a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
