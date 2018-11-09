@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d431a54a_fccc0d49",
+        "filename": "system/vulkan_enc/Resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-09T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902b9cc4_3c4018dc",
+      "range": {
+        "startLine": 72,
+        "startChar": 36,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "52e6dde54f9c10a492be90e13d6ac1d215a6a712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3dba5bf_846afca3",
         "filename": "system/vulkan_enc/Resources.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "52e6dde54f9c10a492be90e13d6ac1d215a6a712",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565cdc33_f8df3e56",
+        "filename": "system/vulkan_enc/Resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-09T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3dba5bf_846afca3",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 4
+      },
+      "revId": "52e6dde54f9c10a492be90e13d6ac1d215a6a712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
