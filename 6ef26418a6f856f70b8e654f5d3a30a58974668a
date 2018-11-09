@@ -22,6 +22,30 @@
       "revId": "6ef26418a6f856f70b8e654f5d3a30a58974668a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f57e0609_84b10e01",
+        "filename": "system/vulkan_enc/VulkanHandleMapping.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-09T01:11:29Z",
+      "side": 1,
+      "message": "I think it\u0027s OK since a common use case is when count \u003d 1 and there are no derived classes that overload the default.",
+      "parentUuid": "57494e8f_26eb4796",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "6ef26418a6f856f70b8e654f5d3a30a58974668a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
