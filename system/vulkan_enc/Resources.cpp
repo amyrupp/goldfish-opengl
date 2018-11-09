@@ -102,15 +102,29 @@ void delete_goldfish_VkDeviceMemory(VkDeviceMemory mem) {
     free(goldfish_mem);
 }
 
-void goldfish_VkDeviceMemory_allocate(
-    struct goldfish_VkDeviceMemory *mem,
-    VkDeviceSize size) {
+VkResult goldfish_vkAllocateMemory(
+    VkDevice device,
+    const VkMemoryAllocateInfo* pAllocateInfo,
+    const VkAllocationCallbacks* pAllocator,
+    VkDeviceMemory* pMemory) {
+
+    // Assumes pMemory has already been allocated.
+    goldfish_VkDeviceMemory* mem = as_goldfish_VkDeviceMemory(*pMemory);
+
+    VkDeviceSize size = pAllocateInfo->allocationSize;
+
     // This is a strict alignment; we do not expect any
     // actual device to have more stringent requirements
     // than this.
-    mem->ptr = aligned_buf_alloc(4096, size);
+    mem->ptr = (uint8_t*)aligned_buf_alloc(4096, size);
     mem->size = size;
-    // TODO: Use goldfish_address_space to obtain the pointer.
+
+    return VK_SUCCESS;
+}
+
+void goldfish_VkDeviceMemory_allocate(
+    struct goldfish_VkDeviceMemory *mem,
+    VkDeviceSize size) {
 }
 
 void* goldfish_VkDeviceMemory_map(

@@ -26,6 +26,7 @@
 
 
 #include "IOStream.h"
+#include "Resources.h"
 #include "ResourceTracker.h"
 #include "VulkanStream.h"
 
@@ -1197,6 +1198,7 @@ VkResult VkEncoder::vkAllocateMemory(
     {
         resources->createMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)pMemory, 1);
     }
+    goldfish_vkAllocateMemory(device, pAllocateInfo, pAllocator, pMemory);
     pool->freeAll();
     VkResult vkAllocateMemory_VkResult_return = (VkResult)0;
     stream->read(&vkAllocateMemory_VkResult_return, sizeof(VkResult));
@@ -1317,11 +1319,6 @@ VkResult VkEncoder::vkMapMemory(
     pool->freeAll();
     VkResult vkMapMemory_VkResult_return = (VkResult)0;
     stream->read(&vkMapMemory_VkResult_return, sizeof(VkResult));
-    if (((vkMapMemory_VkResult_return == VK_SUCCESS) && ppData && size > 0))
-    {
-        *ppData = aligned_buf_alloc(1024 /* pick large alignment */, size);;
-        stream->read(*ppData, size);
-    }
     return vkMapMemory_VkResult_return;
 }
 
@@ -1394,6 +1391,22 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
             marshal_VkMappedMemoryRange(countingStream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
+    for (uint32_t i; i < memoryRangeCount; ++i)
+    {
+        auto range = pMemoryRanges[i];
+        auto memory = pMemoryRanges[i].memory;
+        auto size = pMemoryRanges[i].size;
+        auto offset = pMemoryRanges[i].offset;
+        auto goldfishMem = as_goldfish_VkDeviceMemory(memory);
+        size_t streamSize = 0;
+        if (!goldfishMem) { countingStream->write(&streamSize, sizeof(size_t)); continue };
+        auto hostPtr = goldfishMem->ptr;
+        if (!hostPtr) { countingStream->write(&streamSize, sizeof(size_t)); continue };
+        streamSize = size;
+        countingStream->write(&streamSize, sizeof(size_t));
+        uint8_t* targetRange = hostPtr + offset;
+        countingStream->write(targetRange, size);
+    }
     uint32_t packetSize_vkFlushMappedMemoryRanges = 4 + 4 + (uint32_t)countingStream->bytesWritten();
     countingStream->rewind();
     uint32_t opcode_vkFlushMappedMemoryRanges = OP_vkFlushMappedMemoryRanges;
@@ -1404,6 +1417,22 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
     for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
     {
         marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
+    }
+    for (uint32_t i; i < memoryRangeCount; ++i)
+    {
+        auto range = pMemoryRanges[i];
+        auto memory = pMemoryRanges[i].memory;
+        auto size = pMemoryRanges[i].size;
+        auto offset = pMemoryRanges[i].offset;
+        auto goldfishMem = as_goldfish_VkDeviceMemory(memory);
+        size_t streamSize = 0;
+        if (!goldfishMem) { stream->write(&streamSize, sizeof(size_t)); continue };
+        auto hostPtr = goldfishMem->ptr;
+        if (!hostPtr) { stream->write(&streamSize, sizeof(size_t)); continue };
+        streamSize = size;
+        stream->write(&streamSize, sizeof(size_t));
+        uint8_t* targetRange = hostPtr + offset;
+        stream->write(targetRange, size);
     }
     pool->freeAll();
     VkResult vkFlushMappedMemoryRanges_VkResult_return = (VkResult)0;
@@ -1450,17 +1479,6 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
         {
             marshal_VkMappedMemoryRange(countingStream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
-    }
-    uint32_t packetSize_vkInvalidateMappedMemoryRanges = 4 + 4 + (uint32_t)countingStream->bytesWritten();
-    countingStream->rewind();
-    uint32_t opcode_vkInvalidateMappedMemoryRanges = OP_vkInvalidateMappedMemoryRanges;
-    stream->write(&opcode_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
-    stream->write(&packetSize_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
-    stream->write((VkDevice*)&local_device, sizeof(VkDevice));
-    stream->write((uint32_t*)&local_memoryRangeCount, sizeof(uint32_t));
-    for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
-    {
-        marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
     }
     pool->freeAll();
     VkResult vkInvalidateMappedMemoryRanges_VkResult_return = (VkResult)0;
