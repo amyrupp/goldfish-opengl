@@ -22,6 +22,30 @@
       "revId": "0dda4d28e1da903ef99c5ed16c107478decc42c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52750719_e3ccd1f6",
+        "filename": "system/vulkan_enc/goldfish_vk_deepcopy_guest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-09T01:22:42Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Done in\n\nhttps://android-review.googlesource.com/c/platform/external/qemu/+/820720\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/820681",
+      "parentUuid": "34bd07c8_0a56f78c",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "0dda4d28e1da903ef99c5ed16c107478decc42c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
