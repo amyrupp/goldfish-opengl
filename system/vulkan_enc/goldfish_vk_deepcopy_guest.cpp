@@ -101,61 +101,7 @@ void deepcopy_VkPhysicalDeviceFeatures(
     const VkPhysicalDeviceFeatures* from,
     VkPhysicalDeviceFeatures* to)
 {
-    to->robustBufferAccess = from->robustBufferAccess;
-    to->fullDrawIndexUint32 = from->fullDrawIndexUint32;
-    to->imageCubeArray = from->imageCubeArray;
-    to->independentBlend = from->independentBlend;
-    to->geometryShader = from->geometryShader;
-    to->tessellationShader = from->tessellationShader;
-    to->sampleRateShading = from->sampleRateShading;
-    to->dualSrcBlend = from->dualSrcBlend;
-    to->logicOp = from->logicOp;
-    to->multiDrawIndirect = from->multiDrawIndirect;
-    to->drawIndirectFirstInstance = from->drawIndirectFirstInstance;
-    to->depthClamp = from->depthClamp;
-    to->depthBiasClamp = from->depthBiasClamp;
-    to->fillModeNonSolid = from->fillModeNonSolid;
-    to->depthBounds = from->depthBounds;
-    to->wideLines = from->wideLines;
-    to->largePoints = from->largePoints;
-    to->alphaToOne = from->alphaToOne;
-    to->multiViewport = from->multiViewport;
-    to->samplerAnisotropy = from->samplerAnisotropy;
-    to->textureCompressionETC2 = from->textureCompressionETC2;
-    to->textureCompressionASTC_LDR = from->textureCompressionASTC_LDR;
-    to->textureCompressionBC = from->textureCompressionBC;
-    to->occlusionQueryPrecise = from->occlusionQueryPrecise;
-    to->pipelineStatisticsQuery = from->pipelineStatisticsQuery;
-    to->vertexPipelineStoresAndAtomics = from->vertexPipelineStoresAndAtomics;
-    to->fragmentStoresAndAtomics = from->fragmentStoresAndAtomics;
-    to->shaderTessellationAndGeometryPointSize = from->shaderTessellationAndGeometryPointSize;
-    to->shaderImageGatherExtended = from->shaderImageGatherExtended;
-    to->shaderStorageImageExtendedFormats = from->shaderStorageImageExtendedFormats;
-    to->shaderStorageImageMultisample = from->shaderStorageImageMultisample;
-    to->shaderStorageImageReadWithoutFormat = from->shaderStorageImageReadWithoutFormat;
-    to->shaderStorageImageWriteWithoutFormat = from->shaderStorageImageWriteWithoutFormat;
-    to->shaderUniformBufferArrayDynamicIndexing = from->shaderUniformBufferArrayDynamicIndexing;
-    to->shaderSampledImageArrayDynamicIndexing = from->shaderSampledImageArrayDynamicIndexing;
-    to->shaderStorageBufferArrayDynamicIndexing = from->shaderStorageBufferArrayDynamicIndexing;
-    to->shaderStorageImageArrayDynamicIndexing = from->shaderStorageImageArrayDynamicIndexing;
-    to->shaderClipDistance = from->shaderClipDistance;
-    to->shaderCullDistance = from->shaderCullDistance;
-    to->shaderFloat64 = from->shaderFloat64;
-    to->shaderInt64 = from->shaderInt64;
-    to->shaderInt16 = from->shaderInt16;
-    to->shaderResourceResidency = from->shaderResourceResidency;
-    to->shaderResourceMinLod = from->shaderResourceMinLod;
-    to->sparseBinding = from->sparseBinding;
-    to->sparseResidencyBuffer = from->sparseResidencyBuffer;
-    to->sparseResidencyImage2D = from->sparseResidencyImage2D;
-    to->sparseResidencyImage3D = from->sparseResidencyImage3D;
-    to->sparseResidency2Samples = from->sparseResidency2Samples;
-    to->sparseResidency4Samples = from->sparseResidency4Samples;
-    to->sparseResidency8Samples = from->sparseResidency8Samples;
-    to->sparseResidency16Samples = from->sparseResidency16Samples;
-    to->sparseResidencyAliased = from->sparseResidencyAliased;
-    to->variableMultisampleRate = from->variableMultisampleRate;
-    to->inheritedQueries = from->inheritedQueries;
+    *to = *from;
 }
 
 void deepcopy_VkFormatProperties(
@@ -163,9 +109,7 @@ void deepcopy_VkFormatProperties(
     const VkFormatProperties* from,
     VkFormatProperties* to)
 {
-    to->linearTilingFeatures = from->linearTilingFeatures;
-    to->optimalTilingFeatures = from->optimalTilingFeatures;
-    to->bufferFeatures = from->bufferFeatures;
+    *to = *from;
 }
 
 void deepcopy_VkExtent3D(
@@ -173,9 +117,7 @@ void deepcopy_VkExtent3D(
     const VkExtent3D* from,
     VkExtent3D* to)
 {
-    to->width = from->width;
-    to->height = from->height;
-    to->depth = from->depth;
+    *to = *from;
 }
 
 void deepcopy_VkImageFormatProperties(
@@ -308,11 +250,7 @@ void deepcopy_VkPhysicalDeviceSparseProperties(
     const VkPhysicalDeviceSparseProperties* from,
     VkPhysicalDeviceSparseProperties* to)
 {
-    to->residencyStandard2DBlockShape = from->residencyStandard2DBlockShape;
-    to->residencyStandard2DMultisampleBlockShape = from->residencyStandard2DMultisampleBlockShape;
-    to->residencyStandard3DBlockShape = from->residencyStandard3DBlockShape;
-    to->residencyAlignedMipSize = from->residencyAlignedMipSize;
-    to->residencyNonResidentStrict = from->residencyNonResidentStrict;
+    *to = *from;
 }
 
 void deepcopy_VkPhysicalDeviceProperties(
@@ -347,8 +285,7 @@ void deepcopy_VkMemoryType(
     const VkMemoryType* from,
     VkMemoryType* to)
 {
-    to->propertyFlags = from->propertyFlags;
-    to->heapIndex = from->heapIndex;
+    *to = *from;
 }
 
 void deepcopy_VkMemoryHeap(
@@ -356,8 +293,7 @@ void deepcopy_VkMemoryHeap(
     const VkMemoryHeap* from,
     VkMemoryHeap* to)
 {
-    to->size = from->size;
-    to->flags = from->flags;
+    *to = *from;
 }
 
 void deepcopy_VkPhysicalDeviceMemoryProperties(
@@ -513,9 +449,7 @@ void deepcopy_VkMemoryRequirements(
     const VkMemoryRequirements* from,
     VkMemoryRequirements* to)
 {
-    to->size = from->size;
-    to->alignment = from->alignment;
-    to->memoryTypeBits = from->memoryTypeBits;
+    *to = *from;
 }
 
 void deepcopy_VkSparseImageFormatProperties(
@@ -545,11 +479,7 @@ void deepcopy_VkSparseMemoryBind(
     const VkSparseMemoryBind* from,
     VkSparseMemoryBind* to)
 {
-    to->resourceOffset = from->resourceOffset;
-    to->size = from->size;
-    to->memory = from->memory;
-    to->memoryOffset = from->memoryOffset;
-    to->flags = from->flags;
+    *to = *from;
 }
 
 void deepcopy_VkSparseBufferMemoryBindInfo(
@@ -595,9 +525,7 @@ void deepcopy_VkImageSubresource(
     const VkImageSubresource* from,
     VkImageSubresource* to)
 {
-    to->aspectMask = from->aspectMask;
-    to->mipLevel = from->mipLevel;
-    to->arrayLayer = from->arrayLayer;
+    *to = *from;
 }
 
 void deepcopy_VkOffset3D(
@@ -605,9 +533,7 @@ void deepcopy_VkOffset3D(
     const VkOffset3D* from,
     VkOffset3D* to)
 {
-    to->x = from->x;
-    to->y = from->y;
-    to->z = from->z;
+    *to = *from;
 }
 
 void deepcopy_VkSparseImageMemoryBind(
@@ -803,11 +729,7 @@ void deepcopy_VkSubresourceLayout(
     const VkSubresourceLayout* from,
     VkSubresourceLayout* to)
 {
-    to->offset = from->offset;
-    to->size = from->size;
-    to->rowPitch = from->rowPitch;
-    to->arrayPitch = from->arrayPitch;
-    to->depthPitch = from->depthPitch;
+    *to = *from;
 }
 
 void deepcopy_VkComponentMapping(
@@ -815,10 +737,7 @@ void deepcopy_VkComponentMapping(
     const VkComponentMapping* from,
     VkComponentMapping* to)
 {
-    to->r = from->r;
-    to->g = from->g;
-    to->b = from->b;
-    to->a = from->a;
+    *to = *from;
 }
 
 void deepcopy_VkImageSubresourceRange(
@@ -826,11 +745,7 @@ void deepcopy_VkImageSubresourceRange(
     const VkImageSubresourceRange* from,
     VkImageSubresourceRange* to)
 {
-    to->aspectMask = from->aspectMask;
-    to->baseMipLevel = from->baseMipLevel;
-    to->levelCount = from->levelCount;
-    to->baseArrayLayer = from->baseArrayLayer;
-    to->layerCount = from->layerCount;
+    *to = *from;
 }
 
 void deepcopy_VkImageViewCreateInfo(
@@ -885,9 +800,7 @@ void deepcopy_VkSpecializationMapEntry(
     const VkSpecializationMapEntry* from,
     VkSpecializationMapEntry* to)
 {
-    to->constantID = from->constantID;
-    to->offset = from->offset;
-    to->size = from->size;
+    *to = *from;
 }
 
 void deepcopy_VkSpecializationInfo(
@@ -942,9 +855,7 @@ void deepcopy_VkVertexInputBindingDescription(
     const VkVertexInputBindingDescription* from,
     VkVertexInputBindingDescription* to)
 {
-    to->binding = from->binding;
-    to->stride = from->stride;
-    to->inputRate = from->inputRate;
+    *to = *from;
 }
 
 void deepcopy_VkVertexInputAttributeDescription(
@@ -952,10 +863,7 @@ void deepcopy_VkVertexInputAttributeDescription(
     const VkVertexInputAttributeDescription* from,
     VkVertexInputAttributeDescription* to)
 {
-    to->location = from->location;
-    to->binding = from->binding;
-    to->format = from->format;
-    to->offset = from->offset;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineVertexInputStateCreateInfo(
@@ -1018,12 +926,7 @@ void deepcopy_VkViewport(
     const VkViewport* from,
     VkViewport* to)
 {
-    to->x = from->x;
-    to->y = from->y;
-    to->width = from->width;
-    to->height = from->height;
-    to->minDepth = from->minDepth;
-    to->maxDepth = from->maxDepth;
+    *to = *from;
 }
 
 void deepcopy_VkOffset2D(
@@ -1031,8 +934,7 @@ void deepcopy_VkOffset2D(
     const VkOffset2D* from,
     VkOffset2D* to)
 {
-    to->x = from->x;
-    to->y = from->y;
+    *to = *from;
 }
 
 void deepcopy_VkExtent2D(
@@ -1040,8 +942,7 @@ void deepcopy_VkExtent2D(
     const VkExtent2D* from,
     VkExtent2D* to)
 {
-    to->width = from->width;
-    to->height = from->height;
+    *to = *from;
 }
 
 void deepcopy_VkRect2D(
@@ -1130,13 +1031,7 @@ void deepcopy_VkStencilOpState(
     const VkStencilOpState* from,
     VkStencilOpState* to)
 {
-    to->failOp = from->failOp;
-    to->passOp = from->passOp;
-    to->depthFailOp = from->depthFailOp;
-    to->compareOp = from->compareOp;
-    to->compareMask = from->compareMask;
-    to->writeMask = from->writeMask;
-    to->reference = from->reference;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineDepthStencilStateCreateInfo(
@@ -1163,14 +1058,7 @@ void deepcopy_VkPipelineColorBlendAttachmentState(
     const VkPipelineColorBlendAttachmentState* from,
     VkPipelineColorBlendAttachmentState* to)
 {
-    to->blendEnable = from->blendEnable;
-    to->srcColorBlendFactor = from->srcColorBlendFactor;
-    to->dstColorBlendFactor = from->dstColorBlendFactor;
-    to->colorBlendOp = from->colorBlendOp;
-    to->srcAlphaBlendFactor = from->srcAlphaBlendFactor;
-    to->dstAlphaBlendFactor = from->dstAlphaBlendFactor;
-    to->alphaBlendOp = from->alphaBlendOp;
-    to->colorWriteMask = from->colorWriteMask;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineColorBlendStateCreateInfo(
@@ -1312,9 +1200,7 @@ void deepcopy_VkPushConstantRange(
     const VkPushConstantRange* from,
     VkPushConstantRange* to)
 {
-    to->stageFlags = from->stageFlags;
-    to->offset = from->offset;
-    to->size = from->size;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineLayoutCreateInfo(
@@ -1411,8 +1297,7 @@ void deepcopy_VkDescriptorPoolSize(
     const VkDescriptorPoolSize* from,
     VkDescriptorPoolSize* to)
 {
-    to->type = from->type;
-    to->descriptorCount = from->descriptorCount;
+    *to = *from;
 }
 
 void deepcopy_VkDescriptorPoolCreateInfo(
@@ -1458,9 +1343,7 @@ void deepcopy_VkDescriptorImageInfo(
     const VkDescriptorImageInfo* from,
     VkDescriptorImageInfo* to)
 {
-    to->sampler = from->sampler;
-    to->imageView = from->imageView;
-    to->imageLayout = from->imageLayout;
+    *to = *from;
 }
 
 void deepcopy_VkDescriptorBufferInfo(
@@ -1468,9 +1351,7 @@ void deepcopy_VkDescriptorBufferInfo(
     const VkDescriptorBufferInfo* from,
     VkDescriptorBufferInfo* to)
 {
-    to->buffer = from->buffer;
-    to->offset = from->offset;
-    to->range = from->range;
+    *to = *from;
 }
 
 void deepcopy_VkWriteDescriptorSet(
@@ -1553,15 +1434,7 @@ void deepcopy_VkAttachmentDescription(
     const VkAttachmentDescription* from,
     VkAttachmentDescription* to)
 {
-    to->flags = from->flags;
-    to->format = from->format;
-    to->samples = from->samples;
-    to->loadOp = from->loadOp;
-    to->storeOp = from->storeOp;
-    to->stencilLoadOp = from->stencilLoadOp;
-    to->stencilStoreOp = from->stencilStoreOp;
-    to->initialLayout = from->initialLayout;
-    to->finalLayout = from->finalLayout;
+    *to = *from;
 }
 
 void deepcopy_VkAttachmentReference(
@@ -1569,8 +1442,7 @@ void deepcopy_VkAttachmentReference(
     const VkAttachmentReference* from,
     VkAttachmentReference* to)
 {
-    to->attachment = from->attachment;
-    to->layout = from->layout;
+    *to = *from;
 }
 
 void deepcopy_VkSubpassDescription(
@@ -1631,13 +1503,7 @@ void deepcopy_VkSubpassDependency(
     const VkSubpassDependency* from,
     VkSubpassDependency* to)
 {
-    to->srcSubpass = from->srcSubpass;
-    to->dstSubpass = from->dstSubpass;
-    to->srcStageMask = from->srcStageMask;
-    to->dstStageMask = from->dstStageMask;
-    to->srcAccessMask = from->srcAccessMask;
-    to->dstAccessMask = from->dstAccessMask;
-    to->dependencyFlags = from->dependencyFlags;
+    *to = *from;
 }
 
 void deepcopy_VkRenderPassCreateInfo(
@@ -1742,9 +1608,7 @@ void deepcopy_VkBufferCopy(
     const VkBufferCopy* from,
     VkBufferCopy* to)
 {
-    to->srcOffset = from->srcOffset;
-    to->dstOffset = from->dstOffset;
-    to->size = from->size;
+    *to = *from;
 }
 
 void deepcopy_VkImageSubresourceLayers(
@@ -1752,10 +1616,7 @@ void deepcopy_VkImageSubresourceLayers(
     const VkImageSubresourceLayers* from,
     VkImageSubresourceLayers* to)
 {
-    to->aspectMask = from->aspectMask;
-    to->mipLevel = from->mipLevel;
-    to->baseArrayLayer = from->baseArrayLayer;
-    to->layerCount = from->layerCount;
+    *to = *from;
 }
 
 void deepcopy_VkImageCopy(
@@ -1815,8 +1676,7 @@ void deepcopy_VkClearDepthStencilValue(
     const VkClearDepthStencilValue* from,
     VkClearDepthStencilValue* to)
 {
-    to->depth = from->depth;
-    to->stencil = from->stencil;
+    *to = *from;
 }
 
 void deepcopy_VkClearValue(
@@ -1932,9 +1792,7 @@ void deepcopy_VkDispatchIndirectCommand(
     const VkDispatchIndirectCommand* from,
     VkDispatchIndirectCommand* to)
 {
-    to->x = from->x;
-    to->y = from->y;
-    to->z = from->z;
+    *to = *from;
 }
 
 void deepcopy_VkDrawIndexedIndirectCommand(
@@ -1942,11 +1800,7 @@ void deepcopy_VkDrawIndexedIndirectCommand(
     const VkDrawIndexedIndirectCommand* from,
     VkDrawIndexedIndirectCommand* to)
 {
-    to->indexCount = from->indexCount;
-    to->instanceCount = from->instanceCount;
-    to->firstIndex = from->firstIndex;
-    to->vertexOffset = from->vertexOffset;
-    to->firstInstance = from->firstInstance;
+    *to = *from;
 }
 
 void deepcopy_VkDrawIndirectCommand(
@@ -1954,10 +1808,7 @@ void deepcopy_VkDrawIndirectCommand(
     const VkDrawIndirectCommand* from,
     VkDrawIndirectCommand* to)
 {
-    to->vertexCount = from->vertexCount;
-    to->instanceCount = from->instanceCount;
-    to->firstVertex = from->firstVertex;
-    to->firstInstance = from->firstInstance;
+    *to = *from;
 }
 
 void deepcopy_VkBaseOutStructure(
@@ -2363,9 +2214,7 @@ void deepcopy_VkInputAttachmentAspectReference(
     const VkInputAttachmentAspectReference* from,
     VkInputAttachmentAspectReference* to)
 {
-    to->subpass = from->subpass;
-    to->inputAttachmentIndex = from->inputAttachmentIndex;
-    to->aspectMask = from->aspectMask;
+    *to = *from;
 }
 
 void deepcopy_VkRenderPassInputAttachmentAspectCreateInfo(
@@ -2583,12 +2432,7 @@ void deepcopy_VkDescriptorUpdateTemplateEntry(
     const VkDescriptorUpdateTemplateEntry* from,
     VkDescriptorUpdateTemplateEntry* to)
 {
-    to->dstBinding = from->dstBinding;
-    to->dstArrayElement = from->dstArrayElement;
-    to->descriptorCount = from->descriptorCount;
-    to->descriptorType = from->descriptorType;
-    to->offset = from->offset;
-    to->stride = from->stride;
+    *to = *from;
 }
 
 void deepcopy_VkDescriptorUpdateTemplateCreateInfo(
@@ -2622,9 +2466,7 @@ void deepcopy_VkExternalMemoryProperties(
     const VkExternalMemoryProperties* from,
     VkExternalMemoryProperties* to)
 {
-    to->externalMemoryFeatures = from->externalMemoryFeatures;
-    to->exportFromImportedHandleTypes = from->exportFromImportedHandleTypes;
-    to->compatibleHandleTypes = from->compatibleHandleTypes;
+    *to = *from;
 }
 
 void deepcopy_VkPhysicalDeviceExternalImageFormatInfo(
@@ -2832,8 +2674,7 @@ void deepcopy_VkSurfaceFormatKHR(
     const VkSurfaceFormatKHR* from,
     VkSurfaceFormatKHR* to)
 {
-    to->format = from->format;
-    to->colorSpace = from->colorSpace;
+    *to = *from;
 }
 
 #endif
@@ -3040,8 +2881,7 @@ void deepcopy_VkDisplayPlanePropertiesKHR(
     const VkDisplayPlanePropertiesKHR* from,
     VkDisplayPlanePropertiesKHR* to)
 {
-    to->currentDisplay = from->currentDisplay;
-    to->currentStackIndex = from->currentStackIndex;
+    *to = *from;
 }
 
 void deepcopy_VkDisplaySurfaceCreateInfoKHR(
@@ -4034,11 +3874,7 @@ void deepcopy_VkShaderResourceUsageAMD(
     const VkShaderResourceUsageAMD* from,
     VkShaderResourceUsageAMD* to)
 {
-    to->numUsedVgprs = from->numUsedVgprs;
-    to->numUsedSgprs = from->numUsedSgprs;
-    to->ldsSizePerLocalWorkGroup = from->ldsSizePerLocalWorkGroup;
-    to->ldsUsageSizeInBytes = from->ldsUsageSizeInBytes;
-    to->scratchMemUsageInBytes = from->scratchMemUsageInBytes;
+    *to = *from;
 }
 
 void deepcopy_VkShaderStatisticsInfoAMD(
@@ -4264,9 +4100,7 @@ void deepcopy_VkIndirectCommandsTokenNVX(
     const VkIndirectCommandsTokenNVX* from,
     VkIndirectCommandsTokenNVX* to)
 {
-    to->tokenType = from->tokenType;
-    to->buffer = from->buffer;
-    to->offset = from->offset;
+    *to = *from;
 }
 
 void deepcopy_VkIndirectCommandsLayoutTokenNVX(
@@ -4274,10 +4108,7 @@ void deepcopy_VkIndirectCommandsLayoutTokenNVX(
     const VkIndirectCommandsLayoutTokenNVX* from,
     VkIndirectCommandsLayoutTokenNVX* to)
 {
-    to->tokenType = from->tokenType;
-    to->bindingUnit = from->bindingUnit;
-    to->dynamicCount = from->dynamicCount;
-    to->divisor = from->divisor;
+    *to = *from;
 }
 
 void deepcopy_VkIndirectCommandsLayoutCreateInfoNVX(
@@ -4377,8 +4208,7 @@ void deepcopy_VkObjectTableEntryNVX(
     const VkObjectTableEntryNVX* from,
     VkObjectTableEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
+    *to = *from;
 }
 
 void deepcopy_VkObjectTablePipelineEntryNVX(
@@ -4386,9 +4216,7 @@ void deepcopy_VkObjectTablePipelineEntryNVX(
     const VkObjectTablePipelineEntryNVX* from,
     VkObjectTablePipelineEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
-    to->pipeline = from->pipeline;
+    *to = *from;
 }
 
 void deepcopy_VkObjectTableDescriptorSetEntryNVX(
@@ -4396,10 +4224,7 @@ void deepcopy_VkObjectTableDescriptorSetEntryNVX(
     const VkObjectTableDescriptorSetEntryNVX* from,
     VkObjectTableDescriptorSetEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
-    to->pipelineLayout = from->pipelineLayout;
-    to->descriptorSet = from->descriptorSet;
+    *to = *from;
 }
 
 void deepcopy_VkObjectTableVertexBufferEntryNVX(
@@ -4407,9 +4232,7 @@ void deepcopy_VkObjectTableVertexBufferEntryNVX(
     const VkObjectTableVertexBufferEntryNVX* from,
     VkObjectTableVertexBufferEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
-    to->buffer = from->buffer;
+    *to = *from;
 }
 
 void deepcopy_VkObjectTableIndexBufferEntryNVX(
@@ -4417,10 +4240,7 @@ void deepcopy_VkObjectTableIndexBufferEntryNVX(
     const VkObjectTableIndexBufferEntryNVX* from,
     VkObjectTableIndexBufferEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
-    to->buffer = from->buffer;
-    to->indexType = from->indexType;
+    *to = *from;
 }
 
 void deepcopy_VkObjectTablePushConstantEntryNVX(
@@ -4428,10 +4248,7 @@ void deepcopy_VkObjectTablePushConstantEntryNVX(
     const VkObjectTablePushConstantEntryNVX* from,
     VkObjectTablePushConstantEntryNVX* to)
 {
-    to->type = from->type;
-    to->flags = from->flags;
-    to->pipelineLayout = from->pipelineLayout;
-    to->stageFlags = from->stageFlags;
+    *to = *from;
 }
 
 #endif
@@ -4441,8 +4258,7 @@ void deepcopy_VkViewportWScalingNV(
     const VkViewportWScalingNV* from,
     VkViewportWScalingNV* to)
 {
-    to->xcoeff = from->xcoeff;
-    to->ycoeff = from->ycoeff;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineViewportWScalingStateCreateInfoNV(
@@ -4541,7 +4357,7 @@ void deepcopy_VkRefreshCycleDurationGOOGLE(
     const VkRefreshCycleDurationGOOGLE* from,
     VkRefreshCycleDurationGOOGLE* to)
 {
-    to->refreshDuration = from->refreshDuration;
+    *to = *from;
 }
 
 void deepcopy_VkPastPresentationTimingGOOGLE(
@@ -4549,11 +4365,7 @@ void deepcopy_VkPastPresentationTimingGOOGLE(
     const VkPastPresentationTimingGOOGLE* from,
     VkPastPresentationTimingGOOGLE* to)
 {
-    to->presentID = from->presentID;
-    to->desiredPresentTime = from->desiredPresentTime;
-    to->actualPresentTime = from->actualPresentTime;
-    to->earliestPresentTime = from->earliestPresentTime;
-    to->presentMargin = from->presentMargin;
+    *to = *from;
 }
 
 void deepcopy_VkPresentTimeGOOGLE(
@@ -4561,8 +4373,7 @@ void deepcopy_VkPresentTimeGOOGLE(
     const VkPresentTimeGOOGLE* from,
     VkPresentTimeGOOGLE* to)
 {
-    to->presentID = from->presentID;
-    to->desiredPresentTime = from->desiredPresentTime;
+    *to = *from;
 }
 
 void deepcopy_VkPresentTimesInfoGOOGLE(
@@ -4610,10 +4421,7 @@ void deepcopy_VkViewportSwizzleNV(
     const VkViewportSwizzleNV* from,
     VkViewportSwizzleNV* to)
 {
-    to->x = from->x;
-    to->y = from->y;
-    to->z = from->z;
-    to->w = from->w;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineViewportSwizzleStateCreateInfoNV(
@@ -4712,8 +4520,7 @@ void deepcopy_VkXYColorEXT(
     const VkXYColorEXT* from,
     VkXYColorEXT* to)
 {
-    to->x = from->x;
-    to->y = from->y;
+    *to = *from;
 }
 
 void deepcopy_VkHdrMetadataEXT(
@@ -5006,8 +4813,7 @@ void deepcopy_VkSampleLocationEXT(
     const VkSampleLocationEXT* from,
     VkSampleLocationEXT* to)
 {
-    to->x = from->x;
-    to->y = from->y;
+    *to = *from;
 }
 
 void deepcopy_VkSampleLocationsInfoEXT(
@@ -5419,8 +5225,7 @@ void deepcopy_VkVertexInputBindingDivisorDescriptionEXT(
     const VkVertexInputBindingDivisorDescriptionEXT* from,
     VkVertexInputBindingDivisorDescriptionEXT* to)
 {
-    to->binding = from->binding;
-    to->divisor = from->divisor;
+    *to = *from;
 }
 
 void deepcopy_VkPipelineVertexInputDivisorStateCreateInfoEXT(
