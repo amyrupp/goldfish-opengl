@@ -26,6 +26,7 @@
 
 
 #include "IOStream.h"
+#include "Resources.h"
 #include "ResourceTracker.h"
 #include "VulkanStream.h"
 
@@ -1197,6 +1198,7 @@ VkResult VkEncoder::vkAllocateMemory(
     {
         resources->createMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)pMemory, 1);
     }
+    goldfish_vkAllocateMemory(device, pAllocateInfo, pAllocator, pMemory);
     pool->freeAll();
     VkResult vkAllocateMemory_VkResult_return = (VkResult)0;
     stream->read(&vkAllocateMemory_VkResult_return, sizeof(VkResult));
