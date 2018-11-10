@@ -74,6 +74,20 @@ GOLDFISH_VK_LIST_TRIVIAL_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_DELETE_GOLDFI
 
 // Custom definitions///////////////////////////////////////////////////////////
 
+VkResult goldfish_vkEnumerateDeviceExtensionProperties(
+    VkPhysicalDevice, const char*,
+    uint32_t *pPropertyCount, VkExtensionProperties *) {
+    *pPropertyCount = 0;
+    return VK_SUCCESS;
+}
+
+void goldfish_vkGetPhysicalDeviceProperties2(
+    VkPhysicalDevice,
+    VkPhysicalDeviceProperties2*)
+{
+    // no-op
+}
+
 VkDeviceMemory new_from_host_VkDeviceMemory(VkDeviceMemory mem) {
     struct goldfish_VkDeviceMemory *res =
         (struct goldfish_VkDeviceMemory *)malloc(sizeof(goldfish_VkDeviceMemory));
