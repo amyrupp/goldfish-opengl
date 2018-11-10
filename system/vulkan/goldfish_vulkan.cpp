@@ -75,11 +75,11 @@ VkResult EnumerateInstanceExtensionProperties(
     ALOGD("%s: call from goldfish_vulkan\n", __func__);
     VK_HOST_CONNECTION;
 
-    ALOGD("%s: yolo this call as a test.\n", __func__);
-    VkResult res = vkEnc->vkEnumerateInstanceExtensionProperties(nullptr, count, properties);
-    ALOGD("%s: yolo done. res == VK_SUCCESS? %d count: %u\n",
-          __func__, res == VK_SUCCESS,
-          *count);
+    // ALOGD("%s: yolo this call as a test.\n", __func__);
+    // VkResult res = vkEnc->vkEnumerateInstanceExtensionProperties(nullptr, count, properties);
+    // ALOGD("%s: yolo done. res == VK_SUCCESS? %d count: %u\n",
+          // __func__, res == VK_SUCCESS,
+          // *count);
 
     if (layer_name) {
         ALOGW(
@@ -88,6 +88,7 @@ VkResult EnumerateInstanceExtensionProperties(
             layer_name);
     }
 
+    *count = 0;
     return VK_SUCCESS;
 }
 
