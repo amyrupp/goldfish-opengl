@@ -75,22 +75,22 @@ VkResult VkEncoder::vkCreateInstance(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstanceCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkInstanceCreateInfo*)pool->alloc(sizeof(const VkInstanceCreateInfo));
         deepcopy_VkInstanceCreateInfo(pool, pCreateInfo, (VkInstanceCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkInstanceCreateInfo(resources->unwrapMapping(), (VkInstanceCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    if (local_pCreateInfo)
+    {
+        handlemap_VkInstanceCreateInfo(resources->unwrapMapping(), (VkInstanceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -139,15 +139,15 @@ void VkEncoder::vkDestroyInstance(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -286,10 +286,10 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
+    local_physicalDevice = physicalDevice;
     local_format = format;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -322,18 +322,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
-    local_format = format;
     VkImageType local_type;
-    local_type = type;
     VkImageTiling local_tiling;
-    local_tiling = tiling;
     VkImageUsageFlags local_usage;
-    local_usage = usage;
     VkImageCreateFlags local_flags;
+    local_physicalDevice = physicalDevice;
+    local_format = format;
+    local_type = type;
+    local_tiling = tiling;
+    local_usage = usage;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -500,14 +500,14 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     char* local_pName;
+    local_instance = instance;
     local_pName = nullptr;
     if (pName)
     {
         local_pName = pool->strDup(pName);
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     countingStream->rewind();
     {
         countingStream->write((VkInstance*)&local_instance, sizeof(VkInstance));
@@ -535,14 +535,14 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     char* local_pName;
+    local_device = device;
     local_pName = nullptr;
     if (pName)
     {
         local_pName = pool->strDup(pName);
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -572,25 +572,25 @@ VkResult VkEncoder::vkCreateDevice(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDeviceCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_physicalDevice = physicalDevice;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDeviceCreateInfo*)pool->alloc(sizeof(const VkDeviceCreateInfo));
         deepcopy_VkDeviceCreateInfo(pool, pCreateInfo, (VkDeviceCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDeviceCreateInfo(resources->unwrapMapping(), (VkDeviceCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDeviceCreateInfo(resources->unwrapMapping(), (VkDeviceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -641,15 +641,15 @@ void VkEncoder::vkDestroyDevice(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -929,12 +929,12 @@ void VkEncoder::vkGetDeviceQueue(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_queueFamilyIndex;
-    local_queueFamilyIndex = queueFamilyIndex;
     uint32_t local_queueIndex;
+    local_device = device;
+    local_queueFamilyIndex = queueFamilyIndex;
     local_queueIndex = queueIndex;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -970,11 +970,11 @@ VkResult VkEncoder::vkQueueSubmit(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     uint32_t local_submitCount;
-    local_submitCount = submitCount;
     VkSubmitInfo* local_pSubmits;
+    VkFence local_fence;
+    local_queue = queue;
+    local_submitCount = submitCount;
     local_pSubmits = nullptr;
     if (pSubmits)
     {
@@ -984,6 +984,8 @@ VkResult VkEncoder::vkQueueSubmit(
             deepcopy_VkSubmitInfo(pool, pSubmits + i, (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
+    local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pSubmits)
     {
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
@@ -991,8 +993,6 @@ VkResult VkEncoder::vkQueueSubmit(
             handlemap_VkSubmitInfo(resources->unwrapMapping(), (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
-    VkFence local_fence;
-    local_fence = fence;
     resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     countingStream->rewind();
     {
@@ -1085,25 +1085,25 @@ VkResult VkEncoder::vkAllocateMemory(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkMemoryAllocateInfo* local_pAllocateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pAllocateInfo = nullptr;
     if (pAllocateInfo)
     {
         local_pAllocateInfo = (VkMemoryAllocateInfo*)pool->alloc(sizeof(const VkMemoryAllocateInfo));
         deepcopy_VkMemoryAllocateInfo(pool, pAllocateInfo, (VkMemoryAllocateInfo*)(local_pAllocateInfo));
     }
-    if (local_pAllocateInfo)
-    {
-        handlemap_VkMemoryAllocateInfo(resources->unwrapMapping(), (VkMemoryAllocateInfo*)(local_pAllocateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pAllocateInfo)
+    {
+        handlemap_VkMemoryAllocateInfo(resources->unwrapMapping(), (VkMemoryAllocateInfo*)(local_pAllocateInfo));
     }
     if (local_pAllocator)
     {
@@ -1156,18 +1156,18 @@ void VkEncoder::vkFreeMemory(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDeviceMemory local_memory;
-    local_memory = memory;
-    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_memory = memory;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -1229,11 +1229,10 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_memoryRangeCount;
-    local_memoryRangeCount = memoryRangeCount;
     VkMappedMemoryRange* local_pMemoryRanges;
+    local_device = device;
+    local_memoryRangeCount = memoryRangeCount;
     local_pMemoryRanges = nullptr;
     if (pMemoryRanges)
     {
@@ -1243,6 +1242,7 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
             deepcopy_VkMappedMemoryRange(pool, pMemoryRanges + i, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pMemoryRanges)
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
@@ -1320,11 +1320,10 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_memoryRangeCount;
-    local_memoryRangeCount = memoryRangeCount;
     VkMappedMemoryRange* local_pMemoryRanges;
+    local_device = device;
+    local_memoryRangeCount = memoryRangeCount;
     local_pMemoryRanges = nullptr;
     if (pMemoryRanges)
     {
@@ -1334,6 +1333,7 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
             deepcopy_VkMappedMemoryRange(pool, pMemoryRanges + i, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pMemoryRanges)
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
@@ -1394,10 +1394,10 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDeviceMemory local_memory;
+    local_device = device;
     local_memory = memory;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     countingStream->rewind();
     {
@@ -1428,16 +1428,16 @@ VkResult VkEncoder::vkBindBufferMemory(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceMemory local_memory;
-    local_memory = memory;
-    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     VkDeviceSize local_memoryOffset;
+    local_device = device;
+    local_buffer = buffer;
+    local_memory = memory;
     local_memoryOffset = memoryOffset;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
+    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -1471,16 +1471,16 @@ VkResult VkEncoder::vkBindImageMemory(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     VkDeviceMemory local_memory;
-    local_memory = memory;
-    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     VkDeviceSize local_memoryOffset;
+    local_device = device;
+    local_image = image;
+    local_memory = memory;
     local_memoryOffset = memoryOffset;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -1513,10 +1513,10 @@ void VkEncoder::vkGetBufferMemoryRequirements(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBuffer local_buffer;
+    local_device = device;
     local_buffer = buffer;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     countingStream->rewind();
     {
@@ -1546,10 +1546,10 @@ void VkEncoder::vkGetImageMemoryRequirements(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
+    local_device = device;
     local_image = image;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     countingStream->rewind();
     {
@@ -1580,10 +1580,10 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
+    local_device = device;
     local_image = image;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     countingStream->rewind();
     {
@@ -1664,18 +1664,18 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
-    local_format = format;
     VkImageType local_type;
-    local_type = type;
     VkSampleCountFlagBits local_samples;
-    local_samples = samples;
     VkImageUsageFlags local_usage;
-    local_usage = usage;
     VkImageTiling local_tiling;
+    local_physicalDevice = physicalDevice;
+    local_format = format;
+    local_type = type;
+    local_samples = samples;
+    local_usage = usage;
     local_tiling = tiling;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -1759,11 +1759,11 @@ VkResult VkEncoder::vkQueueBindSparse(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     uint32_t local_bindInfoCount;
-    local_bindInfoCount = bindInfoCount;
     VkBindSparseInfo* local_pBindInfo;
+    VkFence local_fence;
+    local_queue = queue;
+    local_bindInfoCount = bindInfoCount;
     local_pBindInfo = nullptr;
     if (pBindInfo)
     {
@@ -1773,6 +1773,8 @@ VkResult VkEncoder::vkQueueBindSparse(
             deepcopy_VkBindSparseInfo(pool, pBindInfo + i, (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
+    local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pBindInfo)
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
@@ -1780,8 +1782,6 @@ VkResult VkEncoder::vkQueueBindSparse(
             handlemap_VkBindSparseInfo(resources->unwrapMapping(), (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
-    VkFence local_fence;
-    local_fence = fence;
     resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     countingStream->rewind();
     {
@@ -1822,25 +1822,25 @@ VkResult VkEncoder::vkCreateFence(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFenceCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkFenceCreateInfo*)pool->alloc(sizeof(const VkFenceCreateInfo));
         deepcopy_VkFenceCreateInfo(pool, pCreateInfo, (VkFenceCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkFenceCreateInfo(resources->unwrapMapping(), (VkFenceCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkFenceCreateInfo(resources->unwrapMapping(), (VkFenceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -1892,18 +1892,18 @@ void VkEncoder::vkDestroyFence(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFence local_fence;
-    local_fence = fence;
-    resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_fence = fence;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -1945,16 +1945,16 @@ VkResult VkEncoder::vkResetFences(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_fenceCount;
-    local_fenceCount = fenceCount;
     VkFence* local_pFences;
+    local_device = device;
+    local_fenceCount = fenceCount;
     local_pFences = nullptr;
     if (pFences)
     {
         local_pFences = (VkFence*)pool->dupArray(pFences, ((fenceCount)) * sizeof(const VkFence));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pFences)
     {
         resources->unwrapMapping()->mapHandles_VkFence((VkFence*)local_pFences, ((fenceCount)));
@@ -1988,10 +1988,10 @@ VkResult VkEncoder::vkGetFenceStatus(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFence local_fence;
+    local_device = device;
     local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     countingStream->rewind();
     {
@@ -2023,24 +2023,24 @@ VkResult VkEncoder::vkWaitForFences(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_fenceCount;
-    local_fenceCount = fenceCount;
     VkFence* local_pFences;
+    VkBool32 local_waitAll;
+    uint64_t local_timeout;
+    local_device = device;
+    local_fenceCount = fenceCount;
     local_pFences = nullptr;
     if (pFences)
     {
         local_pFences = (VkFence*)pool->dupArray(pFences, ((fenceCount)) * sizeof(const VkFence));
     }
+    local_waitAll = waitAll;
+    local_timeout = timeout;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pFences)
     {
         resources->unwrapMapping()->mapHandles_VkFence((VkFence*)local_pFences, ((fenceCount)));
     }
-    VkBool32 local_waitAll;
-    local_waitAll = waitAll;
-    uint64_t local_timeout;
-    local_timeout = timeout;
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -2076,25 +2076,25 @@ VkResult VkEncoder::vkCreateSemaphore(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSemaphoreCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkSemaphoreCreateInfo*)pool->alloc(sizeof(const VkSemaphoreCreateInfo));
         deepcopy_VkSemaphoreCreateInfo(pool, pCreateInfo, (VkSemaphoreCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkSemaphoreCreateInfo(resources->unwrapMapping(), (VkSemaphoreCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkSemaphoreCreateInfo(resources->unwrapMapping(), (VkSemaphoreCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -2146,18 +2146,18 @@ void VkEncoder::vkDestroySemaphore(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSemaphore local_semaphore;
-    local_semaphore = semaphore;
-    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_semaphore = semaphore;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2200,25 +2200,25 @@ VkResult VkEncoder::vkCreateEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkEventCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkEventCreateInfo*)pool->alloc(sizeof(const VkEventCreateInfo));
         deepcopy_VkEventCreateInfo(pool, pCreateInfo, (VkEventCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkEventCreateInfo(resources->unwrapMapping(), (VkEventCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkEventCreateInfo(resources->unwrapMapping(), (VkEventCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -2270,18 +2270,18 @@ void VkEncoder::vkDestroyEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkEvent local_event;
-    local_event = event;
-    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_event = event;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2322,10 +2322,10 @@ VkResult VkEncoder::vkGetEventStatus(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkEvent local_event;
+    local_device = device;
     local_event = event;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     countingStream->rewind();
     {
@@ -2354,10 +2354,10 @@ VkResult VkEncoder::vkSetEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkEvent local_event;
+    local_device = device;
     local_event = event;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     countingStream->rewind();
     {
@@ -2386,10 +2386,10 @@ VkResult VkEncoder::vkResetEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkEvent local_event;
+    local_device = device;
     local_event = event;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     countingStream->rewind();
     {
@@ -2420,25 +2420,25 @@ VkResult VkEncoder::vkCreateQueryPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkQueryPoolCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkQueryPoolCreateInfo*)pool->alloc(sizeof(const VkQueryPoolCreateInfo));
         deepcopy_VkQueryPoolCreateInfo(pool, pCreateInfo, (VkQueryPoolCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkQueryPoolCreateInfo(resources->unwrapMapping(), (VkQueryPoolCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkQueryPoolCreateInfo(resources->unwrapMapping(), (VkQueryPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -2490,18 +2490,18 @@ void VkEncoder::vkDestroyQueryPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_queryPool = queryPool;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2548,21 +2548,21 @@ VkResult VkEncoder::vkGetQueryPoolResults(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_firstQuery;
-    local_firstQuery = firstQuery;
     uint32_t local_queryCount;
-    local_queryCount = queryCount;
     size_t local_dataSize;
-    local_dataSize = dataSize;
     VkDeviceSize local_stride;
-    local_stride = stride;
     VkQueryResultFlags local_flags;
+    local_device = device;
+    local_queryPool = queryPool;
+    local_firstQuery = firstQuery;
+    local_queryCount = queryCount;
+    local_dataSize = dataSize;
+    local_stride = stride;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -2605,25 +2605,25 @@ VkResult VkEncoder::vkCreateBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBufferCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkBufferCreateInfo*)pool->alloc(sizeof(const VkBufferCreateInfo));
         deepcopy_VkBufferCreateInfo(pool, pCreateInfo, (VkBufferCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkBufferCreateInfo(resources->unwrapMapping(), (VkBufferCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkBufferCreateInfo(resources->unwrapMapping(), (VkBufferCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -2675,18 +2675,18 @@ void VkEncoder::vkDestroyBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_buffer = buffer;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2729,25 +2729,25 @@ VkResult VkEncoder::vkCreateBufferView(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBufferViewCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkBufferViewCreateInfo*)pool->alloc(sizeof(const VkBufferViewCreateInfo));
         deepcopy_VkBufferViewCreateInfo(pool, pCreateInfo, (VkBufferViewCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkBufferViewCreateInfo(resources->unwrapMapping(), (VkBufferViewCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkBufferViewCreateInfo(resources->unwrapMapping(), (VkBufferViewCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -2799,18 +2799,18 @@ void VkEncoder::vkDestroyBufferView(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBufferView local_bufferView;
-    local_bufferView = bufferView;
-    resources->unwrapMapping()->mapHandles_VkBufferView((VkBufferView*)&local_bufferView);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_bufferView = bufferView;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkBufferView((VkBufferView*)&local_bufferView);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2853,26 +2853,23 @@ VkResult VkEncoder::vkCreateImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkImageCreateInfo*)pool->alloc(sizeof(const VkImageCreateInfo));
         deepcopy_VkImageCreateInfo(pool, pCreateInfo, (VkImageCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkImageCreateInfo(resources->unwrapMapping(), (VkImageCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    goldfish_unwrap_VkNativeBufferANDROID(pCreateInfo, local_pCreateInfo);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2923,18 +2920,18 @@ void VkEncoder::vkDestroyImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_image = image;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -2977,18 +2974,18 @@ void VkEncoder::vkGetImageSubresourceLayout(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     VkImageSubresource* local_pSubresource;
+    local_device = device;
+    local_image = image;
     local_pSubresource = nullptr;
     if (pSubresource)
     {
         local_pSubresource = (VkImageSubresource*)pool->alloc(sizeof(const VkImageSubresource));
         deepcopy_VkImageSubresource(pool, pSubresource, (VkImageSubresource*)(local_pSubresource));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     if (local_pSubresource)
     {
         handlemap_VkImageSubresource(resources->unwrapMapping(), (VkImageSubresource*)(local_pSubresource));
@@ -3024,25 +3021,25 @@ VkResult VkEncoder::vkCreateImageView(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageViewCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkImageViewCreateInfo*)pool->alloc(sizeof(const VkImageViewCreateInfo));
         deepcopy_VkImageViewCreateInfo(pool, pCreateInfo, (VkImageViewCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkImageViewCreateInfo(resources->unwrapMapping(), (VkImageViewCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkImageViewCreateInfo(resources->unwrapMapping(), (VkImageViewCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -3094,18 +3091,18 @@ void VkEncoder::vkDestroyImageView(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageView local_imageView;
-    local_imageView = imageView;
-    resources->unwrapMapping()->mapHandles_VkImageView((VkImageView*)&local_imageView);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_imageView = imageView;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkImageView((VkImageView*)&local_imageView);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -3148,25 +3145,25 @@ VkResult VkEncoder::vkCreateShaderModule(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkShaderModuleCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkShaderModuleCreateInfo*)pool->alloc(sizeof(const VkShaderModuleCreateInfo));
         deepcopy_VkShaderModuleCreateInfo(pool, pCreateInfo, (VkShaderModuleCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkShaderModuleCreateInfo(resources->unwrapMapping(), (VkShaderModuleCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkShaderModuleCreateInfo(resources->unwrapMapping(), (VkShaderModuleCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -3218,18 +3215,18 @@ void VkEncoder::vkDestroyShaderModule(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkShaderModule local_shaderModule;
-    local_shaderModule = shaderModule;
-    resources->unwrapMapping()->mapHandles_VkShaderModule((VkShaderModule*)&local_shaderModule);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_shaderModule = shaderModule;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkShaderModule((VkShaderModule*)&local_shaderModule);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -3272,25 +3269,25 @@ VkResult VkEncoder::vkCreatePipelineCache(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCacheCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkPipelineCacheCreateInfo*)pool->alloc(sizeof(const VkPipelineCacheCreateInfo));
         deepcopy_VkPipelineCacheCreateInfo(pool, pCreateInfo, (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkPipelineCacheCreateInfo(resources->unwrapMapping(), (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkPipelineCacheCreateInfo(resources->unwrapMapping(), (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -3342,18 +3339,18 @@ void VkEncoder::vkDestroyPipelineCache(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCache local_pipelineCache;
-    local_pipelineCache = pipelineCache;
-    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_pipelineCache = pipelineCache;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -3396,10 +3393,10 @@ VkResult VkEncoder::vkGetPipelineCacheData(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCache local_pipelineCache;
+    local_device = device;
     local_pipelineCache = pipelineCache;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     countingStream->rewind();
     {
@@ -3470,19 +3467,19 @@ VkResult VkEncoder::vkMergePipelineCaches(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCache local_dstCache;
-    local_dstCache = dstCache;
-    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_dstCache);
     uint32_t local_srcCacheCount;
-    local_srcCacheCount = srcCacheCount;
     VkPipelineCache* local_pSrcCaches;
+    local_device = device;
+    local_dstCache = dstCache;
+    local_srcCacheCount = srcCacheCount;
     local_pSrcCaches = nullptr;
     if (pSrcCaches)
     {
         local_pSrcCaches = (VkPipelineCache*)pool->dupArray(pSrcCaches, ((srcCacheCount)) * sizeof(const VkPipelineCache));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_dstCache);
     if (local_pSrcCaches)
     {
         resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)local_pSrcCaches, ((srcCacheCount)));
@@ -3522,14 +3519,13 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCache local_pipelineCache;
-    local_pipelineCache = pipelineCache;
-    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     uint32_t local_createInfoCount;
-    local_createInfoCount = createInfoCount;
     VkGraphicsPipelineCreateInfo* local_pCreateInfos;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_pipelineCache = pipelineCache;
+    local_createInfoCount = createInfoCount;
     local_pCreateInfos = nullptr;
     if (pCreateInfos)
     {
@@ -3539,19 +3535,20 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
             deepcopy_VkGraphicsPipelineCreateInfo(pool, pCreateInfos + i, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i));
         }
     }
+    local_pAllocator = nullptr;
+    if (pAllocator)
+    {
+        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
+        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     if (local_pCreateInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
             handlemap_VkGraphicsPipelineCreateInfo(resources->unwrapMapping(), (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i));
         }
-    }
-    VkAllocationCallbacks* local_pAllocator;
-    local_pAllocator = nullptr;
-    if (pAllocator)
-    {
-        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
-        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
     if (local_pAllocator)
     {
@@ -3616,14 +3613,13 @@ VkResult VkEncoder::vkCreateComputePipelines(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineCache local_pipelineCache;
-    local_pipelineCache = pipelineCache;
-    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     uint32_t local_createInfoCount;
-    local_createInfoCount = createInfoCount;
     VkComputePipelineCreateInfo* local_pCreateInfos;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_pipelineCache = pipelineCache;
+    local_createInfoCount = createInfoCount;
     local_pCreateInfos = nullptr;
     if (pCreateInfos)
     {
@@ -3633,19 +3629,20 @@ VkResult VkEncoder::vkCreateComputePipelines(
             deepcopy_VkComputePipelineCreateInfo(pool, pCreateInfos + i, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i));
         }
     }
+    local_pAllocator = nullptr;
+    if (pAllocator)
+    {
+        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
+        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&local_pipelineCache);
     if (local_pCreateInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
             handlemap_VkComputePipelineCreateInfo(resources->unwrapMapping(), (VkComputePipelineCreateInfo*)(local_pCreateInfos + i));
         }
-    }
-    VkAllocationCallbacks* local_pAllocator;
-    local_pAllocator = nullptr;
-    if (pAllocator)
-    {
-        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
-        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
     if (local_pAllocator)
     {
@@ -3707,18 +3704,18 @@ void VkEncoder::vkDestroyPipeline(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipeline local_pipeline;
-    local_pipeline = pipeline;
-    resources->unwrapMapping()->mapHandles_VkPipeline((VkPipeline*)&local_pipeline);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_pipeline = pipeline;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipeline((VkPipeline*)&local_pipeline);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -3761,25 +3758,25 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineLayoutCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkPipelineLayoutCreateInfo*)pool->alloc(sizeof(const VkPipelineLayoutCreateInfo));
         deepcopy_VkPipelineLayoutCreateInfo(pool, pCreateInfo, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkPipelineLayoutCreateInfo(resources->unwrapMapping(), (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkPipelineLayoutCreateInfo(resources->unwrapMapping(), (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -3831,18 +3828,18 @@ void VkEncoder::vkDestroyPipelineLayout(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipelineLayout local_pipelineLayout;
-    local_pipelineLayout = pipelineLayout;
-    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_pipelineLayout);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_pipelineLayout = pipelineLayout;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_pipelineLayout);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -3885,25 +3882,25 @@ VkResult VkEncoder::vkCreateSampler(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSamplerCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkSamplerCreateInfo*)pool->alloc(sizeof(const VkSamplerCreateInfo));
         deepcopy_VkSamplerCreateInfo(pool, pCreateInfo, (VkSamplerCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkSamplerCreateInfo(resources->unwrapMapping(), (VkSamplerCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkSamplerCreateInfo(resources->unwrapMapping(), (VkSamplerCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -3955,18 +3952,18 @@ void VkEncoder::vkDestroySampler(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSampler local_sampler;
-    local_sampler = sampler;
-    resources->unwrapMapping()->mapHandles_VkSampler((VkSampler*)&local_sampler);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_sampler = sampler;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSampler((VkSampler*)&local_sampler);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4009,25 +4006,25 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSetLayoutCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorSetLayoutCreateInfo*)pool->alloc(sizeof(const VkDescriptorSetLayoutCreateInfo));
         deepcopy_VkDescriptorSetLayoutCreateInfo(pool, pCreateInfo, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDescriptorSetLayoutCreateInfo(resources->unwrapMapping(), (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDescriptorSetLayoutCreateInfo(resources->unwrapMapping(), (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -4079,18 +4076,18 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSetLayout local_descriptorSetLayout;
-    local_descriptorSetLayout = descriptorSetLayout;
-    resources->unwrapMapping()->mapHandles_VkDescriptorSetLayout((VkDescriptorSetLayout*)&local_descriptorSetLayout);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_descriptorSetLayout = descriptorSetLayout;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorSetLayout((VkDescriptorSetLayout*)&local_descriptorSetLayout);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4133,25 +4130,25 @@ VkResult VkEncoder::vkCreateDescriptorPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorPoolCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorPoolCreateInfo*)pool->alloc(sizeof(const VkDescriptorPoolCreateInfo));
         deepcopy_VkDescriptorPoolCreateInfo(pool, pCreateInfo, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDescriptorPoolCreateInfo(resources->unwrapMapping(), (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDescriptorPoolCreateInfo(resources->unwrapMapping(), (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -4203,18 +4200,18 @@ void VkEncoder::vkDestroyDescriptorPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorPool local_descriptorPool;
-    local_descriptorPool = descriptorPool;
-    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_descriptorPool = descriptorPool;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4256,13 +4253,13 @@ VkResult VkEncoder::vkResetDescriptorPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorPool local_descriptorPool;
-    local_descriptorPool = descriptorPool;
-    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     VkDescriptorPoolResetFlags local_flags;
+    local_device = device;
+    local_descriptorPool = descriptorPool;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -4293,15 +4290,15 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSetAllocateInfo* local_pAllocateInfo;
+    local_device = device;
     local_pAllocateInfo = nullptr;
     if (pAllocateInfo)
     {
         local_pAllocateInfo = (VkDescriptorSetAllocateInfo*)pool->alloc(sizeof(const VkDescriptorSetAllocateInfo));
         deepcopy_VkDescriptorSetAllocateInfo(pool, pAllocateInfo, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pAllocateInfo)
     {
         handlemap_VkDescriptorSetAllocateInfo(resources->unwrapMapping(), (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
@@ -4342,19 +4339,19 @@ VkResult VkEncoder::vkFreeDescriptorSets(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorPool local_descriptorPool;
-    local_descriptorPool = descriptorPool;
-    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     uint32_t local_descriptorSetCount;
-    local_descriptorSetCount = descriptorSetCount;
     VkDescriptorSet* local_pDescriptorSets;
+    local_device = device;
+    local_descriptorPool = descriptorPool;
+    local_descriptorSetCount = descriptorSetCount;
     local_pDescriptorSets = nullptr;
     if (pDescriptorSets)
     {
         local_pDescriptorSets = (VkDescriptorSet*)pool->dupArray(pDescriptorSets, ((descriptorSetCount)) * sizeof(const VkDescriptorSet));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&local_descriptorPool);
     if (local_pDescriptorSets)
     {
         resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)local_pDescriptorSets, ((descriptorSetCount)));
@@ -4405,11 +4402,12 @@ void VkEncoder::vkUpdateDescriptorSets(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_descriptorWriteCount;
-    local_descriptorWriteCount = descriptorWriteCount;
     VkWriteDescriptorSet* local_pDescriptorWrites;
+    uint32_t local_descriptorCopyCount;
+    VkCopyDescriptorSet* local_pDescriptorCopies;
+    local_device = device;
+    local_descriptorWriteCount = descriptorWriteCount;
     local_pDescriptorWrites = nullptr;
     if (pDescriptorWrites)
     {
@@ -4419,16 +4417,7 @@ void VkEncoder::vkUpdateDescriptorSets(
             deepcopy_VkWriteDescriptorSet(pool, pDescriptorWrites + i, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
-    if (local_pDescriptorWrites)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
-        {
-            handlemap_VkWriteDescriptorSet(resources->unwrapMapping(), (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
-        }
-    }
-    uint32_t local_descriptorCopyCount;
     local_descriptorCopyCount = descriptorCopyCount;
-    VkCopyDescriptorSet* local_pDescriptorCopies;
     local_pDescriptorCopies = nullptr;
     if (pDescriptorCopies)
     {
@@ -4436,6 +4425,14 @@ void VkEncoder::vkUpdateDescriptorSets(
         for (uint32_t i = 0; i < (uint32_t)((descriptorCopyCount)); ++i)
         {
             deepcopy_VkCopyDescriptorSet(pool, pDescriptorCopies + i, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i));
+        }
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pDescriptorWrites)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
+        {
+            handlemap_VkWriteDescriptorSet(resources->unwrapMapping(), (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
     if (local_pDescriptorCopies)
@@ -4489,25 +4486,25 @@ VkResult VkEncoder::vkCreateFramebuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFramebufferCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkFramebufferCreateInfo*)pool->alloc(sizeof(const VkFramebufferCreateInfo));
         deepcopy_VkFramebufferCreateInfo(pool, pCreateInfo, (VkFramebufferCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkFramebufferCreateInfo(resources->unwrapMapping(), (VkFramebufferCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkFramebufferCreateInfo(resources->unwrapMapping(), (VkFramebufferCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -4559,18 +4556,18 @@ void VkEncoder::vkDestroyFramebuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFramebuffer local_framebuffer;
-    local_framebuffer = framebuffer;
-    resources->unwrapMapping()->mapHandles_VkFramebuffer((VkFramebuffer*)&local_framebuffer);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_framebuffer = framebuffer;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkFramebuffer((VkFramebuffer*)&local_framebuffer);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4613,25 +4610,25 @@ VkResult VkEncoder::vkCreateRenderPass(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkRenderPassCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkRenderPassCreateInfo*)pool->alloc(sizeof(const VkRenderPassCreateInfo));
         deepcopy_VkRenderPassCreateInfo(pool, pCreateInfo, (VkRenderPassCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkRenderPassCreateInfo(resources->unwrapMapping(), (VkRenderPassCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkRenderPassCreateInfo(resources->unwrapMapping(), (VkRenderPassCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -4683,18 +4680,18 @@ void VkEncoder::vkDestroyRenderPass(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkRenderPass local_renderPass;
-    local_renderPass = renderPass;
-    resources->unwrapMapping()->mapHandles_VkRenderPass((VkRenderPass*)&local_renderPass);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_renderPass = renderPass;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkRenderPass((VkRenderPass*)&local_renderPass);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4736,10 +4733,10 @@ void VkEncoder::vkGetRenderAreaGranularity(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkRenderPass local_renderPass;
+    local_device = device;
     local_renderPass = renderPass;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkRenderPass((VkRenderPass*)&local_renderPass);
     countingStream->rewind();
     {
@@ -4770,25 +4767,25 @@ VkResult VkEncoder::vkCreateCommandPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPoolCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkCommandPoolCreateInfo*)pool->alloc(sizeof(const VkCommandPoolCreateInfo));
         deepcopy_VkCommandPoolCreateInfo(pool, pCreateInfo, (VkCommandPoolCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkCommandPoolCreateInfo(resources->unwrapMapping(), (VkCommandPoolCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkCommandPoolCreateInfo(resources->unwrapMapping(), (VkCommandPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -4840,18 +4837,18 @@ void VkEncoder::vkDestroyCommandPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPool local_commandPool;
-    local_commandPool = commandPool;
-    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_commandPool = commandPool;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -4893,13 +4890,13 @@ VkResult VkEncoder::vkResetCommandPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPool local_commandPool;
-    local_commandPool = commandPool;
-    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     VkCommandPoolResetFlags local_flags;
+    local_device = device;
+    local_commandPool = commandPool;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -4930,15 +4927,15 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandBufferAllocateInfo* local_pAllocateInfo;
+    local_device = device;
     local_pAllocateInfo = nullptr;
     if (pAllocateInfo)
     {
         local_pAllocateInfo = (VkCommandBufferAllocateInfo*)pool->alloc(sizeof(const VkCommandBufferAllocateInfo));
         deepcopy_VkCommandBufferAllocateInfo(pool, pAllocateInfo, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pAllocateInfo)
     {
         handlemap_VkCommandBufferAllocateInfo(resources->unwrapMapping(), (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
@@ -4979,19 +4976,19 @@ void VkEncoder::vkFreeCommandBuffers(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPool local_commandPool;
-    local_commandPool = commandPool;
-    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     uint32_t local_commandBufferCount;
-    local_commandBufferCount = commandBufferCount;
     VkCommandBuffer* local_pCommandBuffers;
+    local_device = device;
+    local_commandPool = commandPool;
+    local_commandBufferCount = commandBufferCount;
     local_pCommandBuffers = nullptr;
     if (pCommandBuffers)
     {
         local_pCommandBuffers = (VkCommandBuffer*)pool->dupArray(pCommandBuffers, ((commandBufferCount)) * sizeof(const VkCommandBuffer));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     if (local_pCommandBuffers)
     {
         resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)local_pCommandBuffers, ((commandBufferCount)));
@@ -5036,15 +5033,15 @@ VkResult VkEncoder::vkBeginCommandBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkCommandBufferBeginInfo* local_pBeginInfo;
+    local_commandBuffer = commandBuffer;
     local_pBeginInfo = nullptr;
     if (pBeginInfo)
     {
         local_pBeginInfo = (VkCommandBufferBeginInfo*)pool->alloc(sizeof(const VkCommandBufferBeginInfo));
         deepcopy_VkCommandBufferBeginInfo(pool, pBeginInfo, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pBeginInfo)
     {
         handlemap_VkCommandBufferBeginInfo(resources->unwrapMapping(), (VkCommandBufferBeginInfo*)(local_pBeginInfo));
@@ -5102,10 +5099,10 @@ VkResult VkEncoder::vkResetCommandBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkCommandBufferResetFlags local_flags;
+    local_commandBuffer = commandBuffer;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5134,12 +5131,12 @@ void VkEncoder::vkCmdBindPipeline(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineBindPoint local_pipelineBindPoint;
-    local_pipelineBindPoint = pipelineBindPoint;
     VkPipeline local_pipeline;
+    local_commandBuffer = commandBuffer;
+    local_pipelineBindPoint = pipelineBindPoint;
     local_pipeline = pipeline;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     resources->unwrapMapping()->mapHandles_VkPipeline((VkPipeline*)&local_pipeline);
     countingStream->rewind();
     {
@@ -5169,13 +5166,12 @@ void VkEncoder::vkCmdSetViewport(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_firstViewport;
-    local_firstViewport = firstViewport;
     uint32_t local_viewportCount;
-    local_viewportCount = viewportCount;
     VkViewport* local_pViewports;
+    local_commandBuffer = commandBuffer;
+    local_firstViewport = firstViewport;
+    local_viewportCount = viewportCount;
     local_pViewports = nullptr;
     if (pViewports)
     {
@@ -5185,6 +5181,7 @@ void VkEncoder::vkCmdSetViewport(
             deepcopy_VkViewport(pool, pViewports + i, (VkViewport*)(local_pViewports + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pViewports)
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
@@ -5228,13 +5225,12 @@ void VkEncoder::vkCmdSetScissor(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_firstScissor;
-    local_firstScissor = firstScissor;
     uint32_t local_scissorCount;
-    local_scissorCount = scissorCount;
     VkRect2D* local_pScissors;
+    local_commandBuffer = commandBuffer;
+    local_firstScissor = firstScissor;
+    local_scissorCount = scissorCount;
     local_pScissors = nullptr;
     if (pScissors)
     {
@@ -5244,6 +5240,7 @@ void VkEncoder::vkCmdSetScissor(
             deepcopy_VkRect2D(pool, pScissors + i, (VkRect2D*)(local_pScissors + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pScissors)
     {
         for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
@@ -5285,10 +5282,10 @@ void VkEncoder::vkCmdSetLineWidth(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     float local_lineWidth;
+    local_commandBuffer = commandBuffer;
     local_lineWidth = lineWidth;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5315,14 +5312,14 @@ void VkEncoder::vkCmdSetDepthBias(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     float local_depthBiasConstantFactor;
-    local_depthBiasConstantFactor = depthBiasConstantFactor;
     float local_depthBiasClamp;
-    local_depthBiasClamp = depthBiasClamp;
     float local_depthBiasSlopeFactor;
+    local_commandBuffer = commandBuffer;
+    local_depthBiasConstantFactor = depthBiasConstantFactor;
+    local_depthBiasClamp = depthBiasClamp;
     local_depthBiasSlopeFactor = depthBiasSlopeFactor;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5351,10 +5348,10 @@ void VkEncoder::vkCmdSetBlendConstants(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     float local_blendConstants[4];
+    local_commandBuffer = commandBuffer;
     memcpy(&local_blendConstants, &blendConstants, 4 * sizeof(const float));
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5380,12 +5377,12 @@ void VkEncoder::vkCmdSetDepthBounds(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     float local_minDepthBounds;
-    local_minDepthBounds = minDepthBounds;
     float local_maxDepthBounds;
+    local_commandBuffer = commandBuffer;
+    local_minDepthBounds = minDepthBounds;
     local_maxDepthBounds = maxDepthBounds;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5413,12 +5410,12 @@ void VkEncoder::vkCmdSetStencilCompareMask(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkStencilFaceFlags local_faceMask;
-    local_faceMask = faceMask;
     uint32_t local_compareMask;
+    local_commandBuffer = commandBuffer;
+    local_faceMask = faceMask;
     local_compareMask = compareMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5446,12 +5443,12 @@ void VkEncoder::vkCmdSetStencilWriteMask(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkStencilFaceFlags local_faceMask;
-    local_faceMask = faceMask;
     uint32_t local_writeMask;
+    local_commandBuffer = commandBuffer;
+    local_faceMask = faceMask;
     local_writeMask = writeMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5479,12 +5476,12 @@ void VkEncoder::vkCmdSetStencilReference(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkStencilFaceFlags local_faceMask;
-    local_faceMask = faceMask;
     uint32_t local_reference;
+    local_commandBuffer = commandBuffer;
+    local_faceMask = faceMask;
     local_reference = reference;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5517,34 +5514,34 @@ void VkEncoder::vkCmdBindDescriptorSets(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineBindPoint local_pipelineBindPoint;
-    local_pipelineBindPoint = pipelineBindPoint;
     VkPipelineLayout local_layout;
-    local_layout = layout;
-    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     uint32_t local_firstSet;
-    local_firstSet = firstSet;
     uint32_t local_descriptorSetCount;
-    local_descriptorSetCount = descriptorSetCount;
     VkDescriptorSet* local_pDescriptorSets;
+    uint32_t local_dynamicOffsetCount;
+    uint32_t* local_pDynamicOffsets;
+    local_commandBuffer = commandBuffer;
+    local_pipelineBindPoint = pipelineBindPoint;
+    local_layout = layout;
+    local_firstSet = firstSet;
+    local_descriptorSetCount = descriptorSetCount;
     local_pDescriptorSets = nullptr;
     if (pDescriptorSets)
     {
         local_pDescriptorSets = (VkDescriptorSet*)pool->dupArray(pDescriptorSets, ((descriptorSetCount)) * sizeof(const VkDescriptorSet));
     }
-    if (local_pDescriptorSets)
-    {
-        resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)local_pDescriptorSets, ((descriptorSetCount)));
-    }
-    uint32_t local_dynamicOffsetCount;
     local_dynamicOffsetCount = dynamicOffsetCount;
-    uint32_t* local_pDynamicOffsets;
     local_pDynamicOffsets = nullptr;
     if (pDynamicOffsets)
     {
         local_pDynamicOffsets = (uint32_t*)pool->dupArray(pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(const uint32_t));
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
+    if (local_pDescriptorSets)
+    {
+        resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)local_pDescriptorSets, ((descriptorSetCount)));
     }
     countingStream->rewind();
     {
@@ -5584,15 +5581,15 @@ void VkEncoder::vkCmdBindIndexBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     VkIndexType local_indexType;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
     local_indexType = indexType;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5624,27 +5621,27 @@ void VkEncoder::vkCmdBindVertexBuffers(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_firstBinding;
-    local_firstBinding = firstBinding;
     uint32_t local_bindingCount;
-    local_bindingCount = bindingCount;
     VkBuffer* local_pBuffers;
+    VkDeviceSize* local_pOffsets;
+    local_commandBuffer = commandBuffer;
+    local_firstBinding = firstBinding;
+    local_bindingCount = bindingCount;
     local_pBuffers = nullptr;
     if (pBuffers)
     {
         local_pBuffers = (VkBuffer*)pool->dupArray(pBuffers, ((bindingCount)) * sizeof(const VkBuffer));
     }
-    if (local_pBuffers)
-    {
-        resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)local_pBuffers, ((bindingCount)));
-    }
-    VkDeviceSize* local_pOffsets;
     local_pOffsets = nullptr;
     if (pOffsets)
     {
         local_pOffsets = (VkDeviceSize*)pool->dupArray(pOffsets, ((bindingCount)) * sizeof(const VkDeviceSize));
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pBuffers)
+    {
+        resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)local_pBuffers, ((bindingCount)));
     }
     countingStream->rewind();
     {
@@ -5679,16 +5676,16 @@ void VkEncoder::vkCmdDraw(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_vertexCount;
-    local_vertexCount = vertexCount;
     uint32_t local_instanceCount;
-    local_instanceCount = instanceCount;
     uint32_t local_firstVertex;
-    local_firstVertex = firstVertex;
     uint32_t local_firstInstance;
+    local_commandBuffer = commandBuffer;
+    local_vertexCount = vertexCount;
+    local_instanceCount = instanceCount;
+    local_firstVertex = firstVertex;
     local_firstInstance = firstInstance;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5723,18 +5720,18 @@ void VkEncoder::vkCmdDrawIndexed(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_indexCount;
-    local_indexCount = indexCount;
     uint32_t local_instanceCount;
-    local_instanceCount = instanceCount;
     uint32_t local_firstIndex;
-    local_firstIndex = firstIndex;
     int32_t local_vertexOffset;
-    local_vertexOffset = vertexOffset;
     uint32_t local_firstInstance;
+    local_commandBuffer = commandBuffer;
+    local_indexCount = indexCount;
+    local_instanceCount = instanceCount;
+    local_firstIndex = firstIndex;
+    local_vertexOffset = vertexOffset;
     local_firstInstance = firstInstance;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5770,17 +5767,17 @@ void VkEncoder::vkCmdDrawIndirect(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     uint32_t local_drawCount;
-    local_drawCount = drawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_drawCount = drawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5814,17 +5811,17 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     uint32_t local_drawCount;
-    local_drawCount = drawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_drawCount = drawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5857,14 +5854,14 @@ void VkEncoder::vkCmdDispatch(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_groupCountX;
-    local_groupCountX = groupCountX;
     uint32_t local_groupCountY;
-    local_groupCountY = groupCountY;
     uint32_t local_groupCountZ;
+    local_commandBuffer = commandBuffer;
+    local_groupCountX = groupCountX;
+    local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5894,13 +5891,13 @@ void VkEncoder::vkCmdDispatchIndirect(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
     local_offset = offset;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -5930,17 +5927,14 @@ void VkEncoder::vkCmdCopyBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_srcBuffer;
-    local_srcBuffer = srcBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_srcBuffer);
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkBufferCopy* local_pRegions;
+    local_commandBuffer = commandBuffer;
+    local_srcBuffer = srcBuffer;
+    local_dstBuffer = dstBuffer;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -5950,6 +5944,9 @@ void VkEncoder::vkCmdCopyBuffer(
             deepcopy_VkBufferCopy(pool, pRegions + i, (VkBufferCopy*)(local_pRegions + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_srcBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -5998,21 +5995,18 @@ void VkEncoder::vkCmdCopyImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_srcImage;
-    local_srcImage = srcImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
     VkImageLayout local_srcImageLayout;
-    local_srcImageLayout = srcImageLayout;
     VkImage local_dstImage;
-    local_dstImage = dstImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     VkImageLayout local_dstImageLayout;
-    local_dstImageLayout = dstImageLayout;
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkImageCopy* local_pRegions;
+    local_commandBuffer = commandBuffer;
+    local_srcImage = srcImage;
+    local_srcImageLayout = srcImageLayout;
+    local_dstImage = dstImage;
+    local_dstImageLayout = dstImageLayout;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -6022,6 +6016,9 @@ void VkEncoder::vkCmdCopyImage(
             deepcopy_VkImageCopy(pool, pRegions + i, (VkImageCopy*)(local_pRegions + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -6075,21 +6072,19 @@ void VkEncoder::vkCmdBlitImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_srcImage;
-    local_srcImage = srcImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
     VkImageLayout local_srcImageLayout;
-    local_srcImageLayout = srcImageLayout;
     VkImage local_dstImage;
-    local_dstImage = dstImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     VkImageLayout local_dstImageLayout;
-    local_dstImageLayout = dstImageLayout;
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkImageBlit* local_pRegions;
+    VkFilter local_filter;
+    local_commandBuffer = commandBuffer;
+    local_srcImage = srcImage;
+    local_srcImageLayout = srcImageLayout;
+    local_dstImage = dstImage;
+    local_dstImageLayout = dstImageLayout;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -6099,6 +6094,10 @@ void VkEncoder::vkCmdBlitImage(
             deepcopy_VkImageBlit(pool, pRegions + i, (VkImageBlit*)(local_pRegions + i));
         }
     }
+    local_filter = filter;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -6106,8 +6105,6 @@ void VkEncoder::vkCmdBlitImage(
             handlemap_VkImageBlit(resources->unwrapMapping(), (VkImageBlit*)(local_pRegions + i));
         }
     }
-    VkFilter local_filter;
-    local_filter = filter;
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -6154,19 +6151,16 @@ void VkEncoder::vkCmdCopyBufferToImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_srcBuffer;
-    local_srcBuffer = srcBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_srcBuffer);
     VkImage local_dstImage;
-    local_dstImage = dstImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     VkImageLayout local_dstImageLayout;
-    local_dstImageLayout = dstImageLayout;
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkBufferImageCopy* local_pRegions;
+    local_commandBuffer = commandBuffer;
+    local_srcBuffer = srcBuffer;
+    local_dstImage = dstImage;
+    local_dstImageLayout = dstImageLayout;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -6176,6 +6170,9 @@ void VkEncoder::vkCmdCopyBufferToImage(
             deepcopy_VkBufferImageCopy(pool, pRegions + i, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_srcBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -6225,19 +6222,16 @@ void VkEncoder::vkCmdCopyImageToBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_srcImage;
-    local_srcImage = srcImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
     VkImageLayout local_srcImageLayout;
-    local_srcImageLayout = srcImageLayout;
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkBufferImageCopy* local_pRegions;
+    local_commandBuffer = commandBuffer;
+    local_srcImage = srcImage;
+    local_srcImageLayout = srcImageLayout;
+    local_dstBuffer = dstBuffer;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -6247,6 +6241,9 @@ void VkEncoder::vkCmdCopyImageToBuffer(
             deepcopy_VkBufferImageCopy(pool, pRegions + i, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -6295,21 +6292,21 @@ void VkEncoder::vkCmdUpdateBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     VkDeviceSize local_dstOffset;
-    local_dstOffset = dstOffset;
     VkDeviceSize local_dataSize;
-    local_dataSize = dataSize;
     void* local_pData;
+    local_commandBuffer = commandBuffer;
+    local_dstBuffer = dstBuffer;
+    local_dstOffset = dstOffset;
+    local_dataSize = dataSize;
     local_pData = nullptr;
     if (pData)
     {
         local_pData = (void*)pool->dupArray(pData, ((dataSize)) * sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -6343,17 +6340,17 @@ void VkEncoder::vkCmdFillBuffer(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     VkDeviceSize local_dstOffset;
-    local_dstOffset = dstOffset;
     VkDeviceSize local_size;
-    local_size = size;
     uint32_t local_data;
+    local_commandBuffer = commandBuffer;
+    local_dstBuffer = dstBuffer;
+    local_dstOffset = dstOffset;
+    local_size = size;
     local_data = data;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -6388,27 +6385,21 @@ void VkEncoder::vkCmdClearColorImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     VkImageLayout local_imageLayout;
-    local_imageLayout = imageLayout;
     VkClearColorValue* local_pColor;
+    uint32_t local_rangeCount;
+    VkImageSubresourceRange* local_pRanges;
+    local_commandBuffer = commandBuffer;
+    local_image = image;
+    local_imageLayout = imageLayout;
     local_pColor = nullptr;
     if (pColor)
     {
         local_pColor = (VkClearColorValue*)pool->alloc(sizeof(const VkClearColorValue));
         deepcopy_VkClearColorValue(pool, pColor, (VkClearColorValue*)(local_pColor));
     }
-    if (local_pColor)
-    {
-        handlemap_VkClearColorValue(resources->unwrapMapping(), (VkClearColorValue*)(local_pColor));
-    }
-    uint32_t local_rangeCount;
     local_rangeCount = rangeCount;
-    VkImageSubresourceRange* local_pRanges;
     local_pRanges = nullptr;
     if (pRanges)
     {
@@ -6417,6 +6408,12 @@ void VkEncoder::vkCmdClearColorImage(
         {
             deepcopy_VkImageSubresourceRange(pool, pRanges + i, (VkImageSubresourceRange*)(local_pRanges + i));
         }
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    if (local_pColor)
+    {
+        handlemap_VkClearColorValue(resources->unwrapMapping(), (VkClearColorValue*)(local_pColor));
     }
     if (local_pRanges)
     {
@@ -6467,27 +6464,21 @@ void VkEncoder::vkCmdClearDepthStencilImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     VkImageLayout local_imageLayout;
-    local_imageLayout = imageLayout;
     VkClearDepthStencilValue* local_pDepthStencil;
+    uint32_t local_rangeCount;
+    VkImageSubresourceRange* local_pRanges;
+    local_commandBuffer = commandBuffer;
+    local_image = image;
+    local_imageLayout = imageLayout;
     local_pDepthStencil = nullptr;
     if (pDepthStencil)
     {
         local_pDepthStencil = (VkClearDepthStencilValue*)pool->alloc(sizeof(const VkClearDepthStencilValue));
         deepcopy_VkClearDepthStencilValue(pool, pDepthStencil, (VkClearDepthStencilValue*)(local_pDepthStencil));
     }
-    if (local_pDepthStencil)
-    {
-        handlemap_VkClearDepthStencilValue(resources->unwrapMapping(), (VkClearDepthStencilValue*)(local_pDepthStencil));
-    }
-    uint32_t local_rangeCount;
     local_rangeCount = rangeCount;
-    VkImageSubresourceRange* local_pRanges;
     local_pRanges = nullptr;
     if (pRanges)
     {
@@ -6496,6 +6487,12 @@ void VkEncoder::vkCmdClearDepthStencilImage(
         {
             deepcopy_VkImageSubresourceRange(pool, pRanges + i, (VkImageSubresourceRange*)(local_pRanges + i));
         }
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    if (local_pDepthStencil)
+    {
+        handlemap_VkClearDepthStencilValue(resources->unwrapMapping(), (VkClearDepthStencilValue*)(local_pDepthStencil));
     }
     if (local_pRanges)
     {
@@ -6545,11 +6542,12 @@ void VkEncoder::vkCmdClearAttachments(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_attachmentCount;
-    local_attachmentCount = attachmentCount;
     VkClearAttachment* local_pAttachments;
+    uint32_t local_rectCount;
+    VkClearRect* local_pRects;
+    local_commandBuffer = commandBuffer;
+    local_attachmentCount = attachmentCount;
     local_pAttachments = nullptr;
     if (pAttachments)
     {
@@ -6559,16 +6557,7 @@ void VkEncoder::vkCmdClearAttachments(
             deepcopy_VkClearAttachment(pool, pAttachments + i, (VkClearAttachment*)(local_pAttachments + i));
         }
     }
-    if (local_pAttachments)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
-        {
-            handlemap_VkClearAttachment(resources->unwrapMapping(), (VkClearAttachment*)(local_pAttachments + i));
-        }
-    }
-    uint32_t local_rectCount;
     local_rectCount = rectCount;
-    VkClearRect* local_pRects;
     local_pRects = nullptr;
     if (pRects)
     {
@@ -6576,6 +6565,14 @@ void VkEncoder::vkCmdClearAttachments(
         for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
         {
             deepcopy_VkClearRect(pool, pRects + i, (VkClearRect*)(local_pRects + i));
+        }
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pAttachments)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
+        {
+            handlemap_VkClearAttachment(resources->unwrapMapping(), (VkClearAttachment*)(local_pAttachments + i));
         }
     }
     if (local_pRects)
@@ -6632,21 +6629,18 @@ void VkEncoder::vkCmdResolveImage(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkImage local_srcImage;
-    local_srcImage = srcImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
     VkImageLayout local_srcImageLayout;
-    local_srcImageLayout = srcImageLayout;
     VkImage local_dstImage;
-    local_dstImage = dstImage;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     VkImageLayout local_dstImageLayout;
-    local_dstImageLayout = dstImageLayout;
     uint32_t local_regionCount;
-    local_regionCount = regionCount;
     VkImageResolve* local_pRegions;
+    local_commandBuffer = commandBuffer;
+    local_srcImage = srcImage;
+    local_srcImageLayout = srcImageLayout;
+    local_dstImage = dstImage;
+    local_dstImageLayout = dstImageLayout;
+    local_regionCount = regionCount;
     local_pRegions = nullptr;
     if (pRegions)
     {
@@ -6656,6 +6650,9 @@ void VkEncoder::vkCmdResolveImage(
             deepcopy_VkImageResolve(pool, pRegions + i, (VkImageResolve*)(local_pRegions + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_srcImage);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_dstImage);
     if (local_pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
@@ -6704,13 +6701,13 @@ void VkEncoder::vkCmdSetEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkEvent local_event;
-    local_event = event;
-    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     VkPipelineStageFlags local_stageMask;
+    local_commandBuffer = commandBuffer;
+    local_event = event;
     local_stageMask = stageMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -6738,13 +6735,13 @@ void VkEncoder::vkCmdResetEvent(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkEvent local_event;
-    local_event = event;
-    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     VkPipelineStageFlags local_stageMask;
+    local_commandBuffer = commandBuffer;
+    local_event = event;
     local_stageMask = stageMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)&local_event);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -6780,27 +6777,26 @@ void VkEncoder::vkCmdWaitEvents(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_eventCount;
-    local_eventCount = eventCount;
     VkEvent* local_pEvents;
+    VkPipelineStageFlags local_srcStageMask;
+    VkPipelineStageFlags local_dstStageMask;
+    uint32_t local_memoryBarrierCount;
+    VkMemoryBarrier* local_pMemoryBarriers;
+    uint32_t local_bufferMemoryBarrierCount;
+    VkBufferMemoryBarrier* local_pBufferMemoryBarriers;
+    uint32_t local_imageMemoryBarrierCount;
+    VkImageMemoryBarrier* local_pImageMemoryBarriers;
+    local_commandBuffer = commandBuffer;
+    local_eventCount = eventCount;
     local_pEvents = nullptr;
     if (pEvents)
     {
         local_pEvents = (VkEvent*)pool->dupArray(pEvents, ((eventCount)) * sizeof(const VkEvent));
     }
-    if (local_pEvents)
-    {
-        resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)local_pEvents, ((eventCount)));
-    }
-    VkPipelineStageFlags local_srcStageMask;
     local_srcStageMask = srcStageMask;
-    VkPipelineStageFlags local_dstStageMask;
     local_dstStageMask = dstStageMask;
-    uint32_t local_memoryBarrierCount;
     local_memoryBarrierCount = memoryBarrierCount;
-    VkMemoryBarrier* local_pMemoryBarriers;
     local_pMemoryBarriers = nullptr;
     if (pMemoryBarriers)
     {
@@ -6810,16 +6806,7 @@ void VkEncoder::vkCmdWaitEvents(
             deepcopy_VkMemoryBarrier(pool, pMemoryBarriers + i, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
         }
     }
-    if (local_pMemoryBarriers)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
-        {
-            handlemap_VkMemoryBarrier(resources->unwrapMapping(), (VkMemoryBarrier*)(local_pMemoryBarriers + i));
-        }
-    }
-    uint32_t local_bufferMemoryBarrierCount;
     local_bufferMemoryBarrierCount = bufferMemoryBarrierCount;
-    VkBufferMemoryBarrier* local_pBufferMemoryBarriers;
     local_pBufferMemoryBarriers = nullptr;
     if (pBufferMemoryBarriers)
     {
@@ -6829,16 +6816,7 @@ void VkEncoder::vkCmdWaitEvents(
             deepcopy_VkBufferMemoryBarrier(pool, pBufferMemoryBarriers + i, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
-    if (local_pBufferMemoryBarriers)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
-        {
-            handlemap_VkBufferMemoryBarrier(resources->unwrapMapping(), (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
-        }
-    }
-    uint32_t local_imageMemoryBarrierCount;
     local_imageMemoryBarrierCount = imageMemoryBarrierCount;
-    VkImageMemoryBarrier* local_pImageMemoryBarriers;
     local_pImageMemoryBarriers = nullptr;
     if (pImageMemoryBarriers)
     {
@@ -6846,6 +6824,25 @@ void VkEncoder::vkCmdWaitEvents(
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
             deepcopy_VkImageMemoryBarrier(pool, pImageMemoryBarriers + i, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+        }
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pEvents)
+    {
+        resources->unwrapMapping()->mapHandles_VkEvent((VkEvent*)local_pEvents, ((eventCount)));
+    }
+    if (local_pMemoryBarriers)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+        {
+            handlemap_VkMemoryBarrier(resources->unwrapMapping(), (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+        }
+    }
+    if (local_pBufferMemoryBarriers)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+        {
+            handlemap_VkBufferMemoryBarrier(resources->unwrapMapping(), (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
     if (local_pImageMemoryBarriers)
@@ -6923,17 +6920,20 @@ void VkEncoder::vkCmdPipelineBarrier(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineStageFlags local_srcStageMask;
-    local_srcStageMask = srcStageMask;
     VkPipelineStageFlags local_dstStageMask;
-    local_dstStageMask = dstStageMask;
     VkDependencyFlags local_dependencyFlags;
-    local_dependencyFlags = dependencyFlags;
     uint32_t local_memoryBarrierCount;
-    local_memoryBarrierCount = memoryBarrierCount;
     VkMemoryBarrier* local_pMemoryBarriers;
+    uint32_t local_bufferMemoryBarrierCount;
+    VkBufferMemoryBarrier* local_pBufferMemoryBarriers;
+    uint32_t local_imageMemoryBarrierCount;
+    VkImageMemoryBarrier* local_pImageMemoryBarriers;
+    local_commandBuffer = commandBuffer;
+    local_srcStageMask = srcStageMask;
+    local_dstStageMask = dstStageMask;
+    local_dependencyFlags = dependencyFlags;
+    local_memoryBarrierCount = memoryBarrierCount;
     local_pMemoryBarriers = nullptr;
     if (pMemoryBarriers)
     {
@@ -6943,16 +6943,7 @@ void VkEncoder::vkCmdPipelineBarrier(
             deepcopy_VkMemoryBarrier(pool, pMemoryBarriers + i, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
         }
     }
-    if (local_pMemoryBarriers)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
-        {
-            handlemap_VkMemoryBarrier(resources->unwrapMapping(), (VkMemoryBarrier*)(local_pMemoryBarriers + i));
-        }
-    }
-    uint32_t local_bufferMemoryBarrierCount;
     local_bufferMemoryBarrierCount = bufferMemoryBarrierCount;
-    VkBufferMemoryBarrier* local_pBufferMemoryBarriers;
     local_pBufferMemoryBarriers = nullptr;
     if (pBufferMemoryBarriers)
     {
@@ -6962,16 +6953,7 @@ void VkEncoder::vkCmdPipelineBarrier(
             deepcopy_VkBufferMemoryBarrier(pool, pBufferMemoryBarriers + i, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
-    if (local_pBufferMemoryBarriers)
-    {
-        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
-        {
-            handlemap_VkBufferMemoryBarrier(resources->unwrapMapping(), (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
-        }
-    }
-    uint32_t local_imageMemoryBarrierCount;
     local_imageMemoryBarrierCount = imageMemoryBarrierCount;
-    VkImageMemoryBarrier* local_pImageMemoryBarriers;
     local_pImageMemoryBarriers = nullptr;
     if (pImageMemoryBarriers)
     {
@@ -6979,6 +6961,21 @@ void VkEncoder::vkCmdPipelineBarrier(
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
             deepcopy_VkImageMemoryBarrier(pool, pImageMemoryBarriers + i, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+        }
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pMemoryBarriers)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+        {
+            handlemap_VkMemoryBarrier(resources->unwrapMapping(), (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+        }
+    }
+    if (local_pBufferMemoryBarriers)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+        {
+            handlemap_VkBufferMemoryBarrier(resources->unwrapMapping(), (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
     if (local_pImageMemoryBarriers)
@@ -7048,15 +7045,15 @@ void VkEncoder::vkCmdBeginQuery(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_query;
-    local_query = query;
     VkQueryControlFlags local_flags;
+    local_commandBuffer = commandBuffer;
+    local_queryPool = queryPool;
+    local_query = query;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7086,13 +7083,13 @@ void VkEncoder::vkCmdEndQuery(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_query;
+    local_commandBuffer = commandBuffer;
+    local_queryPool = queryPool;
     local_query = query;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7121,15 +7118,15 @@ void VkEncoder::vkCmdResetQueryPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_firstQuery;
-    local_firstQuery = firstQuery;
     uint32_t local_queryCount;
+    local_commandBuffer = commandBuffer;
+    local_queryPool = queryPool;
+    local_firstQuery = firstQuery;
     local_queryCount = queryCount;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7160,15 +7157,15 @@ void VkEncoder::vkCmdWriteTimestamp(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineStageFlagBits local_pipelineStage;
-    local_pipelineStage = pipelineStage;
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_query;
+    local_commandBuffer = commandBuffer;
+    local_pipelineStage = pipelineStage;
+    local_queryPool = queryPool;
     local_query = query;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7203,24 +7200,24 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkQueryPool local_queryPool;
-    local_queryPool = queryPool;
-    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
     uint32_t local_firstQuery;
-    local_firstQuery = firstQuery;
     uint32_t local_queryCount;
-    local_queryCount = queryCount;
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     VkDeviceSize local_dstOffset;
-    local_dstOffset = dstOffset;
     VkDeviceSize local_stride;
-    local_stride = stride;
     VkQueryResultFlags local_flags;
+    local_commandBuffer = commandBuffer;
+    local_queryPool = queryPool;
+    local_firstQuery = firstQuery;
+    local_queryCount = queryCount;
+    local_dstBuffer = dstBuffer;
+    local_dstOffset = dstOffset;
+    local_stride = stride;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkQueryPool((VkQueryPool*)&local_queryPool);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7261,23 +7258,23 @@ void VkEncoder::vkCmdPushConstants(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineLayout local_layout;
-    local_layout = layout;
-    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     VkShaderStageFlags local_stageFlags;
-    local_stageFlags = stageFlags;
     uint32_t local_offset;
-    local_offset = offset;
     uint32_t local_size;
-    local_size = size;
     void* local_pValues;
+    local_commandBuffer = commandBuffer;
+    local_layout = layout;
+    local_stageFlags = stageFlags;
+    local_offset = offset;
+    local_size = size;
     local_pValues = nullptr;
     if (pValues)
     {
         local_pValues = (void*)pool->dupArray(pValues, ((size)) * sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7311,21 +7308,21 @@ void VkEncoder::vkCmdBeginRenderPass(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkRenderPassBeginInfo* local_pRenderPassBegin;
+    VkSubpassContents local_contents;
+    local_commandBuffer = commandBuffer;
     local_pRenderPassBegin = nullptr;
     if (pRenderPassBegin)
     {
         local_pRenderPassBegin = (VkRenderPassBeginInfo*)pool->alloc(sizeof(const VkRenderPassBeginInfo));
         deepcopy_VkRenderPassBeginInfo(pool, pRenderPassBegin, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
+    local_contents = contents;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pRenderPassBegin)
     {
         handlemap_VkRenderPassBeginInfo(resources->unwrapMapping(), (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
-    VkSubpassContents local_contents;
-    local_contents = contents;
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7352,10 +7349,10 @@ void VkEncoder::vkCmdNextSubpass(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkSubpassContents local_contents;
+    local_commandBuffer = commandBuffer;
     local_contents = contents;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7404,16 +7401,16 @@ void VkEncoder::vkCmdExecuteCommands(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_commandBufferCount;
-    local_commandBufferCount = commandBufferCount;
     VkCommandBuffer* local_pCommandBuffers;
+    local_commandBuffer = commandBuffer;
+    local_commandBufferCount = commandBufferCount;
     local_pCommandBuffers = nullptr;
     if (pCommandBuffers)
     {
         local_pCommandBuffers = (VkCommandBuffer*)pool->dupArray(pCommandBuffers, ((commandBufferCount)) * sizeof(const VkCommandBuffer));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pCommandBuffers)
     {
         resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)local_pCommandBuffers, ((commandBufferCount)));
@@ -7455,11 +7452,10 @@ VkResult VkEncoder::vkBindBufferMemory2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_bindInfoCount;
-    local_bindInfoCount = bindInfoCount;
     VkBindBufferMemoryInfo* local_pBindInfos;
+    local_device = device;
+    local_bindInfoCount = bindInfoCount;
     local_pBindInfos = nullptr;
     if (pBindInfos)
     {
@@ -7469,6 +7465,7 @@ VkResult VkEncoder::vkBindBufferMemory2(
             deepcopy_VkBindBufferMemoryInfo(pool, pBindInfos + i, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pBindInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
@@ -7512,11 +7509,10 @@ VkResult VkEncoder::vkBindImageMemory2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_bindInfoCount;
-    local_bindInfoCount = bindInfoCount;
     VkBindImageMemoryInfo* local_pBindInfos;
+    local_device = device;
+    local_bindInfoCount = bindInfoCount;
     local_pBindInfos = nullptr;
     if (pBindInfos)
     {
@@ -7526,6 +7522,7 @@ VkResult VkEncoder::vkBindImageMemory2(
             deepcopy_VkBindImageMemoryInfo(pool, pBindInfos + i, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pBindInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
@@ -7571,14 +7568,14 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_heapIndex;
-    local_heapIndex = heapIndex;
     uint32_t local_localDeviceIndex;
-    local_localDeviceIndex = localDeviceIndex;
     uint32_t local_remoteDeviceIndex;
+    local_device = device;
+    local_heapIndex = heapIndex;
+    local_localDeviceIndex = localDeviceIndex;
     local_remoteDeviceIndex = remoteDeviceIndex;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -7610,10 +7607,10 @@ void VkEncoder::vkCmdSetDeviceMask(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_deviceMask;
+    local_commandBuffer = commandBuffer;
     local_deviceMask = deviceMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7643,20 +7640,20 @@ void VkEncoder::vkCmdDispatchBase(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_baseGroupX;
-    local_baseGroupX = baseGroupX;
     uint32_t local_baseGroupY;
-    local_baseGroupY = baseGroupY;
     uint32_t local_baseGroupZ;
-    local_baseGroupZ = baseGroupZ;
     uint32_t local_groupCountX;
-    local_groupCountX = groupCountX;
     uint32_t local_groupCountY;
-    local_groupCountY = groupCountY;
     uint32_t local_groupCountZ;
+    local_commandBuffer = commandBuffer;
+    local_baseGroupX = baseGroupX;
+    local_baseGroupY = baseGroupY;
+    local_baseGroupZ = baseGroupZ;
+    local_groupCountX = groupCountX;
+    local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -7769,15 +7766,15 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkImageMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkImageMemoryRequirementsInfo2));
         deepcopy_VkImageMemoryRequirementsInfo2(pool, pInfo, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkImageMemoryRequirementsInfo2(resources->unwrapMapping(), (VkImageMemoryRequirementsInfo2*)(local_pInfo));
@@ -7810,15 +7807,15 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBufferMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkBufferMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkBufferMemoryRequirementsInfo2));
         deepcopy_VkBufferMemoryRequirementsInfo2(pool, pInfo, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkBufferMemoryRequirementsInfo2(resources->unwrapMapping(), (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
@@ -7852,15 +7849,15 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageSparseMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkImageSparseMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkImageSparseMemoryRequirementsInfo2));
         deepcopy_VkImageSparseMemoryRequirementsInfo2(pool, pInfo, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkImageSparseMemoryRequirementsInfo2(resources->unwrapMapping(), (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
@@ -7973,10 +7970,10 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
+    local_physicalDevice = physicalDevice;
     local_format = format;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -8005,15 +8002,15 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceImageFormatInfo2* local_pImageFormatInfo;
+    local_physicalDevice = physicalDevice;
     local_pImageFormatInfo = nullptr;
     if (pImageFormatInfo)
     {
         local_pImageFormatInfo = (VkPhysicalDeviceImageFormatInfo2*)pool->alloc(sizeof(const VkPhysicalDeviceImageFormatInfo2));
         deepcopy_VkPhysicalDeviceImageFormatInfo2(pool, pImageFormatInfo, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pImageFormatInfo)
     {
         handlemap_VkPhysicalDeviceImageFormatInfo2(resources->unwrapMapping(), (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
@@ -8151,15 +8148,15 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceSparseImageFormatInfo2* local_pFormatInfo;
+    local_physicalDevice = physicalDevice;
     local_pFormatInfo = nullptr;
     if (pFormatInfo)
     {
         local_pFormatInfo = (VkPhysicalDeviceSparseImageFormatInfo2*)pool->alloc(sizeof(const VkPhysicalDeviceSparseImageFormatInfo2));
         deepcopy_VkPhysicalDeviceSparseImageFormatInfo2(pool, pFormatInfo, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pFormatInfo)
     {
         handlemap_VkPhysicalDeviceSparseImageFormatInfo2(resources->unwrapMapping(), (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
@@ -8238,13 +8235,13 @@ void VkEncoder::vkTrimCommandPool(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPool local_commandPool;
-    local_commandPool = commandPool;
-    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     VkCommandPoolTrimFlags local_flags;
+    local_device = device;
+    local_commandPool = commandPool;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -8272,15 +8269,15 @@ void VkEncoder::vkGetDeviceQueue2(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDeviceQueueInfo2* local_pQueueInfo;
+    local_device = device;
     local_pQueueInfo = nullptr;
     if (pQueueInfo)
     {
         local_pQueueInfo = (VkDeviceQueueInfo2*)pool->alloc(sizeof(const VkDeviceQueueInfo2));
         deepcopy_VkDeviceQueueInfo2(pool, pQueueInfo, (VkDeviceQueueInfo2*)(local_pQueueInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pQueueInfo)
     {
         handlemap_VkDeviceQueueInfo2(resources->unwrapMapping(), (VkDeviceQueueInfo2*)(local_pQueueInfo));
@@ -8314,25 +8311,25 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSamplerYcbcrConversionCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkSamplerYcbcrConversionCreateInfo*)pool->alloc(sizeof(const VkSamplerYcbcrConversionCreateInfo));
         deepcopy_VkSamplerYcbcrConversionCreateInfo(pool, pCreateInfo, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkSamplerYcbcrConversionCreateInfo(resources->unwrapMapping(), (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkSamplerYcbcrConversionCreateInfo(resources->unwrapMapping(), (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -8384,18 +8381,18 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSamplerYcbcrConversion local_ycbcrConversion;
-    local_ycbcrConversion = ycbcrConversion;
-    resources->unwrapMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&local_ycbcrConversion);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_ycbcrConversion = ycbcrConversion;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&local_ycbcrConversion);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -8438,25 +8435,25 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorUpdateTemplateCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorUpdateTemplateCreateInfo*)pool->alloc(sizeof(const VkDescriptorUpdateTemplateCreateInfo));
         deepcopy_VkDescriptorUpdateTemplateCreateInfo(pool, pCreateInfo, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDescriptorUpdateTemplateCreateInfo(resources->unwrapMapping(), (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDescriptorUpdateTemplateCreateInfo(resources->unwrapMapping(), (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -8508,18 +8505,18 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorUpdateTemplate local_descriptorUpdateTemplate;
-    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -8562,20 +8559,20 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSet local_descriptorSet;
-    local_descriptorSet = descriptorSet;
-    resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)&local_descriptorSet);
     VkDescriptorUpdateTemplate local_descriptorUpdateTemplate;
-    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     void* local_pData;
+    local_device = device;
+    local_descriptorSet = descriptorSet;
+    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
     local_pData = nullptr;
     if (pData)
     {
         local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)&local_descriptorSet);
+    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -8613,15 +8610,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalBufferInfo* local_pExternalBufferInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalBufferInfo = nullptr;
     if (pExternalBufferInfo)
     {
         local_pExternalBufferInfo = (VkPhysicalDeviceExternalBufferInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalBufferInfo));
         deepcopy_VkPhysicalDeviceExternalBufferInfo(pool, pExternalBufferInfo, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalBufferInfo)
     {
         handlemap_VkPhysicalDeviceExternalBufferInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
@@ -8654,15 +8651,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalFenceInfo* local_pExternalFenceInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalFenceInfo = nullptr;
     if (pExternalFenceInfo)
     {
         local_pExternalFenceInfo = (VkPhysicalDeviceExternalFenceInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalFenceInfo));
         deepcopy_VkPhysicalDeviceExternalFenceInfo(pool, pExternalFenceInfo, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalFenceInfo)
     {
         handlemap_VkPhysicalDeviceExternalFenceInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
@@ -8695,15 +8692,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalSemaphoreInfo* local_pExternalSemaphoreInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalSemaphoreInfo = nullptr;
     if (pExternalSemaphoreInfo)
     {
         local_pExternalSemaphoreInfo = (VkPhysicalDeviceExternalSemaphoreInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalSemaphoreInfo));
         deepcopy_VkPhysicalDeviceExternalSemaphoreInfo(pool, pExternalSemaphoreInfo, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalSemaphoreInfo)
     {
         handlemap_VkPhysicalDeviceExternalSemaphoreInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
@@ -8736,15 +8733,15 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSetLayoutCreateInfo* local_pCreateInfo;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorSetLayoutCreateInfo*)pool->alloc(sizeof(const VkDescriptorSetLayoutCreateInfo));
         deepcopy_VkDescriptorSetLayoutCreateInfo(pool, pCreateInfo, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pCreateInfo)
     {
         handlemap_VkDescriptorSetLayoutCreateInfo(resources->unwrapMapping(), (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
@@ -8779,18 +8776,18 @@ void VkEncoder::vkDestroySurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkSurfaceKHR local_surface;
-    local_surface = surface;
-    resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
+    local_surface = surface;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -8833,12 +8830,12 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
-    local_queueFamilyIndex = queueFamilyIndex;
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
+    local_queueFamilyIndex = queueFamilyIndex;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -8873,10 +8870,10 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -8910,10 +8907,10 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -8993,10 +8990,10 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -9069,25 +9066,25 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkSwapchainCreateInfoKHR*)pool->alloc(sizeof(const VkSwapchainCreateInfoKHR));
         deepcopy_VkSwapchainCreateInfoKHR(pool, pCreateInfo, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkSwapchainCreateInfoKHR(resources->unwrapMapping(), (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkSwapchainCreateInfoKHR(resources->unwrapMapping(), (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -9139,18 +9136,18 @@ void VkEncoder::vkDestroySwapchainKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
-    local_swapchain = swapchain;
-    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_swapchain = swapchain;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -9193,10 +9190,10 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
+    local_device = device;
     local_swapchain = swapchain;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     countingStream->rewind();
     {
@@ -9269,18 +9266,18 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
-    local_swapchain = swapchain;
-    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     uint64_t local_timeout;
-    local_timeout = timeout;
     VkSemaphore local_semaphore;
-    local_semaphore = semaphore;
-    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     VkFence local_fence;
+    local_device = device;
+    local_swapchain = swapchain;
+    local_timeout = timeout;
+    local_semaphore = semaphore;
     local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
+    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     countingStream->rewind();
     {
@@ -9318,15 +9315,15 @@ VkResult VkEncoder::vkQueuePresentKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     VkPresentInfoKHR* local_pPresentInfo;
+    local_queue = queue;
     local_pPresentInfo = nullptr;
     if (pPresentInfo)
     {
         local_pPresentInfo = (VkPresentInfoKHR*)pool->alloc(sizeof(const VkPresentInfoKHR));
         deepcopy_VkPresentInfoKHR(pool, pPresentInfo, (VkPresentInfoKHR*)(local_pPresentInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pPresentInfo)
     {
         handlemap_VkPresentInfoKHR(resources->unwrapMapping(), (VkPresentInfoKHR*)(local_pPresentInfo));
@@ -9389,10 +9386,10 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSurfaceKHR local_surface;
+    local_device = device;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -9443,10 +9440,10 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -9525,15 +9522,15 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkAcquireNextImageInfoKHR* local_pAcquireInfo;
+    local_device = device;
     local_pAcquireInfo = nullptr;
     if (pAcquireInfo)
     {
         local_pAcquireInfo = (VkAcquireNextImageInfoKHR*)pool->alloc(sizeof(const VkAcquireNextImageInfoKHR));
         deepcopy_VkAcquireNextImageInfoKHR(pool, pAcquireInfo, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pAcquireInfo)
     {
         handlemap_VkAcquireNextImageInfoKHR(resources->unwrapMapping(), (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
@@ -9726,10 +9723,10 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_planeIndex;
+    local_physicalDevice = physicalDevice;
     local_planeIndex = planeIndex;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -9799,10 +9796,10 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayKHR local_display;
+    local_physicalDevice = physicalDevice;
     local_display = display;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     countingStream->rewind();
     {
@@ -9883,28 +9880,28 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayKHR local_display;
-    local_display = display;
-    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     VkDisplayModeCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_physicalDevice = physicalDevice;
+    local_display = display;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDisplayModeCreateInfoKHR*)pool->alloc(sizeof(const VkDisplayModeCreateInfoKHR));
         deepcopy_VkDisplayModeCreateInfoKHR(pool, pCreateInfo, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDisplayModeCreateInfoKHR(resources->unwrapMapping(), (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
+    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDisplayModeCreateInfoKHR(resources->unwrapMapping(), (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -9959,13 +9956,13 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayModeKHR local_mode;
-    local_mode = mode;
-    resources->unwrapMapping()->mapHandles_VkDisplayModeKHR((VkDisplayModeKHR*)&local_mode);
     uint32_t local_planeIndex;
+    local_physicalDevice = physicalDevice;
+    local_mode = mode;
     local_planeIndex = planeIndex;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
+    resources->unwrapMapping()->mapHandles_VkDisplayModeKHR((VkDisplayModeKHR*)&local_mode);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10000,25 +9997,25 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDisplaySurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDisplaySurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkDisplaySurfaceCreateInfoKHR));
         deepcopy_VkDisplaySurfaceCreateInfoKHR(pool, pCreateInfo, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDisplaySurfaceCreateInfoKHR(resources->unwrapMapping(), (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDisplaySurfaceCreateInfoKHR(resources->unwrapMapping(), (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10070,11 +10067,11 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_swapchainCount;
-    local_swapchainCount = swapchainCount;
     VkSwapchainCreateInfoKHR* local_pCreateInfos;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_swapchainCount = swapchainCount;
     local_pCreateInfos = nullptr;
     if (pCreateInfos)
     {
@@ -10084,19 +10081,19 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
             deepcopy_VkSwapchainCreateInfoKHR(pool, pCreateInfos + i, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i));
         }
     }
+    local_pAllocator = nullptr;
+    if (pAllocator)
+    {
+        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
+        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pCreateInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
         {
             handlemap_VkSwapchainCreateInfoKHR(resources->unwrapMapping(), (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i));
         }
-    }
-    VkAllocationCallbacks* local_pAllocator;
-    local_pAllocator = nullptr;
-    if (pAllocator)
-    {
-        local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
-        deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
     if (local_pAllocator)
     {
@@ -10155,25 +10152,25 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkXlibSurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkXlibSurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkXlibSurfaceCreateInfoKHR));
         deepcopy_VkXlibSurfaceCreateInfoKHR(pool, pCreateInfo, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkXlibSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkXlibSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10222,12 +10219,12 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
-    local_queueFamilyIndex = queueFamilyIndex;
     VisualID local_visualID;
+    local_physicalDevice = physicalDevice;
+    local_queueFamilyIndex = queueFamilyIndex;
     local_visualID = visualID;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10264,25 +10261,25 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkXcbSurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkXcbSurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkXcbSurfaceCreateInfoKHR));
         deepcopy_VkXcbSurfaceCreateInfoKHR(pool, pCreateInfo, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkXcbSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkXcbSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10331,12 +10328,12 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
-    local_queueFamilyIndex = queueFamilyIndex;
     xcb_visualid_t local_visual_id;
+    local_physicalDevice = physicalDevice;
+    local_queueFamilyIndex = queueFamilyIndex;
     local_visual_id = visual_id;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10373,25 +10370,25 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkWaylandSurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkWaylandSurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkWaylandSurfaceCreateInfoKHR));
         deepcopy_VkWaylandSurfaceCreateInfoKHR(pool, pCreateInfo, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkWaylandSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkWaylandSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10439,10 +10436,10 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
+    local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10477,25 +10474,25 @@ VkResult VkEncoder::vkCreateMirSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkMirSurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkMirSurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkMirSurfaceCreateInfoKHR));
         deepcopy_VkMirSurfaceCreateInfoKHR(pool, pCreateInfo, (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkMirSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkMirSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10543,10 +10540,10 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
+    local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10581,25 +10578,25 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkAndroidSurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkAndroidSurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkAndroidSurfaceCreateInfoKHR));
         deepcopy_VkAndroidSurfaceCreateInfoKHR(pool, pCreateInfo, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkAndroidSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkAndroidSurfaceCreateInfoKHR(resources->unwrapMapping(), (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10650,25 +10647,25 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkWin32SurfaceCreateInfoKHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkWin32SurfaceCreateInfoKHR*)pool->alloc(sizeof(const VkWin32SurfaceCreateInfoKHR));
         deepcopy_VkWin32SurfaceCreateInfoKHR(pool, pCreateInfo, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkWin32SurfaceCreateInfoKHR(resources->unwrapMapping(), (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkWin32SurfaceCreateInfoKHR(resources->unwrapMapping(), (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -10715,10 +10712,10 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     uint32_t local_queueFamilyIndex;
+    local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10807,10 +10804,10 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
+    local_physicalDevice = physicalDevice;
     local_format = format;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -10839,15 +10836,15 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceImageFormatInfo2* local_pImageFormatInfo;
+    local_physicalDevice = physicalDevice;
     local_pImageFormatInfo = nullptr;
     if (pImageFormatInfo)
     {
         local_pImageFormatInfo = (VkPhysicalDeviceImageFormatInfo2*)pool->alloc(sizeof(const VkPhysicalDeviceImageFormatInfo2));
         deepcopy_VkPhysicalDeviceImageFormatInfo2(pool, pImageFormatInfo, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pImageFormatInfo)
     {
         handlemap_VkPhysicalDeviceImageFormatInfo2(resources->unwrapMapping(), (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
@@ -10985,15 +10982,15 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceSparseImageFormatInfo2* local_pFormatInfo;
+    local_physicalDevice = physicalDevice;
     local_pFormatInfo = nullptr;
     if (pFormatInfo)
     {
         local_pFormatInfo = (VkPhysicalDeviceSparseImageFormatInfo2*)pool->alloc(sizeof(const VkPhysicalDeviceSparseImageFormatInfo2));
         deepcopy_VkPhysicalDeviceSparseImageFormatInfo2(pool, pFormatInfo, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pFormatInfo)
     {
         handlemap_VkPhysicalDeviceSparseImageFormatInfo2(resources->unwrapMapping(), (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
@@ -11076,14 +11073,14 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_heapIndex;
-    local_heapIndex = heapIndex;
     uint32_t local_localDeviceIndex;
-    local_localDeviceIndex = localDeviceIndex;
     uint32_t local_remoteDeviceIndex;
+    local_device = device;
+    local_heapIndex = heapIndex;
+    local_localDeviceIndex = localDeviceIndex;
     local_remoteDeviceIndex = remoteDeviceIndex;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -11115,10 +11112,10 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_deviceMask;
+    local_commandBuffer = commandBuffer;
     local_deviceMask = deviceMask;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -11148,20 +11145,20 @@ void VkEncoder::vkCmdDispatchBaseKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_baseGroupX;
-    local_baseGroupX = baseGroupX;
     uint32_t local_baseGroupY;
-    local_baseGroupY = baseGroupY;
     uint32_t local_baseGroupZ;
-    local_baseGroupZ = baseGroupZ;
     uint32_t local_groupCountX;
-    local_groupCountX = groupCountX;
     uint32_t local_groupCountY;
-    local_groupCountY = groupCountY;
     uint32_t local_groupCountZ;
+    local_commandBuffer = commandBuffer;
+    local_baseGroupX = baseGroupX;
+    local_baseGroupY = baseGroupY;
+    local_baseGroupZ = baseGroupZ;
+    local_groupCountX = groupCountX;
+    local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -11201,13 +11198,13 @@ void VkEncoder::vkTrimCommandPoolKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkCommandPool local_commandPool;
-    local_commandPool = commandPool;
-    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     VkCommandPoolTrimFlags local_flags;
+    local_device = device;
+    local_commandPool = commandPool;
     local_flags = flags;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkCommandPool((VkCommandPool*)&local_commandPool);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -11316,15 +11313,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalBufferInfo* local_pExternalBufferInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalBufferInfo = nullptr;
     if (pExternalBufferInfo)
     {
         local_pExternalBufferInfo = (VkPhysicalDeviceExternalBufferInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalBufferInfo));
         deepcopy_VkPhysicalDeviceExternalBufferInfo(pool, pExternalBufferInfo, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalBufferInfo)
     {
         handlemap_VkPhysicalDeviceExternalBufferInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
@@ -11361,15 +11358,15 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkMemoryGetWin32HandleInfoKHR* local_pGetWin32HandleInfo;
+    local_device = device;
     local_pGetWin32HandleInfo = nullptr;
     if (pGetWin32HandleInfo)
     {
         local_pGetWin32HandleInfo = (VkMemoryGetWin32HandleInfoKHR*)pool->alloc(sizeof(const VkMemoryGetWin32HandleInfoKHR));
         deepcopy_VkMemoryGetWin32HandleInfoKHR(pool, pGetWin32HandleInfo, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetWin32HandleInfo)
     {
         handlemap_VkMemoryGetWin32HandleInfoKHR(resources->unwrapMapping(), (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
@@ -11406,12 +11403,12 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkExternalMemoryHandleTypeFlagBits local_handleType;
-    local_handleType = handleType;
     HANDLE local_handle;
+    local_device = device;
+    local_handleType = handleType;
     local_handle = handle;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -11447,15 +11444,15 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkMemoryGetFdInfoKHR* local_pGetFdInfo;
+    local_device = device;
     local_pGetFdInfo = nullptr;
     if (pGetFdInfo)
     {
         local_pGetFdInfo = (VkMemoryGetFdInfoKHR*)pool->alloc(sizeof(const VkMemoryGetFdInfoKHR));
         deepcopy_VkMemoryGetFdInfoKHR(pool, pGetFdInfo, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetFdInfo)
     {
         handlemap_VkMemoryGetFdInfoKHR(resources->unwrapMapping(), (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
@@ -11492,12 +11489,12 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkExternalMemoryHandleTypeFlagBits local_handleType;
-    local_handleType = handleType;
     int local_fd;
+    local_device = device;
+    local_handleType = handleType;
     local_fd = fd;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -11535,15 +11532,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalSemaphoreInfo* local_pExternalSemaphoreInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalSemaphoreInfo = nullptr;
     if (pExternalSemaphoreInfo)
     {
         local_pExternalSemaphoreInfo = (VkPhysicalDeviceExternalSemaphoreInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalSemaphoreInfo));
         deepcopy_VkPhysicalDeviceExternalSemaphoreInfo(pool, pExternalSemaphoreInfo, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalSemaphoreInfo)
     {
         handlemap_VkPhysicalDeviceExternalSemaphoreInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
@@ -11579,15 +11576,15 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImportSemaphoreWin32HandleInfoKHR* local_pImportSemaphoreWin32HandleInfo;
+    local_device = device;
     local_pImportSemaphoreWin32HandleInfo = nullptr;
     if (pImportSemaphoreWin32HandleInfo)
     {
         local_pImportSemaphoreWin32HandleInfo = (VkImportSemaphoreWin32HandleInfoKHR*)pool->alloc(sizeof(const VkImportSemaphoreWin32HandleInfoKHR));
         deepcopy_VkImportSemaphoreWin32HandleInfoKHR(pool, pImportSemaphoreWin32HandleInfo, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pImportSemaphoreWin32HandleInfo)
     {
         handlemap_VkImportSemaphoreWin32HandleInfoKHR(resources->unwrapMapping(), (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
@@ -11620,15 +11617,15 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSemaphoreGetWin32HandleInfoKHR* local_pGetWin32HandleInfo;
+    local_device = device;
     local_pGetWin32HandleInfo = nullptr;
     if (pGetWin32HandleInfo)
     {
         local_pGetWin32HandleInfo = (VkSemaphoreGetWin32HandleInfoKHR*)pool->alloc(sizeof(const VkSemaphoreGetWin32HandleInfoKHR));
         deepcopy_VkSemaphoreGetWin32HandleInfoKHR(pool, pGetWin32HandleInfo, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetWin32HandleInfo)
     {
         handlemap_VkSemaphoreGetWin32HandleInfoKHR(resources->unwrapMapping(), (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
@@ -11665,15 +11662,15 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImportSemaphoreFdInfoKHR* local_pImportSemaphoreFdInfo;
+    local_device = device;
     local_pImportSemaphoreFdInfo = nullptr;
     if (pImportSemaphoreFdInfo)
     {
         local_pImportSemaphoreFdInfo = (VkImportSemaphoreFdInfoKHR*)pool->alloc(sizeof(const VkImportSemaphoreFdInfoKHR));
         deepcopy_VkImportSemaphoreFdInfoKHR(pool, pImportSemaphoreFdInfo, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pImportSemaphoreFdInfo)
     {
         handlemap_VkImportSemaphoreFdInfoKHR(resources->unwrapMapping(), (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
@@ -11706,15 +11703,15 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSemaphoreGetFdInfoKHR* local_pGetFdInfo;
+    local_device = device;
     local_pGetFdInfo = nullptr;
     if (pGetFdInfo)
     {
         local_pGetFdInfo = (VkSemaphoreGetFdInfoKHR*)pool->alloc(sizeof(const VkSemaphoreGetFdInfoKHR));
         deepcopy_VkSemaphoreGetFdInfoKHR(pool, pGetFdInfo, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetFdInfo)
     {
         handlemap_VkSemaphoreGetFdInfoKHR(resources->unwrapMapping(), (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
@@ -11755,18 +11752,16 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineBindPoint local_pipelineBindPoint;
-    local_pipelineBindPoint = pipelineBindPoint;
     VkPipelineLayout local_layout;
-    local_layout = layout;
-    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     uint32_t local_set;
-    local_set = set;
     uint32_t local_descriptorWriteCount;
-    local_descriptorWriteCount = descriptorWriteCount;
     VkWriteDescriptorSet* local_pDescriptorWrites;
+    local_commandBuffer = commandBuffer;
+    local_pipelineBindPoint = pipelineBindPoint;
+    local_layout = layout;
+    local_set = set;
+    local_descriptorWriteCount = descriptorWriteCount;
     local_pDescriptorWrites = nullptr;
     if (pDescriptorWrites)
     {
@@ -11776,6 +11771,8 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
             deepcopy_VkWriteDescriptorSet(pool, pDescriptorWrites + i, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     if (local_pDescriptorWrites)
     {
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
@@ -11824,22 +11821,22 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkDescriptorUpdateTemplate local_descriptorUpdateTemplate;
-    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     VkPipelineLayout local_layout;
-    local_layout = layout;
-    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     uint32_t local_set;
-    local_set = set;
     void* local_pData;
+    local_commandBuffer = commandBuffer;
+    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
+    local_layout = layout;
+    local_set = set;
     local_pData = nullptr;
     if (pData)
     {
         local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
+    resources->unwrapMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&local_layout);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -11886,25 +11883,25 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorUpdateTemplateCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorUpdateTemplateCreateInfo*)pool->alloc(sizeof(const VkDescriptorUpdateTemplateCreateInfo));
         deepcopy_VkDescriptorUpdateTemplateCreateInfo(pool, pCreateInfo, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDescriptorUpdateTemplateCreateInfo(resources->unwrapMapping(), (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDescriptorUpdateTemplateCreateInfo(resources->unwrapMapping(), (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -11952,18 +11949,18 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorUpdateTemplate local_descriptorUpdateTemplate;
-    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -12005,20 +12002,20 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSet local_descriptorSet;
-    local_descriptorSet = descriptorSet;
-    resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)&local_descriptorSet);
     VkDescriptorUpdateTemplate local_descriptorUpdateTemplate;
-    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     void* local_pData;
+    local_device = device;
+    local_descriptorSet = descriptorSet;
+    local_descriptorUpdateTemplate = descriptorUpdateTemplate;
     local_pData = nullptr;
     if (pData)
     {
         local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDescriptorSet((VkDescriptorSet*)&local_descriptorSet);
+    resources->unwrapMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&local_descriptorUpdateTemplate);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -12059,25 +12056,25 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkRenderPassCreateInfo2KHR* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkRenderPassCreateInfo2KHR*)pool->alloc(sizeof(const VkRenderPassCreateInfo2KHR));
         deepcopy_VkRenderPassCreateInfo2KHR(pool, pCreateInfo, (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkRenderPassCreateInfo2KHR(resources->unwrapMapping(), (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkRenderPassCreateInfo2KHR(resources->unwrapMapping(), (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -12125,25 +12122,25 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkRenderPassBeginInfo* local_pRenderPassBegin;
+    VkSubpassBeginInfoKHR* local_pSubpassBeginInfo;
+    local_commandBuffer = commandBuffer;
     local_pRenderPassBegin = nullptr;
     if (pRenderPassBegin)
     {
         local_pRenderPassBegin = (VkRenderPassBeginInfo*)pool->alloc(sizeof(const VkRenderPassBeginInfo));
         deepcopy_VkRenderPassBeginInfo(pool, pRenderPassBegin, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
-    if (local_pRenderPassBegin)
-    {
-        handlemap_VkRenderPassBeginInfo(resources->unwrapMapping(), (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
-    }
-    VkSubpassBeginInfoKHR* local_pSubpassBeginInfo;
     local_pSubpassBeginInfo = nullptr;
     if (pSubpassBeginInfo)
     {
         local_pSubpassBeginInfo = (VkSubpassBeginInfoKHR*)pool->alloc(sizeof(const VkSubpassBeginInfoKHR));
         deepcopy_VkSubpassBeginInfoKHR(pool, pSubpassBeginInfo, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pRenderPassBegin)
+    {
+        handlemap_VkRenderPassBeginInfo(resources->unwrapMapping(), (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
     if (local_pSubpassBeginInfo)
     {
@@ -12176,25 +12173,25 @@ void VkEncoder::vkCmdNextSubpass2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkSubpassBeginInfoKHR* local_pSubpassBeginInfo;
+    VkSubpassEndInfoKHR* local_pSubpassEndInfo;
+    local_commandBuffer = commandBuffer;
     local_pSubpassBeginInfo = nullptr;
     if (pSubpassBeginInfo)
     {
         local_pSubpassBeginInfo = (VkSubpassBeginInfoKHR*)pool->alloc(sizeof(const VkSubpassBeginInfoKHR));
         deepcopy_VkSubpassBeginInfoKHR(pool, pSubpassBeginInfo, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
     }
-    if (local_pSubpassBeginInfo)
-    {
-        handlemap_VkSubpassBeginInfoKHR(resources->unwrapMapping(), (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
-    }
-    VkSubpassEndInfoKHR* local_pSubpassEndInfo;
     local_pSubpassEndInfo = nullptr;
     if (pSubpassEndInfo)
     {
         local_pSubpassEndInfo = (VkSubpassEndInfoKHR*)pool->alloc(sizeof(const VkSubpassEndInfoKHR));
         deepcopy_VkSubpassEndInfoKHR(pool, pSubpassEndInfo, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
+    }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    if (local_pSubpassBeginInfo)
+    {
+        handlemap_VkSubpassBeginInfoKHR(resources->unwrapMapping(), (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
     }
     if (local_pSubpassEndInfo)
     {
@@ -12226,15 +12223,15 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkSubpassEndInfoKHR* local_pSubpassEndInfo;
+    local_commandBuffer = commandBuffer;
     local_pSubpassEndInfo = nullptr;
     if (pSubpassEndInfo)
     {
         local_pSubpassEndInfo = (VkSubpassEndInfoKHR*)pool->alloc(sizeof(const VkSubpassEndInfoKHR));
         deepcopy_VkSubpassEndInfoKHR(pool, pSubpassEndInfo, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pSubpassEndInfo)
     {
         handlemap_VkSubpassEndInfoKHR(resources->unwrapMapping(), (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
@@ -12265,10 +12262,10 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
+    local_device = device;
     local_swapchain = swapchain;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     countingStream->rewind();
     {
@@ -12300,15 +12297,15 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceExternalFenceInfo* local_pExternalFenceInfo;
+    local_physicalDevice = physicalDevice;
     local_pExternalFenceInfo = nullptr;
     if (pExternalFenceInfo)
     {
         local_pExternalFenceInfo = (VkPhysicalDeviceExternalFenceInfo*)pool->alloc(sizeof(const VkPhysicalDeviceExternalFenceInfo));
         deepcopy_VkPhysicalDeviceExternalFenceInfo(pool, pExternalFenceInfo, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pExternalFenceInfo)
     {
         handlemap_VkPhysicalDeviceExternalFenceInfo(resources->unwrapMapping(), (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
@@ -12344,15 +12341,15 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImportFenceWin32HandleInfoKHR* local_pImportFenceWin32HandleInfo;
+    local_device = device;
     local_pImportFenceWin32HandleInfo = nullptr;
     if (pImportFenceWin32HandleInfo)
     {
         local_pImportFenceWin32HandleInfo = (VkImportFenceWin32HandleInfoKHR*)pool->alloc(sizeof(const VkImportFenceWin32HandleInfoKHR));
         deepcopy_VkImportFenceWin32HandleInfoKHR(pool, pImportFenceWin32HandleInfo, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pImportFenceWin32HandleInfo)
     {
         handlemap_VkImportFenceWin32HandleInfoKHR(resources->unwrapMapping(), (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
@@ -12385,15 +12382,15 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFenceGetWin32HandleInfoKHR* local_pGetWin32HandleInfo;
+    local_device = device;
     local_pGetWin32HandleInfo = nullptr;
     if (pGetWin32HandleInfo)
     {
         local_pGetWin32HandleInfo = (VkFenceGetWin32HandleInfoKHR*)pool->alloc(sizeof(const VkFenceGetWin32HandleInfoKHR));
         deepcopy_VkFenceGetWin32HandleInfoKHR(pool, pGetWin32HandleInfo, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetWin32HandleInfo)
     {
         handlemap_VkFenceGetWin32HandleInfoKHR(resources->unwrapMapping(), (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
@@ -12430,15 +12427,15 @@ VkResult VkEncoder::vkImportFenceFdKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImportFenceFdInfoKHR* local_pImportFenceFdInfo;
+    local_device = device;
     local_pImportFenceFdInfo = nullptr;
     if (pImportFenceFdInfo)
     {
         local_pImportFenceFdInfo = (VkImportFenceFdInfoKHR*)pool->alloc(sizeof(const VkImportFenceFdInfoKHR));
         deepcopy_VkImportFenceFdInfoKHR(pool, pImportFenceFdInfo, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pImportFenceFdInfo)
     {
         handlemap_VkImportFenceFdInfoKHR(resources->unwrapMapping(), (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
@@ -12471,15 +12468,15 @@ VkResult VkEncoder::vkGetFenceFdKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFenceGetFdInfoKHR* local_pGetFdInfo;
+    local_device = device;
     local_pGetFdInfo = nullptr;
     if (pGetFdInfo)
     {
         local_pGetFdInfo = (VkFenceGetFdInfoKHR*)pool->alloc(sizeof(const VkFenceGetFdInfoKHR));
         deepcopy_VkFenceGetFdInfoKHR(pool, pGetFdInfo, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pGetFdInfo)
     {
         handlemap_VkFenceGetFdInfoKHR(resources->unwrapMapping(), (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
@@ -12519,15 +12516,15 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceSurfaceInfo2KHR* local_pSurfaceInfo;
+    local_physicalDevice = physicalDevice;
     local_pSurfaceInfo = nullptr;
     if (pSurfaceInfo)
     {
         local_pSurfaceInfo = (VkPhysicalDeviceSurfaceInfo2KHR*)pool->alloc(sizeof(const VkPhysicalDeviceSurfaceInfo2KHR));
         deepcopy_VkPhysicalDeviceSurfaceInfo2KHR(pool, pSurfaceInfo, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pSurfaceInfo)
     {
         handlemap_VkPhysicalDeviceSurfaceInfo2KHR(resources->unwrapMapping(), (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
@@ -12564,15 +12561,15 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkPhysicalDeviceSurfaceInfo2KHR* local_pSurfaceInfo;
+    local_physicalDevice = physicalDevice;
     local_pSurfaceInfo = nullptr;
     if (pSurfaceInfo)
     {
         local_pSurfaceInfo = (VkPhysicalDeviceSurfaceInfo2KHR*)pool->alloc(sizeof(const VkPhysicalDeviceSurfaceInfo2KHR));
         deepcopy_VkPhysicalDeviceSurfaceInfo2KHR(pool, pSurfaceInfo, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pSurfaceInfo)
     {
         handlemap_VkPhysicalDeviceSurfaceInfo2KHR(resources->unwrapMapping(), (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
@@ -12813,10 +12810,10 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayKHR local_display;
+    local_physicalDevice = physicalDevice;
     local_display = display;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     countingStream->rewind();
     {
@@ -12895,15 +12892,15 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayPlaneInfo2KHR* local_pDisplayPlaneInfo;
+    local_physicalDevice = physicalDevice;
     local_pDisplayPlaneInfo = nullptr;
     if (pDisplayPlaneInfo)
     {
         local_pDisplayPlaneInfo = (VkDisplayPlaneInfo2KHR*)pool->alloc(sizeof(const VkDisplayPlaneInfo2KHR));
         deepcopy_VkDisplayPlaneInfo2KHR(pool, pDisplayPlaneInfo, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     if (local_pDisplayPlaneInfo)
     {
         handlemap_VkDisplayPlaneInfo2KHR(resources->unwrapMapping(), (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
@@ -12947,15 +12944,15 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkImageMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkImageMemoryRequirementsInfo2));
         deepcopy_VkImageMemoryRequirementsInfo2(pool, pInfo, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkImageMemoryRequirementsInfo2(resources->unwrapMapping(), (VkImageMemoryRequirementsInfo2*)(local_pInfo));
@@ -12988,15 +12985,15 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkBufferMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkBufferMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkBufferMemoryRequirementsInfo2));
         deepcopy_VkBufferMemoryRequirementsInfo2(pool, pInfo, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkBufferMemoryRequirementsInfo2(resources->unwrapMapping(), (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
@@ -13030,15 +13027,15 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImageSparseMemoryRequirementsInfo2* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkImageSparseMemoryRequirementsInfo2*)pool->alloc(sizeof(const VkImageSparseMemoryRequirementsInfo2));
         deepcopy_VkImageSparseMemoryRequirementsInfo2(pool, pInfo, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkImageSparseMemoryRequirementsInfo2(resources->unwrapMapping(), (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
@@ -13122,25 +13119,25 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSamplerYcbcrConversionCreateInfo* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkSamplerYcbcrConversionCreateInfo*)pool->alloc(sizeof(const VkSamplerYcbcrConversionCreateInfo));
         deepcopy_VkSamplerYcbcrConversionCreateInfo(pool, pCreateInfo, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkSamplerYcbcrConversionCreateInfo(resources->unwrapMapping(), (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkSamplerYcbcrConversionCreateInfo(resources->unwrapMapping(), (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -13188,18 +13185,18 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSamplerYcbcrConversion local_ycbcrConversion;
-    local_ycbcrConversion = ycbcrConversion;
-    resources->unwrapMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&local_ycbcrConversion);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_ycbcrConversion = ycbcrConversion;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&local_ycbcrConversion);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -13242,11 +13239,10 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_bindInfoCount;
-    local_bindInfoCount = bindInfoCount;
     VkBindBufferMemoryInfo* local_pBindInfos;
+    local_device = device;
+    local_bindInfoCount = bindInfoCount;
     local_pBindInfos = nullptr;
     if (pBindInfos)
     {
@@ -13256,6 +13252,7 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
             deepcopy_VkBindBufferMemoryInfo(pool, pBindInfos + i, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pBindInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
@@ -13299,11 +13296,10 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_bindInfoCount;
-    local_bindInfoCount = bindInfoCount;
     VkBindImageMemoryInfo* local_pBindInfos;
+    local_device = device;
+    local_bindInfoCount = bindInfoCount;
     local_pBindInfos = nullptr;
     if (pBindInfos)
     {
@@ -13313,6 +13309,7 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
             deepcopy_VkBindImageMemoryInfo(pool, pBindInfos + i, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pBindInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
@@ -13358,15 +13355,15 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDescriptorSetLayoutCreateInfo* local_pCreateInfo;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDescriptorSetLayoutCreateInfo*)pool->alloc(sizeof(const VkDescriptorSetLayoutCreateInfo));
         deepcopy_VkDescriptorSetLayoutCreateInfo(pool, pCreateInfo, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pCreateInfo)
     {
         handlemap_VkDescriptorSetLayoutCreateInfo(resources->unwrapMapping(), (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
@@ -13405,22 +13402,22 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     VkBuffer local_countBuffer;
-    local_countBuffer = countBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     VkDeviceSize local_countBufferOffset;
-    local_countBufferOffset = countBufferOffset;
     uint32_t local_maxDrawCount;
-    local_maxDrawCount = maxDrawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_countBuffer = countBuffer;
+    local_countBufferOffset = countBufferOffset;
+    local_maxDrawCount = maxDrawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -13460,22 +13457,22 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     VkBuffer local_countBuffer;
-    local_countBuffer = countBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     VkDeviceSize local_countBufferOffset;
-    local_countBufferOffset = countBufferOffset;
     uint32_t local_maxDrawCount;
-    local_maxDrawCount = maxDrawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_countBuffer = countBuffer;
+    local_countBufferOffset = countBufferOffset;
+    local_maxDrawCount = maxDrawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -13516,12 +13513,12 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkFormat local_format;
-    local_format = format;
     VkImageUsageFlags local_imageUsage;
+    local_device = device;
+    local_format = format;
     local_imageUsage = imageUsage;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -13557,18 +13554,19 @@ VkResult VkEncoder::vkAcquireImageANDROID(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkImage local_image;
-    local_image = image;
-    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     int local_nativeFenceFd;
-    local_nativeFenceFd = nativeFenceFd;
     VkSemaphore local_semaphore;
-    local_semaphore = semaphore;
-    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     VkFence local_fence;
+    local_device = device;
+    local_image = image;
+    local_nativeFenceFd = nativeFenceFd;
+    local_semaphore = semaphore;
     local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    goldfish_unwrap_vkAcquireImageANDROID_nativeFenceFd(nativeFenceFd, &local_nativeFenceFd);
+    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
     resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
     countingStream->rewind();
     {
@@ -13606,22 +13604,22 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     uint32_t local_waitSemaphoreCount;
-    local_waitSemaphoreCount = waitSemaphoreCount;
     VkSemaphore* local_pWaitSemaphores;
+    VkImage local_image;
+    local_queue = queue;
+    local_waitSemaphoreCount = waitSemaphoreCount;
     local_pWaitSemaphores = nullptr;
     if (pWaitSemaphores)
     {
         local_pWaitSemaphores = (VkSemaphore*)pool->dupArray(pWaitSemaphores, sizeof(const VkSemaphore));
     }
+    local_image = image;
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pWaitSemaphores)
     {
         resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)local_pWaitSemaphores, 1);
     }
-    VkImage local_image;
-    local_image = image;
     resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
     countingStream->rewind();
     {
@@ -13661,25 +13659,25 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugReportCallbackCreateInfoEXT* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDebugReportCallbackCreateInfoEXT*)pool->alloc(sizeof(const VkDebugReportCallbackCreateInfoEXT));
         deepcopy_VkDebugReportCallbackCreateInfoEXT(pool, pCreateInfo, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDebugReportCallbackCreateInfoEXT(resources->unwrapMapping(), (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDebugReportCallbackCreateInfoEXT(resources->unwrapMapping(), (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -13731,18 +13729,18 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugReportCallbackEXT local_callback;
-    local_callback = callback;
-    resources->unwrapMapping()->mapHandles_VkDebugReportCallbackEXT((VkDebugReportCallbackEXT*)&local_callback);
     VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
+    local_callback = callback;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    resources->unwrapMapping()->mapHandles_VkDebugReportCallbackEXT((VkDebugReportCallbackEXT*)&local_callback);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -13789,30 +13787,30 @@ void VkEncoder::vkDebugReportMessageEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugReportFlagsEXT local_flags;
-    local_flags = flags;
     VkDebugReportObjectTypeEXT local_objectType;
-    local_objectType = objectType;
     uint64_t local_object;
-    local_object = object;
     size_t local_location;
-    local_location = location;
     int32_t local_messageCode;
-    local_messageCode = messageCode;
     char* local_pLayerPrefix;
+    char* local_pMessage;
+    local_instance = instance;
+    local_flags = flags;
+    local_objectType = objectType;
+    local_object = object;
+    local_location = location;
+    local_messageCode = messageCode;
     local_pLayerPrefix = nullptr;
     if (pLayerPrefix)
     {
         local_pLayerPrefix = pool->strDup(pLayerPrefix);
     }
-    char* local_pMessage;
     local_pMessage = nullptr;
     if (pMessage)
     {
         local_pMessage = pool->strDup(pMessage);
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     countingStream->rewind();
     {
         countingStream->write((VkInstance*)&local_instance, sizeof(VkInstance));
@@ -13863,15 +13861,15 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDebugMarkerObjectTagInfoEXT* local_pTagInfo;
+    local_device = device;
     local_pTagInfo = nullptr;
     if (pTagInfo)
     {
         local_pTagInfo = (VkDebugMarkerObjectTagInfoEXT*)pool->alloc(sizeof(const VkDebugMarkerObjectTagInfoEXT));
         deepcopy_VkDebugMarkerObjectTagInfoEXT(pool, pTagInfo, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pTagInfo)
     {
         handlemap_VkDebugMarkerObjectTagInfoEXT(resources->unwrapMapping(), (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
@@ -13903,15 +13901,15 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDebugMarkerObjectNameInfoEXT* local_pNameInfo;
+    local_device = device;
     local_pNameInfo = nullptr;
     if (pNameInfo)
     {
         local_pNameInfo = (VkDebugMarkerObjectNameInfoEXT*)pool->alloc(sizeof(const VkDebugMarkerObjectNameInfoEXT));
         deepcopy_VkDebugMarkerObjectNameInfoEXT(pool, pNameInfo, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pNameInfo)
     {
         handlemap_VkDebugMarkerObjectNameInfoEXT(resources->unwrapMapping(), (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
@@ -13943,15 +13941,15 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkDebugMarkerMarkerInfoEXT* local_pMarkerInfo;
+    local_commandBuffer = commandBuffer;
     local_pMarkerInfo = nullptr;
     if (pMarkerInfo)
     {
         local_pMarkerInfo = (VkDebugMarkerMarkerInfoEXT*)pool->alloc(sizeof(const VkDebugMarkerMarkerInfoEXT));
         deepcopy_VkDebugMarkerMarkerInfoEXT(pool, pMarkerInfo, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pMarkerInfo)
     {
         handlemap_VkDebugMarkerMarkerInfoEXT(resources->unwrapMapping(), (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
@@ -14003,15 +14001,15 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkDebugMarkerMarkerInfoEXT* local_pMarkerInfo;
+    local_commandBuffer = commandBuffer;
     local_pMarkerInfo = nullptr;
     if (pMarkerInfo)
     {
         local_pMarkerInfo = (VkDebugMarkerMarkerInfoEXT*)pool->alloc(sizeof(const VkDebugMarkerMarkerInfoEXT));
         deepcopy_VkDebugMarkerMarkerInfoEXT(pool, pMarkerInfo, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pMarkerInfo)
     {
         handlemap_VkDebugMarkerMarkerInfoEXT(resources->unwrapMapping(), (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
@@ -14051,22 +14049,22 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     VkBuffer local_countBuffer;
-    local_countBuffer = countBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     VkDeviceSize local_countBufferOffset;
-    local_countBufferOffset = countBufferOffset;
     uint32_t local_maxDrawCount;
-    local_maxDrawCount = maxDrawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_countBuffer = countBuffer;
+    local_countBufferOffset = countBufferOffset;
+    local_maxDrawCount = maxDrawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -14106,22 +14104,22 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkBuffer local_buffer;
-    local_buffer = buffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
     VkDeviceSize local_offset;
-    local_offset = offset;
     VkBuffer local_countBuffer;
-    local_countBuffer = countBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     VkDeviceSize local_countBufferOffset;
-    local_countBufferOffset = countBufferOffset;
     uint32_t local_maxDrawCount;
-    local_maxDrawCount = maxDrawCount;
     uint32_t local_stride;
+    local_commandBuffer = commandBuffer;
+    local_buffer = buffer;
+    local_offset = offset;
+    local_countBuffer = countBuffer;
+    local_countBufferOffset = countBufferOffset;
+    local_maxDrawCount = maxDrawCount;
     local_stride = stride;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_buffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_countBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -14170,15 +14168,15 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkPipeline local_pipeline;
-    local_pipeline = pipeline;
-    resources->unwrapMapping()->mapHandles_VkPipeline((VkPipeline*)&local_pipeline);
     VkShaderStageFlagBits local_shaderStage;
-    local_shaderStage = shaderStage;
     VkShaderInfoTypeAMD local_infoType;
+    local_device = device;
+    local_pipeline = pipeline;
+    local_shaderStage = shaderStage;
     local_infoType = infoType;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkPipeline((VkPipeline*)&local_pipeline);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -14262,20 +14260,20 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkFormat local_format;
-    local_format = format;
     VkImageType local_type;
-    local_type = type;
     VkImageTiling local_tiling;
-    local_tiling = tiling;
     VkImageUsageFlags local_usage;
-    local_usage = usage;
     VkImageCreateFlags local_flags;
-    local_flags = flags;
     VkExternalMemoryHandleTypeFlagsNV local_externalHandleType;
+    local_physicalDevice = physicalDevice;
+    local_format = format;
+    local_type = type;
+    local_tiling = tiling;
+    local_usage = usage;
+    local_flags = flags;
     local_externalHandleType = externalHandleType;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -14322,13 +14320,13 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDeviceMemory local_memory;
-    local_memory = memory;
-    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     VkExternalMemoryHandleTypeFlagsNV local_handleType;
+    local_device = device;
+    local_memory = memory;
     local_handleType = handleType;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&local_memory);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -14369,25 +14367,25 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkViSurfaceCreateInfoNN* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkViSurfaceCreateInfoNN*)pool->alloc(sizeof(const VkViSurfaceCreateInfoNN));
         deepcopy_VkViSurfaceCreateInfoNN(pool, pCreateInfo, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkViSurfaceCreateInfoNN(resources->unwrapMapping(), (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkViSurfaceCreateInfoNN(resources->unwrapMapping(), (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -14440,15 +14438,15 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkConditionalRenderingBeginInfoEXT* local_pConditionalRenderingBegin;
+    local_commandBuffer = commandBuffer;
     local_pConditionalRenderingBegin = nullptr;
     if (pConditionalRenderingBegin)
     {
         local_pConditionalRenderingBegin = (VkConditionalRenderingBeginInfoEXT*)pool->alloc(sizeof(const VkConditionalRenderingBeginInfoEXT));
         deepcopy_VkConditionalRenderingBeginInfoEXT(pool, pConditionalRenderingBegin, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pConditionalRenderingBegin)
     {
         handlemap_VkConditionalRenderingBeginInfoEXT(resources->unwrapMapping(), (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
@@ -14502,15 +14500,15 @@ void VkEncoder::vkCmdProcessCommandsNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkCmdProcessCommandsInfoNVX* local_pProcessCommandsInfo;
+    local_commandBuffer = commandBuffer;
     local_pProcessCommandsInfo = nullptr;
     if (pProcessCommandsInfo)
     {
         local_pProcessCommandsInfo = (VkCmdProcessCommandsInfoNVX*)pool->alloc(sizeof(const VkCmdProcessCommandsInfoNVX));
         deepcopy_VkCmdProcessCommandsInfoNVX(pool, pProcessCommandsInfo, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pProcessCommandsInfo)
     {
         handlemap_VkCmdProcessCommandsInfoNVX(resources->unwrapMapping(), (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo));
@@ -14539,15 +14537,15 @@ void VkEncoder::vkCmdReserveSpaceForCommandsNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkCmdReserveSpaceForCommandsInfoNVX* local_pReserveSpaceInfo;
+    local_commandBuffer = commandBuffer;
     local_pReserveSpaceInfo = nullptr;
     if (pReserveSpaceInfo)
     {
         local_pReserveSpaceInfo = (VkCmdReserveSpaceForCommandsInfoNVX*)pool->alloc(sizeof(const VkCmdReserveSpaceForCommandsInfoNVX));
         deepcopy_VkCmdReserveSpaceForCommandsInfoNVX(pool, pReserveSpaceInfo, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pReserveSpaceInfo)
     {
         handlemap_VkCmdReserveSpaceForCommandsInfoNVX(resources->unwrapMapping(), (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo));
@@ -14578,25 +14576,25 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkIndirectCommandsLayoutCreateInfoNVX* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkIndirectCommandsLayoutCreateInfoNVX*)pool->alloc(sizeof(const VkIndirectCommandsLayoutCreateInfoNVX));
         deepcopy_VkIndirectCommandsLayoutCreateInfoNVX(pool, pCreateInfo, (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkIndirectCommandsLayoutCreateInfoNVX(resources->unwrapMapping(), (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkIndirectCommandsLayoutCreateInfoNVX(resources->unwrapMapping(), (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -14648,18 +14646,18 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkIndirectCommandsLayoutNVX local_indirectCommandsLayout;
-    local_indirectCommandsLayout = indirectCommandsLayout;
-    resources->unwrapMapping()->mapHandles_VkIndirectCommandsLayoutNVX((VkIndirectCommandsLayoutNVX*)&local_indirectCommandsLayout);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_indirectCommandsLayout = indirectCommandsLayout;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkIndirectCommandsLayoutNVX((VkIndirectCommandsLayoutNVX*)&local_indirectCommandsLayout);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -14702,25 +14700,25 @@ VkResult VkEncoder::vkCreateObjectTableNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkObjectTableCreateInfoNVX* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkObjectTableCreateInfoNVX*)pool->alloc(sizeof(const VkObjectTableCreateInfoNVX));
         deepcopy_VkObjectTableCreateInfoNVX(pool, pCreateInfo, (VkObjectTableCreateInfoNVX*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkObjectTableCreateInfoNVX(resources->unwrapMapping(), (VkObjectTableCreateInfoNVX*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkObjectTableCreateInfoNVX(resources->unwrapMapping(), (VkObjectTableCreateInfoNVX*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -14772,18 +14770,18 @@ void VkEncoder::vkDestroyObjectTableNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkObjectTableNVX local_objectTable;
-    local_objectTable = objectTable;
-    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_objectTable = objectTable;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -14827,21 +14825,21 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkObjectTableNVX local_objectTable;
-    local_objectTable = objectTable;
-    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     uint32_t local_objectCount;
-    local_objectCount = objectCount;
     VkObjectTableEntryNVX** local_ppObjectTableEntries;
-    (void)ppObjectTableEntries;
     uint32_t* local_pObjectIndices;
+    local_device = device;
+    local_objectTable = objectTable;
+    local_objectCount = objectCount;
+    (void)ppObjectTableEntries;
     local_pObjectIndices = nullptr;
     if (pObjectIndices)
     {
         local_pObjectIndices = (uint32_t*)pool->dupArray(pObjectIndices, ((objectCount)) * sizeof(const uint32_t));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -14878,25 +14876,25 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkObjectTableNVX local_objectTable;
-    local_objectTable = objectTable;
-    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     uint32_t local_objectCount;
-    local_objectCount = objectCount;
     VkObjectEntryTypeNVX* local_pObjectEntryTypes;
+    uint32_t* local_pObjectIndices;
+    local_device = device;
+    local_objectTable = objectTable;
+    local_objectCount = objectCount;
     local_pObjectEntryTypes = nullptr;
     if (pObjectEntryTypes)
     {
         local_pObjectEntryTypes = (VkObjectEntryTypeNVX*)pool->dupArray(pObjectEntryTypes, ((objectCount)) * sizeof(const VkObjectEntryTypeNVX));
     }
-    uint32_t* local_pObjectIndices;
     local_pObjectIndices = nullptr;
     if (pObjectIndices)
     {
         local_pObjectIndices = (uint32_t*)pool->dupArray(pObjectIndices, ((objectCount)) * sizeof(const uint32_t));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&local_objectTable);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -14965,13 +14963,12 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_firstViewport;
-    local_firstViewport = firstViewport;
     uint32_t local_viewportCount;
-    local_viewportCount = viewportCount;
     VkViewportWScalingNV* local_pViewportWScalings;
+    local_commandBuffer = commandBuffer;
+    local_firstViewport = firstViewport;
+    local_viewportCount = viewportCount;
     local_pViewportWScalings = nullptr;
     if (pViewportWScalings)
     {
@@ -14981,6 +14978,7 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
             deepcopy_VkViewportWScalingNV(pool, pViewportWScalings + i, (VkViewportWScalingNV*)(local_pViewportWScalings + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pViewportWScalings)
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
@@ -15024,10 +15022,10 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayKHR local_display;
+    local_physicalDevice = physicalDevice;
     local_display = display;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     countingStream->rewind();
     {
@@ -15059,10 +15057,10 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkDisplayKHR local_display;
+    local_physicalDevice = physicalDevice;
     local_display = display;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     countingStream->rewind();
     {
@@ -15096,10 +15094,10 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     RROutput local_rrOutput;
+    local_physicalDevice = physicalDevice;
     local_rrOutput = rrOutput;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -15136,10 +15134,10 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSurfaceKHR local_surface;
+    local_physicalDevice = physicalDevice;
     local_surface = surface;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     resources->unwrapMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&local_surface);
     countingStream->rewind();
     {
@@ -15174,18 +15172,18 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDisplayKHR local_display;
-    local_display = display;
-    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     VkDisplayPowerInfoEXT* local_pDisplayPowerInfo;
+    local_device = device;
+    local_display = display;
     local_pDisplayPowerInfo = nullptr;
     if (pDisplayPowerInfo)
     {
         local_pDisplayPowerInfo = (VkDisplayPowerInfoEXT*)pool->alloc(sizeof(const VkDisplayPowerInfoEXT));
         deepcopy_VkDisplayPowerInfoEXT(pool, pDisplayPowerInfo, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     if (local_pDisplayPowerInfo)
     {
         handlemap_VkDisplayPowerInfoEXT(resources->unwrapMapping(), (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
@@ -15221,25 +15219,25 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDeviceEventInfoEXT* local_pDeviceEventInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pDeviceEventInfo = nullptr;
     if (pDeviceEventInfo)
     {
         local_pDeviceEventInfo = (VkDeviceEventInfoEXT*)pool->alloc(sizeof(const VkDeviceEventInfoEXT));
         deepcopy_VkDeviceEventInfoEXT(pool, pDeviceEventInfo, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
     }
-    if (local_pDeviceEventInfo)
-    {
-        handlemap_VkDeviceEventInfoEXT(resources->unwrapMapping(), (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pDeviceEventInfo)
+    {
+        handlemap_VkDeviceEventInfoEXT(resources->unwrapMapping(), (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
     }
     if (local_pAllocator)
     {
@@ -15289,28 +15287,28 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDisplayKHR local_display;
-    local_display = display;
-    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
     VkDisplayEventInfoEXT* local_pDisplayEventInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_display = display;
     local_pDisplayEventInfo = nullptr;
     if (pDisplayEventInfo)
     {
         local_pDisplayEventInfo = (VkDisplayEventInfoEXT*)pool->alloc(sizeof(const VkDisplayEventInfoEXT));
         deepcopy_VkDisplayEventInfoEXT(pool, pDisplayEventInfo, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
     }
-    if (local_pDisplayEventInfo)
-    {
-        handlemap_VkDisplayEventInfoEXT(resources->unwrapMapping(), (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkDisplayKHR((VkDisplayKHR*)&local_display);
+    if (local_pDisplayEventInfo)
+    {
+        handlemap_VkDisplayEventInfoEXT(resources->unwrapMapping(), (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
     }
     if (local_pAllocator)
     {
@@ -15361,13 +15359,13 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
-    local_swapchain = swapchain;
-    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     VkSurfaceCounterFlagBitsEXT local_counter;
+    local_device = device;
+    local_swapchain = swapchain;
     local_counter = counter;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -15403,10 +15401,10 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
+    local_device = device;
     local_swapchain = swapchain;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     countingStream->rewind();
     {
@@ -15440,10 +15438,10 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkSwapchainKHR local_swapchain;
+    local_device = device;
     local_swapchain = swapchain;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&local_swapchain);
     countingStream->rewind();
     {
@@ -15535,13 +15533,12 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     uint32_t local_firstDiscardRectangle;
-    local_firstDiscardRectangle = firstDiscardRectangle;
     uint32_t local_discardRectangleCount;
-    local_discardRectangleCount = discardRectangleCount;
     VkRect2D* local_pDiscardRectangles;
+    local_commandBuffer = commandBuffer;
+    local_firstDiscardRectangle = firstDiscardRectangle;
+    local_discardRectangleCount = discardRectangleCount;
     local_pDiscardRectangles = nullptr;
     if (pDiscardRectangles)
     {
@@ -15551,6 +15548,7 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
             deepcopy_VkRect2D(pool, pDiscardRectangles + i, (VkRect2D*)(local_pDiscardRectangles + i));
         }
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pDiscardRectangles)
     {
         for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
@@ -15600,21 +15598,16 @@ void VkEncoder::vkSetHdrMetadataEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     uint32_t local_swapchainCount;
-    local_swapchainCount = swapchainCount;
     VkSwapchainKHR* local_pSwapchains;
+    VkHdrMetadataEXT* local_pMetadata;
+    local_device = device;
+    local_swapchainCount = swapchainCount;
     local_pSwapchains = nullptr;
     if (pSwapchains)
     {
         local_pSwapchains = (VkSwapchainKHR*)pool->dupArray(pSwapchains, ((swapchainCount)) * sizeof(const VkSwapchainKHR));
     }
-    if (local_pSwapchains)
-    {
-        resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)local_pSwapchains, ((swapchainCount)));
-    }
-    VkHdrMetadataEXT* local_pMetadata;
     local_pMetadata = nullptr;
     if (pMetadata)
     {
@@ -15623,6 +15616,11 @@ void VkEncoder::vkSetHdrMetadataEXT(
         {
             deepcopy_VkHdrMetadataEXT(pool, pMetadata + i, (VkHdrMetadataEXT*)(local_pMetadata + i));
         }
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pSwapchains)
+    {
+        resources->unwrapMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)local_pSwapchains, ((swapchainCount)));
     }
     if (local_pMetadata)
     {
@@ -15669,25 +15667,25 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkIOSSurfaceCreateInfoMVK* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkIOSSurfaceCreateInfoMVK*)pool->alloc(sizeof(const VkIOSSurfaceCreateInfoMVK));
         deepcopy_VkIOSSurfaceCreateInfoMVK(pool, pCreateInfo, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkIOSSurfaceCreateInfoMVK(resources->unwrapMapping(), (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkIOSSurfaceCreateInfoMVK(resources->unwrapMapping(), (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -15738,25 +15736,25 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkMacOSSurfaceCreateInfoMVK* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkMacOSSurfaceCreateInfoMVK*)pool->alloc(sizeof(const VkMacOSSurfaceCreateInfoMVK));
         deepcopy_VkMacOSSurfaceCreateInfoMVK(pool, pCreateInfo, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkMacOSSurfaceCreateInfoMVK(resources->unwrapMapping(), (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkMacOSSurfaceCreateInfoMVK(resources->unwrapMapping(), (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -15809,15 +15807,15 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDebugUtilsObjectNameInfoEXT* local_pNameInfo;
+    local_device = device;
     local_pNameInfo = nullptr;
     if (pNameInfo)
     {
         local_pNameInfo = (VkDebugUtilsObjectNameInfoEXT*)pool->alloc(sizeof(const VkDebugUtilsObjectNameInfoEXT));
         deepcopy_VkDebugUtilsObjectNameInfoEXT(pool, pNameInfo, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pNameInfo)
     {
         handlemap_VkDebugUtilsObjectNameInfoEXT(resources->unwrapMapping(), (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
@@ -15849,15 +15847,15 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkDebugUtilsObjectTagInfoEXT* local_pTagInfo;
+    local_device = device;
     local_pTagInfo = nullptr;
     if (pTagInfo)
     {
         local_pTagInfo = (VkDebugUtilsObjectTagInfoEXT*)pool->alloc(sizeof(const VkDebugUtilsObjectTagInfoEXT));
         deepcopy_VkDebugUtilsObjectTagInfoEXT(pool, pTagInfo, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pTagInfo)
     {
         handlemap_VkDebugUtilsObjectTagInfoEXT(resources->unwrapMapping(), (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
@@ -15889,15 +15887,15 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     VkDebugUtilsLabelEXT* local_pLabelInfo;
+    local_queue = queue;
     local_pLabelInfo = nullptr;
     if (pLabelInfo)
     {
         local_pLabelInfo = (VkDebugUtilsLabelEXT*)pool->alloc(sizeof(const VkDebugUtilsLabelEXT));
         deepcopy_VkDebugUtilsLabelEXT(pool, pLabelInfo, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pLabelInfo)
     {
         handlemap_VkDebugUtilsLabelEXT(resources->unwrapMapping(), (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
@@ -15949,15 +15947,15 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkQueue local_queue;
-    local_queue = queue;
-    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     VkDebugUtilsLabelEXT* local_pLabelInfo;
+    local_queue = queue;
     local_pLabelInfo = nullptr;
     if (pLabelInfo)
     {
         local_pLabelInfo = (VkDebugUtilsLabelEXT*)pool->alloc(sizeof(const VkDebugUtilsLabelEXT));
         deepcopy_VkDebugUtilsLabelEXT(pool, pLabelInfo, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
     if (local_pLabelInfo)
     {
         handlemap_VkDebugUtilsLabelEXT(resources->unwrapMapping(), (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
@@ -15986,15 +15984,15 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkDebugUtilsLabelEXT* local_pLabelInfo;
+    local_commandBuffer = commandBuffer;
     local_pLabelInfo = nullptr;
     if (pLabelInfo)
     {
         local_pLabelInfo = (VkDebugUtilsLabelEXT*)pool->alloc(sizeof(const VkDebugUtilsLabelEXT));
         deepcopy_VkDebugUtilsLabelEXT(pool, pLabelInfo, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pLabelInfo)
     {
         handlemap_VkDebugUtilsLabelEXT(resources->unwrapMapping(), (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
@@ -16046,15 +16044,15 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkDebugUtilsLabelEXT* local_pLabelInfo;
+    local_commandBuffer = commandBuffer;
     local_pLabelInfo = nullptr;
     if (pLabelInfo)
     {
         local_pLabelInfo = (VkDebugUtilsLabelEXT*)pool->alloc(sizeof(const VkDebugUtilsLabelEXT));
         deepcopy_VkDebugUtilsLabelEXT(pool, pLabelInfo, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pLabelInfo)
     {
         handlemap_VkDebugUtilsLabelEXT(resources->unwrapMapping(), (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
@@ -16085,25 +16083,25 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugUtilsMessengerCreateInfoEXT* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkDebugUtilsMessengerCreateInfoEXT*)pool->alloc(sizeof(const VkDebugUtilsMessengerCreateInfoEXT));
         deepcopy_VkDebugUtilsMessengerCreateInfoEXT(pool, pCreateInfo, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkDebugUtilsMessengerCreateInfoEXT(resources->unwrapMapping(), (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkDebugUtilsMessengerCreateInfoEXT(resources->unwrapMapping(), (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -16155,18 +16153,18 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugUtilsMessengerEXT local_messenger;
-    local_messenger = messenger;
-    resources->unwrapMapping()->mapHandles_VkDebugUtilsMessengerEXT((VkDebugUtilsMessengerEXT*)&local_messenger);
     VkAllocationCallbacks* local_pAllocator;
+    local_instance = instance;
+    local_messenger = messenger;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
+    resources->unwrapMapping()->mapHandles_VkDebugUtilsMessengerEXT((VkDebugUtilsMessengerEXT*)&local_messenger);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -16209,19 +16207,19 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkInstance local_instance;
-    local_instance = instance;
-    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     VkDebugUtilsMessageSeverityFlagBitsEXT local_messageSeverity;
-    local_messageSeverity = messageSeverity;
     VkDebugUtilsMessageTypeFlagsEXT local_messageTypes;
-    local_messageTypes = messageTypes;
     VkDebugUtilsMessengerCallbackDataEXT* local_pCallbackData;
+    local_instance = instance;
+    local_messageSeverity = messageSeverity;
+    local_messageTypes = messageTypes;
     local_pCallbackData = nullptr;
     if (pCallbackData)
     {
         local_pCallbackData = (VkDebugUtilsMessengerCallbackDataEXT*)pool->alloc(sizeof(const VkDebugUtilsMessengerCallbackDataEXT));
         deepcopy_VkDebugUtilsMessengerCallbackDataEXT(pool, pCallbackData, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
     }
+    resources->unwrapMapping()->mapHandles_VkInstance((VkInstance*)&local_instance);
     if (local_pCallbackData)
     {
         handlemap_VkDebugUtilsMessengerCallbackDataEXT(resources->unwrapMapping(), (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
@@ -16257,14 +16255,14 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     AHardwareBuffer* local_buffer;
+    local_device = device;
     local_buffer = nullptr;
     if (buffer)
     {
         local_buffer = (AHardwareBuffer*)pool->dupArray(buffer, sizeof(const AHardwareBuffer));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -16296,15 +16294,15 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkMemoryGetAndroidHardwareBufferInfoANDROID* local_pInfo;
+    local_device = device;
     local_pInfo = nullptr;
     if (pInfo)
     {
         local_pInfo = (VkMemoryGetAndroidHardwareBufferInfoANDROID*)pool->alloc(sizeof(const VkMemoryGetAndroidHardwareBufferInfoANDROID));
         deepcopy_VkMemoryGetAndroidHardwareBufferInfoANDROID(pool, pInfo, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     if (local_pInfo)
     {
         handlemap_VkMemoryGetAndroidHardwareBufferInfoANDROID(resources->unwrapMapping(), (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
@@ -16351,15 +16349,15 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkSampleLocationsInfoEXT* local_pSampleLocationsInfo;
+    local_commandBuffer = commandBuffer;
     local_pSampleLocationsInfo = nullptr;
     if (pSampleLocationsInfo)
     {
         local_pSampleLocationsInfo = (VkSampleLocationsInfoEXT*)pool->alloc(sizeof(const VkSampleLocationsInfoEXT));
         deepcopy_VkSampleLocationsInfoEXT(pool, pSampleLocationsInfo, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     if (local_pSampleLocationsInfo)
     {
         handlemap_VkSampleLocationsInfoEXT(resources->unwrapMapping(), (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
@@ -16389,10 +16387,10 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkPhysicalDevice local_physicalDevice;
-    local_physicalDevice = physicalDevice;
-    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     VkSampleCountFlagBits local_samples;
+    local_physicalDevice = physicalDevice;
     local_samples = samples;
+    resources->unwrapMapping()->mapHandles_VkPhysicalDevice((VkPhysicalDevice*)&local_physicalDevice);
     countingStream->rewind();
     {
         countingStream->write((VkPhysicalDevice*)&local_physicalDevice, sizeof(VkPhysicalDevice));
@@ -16434,25 +16432,25 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkValidationCacheCreateInfoEXT* local_pCreateInfo;
+    VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
     local_pCreateInfo = nullptr;
     if (pCreateInfo)
     {
         local_pCreateInfo = (VkValidationCacheCreateInfoEXT*)pool->alloc(sizeof(const VkValidationCacheCreateInfoEXT));
         deepcopy_VkValidationCacheCreateInfoEXT(pool, pCreateInfo, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
     }
-    if (local_pCreateInfo)
-    {
-        handlemap_VkValidationCacheCreateInfoEXT(resources->unwrapMapping(), (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
-    }
-    VkAllocationCallbacks* local_pAllocator;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
+    }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    if (local_pCreateInfo)
+    {
+        handlemap_VkValidationCacheCreateInfoEXT(resources->unwrapMapping(), (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
@@ -16504,18 +16502,18 @@ void VkEncoder::vkDestroyValidationCacheEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkValidationCacheEXT local_validationCache;
-    local_validationCache = validationCache;
-    resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&local_validationCache);
     VkAllocationCallbacks* local_pAllocator;
+    local_device = device;
+    local_validationCache = validationCache;
     local_pAllocator = nullptr;
     if (pAllocator)
     {
         local_pAllocator = (VkAllocationCallbacks*)pool->alloc(sizeof(const VkAllocationCallbacks));
         deepcopy_VkAllocationCallbacks(pool, pAllocator, (VkAllocationCallbacks*)(local_pAllocator));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&local_validationCache);
     if (local_pAllocator)
     {
         handlemap_VkAllocationCallbacks(resources->unwrapMapping(), (VkAllocationCallbacks*)(local_pAllocator));
@@ -16558,19 +16556,19 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkValidationCacheEXT local_dstCache;
-    local_dstCache = dstCache;
-    resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&local_dstCache);
     uint32_t local_srcCacheCount;
-    local_srcCacheCount = srcCacheCount;
     VkValidationCacheEXT* local_pSrcCaches;
+    local_device = device;
+    local_dstCache = dstCache;
+    local_srcCacheCount = srcCacheCount;
     local_pSrcCaches = nullptr;
     if (pSrcCaches)
     {
         local_pSrcCaches = (VkValidationCacheEXT*)pool->dupArray(pSrcCaches, ((srcCacheCount)) * sizeof(const VkValidationCacheEXT));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&local_dstCache);
     if (local_pSrcCaches)
     {
         resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)local_pSrcCaches, ((srcCacheCount)));
@@ -16608,10 +16606,10 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkValidationCacheEXT local_validationCache;
+    local_device = device;
     local_validationCache = validationCache;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     resources->unwrapMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&local_validationCache);
     countingStream->rewind();
     {
@@ -16690,16 +16688,16 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkDevice local_device;
-    local_device = device;
-    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     VkExternalMemoryHandleTypeFlagBits local_handleType;
-    local_handleType = handleType;
     void* local_pHostPointer;
+    local_device = device;
+    local_handleType = handleType;
     local_pHostPointer = nullptr;
     if (pHostPointer)
     {
         local_pHostPointer = (void*)pool->dupArray(pHostPointer, sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
     countingStream->rewind();
     {
         countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
@@ -16745,17 +16743,17 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     VkPipelineStageFlagBits local_pipelineStage;
-    local_pipelineStage = pipelineStage;
     VkBuffer local_dstBuffer;
-    local_dstBuffer = dstBuffer;
-    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     VkDeviceSize local_dstOffset;
-    local_dstOffset = dstOffset;
     uint32_t local_marker;
+    local_commandBuffer = commandBuffer;
+    local_pipelineStage = pipelineStage;
+    local_dstBuffer = dstBuffer;
+    local_dstOffset = dstOffset;
     local_marker = marker;
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
+    resources->unwrapMapping()->mapHandles_VkBuffer((VkBuffer*)&local_dstBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
@@ -16794,14 +16792,14 @@ void VkEncoder::vkCmdSetCheckpointNV(
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
     VkCommandBuffer local_commandBuffer;
-    local_commandBuffer = commandBuffer;
-    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     void* local_pCheckpointMarker;
+    local_commandBuffer = commandBuffer;
     local_pCheckpointMarker = nullptr;
     if (pCheckpointMarker)
     {
         local_pCheckpointMarker = (void*)pool->dupArray(pCheckpointMarker, sizeof(const uint8_t));
     }
+    resources->unwrapMapping()->mapHandles_VkCommandBuffer((VkCommandBuffer*)&local_commandBuffer);
     countingStream->rewind();
     {
         countingStream->write((VkCommandBuffer*)&local_commandBuffer, sizeof(VkCommandBuffer));
