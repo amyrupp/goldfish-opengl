@@ -83,7 +83,10 @@ VkResult EnumerateInstanceExtensionProperties(
 
     // For now, let's not expose any extensions;
     // add them one at a time as needed.
-    *count = 0;
+    *count = 1;
+    if (properties) {
+        snprintf(properties[0].extensionName, strlen("VK_ANDROID_native_buffer"), "%s", "VK_ANDROID_native_buffer");
+    }
 
     return VK_SUCCESS;
 }
