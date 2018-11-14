@@ -36,6 +36,7 @@
 #include "goldfish_vk_marshaling_guest.h"
 #include "goldfish_vk_deepcopy_guest.h"
 #include "goldfish_vk_handlemap_guest.h"
+#include "goldfish_vk_private_defs.h"
 
 
 
@@ -13502,6 +13503,151 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
 
 #endif
 #ifdef VK_KHR_8bit_storage
+#endif
+#ifdef VK_ANDROID_native_buffer
+VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
+    VkDevice device,
+    VkFormat format,
+    VkImageUsageFlags imageUsage,
+    int* grallocUsage)
+{
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    VkDevice local_device;
+    local_device = device;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    VkFormat local_format;
+    local_format = format;
+    VkImageUsageFlags local_imageUsage;
+    local_imageUsage = imageUsage;
+    countingStream->rewind();
+    {
+        countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
+        countingStream->write((VkFormat*)&local_format, sizeof(VkFormat));
+        countingStream->write((VkImageUsageFlags*)&local_imageUsage, sizeof(VkImageUsageFlags));
+        countingStream->write((int*)grallocUsage, sizeof(int));
+    }
+    uint32_t packetSize_vkGetSwapchainGrallocUsageANDROID = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkGetSwapchainGrallocUsageANDROID = OP_vkGetSwapchainGrallocUsageANDROID;
+    stream->write(&opcode_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
+    stream->write(&packetSize_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
+    stream->write((VkDevice*)&local_device, sizeof(VkDevice));
+    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
+    stream->write((VkImageUsageFlags*)&local_imageUsage, sizeof(VkImageUsageFlags));
+    stream->write((int*)grallocUsage, sizeof(int));
+    stream->read((int*)grallocUsage, sizeof(int));
+    pool->freeAll();
+    VkResult vkGetSwapchainGrallocUsageANDROID_VkResult_return = (VkResult)0;
+    stream->read(&vkGetSwapchainGrallocUsageANDROID_VkResult_return, sizeof(VkResult));
+    return vkGetSwapchainGrallocUsageANDROID_VkResult_return;
+}
+
+VkResult VkEncoder::vkAcquireImageANDROID(
+    VkDevice device,
+    VkImage image,
+    int nativeFenceFd,
+    VkSemaphore semaphore,
+    VkFence fence)
+{
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    VkDevice local_device;
+    local_device = device;
+    resources->unwrapMapping()->mapHandles_VkDevice((VkDevice*)&local_device);
+    VkImage local_image;
+    local_image = image;
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    int local_nativeFenceFd;
+    local_nativeFenceFd = nativeFenceFd;
+    VkSemaphore local_semaphore;
+    local_semaphore = semaphore;
+    resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)&local_semaphore);
+    VkFence local_fence;
+    local_fence = fence;
+    resources->unwrapMapping()->mapHandles_VkFence((VkFence*)&local_fence);
+    countingStream->rewind();
+    {
+        countingStream->write((VkDevice*)&local_device, sizeof(VkDevice));
+        countingStream->write((VkImage*)&local_image, sizeof(VkImage));
+        countingStream->write((int*)&local_nativeFenceFd, sizeof(int));
+        countingStream->write((VkSemaphore*)&local_semaphore, sizeof(VkSemaphore));
+        countingStream->write((VkFence*)&local_fence, sizeof(VkFence));
+    }
+    uint32_t packetSize_vkAcquireImageANDROID = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkAcquireImageANDROID = OP_vkAcquireImageANDROID;
+    stream->write(&opcode_vkAcquireImageANDROID, sizeof(uint32_t));
+    stream->write(&packetSize_vkAcquireImageANDROID, sizeof(uint32_t));
+    stream->write((VkDevice*)&local_device, sizeof(VkDevice));
+    stream->write((VkImage*)&local_image, sizeof(VkImage));
+    stream->write((int*)&local_nativeFenceFd, sizeof(int));
+    stream->write((VkSemaphore*)&local_semaphore, sizeof(VkSemaphore));
+    stream->write((VkFence*)&local_fence, sizeof(VkFence));
+    pool->freeAll();
+    VkResult vkAcquireImageANDROID_VkResult_return = (VkResult)0;
+    stream->read(&vkAcquireImageANDROID_VkResult_return, sizeof(VkResult));
+    return vkAcquireImageANDROID_VkResult_return;
+}
+
+VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
+    VkQueue queue,
+    uint32_t waitSemaphoreCount,
+    const VkSemaphore* pWaitSemaphores,
+    VkImage image,
+    int* pNativeFenceFd)
+{
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    VkQueue local_queue;
+    local_queue = queue;
+    resources->unwrapMapping()->mapHandles_VkQueue((VkQueue*)&local_queue);
+    uint32_t local_waitSemaphoreCount;
+    local_waitSemaphoreCount = waitSemaphoreCount;
+    VkSemaphore* local_pWaitSemaphores;
+    local_pWaitSemaphores = nullptr;
+    if (pWaitSemaphores)
+    {
+        local_pWaitSemaphores = (VkSemaphore*)pool->dupArray(pWaitSemaphores, sizeof(const VkSemaphore));
+    }
+    if (local_pWaitSemaphores)
+    {
+        resources->unwrapMapping()->mapHandles_VkSemaphore((VkSemaphore*)local_pWaitSemaphores, 1);
+    }
+    VkImage local_image;
+    local_image = image;
+    resources->unwrapMapping()->mapHandles_VkImage((VkImage*)&local_image);
+    countingStream->rewind();
+    {
+        countingStream->write((VkQueue*)&local_queue, sizeof(VkQueue));
+        countingStream->write((uint32_t*)&local_waitSemaphoreCount, sizeof(uint32_t));
+        countingStream->write((VkSemaphore*)local_pWaitSemaphores, sizeof(VkSemaphore));
+        countingStream->write((VkImage*)&local_image, sizeof(VkImage));
+        countingStream->write((int*)pNativeFenceFd, sizeof(int));
+    }
+    uint32_t packetSize_vkQueueSignalReleaseImageANDROID = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkQueueSignalReleaseImageANDROID = OP_vkQueueSignalReleaseImageANDROID;
+    stream->write(&opcode_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
+    stream->write(&packetSize_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
+    stream->write((VkQueue*)&local_queue, sizeof(VkQueue));
+    stream->write((uint32_t*)&local_waitSemaphoreCount, sizeof(uint32_t));
+    stream->write((VkSemaphore*)local_pWaitSemaphores, sizeof(VkSemaphore));
+    stream->write((VkImage*)&local_image, sizeof(VkImage));
+    stream->write((int*)pNativeFenceFd, sizeof(int));
+    stream->read((int*)pNativeFenceFd, sizeof(int));
+    pool->freeAll();
+    VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
+    stream->read(&vkQueueSignalReleaseImageANDROID_VkResult_return, sizeof(VkResult));
+    return vkQueueSignalReleaseImageANDROID_VkResult_return;
+}
+
 #endif
 #ifdef VK_EXT_debug_report
 VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
