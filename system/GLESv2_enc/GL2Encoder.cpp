@@ -14,6 +14,9 @@
 * limitations under the License.
 */
 
+#undef NDEBUG
+#define NDEBUG 0
+
 #include "GL2Encoder.h"
 #include "GLESv2Validation.h"
 
@@ -76,6 +79,7 @@ GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
     m_noHostError = false;
     m_state = NULL;
     m_error = GL_NO_ERROR;
+
     m_num_compressedTextureFormats = 0;
     m_max_combinedTextureImageUnits = 0;
     m_max_vertexTextureImageUnits = 0;
@@ -2832,7 +2836,32 @@ void* GL2Encoder::s_glMapBufferRangeAEMUImpl(GL2Encoder* ctx, GLenum target,
     return bits;
 }
 
+struct MyTimer
+{
+    MyTimer(const char *s) : str(s) { clock_gettime(CLOCK_MONOTONIC, &start); }
+
+    ~MyTimer()
+    {
+        ALOGE("rkir %s:%d %s took %ld us", __func__, __LINE__, str, elapsed_micros());
+    }
+
+    long elapsed_micros() const {
+        struct timespec now;
+        clock_gettime(CLOCK_MONOTONIC, &now);
+        return to_micros(now) - to_micros(start);
+    }
+
+    static long to_micros(const struct timespec &x) {
+        return x.tv_sec * 1000000 + x.tv_nsec / 1000;
+    }
+
+    const char *str;
+    struct timespec start;
+};
+
 void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access) {
+    MyTimer timer("glMapBufferRange");
+
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
@@ -2871,39 +2900,48 @@ void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset,
     buf->m_mappedLength = length;
 
     if (ctx->hasExtension("ANDROID_EMU_dma_v2")) {
-        if (buf->dma_buffer.get().size < length) {
-            goldfish_dma_context region;
+        GoldfishAddressSpaceBlock new_shared_block;
 
-            const int PAGE_BITS = 12;
-            GLsizeiptr aligned_length = (length + (1 << PAGE_BITS) - 1) & ~((1 << PAGE_BITS) - 1);
+        if (new_shared_block.allocate(&ctx->m_goldfish_address_block_provider, length)) {
+            uint64_t opaque = ctx->glMapBufferRangeDMA(ctx,
+                                                       target,
+                                                       offset,
+                                                       length,
+                                                       access,
+                                                       new_shared_block.physAddr());
+            if (opaque) {
+                void *user_ptr = new_shared_block.mmap(opaque);
+                if (user_ptr) {
+                    buf->shared_block.replace(&new_shared_block);
+                    return user_ptr;
+                } else {
+                    GLboolean host_res = GL_TRUE;
 
-            if (goldfish_dma_create_region(aligned_length, &region)) {
-                buf->dma_buffer.reset(NULL);
+                    ctx->glUnmapBufferDMA(
+                        ctx, target,
+                        offset,
+                        length,
+                        access,
+                        new_shared_block.physAddr(),
+                        opaque,
+                        &host_res);
+
+                    return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
+                }
+            } else {
                 return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
             }
-
-            if (!goldfish_dma_map(&region)) {
-                buf->dma_buffer.reset(NULL);
-                return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
-            }
-
-            buf->m_guest_paddr = goldfish_dma_guest_paddr(&region);
-            buf->dma_buffer.reset(&region);
+        } else {
+            return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
         }
-
-        ctx->glMapBufferRangeDMA(
-                ctx, target,
-                offset, length,
-                access,
-                buf->m_guest_paddr);
-
-        return reinterpret_cast<void*>(buf->dma_buffer.get().mapped_addr);
     } else {
         return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
     }
 }
 
 GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
+    MyTimer timer("glUnmapBuffer");
+
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
@@ -2928,9 +2966,11 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
 
     GLboolean host_res = GL_TRUE;
 
-    if (buf->dma_buffer.get().mapped_addr) {
+    if (buf->shared_block.guestPtr()) {
+        GoldfishAddressSpaceBlock *shared_block = &buf->shared_block;
+
         memcpy(static_cast<char*>(buf->m_fixedBuffer.ptr()) + buf->m_mappedOffset,
-               reinterpret_cast<void*>(buf->dma_buffer.get().mapped_addr),
+               shared_block->guestPtr(),
                buf->m_mappedLength);
 
         ctx->glUnmapBufferDMA(
@@ -2938,8 +2978,11 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
                 buf->m_mappedOffset,
                 buf->m_mappedLength,
                 buf->m_mappedAccess,
-                goldfish_dma_guest_paddr(&buf->dma_buffer.get()),
+                shared_block->physAddr(),
+                shared_block->hostAddr(),
                 &host_res);
+
+        shared_block->replace(NULL);
     } else {
         ctx->glUnmapBufferAEMU(
                 ctx, target,
@@ -2959,6 +3002,8 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
 }
 
 void GL2Encoder::s_glFlushMappedBufferRange(void* self, GLenum target, GLintptr offset, GLsizeiptr length) {
+    MyTimer timer("glFlushMappedBufferRange");
+
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
 
@@ -2980,12 +3025,20 @@ void GL2Encoder::s_glFlushMappedBufferRange(void* self, GLenum target, GLintptr 
 
     buf->m_indexRangeCache.invalidateRange(totalOffset, length);
 
-    ctx->glFlushMappedBufferRangeAEMU(
-            ctx, target,
-            totalOffset,
-            length,
-            buf->m_mappedAccess,
-            (void*)((char*)buf->m_fixedBuffer.ptr() + totalOffset));
+    if (buf->shared_block.guestPtr()) {
+        ctx->glFlushMappedBufferRangeDMA(
+                ctx, target,
+                totalOffset,
+                length,
+                buf->m_mappedAccess);
+    } else {
+        ctx->glFlushMappedBufferRangeAEMU(
+                ctx, target,
+                totalOffset,
+                length,
+                buf->m_mappedAccess,
+                (void*)((char*)buf->m_fixedBuffer.ptr() + totalOffset));
+    }
 }
 
 void GL2Encoder::s_glCompressedTexImage2D(void* self, GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const GLvoid* data) {

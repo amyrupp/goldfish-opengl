@@ -416,7 +416,8 @@
 #define OP_glGetTexLevelParameteriv 					2458
 #define OP_glMapBufferRangeDMA 					2459
 #define OP_glUnmapBufferDMA 					2460
-#define OP_last 					2461
+#define OP_glFlushMappedBufferRangeDMA 					2461
+#define OP_last 					2462
 
 
 #endif

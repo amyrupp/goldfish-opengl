@@ -423,6 +423,7 @@ struct gl2_client_context_t {
 	glGetTexLevelParameteriv_client_proc_t glGetTexLevelParameteriv;
 	glMapBufferRangeDMA_client_proc_t glMapBufferRangeDMA;
 	glUnmapBufferDMA_client_proc_t glUnmapBufferDMA;
+	glFlushMappedBufferRangeDMA_client_proc_t glFlushMappedBufferRangeDMA;
 	virtual ~gl2_client_context_t() {}
 
 	typedef gl2_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
