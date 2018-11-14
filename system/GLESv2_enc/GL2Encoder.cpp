@@ -76,6 +76,9 @@ GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
     m_noHostError = false;
     m_state = NULL;
     m_error = GL_NO_ERROR;
+
+    m_goldfish_address_block_provider.open();
+
     m_num_compressedTextureFormats = 0;
     m_max_combinedTextureImageUnits = 0;
     m_max_vertexTextureImageUnits = 0;
@@ -2871,33 +2874,23 @@ void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset,
     buf->m_mappedLength = length;
 
     if (ctx->hasExtension("ANDROID_EMU_dma_v2")) {
-        if (buf->dma_buffer.get().size < length) {
-            goldfish_dma_context region;
+        GoldfishAddressSpaceBlock new_shared_block;
 
-            const int PAGE_BITS = 12;
-            GLsizeiptr aligned_length = (length + (1 << PAGE_BITS) - 1) & ~((1 << PAGE_BITS) - 1);
+        if (new_shared_block.allocate(&ctx->m_goldfish_address_block_provider, length)) {
+            return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
+        } else {
+            uint64_t opaque = 0; ctx->glMapBufferRangeDMA(ctx,
+                                                       target,
+                                                       offset,
+                                                       length,
+                                                       access,
+                                                       new_shared_block.physAddr());
 
-            if (goldfish_dma_create_region(aligned_length, &region)) {
-                buf->dma_buffer.reset(NULL);
-                return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
-            }
+            void *guest_ptr = new_shared_block.mmap(opaque);
 
-            if (!goldfish_dma_map(&region)) {
-                buf->dma_buffer.reset(NULL);
-                return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
-            }
-
-            buf->m_guest_paddr = goldfish_dma_guest_paddr(&region);
-            buf->dma_buffer.reset(&region);
+            buf->shared_block.replace(&new_shared_block);
+            return guest_ptr;
         }
-
-        ctx->glMapBufferRangeDMA(
-                ctx, target,
-                offset, length,
-                access,
-                buf->m_guest_paddr);
-
-        return reinterpret_cast<void*>(buf->dma_buffer.get().mapped_addr);
     } else {
         return s_glMapBufferRangeAEMUImpl(ctx, target, offset, length, access, buf);
     }
@@ -2928,9 +2921,11 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
 
     GLboolean host_res = GL_TRUE;
 
-    if (buf->dma_buffer.get().mapped_addr) {
+    if (buf->shared_block.guestPtr()) {
+        GoldfishAddressSpaceBlock *shared_block = &buf->shared_block;
+
         memcpy(static_cast<char*>(buf->m_fixedBuffer.ptr()) + buf->m_mappedOffset,
-               reinterpret_cast<void*>(buf->dma_buffer.get().mapped_addr),
+               shared_block->guestPtr(),
                buf->m_mappedLength);
 
         ctx->glUnmapBufferDMA(
@@ -2938,8 +2933,10 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
                 buf->m_mappedOffset,
                 buf->m_mappedLength,
                 buf->m_mappedAccess,
-                goldfish_dma_guest_paddr(&buf->dma_buffer.get()),
+                shared_block->physAddr(),
                 &host_res);
+
+        shared_block->replace(NULL);
     } else {
         ctx->glUnmapBufferAEMU(
                 ctx, target,
