@@ -38,7 +38,7 @@
 #include "ErrorLog.h"
 #include <utils/threads.h>
 #include "FixedBuffer.h"
-#include "auto_goldfish_dma_context.h"
+#include "goldfish_address_space.h"
 #include "IndexRangeCache.h"
 #include "SmartPtr.h"
 
@@ -61,8 +61,7 @@ struct BufferData {
     FixedBuffer m_fixedBuffer; // actual buffer is shadowed here
     IndexRangeCache m_indexRangeCache;
 
-    // DMA support
-    AutoGoldfishDmaContext dma_buffer;
+    GoldfishAddressSpaceBlock shared_block;
 };
 
 class ProgramData {
