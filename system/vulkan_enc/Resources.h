@@ -133,4 +133,8 @@ void goldfish_vkUnmapMemory(
     VkDevice device,
     VkDeviceMemory memory);
 
+void goldfish_unwrap_VkNativeBufferANDROID(
+    const VkImageCreateInfo* pCreateInfo,
+    VkImageCreateInfo* local_pCreateInfo);
+
 } // extern "C"
