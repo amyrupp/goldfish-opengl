@@ -45,6 +45,30 @@
       "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb6438f_2e5211de",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-16T00:44:28Z",
+      "side": 1,
+      "message": "No, m_offset is the offset inside the PCI BAR, m_phys_addr is the physical address from the kernel.",
+      "parentUuid": "1188674a_d99e29a1",
+      "range": {
+        "startLine": 127,
+        "startChar": 69,
+        "endLine": 127,
+        "endChar": 79
+      },
+      "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
