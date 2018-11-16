@@ -34,6 +34,24 @@
       "revId": "dbdae5c8c2a28f337cd2d7e0d8debc8c7c73cbf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb9f596_615a3763",
+        "filename": "system/vulkan_enc/vk_platform_compat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-11-16T23:11:02Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "bb6ba49b_55862962",
+      "revId": "dbdae5c8c2a28f337cd2d7e0d8debc8c7c73cbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
