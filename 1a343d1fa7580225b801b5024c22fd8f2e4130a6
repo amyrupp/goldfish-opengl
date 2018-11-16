@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a991895_6550ae5e",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-16T00:06:07Z",
+      "side": 1,
+      "message": "nit:spaces",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1188674a_d99e29a1",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-16T00:06:07Z",
+      "side": 1,
+      "message": "Are m_offset and m_host_addr the same?\n\n1. Allocate a block, which talks to the virtual device on host to get a free guest physical ddress\n2. Call glMapBufferRangeDMA with that guest physical ddress\n3. Host uses hypervisor API to map the host driver ptr to that guest physical address\n4. The returned value from glMapBufferRangeDMA, is that still the same guest physical address?",
+      "range": {
+        "startLine": 127,
+        "startChar": 69,
+        "endLine": 127,
+        "endChar": 79
+      },
+      "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
