@@ -16,6 +16,24 @@
       "revId": "dbdae5c8c2a28f337cd2d7e0d8debc8c7c73cbf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6ba49b_55862962",
+        "filename": "system/vulkan_enc/vk_platform_compat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-11-16T23:08:53Z",
+      "side": 1,
+      "message": "I think something like:\n\n#if VK_HEADER_VERSION \u003c 76\n\nBased on aosp/690302",
+      "parentUuid": "916c4706_e3d966ae",
+      "revId": "dbdae5c8c2a28f337cd2d7e0d8debc8c7c73cbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
