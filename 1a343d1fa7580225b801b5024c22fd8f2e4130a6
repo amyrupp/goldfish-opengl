@@ -93,6 +93,30 @@
       "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9642786e_527aa86b",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-11-16T01:22:50Z",
+      "side": 1,
+      "message": "The process should be like this:\n\n1) The guest want the host to share BLOCK_SIZE bytes of memory;\n2) The guest calls calls GOLDFISH_ADDRESS_SPACE_IOCTL_ALLOCATE_BLOCK with BLOCK_SIZE, it returns an offset a physical address;\n3) The guest passes the physical address to the host;\n4) The host allocates memory and uses the physical address (from step2) provided to plug its memory into and returns its pointer to the guest;\n5) The guest passes the offset (from step2) to mmap to get a userspace pointer;\n6) The guest adjusts the pointer received from step5 using host\u0027s pointer to access host\u0027s memory.",
+      "parentUuid": "04b2483b_ed3e6e07",
+      "range": {
+        "startLine": 127,
+        "startChar": 69,
+        "endLine": 127,
+        "endChar": 79
+      },
+      "revId": "1a343d1fa7580225b801b5024c22fd8f2e4130a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
