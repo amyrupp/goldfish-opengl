@@ -42,6 +42,7 @@ public:
     VulkanHandleMapping* createMapping();
     VulkanHandleMapping* unwrapMapping();
     VulkanHandleMapping* destroyMapping();
+    VulkanHandleMapping* identityMapping();
 private:
     class Impl;
     std::unique_ptr<Impl> mImpl;
