@@ -16,6 +16,8 @@
 #include "android/base/files/Stream.h"
 #include "android/base/files/StreamSerializing.h"
 
+#include "VulkanHandleMapping.h"
+
 #include <memory>
 
 class IOStream;
@@ -40,6 +42,14 @@ public:
 
     ssize_t read(void *buffer, size_t size) override;
     ssize_t write(const void *buffer, size_t size) override;
+
+    void registerHandleMapping(VulkanHandleMapping* mapping) {
+        handleMapping = mapping;
+    }
+    VulkanHandleMapping* handleMapping = nullptr;
+
+    // Frees everything that got alloc'ed.
+    void clearPool();
 
 private:
     class Impl;

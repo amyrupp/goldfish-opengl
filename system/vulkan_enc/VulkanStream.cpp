@@ -54,6 +54,10 @@ public:
         return size;
     }
 
+    void clearPool() {
+        mPool.freeAll();
+    }
+
 private:
     size_t oustandingWriteBuffer() const {
         return mWritePos;
@@ -143,6 +147,10 @@ ssize_t VulkanStream::read(void *buffer, size_t size) {
 
 ssize_t VulkanStream::write(const void *buffer, size_t size) {
     return mImpl->write(buffer, size);
+}
+
+void VulkanStream::clearPool() {
+    mImpl->clearPool();
 }
 
 VulkanCountingStream::VulkanCountingStream() : VulkanStream(nullptr) { }
