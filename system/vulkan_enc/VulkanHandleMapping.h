@@ -132,6 +132,59 @@ public:
     virtual void mapHandles_VkDebugUtilsMessengerEXT_u64(const VkDebugUtilsMessengerEXT* handles, uint64_t* handle_u64s, size_t count = 1) = 0;
 #endif
 
+    virtual void mapHandles_u64_VkInstance(const uint64_t* handle_u64s, VkInstance* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDevice(const uint64_t* handle_u64s, VkDevice* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkQueue(const uint64_t* handle_u64s, VkQueue* handles, size_t count = 1) = 0;
+
+    virtual void mapHandles_u64_VkSemaphore(const uint64_t* handle_u64s, VkSemaphore* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkCommandBuffer(const uint64_t* handle_u64s, VkCommandBuffer* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDeviceMemory(const uint64_t* handle_u64s, VkDeviceMemory* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkBuffer(const uint64_t* handle_u64s, VkBuffer* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkImage(const uint64_t* handle_u64s, VkImage* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkShaderModule(const uint64_t* handle_u64s, VkShaderModule* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkPipelineLayout(const uint64_t* handle_u64s, VkPipelineLayout* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkRenderPass(const uint64_t* handle_u64s, VkRenderPass* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkPipeline(const uint64_t* handle_u64s, VkPipeline* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkPipelineCache(const uint64_t* handle_u64s, VkPipelineCache* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDescriptorSetLayout(const uint64_t* handle_u64s, VkDescriptorSetLayout* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkSampler(const uint64_t* handle_u64s, VkSampler* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDescriptorPool(const uint64_t* handle_u64s, VkDescriptorPool* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkImageView(const uint64_t* handle_u64s, VkImageView* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDescriptorSet(const uint64_t* handle_u64s, VkDescriptorSet* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkBufferView(const uint64_t* handle_u64s, VkBufferView* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkCommandPool(const uint64_t* handle_u64s, VkCommandPool* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkFramebuffer(const uint64_t* handle_u64s, VkFramebuffer* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkPhysicalDevice(const uint64_t* handle_u64s, VkPhysicalDevice* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkFence(const uint64_t* handle_u64s, VkFence* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkEvent(const uint64_t* handle_u64s, VkEvent* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkQueryPool(const uint64_t* handle_u64s, VkQueryPool* handles, size_t count = 1) = 0;
+
+    virtual void mapHandles_u64_VkSamplerYcbcrConversion(const uint64_t* handle_u64s, VkSamplerYcbcrConversion* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDescriptorUpdateTemplate(const uint64_t* handle_u64s, VkDescriptorUpdateTemplate* handles, size_t count = 1) = 0;
+
+#ifdef VK_KHR_swapchain
+    virtual void mapHandles_u64_VkSurfaceKHR(const uint64_t* handle_u64s, VkSurfaceKHR* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkSwapchainKHR(const uint64_t* handle_u64s, VkSwapchainKHR* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_KHR_display
+    virtual void mapHandles_u64_VkDisplayKHR(const uint64_t* handle_u64s, VkDisplayKHR* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDisplayModeKHR(const uint64_t* handle_u64s, VkDisplayModeKHR* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_NVX_device_generated_commands
+    virtual void mapHandles_u64_VkObjectTableNVX(const uint64_t* handle_u64s, VkObjectTableNVX* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkIndirectCommandsLayoutNVX(const uint64_t* handle_u64s, VkIndirectCommandsLayoutNVX* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_EXT_validation_cache
+    virtual void mapHandles_u64_VkValidationCacheEXT(const uint64_t* handle_u64s, VkValidationCacheEXT* handles, size_t count = 1) = 0;
+#endif
+
+#ifdef VK_EXT_debug_report
+    virtual void mapHandles_u64_VkDebugReportCallbackEXT(const uint64_t* handle_u64s, VkDebugReportCallbackEXT* handles, size_t count = 1) = 0;
+    virtual void mapHandles_u64_VkDebugUtilsMessengerEXT(const uint64_t* handle_u64s, VkDebugUtilsMessengerEXT* handles, size_t count = 1) = 0;
+#endif
 };
 
 } // namespace goldfish_vk
