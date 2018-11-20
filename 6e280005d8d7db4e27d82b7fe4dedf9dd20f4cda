@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60939cda_6ff9c5df",
+        "filename": "/MERGE_LIST",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-20T01:51:49Z",
+      "side": 1,
+      "message": "This part isn\u0027t needed because this targets aosp-master, right?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 52
+      },
+      "revId": "6e280005d8d7db4e27d82b7fe4dedf9dd20f4cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
