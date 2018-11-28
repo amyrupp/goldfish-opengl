@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 #include "Resources.h"
+#include "ResourceTracker.h"
+#include "VkEncoder.h"
 
 #include "android/base/AlignedBuf.h"
 
@@ -125,7 +127,10 @@ GOLDFISH_VK_LIST_TRIVIAL_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_DELETE_GOLDFI
 
 // Custom definitions///////////////////////////////////////////////////////////
 
-VkResult goldfish_vkEnumerateInstanceVersion(uint32_t* apiVersion) {
+VkResult goldfish_vkEnumerateInstanceVersion(
+    void*,
+    VkResult,
+    uint32_t* apiVersion) {
     if (apiVersion) {
         *apiVersion = VK_MAKE_VERSION(1, 0, 0);
     }
@@ -133,6 +138,8 @@ VkResult goldfish_vkEnumerateInstanceVersion(uint32_t* apiVersion) {
 }
 
 VkResult goldfish_vkEnumerateDeviceExtensionProperties(
+    void*,
+    VkResult,
     VkPhysicalDevice, const char*,
     uint32_t *pPropertyCount, VkExtensionProperties *) {
     *pPropertyCount = 0;
@@ -140,10 +147,26 @@ VkResult goldfish_vkEnumerateDeviceExtensionProperties(
 }
 
 void goldfish_vkGetPhysicalDeviceProperties2(
+    void*,
     VkPhysicalDevice,
     VkPhysicalDeviceProperties2*)
 {
     // no-op
+}
+
+VkResult goldfish_vkCreateDevice(
+    void* opaque,
+    VkResult host_return,
+    VkPhysicalDevice physicalDevice,
+    const VkDeviceCreateInfo* pCreateInfo,
+    const VkAllocationCallbacks* pAllocator,
+    VkDevice* pDevice) {
+
+    if (host_return != VK_SUCCESS) return host_return;
+
+
+
+    return host_return;
 }
 
 VkDeviceMemory new_from_host_VkDeviceMemory(VkDeviceMemory mem) {
@@ -193,6 +216,8 @@ void delete_goldfish_VkDeviceMemory(VkDeviceMemory mem) {
 }
 
 VkResult goldfish_vkAllocateMemory(
+    void* opaque,
+    VkResult host_return,
     VkDevice,
     const VkMemoryAllocateInfo* pAllocateInfo,
     const VkAllocationCallbacks*,
@@ -202,6 +227,9 @@ VkResult goldfish_vkAllocateMemory(
     goldfish_VkDeviceMemory* mem = as_goldfish_VkDeviceMemory(*pMemory);
 
     VkDeviceSize size = pAllocateInfo->allocationSize;
+
+    VkEncoder* enc = (VkEncoder*)opaque;
+    // Ask for device memory properties
 
     // This is a strict alignment; we do not expect any
     // actual device to have more stringent requirements
@@ -213,6 +241,8 @@ VkResult goldfish_vkAllocateMemory(
 }
 
 VkResult goldfish_vkMapMemory(
+    void*,
+    VkResult,
     VkDevice,
     VkDeviceMemory memory,
     VkDeviceSize offset,
@@ -238,6 +268,7 @@ VkResult goldfish_vkMapMemory(
 }
 
 void goldfish_vkUnmapMemory(
+    void*,
     VkDevice,
     VkDeviceMemory) {
     // no-op
