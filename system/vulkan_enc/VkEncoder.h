@@ -32,7 +32,7 @@
 class IOStream;
 
 
-
+namespace goldfish_vk {
 
 
 class VkEncoder {
@@ -1747,4 +1747,4 @@ private:
     std::unique_ptr<Impl> mImpl;
 };
 
-
+} // namespace goldfish_vk
