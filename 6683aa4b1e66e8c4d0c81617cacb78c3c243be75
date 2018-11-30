@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466c57ff_52efaba7",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-11-30T23:51:24Z",
+      "side": 1,
+      "message": "these paths seem to be the slowest; can we get breakdown of how long it takes for each of the major ops (allocate, dma call, mmap, replace, etc?)",
+      "revId": "6683aa4b1e66e8c4d0c81617cacb78c3c243be75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
