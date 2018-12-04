@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ec3819_78a5719c",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2018-12-04T01:41:02Z",
+      "side": 1,
+      "message": "nit: print error message here as it\u0027s an abort, to make debugging easier",
+      "revId": "3dd0c727aa6152c3548158d74b505a1bd96113d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
