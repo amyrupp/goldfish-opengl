@@ -75,8 +75,11 @@ private:
             primitiveRestartEnabled(_primitiveRestart) { }
 
         bool operator<(const IndexRangeKey& rhs) const {
+<<<<<<< HEAD   (29c99d [vulkan] Express validation in terms of VkEventHandler)
+=======
+            size_t start_other = rhs.offset;
+>>>>>>> BRANCH (4178a7 Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
             size_t end = offset + count * glSizeof(type);
-            size_t end_other = rhs.offset + rhs.count * glSizeof(rhs.type);
 
             if (offset != rhs.offset) return offset < rhs.offset;
             if (end != end_other) return end < end_other;
