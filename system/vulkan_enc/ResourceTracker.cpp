@@ -372,7 +372,7 @@ public:
         if (!cb_handle) return;
 
         VkNativeBufferANDROID* nativeInfoOut =
-            reinterpret_cast<VkNativeBufferANDROID*>(local_pCreateInfo);
+                const_cast<VkNativeBufferANDROID*>(local_pCreateInfo->pNext);
 
         if (!nativeInfoOut->handle) {
             ALOGE("FATAL: Local native buffer info not properly allocated!");
