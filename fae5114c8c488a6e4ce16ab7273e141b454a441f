@@ -46,6 +46,30 @@
       "revId": "fae5114c8c488a6e4ce16ab7273e141b454a441f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221c5a82_21090347",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-12-17T18:42:07Z",
+      "side": 1,
+      "message": "Maybe put const_cast then to avoid mixing c++ and c?",
+      "parentUuid": "3c796d0a_3f4d8fa6",
+      "range": {
+        "startLine": 376,
+        "startChar": 16,
+        "endLine": 376,
+        "endChar": 23
+      },
+      "revId": "fae5114c8c488a6e4ce16ab7273e141b454a441f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
