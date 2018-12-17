@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da4d0815_93deed49",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2018-12-17T18:31:55Z",
+      "side": 1,
+      "message": "Is this for const cast?",
+      "range": {
+        "startLine": 376,
+        "startChar": 16,
+        "endLine": 376,
+        "endChar": 23
+      },
+      "revId": "fae5114c8c488a6e4ce16ab7273e141b454a441f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
