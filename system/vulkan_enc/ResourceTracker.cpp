@@ -23,6 +23,7 @@
 #include "android/base/synchronization/AndroidLock.h"
 
 #include "gralloc_cb.h"
+#include "goldfish_address_space.h"
 #include "goldfish_vk_private_defs.h"
 
 #include <unordered_map>
@@ -120,6 +121,8 @@ public:
         VkDeviceSize mappedSize = 0;
         uint8_t* mappedPtr = nullptr;
         uint32_t memoryTypeIndex = 0;
+        bool directMapped = false;
+        GoldfishAddressSpaceBlock goldfishAddressSpaceBlock;
     };
 
 #define HANDLE_REGISTER_IMPL_IMPL(type) \
@@ -145,13 +148,19 @@ public:
 
     void unregister_VkDeviceMemory(VkDeviceMemory mem) {
         AutoLock lock(mLock);
+
         auto it = info_VkDeviceMemory.find(mem);
         if (it == info_VkDeviceMemory.end()) return;
 
         auto& memInfo = it->second;
-        if (memInfo.mappedPtr) {
+
+        if (memInfo.mappedPtr && !memInfo.directMapped) {
             aligned_buf_free(memInfo.mappedPtr);
         }
+
+        // Direct mapping is erased by GoldfishAddressSpaceBlock's
+        // dtor
+        info_VkDeviceMemory.erase(mem);
     }
 
     void setDeviceInfo(VkDevice device,
@@ -242,6 +251,11 @@ public:
         if (!features || mFeatureInfo) return;
         mFeatureInfo.reset(new EmulatorFeatureInfo);
         *mFeatureInfo = *features;
+
+        if (mFeatureInfo->hasDirectMem) {
+            mGoldfishAddressSpaceBlockProvider.reset(
+                new GoldfishAddressSpaceBlockProvider);
+        }
     }
 
     VkResult on_vkEnumerateInstanceVersion(
@@ -295,7 +309,7 @@ public:
     }
 
     VkResult on_vkAllocateMemory(
-        void*,
+        void* context,
         VkResult input_result,
         VkDevice device,
         const VkMemoryAllocateInfo* pAllocateInfo,
@@ -307,17 +321,49 @@ public:
         VkDeviceSize allocationSize = pAllocateInfo->allocationSize;
         VkDeviceSize mappedSize = getNonCoherentExtendedSize(device, allocationSize);
         uint8_t* mappedPtr = nullptr;
-
-        if (isMemoryTypeHostVisible(device, pAllocateInfo->memoryTypeIndex)) {
+        bool hostVisible =
+            isMemoryTypeHostVisible(device, pAllocateInfo->memoryTypeIndex);
+        if (hostVisible && !mGoldfishAddressSpaceBlockProvider) {
             mappedPtr = (uint8_t*)aligned_buf_alloc(4096, mappedSize);
-            D("host visible alloc: size 0x%llx host ptr %p mapped size 0x%llx",
-              (unsigned long long)size, mem->ptr,
-              (unsigned long long)mem->mappedSize);
+            D("host visible alloc (non-direct): "
+              "size 0x%llx host ptr %p mapped size 0x%llx",
+              (unsigned long long)allocationSize, mappedPtr,
+              (unsigned long long)mappedSize);
         }
 
         setDeviceMemoryInfo(
             *pMemory, allocationSize, mappedSize, mappedPtr,
-            pAllocateInfo->memoryTypeIndex);
+            pAllocateInfo->memoryTypeIndex, doDirectMap);
+
+        bool doDirectMap =
+            hostVisible && mGoldfishAddressSpaceBlockProvider;
+
+        if (doDirectMap) {
+            VkEncoder* enc = (VkEncoder*)context;
+            VkResult directMapResult =
+                enc->vkMapMemoryIntoAddressSpaceGOOGLE(
+                    device, *pMemory, (void**)(&mappedPtr));
+
+            if (directMapResult != VK_SUCCESS) {
+                return directMapResult;
+            }
+
+            AutoLock lock(mLock);
+
+            auto it = info_VkDeviceMemory.find(memory);
+            if (it == info_VkDeviceMemory.end()) {
+                return VK_ERROR_INITIALIZATION_FAILED;
+            }
+
+            auto& info = it->second;
+            info.mappedPtr = mappedPtr;
+            info.directMapped = true;
+
+            D("host visible alloc (direct): "
+              "size 0x%llx host ptr %p mapped size 0x%llx",
+              (unsigned long long)allocationSize, mappedPtr,
+              (unsigned long long)mappedSize);
+        }
 
         return input_result;
     }
@@ -397,9 +443,68 @@ public:
         }
     }
 
+    VkResult on_vkMapMemoryIntoAddresSpaceGOOGLE_pre(
+        void*,
+        VkResult,
+        VkDevice,
+        VkDeviceMemory memory,
+        void** ppData) {
+
+        AutoLock lock(mLock);
+
+        auto it = info_VkDeviceMemory.find(memory);
+        if (it == info_VkDeviceMemory.end()) {
+            return VK_ERROR_OUT_OF_HOST_MEMORY;
+        }
+
+        auto& memInfo = it->second;
+        auto& block = memInfo.goldfishAddressSpaceBlock;
+
+        block.allocate(
+            mGoldfishAddressSpaceBlockProvider.get(),
+            memInfo->mappedSize);
+
+        *ppData = (void*)(uintptr_t)block.physAddr();
+
+        return VK_SUCCESS;
+    }
+
+    VkResult on_vkMapMemoryIntoAddresSpaceGOOGLE(
+        void*,
+        VkResult input_result,
+        VkDevice,
+        VkDeviceMemory memory,
+        void** ppData) {
+
+        if (input_result != VK_SUCCESS) {
+            return input_result;
+        }
+
+        // Now ppData points to the gpu addr from host.
+        AutoLock lock(mLock);
+
+        auto it = info_VkDeviceMemory.find(memory);
+        if (it == info_VkDeviceMemory.end()) {
+            return VK_ERROR_OUT_OF_HOST_MEMORY;
+        }
+
+        auto& memInfo = it->second;
+        auto& block = memInfo.goldfishAddressSpaceBlock;
+
+        uint64_t gpuAddr =
+            (uint64_t)(uintptr_t)(*ppData);
+
+        void* userPtr = block.mmap(gpuAddr);
+
+        *ppData = userPtr;
+
+        return input_result;
+    }
+
 private:
     mutable Lock mLock;
     std::unique_ptr<EmulatorFeatureInfo> mFeatureInfo;
+    std::unique_ptr<GoldfishAddressSpaceBlockProvider> mGoldfishAddressSpaceBlockProvider;
 };
 ResourceTracker::ResourceTracker() : mImpl(new ResourceTracker::Impl()) { }
 ResourceTracker::~ResourceTracker() { }
@@ -543,6 +648,26 @@ void ResourceTracker::unwrap_VkNativeBufferANDROID(
 
 void ResourceTracker::unwrap_vkAcquireImageANDROID_nativeFenceFd(int fd, int* fd_out) {
     mImpl->unwrap_vkAcquireImageANDROID_nativeFenceFd(fd, fd_out);
+}
+
+VkResult ResouceTracker::on_vkMapMemoryIntoAddresSpaceGOOGLE_pre(
+    void* context,
+    VkResult input_result,
+    VkDevice device,
+    VkDeviceMemory memory,
+    void** ppData) {
+    return mImpl->on_vkMapMemoryIntoAddresSpaceGOOGLE_pre(
+        context, input_result, device, memory, ppData);
+}
+
+VkResult ResouceTracker::on_vkMapMemoryIntoAddresSpaceGOOGLE(
+    void* context,
+    VkResult input_result,
+    VkDevice device,
+    VkDeviceMemory memory,
+    void** ppData) {
+    return mImpl->on_vkMapMemoryIntoAddresSpaceGOOGLE(
+        context, input_result, device, memory, ppData);
 }
 
 } // namespace goldfish_vk
