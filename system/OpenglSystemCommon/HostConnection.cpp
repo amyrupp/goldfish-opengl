@@ -384,3 +384,17 @@ void HostConnection::queryAndSetNoErrorState(ExtendedRCEncoderContext* rcEnc) {
         m_noHostError = true;
     }
 }
+
+void HostConnection::queryAndSetDirectMemSupport(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kGLDirectMem) != std::string::npos) {
+        rcEnc->featureInfo()->hasDirectMem = true;
+    }
+}
+
+void HostConnection::queryAndSetVulkanSupport(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kVulkan) != std::string::npos) {
+        rcEnc->featureInfo()->hasVulkan = true;
+    }
+}
