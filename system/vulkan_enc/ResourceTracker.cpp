@@ -323,6 +323,11 @@ public:
         // no-op
     }
 
+    void on_vkGetPhysicalDeviceMemoryProperties(
+        void*,
+        VkPhysicalDevice,
+        VkPhysicalDeviceMemoryProperties*) { }
+
     VkResult on_vkCreateDevice(
         void* context,
         VkResult input_result,
@@ -668,6 +673,14 @@ void ResourceTracker::on_vkGetPhysicalDeviceProperties2(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceProperties2* pProperties) {
     mImpl->on_vkGetPhysicalDeviceProperties2(context, physicalDevice, pProperties);
+}
+
+void ResourceTracker::on_vkGetPhysicalDeviceMemoryProperties(
+    void* context,
+    VkPhysicalDevice physicalDevice,
+    VkPhysicalDeviceMemoryProperties* pMemoryProperties) {
+    mImpl->on_vkGetPhysicalDeviceMemoryProperties(
+        context, physicalDevice, pMemoryProperties);
 }
 
 VkResult ResourceTracker::on_vkCreateDevice(

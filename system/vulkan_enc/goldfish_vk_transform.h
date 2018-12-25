@@ -29,6 +29,7 @@
 
 #include "vk_platform_compat.h"
 
+#include "goldfish_vk_private_defs.h"
 #include "ResourceTracker.h"
 
 
