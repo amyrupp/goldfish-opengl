@@ -79,6 +79,10 @@ void initHostVisibleMemoryVirtualizationInfo(
     bool hasDirectMem,
     HostVisibleMemoryVirtualizationInfo* info_out) {
 
+    if (info_out->initialized) return;
+
+    info_out->initialized = true;
+
     info_out->memoryPropertiesSupported =
         canFitVirtualHostVisibleMemoryInfo(memoryProperties);
 
@@ -117,6 +121,7 @@ void initHostVisibleMemoryVirtualizationInfo(
 
         const auto& type = memoryProperties->memoryTypes[i];
         if (type.propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) {
+            uint32_t heapIndex = type.heapIndex;
 
             auto& guestMemoryType =
                 info_out->guestMemoryProperties.memoryTypes[i];
@@ -142,14 +147,15 @@ void initHostVisibleMemoryVirtualizationInfo(
 
             // Remove device local from the new virtual memory type.
             newVirtualMemoryType.propertyFlags =
-                guestMemoryType.propertyFlags &
+                type.propertyFlags &
                 ~(VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
             // In the corresponding new memory heap, copy the information over,
             // remove device local flags, and resize it based on what is
             // supported by the PCI device.
-            newVirtualMemoryHeap.flags =
-                newVirtualMemoryHeap.flags &
+            newVirtualMemoryHeap =
+                memoryProperties->memoryHeaps[heapIndex];
+            newVirtualMemoryHeap.flags &
                 ~(VK_MEMORY_HEAP_DEVICE_LOCAL_BIT);
 
             // TODO: Figure out how to support bigger sizes
@@ -170,6 +176,9 @@ void initHostVisibleMemoryVirtualizationInfo(
             ++firstFreeHeapIndex;
         }
     }
+
+    info_out->guestMemoryProperties.memoryTypeCount = firstFreeTypeIndex;
+    info_out->guestMemoryProperties.memoryHeapCount = firstFreeHeapIndex;
 }
 
 } // namespace goldfish_vk
