@@ -115,6 +115,7 @@ public:
         VkPhysicalDevice physdev;
         VkPhysicalDeviceProperties props;
         VkPhysicalDeviceMemoryProperties memProps;
+        HostMemAlloc hostMemAllocs[VK_MAX_MEMORY_TYPES] = {};
     };
 
     struct VkDeviceMemory_Info {
@@ -125,6 +126,7 @@ public:
         bool directMapped = false;
         std::unique_ptr<GoldfishAddressSpaceBlock>
             goldfishAddressSpaceBlock = {};
+        SubAlloc subAlloc;
     };
 
 #define HANDLE_REGISTER_IMPL_IMPL(type) \
@@ -158,6 +160,10 @@ public:
 
         if (memInfo.mappedPtr && !memInfo.directMapped) {
             aligned_buf_free(memInfo.mappedPtr);
+        }
+
+        if (memInfo.directMapped) {
+            subFreeHostMemory(memInfo.subAlloc);
         }
 
         // Direct mapping is erased by GoldfishAddressSpaceBlock's
@@ -425,62 +431,88 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        input_result =
-            enc->vkAllocateMemory(device, pAllocateInfo, pAllocator, pMemory);
-        
-        if (input_result != VK_SUCCESS) return input_result;
+        // Device local memory: pass through
+        if (!isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex) {
 
-        VkDeviceSize allocationSize = pAllocateInfo->allocationSize;
-        VkDeviceSize mappedSize = getNonCoherentExtendedSize(device, allocationSize);
-        uint8_t* mappedPtr = nullptr;
-        bool hostVisible =
-            isMemoryTypeHostVisible(device, pAllocateInfo->memoryTypeIndex);
+            input_result =
+                enc->vkAllocateMemory(
+                    device, pAllocateInfo, pAllocator, pMemory);
+            
+            if (input_result != VK_SUCCESS) return input_result;
+
+            VkDeviceSize allocationSize = pAllocateInfo->allocationSize;
+            setDeviceMemoryInfo(
+                device, *pMemory,
+                pAllocateInfo->allocationSize,
+                0, nullptr,
+                pAllocateInfo->memoryTypeIndex);
+
+            return VK_SUCCESS;
+        }
+
+        // Host visible memory with no direct mapping support
         bool directMappingSupported = usingDirectMapping();
-        if (hostVisible && !directMappingSupported) {
-            mappedPtr = (uint8_t*)aligned_buf_alloc(4096, mappedSize);
+        if (!directMappingSupported) {
+            VkDeviceSize mappedSize =
+                getNonCoherentExtendedSize(device, allocationSize);
+            uint8_t* mappedPtr = (uint8_t*)aligned_buf_alloc(4096, mappedSize);
             D("host visible alloc (non-direct): "
               "size 0x%llx host ptr %p mapped size 0x%llx",
               (unsigned long long)allocationSize, mappedPtr,
               (unsigned long long)mappedSize);
+            setDeviceMemoryInfo(
+                device, *pMemory,
+                pAllocateInfo->allocationSize,
+                mappedSize, mappedPtr,
+                pAllocateInfo->memoryTypeIndex);
+            return VK_SUCCESS;
         }
 
-        setDeviceMemoryInfo(
-            device, *pMemory, allocationSize, mappedSize, mappedPtr,
-            pAllocateInfo->memoryTypeIndex);
+        // Host visible memory with direct mapping
+        AutoLock lock(mLock);
 
-        bool doDirectMap =
-            hostVisible && directMappingSupported;
+        auto it = info_VkDevice.find(device);
+        if (it == info_VkDevice.end()) return VK_ERROR_DEVICE_LOST;
+        auto& info = it->second;
 
-        if (doDirectMap) {
+        HostMemAlloc* hostMemAlloc =
+            &info.hostMemAllocs[pAllocateInfo->memoryTypeIndex];
 
-            uint64_t directMappedAddr = 0;
+        VkDeviceSize nonCoherentAtomSize =
+            info.props.limits.nonCoherentAtomSize;
+        VkResult hostMemAllocRes =
+            initHostMemAlloc(
+                enc, nonCoherentAtomSize,
+                device, pAllocateInfo,
+                hostMemAlloc);
 
-            VkResult directMapResult =
-                enc->vkMapMemoryIntoAddressSpaceGOOGLE(
-                    device, *pMemory, &directMappedAddr);
-
-            if (directMapResult != VK_SUCCESS) {
-                return directMapResult;
-            }
-
-            AutoLock lock(mLock);
-
-            auto it = info_VkDeviceMemory.find(*pMemory);
-            if (it == info_VkDeviceMemory.end()) {
-                return VK_ERROR_INITIALIZATION_FAILED;
-            }
-
-            auto& info = it->second;
-            info.mappedPtr = (uint8_t*)(uintptr_t)directMappedAddr;
-            info.directMapped = true;
-
-            D("host visible alloc (direct): "
-              "size 0x%llx host ptr %p mapped size 0x%llx",
-              (unsigned long long)allocationSize, info.mappedPtr,
-              (unsigned long long)mappedSize);
+        if (hostMemAllocRes != VK_SUCCESS) {
+            return hostMemAllocRes;
         }
 
-        return input_result;
+        VkDeviceMemory_Info memInfo;
+
+        subAllocHostMemory(
+            hostMemAlloc,
+            pAllocateInfo,
+            &memInfo.subAlloc);
+
+        memInfo.allocationSize = memInfo.subAlloc.subAllocSize;
+        memInfo.mappedSize = memInfo.subAlloc.subMappedSize;
+        memInfo.mappedPtr = memInfo.subAlloc.mappedPtr;
+        memInfo.memoryTypeIndex = pAllocateInfo->memoryTypeIndex;
+        memInfo.directMapped = true;
+
+        D("host visible alloc (direct, suballoc): "
+          "size 0x%llx ptr %p mapped size 0x%llx",
+          (unsigned long long)memInfo.allocationSize, memInfo.mappedPtr,
+          (unsigned long long)memInfo.mappedSisze);
+
+        info_VkDeviceMemory[memInfo.subAlloc.subMemory] = memInfo;
+
+        return VK_SUCCESS;
     }
 
     void on_vkFreeMemory(
@@ -489,8 +521,19 @@ public:
         VkDeviceMemory memory,
         const VkAllocationCallbacks* pAllocateInfo) {
 
-        VkEncoder* enc = (VkEncoder*)context;
-        enc->vkFreeMemory(device, memory, pAllocateInfo);
+        AutoLock lock(mLock);
+
+        auto it = info_VkDeviceMemory.find(memory);
+        if (it == info_VkDeviceMemory.end()) return;
+        const auto& info = it->second;
+
+        if (!info->directMapped) {
+            VkEncoder* enc = (VkEncoder*)context;
+            enc->vkFreeMemory(device, memory, pAllocateInfo);
+            return;
+        }
+
+        subFreeHostMemory(&info.subAlloc);
     }
 
     VkResult on_vkMapMemory(

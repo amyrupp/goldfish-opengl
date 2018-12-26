@@ -16,7 +16,17 @@
 
 #include <vulkan/vulkan.h>
 
+namespace android {
+namespace base {
+
+class SubAllocator;
+
+}
+}
+
 namespace goldfish_vk {
+
+class VkEncoder;
 
 struct HostVisibleMemoryVirtualizationInfo {
     bool initialized = false;
@@ -46,5 +56,52 @@ void initHostVisibleMemoryVirtualizationInfo(
     const VkPhysicalDeviceMemoryProperties* memoryProperties,
     bool directMemSupported,
     HostVisibleMemoryVirtualizationInfo* info_out);
+
+bool isHostVisibleMemoryTypeIndexForGuest(
+    const HostVisibleMemoryVirtualizationInfo* info,
+    uint32_t index);
+
+struct HostMemAlloc {
+    bool initialized = false;
+    VkResult initResult = VK_SUCCESS;
+    VkDevice device = nullptr;
+    uint32_t memoryTypeIndex = 0;
+    VkDeviceSize nonCoherentAtomSize = 0;
+    VkDeviceMemory memory = VK_NULL_HANDLE;
+    VkDeviceSize allocSize = 0;
+    VkDeviceSize mappedSize = 0;
+    uint8_t* mappedPtr = nullptr;
+    android::base::SubAllocator* subAlloc = nullptr;
+};
+
+VkResult initHostMemAlloc(
+    VkEncoder* enc,
+    VkDeviceSize nonCoherentAtomSize,
+    VkDevice device,
+    const VkMemoryAllocateInfo* allocInfo,
+    HostMemAlloc* out);
+
+void destroyHostMemAlloc(
+    VkEncoder* enc,
+    VkDevice device,
+    HostMemAlloc* toDestroy);
+
+struct SubAlloc {
+    uint8_t* mappedPtr = nullptr;
+    VkDeviceSize subAllocSize = 0;
+    VkDeviceSize subMappedSize = 0;
+
+    VkDeviceMemory baseMemory = VK_NULL_HANDLE;
+    VkDeviceSize baseOffset = 0;
+    SubAllocator* subAlloc = nullptr;
+    VkDeviceMemory subMemory = VK_NULL_HANDLE;
+};
+
+void subAllocHostMemory(
+    HostMemAlloc* alloc,
+    const VkMemoryAllocateInfo* pAllocateInfo,
+    SubAlloc* out);
+
+void subFreeHostMemory(SubAlloc* toFree);
 
 } // namespace goldfish_vk

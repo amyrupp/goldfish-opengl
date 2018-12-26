@@ -14,9 +14,18 @@
 // limitations under the License.
 #include "HostVisibleMemoryVirtualization.h"
 
+#include "android/base/SubAllocator.h"
+
+#include "Resources.h"
+#include "VkEncoder.h"
+
 #include <log/log.h>
 
 #include <set>
+
+#define VIRTUAL_HOST_VISIBLE_HEAP_SIZE 64ULL * (1048576ULL)
+
+using android::base::SubAllocator;
 
 namespace goldfish_vk {
 
@@ -40,33 +49,12 @@ bool canFitVirtualHostVisibleMemoryInfo(
     }
 
     uint32_t numFreeMemoryTypes = VK_MAX_MEMORY_TYPES - typeCount;
-    uint32_t numFreeMemoryHeaps = VK_MAX_MEMORY_HEAPS - heapCount;
-
     uint32_t hostVisibleMemoryTypeCount = 0;
-    uint32_t hostVisibleMemoryHeapCount = 0;
-    std::set<uint32_t> hostVisibleMemoryHeaps;
-
-    for (uint32_t i = 0; i < typeCount; ++i) {
-        const auto& type = memoryProperties->memoryTypes[i];
-        if (type.propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) {
-            ++hostVisibleMemoryTypeCount;
-            hostVisibleMemoryHeaps.insert(type.heapIndex);
-        }
-    }
-    hostVisibleMemoryHeapCount =
-        (uint32_t)hostVisibleMemoryHeaps.size();
 
     if (hostVisibleMemoryTypeCount > numFreeMemoryTypes) {
         ALOGE("Underlying device has too many host visible memory types (%u)"
               "and not enough free types (%u)",
               hostVisibleMemoryTypeCount, numFreeMemoryTypes);
-        canFit = false;
-    }
-
-    if (hostVisibleMemoryHeapCount > numFreeMemoryHeaps) {
-        ALOGE("Underlying device has too many host visible memory types (%u)"
-              "and not enough free types (%u)",
-              hostVisibleMemoryHeapCount, numFreeMemoryHeaps);
         canFit = false;
     }
 
@@ -161,7 +149,7 @@ void initHostVisibleMemoryVirtualizationInfo(
                 ~(VK_MEMORY_HEAP_DEVICE_LOCAL_BIT);
 
             // TODO: Figure out how to support bigger sizes
-            newVirtualMemoryHeap.size = 512ULL * 1048576ULL; // 512 MB
+            newVirtualMemoryHeap.size = VIRTUAL_HOST_VISIBLE_HEAP_SIZE;
 
             info_out->memoryTypeIndexMappingToHost[firstFreeTypeIndex] = i;
             info_out->memoryHeapIndexMappingToHost[firstFreeHeapIndex] = i;
@@ -175,17 +163,129 @@ void initHostVisibleMemoryVirtualizationInfo(
                 type.propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
 
             ++firstFreeTypeIndex;
-            ++firstFreeHeapIndex;
+
+            // Explicitly only create one new heap.
+            // ++firstFreeHeapIndex;
         }
     }
 
     info_out->guestMemoryProperties.memoryTypeCount = firstFreeTypeIndex;
-    info_out->guestMemoryProperties.memoryHeapCount = firstFreeHeapIndex;
+    info_out->guestMemoryProperties.memoryHeapCount = firstFreeHeapIndex + 1;
 
     for (uint32_t i = info_out->guestMemoryProperties.memoryTypeCount; i < VK_MAX_MEMORY_TYPES; ++i) {
         memset(&info_out->guestMemoryProperties.memoryTypes[i],
                0x0, sizeof(VkMemoryType));
     }
+}
+
+bool isHostVisibleMemoryTypeIndexForGuest(
+    const HostVisibleMemoryVirtualizationInfo* info,
+    uint32_t index) {
+    return info->guestMemoryProperties.memoryTypes[index].propertyFlags &
+           VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT;
+}
+
+VkResult initHostMemAlloc(
+    VkEncoder* enc,
+    VkDeviceSize nonCoherentAtomSize,
+    VkDevice device,
+    const VkMemoryAllocateInfo* allocInfo,
+    HostMemAlloc* out) {
+
+    if (out->initialized) {
+        return out->initResult;
+    }
+
+    VkMemoryAllocateInfo hostAllocInfo = *allocInfo;
+    hostAllocInfo.allocationSize = VIRTUAL_HOST_VISIBLE_HEAP_SIZE;
+    // TODO: Support dedicated allocation
+    hostAllocInfo.pNext = nullptr;
+
+    VkResult host_res =
+        enc->vkAllocateMemory(
+            device,
+            &hostAllocInfo,
+            nullptr,
+            &out->memory);
+
+    if (host_res != VK_SUCCESS) {
+        ALOGE("Could not allocate backing for virtual host visible memory: %d",
+              host_res);
+        out->initialized = true;
+        out->initResult = host_res;
+        return host_res;
+    }
+
+    out->device = device;
+    out->memoryTypeIndex = hostAllocInfo.memoryTypeIndex;
+    out->nonCoherentAtomSize = nonCoherentAtomSize;
+    out->allocSize = hostAllocInfo.allocationSize;
+    out->mappedSize =
+        out->nonCoherentAtomSize *
+        ((out->allocSize + out->nonCoherentAtomSize - 1) /
+         out->nonCoherentAtomSize);
+
+    uint64_t directMappedAddr = 0;
+    VkResult directMapResult =
+        enc->vkMapMemoryIntoAddressSpaceGOOGLE(
+            device, out->memory, &directMappedAddr);
+
+    if (directMapResult != VK_SUCCESS) {
+        out->initialized = true;
+        out->initResult = directMapResult;
+        return directMapResult;
+    }
+
+    out->mappedPtr =
+        (uint8_t*)(uintptr_t)directMappedAddr;
+
+    out->subAlloc = new
+        SubAllocator(
+            out->mappedPtr,
+            out->mappedSize,
+            out->nonCoherentAtomSize);
+
+    out->initialized = true;
+    out->initResult = VK_SUCCESS;
+    return VK_SUCCESS;
+}
+
+void destroyHostMemAlloc(
+    VkEncoder* enc,
+    VkDevice device,
+    HostMemAlloc* toDestroy) {
+    delete toDestroy->subAlloc;
+    enc->vkFreeMemory(device, toDestroy->memory, nullptr);
+}
+
+void subAllocHostMemory(
+    HostMemAlloc* alloc,
+    const VkMemoryAllocateInfo* pAllocateInfo,
+    SubAlloc* out) {
+    
+    VkDeviceSize mappedSize =
+        alloc->nonCoherentAtomSize * (
+            (pAllocateInfo->allocationSize +
+             alloc->nonCoherentAtomSize - 1) /
+            alloc->nonCoherentAtomSize;
+
+    void* subMapped = alloc->subAlloc->alloc(mappedSize);
+    out->mappedPtr = (uint8_t*)subMapped;
+
+    out->subAllocSize = pAllocateInfo->allocationSize;
+    out->subMappedSize = mappedSize;
+
+    out->baseMemory = alloc->memory;
+    out->baseOffset = alloc->getOffset(subMapped);
+    out->subAllocSize = alloc->subAlloc;
+
+    out->subMemory = new_from_host_VkDeviceMemory(nullptr);
+}
+
+void subFreeHostMemory(SubAlloc* toFree) {
+    delete_goldfish_VkDeviceMemory(toFree->subMemory);
+    toFree->subAlloc->free(toFree->mappedPtr);
+    memset(toFree, 0x0, sizeof(SubAlloc));
 }
 
 } // namespace goldfish_vk
