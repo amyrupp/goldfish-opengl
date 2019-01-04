@@ -13,6 +13,13 @@
 // limitations under the License.
 #include "goldfish_dma.h"
 
+#include <cutils/ashmem.h>
+
+#include <errno.h>
+#include <sys/mman.h>
+#include <stdlib.h>
+#include <string.h>
+
 int goldfish_dma_lock(struct goldfish_dma_context* cxt) {
     return 0;
 }
@@ -22,26 +29,52 @@ int goldfish_dma_unlock(struct goldfish_dma_context* cxt) {
 }
 
 int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
+    res->fd = ashmem_create_region("goldfish-dma", sz);
+
+    if (res->fd < 0) { return -errno; }
+
+    res->size = sz;
+    res->mapped_addr = 0;
     return 0;
 }
 
 void* goldfish_dma_map(struct goldfish_dma_context* cxt) {
-    return 0;
+    if (cxt->fd < 0) { return nullptr; }
+
+    void* res =
+        mmap(0, cxt->size, PROT_READ | PROT_WRITE, MAP_SHARED,
+             cxt->fd, 0);
+
+    cxt->mapped_addr =
+        reinterpret_cast<uint64_t>(res);
+
+    return res;
 }
 
 int goldfish_dma_unmap(struct goldfish_dma_context* cxt) {
+    if (cxt->mapped_addr) {
+        munmap((void *)cxt->mapped_addr, cxt->size);
+    }
+
+    cxt->mapped_addr = 0;
+    cxt->size = 0;
     return 0;
 }
 
 void goldfish_dma_write(struct goldfish_dma_context* cxt,
-                               const void* to_write,
-                               uint32_t sz) {
+                        const void* to_write,
+                        uint32_t sz) {
+    memcpy(
+        reinterpret_cast<void*>(cxt->mapped_addr),
+        to_write,
+        sz);
 }
 
 void goldfish_dma_free(goldfish_dma_context* cxt) {
+    (void)cxt;
 }
 
 uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
-    return 0;
+    return reinterpret_cast<uint64_t>(cxt->mapped_addr);
 }
 
