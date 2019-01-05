@@ -541,10 +541,25 @@ void GL2Encoder::s_glBindBuffer(void *self, GLenum target, GLuint id)
 {
     GL2Encoder *ctx = (GL2Encoder *) self;
     assert(ctx->m_state != NULL);
+
+    bool nop = id == ctx->m_state->getLastEncodedBufferBind(target);
+    
+    if (nop) return;
+
     ctx->m_state->bindBuffer(target, id);
     ctx->m_state->addBuffer(id);
-    // TODO set error state if needed;
-    ctx->m_glBindBuffer_enc(self, target, id);
+    ctx->m_glBindBuffer_enc(ctx, target, id);
+    ctx->m_state->setLastEncodedBufferBind(target, id);
+}
+
+void GL2Encoder::doBindBufferEncodeCached(GLenum target, GLuint id) {
+    bool encode = id != m_state->getLastEncodedBufferBind(target);
+    
+    if (encode) {
+        m_glBindBuffer_enc(this, target, id);
+    }
+
+    m_state->setLastEncodedBufferBind(target, id);
 }
 
 void GL2Encoder::s_glBufferData(void * self, GLenum target, GLsizeiptr size, const GLvoid * data, GLenum usage)
@@ -1199,7 +1214,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
             const GLClientState::BufferBinding& curr_binding = m_state->getCurrAttributeBindingInfo(i);
             GLuint bufferObject = curr_binding.buffer;
             if (hasClientArrays && lastBoundVbo != bufferObject) {
-                this->m_glBindBuffer_enc(this, GL_ARRAY_BUFFER, bufferObject);
+                doBindBufferEncodeCached(GL_ARRAY_BUFFER, bufferObject);
                 lastBoundVbo = bufferObject;
             }
 
@@ -1279,7 +1294,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
     }
 
     if (hasClientArrays && lastBoundVbo != m_state->currentArrayVbo()) {
-        this->m_glBindBuffer_enc(this, GL_ARRAY_BUFFER, m_state->currentArrayVbo());
+        doBindBufferEncodeCached(GL_ARRAY_BUFFER, m_state->currentArrayVbo());
     }
 }
 
@@ -1394,13 +1409,13 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
     if (ctx->m_state->currentIndexVbo() != 0) {
         if (!has_client_vertex_arrays) {
             ctx->sendVertexAttributes(0, maxIndex + 1, false);
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
             ctx->glDrawElementsOffset(ctx, mode, count, type, offset);
             ctx->flushDrawCall();
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
     if (adjustIndices) {
@@ -3046,7 +3061,7 @@ void GL2Encoder::s_glFlushMappedBufferRange(void* self, GLenum target, GLintptr 
     if (buf->shared_block.guestPtr()) {
         ctx->glFlushMappedBufferRangeDirect(
                 ctx, target,
-                totalOffset,
+                offset,
                 length,
                 buf->m_mappedAccess);
     } else {
@@ -3200,10 +3215,14 @@ void GL2Encoder::s_glBindBufferRange(void* self, GLenum target, GLuint index, GL
                  offset % ubo_offset_align,
                  GL_INVALID_VALUE);
 
+    if (ctx->m_state->isIndexedBindNoOp(target, index, buffer, offset, size, 0, 0)) return;
+
     state->bindBuffer(target, buffer);
     ctx->m_state->addBuffer(buffer);
     state->bindIndexedBuffer(target, index, buffer, offset, size, 0, 0);
-    ctx->m_glBindBufferRange_enc(self, target, index, buffer, offset, size);
+
+    ctx->m_glBindBufferRange_enc(ctx, target, index, buffer, offset, size);
+    ctx->m_state->setLastEncodedBufferBind(target, buffer);
 }
 
 void GL2Encoder::s_glBindBufferBase(void* self, GLenum target, GLuint index, GLuint buffer) {
@@ -3224,11 +3243,34 @@ void GL2Encoder::s_glBindBufferBase(void* self, GLenum target, GLuint index, GLu
                  index >= state->getMaxIndexedBufferBindings(target),
                  GL_INVALID_VALUE);
 
+    BufferData* buf = ctx->getBufferDataById(buffer);
+    GLsizeiptr size = buf ? buf->m_size : 0;
+
+    if (ctx->m_state->isIndexedBindNoOp(target, index, buffer, 0, size, 0, 0)) return;
+
     state->bindBuffer(target, buffer);
     ctx->m_state->addBuffer(buffer);
-    BufferData* buf = ctx->getBufferDataById(buffer);
-    state->bindIndexedBuffer(target, index, buffer, 0, buf ? buf->m_size : 0, 0, 0);
-    ctx->m_glBindBufferBase_enc(self, target, index, buffer);
+
+    state->bindIndexedBuffer(target, index, buffer, 0, size, 0, 0);
+
+    ctx->m_glBindBufferRange_enc(ctx, target, index, buffer, 0, size);
+    ctx->m_state->setLastEncodedBufferBind(target, buffer);
+}
+
+void GL2Encoder::doIndexedBufferBindEncodeCached(IndexedBufferBindOp op, GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size, GLintptr stride, GLintptr effectiveStride)
+{
+    if (m_state->isIndexedBindNoOp(target, index, buffer, offset, size, stride, effectiveStride)) return;
+
+    switch (op) {
+        case BindBufferBase:
+            // can emulate with bindBufferRange
+        case BindBufferRange:
+            m_glBindBufferRange_enc(this, target, index, buffer, offset, size);
+            break;
+        // TODO: other ops
+    }
+
+    m_state->setLastEncodedBufferBind(target, buffer);
 }
 
 void GL2Encoder::s_glCopyBufferSubData(void *self , GLenum readtarget, GLenum writetarget, GLintptr readoffset, GLintptr writeoffset, GLsizeiptr size) {
@@ -4117,13 +4159,13 @@ void GL2Encoder::s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei coun
     if (ctx->m_state->currentIndexVbo() != 0) {
         if (!has_client_vertex_arrays) {
             ctx->sendVertexAttributes(0, maxIndex + 1, false, primcount);
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
             ctx->glDrawElementsInstancedOffsetAEMU(ctx, mode, count, type, offset, primcount);
             ctx->flushDrawCall();
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
     if (adjustIndices) {
@@ -4210,13 +4252,13 @@ void GL2Encoder::s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GL
     if (ctx->m_state->currentIndexVbo() != 0) {
         if (!has_client_vertex_arrays) {
             ctx->sendVertexAttributes(0, maxIndex + 1, false);
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
             ctx->glDrawElementsOffset(ctx, mode, count, type, offset);
             ctx->flushDrawCall();
             adjustIndices = false;
         } else {
             BufferData * buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
-            ctx->m_glBindBuffer_enc(self, GL_ELEMENT_ARRAY_BUFFER, 0);
+            ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, 0);
         }
     }
     if (adjustIndices) {
@@ -4576,7 +4618,12 @@ void GL2Encoder::s_glBindSampler(void* self, GLuint unit, GLuint sampler) {
     ctx->glGetIntegerv(ctx, GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &maxCombinedUnits);
     SET_ERROR_IF(unit >= maxCombinedUnits, GL_INVALID_VALUE);
 
-    ctx->m_glBindSampler_enc(ctx, unit, sampler);
+    ctx->doSamplerBindEncodeCached(unit, sampler);
+}
+
+void GL2Encoder::doSamplerBindEncodeCached(GLuint unit, GLuint sampler) {
+    if (m_state->isSamplerBindNoOp(unit, sampler)) return;
+    m_glBindSampler_enc(this, unit, sampler);
 }
 
 GLsync GL2Encoder::s_glFenceSync(void* self, GLenum condition, GLbitfield flags) {
