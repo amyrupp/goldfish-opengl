@@ -1474,7 +1474,7 @@ GLint rcCompose_enc(void *self , uint32_t bufferSize, void* buffer)
 	return retval;
 }
 
-void rcInitSharedMemory_enc(void *self , uint64_t toHostAddr, uint64_t fromHostAddr)
+void rcInitSharedMemory_enc(void *self , uint64_t toHostAddr, uint64_t fromHostAddr, uint64_t toHostBufferAddr, uint64_t fromHostBufferAddr)
 {
 
 	renderControl_encoder_context_t *ctx = (renderControl_encoder_context_t *)self;
@@ -1484,7 +1484,7 @@ void rcInitSharedMemory_enc(void *self , uint64_t toHostAddr, uint64_t fromHostA
 
 	 unsigned char *ptr;
 	 unsigned char *buf;
-	 const size_t sizeWithoutChecksum = 8 + 8 + 8;
+	 const size_t sizeWithoutChecksum = 8 + 8 + 8 + 8 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
 	stream->prepareEncode();
@@ -1495,6 +1495,8 @@ void rcInitSharedMemory_enc(void *self , uint64_t toHostAddr, uint64_t fromHostA
 
 		memcpy(ptr, &toHostAddr, 8); ptr += 8;
 		memcpy(ptr, &fromHostAddr, 8); ptr += 8;
+		memcpy(ptr, &toHostBufferAddr, 8); ptr += 8;
+		memcpy(ptr, &fromHostBufferAddr, 8); ptr += 8;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
 	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;

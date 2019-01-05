@@ -15,6 +15,19 @@
 */
 #include "QemuPipeStream.h"
 
+#include "android/base/ring_buffer.h"
+#include "goldfish_dma.h"
+
+struct SharedMemoryCommandInfo {
+    goldfish_dma_context* dmaContext;
+    goldfish_dma_context* dmaBufferContext;
+    ring_buffer* ring;
+    void* buffer;
+    ring_buffer_view ringBufferView;
+    uint64_t addr;
+    uint64_t bufferAddr;
+};
+
 #include <cutils/log.h>
 #include <errno.h>
 #include <stdio.h>
@@ -22,11 +35,29 @@
 #include <unistd.h>
 #include <string.h>
 
+#define PIPE_STREAM_DEBUG 0
+
+#if PIPE_STREAM_DEBUG
+#define D(fmt,...) ALOGD("%s:%d " fmt, __func__, __LINE__, ##__VA_ARGS__);
+#else
+#define D(fmt,...)
+#endif
+
 QemuPipeStream::QemuPipeStream(size_t bufSize) :
     IOStream(bufSize),
     m_sock((QEMU_PIPE_HANDLE)(-1)),
     m_bufsize(bufSize),
-    m_buf(NULL)
+    m_buf(NULL),
+    m_toHostRingBuffer(NULL),
+    m_toHostRingBufferView(NULL),
+    m_fromHostRingBuffer(NULL),
+    m_fromHostRingBufferView(NULL),
+    m_sharedMemoryCommandContext(NULL),
+    m_startSharedMemoryCommands(NULL),
+    m_restartingSharedMemoryCommands(false),
+    m_firstSharedMemoryStart(true),
+    m_sharedMemoryActive(false),
+    m_sharedMemoryHangingUp(false)
 {
 }
 
@@ -40,9 +71,26 @@ QemuPipeStream::QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize) :
 
 QemuPipeStream::~QemuPipeStream()
 {
+        ALOGD("%s: BEGIN QEMU PIPE CLOSE\n", __func__);
     if (valid()) {
+
+        ALOGD("%s: IS VALID\n", __func__);
+        if (m_sharedMemoryActive) {
+            m_endSharedMemoryCommands(m_sharedMemoryCommandContext);
+            D("waiting for consumer hangup");
+            flush();
+            ring_buffer_producer_wait_hangup(m_toHostRingBuffer);
+            D("consumer hung up");
+            m_sharedMemoryHangingUp = true;
+            m_sharedMemoryActive = false;
+        }
+
         flush();
+        ALOGD("%s: QEMU PIPE CLOSE\n", __func__);
         qemu_pipe_close(m_sock);
+    } else {
+        ALOGD("%s: NOT VALID\n", __func__);
+
     }
     if (m_buf != NULL) {
         free(m_buf);
@@ -59,6 +107,10 @@ int QemuPipeStream::connect(void)
         return -1;
     }
     return 0;
+}
+
+void QemuPipeStream::prepareEncode() {
+    restartSharedMemoryCommands();
 }
 
 void *QemuPipeStream::allocBuffer(size_t minSize)
@@ -103,30 +155,39 @@ int QemuPipeStream::writeFully(const void *buf, size_t len)
        return 0;
     }
 
-    size_t res = len;
-    int retval = 0;
+    if (m_restartingSharedMemoryCommands || !m_sharedMemoryActive) {
+        D("GUEST pipe writing %zu", len);
+        size_t res = len;
+        int retval = 0;
 
-    while (res > 0) {
-        ssize_t stat = qemu_pipe_write(m_sock, (const char *)(buf) + (len - res), res);
-        if (stat > 0) {
-            res -= stat;
-            continue;
+        while (res > 0) {
+            ssize_t stat = qemu_pipe_write(m_sock, (const char *)(buf) + (len - res), res);
+            if (stat > 0) {
+                res -= stat;
+                continue;
+            }
+            if (stat == 0) { /* EOF */
+                ERR("QemuPipeStream::writeFully failed: premature EOF\n");
+                retval = -1;
+                break;
+            }
+            if (qemu_pipe_try_again()) {
+                continue;
+            }
+            retval =  stat;
+            ERR("QemuPipeStream::writeFully failed: %s, lethal error, exiting.\n",
+                    strerror(errno));
+            abort();
         }
-        if (stat == 0) { /* EOF */
-            ERR("QemuPipeStream::writeFully failed: premature EOF\n");
-            retval = -1;
-            break;
-        }
-        if (qemu_pipe_try_again()) {
-            continue;
-        }
-        retval =  stat;
-        ERR("QemuPipeStream::writeFully failed: %s, lethal error, exiting.\n",
-                strerror(errno));
-        abort();
+        //DBG("<< QemuPipeStream::writeFully %d\n", len );
+        return retval;
+    } else {
+        D("GUEST ring %p writing %zu write read pos %u %u",
+          m_toHostRingBuffer, len,
+          m_toHostRingBuffer->write_pos, m_toHostRingBuffer->read_pos);
+        ring_buffer_write_fully(m_toHostRingBuffer, m_toHostRingBufferView, buf, len);
+        return 0;
     }
-    //DBG("<< QemuPipeStream::writeFully %d\n", len );
-    return retval;
 }
 
 QEMU_PIPE_HANDLE QemuPipeStream::getSocket() const {
@@ -147,26 +208,36 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
         }
         return NULL;  // do not allow NULL buf in that implementation
     }
-    size_t res = len;
-    while (res > 0) {
-        ssize_t stat = qemu_pipe_read(m_sock, (char *)(buf) + len - res, res);
-        if (stat == 0) {
-            // client shutdown;
-            return NULL;
-        } else if (stat < 0) {
-            if (qemu_pipe_try_again()) {
-                continue;
+
+    if (m_fromHostRingBuffer && m_sharedMemoryActive) {
+        D("GUEST read fully %zu bytes with ring write read pos %u %u",
+          len, m_fromHostRingBuffer->write_pos, m_fromHostRingBuffer->read_pos);
+        ring_buffer_read_fully(m_fromHostRingBuffer, m_fromHostRingBufferView, buf, len);
+    } else {
+        D("GUEST read fully %zu byteswith pipe", len);
+        size_t res = len;
+        while (res > 0) {
+            ssize_t stat = qemu_pipe_read(m_sock, (char *)(buf) + len - res, res);
+            if (stat == 0) {
+                // client shutdown;
+                return NULL;
+            } else if (stat < 0) {
+                if (qemu_pipe_try_again()) {
+                    continue;
+                } else {
+                    ERR("QemuPipeStream::readFully failed (buf %p, len %zu"
+                        ", res %zu): %s, lethal error, exiting.", buf, len, res,
+                        strerror(errno));
+                    abort();
+                }
             } else {
-                ERR("QemuPipeStream::readFully failed (buf %p, len %zu"
-                    ", res %zu): %s, lethal error, exiting.", buf, len, res,
-                    strerror(errno));
-                abort();
+                res -= stat;
             }
-        } else {
-            res -= stat;
         }
+        //DBG("<< QemuPipeStream::readFully %d\n", len);
     }
-    //DBG("<< QemuPipeStream::readFully %d\n", len);
+
+    D("GUEST done", __func__);
     return (const unsigned char *)buf;
 }
 
@@ -193,26 +264,97 @@ const unsigned char *QemuPipeStream::read( void *buf, size_t *inout_len)
 int QemuPipeStream::recv(void *buf, size_t len)
 {
     if (!valid()) return int(ERR_INVALID_SOCKET);
-    char* p = (char *)buf;
-    int ret = 0;
-    while(len > 0) {
-        int res = qemu_pipe_read(m_sock, p, len);
-        if (res > 0) {
-            p += res;
-            ret += res;
-            len -= res;
-            continue;
-        }
-        if (res == 0) { /* EOF */
-             break;
-        }
-        if (qemu_pipe_try_again())
-            continue;
 
-        /* A real error */
-        if (ret == 0)
-            ret = -1;
-        break;
+    if (m_fromHostRingBuffer && m_sharedMemoryActive) {
+        D("GUEST read %zu bytes with ring", len);
+        ring_buffer_read_fully(m_fromHostRingBuffer, m_fromHostRingBufferView, buf, len);
+        return len;
+    } else {
+        D("GUEST read %zu byteswith pipe", len);
+        char* p = (char *)buf;
+        int ret = 0;
+        while(len > 0) {
+            int res = qemu_pipe_read(m_sock, p, len);
+            if (res > 0) {
+                p += res;
+                ret += res;
+                len -= res;
+                continue;
+            }
+            if (res == 0) { /* EOF */
+                 break;
+            }
+            if (qemu_pipe_try_again())
+                continue;
+
+            /* A real error */
+            if (ret == 0)
+                ret = -1;
+            break;
+        }
+        return ret;
     }
-    return ret;
+    D("GUEST done");
+}
+
+void QemuPipeStream::registerSharedMemoryCommandInfo(
+        ring_buffer* toHost, ring_buffer_view* toHostView,
+        ring_buffer* fromHost, ring_buffer_view* fromHostView,
+        void* opaque,
+        start_or_end_shared_memory_commands_func_t startSharedMemoryCommands,
+        start_or_end_shared_memory_commands_func_t endSharedMemoryCommands) {
+    D("begin");
+    m_toHostRingBuffer = toHost;
+    m_toHostRingBufferView = toHostView;
+    m_fromHostRingBuffer = fromHost;
+    m_fromHostRingBufferView = fromHostView;
+
+    m_sharedMemoryCommandContext = opaque;
+    m_startSharedMemoryCommands = startSharedMemoryCommands;
+    m_endSharedMemoryCommands = endSharedMemoryCommands;
+}
+
+void QemuPipeStream::restartSharedMemoryCommands() {
+    if (m_sharedMemoryHangingUp) {
+        D("do not restart, hanging up");
+        return;
+    }
+
+    if (m_restartingSharedMemoryCommands ||
+        !m_toHostRingBuffer) {
+        D("do not restart. skip reason: restarting already %d no host ring %d",
+          m_restartingSharedMemoryCommands, !m_toHostRingBuffer);
+        return;
+    }
+
+    m_restartingSharedMemoryCommands = true;
+
+    if (m_firstSharedMemoryStart) {
+        D("first time start");
+        m_startSharedMemoryCommands(m_sharedMemoryCommandContext);
+        m_firstSharedMemoryStart = false;
+    }
+
+    if (!ring_buffer_producer_acquire(m_toHostRingBuffer)) {
+        D("ring in state %d", m_toHostRingBuffer->state);
+        if (m_toHostRingBuffer->state != RING_BUFFER_SYNC_PRODUCER_ACTIVE) {
+            ring_buffer_producer_idle(m_toHostRingBuffer);
+            D("waiting on hangup");
+            ring_buffer_producer_wait_hangup(m_toHostRingBuffer);
+
+            if (!ring_buffer_producer_acquire_from_hangup(m_toHostRingBuffer)) {
+                ALOGE("FATAL: could not acquire producer from hangup");
+                abort();
+            }
+            // this function may touch writeFully recursively
+            D("start shared mem commands");
+            m_startSharedMemoryCommands(m_sharedMemoryCommandContext);
+        }
+        m_toHostRingBuffer->state = RING_BUFFER_SYNC_PRODUCER_ACTIVE;
+    }
+
+    D("GUEST acquired ring send state");
+
+    m_restartingSharedMemoryCommands = false;
+    m_sharedMemoryActive = true;
 }
