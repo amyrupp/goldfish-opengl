@@ -29,7 +29,10 @@ struct ring_buffer {
     uint32_t write_pos; // Atomically updated for the consumer
     uint32_t unused0[15]; // Separate cache line
     uint32_t read_pos; // Atomically updated for the producer
-    uint32_t unused1[15]; // Separate cache line
+    uint32_t read_live_count;
+    uint32_t read_yield_count;
+    uint32_t read_sleep_us_count;
+    uint32_t unused1[12]; // Separate cache line
     uint8_t buf[RING_BUFFER_SIZE];
     uint32_t state; // An atomically updated variable from both
                     // producer and consumer for other forms of
@@ -167,4 +170,6 @@ void ring_buffer_consumer_wait_producer_idle(struct ring_buffer* r);
 // Sets the state to hung up.
 void ring_buffer_consumer_hung_up(struct ring_buffer* r);
 
+// Convenient function to reschedule thread
+void ring_buffer_yield();
 ANDROID_END_HEADER
