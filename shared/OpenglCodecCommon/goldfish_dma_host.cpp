@@ -13,6 +13,7 @@
 // limitations under the License.
 #include "goldfish_dma.h"
 
+#include "android/base/ring_buffer.h"
 #include "android/emulation/GoldfishDma.h"
 
 #include <cutils/ashmem.h>
@@ -88,4 +89,50 @@ uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
 
 void goldfish_dma_ping(const struct goldfish_dma_context* cxt) {
     android_goldfish_dma_ops.ping(cxt->mapped_addr);
+}
+
+void goldfish_dma_xfer_write(
+    const struct goldfish_dma_context* cxt,
+    uint64_t ring_phys_addr,
+    uint64_t ring_buffer_phys_addr,
+    uint64_t ring_buffer_size,
+    const uint8_t* data,
+    uint32_t size) {
+
+
+    ring_buffer *r = reinterpret_cast<ring_buffer *>(ring_phys_addr);
+    uint8_t* buf = reinterpret_cast<uint8_t*>(ring_buffer_phys_addr);
+    ring_buffer_view v;
+    ring_buffer_init_view_only(&v, buf, ring_buffer_size);
+
+    uint32_t chunkSize = 31 * 4096;
+    uint32_t bytesProcessed = 0;
+    uint8_t* src = (uint8_t*)data;
+
+    while (bytesProcessed < size) {
+        if (size - bytesProcessed < chunkSize) {
+            chunkSize = size - bytesProcessed;
+        }
+
+        ring_buffer_write_fully(r, &v, &chunkSize, sizeof(uint32_t));
+        ring_buffer_write_fully(r, &v, src + bytesProcessed, chunkSize);
+        goldfish_dma_ping(cxt);
+        bytesProcessed += chunkSize;
+    }
+
+}
+
+void goldfish_dma_xfer_read(
+    const struct goldfish_dma_context* cxt,
+    uint64_t ring_phys_addr,
+    uint64_t ring_buffer_phys_addr,
+    uint64_t ring_buffer_size,
+    uint8_t* data,
+    uint32_t size) {
+
+    ring_buffer *r = reinterpret_cast<ring_buffer *>(ring_phys_addr);
+    uint8_t* buf = reinterpret_cast<uint8_t*>(ring_buffer_phys_addr);
+    ring_buffer_view v;
+    ring_buffer_init_view_only(&v, buf, ring_buffer_size);
+    ring_buffer_read_fully(r, &v, data, size);
 }

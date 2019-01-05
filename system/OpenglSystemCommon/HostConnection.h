@@ -16,6 +16,8 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
+#include "android/base/ring_buffer.h"
+
 #include "EmulatorFeatureInfo.h"
 #include "IOStream.h"
 #include "renderControl_enc.h"
@@ -26,6 +28,8 @@
 #include <utils/threads.h>
 
 #include <string>
+
+struct SharedMemoryCommandInfo;
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -93,6 +97,7 @@ public:
 
 struct EGLThreadInfo;
 
+
 class HostConnection
 {
 public:
@@ -132,7 +137,7 @@ private:
     // Returns NULL if connection failed.
     static HostConnection* connect(HostConnection* con);
 
-    HostConnection();
+    HostConnection(int connType);
     static gl_client_context_t  *s_getGLContext();
     static gl2_client_context_t *s_getGL2Context();
 
@@ -148,7 +153,9 @@ private:
     void queryAndSetDirectMemSupport(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanSupport(ExtendedRCEncoderContext *rcEnc);
 
+    void initSharedMemories();
 private:
+    int m_connType;
     IOStream *m_stream;
     GLEncoder   *m_glEnc;
     GL2Encoder  *m_gl2Enc;
@@ -161,6 +168,23 @@ private:
     bool m_grallocOnly;
     bool m_noHostError;
     mutable android::Mutex m_lock;
+
+    goldfish_dma_context m_toHostDma;
+    goldfish_dma_context m_toHostDmaBuf;
+    goldfish_dma_context m_fromHostDma;
+    goldfish_dma_context m_fromHostDmaBuf;
+
+    ring_buffer* m_toHostRingBuffer;
+    void* m_toHostBuffer;
+    uint64_t m_toHostRingAddr;
+    uint64_t m_toHostRingBufferAddr;
+    ring_buffer_view m_toHostRingBufferView;
+
+    ring_buffer* m_fromHostRingBuffer;
+    void* m_fromHostBuffer;
+    uint64_t m_fromHostRingAddr;
+    uint64_t m_fromHostRingBufferAddr;
+    ring_buffer_view m_fromHostRingBufferView;
 };
 
 #endif
