@@ -32,6 +32,7 @@ void glActiveTexture_enc(void *self , GLenum texture)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glActiveTexture;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -57,6 +58,7 @@ void glAttachShader_enc(void *self , GLuint program, GLuint shader)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glAttachShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -84,6 +86,7 @@ void glBindAttribLocation_enc(void *self , GLuint program, GLuint index, const G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindAttribLocation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -112,6 +115,7 @@ void glBindBuffer_enc(void *self , GLenum target, GLuint buffer)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -138,6 +142,7 @@ void glBindFramebuffer_enc(void *self , GLenum target, GLuint framebuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindFramebuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -164,6 +169,7 @@ void glBindRenderbuffer_enc(void *self , GLenum target, GLuint renderbuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindRenderbuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -190,6 +196,7 @@ void glBindTexture_enc(void *self , GLenum target, GLuint texture)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindTexture;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -216,6 +223,7 @@ void glBlendColor_enc(void *self , GLclampf red, GLclampf green, GLclampf blue, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlendColor;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -244,6 +252,7 @@ void glBlendEquation_enc(void *self , GLenum mode)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlendEquation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -269,6 +278,7 @@ void glBlendEquationSeparate_enc(void *self , GLenum modeRGB, GLenum modeAlpha)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlendEquationSeparate;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -295,6 +305,7 @@ void glBlendFunc_enc(void *self , GLenum sfactor, GLenum dfactor)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlendFunc;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -321,6 +332,7 @@ void glBlendFuncSeparate_enc(void *self , GLenum srcRGB, GLenum dstRGB, GLenum s
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlendFuncSeparate;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -350,6 +362,7 @@ void glBufferData_enc(void *self , GLenum target, GLsizeiptr size, const GLvoid*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_data + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glBufferData;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -366,6 +379,7 @@ void glBufferData_enc(void *self , GLenum target, GLsizeiptr size, const GLvoid*
 		stream->writeFully(data, __size_data);
 		if (useChecksum) checksumCalculator->addBuffer(data, __size_data);
 	}
+	stream->prepareEncode();
 	buf = stream->alloc(4);
 	ptr = buf;
 		memcpy(ptr, &usage, 4); ptr += 4;
@@ -390,6 +404,7 @@ void glBufferSubData_enc(void *self , GLenum target, GLintptr offset, GLsizeiptr
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glBufferSubData;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -425,6 +440,7 @@ GLenum glCheckFramebufferStatus_enc(void *self , GLenum target)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCheckFramebufferStatus;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -465,6 +481,7 @@ void glClear_enc(void *self , GLbitfield mask)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClear;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -490,6 +507,7 @@ void glClearColor_enc(void *self , GLclampf red, GLclampf green, GLclampf blue, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearColor;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -518,6 +536,7 @@ void glClearDepthf_enc(void *self , GLclampf depth)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearDepthf;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -543,6 +562,7 @@ void glClearStencil_enc(void *self , GLint s)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearStencil;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -568,6 +588,7 @@ void glColorMask_enc(void *self , GLboolean red, GLboolean green, GLboolean blue
 	 const size_t sizeWithoutChecksum = 8 + 1 + 1 + 1 + 1;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glColorMask;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -596,6 +617,7 @@ void glCompileShader_enc(void *self , GLuint shader)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCompileShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -622,6 +644,7 @@ void glCompressedTexImage2D_enc(void *self , GLenum target, GLint level, GLenum 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -662,6 +685,7 @@ void glCompressedTexSubImage2D_enc(void *self , GLenum target, GLint level, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexSubImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -702,6 +726,7 @@ void glCopyTexImage2D_enc(void *self , GLenum target, GLint level, GLenum intern
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCopyTexImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -734,6 +759,7 @@ void glCopyTexSubImage2D_enc(void *self , GLenum target, GLint level, GLint xoff
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCopyTexSubImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -766,6 +792,7 @@ GLuint glCreateProgram_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCreateProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -805,6 +832,7 @@ GLuint glCreateShader_enc(void *self , GLenum type)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCreateShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -845,6 +873,7 @@ void glCullFace_enc(void *self , GLenum mode)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCullFace;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -871,6 +900,7 @@ void glDeleteBuffers_enc(void *self , GLsizei n, const GLuint* buffers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_buffers + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteBuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -899,6 +929,7 @@ void glDeleteFramebuffers_enc(void *self , GLsizei n, const GLuint* framebuffers
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_framebuffers + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteFramebuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -926,6 +957,7 @@ void glDeleteProgram_enc(void *self , GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -952,6 +984,7 @@ void glDeleteRenderbuffers_enc(void *self , GLsizei n, const GLuint* renderbuffe
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_renderbuffers + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteRenderbuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -979,6 +1012,7 @@ void glDeleteShader_enc(void *self , GLuint shader)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1005,6 +1039,7 @@ void glDeleteTextures_enc(void *self , GLsizei n, const GLuint* textures)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_textures + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteTextures;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1032,6 +1067,7 @@ void glDepthFunc_enc(void *self , GLenum func)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDepthFunc;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1057,6 +1093,7 @@ void glDepthMask_enc(void *self , GLboolean flag)
 	 const size_t sizeWithoutChecksum = 8 + 1;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDepthMask;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1082,6 +1119,7 @@ void glDepthRangef_enc(void *self , GLclampf zNear, GLclampf zFar)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDepthRangef;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1108,6 +1146,7 @@ void glDetachShader_enc(void *self , GLuint program, GLuint shader)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDetachShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1134,6 +1173,7 @@ void glDisable_enc(void *self , GLenum cap)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDisable;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1159,6 +1199,7 @@ void glDisableVertexAttribArray_enc(void *self , GLuint index)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDisableVertexAttribArray;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1184,6 +1225,7 @@ void glDrawArrays_enc(void *self , GLenum mode, GLint first, GLsizei count)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawArrays;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1211,6 +1253,7 @@ void glEnable_enc(void *self , GLenum cap)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEnable;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1236,6 +1279,7 @@ void glEnableVertexAttribArray_enc(void *self , GLuint index)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEnableVertexAttribArray;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1261,6 +1305,7 @@ void glFinish_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFinish;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1285,6 +1330,7 @@ void glFlush_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFlush;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1309,6 +1355,7 @@ void glFramebufferRenderbuffer_enc(void *self , GLenum target, GLenum attachment
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFramebufferRenderbuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1337,6 +1384,7 @@ void glFramebufferTexture2D_enc(void *self , GLenum target, GLenum attachment, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFramebufferTexture2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1366,6 +1414,7 @@ void glFrontFace_enc(void *self , GLenum mode)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFrontFace;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1392,6 +1441,7 @@ void glGenBuffers_enc(void *self , GLsizei n, GLuint* buffers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenBuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1430,6 +1480,7 @@ void glGenerateMipmap_enc(void *self , GLenum target)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenerateMipmap;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1456,6 +1507,7 @@ void glGenFramebuffers_enc(void *self , GLsizei n, GLuint* framebuffers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenFramebuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1495,6 +1547,7 @@ void glGenRenderbuffers_enc(void *self , GLsizei n, GLuint* renderbuffers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenRenderbuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1534,6 +1587,7 @@ void glGenTextures_enc(void *self , GLsizei n, GLuint* textures)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenTextures;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1576,6 +1630,7 @@ void glGetActiveAttrib_enc(void *self , GLuint program, GLuint index, GLsizei bu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 0 + 0 + 0 + 4*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetActiveAttrib;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1637,6 +1692,7 @@ void glGetActiveUniform_enc(void *self , GLuint program, GLuint index, GLsizei b
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 0 + 0 + 0 + 4*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetActiveUniform;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1696,6 +1752,7 @@ void glGetAttachedShaders_enc(void *self , GLuint program, GLsizei maxcount, GLs
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetAttachedShaders;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1741,6 +1798,7 @@ int glGetAttribLocation_enc(void *self , GLuint program, const GLchar* name)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetAttribLocation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1784,6 +1842,7 @@ void glGetBooleanv_enc(void *self , GLenum pname, GLboolean* params)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetBooleanv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1823,6 +1882,7 @@ void glGetBufferParameteriv_enc(void *self , GLenum target, GLenum pname, GLint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetBufferParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1862,6 +1922,7 @@ GLenum glGetError_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetError;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1902,6 +1963,7 @@ void glGetFloatv_enc(void *self , GLenum pname, GLfloat* params)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetFloatv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1941,6 +2003,7 @@ void glGetFramebufferAttachmentParameteriv_enc(void *self , GLenum target, GLenu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetFramebufferAttachmentParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1982,6 +2045,7 @@ void glGetIntegerv_enc(void *self , GLenum pname, GLint* params)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetIntegerv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2021,6 +2085,7 @@ void glGetProgramiv_enc(void *self , GLuint program, GLenum pname, GLint* params
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2062,6 +2127,7 @@ void glGetProgramInfoLog_enc(void *self , GLuint program, GLsizei bufsize, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramInfoLog;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2107,6 +2173,7 @@ void glGetRenderbufferParameteriv_enc(void *self , GLenum target, GLenum pname, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetRenderbufferParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2147,6 +2214,7 @@ void glGetShaderiv_enc(void *self , GLuint shader, GLenum pname, GLint* params)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetShaderiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2188,6 +2256,7 @@ void glGetShaderInfoLog_enc(void *self , GLuint shader, GLsizei bufsize, GLsizei
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetShaderInfoLog;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2234,6 +2303,7 @@ void glGetShaderPrecisionFormat_enc(void *self , GLenum shadertype, GLenum preci
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetShaderPrecisionFormat;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2278,6 +2348,7 @@ void glGetShaderSource_enc(void *self , GLuint shader, GLsizei bufsize, GLsizei*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetShaderSource;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2323,6 +2394,7 @@ void glGetTexParameterfv_enc(void *self , GLenum target, GLenum pname, GLfloat* 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetTexParameterfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2363,6 +2435,7 @@ void glGetTexParameteriv_enc(void *self , GLenum target, GLenum pname, GLint* pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetTexParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2403,6 +2476,7 @@ void glGetUniformfv_enc(void *self , GLuint program, GLint location, GLfloat* pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2443,6 +2517,7 @@ void glGetUniformiv_enc(void *self , GLuint program, GLint location, GLint* para
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2483,6 +2558,7 @@ int glGetUniformLocation_enc(void *self , GLuint program, const GLchar* name)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformLocation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2526,6 +2602,7 @@ void glGetVertexAttribfv_enc(void *self , GLuint index, GLenum pname, GLfloat* p
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetVertexAttribfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2566,6 +2643,7 @@ void glGetVertexAttribiv_enc(void *self , GLuint index, GLenum pname, GLint* par
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetVertexAttribiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2605,6 +2683,7 @@ void glHint_enc(void *self , GLenum target, GLenum mode)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glHint;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2631,6 +2710,7 @@ GLboolean glIsBuffer_enc(void *self , GLuint buffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2671,6 +2751,7 @@ GLboolean glIsEnabled_enc(void *self , GLenum cap)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsEnabled;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2711,6 +2792,7 @@ GLboolean glIsFramebuffer_enc(void *self , GLuint framebuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsFramebuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2751,6 +2833,7 @@ GLboolean glIsProgram_enc(void *self , GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2791,6 +2874,7 @@ GLboolean glIsRenderbuffer_enc(void *self , GLuint renderbuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsRenderbuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2831,6 +2915,7 @@ GLboolean glIsShader_enc(void *self , GLuint shader)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsShader;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2871,6 +2956,7 @@ GLboolean glIsTexture_enc(void *self , GLuint texture)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsTexture;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2911,6 +2997,7 @@ void glLineWidth_enc(void *self , GLfloat width)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glLineWidth;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2936,6 +3023,7 @@ void glLinkProgram_enc(void *self , GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glLinkProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2961,6 +3049,7 @@ void glPixelStorei_enc(void *self , GLenum pname, GLint param)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glPixelStorei;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -2987,6 +3076,7 @@ void glPolygonOffset_enc(void *self , GLfloat factor, GLfloat units)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glPolygonOffset;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3014,6 +3104,7 @@ void glReadPixels_enc(void *self , GLint x, GLint y, GLsizei width, GLsizei heig
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glReadPixels;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3057,6 +3148,7 @@ void glReleaseShaderCompiler_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glReleaseShaderCompiler;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3081,6 +3173,7 @@ void glRenderbufferStorage_enc(void *self , GLenum target, GLenum internalformat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glRenderbufferStorage;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3109,6 +3202,7 @@ void glSampleCoverage_enc(void *self , GLclampf value, GLboolean invert)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 1;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSampleCoverage;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3135,6 +3229,7 @@ void glScissor_enc(void *self , GLint x, GLint y, GLsizei width, GLsizei height)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glScissor;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3163,6 +3258,7 @@ void glStencilFunc_enc(void *self , GLenum func, GLint ref, GLuint mask)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilFunc;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3190,6 +3286,7 @@ void glStencilFuncSeparate_enc(void *self , GLenum face, GLenum func, GLint ref,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilFuncSeparate;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3218,6 +3315,7 @@ void glStencilMask_enc(void *self , GLuint mask)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilMask;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3243,6 +3341,7 @@ void glStencilMaskSeparate_enc(void *self , GLenum face, GLuint mask)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilMaskSeparate;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3269,6 +3368,7 @@ void glStencilOp_enc(void *self , GLenum fail, GLenum zfail, GLenum zpass)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilOp;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3296,6 +3396,7 @@ void glStencilOpSeparate_enc(void *self , GLenum face, GLenum fail, GLenum zfail
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glStencilOpSeparate;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3325,6 +3426,7 @@ void glTexImage2D_enc(void *self , GLenum target, GLint level, GLint internalfor
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_pixels + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3365,6 +3467,7 @@ void glTexParameterf_enc(void *self , GLenum target, GLenum pname, GLfloat param
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexParameterf;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3393,6 +3496,7 @@ void glTexParameterfv_enc(void *self , GLenum target, GLenum pname, const GLfloa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_params + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexParameterfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3421,6 +3525,7 @@ void glTexParameteri_enc(void *self , GLenum target, GLenum pname, GLint param)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexParameteri;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3449,6 +3554,7 @@ void glTexParameteriv_enc(void *self , GLenum target, GLenum pname, const GLint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_params + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3478,6 +3584,7 @@ void glTexSubImage2D_enc(void *self , GLenum target, GLint level, GLint xoffset,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_pixels + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexSubImage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3518,6 +3625,7 @@ void glUniform1f_enc(void *self , GLint location, GLfloat x)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3545,6 +3653,7 @@ void glUniform1fv_enc(void *self , GLint location, GLsizei count, const GLfloat*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3573,6 +3682,7 @@ void glUniform1i_enc(void *self , GLint location, GLint x)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3600,6 +3710,7 @@ void glUniform1iv_enc(void *self , GLint location, GLsizei count, const GLint* v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3628,6 +3739,7 @@ void glUniform2f_enc(void *self , GLint location, GLfloat x, GLfloat y)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3656,6 +3768,7 @@ void glUniform2fv_enc(void *self , GLint location, GLsizei count, const GLfloat*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3684,6 +3797,7 @@ void glUniform2i_enc(void *self , GLint location, GLint x, GLint y)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3712,6 +3826,7 @@ void glUniform2iv_enc(void *self , GLint location, GLsizei count, const GLint* v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3740,6 +3855,7 @@ void glUniform3f_enc(void *self , GLint location, GLfloat x, GLfloat y, GLfloat 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3769,6 +3885,7 @@ void glUniform3fv_enc(void *self , GLint location, GLsizei count, const GLfloat*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3797,6 +3914,7 @@ void glUniform3i_enc(void *self , GLint location, GLint x, GLint y, GLint z)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3826,6 +3944,7 @@ void glUniform3iv_enc(void *self , GLint location, GLsizei count, const GLint* v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3854,6 +3973,7 @@ void glUniform4f_enc(void *self , GLint location, GLfloat x, GLfloat y, GLfloat 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3884,6 +4004,7 @@ void glUniform4fv_enc(void *self , GLint location, GLsizei count, const GLfloat*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3912,6 +4033,7 @@ void glUniform4i_enc(void *self , GLint location, GLint x, GLint y, GLint z, GLi
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3942,6 +4064,7 @@ void glUniform4iv_enc(void *self , GLint location, GLsizei count, const GLint* v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -3971,6 +4094,7 @@ void glUniformMatrix2fv_enc(void *self , GLint location, GLsizei count, GLboolea
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4001,6 +4125,7 @@ void glUniformMatrix3fv_enc(void *self , GLint location, GLsizei count, GLboolea
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4031,6 +4156,7 @@ void glUniformMatrix4fv_enc(void *self , GLint location, GLsizei count, GLboolea
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4060,6 +4186,7 @@ void glUseProgram_enc(void *self , GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUseProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4085,6 +4212,7 @@ void glValidateProgram_enc(void *self , GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glValidateProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4110,6 +4238,7 @@ void glVertexAttrib1f_enc(void *self , GLuint indx, GLfloat x)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib1f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4137,6 +4266,7 @@ void glVertexAttrib1fv_enc(void *self , GLuint indx, const GLfloat* values)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_values + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib1fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4164,6 +4294,7 @@ void glVertexAttrib2f_enc(void *self , GLuint indx, GLfloat x, GLfloat y)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib2f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4192,6 +4323,7 @@ void glVertexAttrib2fv_enc(void *self , GLuint indx, const GLfloat* values)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_values + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4219,6 +4351,7 @@ void glVertexAttrib3f_enc(void *self , GLuint indx, GLfloat x, GLfloat y, GLfloa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib3f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4248,6 +4381,7 @@ void glVertexAttrib3fv_enc(void *self , GLuint indx, const GLfloat* values)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_values + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4275,6 +4409,7 @@ void glVertexAttrib4f_enc(void *self , GLuint indx, GLfloat x, GLfloat y, GLfloa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib4f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4305,6 +4440,7 @@ void glVertexAttrib4fv_enc(void *self , GLuint indx, const GLfloat* values)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_values + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttrib4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4332,6 +4468,7 @@ void glViewport_enc(void *self , GLint x, GLint y, GLsizei width, GLsizei height
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glViewport;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4360,6 +4497,7 @@ void glEGLImageTargetTexture2DOES_enc(void *self , GLenum target, GLeglImageOES 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEGLImageTargetTexture2DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4386,6 +4524,7 @@ void glEGLImageTargetRenderbufferStorageOES_enc(void *self , GLenum target, GLeg
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEGLImageTargetRenderbufferStorageOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4412,6 +4551,7 @@ GLboolean glUnmapBufferOES_enc(void *self , GLenum target)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUnmapBufferOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4453,6 +4593,7 @@ void glTexImage3DOES_enc(void *self , GLenum target, GLint level, GLenum interna
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_pixels + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexImage3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4495,6 +4636,7 @@ void glTexSubImage3DOES_enc(void *self , GLenum target, GLint level, GLint xoffs
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_pixels + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexSubImage3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4537,6 +4679,7 @@ void glCopyTexSubImage3DOES_enc(void *self , GLenum target, GLint level, GLint x
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCopyTexSubImage3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4571,6 +4714,7 @@ void glCompressedTexImage3DOES_enc(void *self , GLenum target, GLint level, GLen
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexImage3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4612,6 +4756,7 @@ void glCompressedTexSubImage3DOES_enc(void *self , GLenum target, GLint level, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexSubImage3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4654,6 +4799,7 @@ void glFramebufferTexture3DOES_enc(void *self , GLenum target, GLenum attachment
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFramebufferTexture3DOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4684,6 +4830,7 @@ void glBindVertexArrayOES_enc(void *self , GLuint array)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindVertexArrayOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4710,6 +4857,7 @@ void glDeleteVertexArraysOES_enc(void *self , GLsizei n, const GLuint* arrays)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_arrays + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteVertexArraysOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4738,6 +4886,7 @@ void glGenVertexArraysOES_enc(void *self , GLsizei n, GLuint* arrays)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenVertexArraysOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4776,6 +4925,7 @@ GLboolean glIsVertexArrayOES_enc(void *self , GLuint array)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsVertexArrayOES;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4817,6 +4967,7 @@ void glDiscardFramebufferEXT_enc(void *self , GLenum target, GLsizei numAttachme
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_attachments + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDiscardFramebufferEXT;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4846,6 +4997,7 @@ void glVertexAttribPointerData_enc(void *self , GLuint indx, GLint size, GLenum 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + 4 + __size_data + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribPointerData;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4878,6 +5030,7 @@ void glVertexAttribPointerOffset_enc(void *self , GLuint indx, GLint size, GLenu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribPointerOffset;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4908,6 +5061,7 @@ void glDrawElementsOffset_enc(void *self , GLenum mode, GLsizei count, GLenum ty
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsOffset;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4937,6 +5091,7 @@ void glDrawElementsData_enc(void *self , GLenum mode, GLsizei count, GLenum type
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_data + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsData;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -4968,6 +5123,7 @@ void glGetCompressedTextureFormats_enc(void *self , int count, GLint* formats)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetCompressedTextureFormats;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5007,6 +5163,7 @@ void glShaderString_enc(void *self , GLuint shader, const GLchar* string, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_string + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glShaderString;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5035,6 +5192,7 @@ int glFinishRoundTrip_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFinishRoundTrip;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5075,6 +5233,7 @@ void glGenVertexArrays_enc(void *self , GLsizei n, GLuint* arrays)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenVertexArrays;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5113,6 +5272,7 @@ void glBindVertexArray_enc(void *self , GLuint array)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindVertexArray;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5139,6 +5299,7 @@ void glDeleteVertexArrays_enc(void *self , GLsizei n, const GLuint* arrays)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_arrays + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteVertexArrays;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5166,6 +5327,7 @@ GLboolean glIsVertexArray_enc(void *self , GLuint array)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsVertexArray;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5207,6 +5369,7 @@ void glMapBufferRangeAEMU_enc(void *self , GLenum target, GLintptr offset, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glMapBufferRangeAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5252,6 +5415,7 @@ void glUnmapBufferAEMU_enc(void *self , GLenum target, GLintptr offset, GLsizeip
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_guest_buffer + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUnmapBufferAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5296,6 +5460,7 @@ void glFlushMappedBufferRangeAEMU_enc(void *self , GLenum target, GLintptr offse
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_guest_buffer + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFlushMappedBufferRangeAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5326,6 +5491,7 @@ void glReadPixelsOffsetAEMU_enc(void *self , GLint x, GLint y, GLsizei width, GL
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glReadPixelsOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5357,6 +5523,7 @@ void glCompressedTexImage2DOffsetAEMU_enc(void *self , GLenum target, GLint leve
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCompressedTexImage2DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5389,6 +5556,7 @@ void glCompressedTexSubImage2DOffsetAEMU_enc(void *self , GLenum target, GLint l
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCompressedTexSubImage2DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5422,6 +5590,7 @@ void glTexImage2DOffsetAEMU_enc(void *self , GLenum target, GLint level, GLint i
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexImage2DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5455,6 +5624,7 @@ void glTexSubImage2DOffsetAEMU_enc(void *self , GLenum target, GLint level, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexSubImage2DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5488,6 +5658,7 @@ void glBindBufferRange_enc(void *self , GLenum target, GLuint index, GLuint buff
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindBufferRange;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5517,6 +5688,7 @@ void glBindBufferBase_enc(void *self , GLenum target, GLuint index, GLuint buffe
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindBufferBase;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5544,6 +5716,7 @@ void glCopyBufferSubData_enc(void *self , GLenum readtarget, GLenum writetarget,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCopyBufferSubData;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5575,6 +5748,7 @@ void glClearBufferiv_enc(void *self , GLenum buffer, GLint drawBuffer, const GLi
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearBufferiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5604,6 +5778,7 @@ void glClearBufferuiv_enc(void *self , GLenum buffer, GLint drawBuffer, const GL
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearBufferuiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5633,6 +5808,7 @@ void glClearBufferfv_enc(void *self , GLenum buffer, GLint drawBuffer, const GLf
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearBufferfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5661,6 +5837,7 @@ void glClearBufferfi_enc(void *self , GLenum buffer, GLint drawBuffer, GLfloat d
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClearBufferfi;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5689,6 +5866,7 @@ void glUniformBlockBinding_enc(void *self , GLuint program, GLuint uniformBlockI
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformBlockBinding;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5717,6 +5895,7 @@ GLuint glGetUniformBlockIndex_enc(void *self , GLuint program, const GLchar* uni
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_uniformBlockName + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformBlockIndex;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5761,6 +5940,7 @@ void glGetUniformIndicesAEMU_enc(void *self , GLuint program, GLsizei uniformCou
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_packedUniformNames + 4 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformIndicesAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5804,6 +5984,7 @@ void glGetActiveUniformBlockiv_enc(void *self , GLuint program, GLuint uniformBl
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetActiveUniformBlockiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5846,6 +6027,7 @@ void glGetActiveUniformBlockName_enc(void *self , GLuint program, GLuint uniform
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetActiveUniformBlockName;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5893,6 +6075,7 @@ void glUniform1ui_enc(void *self , GLint location, GLuint v0)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5919,6 +6102,7 @@ void glUniform2ui_enc(void *self , GLint location, GLuint v0, GLuint v1)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5946,6 +6130,7 @@ void glUniform3ui_enc(void *self , GLint location, GLuint v0, GLuint v1, GLuint 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -5974,6 +6159,7 @@ void glUniform4ui_enc(void *self , GLint location, GLint v0, GLuint v1, GLuint v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6004,6 +6190,7 @@ void glUniform1uiv_enc(void *self , GLint location, GLsizei count, const GLuint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform1uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6033,6 +6220,7 @@ void glUniform2uiv_enc(void *self , GLint location, GLsizei count, const GLuint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform2uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6062,6 +6250,7 @@ void glUniform3uiv_enc(void *self , GLint location, GLsizei count, const GLuint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform3uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6091,6 +6280,7 @@ void glUniform4uiv_enc(void *self , GLint location, GLsizei count, const GLuint*
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniform4uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6120,6 +6310,7 @@ void glUniformMatrix2x3fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix2x3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6150,6 +6341,7 @@ void glUniformMatrix3x2fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix3x2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6180,6 +6372,7 @@ void glUniformMatrix2x4fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix2x4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6210,6 +6403,7 @@ void glUniformMatrix4x2fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix4x2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6240,6 +6434,7 @@ void glUniformMatrix3x4fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix3x4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6270,6 +6465,7 @@ void glUniformMatrix4x3fv_enc(void *self , GLint location, GLsizei count, GLbool
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUniformMatrix4x3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6300,6 +6496,7 @@ void glGetUniformuiv_enc(void *self , GLuint program, GLint location, GLuint* pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetUniformuiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6341,6 +6538,7 @@ void glGetActiveUniformsiv_enc(void *self , GLuint program, GLsizei uniformCount
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_uniformIndices + 4 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetActiveUniformsiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6383,6 +6581,7 @@ void glVertexAttribI4i_enc(void *self , GLuint index, GLint v0, GLint v1, GLint 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribI4i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6412,6 +6611,7 @@ void glVertexAttribI4ui_enc(void *self , GLuint index, GLuint v0, GLuint v1, GLu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribI4ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6442,6 +6642,7 @@ void glVertexAttribI4iv_enc(void *self , GLuint index, const GLint* v)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribI4iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6470,6 +6671,7 @@ void glVertexAttribI4uiv_enc(void *self , GLuint index, const GLuint* v)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_v + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribI4uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6497,6 +6699,7 @@ void glVertexAttribIPointerOffsetAEMU_enc(void *self , GLuint index, GLint size,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribIPointerOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6527,6 +6730,7 @@ void glVertexAttribIPointerDataAEMU_enc(void *self , GLuint index, GLint size, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_data + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribIPointerDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6559,6 +6763,7 @@ void glGetVertexAttribIiv_enc(void *self , GLuint index, GLenum pname, GLint* pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetVertexAttribIiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6599,6 +6804,7 @@ void glGetVertexAttribIuiv_enc(void *self , GLuint index, GLenum pname, GLuint* 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetVertexAttribIuiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6638,6 +6844,7 @@ void glVertexAttribDivisor_enc(void *self , GLuint index, GLuint divisor)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribDivisor;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6664,6 +6871,7 @@ void glDrawArraysInstanced_enc(void *self , GLenum mode, GLint first, GLsizei co
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawArraysInstanced;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6693,6 +6901,7 @@ void glDrawElementsInstancedDataAEMU_enc(void *self , GLenum mode, GLsizei count
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_indices + 4 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsInstancedDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6724,6 +6933,7 @@ void glDrawElementsInstancedOffsetAEMU_enc(void *self , GLenum mode, GLsizei cou
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsInstancedOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6754,6 +6964,7 @@ void glDrawRangeElementsDataAEMU_enc(void *self , GLenum mode, GLuint start, GLu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + __size_indices + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawRangeElementsDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6786,6 +6997,7 @@ void glDrawRangeElementsOffsetAEMU_enc(void *self , GLenum mode, GLuint start, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawRangeElementsOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6816,6 +7028,7 @@ uint64_t glFenceSyncAEMU_enc(void *self , GLenum condition, GLbitfield flags)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFenceSyncAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6857,6 +7070,7 @@ GLenum glClientWaitSyncAEMU_enc(void *self , uint64_t wait_on, GLbitfield flags,
 	 const size_t sizeWithoutChecksum = 8 + 8 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glClientWaitSyncAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6899,6 +7113,7 @@ void glWaitSyncAEMU_enc(void *self , uint64_t wait_on, GLbitfield flags, GLuint6
 	 const size_t sizeWithoutChecksum = 8 + 8 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glWaitSyncAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6926,6 +7141,7 @@ void glDeleteSyncAEMU_enc(void *self , uint64_t to_delete)
 	 const size_t sizeWithoutChecksum = 8 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteSyncAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6951,6 +7167,7 @@ GLboolean glIsSyncAEMU_enc(void *self , uint64_t sync)
 	 const size_t sizeWithoutChecksum = 8 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsSyncAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -6993,6 +7210,7 @@ void glGetSyncivAEMU_enc(void *self , uint64_t sync, GLenum pname, GLsizei bufSi
 	 const size_t sizeWithoutChecksum = 8 + 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetSyncivAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7039,6 +7257,7 @@ void glDrawBuffers_enc(void *self , GLsizei n, const GLenum* bufs)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_bufs + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawBuffers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7066,6 +7285,7 @@ void glReadBuffer_enc(void *self , GLenum src)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glReadBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7091,6 +7311,7 @@ void glBlitFramebuffer_enc(void *self , GLint srcX0, GLint srcY0, GLint srcX1, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBlitFramebuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7126,6 +7347,7 @@ void glInvalidateFramebuffer_enc(void *self , GLenum target, GLsizei numAttachme
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_attachments + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glInvalidateFramebuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7155,6 +7377,7 @@ void glInvalidateSubFramebuffer_enc(void *self , GLenum target, GLsizei numAttac
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_attachments + 4 + 4 + 4 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glInvalidateSubFramebuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7187,6 +7410,7 @@ void glFramebufferTextureLayer_enc(void *self , GLenum target, GLenum attachment
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFramebufferTextureLayer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7216,6 +7440,7 @@ void glRenderbufferStorageMultisample_enc(void *self , GLenum target, GLsizei sa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glRenderbufferStorageMultisample;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7245,6 +7470,7 @@ void glTexStorage2D_enc(void *self , GLenum target, GLsizei levels, GLenum inter
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexStorage2D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7275,6 +7501,7 @@ void glGetInternalformativ_enc(void *self , GLenum target, GLenum internalformat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetInternalformativ;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7316,6 +7543,7 @@ void glBeginTransformFeedback_enc(void *self , GLenum primitiveMode)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBeginTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7341,6 +7569,7 @@ void glEndTransformFeedback_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEndTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7366,6 +7595,7 @@ void glGenTransformFeedbacks_enc(void *self , GLsizei n, GLuint* ids)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenTransformFeedbacks;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7405,6 +7635,7 @@ void glDeleteTransformFeedbacks_enc(void *self , GLsizei n, const GLuint* ids)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_ids + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteTransformFeedbacks;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7432,6 +7663,7 @@ void glBindTransformFeedback_enc(void *self , GLenum target, GLuint id)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7458,6 +7690,7 @@ void glPauseTransformFeedback_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glPauseTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7482,6 +7715,7 @@ void glResumeTransformFeedback_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glResumeTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7506,6 +7740,7 @@ GLboolean glIsTransformFeedback_enc(void *self , GLuint id)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsTransformFeedback;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7547,6 +7782,7 @@ void glTransformFeedbackVaryingsAEMU_enc(void *self , GLuint program, GLsizei co
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_packedVaryings + 4 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTransformFeedbackVaryingsAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7581,6 +7817,7 @@ void glGetTransformFeedbackVarying_enc(void *self , GLuint program, GLuint index
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 0 + 0 + 0 + 4*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetTransformFeedbackVarying;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7637,6 +7874,7 @@ void glGenSamplers_enc(void *self , GLsizei n, GLuint* samplers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenSamplers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7676,6 +7914,7 @@ void glDeleteSamplers_enc(void *self , GLsizei n, const GLuint* samplers)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_samplers + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteSamplers;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7703,6 +7942,7 @@ void glBindSampler_enc(void *self , GLuint unit, GLuint sampler)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindSampler;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7729,6 +7969,7 @@ void glSamplerParameterf_enc(void *self , GLuint sampler, GLenum pname, GLfloat 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSamplerParameterf;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7756,6 +7997,7 @@ void glSamplerParameteri_enc(void *self , GLuint sampler, GLenum pname, GLint pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSamplerParameteri;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7784,6 +8026,7 @@ void glSamplerParameterfv_enc(void *self , GLuint sampler, GLenum pname, const G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_params + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSamplerParameterfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7813,6 +8056,7 @@ void glSamplerParameteriv_enc(void *self , GLuint sampler, GLenum pname, const G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_params + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSamplerParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7842,6 +8086,7 @@ void glGetSamplerParameterfv_enc(void *self , GLuint sampler, GLenum pname, GLfl
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetSamplerParameterfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7882,6 +8127,7 @@ void glGetSamplerParameteriv_enc(void *self , GLuint sampler, GLenum pname, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetSamplerParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7921,6 +8167,7 @@ GLboolean glIsSampler_enc(void *self , GLuint sampler)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsSampler;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -7962,6 +8209,7 @@ void glGenQueries_enc(void *self , GLsizei n, GLuint* queries)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenQueries;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8001,6 +8249,7 @@ void glDeleteQueries_enc(void *self , GLsizei n, const GLuint* queries)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_queries + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteQueries;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8028,6 +8277,7 @@ void glBeginQuery_enc(void *self , GLenum target, GLuint query)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBeginQuery;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8054,6 +8304,7 @@ void glEndQuery_enc(void *self , GLenum target)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glEndQuery;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8080,6 +8331,7 @@ void glGetQueryiv_enc(void *self , GLenum target, GLenum pname, GLint* params)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetQueryiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8120,6 +8372,7 @@ void glGetQueryObjectuiv_enc(void *self , GLuint query, GLenum pname, GLuint* pa
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetQueryObjectuiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8159,6 +8412,7 @@ GLboolean glIsQuery_enc(void *self , GLuint query)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsQuery;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8199,6 +8453,7 @@ void glProgramParameteri_enc(void *self , GLuint program, GLenum pname, GLint va
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramParameteri;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8227,6 +8482,7 @@ void glProgramBinary_enc(void *self , GLuint program, GLenum binaryFormat, const
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_binary + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramBinary;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8259,6 +8515,7 @@ void glGetProgramBinary_enc(void *self , GLuint program, GLsizei bufSize, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 0 + 3*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramBinary;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8307,6 +8564,7 @@ GLint glGetFragDataLocation_enc(void *self , GLuint program, const char* name)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetFragDataLocation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8350,6 +8608,7 @@ void glGetInteger64v_enc(void *self , GLenum pname, GLint64* data)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetInteger64v;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8389,6 +8648,7 @@ void glGetIntegeri_v_enc(void *self , GLenum target, GLuint index, GLint* data)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetIntegeri_v;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8429,6 +8689,7 @@ void glGetInteger64i_v_enc(void *self , GLenum target, GLuint index, GLint64* da
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetInteger64i_v;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8469,6 +8730,7 @@ void glTexImage3D_enc(void *self , GLenum target, GLint level, GLint internalFor
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexImage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8510,6 +8772,7 @@ void glTexImage3DOffsetAEMU_enc(void *self , GLenum target, GLint level, GLint i
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexImage3DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8544,6 +8807,7 @@ void glTexStorage3D_enc(void *self , GLenum target, GLsizei levels, GLenum inter
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexStorage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8575,6 +8839,7 @@ void glTexSubImage3D_enc(void *self , GLenum target, GLint level, GLint xoffset,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glTexSubImage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8617,6 +8882,7 @@ void glTexSubImage3DOffsetAEMU_enc(void *self , GLenum target, GLint level, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexSubImage3DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8653,6 +8919,7 @@ void glCompressedTexImage3D_enc(void *self , GLenum target, GLint level, GLenum 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexImage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8693,6 +8960,7 @@ void glCompressedTexImage3DOffsetAEMU_enc(void *self , GLenum target, GLint leve
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCompressedTexImage3DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8727,6 +8995,7 @@ void glCompressedTexSubImage3D_enc(void *self , GLenum target, GLint level, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_data + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glCompressedTexSubImage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8769,6 +9038,7 @@ void glCompressedTexSubImage3DOffsetAEMU_enc(void *self , GLenum target, GLint l
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCompressedTexSubImage3DOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8804,6 +9074,7 @@ void glCopyTexSubImage3D_enc(void *self , GLenum target, GLint level, GLint xoff
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCopyTexSubImage3D;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8838,6 +9109,7 @@ void glGetBooleani_v_enc(void *self , GLenum target, GLuint index, GLboolean* da
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetBooleani_v;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8877,6 +9149,7 @@ void glMemoryBarrier_enc(void *self , GLbitfield barriers)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glMemoryBarrier;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8902,6 +9175,7 @@ void glMemoryBarrierByRegion_enc(void *self , GLbitfield barriers)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glMemoryBarrierByRegion;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8928,6 +9202,7 @@ void glGenProgramPipelines_enc(void *self , GLsizei n, GLuint* pipelines)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGenProgramPipelines;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8967,6 +9242,7 @@ void glDeleteProgramPipelines_enc(void *self , GLsizei n, const GLuint* pipeline
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_pipelines + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDeleteProgramPipelines;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -8994,6 +9270,7 @@ void glBindProgramPipeline_enc(void *self , GLuint pipeline)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindProgramPipeline;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9020,6 +9297,7 @@ void glGetProgramPipelineiv_enc(void *self , GLuint pipeline, GLenum pname, GLin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramPipelineiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9061,6 +9339,7 @@ void glGetProgramPipelineInfoLog_enc(void *self , GLuint pipeline, GLsizei bufSi
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramPipelineInfoLog;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9105,6 +9384,7 @@ void glValidateProgramPipeline_enc(void *self , GLuint pipeline)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glValidateProgramPipeline;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9130,6 +9410,7 @@ GLboolean glIsProgramPipeline_enc(void *self , GLuint pipeline)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glIsProgramPipeline;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9170,6 +9451,7 @@ void glUseProgramStages_enc(void *self , GLuint pipeline, GLbitfield stages, GLu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUseProgramStages;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9197,6 +9479,7 @@ void glActiveShaderProgram_enc(void *self , GLuint pipeline, GLuint program)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glActiveShaderProgram;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9224,6 +9507,7 @@ GLuint glCreateShaderProgramvAEMU_enc(void *self , GLenum type, GLsizei count, c
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_packedStrings + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glCreateShaderProgramvAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9268,6 +9552,7 @@ void glProgramUniform1f_enc(void *self , GLuint program, GLint location, GLfloat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9295,6 +9580,7 @@ void glProgramUniform2f_enc(void *self , GLuint program, GLint location, GLfloat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9323,6 +9609,7 @@ void glProgramUniform3f_enc(void *self , GLuint program, GLint location, GLfloat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9352,6 +9639,7 @@ void glProgramUniform4f_enc(void *self , GLuint program, GLint location, GLfloat
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4f;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9382,6 +9670,7 @@ void glProgramUniform1i_enc(void *self , GLuint program, GLint location, GLint v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9409,6 +9698,7 @@ void glProgramUniform2i_enc(void *self , GLuint program, GLint location, GLint v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9437,6 +9727,7 @@ void glProgramUniform3i_enc(void *self , GLuint program, GLint location, GLint v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9466,6 +9757,7 @@ void glProgramUniform4i_enc(void *self , GLuint program, GLint location, GLint v
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4i;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9496,6 +9788,7 @@ void glProgramUniform1ui_enc(void *self , GLuint program, GLint location, GLuint
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9523,6 +9816,7 @@ void glProgramUniform2ui_enc(void *self , GLuint program, GLint location, GLint 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9551,6 +9845,7 @@ void glProgramUniform3ui_enc(void *self , GLuint program, GLint location, GLint 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9580,6 +9875,7 @@ void glProgramUniform4ui_enc(void *self , GLuint program, GLint location, GLint 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4ui;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9611,6 +9907,7 @@ void glProgramUniform1fv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9641,6 +9938,7 @@ void glProgramUniform2fv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9671,6 +9969,7 @@ void glProgramUniform3fv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9701,6 +10000,7 @@ void glProgramUniform4fv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9731,6 +10031,7 @@ void glProgramUniform1iv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9761,6 +10062,7 @@ void glProgramUniform2iv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9791,6 +10093,7 @@ void glProgramUniform3iv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9821,6 +10124,7 @@ void glProgramUniform4iv_enc(void *self , GLuint program, GLint location, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4iv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9851,6 +10155,7 @@ void glProgramUniform1uiv_enc(void *self , GLuint program, GLint location, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform1uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9881,6 +10186,7 @@ void glProgramUniform2uiv_enc(void *self , GLuint program, GLint location, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform2uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9911,6 +10217,7 @@ void glProgramUniform3uiv_enc(void *self , GLuint program, GLint location, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform3uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9941,6 +10248,7 @@ void glProgramUniform4uiv_enc(void *self , GLuint program, GLint location, GLsiz
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniform4uiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -9971,6 +10279,7 @@ void glProgramUniformMatrix2fv_enc(void *self , GLuint program, GLint location, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10002,6 +10311,7 @@ void glProgramUniformMatrix3fv_enc(void *self , GLuint program, GLint location, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10033,6 +10343,7 @@ void glProgramUniformMatrix4fv_enc(void *self , GLuint program, GLint location, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10064,6 +10375,7 @@ void glProgramUniformMatrix2x3fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix2x3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10095,6 +10407,7 @@ void glProgramUniformMatrix3x2fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix3x2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10126,6 +10439,7 @@ void glProgramUniformMatrix2x4fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix2x4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10157,6 +10471,7 @@ void glProgramUniformMatrix4x2fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix4x2fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10188,6 +10503,7 @@ void glProgramUniformMatrix3x4fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix3x4fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10219,6 +10535,7 @@ void glProgramUniformMatrix4x3fv_enc(void *self , GLuint program, GLint location
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + __size_value + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glProgramUniformMatrix4x3fv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10250,6 +10567,7 @@ void glGetProgramInterfaceiv_enc(void *self , GLuint program, GLenum programInte
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramInterfaceiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10293,6 +10611,7 @@ void glGetProgramResourceiv_enc(void *self , GLuint program, GLenum programInter
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_props + 4 + 0 + 0 + 3*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramResourceiv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10343,6 +10662,7 @@ GLuint glGetProgramResourceIndex_enc(void *self , GLuint program, GLenum program
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramResourceIndex;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10387,6 +10707,7 @@ GLint glGetProgramResourceLocation_enc(void *self , GLuint program, GLenum progr
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_name + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramResourceLocation;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10432,6 +10753,7 @@ void glGetProgramResourceName_enc(void *self , GLuint program, GLenum programInt
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetProgramResourceName;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10478,6 +10800,7 @@ void glBindImageTexture_enc(void *self , GLuint unit, GLuint texture, GLint leve
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindImageTexture;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10509,6 +10832,7 @@ void glDispatchCompute_enc(void *self , GLuint num_groups_x, GLuint num_groups_y
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDispatchCompute;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10536,6 +10860,7 @@ void glDispatchComputeIndirect_enc(void *self , GLintptr indirect)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDispatchComputeIndirect;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10561,6 +10886,7 @@ void glBindVertexBuffer_enc(void *self , GLuint bindingindex, GLuint buffer, GLi
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glBindVertexBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10589,6 +10915,7 @@ void glVertexAttribBinding_enc(void *self , GLuint attribindex, GLuint bindingin
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribBinding;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10615,6 +10942,7 @@ void glVertexAttribFormat_enc(void *self , GLuint attribindex, GLint size, GLenu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 1 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribFormat;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10644,6 +10972,7 @@ void glVertexAttribIFormat_enc(void *self , GLuint attribindex, GLint size, GLen
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexAttribIFormat;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10672,6 +11001,7 @@ void glVertexBindingDivisor_enc(void *self , GLuint bindingindex, GLuint divisor
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glVertexBindingDivisor;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10699,6 +11029,7 @@ void glDrawArraysIndirectDataAEMU_enc(void *self , GLenum mode, const void* indi
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_indirect + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawArraysIndirectDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10727,6 +11058,7 @@ void glDrawArraysIndirectOffsetAEMU_enc(void *self , GLenum mode, GLuint offset)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawArraysIndirectOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10754,6 +11086,7 @@ void glDrawElementsIndirectDataAEMU_enc(void *self , GLenum mode, GLenum type, c
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_indirect + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsIndirectDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10783,6 +11116,7 @@ void glDrawElementsIndirectOffsetAEMU_enc(void *self , GLenum mode, GLenum type,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glDrawElementsIndirectOffsetAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10810,6 +11144,7 @@ void glTexStorage2DMultisample_enc(void *self , GLenum target, GLsizei samples, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 1;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glTexStorage2DMultisample;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10840,6 +11175,7 @@ void glSampleMaski_enc(void *self , GLuint maskNumber, GLbitfield mask)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glSampleMaski;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10867,6 +11203,7 @@ void glGetMultisamplefv_enc(void *self , GLenum pname, GLuint index, GLfloat* va
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetMultisamplefv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10906,6 +11243,7 @@ void glFramebufferParameteri_enc(void *self , GLenum target, GLenum pname, GLint
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFramebufferParameteri;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10934,6 +11272,7 @@ void glGetFramebufferParameteriv_enc(void *self , GLenum target, GLenum pname, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetFramebufferParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -10974,6 +11313,7 @@ void glGetTexLevelParameterfv_enc(void *self , GLenum target, GLint level, GLenu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetTexLevelParameterfv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11015,6 +11355,7 @@ void glGetTexLevelParameteriv_enc(void *self , GLenum target, GLint level, GLenu
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetTexLevelParameteriv;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11055,6 +11396,7 @@ void glMapBufferRangeDMA_enc(void *self , GLenum target, GLintptr offset, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glMapBufferRangeDMA;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11085,6 +11427,7 @@ void glUnmapBufferDMA_enc(void *self , GLenum target, GLintptr offset, GLsizeipt
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 8 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUnmapBufferDMA;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11127,6 +11470,7 @@ uint64_t glMapBufferRangeDirect_enc(void *self , GLenum target, GLintptr offset,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glMapBufferRangeDirect;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11172,6 +11516,7 @@ void glUnmapBufferDirect_enc(void *self , GLenum target, GLintptr offset, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 8 + 8 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glUnmapBufferDirect;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11215,6 +11560,7 @@ void glFlushMappedBufferRangeDirect_enc(void *self , GLenum target, GLintptr off
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glFlushMappedBufferRangeDirect;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11243,6 +11589,7 @@ GLenum glGetGraphicsResetStatusEXT_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetGraphicsResetStatusEXT;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11283,6 +11630,7 @@ void glReadnPixelsEXT_enc(void *self , GLint x, GLint y, GLsizei width, GLsizei 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glReadnPixelsEXT;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11328,6 +11676,7 @@ void glGetnUniformfvEXT_enc(void *self , GLuint program, GLint location, GLsizei
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetnUniformfvEXT;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -11369,6 +11718,7 @@ void glGetnUniformivEXT_enc(void *self , GLuint program, GLint location, GLsizei
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_glGetnUniformivEXT;memcpy(ptr, &tmp, 4); ptr += 4;
