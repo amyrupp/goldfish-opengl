@@ -25,6 +25,13 @@
 
 #include "qemu_pipe.h"
 
+struct SharedMemoryCommandInfo;
+struct ring_buffer;
+struct ring_buffer_view;
+struct goldfish_dma_context;
+
+typedef void (*start_or_end_shared_memory_commands_func_t)(void*);
+
 class QemuPipeStream : public IOStream {
 public:
     typedef enum { ERR_INVALID_SOCKET = -1000 } QemuPipeStreamError;
@@ -32,6 +39,8 @@ public:
     explicit QemuPipeStream(size_t bufsize = 10000);
     ~QemuPipeStream();
     int connect(void);
+
+    virtual void prepareEncode() override;
 
     virtual void *allocBuffer(size_t minSize);
     virtual int commitBuffer(size_t size);
@@ -43,11 +52,37 @@ public:
 
     virtual int writeFully(const void *buf, size_t len);
 
+    void registerSharedMemoryCommandInfo(
+            goldfish_dma_context* dma,
+            ring_buffer* toHost, ring_buffer_view* toHostView,
+            ring_buffer* fromHost, ring_buffer_view* fromHostView,
+        void* opaque,
+        start_or_end_shared_memory_commands_func_t startSharedMemoryCommands,
+        start_or_end_shared_memory_commands_func_t endSharedMemoryCommands);
+
     QEMU_PIPE_HANDLE getSocket() const;
 private:
+    void restartSharedMemoryCommands();
+
     QEMU_PIPE_HANDLE m_sock;
     size_t m_bufsize;
     unsigned char *m_buf;
+
+    goldfish_dma_context* m_toHostDmaContext;
+
+    ring_buffer* m_toHostRingBuffer;
+    ring_buffer_view* m_toHostRingBufferView;
+    ring_buffer* m_fromHostRingBuffer;
+    ring_buffer_view* m_fromHostRingBufferView;
+
+    void* m_sharedMemoryCommandContext;
+    start_or_end_shared_memory_commands_func_t m_startSharedMemoryCommands;
+    start_or_end_shared_memory_commands_func_t m_endSharedMemoryCommands;
+    bool m_restartingSharedMemoryCommands;
+    bool m_firstSharedMemoryStart;
+    bool m_sharedMemoryActive;
+    bool m_sharedMemoryHangingUp;
+
     QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize);
 };
 
