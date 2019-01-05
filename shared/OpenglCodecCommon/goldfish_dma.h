@@ -18,7 +18,8 @@
 #include <inttypes.h>
 
 // userspace interface
-struct goldfish_dma_context {
+struct __attribute__ ((packed)) 
+goldfish_dma_context {
 	uint64_t mapped_addr;
 	uint32_t size;
 	int32_t fd;
@@ -37,5 +38,8 @@ void goldfish_dma_write(struct goldfish_dma_context* cxt,
 
 void goldfish_dma_free(goldfish_dma_context* cxt);
 uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt);
+
+void goldfish_dma_ping(const struct goldfish_dma_context* cxt);
+
 
 #endif

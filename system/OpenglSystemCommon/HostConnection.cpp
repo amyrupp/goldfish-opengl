@@ -15,6 +15,18 @@
 */
 #include "HostConnection.h"
 
+#include "android/base/ring_buffer.h"
+
+struct SharedMemoryCommandInfo {
+    goldfish_dma_context* dmaContext;
+    goldfish_dma_context* dmaBufferContext;
+    uint64_t addr;
+    ring_buffer* ring;
+    void* buffer;
+    uint64_t bufferAddr;
+    ring_buffer_view ringBufferView;
+};
+
 #include "GLEncoder.h"
 #include "GL2Encoder.h"
 
@@ -43,6 +55,7 @@ using goldfish_vk::VkEncoder;
 #endif
 
 #include <cutils/log.h>
+#include <sys/mman.h>
 
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468
@@ -79,7 +92,8 @@ public:
 static GoldfishGralloc m_goldfishGralloc;
 static GoldfishProcessPipe m_goldfishProcessPipe;
 
-HostConnection::HostConnection() :
+HostConnection::HostConnection(int connType) :
+    m_connType(connType),
     m_stream(NULL),
     m_glEnc(NULL),
     m_gl2Enc(NULL),
@@ -88,13 +102,39 @@ HostConnection::HostConnection() :
     m_checksumHelper(),
     m_glExtensions(),
     m_grallocOnly(true),
-    m_noHostError(false)
-{
-}
+    m_noHostError(false),
+    m_toHostRingBuffer(NULL),
+    m_toHostBuffer(NULL),
+    m_fromHostRingBuffer(NULL),
+    m_fromHostBuffer(NULL)
+{ }
 
 HostConnection::~HostConnection()
 {
+    ALOGD("Exit host connection");
+    if (m_rcEnc) {
+        m_rcEnc->rcGetRendererVersion(m_rcEnc);
+    }
+
+    ALOGD("Begin stream exit\n");
+
     delete m_stream;
+
+    ALOGD("End stream exit\n");
+    if (m_toHostDma.fd >= 0) {
+        goldfish_dma_unmap(&m_toHostDma);
+        goldfish_dma_free(&m_toHostDma);
+        goldfish_dma_unmap(&m_fromHostDma);
+        goldfish_dma_free(&m_fromHostDma);
+
+        goldfish_dma_unmap(&m_toHostDmaBuf);
+        goldfish_dma_free(&m_toHostDmaBuf);
+        goldfish_dma_unmap(&m_fromHostDmaBuf);
+        goldfish_dma_free(&m_fromHostDmaBuf);
+
+    }
+    ALOGD("End dma free\n");
+
     delete m_glEnc;
     delete m_gl2Enc;
     delete m_rcEnc;
@@ -107,7 +147,11 @@ HostConnection *HostConnection::get() {
 HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
 
     /* TODO: Make this configurable with a system property */
+#ifdef VIRTIO_GPU
     const enum HostConnectionType connType = HOST_CONNECTION_VIRTIO_GPU;
+#else
+    const enum HostConnectionType connType = HOST_CONNECTION_QEMU_PIPE;
+#endif
 
     // Get thread info
     if (!tinfo) {
@@ -115,7 +159,7 @@ HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
     }
 
     if (tinfo->hostConn == NULL) {
-        HostConnection *con = new HostConnection();
+        HostConnection *con = new HostConnection(connType);
         if (NULL == con) {
             return NULL;
         }
@@ -211,6 +255,7 @@ void HostConnection::exit() {
 
 GLEncoder *HostConnection::glEncoder()
 {
+    rcEncoder();
     if (!m_glEnc) {
         m_glEnc = new GLEncoder(m_stream, checksumHelper());
         DBG("HostConnection::glEncoder new encoder %p, tid %d",
@@ -222,6 +267,7 @@ GLEncoder *HostConnection::glEncoder()
 
 GL2Encoder *HostConnection::gl2Encoder()
 {
+    rcEncoder();
     if (!m_gl2Enc) {
         m_gl2Enc = new GL2Encoder(m_stream, checksumHelper());
         DBG("HostConnection::gl2Encoder new encoder %p, tid %d",
@@ -234,6 +280,7 @@ GL2Encoder *HostConnection::gl2Encoder()
 
 VkEncoder *HostConnection::vkEncoder()
 {
+    rcEncoder();
     if (!m_vkEnc) {
         m_vkEnc = new VkEncoder(m_stream);
     }
@@ -254,6 +301,10 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanSupport(m_rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_rcEnc);
+        }
+
+        if (m_rcEnc->getDmaVersion() > 0) {
+            initSharedMemories();
         }
     }
     return m_rcEnc;
@@ -357,6 +408,8 @@ void HostConnection::queryAndSetDmaImpl(ExtendedRCEncoderContext *rcEnc) {
 #else
     if (glExtensions.find(kDmaExtStr_v1) != std::string::npos) {
         rcEnc->setDmaImpl(DMA_IMPL_v1);
+    } else if (glExtensions.find(kDmaExtStr_v3) != std::string::npos) {
+        rcEnc->setDmaImpl(DMA_IMPL_v3);
     } else {
         rcEnc->setDmaImpl(DMA_IMPL_NONE);
     }
@@ -399,4 +452,90 @@ void HostConnection::queryAndSetVulkanSupport(ExtendedRCEncoderContext* rcEnc) {
     if (glExtensions.find(kVulkan) != std::string::npos) {
         rcEnc->featureInfo()->hasVulkan = true;
     }
+}
+
+static void s_startSharedMemoryCommandsFunc(void* opaque) {
+    ExtendedRCEncoderContext* rcEnc =
+        reinterpret_cast<ExtendedRCEncoderContext*>(opaque);
+    rcEnc->rcStartSharedMemoryCommands(rcEnc);
+}
+
+static void s_endSharedMemoryCommandsFunc(void* opaque) {
+    ExtendedRCEncoderContext* rcEnc =
+        reinterpret_cast<ExtendedRCEncoderContext*>(opaque);
+    rcEnc->rcEndSharedMemoryCommands(rcEnc);
+}
+
+void HostConnection::initSharedMemories() {
+    ALOGD("%s: call\n", __func__);
+    m_toHostDma.fd = -1;
+    m_toHostDmaBuf.fd = -1;
+    m_fromHostDma.fd = -1;
+    m_fromHostDmaBuf.fd = -1;
+
+    static constexpr uint32_t kControlSize = 4096;
+    static constexpr uint32_t kBufferSize = kControlSize * 32;
+
+    if (goldfish_dma_create_region(kControlSize, &m_toHostDma)) {
+        ALOGD("Could not map create tohost dma ring");
+        return;
+    }
+
+    if (goldfish_dma_create_region(kBufferSize, &m_toHostDmaBuf)) {
+        ALOGD("Could not map create tohost dma buf");
+        return;
+    }
+
+    if (goldfish_dma_create_region(kControlSize, &m_fromHostDma)) {
+        ALOGD("Could not map create fromhost dma ring");
+        return;
+    }
+
+    if (goldfish_dma_create_region(kBufferSize, &m_fromHostDmaBuf)) {
+        ALOGD("Could not map create fromhost dma buf");
+        return;
+    }
+
+    m_toHostRingBuffer =
+        (ring_buffer*)goldfish_dma_map(&m_toHostDma);
+    m_toHostBuffer =
+        (ring_buffer*)goldfish_dma_map(&m_toHostDmaBuf);
+    m_toHostRingAddr =
+        (uint64_t)goldfish_dma_guest_paddr(&m_toHostDma);
+    m_toHostRingBufferAddr =
+        (uint64_t)goldfish_dma_guest_paddr(&m_toHostDmaBuf);
+
+    m_fromHostRingBuffer =
+        (ring_buffer*)goldfish_dma_map(&m_fromHostDma);
+    m_fromHostBuffer =
+        (ring_buffer*)goldfish_dma_map(&m_fromHostDmaBuf);
+    m_fromHostRingAddr =
+        (uint64_t)goldfish_dma_guest_paddr(&m_fromHostDma);
+    m_fromHostRingBufferAddr =
+        (uint64_t)goldfish_dma_guest_paddr(&m_fromHostDmaBuf);
+
+    ALOGD("REINIT RING BUFFER. PHYS ADDR TO HOST: 0x%llx %p\n", (unsigned long long)m_toHostRingAddr, m_toHostRingBuffer);
+
+    ring_buffer_view_init(m_toHostRingBuffer, &m_toHostRingBufferView, (uint8_t*)m_toHostBuffer, kBufferSize);
+    ring_buffer_sync_init(m_toHostRingBuffer);
+
+    ring_buffer_view_init(m_fromHostRingBuffer, &m_fromHostRingBufferView, (uint8_t*)m_fromHostBuffer, kBufferSize);
+    ring_buffer_sync_init(m_fromHostRingBuffer);
+
+    uint64_t stream = m_rcEnc->rcInitSharedMemory(
+        m_rcEnc,
+        m_toHostRingAddr, m_fromHostRingAddr,
+        m_toHostRingBufferAddr, m_fromHostRingBufferAddr);
+    ALOGD("RING BUFFER STREAM: 0x%llx\n", (unsigned long long)stream);
+
+    QemuPipeStream* qemuStream =
+        static_cast<QemuPipeStream*>(m_stream);
+
+    qemuStream->registerSharedMemoryCommandInfo(
+        &m_toHostDma,
+        m_toHostRingBuffer, &m_toHostRingBufferView,
+        m_fromHostRingBuffer, &m_fromHostRingBufferView,
+        m_rcEnc,
+        s_startSharedMemoryCommandsFunc,
+        s_endSharedMemoryCommandsFunc);
 }
