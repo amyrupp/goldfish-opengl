@@ -32,6 +32,7 @@ GLint rcGetRendererVersion_enc(void *self )
 	 const size_t sizeWithoutChecksum = 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetRendererVersion;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -73,6 +74,7 @@ EGLint rcGetEGLVersion_enc(void *self , EGLint* major, EGLint* minor)
 	 const size_t sizeWithoutChecksum = 8 + 0 + 0 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetEGLVersion;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -119,6 +121,7 @@ EGLint rcQueryEGLString_enc(void *self , EGLenum name, void* buffer, EGLint buff
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcQueryEGLString;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -164,6 +167,7 @@ EGLint rcGetGLString_enc(void *self , EGLenum name, void* buffer, EGLint bufferS
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetGLString;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -209,6 +213,7 @@ EGLint rcGetNumConfigs_enc(void *self , uint32_t* numAttribs)
 	 const size_t sizeWithoutChecksum = 8 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetNumConfigs;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -252,6 +257,7 @@ EGLint rcGetConfigs_enc(void *self , uint32_t bufSize, GLuint* buffer)
 	 const size_t sizeWithoutChecksum = 8 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetConfigs;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -297,6 +303,7 @@ EGLint rcChooseConfig_enc(void *self , EGLint* attribs, uint32_t attribs_size, u
 	 const size_t sizeWithoutChecksum = 8 + __size_attribs + 4 + 0 + 4 + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcChooseConfig;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -345,6 +352,7 @@ EGLint rcGetFBParam_enc(void *self , EGLint param)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcGetFBParam;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -385,6 +393,7 @@ uint32_t rcCreateContext_enc(void *self , uint32_t config, uint32_t share, uint3
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateContext;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -427,6 +436,7 @@ void rcDestroyContext_enc(void *self , uint32_t context)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcDestroyContext;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -452,6 +462,7 @@ uint32_t rcCreateWindowSurface_enc(void *self , uint32_t config, uint32_t width,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateWindowSurface;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -494,6 +505,7 @@ void rcDestroyWindowSurface_enc(void *self , uint32_t windowSurface)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcDestroyWindowSurface;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -519,6 +531,7 @@ uint32_t rcCreateColorBuffer_enc(void *self , uint32_t width, uint32_t height, G
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -561,6 +574,7 @@ void rcOpenColorBuffer_enc(void *self , uint32_t colorbuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcOpenColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -586,6 +600,7 @@ void rcCloseColorBuffer_enc(void *self , uint32_t colorbuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCloseColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -612,6 +627,7 @@ void rcSetWindowColorBuffer_enc(void *self , uint32_t windowSurface, uint32_t co
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcSetWindowColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -638,6 +654,7 @@ int rcFlushWindowColorBuffer_enc(void *self , uint32_t windowSurface)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcFlushWindowColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -678,6 +695,7 @@ EGLint rcMakeCurrent_enc(void *self , uint32_t context, uint32_t drawSurf, uint3
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcMakeCurrent;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -720,6 +738,7 @@ void rcFBPost_enc(void *self , uint32_t colorBuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcFBPost;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -745,6 +764,7 @@ void rcFBSetSwapInterval_enc(void *self , EGLint interval)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcFBSetSwapInterval;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -770,6 +790,7 @@ void rcBindTexture_enc(void *self , uint32_t colorBuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcBindTexture;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -795,6 +816,7 @@ void rcBindRenderbuffer_enc(void *self , uint32_t colorBuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcBindRenderbuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -820,6 +842,7 @@ EGLint rcColorBufferCacheFlush_enc(void *self , uint32_t colorbuffer, EGLint pos
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcColorBufferCacheFlush;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -863,6 +886,7 @@ void rcReadColorBuffer_enc(void *self , uint32_t colorbuffer, GLint x, GLint y, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 0 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcReadColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -908,6 +932,7 @@ int rcUpdateColorBuffer_enc(void *self , uint32_t colorbuffer, GLint x, GLint y,
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + __size_pixels + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(8 + 4 + 4 + 4 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_rcUpdateColorBuffer;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -960,6 +985,7 @@ int rcOpenColorBuffer2_enc(void *self , uint32_t colorbuffer)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcOpenColorBuffer2;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1000,6 +1026,7 @@ uint32_t rcCreateClientImage_enc(void *self , uint32_t context, EGLenum target, 
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateClientImage;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1042,6 +1069,7 @@ int rcDestroyClientImage_enc(void *self , uint32_t image)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcDestroyClientImage;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1082,6 +1110,7 @@ void rcSelectChecksumHelper_enc(void *self , uint32_t newProtocol, uint32_t rese
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcSelectChecksumHelper;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1111,6 +1140,7 @@ void rcCreateSyncKHR_enc(void *self , EGLenum type, EGLint* attribs, uint32_t nu
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_attribs + 4 + 4 + 0 + 0 + 3*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateSyncKHR;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1156,6 +1186,7 @@ EGLint rcClientWaitSyncKHR_enc(void *self , uint64_t sync, EGLint flags, uint64_
 	 const size_t sizeWithoutChecksum = 8 + 8 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcClientWaitSyncKHR;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1198,6 +1229,7 @@ void rcFlushWindowColorBufferAsync_enc(void *self , uint32_t windowSurface)
 	 const size_t sizeWithoutChecksum = 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcFlushWindowColorBufferAsync;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1223,6 +1255,7 @@ int rcDestroySyncKHR_enc(void *self , uint64_t sync)
 	 const size_t sizeWithoutChecksum = 8 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcDestroySyncKHR;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1263,6 +1296,7 @@ void rcSetPuid_enc(void *self , uint64_t puid)
 	 const size_t sizeWithoutChecksum = 8 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcSetPuid;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1289,6 +1323,7 @@ int rcUpdateColorBufferDMA_enc(void *self , uint32_t colorbuffer, GLint x, GLint
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 8 + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcUpdateColorBufferDMA;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1337,6 +1372,7 @@ uint32_t rcCreateColorBufferDMA_enc(void *self , uint32_t width, uint32_t height
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCreateColorBufferDMA;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1380,6 +1416,7 @@ void rcWaitSyncKHR_enc(void *self , uint64_t sync, EGLint flags)
 	 const size_t sizeWithoutChecksum = 8 + 8 + 4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcWaitSyncKHR;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1407,6 +1444,7 @@ GLint rcCompose_enc(void *self , uint32_t bufferSize, void* buffer)
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_buffer + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
 	buf = stream->alloc(totalSize);
 	ptr = buf;
 	int tmp = OP_rcCompose;memcpy(ptr, &tmp, 4); ptr += 4;
@@ -1434,6 +1472,101 @@ GLint rcCompose_enc(void *self , uint32_t bufferSize, void* buffer)
 		}
 	}
 	return retval;
+}
+
+uint64_t rcInitSharedMemory_enc(void *self , uint64_t toHostAddr, uint64_t fromHostAddr, uint64_t toHostBufferAddr, uint64_t fromHostBufferAddr)
+{
+
+	renderControl_encoder_context_t *ctx = (renderControl_encoder_context_t *)self;
+	IOStream *stream = ctx->m_stream;
+	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
+	bool useChecksum = checksumCalculator->getVersion() > 0;
+
+	 unsigned char *ptr;
+	 unsigned char *buf;
+	 const size_t sizeWithoutChecksum = 8 + 8 + 8 + 8 + 8;
+	 const size_t checksumSize = checksumCalculator->checksumByteSize();
+	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
+	buf = stream->alloc(totalSize);
+	ptr = buf;
+	int tmp = OP_rcInitSharedMemory;memcpy(ptr, &tmp, 4); ptr += 4;
+	memcpy(ptr, &totalSize, 4);  ptr += 4;
+
+		memcpy(ptr, &toHostAddr, 8); ptr += 8;
+		memcpy(ptr, &fromHostAddr, 8); ptr += 8;
+		memcpy(ptr, &toHostBufferAddr, 8); ptr += 8;
+		memcpy(ptr, &fromHostBufferAddr, 8); ptr += 8;
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+
+
+	uint64_t retval;
+	stream->readback(&retval, 8);
+	if (useChecksum) checksumCalculator->addBuffer(&retval, 8);
+	if (useChecksum) {
+		unsigned char *checksumBufPtr = NULL;
+		unsigned char checksumBuf[ChecksumCalculator::kMaxChecksumSize];
+		if (checksumSize > 0) checksumBufPtr = &checksumBuf[0];
+		stream->readback(checksumBufPtr, checksumSize);
+		if (!checksumCalculator->validate(checksumBufPtr, checksumSize)) {
+			ALOGE("rcInitSharedMemory: GL communication error, please report this issue to b.android.com.\n");
+			abort();
+		}
+	}
+	return retval;
+}
+
+void rcStartSharedMemoryCommands_enc(void *self )
+{
+
+	renderControl_encoder_context_t *ctx = (renderControl_encoder_context_t *)self;
+	IOStream *stream = ctx->m_stream;
+	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
+	bool useChecksum = checksumCalculator->getVersion() > 0;
+
+	 unsigned char *ptr;
+	 unsigned char *buf;
+	 const size_t sizeWithoutChecksum = 8;
+	 const size_t checksumSize = checksumCalculator->checksumByteSize();
+	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
+	buf = stream->alloc(totalSize);
+	ptr = buf;
+	int tmp = OP_rcStartSharedMemoryCommands;memcpy(ptr, &tmp, 4); ptr += 4;
+	memcpy(ptr, &totalSize, 4);  ptr += 4;
+
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+
+	stream->flush();
+}
+
+void rcEndSharedMemoryCommands_enc(void *self )
+{
+
+	renderControl_encoder_context_t *ctx = (renderControl_encoder_context_t *)self;
+	IOStream *stream = ctx->m_stream;
+	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
+	bool useChecksum = checksumCalculator->getVersion() > 0;
+
+	 unsigned char *ptr;
+	 unsigned char *buf;
+	 const size_t sizeWithoutChecksum = 8;
+	 const size_t checksumSize = checksumCalculator->checksumByteSize();
+	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
+	stream->prepareEncode();
+	buf = stream->alloc(totalSize);
+	ptr = buf;
+	int tmp = OP_rcEndSharedMemoryCommands;memcpy(ptr, &tmp, 4); ptr += 4;
+	memcpy(ptr, &totalSize, 4);  ptr += 4;
+
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+
 }
 
 }  // namespace
@@ -1481,5 +1614,8 @@ renderControl_encoder_context_t::renderControl_encoder_context_t(IOStream *strea
 	this->rcCreateColorBufferDMA = &rcCreateColorBufferDMA_enc;
 	this->rcWaitSyncKHR = &rcWaitSyncKHR_enc;
 	this->rcCompose = &rcCompose_enc;
+	this->rcInitSharedMemory = &rcInitSharedMemory_enc;
+	this->rcStartSharedMemoryCommands = &rcStartSharedMemoryCommands_enc;
+	this->rcEndSharedMemoryCommands = &rcEndSharedMemoryCommands_enc;
 }
 
