@@ -43,6 +43,7 @@ using goldfish_vk::VkEncoder;
 #endif
 
 #include <cutils/log.h>
+#include <sys/mman.h>
 
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468
@@ -94,6 +95,22 @@ HostConnection::HostConnection() :
 
 HostConnection::~HostConnection()
 {
+    if (m_toHostDma.mapped_addr) {
+        goldfish_dma_unmap(&m_toHostDma);
+    }
+
+    if (m_fromHostDma.mapped_addr) {
+        goldfish_dma_unmap(&m_fromHostDma);
+    }
+
+    if (m_toHostDma.fd >= 0) {
+        goldfish_dma_free(&m_toHostDma);
+    }
+
+    if (m_fromHostDma.fd >= 0) {
+        goldfish_dma_free(&m_fromHostDma);
+    }
+
     delete m_stream;
     delete m_glEnc;
     delete m_gl2Enc;
@@ -119,6 +136,8 @@ HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
         if (NULL == con) {
             return NULL;
         }
+
+        con->m_connType = connType;
 
         switch (connType) {
             default:
@@ -254,6 +273,10 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanSupport(m_rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_rcEnc);
+        }
+
+        if (m_rcEnc->getDmaVersion() > 0) {
+            initSharedMemories();
         }
     }
     return m_rcEnc;
@@ -399,4 +422,42 @@ void HostConnection::queryAndSetVulkanSupport(ExtendedRCEncoderContext* rcEnc) {
     if (glExtensions.find(kVulkan) != std::string::npos) {
         rcEnc->featureInfo()->hasVulkan = true;
     }
+}
+
+void HostConnection::initSharedMemories() {
+    m_toHostDma.fd = -1;
+    m_fromHostDma.fd = -1;
+
+    if (m_connType != HOST_CONNECTION_QEMU_PIPE) {
+        return;
+    }
+
+    if (goldfish_dma_create_region(4096, &m_toHostDma)) {
+        return;
+    }
+
+    m_toHostDmaPtr = goldfish_dma_map(&m_toHostDma);
+    if (m_toHostDmaPtr == MAP_FAILED) {
+        goldfish_dma_free(&m_toHostDma);
+        return;
+    }
+
+    m_toHostDmaAddr = goldfish_dma_guest_paddr(&m_toHostDma);
+
+    if (goldfish_dma_create_region(4096, &m_fromHostDma)) {
+        goldfish_dma_free(&m_toHostDma);
+        return;
+    }
+
+    m_fromHostDmaPtr = goldfish_dma_map(&m_fromHostDma);
+
+    if (m_fromHostDmaPtr == MAP_FAILED) {
+        goldfish_dma_free(&m_toHostDma);
+        goldfish_dma_free(&m_fromHostDma);
+        return;
+    }
+
+    m_fromHostDmaAddr = goldfish_dma_guest_paddr(&m_fromHostDma);
+
+    // m_rcEnc->rcInitSharedMemory(m_toHostDmaAddr, m_fromHostDmaAddr);
 }

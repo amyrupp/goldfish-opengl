@@ -15,6 +15,8 @@
 */
 #include "QemuPipeStream.h"
 
+#include "android/base/ring_buffer.h"
+
 #include <cutils/log.h>
 #include <errno.h>
 #include <stdio.h>
@@ -26,7 +28,11 @@ QemuPipeStream::QemuPipeStream(size_t bufSize) :
     IOStream(bufSize),
     m_sock((QEMU_PIPE_HANDLE)(-1)),
     m_bufsize(bufSize),
-    m_buf(NULL)
+    m_buf(NULL),
+    m_toHostRing(NULL),
+    m_fromHostRing(NULL),
+    m_sharedMemoryCommandContext(NULL),
+    m_startSharedMemoryCommands(NULL)
 {
 }
 
@@ -215,4 +221,22 @@ int QemuPipeStream::recv(void *buf, size_t len)
         break;
     }
     return ret;
+}
+
+void QemuPipeStream::registerSharedMemoryCommandInfo(
+        ring_buffer* toHostRing,
+        ring_buffer* fromHostRing,
+        void* opaque,
+        start_shared_memory_commands_func_t
+        startSharedMemoryCommands) {
+    m_toHostRing = toHostRing;
+    m_fromHostRing = fromHostRing;
+    m_sharedMemoryCommandContext = opaque;
+    m_startSharedMemoryCommands = startSharedMemoryCommands;
+}
+
+void QemuPipeStream::restartSharedMemoryCommands() {
+    if (!m_toHostRing) return;
+
+
 }
