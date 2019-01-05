@@ -91,6 +91,8 @@ public:
 
 struct EGLThreadInfo;
 
+struct ring_buffer;
+
 class HostConnection
 {
 public:
@@ -119,7 +121,7 @@ public:
     bool isGrallocOnly() const { return m_grallocOnly; }
 
 private:
-    HostConnection();
+    HostConnection(int connType);
     static gl_client_context_t  *s_getGLContext();
     static gl2_client_context_t *s_getGL2Context();
 
@@ -135,7 +137,9 @@ private:
     void queryAndSetDirectMemSupport(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanSupport(ExtendedRCEncoderContext *rcEnc);
 
+    void initSharedMemories();
 private:
+    int m_connType;
     IOStream *m_stream;
     GLEncoder   *m_glEnc;
     GL2Encoder  *m_gl2Enc;
@@ -147,6 +151,15 @@ private:
     std::string m_glExtensions;
     bool m_grallocOnly;
     bool m_noHostError;
+
+    goldfish_dma_context m_toHostDma;
+    goldfish_dma_context m_fromHostDma;
+    void* m_toHostDmaPtr;
+    void* m_fromHostDmaPtr;
+    uint64_t m_toHostDmaAddr;
+    uint64_t m_fromHostDmaAddr;
+    ring_buffer* m_toHostRing;
+    ring_buffer* m_fromHostRing;
 };
 
 #endif

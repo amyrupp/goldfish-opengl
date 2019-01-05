@@ -15,6 +15,8 @@
 */
 #include "HostConnection.h"
 
+#include "android/base/ring_buffer.h"
+
 #include "GLEncoder.h"
 #include "GL2Encoder.h"
 
@@ -43,6 +45,7 @@ using goldfish_vk::VkEncoder;
 #endif
 
 #include <cutils/log.h>
+#include <sys/mman.h>
 
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468
@@ -79,7 +82,8 @@ public:
 static GoldfishGralloc m_goldfishGralloc;
 static GoldfishProcessPipe m_goldfishProcessPipe;
 
-HostConnection::HostConnection() :
+HostConnection::HostConnection(int connType) :
+    m_connType(connType),
     m_stream(NULL),
     m_glEnc(NULL),
     m_gl2Enc(NULL),
@@ -89,12 +93,28 @@ HostConnection::HostConnection() :
     m_glExtensions(),
     m_grallocOnly(true),
     m_noHostError(false)
-{
-}
+{ }
 
 HostConnection::~HostConnection()
 {
     delete m_stream;
+
+    if (m_toHostDma.mapped_addr) {
+        goldfish_dma_unmap(&m_toHostDma);
+    }
+
+    if (m_fromHostDma.mapped_addr) {
+        goldfish_dma_unmap(&m_fromHostDma);
+    }
+
+    if (m_toHostDma.fd >= 0) {
+        goldfish_dma_free(&m_toHostDma);
+    }
+
+    if (m_fromHostDma.fd >= 0) {
+        goldfish_dma_free(&m_fromHostDma);
+    }
+
     delete m_glEnc;
     delete m_gl2Enc;
     delete m_rcEnc;
@@ -107,7 +127,11 @@ HostConnection *HostConnection::get() {
 HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
 
     /* TODO: Make this configurable with a system property */
+#ifdef VIRTIO_GPU
     const enum HostConnectionType connType = HOST_CONNECTION_VIRTIO_GPU;
+#else
+    const enum HostConnectionType connType = HOST_CONNECTION_QEMU_PIPE;
+#endif
 
     // Get thread info
     if (!tinfo) {
@@ -115,7 +139,7 @@ HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
     }
 
     if (tinfo->hostConn == NULL) {
-        HostConnection *con = new HostConnection();
+        HostConnection *con = new HostConnection(connType);
         if (NULL == con) {
             return NULL;
         }
@@ -254,6 +278,10 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanSupport(m_rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_rcEnc);
+        }
+
+        if (m_rcEnc->getDmaVersion() > 0) {
+            initSharedMemories();
         }
     }
     return m_rcEnc;
@@ -399,4 +427,70 @@ void HostConnection::queryAndSetVulkanSupport(ExtendedRCEncoderContext* rcEnc) {
     if (glExtensions.find(kVulkan) != std::string::npos) {
         rcEnc->featureInfo()->hasVulkan = true;
     }
+}
+
+static void s_startSharedMemoryCommandsFunc(void* opaque) {
+    ExtendedRCEncoderContext* rcEnc =
+        reinterpret_cast<ExtendedRCEncoderContext*>(opaque);
+    rcEnc->rcStartSharedMemoryCommands(rcEnc);
+}
+
+static void s_endSharedMemoryCommandsFunc(void* opaque) {
+    ExtendedRCEncoderContext* rcEnc =
+        reinterpret_cast<ExtendedRCEncoderContext*>(opaque);
+    rcEnc->rcEndSharedMemoryCommands(rcEnc);
+}
+
+void HostConnection::initSharedMemories() {
+    m_toHostDma.fd = -1;
+    m_fromHostDma.fd = -1;
+
+    if (m_connType != HOST_CONNECTION_QEMU_PIPE) {
+        return;
+    }
+
+    if (goldfish_dma_create_region(4096, &m_toHostDma)) {
+        return;
+    }
+
+    m_toHostDmaPtr = goldfish_dma_map(&m_toHostDma);
+    if (!m_toHostDmaPtr) {
+        goldfish_dma_free(&m_toHostDma);
+        return;
+    }
+
+    m_toHostDmaAddr = goldfish_dma_guest_paddr(&m_toHostDma);
+
+    if (goldfish_dma_create_region(4096, &m_fromHostDma)) {
+        goldfish_dma_free(&m_toHostDma);
+        return;
+    }
+
+    m_fromHostDmaPtr = goldfish_dma_map(&m_fromHostDma);
+
+    if (!m_fromHostDmaPtr) {
+        goldfish_dma_free(&m_toHostDma);
+        goldfish_dma_free(&m_fromHostDma);
+        return;
+    }
+
+    m_fromHostDmaAddr = goldfish_dma_guest_paddr(&m_fromHostDma);
+
+    m_toHostRing = reinterpret_cast<ring_buffer*>(m_toHostDmaPtr);
+    m_fromHostRing = reinterpret_cast<ring_buffer*>(m_fromHostDmaPtr);
+
+    ring_buffer_init(m_toHostRing);
+    ring_buffer_init(m_fromHostRing);
+    ring_buffer_sync_init(m_toHostRing);
+    ring_buffer_sync_init(m_fromHostRing);
+
+    m_rcEnc->rcInitSharedMemory(m_rcEnc, m_toHostDmaAddr, m_fromHostDmaAddr);
+
+    QemuPipeStream* qemuStream =
+        static_cast<QemuPipeStream*>(m_stream);
+
+    qemuStream->registerSharedMemoryCommandInfo(
+        m_toHostRing, m_fromHostRing, m_rcEnc,
+        s_startSharedMemoryCommandsFunc,
+        s_endSharedMemoryCommandsFunc);
 }
