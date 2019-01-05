@@ -148,10 +148,12 @@ public:
         VAOState(GLuint ibo, int nLoc, int nBindings) :
             attribState(nLoc),
             bindingState(nBindings),
-            element_array_buffer_binding(ibo) { }
+            element_array_buffer_binding(ibo),
+            element_array_buffer_binding_lastEncode(ibo) { }
         VertexAttribStateVector attribState;
         VertexAttribBindingVector bindingState;
         GLuint element_array_buffer_binding;
+        GLuint element_array_buffer_binding_lastEncode;
     };
 
     typedef std::map<GLuint, VAOState> VAOStateMap;
@@ -165,6 +167,7 @@ public:
         const VertexAttribBindingVector& bufferBindings_const() const { return it->second.bindingState; }
         GLuint vaoId() const { return it->first; }
         GLuint& iboId() { return it->second.element_array_buffer_binding; }
+        GLuint& iboIdLastEncode() { return it->second.element_array_buffer_binding_lastEncode; }
         VAOStateMap::iterator it;
     };
 
@@ -233,8 +236,11 @@ public:
     int bindBuffer(GLenum target, GLuint id);
     void bindIndexedBuffer(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size, GLintptr stride, GLintptr effectiveStride);
     int getMaxIndexedBufferBindings(GLenum target) const;
+    bool isIndexedBindNoOp(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size, GLintptr stride, GLintptr effectiveStride);
 
     int getBuffer(GLenum target);
+    GLuint getLastEncodedBufferBind(GLenum target);
+    void setLastEncodedBufferBind(GLenum target, GLuint id);
 
     size_t pixelDataSize(GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, int pack) const;
     size_t pboNeededDataSize(GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, int pack) const;
@@ -296,6 +302,9 @@ public:
 
     // glDisable(GL_TEXTURE_(2D|EXTERNAL_OES))
     void disableTextureTarget(GLenum target);
+
+    void bindSampler(GLuint unit, GLuint sampler);
+    bool isSamplerBindNoOp(GLuint unit, GLuint sampler);
 
     // Implements the target priority logic:
     // * Return GL_TEXTURE_EXTERNAL_OES if enabled, else
@@ -430,6 +439,7 @@ private:
 
     // GL_ARRAY_BUFFER_BINDING is separate from VAO state
     GLuint m_arrayBuffer;
+    GLuint m_arrayBuffer_lastEncode;
     VAOStateMap m_vaoMap;
     VAOStateRef m_currVaoState;
 
@@ -482,6 +492,7 @@ private:
     struct TextureUnit {
         unsigned int enables;
         GLuint texture[TEXTURE_TARGET_COUNT];
+        GLuint boundSampler;
     };
     struct TextureState {
         TextureUnit unit[MAX_TEXTURE_UNITS];
