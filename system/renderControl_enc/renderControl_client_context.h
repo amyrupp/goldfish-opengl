@@ -48,6 +48,8 @@ struct renderControl_client_context_t {
 	rcCreateColorBufferDMA_client_proc_t rcCreateColorBufferDMA;
 	rcWaitSyncKHR_client_proc_t rcWaitSyncKHR;
 	rcCompose_client_proc_t rcCompose;
+	rcInitSharedMemory_client_proc_t rcInitSharedMemory;
+	rcStartSharedMemoryCommands_client_proc_t rcStartSharedMemoryCommands;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
