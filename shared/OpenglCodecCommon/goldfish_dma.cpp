@@ -38,10 +38,18 @@
 #define GOLDFISH_DMA_IOC_UNLOCK			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 1, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_GETOFF			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 2, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_CREATE_REGION	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 3, struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_PING	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 4, struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_WRITE	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 5, struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_READ	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 6, struct goldfish_dma_ioctl_info)
 
 struct goldfish_dma_ioctl_info {
     uint64_t phys_begin;
     uint64_t size;
+    uint64_t user_xfer_addr;
+    uint64_t user_xfer_size;
+    uint64_t ring_addr;
+    uint64_t ring_buffer_addr;
+    uint64_t ring_buffer_size;
 };
 
 int goldfish_dma_lock(struct goldfish_dma_context* cxt) {
@@ -58,7 +66,7 @@ int goldfish_dma_unlock(struct goldfish_dma_context* cxt) {
 
 int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
 
-    res->fd = qemu_pipe_open("opengles");
+    res->fd = qemu_pipe_open_for_dma();
     res->mapped_addr = 0;
     res->size = 0;
 
@@ -77,20 +85,20 @@ int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
         }
 
         res->size = sz;
-        ALOGV("%s: successfully allocated goldfish DMA region with size %u cxt=%p fd=%d",
+        ALOGD("%s: successfully allocated goldfish DMA region with size %u cxt=%p fd=%d",
               __FUNCTION__, sz, res, res->fd);
         return 0;
     } else {
-        ALOGE("%s: could not obtain fd to device! fd %d errno=%d\n",
+        ALOGD("%s: could not obtain fd to device! fd %d errno=%d\n",
               __FUNCTION__, res->fd, errno);
         return ENODEV;
     }
 }
 
 void* goldfish_dma_map(struct goldfish_dma_context* cxt) {
-    ALOGV("%s: on fd %d errno=%d", __FUNCTION__, cxt->fd, errno);
-    void *mapped = mmap(0, cxt->size, PROT_WRITE, MAP_SHARED, cxt->fd, 0);
-    ALOGV("%s: cxt=%p mapped=%p size=%u errno=%d",
+    ALOGD("%s: on fd %d errno=%d", __FUNCTION__, cxt->fd, errno);
+    void *mapped = mmap(0, cxt->size, PROT_READ | PROT_WRITE, MAP_SHARED, cxt->fd, 0);
+    ALOGD("%s: cxt=%p mapped=%p size=%u errno=%d",
         __FUNCTION__, cxt, mapped, cxt->size, errno);
 
     if (mapped == MAP_FAILED) {
@@ -126,3 +134,48 @@ uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
     ioctl(cxt->fd, GOLDFISH_DMA_IOC_GETOFF, &info);
     return info.phys_begin;
 }
+
+void goldfish_dma_ping(const struct goldfish_dma_context* cxt) {
+    struct goldfish_dma_ioctl_info info;
+    ioctl(cxt->fd, GOLDFISH_DMA_IOC_PING, &info);
+    (void)info;
+}
+
+void goldfish_dma_xfer_write(
+    const struct goldfish_dma_context* cxt,
+    uint64_t ring_phys_addr,
+    uint64_t ring_buffer_phys_addr,
+    uint64_t ring_buffer_size,
+    const uint8_t* data,
+    uint32_t size) {
+
+    struct goldfish_dma_ioctl_info info;
+
+    info.user_xfer_addr = (uint64_t)(uintptr_t)data;
+    info.user_xfer_size = (uint64_t)size;
+    info.ring_addr = ring_phys_addr;
+    info.ring_buffer_addr = ring_buffer_phys_addr;
+    info.ring_buffer_size = ring_buffer_size;
+
+    ioctl(cxt->fd, GOLDFISH_DMA_IOC_WRITE, &info);
+}
+
+void goldfish_dma_xfer_read(
+    const struct goldfish_dma_context* cxt,
+    uint64_t ring_phys_addr,
+    uint64_t ring_buffer_phys_addr,
+    uint64_t ring_buffer_size,
+    uint8_t* data,
+    uint32_t size) {
+
+    struct goldfish_dma_ioctl_info info;
+
+    info.user_xfer_addr = (uint64_t)(uintptr_t)data;
+    info.user_xfer_size = (uint64_t)size;
+    info.ring_addr = ring_phys_addr;
+    info.ring_buffer_addr = ring_buffer_phys_addr;
+    info.ring_buffer_size = ring_buffer_size;
+
+    ioctl(cxt->fd, GOLDFISH_DMA_IOC_READ, &info);
+}
+

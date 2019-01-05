@@ -25,6 +25,7 @@ typedef void* QEMU_PIPE_HANDLE;
 #define QEMU_PIPE_INVALID_HANDLE NULL
 
 QEMU_PIPE_HANDLE qemu_pipe_open(const char* pipeName);
+QEMU_PIPE_HANDLE qemu_pipe_open_for_dma();
 void qemu_pipe_close(QEMU_PIPE_HANDLE pipe);
 
 ssize_t qemu_pipe_read(QEMU_PIPE_HANDLE pipe, void* buffer, size_t len);
@@ -119,6 +120,20 @@ qemu_pipe_open(const char* pipeName) {
         return -1;
     }
 
+    return fd;
+}
+
+static __inline__ QEMU_PIPE_HANDLE
+qemu_pipe_open_for_dma() {
+    QEMU_PIPE_HANDLE   fd;
+    fd = TEMP_FAILURE_RETRY(open("/dev/qemu_pipe", O_RDWR));
+    if (fd < 0 && errno == ENOENT)
+        fd = TEMP_FAILURE_RETRY(open("/dev/goldfish_pipe", O_RDWR));
+    if (fd < 0) {
+        D("%s: Could not open /dev/qemu_pipe: %s", __FUNCTION__, strerror(errno));
+        //errno = ENOSYS;
+        return -1;
+    }
     return fd;
 }
 
