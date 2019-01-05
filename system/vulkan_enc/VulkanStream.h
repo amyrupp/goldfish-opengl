@@ -51,6 +51,8 @@ public:
     VulkanHandleMapping* handleMapping() const;
 
     void flush();
+    void prepareEncode();
+
 private:
     class Impl;
     std::unique_ptr<Impl> mImpl;
