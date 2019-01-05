@@ -23,6 +23,10 @@ QEMU_PIPE_HANDLE qemu_pipe_open(const char* pipeName) {
     return HostGoldfishPipeDevice::get()->connect(pipeName);
 }
 
+QEMU_PIPE_HANDLE qemu_pipe_open_for_dma(const char* pipeName) {
+    return qemu_pipe_open("opengles");
+}
+
 void qemu_pipe_close(QEMU_PIPE_HANDLE pipe) {
     HostGoldfishPipeDevice::get()->close(pipe);
 }
