@@ -43,6 +43,9 @@ extern "C" {
 	uint32_t rcCreateColorBufferDMA(uint32_t width, uint32_t height, GLenum internalFormat, int frameworkFormat);
 	void rcWaitSyncKHR(uint64_t sync, EGLint flags);
 	GLint rcCompose(uint32_t bufferSize, void* buffer);
+	uint64_t rcInitSharedMemory(uint64_t toHostAddr, uint64_t fromHostAddr, uint64_t toHostBufferAddr, uint64_t fromHostBufferAddr);
+	void rcStartSharedMemoryCommands();
+	void rcEndSharedMemoryCommands();
 };
 
 #ifndef GET_CONTEXT
@@ -277,5 +280,23 @@ GLint rcCompose(uint32_t bufferSize, void* buffer)
 {
 	GET_CONTEXT;
 	return ctx->rcCompose(ctx, bufferSize, buffer);
+}
+
+uint64_t rcInitSharedMemory(uint64_t toHostAddr, uint64_t fromHostAddr, uint64_t toHostBufferAddr, uint64_t fromHostBufferAddr)
+{
+	GET_CONTEXT;
+	return ctx->rcInitSharedMemory(ctx, toHostAddr, fromHostAddr, toHostBufferAddr, fromHostBufferAddr);
+}
+
+void rcStartSharedMemoryCommands()
+{
+	GET_CONTEXT;
+	ctx->rcStartSharedMemoryCommands(ctx);
+}
+
+void rcEndSharedMemoryCommands()
+{
+	GET_CONTEXT;
+	ctx->rcEndSharedMemoryCommands(ctx);
 }
 

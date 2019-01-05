@@ -74,6 +74,10 @@ public:
         commitWrite();
     }
 
+    void prepareEncode() {
+        mStream->prepareEncode();
+    }
+
 private:
     size_t oustandingWriteBuffer() const {
         return mWritePos;
@@ -185,6 +189,10 @@ VulkanHandleMapping* VulkanStream::handleMapping() const {
 
 void VulkanStream::flush() {
     mImpl->flush();
+}
+
+void VulkanStream::prepareEncode() {
+    mImpl->prepareEncode();
 }
 
 VulkanCountingStream::VulkanCountingStream() : VulkanStream(nullptr) { }

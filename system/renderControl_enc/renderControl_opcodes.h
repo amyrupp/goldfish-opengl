@@ -41,7 +41,10 @@
 #define OP_rcCreateColorBufferDMA 					10035
 #define OP_rcWaitSyncKHR 					10036
 #define OP_rcCompose 					10037
-#define OP_last 					10038
+#define OP_rcInitSharedMemory 					10038
+#define OP_rcStartSharedMemoryCommands 					10039
+#define OP_rcEndSharedMemoryCommands 					10040
+#define OP_last 					10041
 
 
 #endif
