@@ -25,6 +25,10 @@
 
 #include "qemu_pipe.h"
 
+struct ring_buffer;
+
+typedef void (*start_shared_memory_commands_func_t)(void*);
+
 class QemuPipeStream : public IOStream {
 public:
     typedef enum { ERR_INVALID_SOCKET = -1000 } QemuPipeStreamError;
@@ -32,6 +36,8 @@ public:
     explicit QemuPipeStream(size_t bufsize = 10000);
     ~QemuPipeStream();
     int connect(void);
+
+    virtual void prepareEncode() override;
 
     virtual void *allocBuffer(size_t minSize);
     virtual int commitBuffer(size_t size);
@@ -43,11 +49,28 @@ public:
 
     virtual int writeFully(const void *buf, size_t len);
 
+    void registerSharedMemoryCommandInfo(
+        ring_buffer* toHostRing,
+        ring_buffer* fromHostRing,
+        void* opaque,
+        start_shared_memory_commands_func_t startSharedMemoryCommands);
+
     QEMU_PIPE_HANDLE getSocket() const;
 private:
+    void restartSharedMemoryCommands();
+
     QEMU_PIPE_HANDLE m_sock;
     size_t m_bufsize;
     unsigned char *m_buf;
+
+    ring_buffer* m_toHostRing;
+    ring_buffer* m_fromHostRing;
+    void* m_sharedMemoryCommandContext;
+    start_shared_memory_commands_func_t m_startSharedMemoryCommands;
+    bool m_restartingSharedMemoryCommands;
+    bool m_firstSharedMemoryStart;
+    bool m_sharedMemoryActive;
+
     QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize);
 };
 

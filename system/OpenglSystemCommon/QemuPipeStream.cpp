@@ -15,6 +15,8 @@
 */
 #include "QemuPipeStream.h"
 
+#include "android/base/ring_buffer.h"
+
 #include <cutils/log.h>
 #include <errno.h>
 #include <stdio.h>
@@ -26,7 +28,14 @@ QemuPipeStream::QemuPipeStream(size_t bufSize) :
     IOStream(bufSize),
     m_sock((QEMU_PIPE_HANDLE)(-1)),
     m_bufsize(bufSize),
-    m_buf(NULL)
+    m_buf(NULL),
+    m_toHostRing(NULL),
+    m_fromHostRing(NULL),
+    m_sharedMemoryCommandContext(NULL),
+    m_startSharedMemoryCommands(NULL),
+    m_restartingSharedMemoryCommands(false),
+    m_firstSharedMemoryStart(true),
+    m_sharedMemoryActive(false)
 {
 }
 
@@ -59,6 +68,10 @@ int QemuPipeStream::connect(void)
         return -1;
     }
     return 0;
+}
+
+void QemuPipeStream::prepareEncode() {
+    restartSharedMemoryCommands();
 }
 
 void *QemuPipeStream::allocBuffer(size_t minSize)
@@ -103,30 +116,38 @@ int QemuPipeStream::writeFully(const void *buf, size_t len)
        return 0;
     }
 
-    size_t res = len;
-    int retval = 0;
+    if (m_restartingSharedMemoryCommands || !m_toHostRing) {
+        fprintf(stderr, "%s: GUEST pipe writing %zu\n", __func__, len);
+        size_t res = len;
+        int retval = 0;
 
-    while (res > 0) {
-        ssize_t stat = qemu_pipe_write(m_sock, (const char *)(buf) + (len - res), res);
-        if (stat > 0) {
-            res -= stat;
-            continue;
+        while (res > 0) {
+            ssize_t stat = qemu_pipe_write(m_sock, (const char *)(buf) + (len - res), res);
+            if (stat > 0) {
+                res -= stat;
+                continue;
+            }
+            if (stat == 0) { /* EOF */
+                ERR("QemuPipeStream::writeFully failed: premature EOF\n");
+                retval = -1;
+                break;
+            }
+            if (qemu_pipe_try_again()) {
+                continue;
+            }
+            retval =  stat;
+            ERR("QemuPipeStream::writeFully failed: %s, lethal error, exiting.\n",
+                    strerror(errno));
+            abort();
         }
-        if (stat == 0) { /* EOF */
-            ERR("QemuPipeStream::writeFully failed: premature EOF\n");
-            retval = -1;
-            break;
-        }
-        if (qemu_pipe_try_again()) {
-            continue;
-        }
-        retval =  stat;
-        ERR("QemuPipeStream::writeFully failed: %s, lethal error, exiting.\n",
-                strerror(errno));
-        abort();
+        //DBG("<< QemuPipeStream::writeFully %d\n", len );
+        return retval;
+    } else {
+        fprintf(stderr, "%s: GUEST ring writing %zu\n", __func__, len);
+        ring_buffer_write_fully(m_toHostRing, nullptr, buf, len);
+        ring_buffer_producer_idle(m_toHostRing);
+        return len;
     }
-    //DBG("<< QemuPipeStream::writeFully %d\n", len );
-    return retval;
 }
 
 QEMU_PIPE_HANDLE QemuPipeStream::getSocket() const {
@@ -147,26 +168,35 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
         }
         return NULL;  // do not allow NULL buf in that implementation
     }
-    size_t res = len;
-    while (res > 0) {
-        ssize_t stat = qemu_pipe_read(m_sock, (char *)(buf) + len - res, res);
-        if (stat == 0) {
-            // client shutdown;
-            return NULL;
-        } else if (stat < 0) {
-            if (qemu_pipe_try_again()) {
-                continue;
+
+    if (m_fromHostRing && m_sharedMemoryActive) {
+        fprintf(stderr, "%s: GUEST read fully %zu bytes with ring write read ppos %u %u\n", __func__, len, m_fromHostRing->write_pos, m_fromHostRing->read_pos);
+        ring_buffer_read_fully(m_fromHostRing, nullptr, buf, len);
+    } else {
+        fprintf(stderr, "%s: GUEST read fully %zu byteswith pipe\n", __func__, len);
+        size_t res = len;
+        while (res > 0) {
+            ssize_t stat = qemu_pipe_read(m_sock, (char *)(buf) + len - res, res);
+            if (stat == 0) {
+                // client shutdown;
+                return NULL;
+            } else if (stat < 0) {
+                if (qemu_pipe_try_again()) {
+                    continue;
+                } else {
+                    ERR("QemuPipeStream::readFully failed (buf %p, len %zu"
+                        ", res %zu): %s, lethal error, exiting.", buf, len, res,
+                        strerror(errno));
+                    abort();
+                }
             } else {
-                ERR("QemuPipeStream::readFully failed (buf %p, len %zu"
-                    ", res %zu): %s, lethal error, exiting.", buf, len, res,
-                    strerror(errno));
-                abort();
+                res -= stat;
             }
-        } else {
-            res -= stat;
         }
+        //DBG("<< QemuPipeStream::readFully %d\n", len);
     }
-    //DBG("<< QemuPipeStream::readFully %d\n", len);
+
+    fprintf(stderr, "%s: GUEST done\n", __func__);
     return (const unsigned char *)buf;
 }
 
@@ -193,26 +223,87 @@ const unsigned char *QemuPipeStream::read( void *buf, size_t *inout_len)
 int QemuPipeStream::recv(void *buf, size_t len)
 {
     if (!valid()) return int(ERR_INVALID_SOCKET);
-    char* p = (char *)buf;
-    int ret = 0;
-    while(len > 0) {
-        int res = qemu_pipe_read(m_sock, p, len);
-        if (res > 0) {
-            p += res;
-            ret += res;
-            len -= res;
-            continue;
-        }
-        if (res == 0) { /* EOF */
-             break;
-        }
-        if (qemu_pipe_try_again())
-            continue;
 
-        /* A real error */
-        if (ret == 0)
-            ret = -1;
-        break;
+    if (m_fromHostRing && m_sharedMemoryActive) {
+        fprintf(stderr, "%s: GUEST read %zu bytes with ring\n", __func__, len);
+        ring_buffer_read_fully(m_fromHostRing, nullptr, buf, len);
+        return len;
+    } else {
+        fprintf(stderr, "%s: GUEST read %zu byteswith pipe\n", __func__, len);
+        char* p = (char *)buf;
+        int ret = 0;
+        while(len > 0) {
+            int res = qemu_pipe_read(m_sock, p, len);
+            if (res > 0) {
+                p += res;
+                ret += res;
+                len -= res;
+                continue;
+            }
+            if (res == 0) { /* EOF */
+                 break;
+            }
+            if (qemu_pipe_try_again())
+                continue;
+
+            /* A real error */
+            if (ret == 0)
+                ret = -1;
+            break;
+        }
+        return ret;
     }
-    return ret;
+    fprintf(stderr, "%s: GUEST done\n", __func__);
+}
+
+void QemuPipeStream::registerSharedMemoryCommandInfo(
+        ring_buffer* toHostRing,
+        ring_buffer* fromHostRing,
+        void* opaque,
+        start_shared_memory_commands_func_t
+        startSharedMemoryCommands) {
+    fprintf(stderr, "%s: call\n", __func__);
+    m_toHostRing = toHostRing;
+    m_fromHostRing = fromHostRing;
+    m_sharedMemoryCommandContext = opaque;
+    m_startSharedMemoryCommands = startSharedMemoryCommands;
+}
+
+void QemuPipeStream::restartSharedMemoryCommands() {
+    if (m_restartingSharedMemoryCommands ||
+        !m_toHostRing) {
+            fprintf(stderr, "%s: skip %d %d\n", __func__, m_restartingSharedMemoryCommands, !m_toHostRing);
+            return;
+        }
+
+    m_restartingSharedMemoryCommands = true;
+
+    if (m_firstSharedMemoryStart) {
+        fprintf(stderr, "%s: first time start\n", __func__);
+        m_startSharedMemoryCommands(m_sharedMemoryCommandContext);
+        m_firstSharedMemoryStart = false;
+    }
+
+    if (!ring_buffer_producer_acquire(m_toHostRing)) {
+        fprintf(stderr, "%s: ring in state %d\n", __func__, m_toHostRing->state);
+        if (m_toHostRing->state != RING_BUFFER_SYNC_PRODUCER_ACTIVE) {
+            ring_buffer_producer_idle(m_toHostRing);
+            fprintf(stderr, "%s: waiting on hangup\n", __func__);
+            ring_buffer_producer_wait_hangup(m_toHostRing);
+
+            if (!ring_buffer_producer_acquire_from_hangup(m_toHostRing)) {
+                ALOGE("FATAL: could not acquire producer from hangup");
+                abort();
+            }
+            // this function may touch writeFully recursively
+            fprintf(stderr, "%s: start shared mem commands\n", __func__);
+            m_startSharedMemoryCommands(m_sharedMemoryCommandContext);
+        }
+        m_toHostRing->state = RING_BUFFER_SYNC_PRODUCER_ACTIVE;
+    }
+
+    fprintf(stderr, "%s: GUEST acquired\n", __func__);
+
+    m_restartingSharedMemoryCommands = false;
+    m_sharedMemoryActive = true;
 }
