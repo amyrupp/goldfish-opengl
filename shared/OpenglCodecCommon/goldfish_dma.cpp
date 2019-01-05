@@ -77,20 +77,20 @@ int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
         }
 
         res->size = sz;
-        ALOGV("%s: successfully allocated goldfish DMA region with size %u cxt=%p fd=%d",
+        ALOGD("%s: successfully allocated goldfish DMA region with size %u cxt=%p fd=%d",
               __FUNCTION__, sz, res, res->fd);
         return 0;
     } else {
-        ALOGE("%s: could not obtain fd to device! fd %d errno=%d\n",
+        ALOGD("%s: could not obtain fd to device! fd %d errno=%d\n",
               __FUNCTION__, res->fd, errno);
         return ENODEV;
     }
 }
 
 void* goldfish_dma_map(struct goldfish_dma_context* cxt) {
-    ALOGV("%s: on fd %d errno=%d", __FUNCTION__, cxt->fd, errno);
-    void *mapped = mmap(0, cxt->size, PROT_WRITE, MAP_SHARED, cxt->fd, 0);
-    ALOGV("%s: cxt=%p mapped=%p size=%u errno=%d",
+    ALOGD("%s: on fd %d errno=%d", __FUNCTION__, cxt->fd, errno);
+    void *mapped = mmap(0, cxt->size, PROT_READ | PROT_WRITE, MAP_SHARED, cxt->fd, 0);
+    ALOGD("%s: cxt=%p mapped=%p size=%u errno=%d",
         __FUNCTION__, cxt, mapped, cxt->size, errno);
 
     if (mapped == MAP_FAILED) {

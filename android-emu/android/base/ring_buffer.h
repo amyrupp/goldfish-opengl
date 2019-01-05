@@ -49,11 +49,15 @@ long ring_buffer_read(
 // needed; the host and guest are in different address spaces and thus have
 // different views of the same memory, with the host and guest having different
 // copies of this struct.
+#ifndef ring_buffer_view
+
 struct ring_buffer_view {
     uint8_t* buf;
     uint32_t size;
     uint32_t mask;
 };
+
+#endif
 
 // Initializes ring buffer with view using |buf|. If |size| is not a power of
 // two, then the buffer will assume a size equal to the greater power of two
