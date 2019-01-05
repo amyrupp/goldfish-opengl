@@ -40,9 +40,13 @@ static const char kRCNativeSyncV3[] = "ANDROID_EMU_native_sync_v3";
 enum DmaImpl {
     DMA_IMPL_NONE = 0,
     DMA_IMPL_v1 = 1,
+    DMA_IMPL_v2 = 2,
+    DMA_IMPL_v3 = 3,
 };
 
 static const char kDmaExtStr_v1[] = "ANDROID_EMU_dma_v1";
+static const char kDmaExtStr_v2[] = "ANDROID_EMU_dma_v2";
+static const char kDmaExtStr_v3[] = "ANDROID_EMU_dma_v3";
 
 // OpenGL ES max supported version
 enum GLESMaxVersion {
