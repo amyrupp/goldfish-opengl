@@ -85,6 +85,7 @@ VkResult VkEncoder::vkCreateInstance(
     VkInstance* pInstance)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -162,6 +163,7 @@ void VkEncoder::vkDestroyInstance(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -217,6 +219,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
     VkPhysicalDevice* pPhysicalDevices)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -322,6 +325,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(
     VkPhysicalDeviceFeatures* pFeatures)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -357,6 +361,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
     VkFormatProperties* pFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -400,6 +405,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     VkImageFormatProperties* pImageFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -460,6 +466,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties(
     VkPhysicalDeviceProperties* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -495,6 +502,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     VkQueueFamilyProperties* pQueueFamilyProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -588,6 +596,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     VkPhysicalDeviceMemoryProperties* pMemoryProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -623,6 +632,7 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
     const char* pName)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -664,6 +674,7 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
     const char* pName)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -707,6 +718,7 @@ VkResult VkEncoder::vkCreateDevice(
     VkDevice* pDevice)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -794,6 +806,7 @@ void VkEncoder::vkDestroyDevice(
 {
     mImpl->resources()->on_vkDestroyDevice_pre(this, device, pAllocator);
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -850,6 +863,7 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
     VkExtensionProperties* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -960,6 +974,7 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
     VkLayerProperties* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1052,6 +1067,7 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
     VkLayerProperties* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1153,6 +1169,7 @@ void VkEncoder::vkGetDeviceQueue(
     VkQueue* pQueue)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1203,6 +1220,7 @@ VkResult VkEncoder::vkQueueSubmit(
     VkFence fence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1272,6 +1290,7 @@ VkResult VkEncoder::vkQueueWaitIdle(
     VkQueue queue)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1304,6 +1323,7 @@ VkResult VkEncoder::vkDeviceWaitIdle(
     VkDevice device)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1339,6 +1359,7 @@ VkResult VkEncoder::vkAllocateMemory(
     VkDeviceMemory* pMemory)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1425,6 +1446,7 @@ void VkEncoder::vkFreeMemory(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1506,6 +1528,7 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
 {
     VALIDATE_RET(VkResult, VK_SUCCESS, mImpl->validation()->on_vkFlushMappedMemoryRanges(this, VK_SUCCESS, device, memoryRangeCount, pMemoryRanges));
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1608,6 +1631,7 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
 {
     VALIDATE_RET(VkResult, VK_SUCCESS, mImpl->validation()->on_vkInvalidateMappedMemoryRanges(this, VK_SUCCESS, device, memoryRangeCount, pMemoryRanges));
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1690,6 +1714,7 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
     VkDeviceSize* pCommittedMemoryInBytes)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1731,6 +1756,7 @@ VkResult VkEncoder::vkBindBufferMemory(
     VkDeviceSize memoryOffset)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1787,6 +1813,7 @@ VkResult VkEncoder::vkBindImageMemory(
     VkDeviceSize memoryOffset)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1842,6 +1869,7 @@ void VkEncoder::vkGetBufferMemoryRequirements(
     VkMemoryRequirements* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1885,6 +1913,7 @@ void VkEncoder::vkGetImageMemoryRequirements(
     VkMemoryRequirements* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -1929,6 +1958,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
     VkSparseImageMemoryRequirements* pSparseMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2036,6 +2066,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     VkSparseImageFormatProperties* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2151,6 +2182,7 @@ VkResult VkEncoder::vkQueueBindSparse(
     VkFence fence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2223,6 +2255,7 @@ VkResult VkEncoder::vkCreateFence(
     VkFence* pFence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2309,6 +2342,7 @@ void VkEncoder::vkDestroyFence(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2372,6 +2406,7 @@ VkResult VkEncoder::vkResetFences(
     const VkFence* pFences)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2429,6 +2464,7 @@ VkResult VkEncoder::vkGetFenceStatus(
     VkFence fence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2473,6 +2509,7 @@ VkResult VkEncoder::vkWaitForFences(
     uint64_t timeout)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2540,6 +2577,7 @@ VkResult VkEncoder::vkCreateSemaphore(
     VkSemaphore* pSemaphore)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2626,6 +2664,7 @@ void VkEncoder::vkDestroySemaphore(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2690,6 +2729,7 @@ VkResult VkEncoder::vkCreateEvent(
     VkEvent* pEvent)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2776,6 +2816,7 @@ void VkEncoder::vkDestroyEvent(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2838,6 +2879,7 @@ VkResult VkEncoder::vkGetEventStatus(
     VkEvent event)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2879,6 +2921,7 @@ VkResult VkEncoder::vkSetEvent(
     VkEvent event)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2920,6 +2963,7 @@ VkResult VkEncoder::vkResetEvent(
     VkEvent event)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -2963,6 +3007,7 @@ VkResult VkEncoder::vkCreateQueryPool(
     VkQueryPool* pQueryPool)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3049,6 +3094,7 @@ void VkEncoder::vkDestroyQueryPool(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3117,6 +3163,7 @@ VkResult VkEncoder::vkGetQueryPoolResults(
     VkQueryResultFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3185,6 +3232,7 @@ VkResult VkEncoder::vkCreateBuffer(
     VkBuffer* pBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3271,6 +3319,7 @@ void VkEncoder::vkDestroyBuffer(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3335,6 +3384,7 @@ VkResult VkEncoder::vkCreateBufferView(
     VkBufferView* pView)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3421,6 +3471,7 @@ void VkEncoder::vkDestroyBufferView(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3485,6 +3536,7 @@ VkResult VkEncoder::vkCreateImage(
     VkImage* pImage)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3572,6 +3624,7 @@ void VkEncoder::vkDestroyImage(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3636,6 +3689,7 @@ void VkEncoder::vkGetImageSubresourceLayout(
     VkSubresourceLayout* pLayout)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3693,6 +3747,7 @@ VkResult VkEncoder::vkCreateImageView(
     VkImageView* pView)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3779,6 +3834,7 @@ void VkEncoder::vkDestroyImageView(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3843,6 +3899,7 @@ VkResult VkEncoder::vkCreateShaderModule(
     VkShaderModule* pShaderModule)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3929,6 +3986,7 @@ void VkEncoder::vkDestroyShaderModule(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -3993,6 +4051,7 @@ VkResult VkEncoder::vkCreatePipelineCache(
     VkPipelineCache* pPipelineCache)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4079,6 +4138,7 @@ void VkEncoder::vkDestroyPipelineCache(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4143,6 +4203,7 @@ VkResult VkEncoder::vkGetPipelineCacheData(
     void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4238,6 +4299,7 @@ VkResult VkEncoder::vkMergePipelineCaches(
     const VkPipelineCache* pSrcCaches)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4307,6 +4369,7 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     VkPipeline* pPipelines)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4432,6 +4495,7 @@ VkResult VkEncoder::vkCreateComputePipelines(
     VkPipeline* pPipelines)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4554,6 +4618,7 @@ void VkEncoder::vkDestroyPipeline(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4618,6 +4683,7 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     VkPipelineLayout* pPipelineLayout)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4704,6 +4770,7 @@ void VkEncoder::vkDestroyPipelineLayout(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4768,6 +4835,7 @@ VkResult VkEncoder::vkCreateSampler(
     VkSampler* pSampler)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4854,6 +4922,7 @@ void VkEncoder::vkDestroySampler(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -4918,6 +4987,7 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
     VkDescriptorSetLayout* pSetLayout)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5004,6 +5074,7 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5068,6 +5139,7 @@ VkResult VkEncoder::vkCreateDescriptorPool(
     VkDescriptorPool* pDescriptorPool)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5154,6 +5226,7 @@ void VkEncoder::vkDestroyDescriptorPool(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5217,6 +5290,7 @@ VkResult VkEncoder::vkResetDescriptorPool(
     VkDescriptorPoolResetFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5263,6 +5337,7 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
     VkDescriptorSet* pDescriptorSets)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5336,6 +5411,7 @@ VkResult VkEncoder::vkFreeDescriptorSets(
     const VkDescriptorSet* pDescriptorSets)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5420,6 +5496,7 @@ void VkEncoder::vkUpdateDescriptorSets(
     const VkCopyDescriptorSet* pDescriptorCopies)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5507,6 +5584,7 @@ VkResult VkEncoder::vkCreateFramebuffer(
     VkFramebuffer* pFramebuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5593,6 +5671,7 @@ void VkEncoder::vkDestroyFramebuffer(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5657,6 +5736,7 @@ VkResult VkEncoder::vkCreateRenderPass(
     VkRenderPass* pRenderPass)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5743,6 +5823,7 @@ void VkEncoder::vkDestroyRenderPass(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5806,6 +5887,7 @@ void VkEncoder::vkGetRenderAreaGranularity(
     VkExtent2D* pGranularity)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5850,6 +5932,7 @@ VkResult VkEncoder::vkCreateCommandPool(
     VkCommandPool* pCommandPool)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5936,6 +6019,7 @@ void VkEncoder::vkDestroyCommandPool(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -5999,6 +6083,7 @@ VkResult VkEncoder::vkResetCommandPool(
     VkCommandPoolResetFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6045,6 +6130,7 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
     VkCommandBuffer* pCommandBuffers)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6118,6 +6204,7 @@ void VkEncoder::vkFreeCommandBuffers(
     const VkCommandBuffer* pCommandBuffers)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6193,6 +6280,7 @@ VkResult VkEncoder::vkBeginCommandBuffer(
     const VkCommandBufferBeginInfo* pBeginInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6238,6 +6326,7 @@ VkResult VkEncoder::vkEndCommandBuffer(
     VkCommandBuffer commandBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6271,6 +6360,7 @@ VkResult VkEncoder::vkResetCommandBuffer(
     VkCommandBufferResetFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6309,6 +6399,7 @@ void VkEncoder::vkCmdBindPipeline(
     VkPipeline pipeline)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6350,6 +6441,7 @@ void VkEncoder::vkCmdSetViewport(
     const VkViewport* pViewports)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6412,6 +6504,7 @@ void VkEncoder::vkCmdSetScissor(
     const VkRect2D* pScissors)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6472,6 +6565,7 @@ void VkEncoder::vkCmdSetLineWidth(
     float lineWidth)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6505,6 +6599,7 @@ void VkEncoder::vkCmdSetDepthBias(
     float depthBiasSlopeFactor)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6544,6 +6639,7 @@ void VkEncoder::vkCmdSetBlendConstants(
     const float blendConstants)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6576,6 +6672,7 @@ void VkEncoder::vkCmdSetDepthBounds(
     float maxDepthBounds)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6612,6 +6709,7 @@ void VkEncoder::vkCmdSetStencilCompareMask(
     uint32_t compareMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6648,6 +6746,7 @@ void VkEncoder::vkCmdSetStencilWriteMask(
     uint32_t writeMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6684,6 +6783,7 @@ void VkEncoder::vkCmdSetStencilReference(
     uint32_t reference)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6725,6 +6825,7 @@ void VkEncoder::vkCmdBindDescriptorSets(
     const uint32_t* pDynamicOffsets)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6806,6 +6907,7 @@ void VkEncoder::vkCmdBindIndexBuffer(
     VkIndexType indexType)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6852,6 +6954,7 @@ void VkEncoder::vkCmdBindVertexBuffers(
     const VkDeviceSize* pOffsets)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6918,6 +7021,7 @@ void VkEncoder::vkCmdDraw(
     uint32_t firstInstance)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -6965,6 +7069,7 @@ void VkEncoder::vkCmdDrawIndexed(
     uint32_t firstInstance)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7015,6 +7120,7 @@ void VkEncoder::vkCmdDrawIndirect(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7065,6 +7171,7 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7114,6 +7221,7 @@ void VkEncoder::vkCmdDispatch(
     uint32_t groupCountZ)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7154,6 +7262,7 @@ void VkEncoder::vkCmdDispatchIndirect(
     VkDeviceSize offset)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7196,6 +7305,7 @@ void VkEncoder::vkCmdCopyBuffer(
     const VkBufferCopy* pRegions)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7273,6 +7383,7 @@ void VkEncoder::vkCmdCopyImage(
     const VkImageCopy* pRegions)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7359,6 +7470,7 @@ void VkEncoder::vkCmdBlitImage(
     VkFilter filter)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7447,6 +7559,7 @@ void VkEncoder::vkCmdCopyBufferToImage(
     const VkBufferImageCopy* pRegions)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7527,6 +7640,7 @@ void VkEncoder::vkCmdCopyImageToBuffer(
     const VkBufferImageCopy* pRegions)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7606,6 +7720,7 @@ void VkEncoder::vkCmdUpdateBuffer(
     const void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7660,6 +7775,7 @@ void VkEncoder::vkCmdFillBuffer(
     uint32_t data)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7711,6 +7827,7 @@ void VkEncoder::vkCmdClearColorImage(
     const VkImageSubresourceRange* pRanges)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7796,6 +7913,7 @@ void VkEncoder::vkCmdClearDepthStencilImage(
     const VkImageSubresourceRange* pRanges)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7880,6 +7998,7 @@ void VkEncoder::vkCmdClearAttachments(
     const VkClearRect* pRects)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -7970,6 +8089,7 @@ void VkEncoder::vkCmdResolveImage(
     const VkImageResolve* pRegions)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8051,6 +8171,7 @@ void VkEncoder::vkCmdSetEvent(
     VkPipelineStageFlags stageMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8091,6 +8212,7 @@ void VkEncoder::vkCmdResetEvent(
     VkPipelineStageFlags stageMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8139,6 +8261,7 @@ void VkEncoder::vkCmdWaitEvents(
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8293,6 +8416,7 @@ void VkEncoder::vkCmdPipelineBarrier(
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8421,6 +8545,7 @@ void VkEncoder::vkCmdBeginQuery(
     VkQueryControlFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8465,6 +8590,7 @@ void VkEncoder::vkCmdEndQuery(
     uint32_t query)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8506,6 +8632,7 @@ void VkEncoder::vkCmdResetQueryPool(
     uint32_t queryCount)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8551,6 +8678,7 @@ void VkEncoder::vkCmdWriteTimestamp(
     uint32_t query)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8600,6 +8728,7 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
     VkQueryResultFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8667,6 +8796,7 @@ void VkEncoder::vkCmdPushConstants(
     const void* pValues)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8723,6 +8853,7 @@ void VkEncoder::vkCmdBeginRenderPass(
     VkSubpassContents contents)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8767,6 +8898,7 @@ void VkEncoder::vkCmdNextSubpass(
     VkSubpassContents contents)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8797,6 +8929,7 @@ void VkEncoder::vkCmdEndRenderPass(
     VkCommandBuffer commandBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8825,6 +8958,7 @@ void VkEncoder::vkCmdExecuteCommands(
     const VkCommandBuffer* pCommandBuffers)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8887,6 +9021,7 @@ VkResult VkEncoder::vkBindBufferMemory2(
     const VkBindBufferMemoryInfo* pBindInfos)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -8950,6 +9085,7 @@ VkResult VkEncoder::vkBindImageMemory2(
     const VkBindImageMemoryInfo* pBindInfos)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9015,6 +9151,7 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
     VkPeerMemoryFeatureFlags* pPeerMemoryFeatures)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9057,6 +9194,7 @@ void VkEncoder::vkCmdSetDeviceMask(
     uint32_t deviceMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9093,6 +9231,7 @@ void VkEncoder::vkCmdDispatchBase(
     uint32_t groupCountZ)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9145,6 +9284,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9245,6 +9385,7 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     VkMemoryRequirements2* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9293,6 +9434,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     VkMemoryRequirements2* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9342,6 +9484,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9448,6 +9591,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(
     VkPhysicalDeviceFeatures2* pFeatures)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9490,6 +9634,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
     VkFormatProperties2* pFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9529,6 +9674,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     VkImageFormatProperties2* pImageFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9583,6 +9729,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     VkQueueFamilyProperties2* pQueueFamilyProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9676,6 +9823,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     VkPhysicalDeviceMemoryProperties2* pMemoryProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9712,6 +9860,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     VkSparseImageFormatProperties2* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9819,6 +9968,7 @@ void VkEncoder::vkTrimCommandPool(
     VkCommandPoolTrimFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9859,6 +10009,7 @@ void VkEncoder::vkGetDeviceQueue2(
     VkQueue* pQueue)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9912,6 +10063,7 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -9998,6 +10150,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10062,6 +10215,7 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10148,6 +10302,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10212,6 +10367,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     const void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10276,6 +10432,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     VkExternalBufferProperties* pExternalBufferProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10324,6 +10481,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     VkExternalFenceProperties* pExternalFenceProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10372,6 +10530,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10420,6 +10579,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     VkDescriptorSetLayoutSupport* pSupport)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10470,6 +10630,7 @@ void VkEncoder::vkDestroySurfaceKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10534,6 +10695,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
     VkBool32* pSupported)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10583,6 +10745,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     VkSurfaceCapabilitiesKHR* pSurfaceCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10633,6 +10796,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
     VkSurfaceFormatKHR* pSurfaceFormats)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10742,6 +10906,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
     VkPresentModeKHR* pPresentModes)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10837,6 +11002,7 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
     VkSwapchainKHR* pSwapchain)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10923,6 +11089,7 @@ void VkEncoder::vkDestroySwapchainKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -10987,6 +11154,7 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
     VkImage* pSwapchainImages)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11102,6 +11270,7 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
     uint32_t* pImageIndex)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11166,6 +11335,7 @@ VkResult VkEncoder::vkQueuePresentKHR(
     const VkPresentInfoKHR* pPresentInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11212,6 +11382,7 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     VkDeviceGroupPresentCapabilitiesKHR* pDeviceGroupPresentCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11253,6 +11424,7 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
     VkDeviceGroupPresentModeFlagsKHR* pModes)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11321,6 +11493,7 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
     VkRect2D* pRects)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11429,6 +11602,7 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
     uint32_t* pImageIndex)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11481,6 +11655,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
     VkDisplayPropertiesKHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11581,6 +11756,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     VkDisplayPlanePropertiesKHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11682,6 +11858,7 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
     VkDisplayKHR* pDisplays)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11791,6 +11968,7 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
     VkDisplayModePropertiesKHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11901,6 +12079,7 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
     VkDisplayModeKHR* pMode)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -11996,6 +12175,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
     VkDisplayPlaneCapabilitiesKHR* pCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12050,6 +12230,7 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12138,6 +12319,7 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
     VkSwapchainKHR* pSwapchains)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12253,6 +12435,7 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12338,6 +12521,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
     VisualID visualID)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12386,6 +12570,7 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12471,6 +12656,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
     xcb_visualid_t visual_id)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12519,6 +12705,7 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12603,6 +12790,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     wl_display* display)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12647,6 +12835,7 @@ VkResult VkEncoder::vkCreateMirSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12731,6 +12920,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
     MirConnection* connection)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12775,6 +12965,7 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12862,6 +13053,7 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12945,6 +13137,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
     uint32_t queueFamilyIndex)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -12988,6 +13181,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(
     VkPhysicalDeviceFeatures2* pFeatures)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13022,6 +13216,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     VkPhysicalDeviceProperties2* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13057,6 +13252,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
     VkFormatProperties2* pFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13096,6 +13292,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     VkImageFormatProperties2* pImageFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13150,6 +13347,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     VkQueueFamilyProperties2* pQueueFamilyProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13243,6 +13441,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     VkPhysicalDeviceMemoryProperties2* pMemoryProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13279,6 +13478,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     VkSparseImageFormatProperties2* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13390,6 +13590,7 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
     VkPeerMemoryFeatureFlags* pPeerMemoryFeatures)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13432,6 +13633,7 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
     uint32_t deviceMask)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13468,6 +13670,7 @@ void VkEncoder::vkCmdDispatchBaseKHR(
     uint32_t groupCountZ)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13524,6 +13727,7 @@ void VkEncoder::vkTrimCommandPoolKHR(
     VkCommandPoolTrimFlags flags)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13566,6 +13770,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13668,6 +13873,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     VkExternalBufferProperties* pExternalBufferProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13720,6 +13926,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     HANDLE* pHandle)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13771,6 +13978,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     VkMemoryWin32HandlePropertiesKHR* pMemoryWin32HandleProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13822,6 +14030,7 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
     int* pFd)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13873,6 +14082,7 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
     VkMemoryFdPropertiesKHR* pMemoryFdProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13926,6 +14136,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -13977,6 +14188,7 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     const VkImportSemaphoreWin32HandleInfoKHR* pImportSemaphoreWin32HandleInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14024,6 +14236,7 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     HANDLE* pHandle)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14075,6 +14288,7 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
     const VkImportSemaphoreFdInfoKHR* pImportSemaphoreFdInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14122,6 +14336,7 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
     int* pFd)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14177,6 +14392,7 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
     const VkWriteDescriptorSet* pDescriptorWrites)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14252,6 +14468,7 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     const void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14327,6 +14544,7 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14411,6 +14629,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14474,6 +14693,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     const void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14541,6 +14761,7 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
     VkRenderPass* pRenderPass)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14625,6 +14846,7 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
     const VkSubpassBeginInfoKHR* pSubpassBeginInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14679,6 +14901,7 @@ void VkEncoder::vkCmdNextSubpass2KHR(
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14732,6 +14955,7 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14774,6 +14998,7 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
     VkSwapchainKHR swapchain)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14818,6 +15043,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     VkExternalFenceProperties* pExternalFenceProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14869,6 +15095,7 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     const VkImportFenceWin32HandleInfoKHR* pImportFenceWin32HandleInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14916,6 +15143,7 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     HANDLE* pHandle)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -14967,6 +15195,7 @@ VkResult VkEncoder::vkImportFenceFdKHR(
     const VkImportFenceFdInfoKHR* pImportFenceFdInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15014,6 +15243,7 @@ VkResult VkEncoder::vkGetFenceFdKHR(
     int* pFd)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15068,6 +15298,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     VkSurfaceCapabilities2KHR* pSurfaceCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15123,6 +15354,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     VkSurfaceFormat2KHR* pSurfaceFormats)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15240,6 +15472,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
     VkDisplayProperties2KHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15340,6 +15573,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     VkDisplayPlaneProperties2KHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15441,6 +15675,7 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
     VkDisplayModeProperties2KHR* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15549,6 +15784,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     VkDisplayPlaneCapabilities2KHR* pCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15611,6 +15847,7 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     VkMemoryRequirements2* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15659,6 +15896,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     VkMemoryRequirements2* pMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15708,6 +15946,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15820,6 +16059,7 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15904,6 +16144,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -15968,6 +16209,7 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
     const VkBindBufferMemoryInfo* pBindInfos)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16031,6 +16273,7 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
     const VkBindImageMemoryInfo* pBindInfos)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16096,6 +16339,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     VkDescriptorSetLayoutSupport* pSupport)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16150,6 +16394,7 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16214,6 +16459,7 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16279,6 +16525,7 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
     int* grallocUsage)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16326,6 +16573,7 @@ VkResult VkEncoder::vkAcquireImageANDROID(
     VkFence fence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16391,6 +16639,7 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     int* pNativeFenceFd)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16455,6 +16704,7 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     VkDebugReportCallbackEXT* pCallback)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16541,6 +16791,7 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16609,6 +16860,7 @@ void VkEncoder::vkDebugReportMessageEXT(
     const char* pMessage)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16688,6 +16940,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
     const VkDebugMarkerObjectTagInfoEXT* pTagInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16734,6 +16987,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
     const VkDebugMarkerObjectNameInfoEXT* pNameInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16780,6 +17034,7 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16819,6 +17074,7 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(
     VkCommandBuffer commandBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16846,6 +17102,7 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16897,6 +17154,7 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -16961,6 +17219,7 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
     uint32_t stride)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17034,6 +17293,7 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
     void* pInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17147,6 +17407,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     VkExternalImageFormatPropertiesNV* pExternalImageFormatProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17217,6 +17478,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
     HANDLE* pHandle)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17274,6 +17536,7 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17363,6 +17626,7 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     const VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17402,6 +17666,7 @@ void VkEncoder::vkCmdEndConditionalRenderingEXT(
     VkCommandBuffer commandBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17431,6 +17696,7 @@ void VkEncoder::vkCmdProcessCommandsNVX(
     const VkCmdProcessCommandsInfoNVX* pProcessCommandsInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17471,6 +17737,7 @@ void VkEncoder::vkCmdReserveSpaceForCommandsNVX(
     const VkCmdReserveSpaceForCommandsInfoNVX* pReserveSpaceInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17513,6 +17780,7 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNVX(
     VkIndirectCommandsLayoutNVX* pIndirectCommandsLayout)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17599,6 +17867,7 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17663,6 +17932,7 @@ VkResult VkEncoder::vkCreateObjectTableNVX(
     VkObjectTableNVX* pObjectTable)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17749,6 +18019,7 @@ void VkEncoder::vkDestroyObjectTableNVX(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17814,6 +18085,7 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
     const uint32_t* pObjectIndices)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17875,6 +18147,7 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
     const uint32_t* pObjectIndices)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17937,6 +18210,7 @@ void VkEncoder::vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX(
     VkDeviceGeneratedCommandsLimitsNVX* pLimits)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -17982,6 +18256,7 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
     const VkViewportWScalingNV* pViewportWScalings)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18044,6 +18319,7 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
     VkDisplayKHR display)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18088,6 +18364,7 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
     VkDisplayKHR display)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18134,6 +18411,7 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
     VkDisplayKHR* pDisplay)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18188,6 +18466,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     VkSurfaceCapabilities2EXT* pSurfaceCapabilities)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18239,6 +18518,7 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
     const VkDisplayPowerInfoEXT* pDisplayPowerInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18295,6 +18575,7 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
     VkFence* pFence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18381,6 +18662,7 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
     VkFence* pFence)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18474,6 +18756,7 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
     uint64_t* pCounterValue)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18525,6 +18808,7 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     VkRefreshCycleDurationGOOGLE* pDisplayTimingProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18575,6 +18859,7 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     VkPastPresentationTimingGOOGLE* pPresentationTimings)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18696,6 +18981,7 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
     const VkRect2D* pDiscardRectangles)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18764,6 +19050,7 @@ void VkEncoder::vkSetHdrMetadataEXT(
     const VkHdrMetadataEXT* pMetadata)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18844,6 +19131,7 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -18931,6 +19219,7 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
     VkSurfaceKHR* pSurface)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19020,6 +19309,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
     const VkDebugUtilsObjectNameInfoEXT* pNameInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19066,6 +19356,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
     const VkDebugUtilsObjectTagInfoEXT* pTagInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19112,6 +19403,7 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19151,6 +19443,7 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(
     VkQueue queue)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19178,6 +19471,7 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19218,6 +19512,7 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19257,6 +19552,7 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(
     VkCommandBuffer commandBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19284,6 +19580,7 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19326,6 +19623,7 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     VkDebugUtilsMessengerEXT* pMessenger)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19412,6 +19710,7 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19476,6 +19775,7 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19527,6 +19827,7 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     VkAndroidHardwareBufferPropertiesANDROID* pProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19576,6 +19877,7 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     AHardwareBuffer** pBuffer)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19637,6 +19939,7 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
     const VkSampleLocationsInfoEXT* pSampleLocationsInfo)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19678,6 +19981,7 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     VkMultisamplePropertiesEXT* pMultisampleProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19730,6 +20034,7 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
     VkValidationCacheEXT* pValidationCache)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19816,6 +20121,7 @@ void VkEncoder::vkDestroyValidationCacheEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19880,6 +20186,7 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
     const VkValidationCacheEXT* pSrcCaches)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -19947,6 +20254,7 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
     void* pData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -20050,6 +20358,7 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     VkMemoryHostPointerPropertiesEXT* pMemoryHostPointerProperties)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -20119,6 +20428,7 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
     uint32_t marker)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -20174,6 +20484,7 @@ void VkEncoder::vkCmdSetCheckpointNV(
     const void* pCheckpointMarker)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -20222,6 +20533,7 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
     VkCheckpointDataNV* pCheckpointData)
 {
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
@@ -20319,6 +20631,7 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
 {
     mImpl->resources()->on_vkMapMemoryIntoAddressSpaceGOOGLE_pre(this, VK_SUCCESS, device, memory, pAddress);
     auto stream = mImpl->stream();
+    stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
     auto pool = mImpl->pool();
