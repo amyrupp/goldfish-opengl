@@ -463,7 +463,7 @@ public:
     }
 
     void on_vkDestroyDevice_pre(
-        void*,
+        void* context,
         VkDevice device,
         const VkAllocationCallbacks*) {
 
@@ -475,8 +475,10 @@ public:
 
         lock.unlock();
 
+        VkEncoder* enc = (VkEncoder*)context;
+
         for (uint32_t i = 0; i < VK_MAX_MEMORY_TYPES; ++i) {
-            destroyHostMemAlloc(device, &info.hostMemAllocs[i]);
+            destroyHostMemAlloc(enc, device, &info.hostMemAllocs[i]);
         }
     }
 
@@ -653,6 +655,7 @@ public:
         if (!info.directMapped) {
             lock.unlock();
             VkEncoder* enc = (VkEncoder*)context;
+            fprintf(stderr, "%s: use enc %p\n", __func__, enc);
             enc->vkFreeMemory(device, memory, pAllocateInfo);
             return;
         }
