@@ -84,6 +84,7 @@ VkResult VkEncoder::vkCreateInstance(
     const VkAllocationCallbacks* pAllocator,
     VkInstance* pInstance)
 {
+    ALOGD("begin vkCreateInstance");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -162,6 +163,7 @@ void VkEncoder::vkDestroyInstance(
     VkInstance instance,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyInstance");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -218,6 +220,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
     uint32_t* pPhysicalDeviceCount,
     VkPhysicalDevice* pPhysicalDevices)
 {
+    ALOGD("begin vkEnumeratePhysicalDevices");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -324,6 +327,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceFeatures* pFeatures)
 {
+    ALOGD("begin vkGetPhysicalDeviceFeatures");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -360,6 +364,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
     VkFormat format,
     VkFormatProperties* pFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceFormatProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -404,6 +409,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     VkImageCreateFlags flags,
     VkImageFormatProperties* pImageFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceImageFormatProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -465,6 +471,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceProperties* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -501,6 +508,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties* pQueueFamilyProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceQueueFamilyProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -595,6 +603,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceMemoryProperties* pMemoryProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceMemoryProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -631,6 +640,7 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
     VkInstance instance,
     const char* pName)
 {
+    ALOGD("begin vkGetInstanceProcAddr");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -673,6 +683,7 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
     VkDevice device,
     const char* pName)
 {
+    ALOGD("begin vkGetDeviceProcAddr");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -717,6 +728,7 @@ VkResult VkEncoder::vkCreateDevice(
     const VkAllocationCallbacks* pAllocator,
     VkDevice* pDevice)
 {
+    ALOGD("begin vkCreateDevice");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -804,6 +816,7 @@ void VkEncoder::vkDestroyDevice(
     VkDevice device,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDevice");
     mImpl->resources()->on_vkDestroyDevice_pre(this, device, pAllocator);
     auto stream = mImpl->stream();
     stream->prepareEncode();
@@ -862,6 +875,7 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
     uint32_t* pPropertyCount,
     VkExtensionProperties* pProperties)
 {
+    ALOGD("begin vkEnumerateInstanceExtensionProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -973,6 +987,7 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
     uint32_t* pPropertyCount,
     VkLayerProperties* pProperties)
 {
+    ALOGD("begin vkEnumerateInstanceLayerProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1066,6 +1081,7 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
     uint32_t* pPropertyCount,
     VkLayerProperties* pProperties)
 {
+    ALOGD("begin vkEnumerateDeviceLayerProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1168,6 +1184,7 @@ void VkEncoder::vkGetDeviceQueue(
     uint32_t queueIndex,
     VkQueue* pQueue)
 {
+    ALOGD("begin vkGetDeviceQueue");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1219,6 +1236,7 @@ VkResult VkEncoder::vkQueueSubmit(
     const VkSubmitInfo* pSubmits,
     VkFence fence)
 {
+    ALOGD("begin vkQueueSubmit");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1289,6 +1307,7 @@ VkResult VkEncoder::vkQueueSubmit(
 VkResult VkEncoder::vkQueueWaitIdle(
     VkQueue queue)
 {
+    ALOGD("begin vkQueueWaitIdle");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1322,6 +1341,7 @@ VkResult VkEncoder::vkQueueWaitIdle(
 VkResult VkEncoder::vkDeviceWaitIdle(
     VkDevice device)
 {
+    ALOGD("begin vkDeviceWaitIdle");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1358,6 +1378,7 @@ VkResult VkEncoder::vkAllocateMemory(
     const VkAllocationCallbacks* pAllocator,
     VkDeviceMemory* pMemory)
 {
+    ALOGD("begin vkAllocateMemory");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1445,6 +1466,7 @@ void VkEncoder::vkFreeMemory(
     VkDeviceMemory memory,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkFreeMemory");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1526,6 +1548,7 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
     uint32_t memoryRangeCount,
     const VkMappedMemoryRange* pMemoryRanges)
 {
+    ALOGD("begin vkFlushMappedMemoryRanges");
     VALIDATE_RET(VkResult, VK_SUCCESS, mImpl->validation()->on_vkFlushMappedMemoryRanges(this, VK_SUCCESS, device, memoryRangeCount, pMemoryRanges));
     auto stream = mImpl->stream();
     stream->prepareEncode();
@@ -1629,6 +1652,7 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
     uint32_t memoryRangeCount,
     const VkMappedMemoryRange* pMemoryRanges)
 {
+    ALOGD("begin vkInvalidateMappedMemoryRanges");
     VALIDATE_RET(VkResult, VK_SUCCESS, mImpl->validation()->on_vkInvalidateMappedMemoryRanges(this, VK_SUCCESS, device, memoryRangeCount, pMemoryRanges));
     auto stream = mImpl->stream();
     stream->prepareEncode();
@@ -1713,6 +1737,7 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
     VkDeviceMemory memory,
     VkDeviceSize* pCommittedMemoryInBytes)
 {
+    ALOGD("begin vkGetDeviceMemoryCommitment");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1755,6 +1780,7 @@ VkResult VkEncoder::vkBindBufferMemory(
     VkDeviceMemory memory,
     VkDeviceSize memoryOffset)
 {
+    ALOGD("begin vkBindBufferMemory");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1812,6 +1838,7 @@ VkResult VkEncoder::vkBindImageMemory(
     VkDeviceMemory memory,
     VkDeviceSize memoryOffset)
 {
+    ALOGD("begin vkBindImageMemory");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1868,6 +1895,7 @@ void VkEncoder::vkGetBufferMemoryRequirements(
     VkBuffer buffer,
     VkMemoryRequirements* pMemoryRequirements)
 {
+    ALOGD("begin vkGetBufferMemoryRequirements");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1912,6 +1940,7 @@ void VkEncoder::vkGetImageMemoryRequirements(
     VkImage image,
     VkMemoryRequirements* pMemoryRequirements)
 {
+    ALOGD("begin vkGetImageMemoryRequirements");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -1957,6 +1986,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements* pSparseMemoryRequirements)
 {
+    ALOGD("begin vkGetImageSparseMemoryRequirements");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2065,6 +2095,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     uint32_t* pPropertyCount,
     VkSparseImageFormatProperties* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceSparseImageFormatProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2181,6 +2212,7 @@ VkResult VkEncoder::vkQueueBindSparse(
     const VkBindSparseInfo* pBindInfo,
     VkFence fence)
 {
+    ALOGD("begin vkQueueBindSparse");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2254,6 +2286,7 @@ VkResult VkEncoder::vkCreateFence(
     const VkAllocationCallbacks* pAllocator,
     VkFence* pFence)
 {
+    ALOGD("begin vkCreateFence");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2341,6 +2374,7 @@ void VkEncoder::vkDestroyFence(
     VkFence fence,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyFence");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2405,6 +2439,7 @@ VkResult VkEncoder::vkResetFences(
     uint32_t fenceCount,
     const VkFence* pFences)
 {
+    ALOGD("begin vkResetFences");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2463,6 +2498,7 @@ VkResult VkEncoder::vkGetFenceStatus(
     VkDevice device,
     VkFence fence)
 {
+    ALOGD("begin vkGetFenceStatus");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2508,6 +2544,7 @@ VkResult VkEncoder::vkWaitForFences(
     VkBool32 waitAll,
     uint64_t timeout)
 {
+    ALOGD("begin vkWaitForFences");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2576,6 +2613,7 @@ VkResult VkEncoder::vkCreateSemaphore(
     const VkAllocationCallbacks* pAllocator,
     VkSemaphore* pSemaphore)
 {
+    ALOGD("begin vkCreateSemaphore");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2663,6 +2701,7 @@ void VkEncoder::vkDestroySemaphore(
     VkSemaphore semaphore,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySemaphore");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2728,6 +2767,7 @@ VkResult VkEncoder::vkCreateEvent(
     const VkAllocationCallbacks* pAllocator,
     VkEvent* pEvent)
 {
+    ALOGD("begin vkCreateEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2815,6 +2855,7 @@ void VkEncoder::vkDestroyEvent(
     VkEvent event,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2878,6 +2919,7 @@ VkResult VkEncoder::vkGetEventStatus(
     VkDevice device,
     VkEvent event)
 {
+    ALOGD("begin vkGetEventStatus");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2920,6 +2962,7 @@ VkResult VkEncoder::vkSetEvent(
     VkDevice device,
     VkEvent event)
 {
+    ALOGD("begin vkSetEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -2962,6 +3005,7 @@ VkResult VkEncoder::vkResetEvent(
     VkDevice device,
     VkEvent event)
 {
+    ALOGD("begin vkResetEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3006,6 +3050,7 @@ VkResult VkEncoder::vkCreateQueryPool(
     const VkAllocationCallbacks* pAllocator,
     VkQueryPool* pQueryPool)
 {
+    ALOGD("begin vkCreateQueryPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3093,6 +3138,7 @@ void VkEncoder::vkDestroyQueryPool(
     VkQueryPool queryPool,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyQueryPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3162,6 +3208,7 @@ VkResult VkEncoder::vkGetQueryPoolResults(
     VkDeviceSize stride,
     VkQueryResultFlags flags)
 {
+    ALOGD("begin vkGetQueryPoolResults");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3231,6 +3278,7 @@ VkResult VkEncoder::vkCreateBuffer(
     const VkAllocationCallbacks* pAllocator,
     VkBuffer* pBuffer)
 {
+    ALOGD("begin vkCreateBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3318,6 +3366,7 @@ void VkEncoder::vkDestroyBuffer(
     VkBuffer buffer,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3383,6 +3432,7 @@ VkResult VkEncoder::vkCreateBufferView(
     const VkAllocationCallbacks* pAllocator,
     VkBufferView* pView)
 {
+    ALOGD("begin vkCreateBufferView");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3470,6 +3520,7 @@ void VkEncoder::vkDestroyBufferView(
     VkBufferView bufferView,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyBufferView");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3535,6 +3586,7 @@ VkResult VkEncoder::vkCreateImage(
     const VkAllocationCallbacks* pAllocator,
     VkImage* pImage)
 {
+    ALOGD("begin vkCreateImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3623,6 +3675,7 @@ void VkEncoder::vkDestroyImage(
     VkImage image,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3688,6 +3741,7 @@ void VkEncoder::vkGetImageSubresourceLayout(
     const VkImageSubresource* pSubresource,
     VkSubresourceLayout* pLayout)
 {
+    ALOGD("begin vkGetImageSubresourceLayout");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3746,6 +3800,7 @@ VkResult VkEncoder::vkCreateImageView(
     const VkAllocationCallbacks* pAllocator,
     VkImageView* pView)
 {
+    ALOGD("begin vkCreateImageView");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3833,6 +3888,7 @@ void VkEncoder::vkDestroyImageView(
     VkImageView imageView,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyImageView");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3898,6 +3954,7 @@ VkResult VkEncoder::vkCreateShaderModule(
     const VkAllocationCallbacks* pAllocator,
     VkShaderModule* pShaderModule)
 {
+    ALOGD("begin vkCreateShaderModule");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -3985,6 +4042,7 @@ void VkEncoder::vkDestroyShaderModule(
     VkShaderModule shaderModule,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyShaderModule");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4050,6 +4108,7 @@ VkResult VkEncoder::vkCreatePipelineCache(
     const VkAllocationCallbacks* pAllocator,
     VkPipelineCache* pPipelineCache)
 {
+    ALOGD("begin vkCreatePipelineCache");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4137,6 +4196,7 @@ void VkEncoder::vkDestroyPipelineCache(
     VkPipelineCache pipelineCache,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyPipelineCache");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4202,6 +4262,7 @@ VkResult VkEncoder::vkGetPipelineCacheData(
     size_t* pDataSize,
     void* pData)
 {
+    ALOGD("begin vkGetPipelineCacheData");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4298,6 +4359,7 @@ VkResult VkEncoder::vkMergePipelineCaches(
     uint32_t srcCacheCount,
     const VkPipelineCache* pSrcCaches)
 {
+    ALOGD("begin vkMergePipelineCaches");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4368,6 +4430,7 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     const VkAllocationCallbacks* pAllocator,
     VkPipeline* pPipelines)
 {
+    ALOGD("begin vkCreateGraphicsPipelines");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4494,6 +4557,7 @@ VkResult VkEncoder::vkCreateComputePipelines(
     const VkAllocationCallbacks* pAllocator,
     VkPipeline* pPipelines)
 {
+    ALOGD("begin vkCreateComputePipelines");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4617,6 +4681,7 @@ void VkEncoder::vkDestroyPipeline(
     VkPipeline pipeline,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyPipeline");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4682,6 +4747,7 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     const VkAllocationCallbacks* pAllocator,
     VkPipelineLayout* pPipelineLayout)
 {
+    ALOGD("begin vkCreatePipelineLayout");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4769,6 +4835,7 @@ void VkEncoder::vkDestroyPipelineLayout(
     VkPipelineLayout pipelineLayout,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyPipelineLayout");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4834,6 +4901,7 @@ VkResult VkEncoder::vkCreateSampler(
     const VkAllocationCallbacks* pAllocator,
     VkSampler* pSampler)
 {
+    ALOGD("begin vkCreateSampler");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4921,6 +4989,7 @@ void VkEncoder::vkDestroySampler(
     VkSampler sampler,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySampler");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -4986,6 +5055,7 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
     const VkAllocationCallbacks* pAllocator,
     VkDescriptorSetLayout* pSetLayout)
 {
+    ALOGD("begin vkCreateDescriptorSetLayout");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5073,6 +5143,7 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
     VkDescriptorSetLayout descriptorSetLayout,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDescriptorSetLayout");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5138,6 +5209,7 @@ VkResult VkEncoder::vkCreateDescriptorPool(
     const VkAllocationCallbacks* pAllocator,
     VkDescriptorPool* pDescriptorPool)
 {
+    ALOGD("begin vkCreateDescriptorPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5225,6 +5297,7 @@ void VkEncoder::vkDestroyDescriptorPool(
     VkDescriptorPool descriptorPool,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDescriptorPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5289,6 +5362,7 @@ VkResult VkEncoder::vkResetDescriptorPool(
     VkDescriptorPool descriptorPool,
     VkDescriptorPoolResetFlags flags)
 {
+    ALOGD("begin vkResetDescriptorPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5336,6 +5410,7 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
     const VkDescriptorSetAllocateInfo* pAllocateInfo,
     VkDescriptorSet* pDescriptorSets)
 {
+    ALOGD("begin vkAllocateDescriptorSets");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5410,6 +5485,7 @@ VkResult VkEncoder::vkFreeDescriptorSets(
     uint32_t descriptorSetCount,
     const VkDescriptorSet* pDescriptorSets)
 {
+    ALOGD("begin vkFreeDescriptorSets");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5495,6 +5571,7 @@ void VkEncoder::vkUpdateDescriptorSets(
     uint32_t descriptorCopyCount,
     const VkCopyDescriptorSet* pDescriptorCopies)
 {
+    ALOGD("begin vkUpdateDescriptorSets");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5583,6 +5660,7 @@ VkResult VkEncoder::vkCreateFramebuffer(
     const VkAllocationCallbacks* pAllocator,
     VkFramebuffer* pFramebuffer)
 {
+    ALOGD("begin vkCreateFramebuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5670,6 +5748,7 @@ void VkEncoder::vkDestroyFramebuffer(
     VkFramebuffer framebuffer,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyFramebuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5735,6 +5814,7 @@ VkResult VkEncoder::vkCreateRenderPass(
     const VkAllocationCallbacks* pAllocator,
     VkRenderPass* pRenderPass)
 {
+    ALOGD("begin vkCreateRenderPass");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5822,6 +5902,7 @@ void VkEncoder::vkDestroyRenderPass(
     VkRenderPass renderPass,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyRenderPass");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5886,6 +5967,7 @@ void VkEncoder::vkGetRenderAreaGranularity(
     VkRenderPass renderPass,
     VkExtent2D* pGranularity)
 {
+    ALOGD("begin vkGetRenderAreaGranularity");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -5931,6 +6013,7 @@ VkResult VkEncoder::vkCreateCommandPool(
     const VkAllocationCallbacks* pAllocator,
     VkCommandPool* pCommandPool)
 {
+    ALOGD("begin vkCreateCommandPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6018,6 +6101,7 @@ void VkEncoder::vkDestroyCommandPool(
     VkCommandPool commandPool,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyCommandPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6082,6 +6166,7 @@ VkResult VkEncoder::vkResetCommandPool(
     VkCommandPool commandPool,
     VkCommandPoolResetFlags flags)
 {
+    ALOGD("begin vkResetCommandPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6129,6 +6214,7 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
     const VkCommandBufferAllocateInfo* pAllocateInfo,
     VkCommandBuffer* pCommandBuffers)
 {
+    ALOGD("begin vkAllocateCommandBuffers");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6203,6 +6289,7 @@ void VkEncoder::vkFreeCommandBuffers(
     uint32_t commandBufferCount,
     const VkCommandBuffer* pCommandBuffers)
 {
+    ALOGD("begin vkFreeCommandBuffers");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6279,6 +6366,7 @@ VkResult VkEncoder::vkBeginCommandBuffer(
     VkCommandBuffer commandBuffer,
     const VkCommandBufferBeginInfo* pBeginInfo)
 {
+    ALOGD("begin vkBeginCommandBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6325,6 +6413,7 @@ VkResult VkEncoder::vkBeginCommandBuffer(
 VkResult VkEncoder::vkEndCommandBuffer(
     VkCommandBuffer commandBuffer)
 {
+    ALOGD("begin vkEndCommandBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6359,6 +6448,7 @@ VkResult VkEncoder::vkResetCommandBuffer(
     VkCommandBuffer commandBuffer,
     VkCommandBufferResetFlags flags)
 {
+    ALOGD("begin vkResetCommandBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6398,6 +6488,7 @@ void VkEncoder::vkCmdBindPipeline(
     VkPipelineBindPoint pipelineBindPoint,
     VkPipeline pipeline)
 {
+    ALOGD("begin vkCmdBindPipeline");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6440,6 +6531,7 @@ void VkEncoder::vkCmdSetViewport(
     uint32_t viewportCount,
     const VkViewport* pViewports)
 {
+    ALOGD("begin vkCmdSetViewport");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6503,6 +6595,7 @@ void VkEncoder::vkCmdSetScissor(
     uint32_t scissorCount,
     const VkRect2D* pScissors)
 {
+    ALOGD("begin vkCmdSetScissor");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6564,6 +6657,7 @@ void VkEncoder::vkCmdSetLineWidth(
     VkCommandBuffer commandBuffer,
     float lineWidth)
 {
+    ALOGD("begin vkCmdSetLineWidth");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6598,6 +6692,7 @@ void VkEncoder::vkCmdSetDepthBias(
     float depthBiasClamp,
     float depthBiasSlopeFactor)
 {
+    ALOGD("begin vkCmdSetDepthBias");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6638,6 +6733,7 @@ void VkEncoder::vkCmdSetBlendConstants(
     VkCommandBuffer commandBuffer,
     const float blendConstants)
 {
+    ALOGD("begin vkCmdSetBlendConstants");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6671,6 +6767,7 @@ void VkEncoder::vkCmdSetDepthBounds(
     float minDepthBounds,
     float maxDepthBounds)
 {
+    ALOGD("begin vkCmdSetDepthBounds");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6708,6 +6805,7 @@ void VkEncoder::vkCmdSetStencilCompareMask(
     VkStencilFaceFlags faceMask,
     uint32_t compareMask)
 {
+    ALOGD("begin vkCmdSetStencilCompareMask");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6745,6 +6843,7 @@ void VkEncoder::vkCmdSetStencilWriteMask(
     VkStencilFaceFlags faceMask,
     uint32_t writeMask)
 {
+    ALOGD("begin vkCmdSetStencilWriteMask");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6782,6 +6881,7 @@ void VkEncoder::vkCmdSetStencilReference(
     VkStencilFaceFlags faceMask,
     uint32_t reference)
 {
+    ALOGD("begin vkCmdSetStencilReference");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6824,6 +6924,7 @@ void VkEncoder::vkCmdBindDescriptorSets(
     uint32_t dynamicOffsetCount,
     const uint32_t* pDynamicOffsets)
 {
+    ALOGD("begin vkCmdBindDescriptorSets");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6906,6 +7007,7 @@ void VkEncoder::vkCmdBindIndexBuffer(
     VkDeviceSize offset,
     VkIndexType indexType)
 {
+    ALOGD("begin vkCmdBindIndexBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -6953,6 +7055,7 @@ void VkEncoder::vkCmdBindVertexBuffers(
     const VkBuffer* pBuffers,
     const VkDeviceSize* pOffsets)
 {
+    ALOGD("begin vkCmdBindVertexBuffers");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7020,6 +7123,7 @@ void VkEncoder::vkCmdDraw(
     uint32_t firstVertex,
     uint32_t firstInstance)
 {
+    ALOGD("begin vkCmdDraw");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7068,6 +7172,7 @@ void VkEncoder::vkCmdDrawIndexed(
     int32_t vertexOffset,
     uint32_t firstInstance)
 {
+    ALOGD("begin vkCmdDrawIndexed");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7119,6 +7224,7 @@ void VkEncoder::vkCmdDrawIndirect(
     uint32_t drawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndirect");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7170,6 +7276,7 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
     uint32_t drawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndexedIndirect");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7220,6 +7327,7 @@ void VkEncoder::vkCmdDispatch(
     uint32_t groupCountY,
     uint32_t groupCountZ)
 {
+    ALOGD("begin vkCmdDispatch");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7261,6 +7369,7 @@ void VkEncoder::vkCmdDispatchIndirect(
     VkBuffer buffer,
     VkDeviceSize offset)
 {
+    ALOGD("begin vkCmdDispatchIndirect");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7304,6 +7413,7 @@ void VkEncoder::vkCmdCopyBuffer(
     uint32_t regionCount,
     const VkBufferCopy* pRegions)
 {
+    ALOGD("begin vkCmdCopyBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7382,6 +7492,7 @@ void VkEncoder::vkCmdCopyImage(
     uint32_t regionCount,
     const VkImageCopy* pRegions)
 {
+    ALOGD("begin vkCmdCopyImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7469,6 +7580,7 @@ void VkEncoder::vkCmdBlitImage(
     const VkImageBlit* pRegions,
     VkFilter filter)
 {
+    ALOGD("begin vkCmdBlitImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7558,6 +7670,7 @@ void VkEncoder::vkCmdCopyBufferToImage(
     uint32_t regionCount,
     const VkBufferImageCopy* pRegions)
 {
+    ALOGD("begin vkCmdCopyBufferToImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7639,6 +7752,7 @@ void VkEncoder::vkCmdCopyImageToBuffer(
     uint32_t regionCount,
     const VkBufferImageCopy* pRegions)
 {
+    ALOGD("begin vkCmdCopyImageToBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7719,6 +7833,7 @@ void VkEncoder::vkCmdUpdateBuffer(
     VkDeviceSize dataSize,
     const void* pData)
 {
+    ALOGD("begin vkCmdUpdateBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7774,6 +7889,7 @@ void VkEncoder::vkCmdFillBuffer(
     VkDeviceSize size,
     uint32_t data)
 {
+    ALOGD("begin vkCmdFillBuffer");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7826,6 +7942,7 @@ void VkEncoder::vkCmdClearColorImage(
     uint32_t rangeCount,
     const VkImageSubresourceRange* pRanges)
 {
+    ALOGD("begin vkCmdClearColorImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7912,6 +8029,7 @@ void VkEncoder::vkCmdClearDepthStencilImage(
     uint32_t rangeCount,
     const VkImageSubresourceRange* pRanges)
 {
+    ALOGD("begin vkCmdClearDepthStencilImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -7997,6 +8115,7 @@ void VkEncoder::vkCmdClearAttachments(
     uint32_t rectCount,
     const VkClearRect* pRects)
 {
+    ALOGD("begin vkCmdClearAttachments");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8088,6 +8207,7 @@ void VkEncoder::vkCmdResolveImage(
     uint32_t regionCount,
     const VkImageResolve* pRegions)
 {
+    ALOGD("begin vkCmdResolveImage");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8170,6 +8290,7 @@ void VkEncoder::vkCmdSetEvent(
     VkEvent event,
     VkPipelineStageFlags stageMask)
 {
+    ALOGD("begin vkCmdSetEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8211,6 +8332,7 @@ void VkEncoder::vkCmdResetEvent(
     VkEvent event,
     VkPipelineStageFlags stageMask)
 {
+    ALOGD("begin vkCmdResetEvent");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8260,6 +8382,7 @@ void VkEncoder::vkCmdWaitEvents(
     uint32_t imageMemoryBarrierCount,
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
+    ALOGD("begin vkCmdWaitEvents");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8415,6 +8538,7 @@ void VkEncoder::vkCmdPipelineBarrier(
     uint32_t imageMemoryBarrierCount,
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
+    ALOGD("begin vkCmdPipelineBarrier");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8544,6 +8668,7 @@ void VkEncoder::vkCmdBeginQuery(
     uint32_t query,
     VkQueryControlFlags flags)
 {
+    ALOGD("begin vkCmdBeginQuery");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8589,6 +8714,7 @@ void VkEncoder::vkCmdEndQuery(
     VkQueryPool queryPool,
     uint32_t query)
 {
+    ALOGD("begin vkCmdEndQuery");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8631,6 +8757,7 @@ void VkEncoder::vkCmdResetQueryPool(
     uint32_t firstQuery,
     uint32_t queryCount)
 {
+    ALOGD("begin vkCmdResetQueryPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8677,6 +8804,7 @@ void VkEncoder::vkCmdWriteTimestamp(
     VkQueryPool queryPool,
     uint32_t query)
 {
+    ALOGD("begin vkCmdWriteTimestamp");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8727,6 +8855,7 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
     VkDeviceSize stride,
     VkQueryResultFlags flags)
 {
+    ALOGD("begin vkCmdCopyQueryPoolResults");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8795,6 +8924,7 @@ void VkEncoder::vkCmdPushConstants(
     uint32_t size,
     const void* pValues)
 {
+    ALOGD("begin vkCmdPushConstants");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8852,6 +8982,7 @@ void VkEncoder::vkCmdBeginRenderPass(
     const VkRenderPassBeginInfo* pRenderPassBegin,
     VkSubpassContents contents)
 {
+    ALOGD("begin vkCmdBeginRenderPass");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8897,6 +9028,7 @@ void VkEncoder::vkCmdNextSubpass(
     VkCommandBuffer commandBuffer,
     VkSubpassContents contents)
 {
+    ALOGD("begin vkCmdNextSubpass");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8928,6 +9060,7 @@ void VkEncoder::vkCmdNextSubpass(
 void VkEncoder::vkCmdEndRenderPass(
     VkCommandBuffer commandBuffer)
 {
+    ALOGD("begin vkCmdEndRenderPass");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -8957,6 +9090,7 @@ void VkEncoder::vkCmdExecuteCommands(
     uint32_t commandBufferCount,
     const VkCommandBuffer* pCommandBuffers)
 {
+    ALOGD("begin vkCmdExecuteCommands");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9020,6 +9154,7 @@ VkResult VkEncoder::vkBindBufferMemory2(
     uint32_t bindInfoCount,
     const VkBindBufferMemoryInfo* pBindInfos)
 {
+    ALOGD("begin vkBindBufferMemory2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9084,6 +9219,7 @@ VkResult VkEncoder::vkBindImageMemory2(
     uint32_t bindInfoCount,
     const VkBindImageMemoryInfo* pBindInfos)
 {
+    ALOGD("begin vkBindImageMemory2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9150,6 +9286,7 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
     uint32_t remoteDeviceIndex,
     VkPeerMemoryFeatureFlags* pPeerMemoryFeatures)
 {
+    ALOGD("begin vkGetDeviceGroupPeerMemoryFeatures");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9193,6 +9330,7 @@ void VkEncoder::vkCmdSetDeviceMask(
     VkCommandBuffer commandBuffer,
     uint32_t deviceMask)
 {
+    ALOGD("begin vkCmdSetDeviceMask");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9230,6 +9368,7 @@ void VkEncoder::vkCmdDispatchBase(
     uint32_t groupCountY,
     uint32_t groupCountZ)
 {
+    ALOGD("begin vkCmdDispatchBase");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9283,6 +9422,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties)
 {
+    ALOGD("begin vkEnumeratePhysicalDeviceGroups");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9384,6 +9524,7 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     const VkImageMemoryRequirementsInfo2* pInfo,
     VkMemoryRequirements2* pMemoryRequirements)
 {
+    ALOGD("begin vkGetImageMemoryRequirements2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9433,6 +9574,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     const VkBufferMemoryRequirementsInfo2* pInfo,
     VkMemoryRequirements2* pMemoryRequirements)
 {
+    ALOGD("begin vkGetBufferMemoryRequirements2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9483,6 +9625,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements)
 {
+    ALOGD("begin vkGetImageSparseMemoryRequirements2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9590,6 +9733,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceFeatures2* pFeatures)
 {
+    ALOGD("begin vkGetPhysicalDeviceFeatures2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9633,6 +9777,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
     VkFormat format,
     VkFormatProperties2* pFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceFormatProperties2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9673,6 +9818,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceImageFormatProperties2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9728,6 +9874,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceQueueFamilyProperties2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9822,6 +9969,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceMemoryProperties2* pMemoryProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceMemoryProperties2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9859,6 +10007,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     uint32_t* pPropertyCount,
     VkSparseImageFormatProperties2* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceSparseImageFormatProperties2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -9967,6 +10116,7 @@ void VkEncoder::vkTrimCommandPool(
     VkCommandPool commandPool,
     VkCommandPoolTrimFlags flags)
 {
+    ALOGD("begin vkTrimCommandPool");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10008,6 +10158,7 @@ void VkEncoder::vkGetDeviceQueue2(
     const VkDeviceQueueInfo2* pQueueInfo,
     VkQueue* pQueue)
 {
+    ALOGD("begin vkGetDeviceQueue2");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10062,6 +10213,7 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     const VkAllocationCallbacks* pAllocator,
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
+    ALOGD("begin vkCreateSamplerYcbcrConversion");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10149,6 +10301,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
     VkSamplerYcbcrConversion ycbcrConversion,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySamplerYcbcrConversion");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10214,6 +10367,7 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     const VkAllocationCallbacks* pAllocator,
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
+    ALOGD("begin vkCreateDescriptorUpdateTemplate");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10301,6 +10455,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDescriptorUpdateTemplate");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10366,6 +10521,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const void* pData)
 {
+    ALOGD("begin vkUpdateDescriptorSetWithTemplate");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10431,6 +10587,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalBufferProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10480,6 +10637,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalFenceProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10529,6 +10687,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalSemaphoreProperties");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10578,6 +10737,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
     VkDescriptorSetLayoutSupport* pSupport)
 {
+    ALOGD("begin vkGetDescriptorSetLayoutSupport");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10629,6 +10789,7 @@ void VkEncoder::vkDestroySurfaceKHR(
     VkSurfaceKHR surface,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10694,6 +10855,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
     VkSurfaceKHR surface,
     VkBool32* pSupported)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10744,6 +10906,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     VkSurfaceKHR surface,
     VkSurfaceCapabilitiesKHR* pSurfaceCapabilities)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceCapabilitiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10795,6 +10958,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
     uint32_t* pSurfaceFormatCount,
     VkSurfaceFormatKHR* pSurfaceFormats)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceFormatsKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -10905,6 +11069,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
     uint32_t* pPresentModeCount,
     VkPresentModeKHR* pPresentModes)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfacePresentModesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11001,6 +11166,7 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSwapchainKHR* pSwapchain)
 {
+    ALOGD("begin vkCreateSwapchainKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11088,6 +11254,7 @@ void VkEncoder::vkDestroySwapchainKHR(
     VkSwapchainKHR swapchain,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySwapchainKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11153,6 +11320,7 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
     uint32_t* pSwapchainImageCount,
     VkImage* pSwapchainImages)
 {
+    ALOGD("begin vkGetSwapchainImagesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11269,6 +11437,7 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
     VkFence fence,
     uint32_t* pImageIndex)
 {
+    ALOGD("begin vkAcquireNextImageKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11334,6 +11503,7 @@ VkResult VkEncoder::vkQueuePresentKHR(
     VkQueue queue,
     const VkPresentInfoKHR* pPresentInfo)
 {
+    ALOGD("begin vkQueuePresentKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11381,6 +11551,7 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     VkDevice device,
     VkDeviceGroupPresentCapabilitiesKHR* pDeviceGroupPresentCapabilities)
 {
+    ALOGD("begin vkGetDeviceGroupPresentCapabilitiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11423,6 +11594,7 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
     VkSurfaceKHR surface,
     VkDeviceGroupPresentModeFlagsKHR* pModes)
 {
+    ALOGD("begin vkGetDeviceGroupSurfacePresentModesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11492,6 +11664,7 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
     uint32_t* pRectCount,
     VkRect2D* pRects)
 {
+    ALOGD("begin vkGetPhysicalDevicePresentRectanglesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11601,6 +11774,7 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
     const VkAcquireNextImageInfoKHR* pAcquireInfo,
     uint32_t* pImageIndex)
 {
+    ALOGD("begin vkAcquireNextImage2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11654,6 +11828,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
     uint32_t* pPropertyCount,
     VkDisplayPropertiesKHR* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceDisplayPropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11755,6 +11930,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     uint32_t* pPropertyCount,
     VkDisplayPlanePropertiesKHR* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceDisplayPlanePropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11857,6 +12033,7 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
     uint32_t* pDisplayCount,
     VkDisplayKHR* pDisplays)
 {
+    ALOGD("begin vkGetDisplayPlaneSupportedDisplaysKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -11967,6 +12144,7 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
     uint32_t* pPropertyCount,
     VkDisplayModePropertiesKHR* pProperties)
 {
+    ALOGD("begin vkGetDisplayModePropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12078,6 +12256,7 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
     const VkAllocationCallbacks* pAllocator,
     VkDisplayModeKHR* pMode)
 {
+    ALOGD("begin vkCreateDisplayModeKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12174,6 +12353,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
     uint32_t planeIndex,
     VkDisplayPlaneCapabilitiesKHR* pCapabilities)
 {
+    ALOGD("begin vkGetDisplayPlaneCapabilitiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12229,6 +12409,7 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateDisplayPlaneSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12318,6 +12499,7 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSwapchainKHR* pSwapchains)
 {
+    ALOGD("begin vkCreateSharedSwapchainsKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12434,6 +12616,7 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateXlibSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12520,6 +12703,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
     Display* dpy,
     VisualID visualID)
 {
+    ALOGD("begin vkGetPhysicalDeviceXlibPresentationSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12569,6 +12753,7 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateXcbSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12655,6 +12840,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
     xcb_connection_t* connection,
     xcb_visualid_t visual_id)
 {
+    ALOGD("begin vkGetPhysicalDeviceXcbPresentationSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12704,6 +12890,7 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateWaylandSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12789,6 +12976,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     uint32_t queueFamilyIndex,
     wl_display* display)
 {
+    ALOGD("begin vkGetPhysicalDeviceWaylandPresentationSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12834,6 +13022,7 @@ VkResult VkEncoder::vkCreateMirSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateMirSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12919,6 +13108,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
     uint32_t queueFamilyIndex,
     MirConnection* connection)
 {
+    ALOGD("begin vkGetPhysicalDeviceMirPresentationSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -12964,6 +13154,7 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateAndroidSurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13052,6 +13243,7 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateWin32SurfaceKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13136,6 +13328,7 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
     VkPhysicalDevice physicalDevice,
     uint32_t queueFamilyIndex)
 {
+    ALOGD("begin vkGetPhysicalDeviceWin32PresentationSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13180,6 +13373,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceFeatures2* pFeatures)
 {
+    ALOGD("begin vkGetPhysicalDeviceFeatures2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13215,6 +13409,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceProperties2* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13251,6 +13446,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
     VkFormat format,
     VkFormatProperties2* pFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceFormatProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13291,6 +13487,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceImageFormatProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13346,6 +13543,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceQueueFamilyProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13440,6 +13638,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceMemoryProperties2* pMemoryProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceMemoryProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13477,6 +13676,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     uint32_t* pPropertyCount,
     VkSparseImageFormatProperties2* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceSparseImageFormatProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13589,6 +13789,7 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
     uint32_t remoteDeviceIndex,
     VkPeerMemoryFeatureFlags* pPeerMemoryFeatures)
 {
+    ALOGD("begin vkGetDeviceGroupPeerMemoryFeaturesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13632,6 +13833,7 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
     VkCommandBuffer commandBuffer,
     uint32_t deviceMask)
 {
+    ALOGD("begin vkCmdSetDeviceMaskKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13669,6 +13871,7 @@ void VkEncoder::vkCmdDispatchBaseKHR(
     uint32_t groupCountY,
     uint32_t groupCountZ)
 {
+    ALOGD("begin vkCmdDispatchBaseKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13726,6 +13929,7 @@ void VkEncoder::vkTrimCommandPoolKHR(
     VkCommandPool commandPool,
     VkCommandPoolTrimFlags flags)
 {
+    ALOGD("begin vkTrimCommandPoolKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13769,6 +13973,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties)
 {
+    ALOGD("begin vkEnumeratePhysicalDeviceGroupsKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13872,6 +14077,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalBufferPropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13925,6 +14131,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     const VkMemoryGetWin32HandleInfoKHR* pGetWin32HandleInfo,
     HANDLE* pHandle)
 {
+    ALOGD("begin vkGetMemoryWin32HandleKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -13977,6 +14184,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     HANDLE handle,
     VkMemoryWin32HandlePropertiesKHR* pMemoryWin32HandleProperties)
 {
+    ALOGD("begin vkGetMemoryWin32HandlePropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14029,6 +14237,7 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
     const VkMemoryGetFdInfoKHR* pGetFdInfo,
     int* pFd)
 {
+    ALOGD("begin vkGetMemoryFdKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14081,6 +14290,7 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
     int fd,
     VkMemoryFdPropertiesKHR* pMemoryFdProperties)
 {
+    ALOGD("begin vkGetMemoryFdPropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14135,6 +14345,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalSemaphorePropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14187,6 +14398,7 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     VkDevice device,
     const VkImportSemaphoreWin32HandleInfoKHR* pImportSemaphoreWin32HandleInfo)
 {
+    ALOGD("begin vkImportSemaphoreWin32HandleKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14235,6 +14447,7 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     const VkSemaphoreGetWin32HandleInfoKHR* pGetWin32HandleInfo,
     HANDLE* pHandle)
 {
+    ALOGD("begin vkGetSemaphoreWin32HandleKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14287,6 +14500,7 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
     VkDevice device,
     const VkImportSemaphoreFdInfoKHR* pImportSemaphoreFdInfo)
 {
+    ALOGD("begin vkImportSemaphoreFdKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14335,6 +14549,7 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
     const VkSemaphoreGetFdInfoKHR* pGetFdInfo,
     int* pFd)
 {
+    ALOGD("begin vkGetSemaphoreFdKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14391,6 +14606,7 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
     uint32_t descriptorWriteCount,
     const VkWriteDescriptorSet* pDescriptorWrites)
 {
+    ALOGD("begin vkCmdPushDescriptorSetKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14467,6 +14683,7 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     uint32_t set,
     const void* pData)
 {
+    ALOGD("begin vkCmdPushDescriptorSetWithTemplateKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14543,6 +14760,7 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     const VkAllocationCallbacks* pAllocator,
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
+    ALOGD("begin vkCreateDescriptorUpdateTemplateKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14628,6 +14846,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDescriptorUpdateTemplateKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14692,6 +14911,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const void* pData)
 {
+    ALOGD("begin vkUpdateDescriptorSetWithTemplateKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14760,6 +14980,7 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
     const VkAllocationCallbacks* pAllocator,
     VkRenderPass* pRenderPass)
 {
+    ALOGD("begin vkCreateRenderPass2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14845,6 +15066,7 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
     const VkRenderPassBeginInfo* pRenderPassBegin,
     const VkSubpassBeginInfoKHR* pSubpassBeginInfo)
 {
+    ALOGD("begin vkCmdBeginRenderPass2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14900,6 +15122,7 @@ void VkEncoder::vkCmdNextSubpass2KHR(
     const VkSubpassBeginInfoKHR* pSubpassBeginInfo,
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
+    ALOGD("begin vkCmdNextSubpass2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14954,6 +15177,7 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
     VkCommandBuffer commandBuffer,
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
+    ALOGD("begin vkCmdEndRenderPass2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -14997,6 +15221,7 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
     VkDevice device,
     VkSwapchainKHR swapchain)
 {
+    ALOGD("begin vkGetSwapchainStatusKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15042,6 +15267,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalFencePropertiesKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15094,6 +15320,7 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     VkDevice device,
     const VkImportFenceWin32HandleInfoKHR* pImportFenceWin32HandleInfo)
 {
+    ALOGD("begin vkImportFenceWin32HandleKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15142,6 +15369,7 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     const VkFenceGetWin32HandleInfoKHR* pGetWin32HandleInfo,
     HANDLE* pHandle)
 {
+    ALOGD("begin vkGetFenceWin32HandleKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15194,6 +15422,7 @@ VkResult VkEncoder::vkImportFenceFdKHR(
     VkDevice device,
     const VkImportFenceFdInfoKHR* pImportFenceFdInfo)
 {
+    ALOGD("begin vkImportFenceFdKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15242,6 +15471,7 @@ VkResult VkEncoder::vkGetFenceFdKHR(
     const VkFenceGetFdInfoKHR* pGetFdInfo,
     int* pFd)
 {
+    ALOGD("begin vkGetFenceFdKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15297,6 +15527,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     VkSurfaceCapabilities2KHR* pSurfaceCapabilities)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceCapabilities2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15353,6 +15584,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     uint32_t* pSurfaceFormatCount,
     VkSurfaceFormat2KHR* pSurfaceFormats)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceFormats2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15471,6 +15703,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
     uint32_t* pPropertyCount,
     VkDisplayProperties2KHR* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceDisplayProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15572,6 +15805,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     uint32_t* pPropertyCount,
     VkDisplayPlaneProperties2KHR* pProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceDisplayPlaneProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15674,6 +15908,7 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
     uint32_t* pPropertyCount,
     VkDisplayModeProperties2KHR* pProperties)
 {
+    ALOGD("begin vkGetDisplayModeProperties2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15783,6 +16018,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     const VkDisplayPlaneInfo2KHR* pDisplayPlaneInfo,
     VkDisplayPlaneCapabilities2KHR* pCapabilities)
 {
+    ALOGD("begin vkGetDisplayPlaneCapabilities2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15846,6 +16082,7 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     const VkImageMemoryRequirementsInfo2* pInfo,
     VkMemoryRequirements2* pMemoryRequirements)
 {
+    ALOGD("begin vkGetImageMemoryRequirements2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15895,6 +16132,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     const VkBufferMemoryRequirementsInfo2* pInfo,
     VkMemoryRequirements2* pMemoryRequirements)
 {
+    ALOGD("begin vkGetBufferMemoryRequirements2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -15945,6 +16183,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements)
 {
+    ALOGD("begin vkGetImageSparseMemoryRequirements2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16058,6 +16297,7 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     const VkAllocationCallbacks* pAllocator,
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
+    ALOGD("begin vkCreateSamplerYcbcrConversionKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16143,6 +16383,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
     VkSamplerYcbcrConversion ycbcrConversion,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroySamplerYcbcrConversionKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16208,6 +16449,7 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
     uint32_t bindInfoCount,
     const VkBindBufferMemoryInfo* pBindInfos)
 {
+    ALOGD("begin vkBindBufferMemory2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16272,6 +16514,7 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
     uint32_t bindInfoCount,
     const VkBindImageMemoryInfo* pBindInfos)
 {
+    ALOGD("begin vkBindImageMemory2KHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16338,6 +16581,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
     VkDescriptorSetLayoutSupport* pSupport)
 {
+    ALOGD("begin vkGetDescriptorSetLayoutSupportKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16393,6 +16637,7 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
     uint32_t maxDrawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndirectCountKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16458,6 +16703,7 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
     uint32_t maxDrawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndexedIndirectCountKHR");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16524,6 +16770,7 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
     VkImageUsageFlags imageUsage,
     int* grallocUsage)
 {
+    ALOGD("begin vkGetSwapchainGrallocUsageANDROID");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16572,6 +16819,7 @@ VkResult VkEncoder::vkAcquireImageANDROID(
     VkSemaphore semaphore,
     VkFence fence)
 {
+    ALOGD("begin vkAcquireImageANDROID");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16638,6 +16886,7 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     VkImage image,
     int* pNativeFenceFd)
 {
+    ALOGD("begin vkQueueSignalReleaseImageANDROID");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16703,6 +16952,7 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     const VkAllocationCallbacks* pAllocator,
     VkDebugReportCallbackEXT* pCallback)
 {
+    ALOGD("begin vkCreateDebugReportCallbackEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16790,6 +17040,7 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
     VkDebugReportCallbackEXT callback,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDebugReportCallbackEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16859,6 +17110,7 @@ void VkEncoder::vkDebugReportMessageEXT(
     const char* pLayerPrefix,
     const char* pMessage)
 {
+    ALOGD("begin vkDebugReportMessageEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16939,6 +17191,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
     VkDevice device,
     const VkDebugMarkerObjectTagInfoEXT* pTagInfo)
 {
+    ALOGD("begin vkDebugMarkerSetObjectTagEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -16986,6 +17239,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
     VkDevice device,
     const VkDebugMarkerObjectNameInfoEXT* pNameInfo)
 {
+    ALOGD("begin vkDebugMarkerSetObjectNameEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17033,6 +17287,7 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
     VkCommandBuffer commandBuffer,
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
+    ALOGD("begin vkCmdDebugMarkerBeginEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17073,6 +17328,7 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
 void VkEncoder::vkCmdDebugMarkerEndEXT(
     VkCommandBuffer commandBuffer)
 {
+    ALOGD("begin vkCmdDebugMarkerEndEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17101,6 +17357,7 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
     VkCommandBuffer commandBuffer,
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
+    ALOGD("begin vkCmdDebugMarkerInsertEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17153,6 +17410,7 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
     uint32_t maxDrawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndirectCountAMD");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17218,6 +17476,7 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
     uint32_t maxDrawCount,
     uint32_t stride)
 {
+    ALOGD("begin vkCmdDrawIndexedIndirectCountAMD");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17292,6 +17551,7 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
     size_t* pInfoSize,
     void* pInfo)
 {
+    ALOGD("begin vkGetShaderInfoAMD");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17406,6 +17666,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     VkExternalMemoryHandleTypeFlagsNV externalHandleType,
     VkExternalImageFormatPropertiesNV* pExternalImageFormatProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceExternalImageFormatPropertiesNV");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17477,6 +17738,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
     VkExternalMemoryHandleTypeFlagsNV handleType,
     HANDLE* pHandle)
 {
+    ALOGD("begin vkGetMemoryWin32HandleNV");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17535,6 +17797,7 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateViSurfaceNN");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17625,6 +17888,7 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     VkCommandBuffer commandBuffer,
     const VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin)
 {
+    ALOGD("begin vkCmdBeginConditionalRenderingEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17665,6 +17929,7 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
 void VkEncoder::vkCmdEndConditionalRenderingEXT(
     VkCommandBuffer commandBuffer)
 {
+    ALOGD("begin vkCmdEndConditionalRenderingEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17695,6 +17960,7 @@ void VkEncoder::vkCmdProcessCommandsNVX(
     VkCommandBuffer commandBuffer,
     const VkCmdProcessCommandsInfoNVX* pProcessCommandsInfo)
 {
+    ALOGD("begin vkCmdProcessCommandsNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17736,6 +18002,7 @@ void VkEncoder::vkCmdReserveSpaceForCommandsNVX(
     VkCommandBuffer commandBuffer,
     const VkCmdReserveSpaceForCommandsInfoNVX* pReserveSpaceInfo)
 {
+    ALOGD("begin vkCmdReserveSpaceForCommandsNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17779,6 +18046,7 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNVX(
     const VkAllocationCallbacks* pAllocator,
     VkIndirectCommandsLayoutNVX* pIndirectCommandsLayout)
 {
+    ALOGD("begin vkCreateIndirectCommandsLayoutNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17866,6 +18134,7 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
     VkIndirectCommandsLayoutNVX indirectCommandsLayout,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyIndirectCommandsLayoutNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -17931,6 +18200,7 @@ VkResult VkEncoder::vkCreateObjectTableNVX(
     const VkAllocationCallbacks* pAllocator,
     VkObjectTableNVX* pObjectTable)
 {
+    ALOGD("begin vkCreateObjectTableNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18018,6 +18288,7 @@ void VkEncoder::vkDestroyObjectTableNVX(
     VkObjectTableNVX objectTable,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyObjectTableNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18084,6 +18355,7 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
     const VkObjectTableEntryNVX* const* ppObjectTableEntries,
     const uint32_t* pObjectIndices)
 {
+    ALOGD("begin vkRegisterObjectsNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18146,6 +18418,7 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
     const VkObjectEntryTypeNVX* pObjectEntryTypes,
     const uint32_t* pObjectIndices)
 {
+    ALOGD("begin vkUnregisterObjectsNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18209,6 +18482,7 @@ void VkEncoder::vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX(
     VkDeviceGeneratedCommandsFeaturesNVX* pFeatures,
     VkDeviceGeneratedCommandsLimitsNVX* pLimits)
 {
+    ALOGD("begin vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18255,6 +18529,7 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
     uint32_t viewportCount,
     const VkViewportWScalingNV* pViewportWScalings)
 {
+    ALOGD("begin vkCmdSetViewportWScalingNV");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18318,6 +18593,7 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
     VkPhysicalDevice physicalDevice,
     VkDisplayKHR display)
 {
+    ALOGD("begin vkReleaseDisplayEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18363,6 +18639,7 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
     Display* dpy,
     VkDisplayKHR display)
 {
+    ALOGD("begin vkAcquireXlibDisplayEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18410,6 +18687,7 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
     RROutput rrOutput,
     VkDisplayKHR* pDisplay)
 {
+    ALOGD("begin vkGetRandROutputDisplayEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18465,6 +18743,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     VkSurfaceKHR surface,
     VkSurfaceCapabilities2EXT* pSurfaceCapabilities)
 {
+    ALOGD("begin vkGetPhysicalDeviceSurfaceCapabilities2EXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18517,6 +18796,7 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
     VkDisplayKHR display,
     const VkDisplayPowerInfoEXT* pDisplayPowerInfo)
 {
+    ALOGD("begin vkDisplayPowerControlEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18574,6 +18854,7 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
     const VkAllocationCallbacks* pAllocator,
     VkFence* pFence)
 {
+    ALOGD("begin vkRegisterDeviceEventEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18661,6 +18942,7 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
     const VkAllocationCallbacks* pAllocator,
     VkFence* pFence)
 {
+    ALOGD("begin vkRegisterDisplayEventEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18755,6 +19037,7 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
     VkSurfaceCounterFlagBitsEXT counter,
     uint64_t* pCounterValue)
 {
+    ALOGD("begin vkGetSwapchainCounterEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18807,6 +19090,7 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     VkSwapchainKHR swapchain,
     VkRefreshCycleDurationGOOGLE* pDisplayTimingProperties)
 {
+    ALOGD("begin vkGetRefreshCycleDurationGOOGLE");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18858,6 +19142,7 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     uint32_t* pPresentationTimingCount,
     VkPastPresentationTimingGOOGLE* pPresentationTimings)
 {
+    ALOGD("begin vkGetPastPresentationTimingGOOGLE");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -18980,6 +19265,7 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
     uint32_t discardRectangleCount,
     const VkRect2D* pDiscardRectangles)
 {
+    ALOGD("begin vkCmdSetDiscardRectangleEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19049,6 +19335,7 @@ void VkEncoder::vkSetHdrMetadataEXT(
     const VkSwapchainKHR* pSwapchains,
     const VkHdrMetadataEXT* pMetadata)
 {
+    ALOGD("begin vkSetHdrMetadataEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19130,6 +19417,7 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateIOSSurfaceMVK");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19218,6 +19506,7 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
     const VkAllocationCallbacks* pAllocator,
     VkSurfaceKHR* pSurface)
 {
+    ALOGD("begin vkCreateMacOSSurfaceMVK");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19308,6 +19597,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
     VkDevice device,
     const VkDebugUtilsObjectNameInfoEXT* pNameInfo)
 {
+    ALOGD("begin vkSetDebugUtilsObjectNameEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19355,6 +19645,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
     VkDevice device,
     const VkDebugUtilsObjectTagInfoEXT* pTagInfo)
 {
+    ALOGD("begin vkSetDebugUtilsObjectTagEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19402,6 +19693,7 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
     VkQueue queue,
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
+    ALOGD("begin vkQueueBeginDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19442,6 +19734,7 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
 void VkEncoder::vkQueueEndDebugUtilsLabelEXT(
     VkQueue queue)
 {
+    ALOGD("begin vkQueueEndDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19470,6 +19763,7 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
     VkQueue queue,
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
+    ALOGD("begin vkQueueInsertDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19511,6 +19805,7 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
     VkCommandBuffer commandBuffer,
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
+    ALOGD("begin vkCmdBeginDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19551,6 +19846,7 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
 void VkEncoder::vkCmdEndDebugUtilsLabelEXT(
     VkCommandBuffer commandBuffer)
 {
+    ALOGD("begin vkCmdEndDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19579,6 +19875,7 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
     VkCommandBuffer commandBuffer,
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
+    ALOGD("begin vkCmdInsertDebugUtilsLabelEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19622,6 +19919,7 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     const VkAllocationCallbacks* pAllocator,
     VkDebugUtilsMessengerEXT* pMessenger)
 {
+    ALOGD("begin vkCreateDebugUtilsMessengerEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19709,6 +20007,7 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
     VkDebugUtilsMessengerEXT messenger,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyDebugUtilsMessengerEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19774,6 +20073,7 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     VkDebugUtilsMessageTypeFlagsEXT messageTypes,
     const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData)
 {
+    ALOGD("begin vkSubmitDebugUtilsMessageEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19826,6 +20126,7 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties)
 {
+    ALOGD("begin vkGetAndroidHardwareBufferPropertiesANDROID");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19876,6 +20177,7 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     const VkMemoryGetAndroidHardwareBufferInfoANDROID* pInfo,
     AHardwareBuffer** pBuffer)
 {
+    ALOGD("begin vkGetMemoryAndroidHardwareBufferANDROID");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19938,6 +20240,7 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
     VkCommandBuffer commandBuffer,
     const VkSampleLocationsInfoEXT* pSampleLocationsInfo)
 {
+    ALOGD("begin vkCmdSetSampleLocationsEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -19980,6 +20283,7 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     VkSampleCountFlagBits samples,
     VkMultisamplePropertiesEXT* pMultisampleProperties)
 {
+    ALOGD("begin vkGetPhysicalDeviceMultisamplePropertiesEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20033,6 +20337,7 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
     const VkAllocationCallbacks* pAllocator,
     VkValidationCacheEXT* pValidationCache)
 {
+    ALOGD("begin vkCreateValidationCacheEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20120,6 +20425,7 @@ void VkEncoder::vkDestroyValidationCacheEXT(
     VkValidationCacheEXT validationCache,
     const VkAllocationCallbacks* pAllocator)
 {
+    ALOGD("begin vkDestroyValidationCacheEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20185,6 +20491,7 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
     uint32_t srcCacheCount,
     const VkValidationCacheEXT* pSrcCaches)
 {
+    ALOGD("begin vkMergeValidationCachesEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20253,6 +20560,7 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
     size_t* pDataSize,
     void* pData)
 {
+    ALOGD("begin vkGetValidationCacheDataEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20357,6 +20665,7 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     const void* pHostPointer,
     VkMemoryHostPointerPropertiesEXT* pMemoryHostPointerProperties)
 {
+    ALOGD("begin vkGetMemoryHostPointerPropertiesEXT");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20427,6 +20736,7 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
     VkDeviceSize dstOffset,
     uint32_t marker)
 {
+    ALOGD("begin vkCmdWriteBufferMarkerAMD");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20483,6 +20793,7 @@ void VkEncoder::vkCmdSetCheckpointNV(
     VkCommandBuffer commandBuffer,
     const void* pCheckpointMarker)
 {
+    ALOGD("begin vkCmdSetCheckpointNV");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20532,6 +20843,7 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
     uint32_t* pCheckpointDataCount,
     VkCheckpointDataNV* pCheckpointData)
 {
+    ALOGD("begin vkGetQueueCheckpointDataNV");
     auto stream = mImpl->stream();
     stream->prepareEncode();
     auto countingStream = mImpl->countingStream();
@@ -20629,6 +20941,7 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
     VkDeviceMemory memory,
     uint64_t* pAddress)
 {
+    ALOGD("begin vkMapMemoryIntoAddressSpaceGOOGLE");
     mImpl->resources()->on_vkMapMemoryIntoAddressSpaceGOOGLE_pre(this, VK_SUCCESS, device, memory, pAddress);
     auto stream = mImpl->stream();
     stream->prepareEncode();
