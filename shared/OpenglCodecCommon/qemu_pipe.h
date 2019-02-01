@@ -41,7 +41,7 @@ typedef int QEMU_PIPE_HANDLE;
 
 #define QEMU_PIPE_INVALID_HANDLE (-1)
 
-#include <cutils/log.h>
+#include <log/log.h>
 #include <sys/cdefs.h>
 #include <unistd.h>
 #include <fcntl.h>
