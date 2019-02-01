@@ -36,7 +36,7 @@
 #include "glUtils.h"
 #include "qemu_pipe.h"
 
-#include <cutils/log.h>
+#include <log/log.h>
 #include <cutils/properties.h>
 
 #include <set>
