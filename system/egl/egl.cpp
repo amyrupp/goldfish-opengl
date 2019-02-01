@@ -20,7 +20,7 @@
 #include "eglDisplay.h"
 #include "eglSync.h"
 #include "egl_ftable.h"
-#include <cutils/log.h>
+#include <log/log.h>
 #include <cutils/properties.h>
 #include "goldfish_sync.h"
 #include "GLClientState.h"
