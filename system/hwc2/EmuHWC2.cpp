@@ -44,8 +44,17 @@ static hwc2_function_pointer_t asFP(T function)
     return reinterpret_cast<hwc2_function_pointer_t>(function);
 }
 
+static HostConnection *sHostCon = nullptr;
+
+static HostConnection* createOrGetHostConnection() {
+    if (!sHostCon) {
+        sHostCon = HostConnection::createUnique();
+    }
+    return sHostCon;
+}
+
 #define DEFINE_AND_VALIDATE_HOST_CONNECTION \
-    HostConnection *hostCon = HostConnection::get(); \
+    HostConnection *hostCon = createOrGetHostConnection(); \
     if (!hostCon) { \
         ALOGE("EmuHWC2: Failed to get host connection\n"); \
         return Error::NoResources; \
@@ -685,6 +694,8 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
     mChanges.reset();
 
     DEFINE_AND_VALIDATE_HOST_CONNECTION
+    hostCon->lock();
+
     if (rcEnc->hasHostCompositionV1()) {
         uint32_t numLayer = 0;
         for (auto layer: mLayers) {
@@ -804,6 +815,8 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         ALOGV("%s fallback to post, returns outRetireFence %d",
               __FUNCTION__, *outRetireFence);
     }
+
+    hostCon->unlock();
 
     return Error::None;
 }
@@ -939,7 +952,11 @@ Error EmuHWC2::Display::validate(uint32_t* outNumTypes,
     if (!mChanges) {
         mChanges.reset(new Changes);
         DEFINE_AND_VALIDATE_HOST_CONNECTION
-        if (rcEnc->hasHostCompositionV1()) {
+        hostCon->lock();
+        bool hostComposition = rcEnc->hasHostCompositionV1();
+        hostCon->unlock();
+
+        if (hostComposition) {
             // Support Device and SolidColor, otherwise, fallback all layers
             // to Client
             bool fallBack = false;
