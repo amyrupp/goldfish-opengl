@@ -38,6 +38,8 @@ using goldfish_vk::VkEncoder;
 
 #include "gralloc_cb.h"
 
+#include "goldfish_address_space.h"
+
 #ifdef VIRTIO_GPU
 #include "VirtioGpuStream.h"
 #endif
@@ -78,6 +80,15 @@ public:
 
 static GoldfishGralloc m_goldfishGralloc;
 static GoldfishProcessPipe m_goldfishProcessPipe;
+
+static int sCleanupDeviceFd = -1;
+static uint32_t sCleanupDeviceHandle = 0;
+
+static void sInitCleanupDevice() {
+    if (sCleanupDeviceFd >= 0) return;
+    sCleanupDeviceFd = initCleanupDevice();
+    sCleanupDeviceHandle = getCleanupDeviceHandle(sCleanupDeviceFd);
+}
 
 HostConnection::HostConnection() :
     m_stream(NULL),
@@ -252,8 +263,13 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetHostCompositionImpl(m_rcEnc);
         queryAndSetDirectMemSupport(m_rcEnc);
         queryAndSetVulkanSupport(m_rcEnc);
+        queryAndSetSetPuid2Support(m_rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_rcEnc);
+        }
+        if (m_rcEnc->featureInfo()->hasSetpuid2) {
+            sInitCleanupDevice();
+            m_rcEnc->rcSetPuid2(m_rcEnc, sCleanupDeviceHandle);
         }
     }
     return m_rcEnc;
@@ -398,5 +414,12 @@ void HostConnection::queryAndSetVulkanSupport(ExtendedRCEncoderContext* rcEnc) {
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kVulkan) != std::string::npos) {
         rcEnc->featureInfo()->hasVulkan = true;
+    }
+}
+
+void HostConnection::queryAndSetSetPuid2Support(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kSetPuid2) != std::string::npos) {
+        rcEnc->featureInfo()->hasSetpuid2 = true;
     }
 }
