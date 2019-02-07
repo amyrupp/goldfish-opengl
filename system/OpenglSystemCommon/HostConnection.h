@@ -147,6 +147,7 @@ private:
     void queryAndSetHostCompositionImpl(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetDirectMemSupport(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanSupport(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetSetPuid2Support(ExtendedRCEncoderContext *rcEnc);
 
 private:
     IOStream *m_stream;

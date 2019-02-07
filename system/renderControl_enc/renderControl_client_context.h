@@ -48,6 +48,7 @@ struct renderControl_client_context_t {
 	rcCreateColorBufferDMA_client_proc_t rcCreateColorBufferDMA;
 	rcWaitSyncKHR_client_proc_t rcWaitSyncKHR;
 	rcCompose_client_proc_t rcCompose;
+	rcSetPuid2_client_proc_t rcSetPuid2;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);

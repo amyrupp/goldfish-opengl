@@ -66,4 +66,7 @@ private:
 #endif
 };
 
+int initCleanupDevice();
+uint32_t getCleanupDeviceHandle(int fd);
+
 #endif
