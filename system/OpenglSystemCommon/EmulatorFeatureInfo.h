@@ -76,6 +76,8 @@ static const char kGLDirectMem[] = "ANDROID_EMU_direct_mem";
 // - Full gralloc interop: External memory, AHB
 static const char kVulkan[] = "ANDROID_EMU_vulkan";
 
+static const char kSetPuid2[] = "ANDROID_EMU_setpuid2";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -93,6 +95,7 @@ struct EmulatorFeatureInfo {
     GLESMaxVersion glesMaxVersion;
     bool hasDirectMem;
     bool hasVulkan;
+    bool hasSetpuid2;
 };
 
 #endif // __COMMON_EMULATOR_FEATURE_INFO_H
