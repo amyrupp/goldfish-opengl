@@ -199,6 +199,24 @@ public:
         info_VkDeviceMemory.erase(mem);
     }
 
+    void teardown(void* context, const TeardownFuncs& vk) {
+        ALOGD("%s: goldfish_vulkan TEARDOWN ================================================================================", __func__);
+        VkEncoder* enc = (VkEncoder*)context;
+        // TODO
+        (void)enc;
+
+        for (auto it : info_VkDevice) {
+            auto device = it.first;
+            vk.vkDeviceWaitIdle(device);
+            vk.vkDestroyDevice(device, nullptr);
+        }
+
+        for (auto it : info_VkInstance) {
+            auto instance = it.first;
+            vk.vkDestroyInstance(instance, nullptr);
+        }
+    }
+
     // TODO: Upgrade to 1.1
     static constexpr uint32_t kMaxApiVersion = VK_MAKE_VERSION(1, 0, 65);
     static constexpr uint32_t kMinApiVersion = VK_MAKE_VERSION(1, 0, 0);

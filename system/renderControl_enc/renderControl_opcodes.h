@@ -41,7 +41,8 @@
 #define OP_rcCreateColorBufferDMA 					10035
 #define OP_rcWaitSyncKHR 					10036
 #define OP_rcCompose 					10037
-#define OP_last 					10038
+#define OP_rcSetPuid2 					10038
+#define OP_last 					10039
 
 
 #endif

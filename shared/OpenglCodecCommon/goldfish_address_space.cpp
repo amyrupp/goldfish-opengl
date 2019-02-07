@@ -63,10 +63,23 @@ struct goldfish_address_space_allocate_block {
     __u64 phys_addr;
 };
 
+struct goldfish_address_space_ping {
+	__u64 offset;
+	__u64 size;
+	__u64 metadata;
+	__u64 wait_offset;
+    __u32 wait_flags;
+    __u32 direction;
+};
+
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_MAGIC		'G'
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_OP(OP, T)		_IOWR(GOLDFISH_ADDRESS_SPACE_IOCTL_MAGIC, OP, T)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_ALLOCATE_BLOCK	GOLDFISH_ADDRESS_SPACE_IOCTL_OP(10, struct goldfish_address_space_allocate_block)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_DEALLOCATE_BLOCK	GOLDFISH_ADDRESS_SPACE_IOCTL_OP(11, __u64)
+#define GOLDFISH_ADDRESS_SPACE_IOCTL_PING \
+	GOLDFISH_ADDRESS_SPACE_IOCTL_OP(12, \
+        struct goldfish_address_space_ping)
+
 
 const char GOLDFISH_ADDRESS_SPACE_DEVICE_NAME[] = "/dev/goldfish_address_space";
 
@@ -208,4 +221,27 @@ bool GoldfishAddressSpaceBlockProvider::is_opened()
 {
     return m_fd >= 0;
 }
+
+int initCleanupDevice() {
+    int fd = open(GOLDFISH_ADDRESS_SPACE_DEVICE_NAME, O_RDWR);
+    if (fd < 0) return fd;
+
+    struct goldfish_address_space_ping pingInfo;
+    // 0: cleanup device
+    pingInfo.metadata = 0;
+
+    ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_PING, &pingInfo);
+
+    return fd;
+}
+
+uint32_t getCleanupDeviceHandle(int fd) {
+    struct goldfish_address_space_ping pingInfo;
+    // 0: get handle
+    pingInfo.metadata = 0;
+    ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_PING, &pingInfo);
+
+    return (uint32_t)pingInfo.metadata;
+}
+
 #endif
