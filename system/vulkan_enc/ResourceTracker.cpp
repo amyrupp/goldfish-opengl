@@ -490,8 +490,7 @@ public:
 
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_get_physical_device_properties2",
-            // TODO:
-            // VK_KHR_external_memory_capabilities
+            "VK_KHR_external_memory_capabilities",
         };
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -524,7 +523,12 @@ public:
             "VK_ANDROID_native_buffer", 7,
         };
 
+        VkExtensionProperties ahbExtProp = {
+            "VK_ANDROID_external_memory_android_hardware_buffer", 7,
+        };
+
         filteredExts.push_back(anbExtProp);
+        filteredExts.push_back(ahbExtProp);
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();
@@ -550,6 +554,7 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_maintenance1",
             "VK_KHR_get_memory_requirements2",
+            "VK_KHR_external_memory",
             // "VK_KHR_maintenance2",
             // "VK_KHR_maintenance3",
             // TODO:
@@ -585,7 +590,12 @@ public:
             "VK_ANDROID_native_buffer", 7,
         };
 
+        VkExtensionProperties ahbExtProp = {
+            "VK_ANDROID_external_memory_android_hardware_buffer", 7,
+        };
+
         filteredExts.push_back(anbExtProp);
+        filteredExts.push_back(ahbExtProp);
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();
