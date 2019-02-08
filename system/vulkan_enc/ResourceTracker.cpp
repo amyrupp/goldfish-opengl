@@ -1,4 +1,4 @@
-/// Copyright (C) 2018 The Android Open Source Project
+// Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -524,7 +524,12 @@ public:
             "VK_ANDROID_native_buffer", 7,
         };
 
+        VkExtensionProperties extMemProp = {
+            "VK_KHR_external_memory_capabilities", 7,
+        };
+
         filteredExts.push_back(anbExtProp);
+        filteredExts.push_back(extMemProp);
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();
@@ -550,6 +555,8 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_maintenance1",
             "VK_KHR_get_memory_requirements2",
+            "VK_KHR_external_memory",
+            "VK_ANDROID_external_memory_android_hardware_buffer",
             // "VK_KHR_maintenance2",
             // "VK_KHR_maintenance3",
             // TODO:
@@ -585,7 +592,17 @@ public:
             "VK_ANDROID_native_buffer", 7,
         };
 
+        VkExtensionProperties extMemProp = {
+            "VK_KHR_external_memory", 7,
+        };
+
+        VkExtensionProperties ahbExtProp = {
+            "VK_ANDROID_external_memory_android_hardware_buffer", 7,
+        };
+
         filteredExts.push_back(anbExtProp);
+        filteredExts.push_back(extMemProp);
+        filteredExts.push_back(ahbExtProp);
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();

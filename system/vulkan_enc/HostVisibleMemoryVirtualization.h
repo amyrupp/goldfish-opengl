@@ -63,6 +63,10 @@ bool isHostVisibleMemoryTypeIndexForGuest(
     const HostVisibleMemoryVirtualizationInfo* info,
     uint32_t index);
 
+uint32_t externalImageValidMemoryTypeBitsForGuest(
+    const HostVisibleMemoryVirtualizationInfo* info,
+    uint32_t currentTypeBits);
+
 struct HostMemAlloc {
     bool initialized = false;
     VkResult initResult = VK_SUCCESS;

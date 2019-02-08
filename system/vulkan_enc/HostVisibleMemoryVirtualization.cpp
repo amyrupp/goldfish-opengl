@@ -188,6 +188,31 @@ bool isHostVisibleMemoryTypeIndexForGuest(
     return props.memoryTypes[index].propertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT;
 }
 
+// Basically, do not deal with host visible external images yet,
+// we can't even.
+uint32_t externalImageValidMemoryTypeBitsForGuest(
+    const HostVisibleMemoryVirtualizationInfo* info,
+    uint32_t currentTypeBits) {
+
+    const auto& props =
+        info->virtualizationSupported ?
+        info->guestMemoryProperties :
+        info->hostMemoryProperties;
+
+    uint32_t res = currentTypeBits;
+
+    for (uint32_t i = 0; i < VK_MAX_MEMORY_TYPES; ++i) {
+        if (res & (1 << i)) {
+            if (props.memoryTypes[i].propertyFlags &
+                VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) {
+                res = res & ~(1 << i);
+            }
+        }
+    }
+
+    return res;
+}
+
 VkResult finishHostMemAllocInit(
     VkEncoder*,
     VkDevice device,
