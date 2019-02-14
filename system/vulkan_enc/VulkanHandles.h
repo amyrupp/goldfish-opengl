@@ -24,12 +24,12 @@
 #define GOLDFISH_VK_LIST_DISPATCHABLE_HANDLE_TYPES(f) \
     f(VkInstance) \
     f(VkDevice) \
+    f(VkBuffer) \
+    f(VkImage) \
     GOLDFISH_VK_LIST_TRIVIAL_DISPATCHABLE_HANDLE_TYPES(f)
 
 #define GOLDFISH_VK_LIST_TRIVIAL_NON_DISPATCHABLE_HANDLE_TYPES(f) \
-    f(VkBuffer) \
     f(VkBufferView) \
-    f(VkImage) \
     f(VkImageView) \
     f(VkShaderModule) \
     f(VkDescriptorPool) \
