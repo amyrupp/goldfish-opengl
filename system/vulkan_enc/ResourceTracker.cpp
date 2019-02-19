@@ -849,50 +849,222 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        // Device local memory: pass through
-        if (!isHostVisibleMemoryTypeIndexForGuest(
+        VkMemoryAllocateInfo finalAllocInfo = *pAllocateInfo;
+        VkMemoryDedicatedAllocateInfo dedicatedAllocInfo;
+        VkImportColorBufferGOOGLE importCbInfo = {
+            VK_STRUCTURE_TYPE_IMPORT_COLOR_BUFFER_GOOGLE, 0,
+        };
+        VkImportPhysicalAddressGOOGLE importPhysAddrInfo = {
+            VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE, 0,
+        };
+
+        vk_struct_common* structChain =
+        structChain = vk_init_struct_chain(
+            (vk_struct_common*)(&finalAllocInfo));
+        structChain->pNext = nullptr;
+
+        VkExportMemoryAllocateInfo* exportAllocateInfoPtr =
+            (VkExportMemoryAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO);
+
+        VkImportAndroidHardwareBufferInfoANDROID* importAhbInfoPtr =
+            (VkImportAndroidHardwareBufferInfoANDROID*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID);
+
+        // TODO: Fuchsia image works in a similar way but over vmo id (phys addr)?
+        VkImportPhysicalAddressGOOGLE* importPhysAddrInfoPtr = nullptr;
+
+        VkMemoryDedicatedAllocateInfo* dedicatedAllocInfoPtr =
+            (VkMemoryDedicatedAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO);
+
+        bool shouldPassThroughDedicatedAllocInfo =
+            !isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex);
+
+        if (!exportAllocateInfoPtr &&
+            importAhbInfoPtr && // TODO: Fuchsia image
+            dedicatedAllocInfoPtr &&
+            isHostVisibleMemoryTypeIndexForGuest(
                 &mHostVisibleMemoryVirtInfo,
                 pAllocateInfo->memoryTypeIndex)) {
+            ALOGE("FATAL: It is not yet supported to import-allocate "
+                  "external memory that is both host visible and dedicated.");
+            abort();
+        }
+
+        if (shouldPassThroughDedicatedAllocInfo &&
+            dedicatedAllocInfoPtr) {
+            dedicatedAllocInfo = *dedicatedAllocInfoPtr;
+            structChain->pNext =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            structChain =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            structChain->pNext = nullptr;
+        }
+
+        // State needed for import/export.
+        bool exportAhb = false;
+        bool exportPhysAddr = false;
+        bool importAhb = false;
+        bool importPhysAddr = false;
+        (void)exportPhysAddr;
+        (void)importPhysAddr;
+
+        AHardwareBuffer* exportedAhb = nullptr;
+
+        if (exportAllocateInfoPtr) {
+            exportAhb =
+                exportAllocateInfoPtr->handleTypes &
+                VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID;
+        } else if (importAhbInfoPtr) {
+            importAhb = true;
+        }
+
+        if (importPhysAddrInfoPtr) {
+            importPhysAddrInfo = *importPhysAddrInfoPtr;
+            importPhysAddr = true;
+        }
+
+        if (exportAhb) {
+            bool hasDedicatedImage = dedicatedAllocInfoPtr &&
+                (dedicatedAllocInfoPtr->image != VK_NULL_HANDLE);
+            bool hasDedicatedBuffer = dedicatedAllocInfoPtr &&
+                (dedicatedAllocInfoPtr->buffer != VK_NULL_HANDLE);
+            VkExtent3D imageExtent;
+            uint32_t imageLayers;
+            VkFormat imageFormat;
+            VkImageUsageFlags imageUsage;
+            VkImageCreateFlags imageCreateFlags;
+            VkDeviceSize bufferSize;
+            VkDeviceSize allocationInfoAllocSize =
+                finalAllocInfo.allocationSize;
+            
+            if (hasDedicatedImage) {
+                AutoLock lock(mLock);
+
+                auto it = info_VkImage.find(
+                    dedicatedAllocInfoPtr->image);
+                if (it == info_VkImage.end()) return VK_ERROR_INITIALIZATION_FAILED;
+                const auto& info = it->second;
+                const auto& imgCi = info.createInfo;
+
+                imageExtent = imgCi.extent;
+                imageLayers = imgCi.arrayLayers;
+                imageFormat = imgCi.format;
+                imageUsage = imgCi.usage;
+                imageCreateFlags = imgCi.flags;
+            }
+
+            if (hasDedicatedBuffer) {
+                AutoLock lock(mLock);
+
+                auto it = info_VkBuffer.find(
+                    dedicatedAllocInfoPtr->buffer);
+                if (it == info_VkBuffer.end()) return VK_ERROR_INITIALIZATION_FAILED;
+                const auto& info = it->second;
+                const auto& bufCi = info.createInfo;
+
+                bufferSize = bufCi.size;
+            }
+
+            VkResult ahbCreateRes =
+                createAndroidHardwareBuffer(
+                    hasDedicatedImage,
+                    hasDedicatedBuffer,
+                    imageExtent,
+                    imageLayers,
+                    imageFormat,
+                    imageUsage,
+                    imageCreateFlags,
+                    bufferSize,
+                    allocationInfoAllocSize,
+                    &exportedAhb);
+            
+            if (ahbCreateRes != VK_SUCCESS) {
+                return ahbCreateRes;
+            }
+        }
+
+        if (exportAhb || importAhb) {
+            const AHardwareBuffer* buffer =
+                exportAhb ? exportedAhb : importAhbInfoPtr->buffer;
+            const native_handle_t *handle =
+                AHardwareBuffer_getNativeHandle(buffer);
+            const cb_handle_t* cb_handle =
+                reinterpret_cast<const cb_handle_t*>(handle);
+            importCbInfo.colorBuffer = cb_handle->hostHandle;
+            structChain =
+                vk_append_struct(structChain, (vk_struct_common*)(&importCbInfo));
+        }
+
+        if (importAhb) {
+            importAndroidHardwareBuffer(
+                importAhbInfoPtr, nullptr);
+        }
+
+        // TODO if (exportPhysAddr) { }
+
+        if (!isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                finalAllocInfo.memoryTypeIndex)) {
 
             input_result =
                 enc->vkAllocateMemory(
-                    device, pAllocateInfo, pAllocator, pMemory);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
-            VkDeviceSize allocationSize = pAllocateInfo->allocationSize;
+            VkDeviceSize allocationSize = finalAllocInfo.allocationSize;
             setDeviceMemoryInfo(
                 device, *pMemory,
-                pAllocateInfo->allocationSize,
+                finalAllocInfo.allocationSize,
                 0, nullptr,
-                pAllocateInfo->memoryTypeIndex);
+                finalAllocInfo.memoryTypeIndex);
 
             return VK_SUCCESS;
         }
 
-        // Host visible memory with no direct mapping support
+        if (exportAhb || importAhb) {
+            ALOGE("%s: Host visible export/import allocation "
+                  "of Android hardware buffers is not supported.",
+                  __func__);
+            abort();
+        }
+
+        // Host visible memory, non external
         bool directMappingSupported = usingDirectMapping();
         if (!directMappingSupported) {
             input_result =
                 enc->vkAllocateMemory(
-                    device, pAllocateInfo, pAllocator, pMemory);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
             VkDeviceSize mappedSize =
                 getNonCoherentExtendedSize(device,
-                    pAllocateInfo->allocationSize);
+                    finalAllocInfo.allocationSize);
             uint8_t* mappedPtr = (uint8_t*)aligned_buf_alloc(4096, mappedSize);
             D("host visible alloc (non-direct): "
               "size 0x%llx host ptr %p mapped size 0x%llx",
-              (unsigned long long)pAllocateInfo->allocationSize, mappedPtr,
+              (unsigned long long)finalAllocInfo.allocationSize, mappedPtr,
               (unsigned long long)mappedSize);
             setDeviceMemoryInfo(
                 device, *pMemory,
-                pAllocateInfo->allocationSize,
+                finalAllocInfo.allocationSize,
                 mappedSize, mappedPtr,
-                pAllocateInfo->memoryTypeIndex);
+                finalAllocInfo.memoryTypeIndex);
             return VK_SUCCESS;
+        }
+
+        // Host visible memory with direct mapping via
+        // VkImportPhysicalAddressGOOGLE
+        if (importPhysAddr) {
+            // vkAllocateMemory(device, &finalAllocInfo, pAllocator, pMemory);
+            //    host maps the host pointer to the guest physical address
+            // TODO: the host side page offset of the
+            // host pointer needs to be returned somehow.
         }
 
         // Host visible memory with direct mapping
@@ -903,10 +1075,10 @@ public:
         auto& deviceInfo = it->second;
 
         HostMemAlloc* hostMemAlloc =
-            &deviceInfo.hostMemAllocs[pAllocateInfo->memoryTypeIndex];
+            &deviceInfo.hostMemAllocs[finalAllocInfo.memoryTypeIndex];
 
         if (!hostMemAlloc->initialized) {
-            VkMemoryAllocateInfo allocInfoForHost = *pAllocateInfo;
+            VkMemoryAllocateInfo allocInfoForHost = finalAllocInfo;
             allocInfoForHost.allocationSize = VIRTUAL_HOST_VISIBLE_HEAP_SIZE;
             // TODO: Support dedicated allocation
             allocInfoForHost.pNext = nullptr;
@@ -934,7 +1106,7 @@ public:
                 deviceInfo.props.limits.nonCoherentAtomSize;
             hostMemInfo.mappedSize = hostMemInfo.allocationSize;
             hostMemInfo.memoryTypeIndex =
-                pAllocateInfo->memoryTypeIndex;
+                finalAllocInfo.memoryTypeIndex;
             hostMemAlloc->nonCoherentAtomSize = nonCoherentAtomSize;
 
             uint64_t directMappedAddr = 0;
@@ -958,7 +1130,7 @@ public:
                 finishHostMemAllocInit(
                     enc,
                     device,
-                    pAllocateInfo->memoryTypeIndex,
+                    finalAllocInfo.memoryTypeIndex,
                     nonCoherentAtomSize,
                     hostMemInfo.allocationSize,
                     hostMemInfo.mappedSize,
@@ -974,13 +1146,13 @@ public:
 
         subAllocHostMemory(
             hostMemAlloc,
-            pAllocateInfo,
+            &finalAllocInfo,
             &virtualMemInfo.subAlloc);
 
         virtualMemInfo.allocationSize = virtualMemInfo.subAlloc.subAllocSize;
         virtualMemInfo.mappedSize = virtualMemInfo.subAlloc.subMappedSize;
         virtualMemInfo.mappedPtr = virtualMemInfo.subAlloc.mappedPtr;
-        virtualMemInfo.memoryTypeIndex = pAllocateInfo->memoryTypeIndex;
+        virtualMemInfo.memoryTypeIndex = finalAllocInfo.memoryTypeIndex;
         virtualMemInfo.directMapped = true;
 
         D("host visible alloc (direct, suballoc): "
