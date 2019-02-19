@@ -849,14 +849,87 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        // Device local memory: pass through
+        VkMemoryAllocateInfo finalAllocInfo = *pAllocateInfo;
+        VkExportMemoryAllocateInfo exportAllocateInfo;
+        VkMemoryDedicatedAllocateInfo dedicatedAllocInfo;
+        VkImportColorBufferGOOGLE importCbInfo = {
+            VK_STRUCTURE_TYPE_IMPORT_COLOR_BUFFER_GOOGLE, 0, 0,
+        };
+
+        vk_struct_common* currentStructChainEnd =
+            (vk_struct_common*)&finalAllocInfo;
+        currentStructChainEnd->pNext = nullptr;
+
+        VkExportMemoryAllocateInfo* exportAllocateInfoPtr =
+            (VkExportMemoryAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO);
+
+        if (exportAllocateInfoPtr) {
+            exportAllocateInfo = *exportAllocateInfoPtr;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&exportAllocateInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&exportAllocateInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
+        VkImportAndroidHardwareBufferInfoANDROID* importAhbInfoPtr =
+            (VkImportAndroidHardwareBufferInfoANDROID*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID);
+
+        // Converts to import color buffer.
+        if (importAhbInfoPtr) {
+            const AHardwareBuffer* buffer = importAhbInfoPtr->buffer;
+            const native_handle_t *handle =
+                AHardwareBuffer_getNativeHandle(buffer);
+            const cb_handle_t* cb_handle =
+                reinterpret_cast<const cb_handle_t*>(handle);
+            importCbInfo.colorBuffer = cb_handle->hostHandle;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&importCbInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&importCbInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
+        // TODO: Fuchsia image works in a similar way but over vmo id (phys addr)?
+        VkMemoryDedicatedAllocateInfo* dedicatedAllocInfoPtr =
+            (VkMemoryDedicatedAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO);
+
+        bool shouldPassThroughDedicatedAllocInfo =
+            !isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex);
+
+        if (!exportAllocateInfoPtr &&
+            importAhbInfoPtr && // TODO: Fuchsia image
+            dedicatedAllocInfoPtr &&
+            isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex)) {
+            ALOGE("FATAL: It is not yet supported to import-allocate "
+                  "external memory that is both host visible and dedicated.");
+            abort();
+        }
+
+        if (shouldPassThroughDedicatedAllocInfo &&
+            dedicatedAllocInfoPtr) {
+            dedicatedAllocInfo = *dedicatedAllocInfoPtr;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
         if (!isHostVisibleMemoryTypeIndexForGuest(
                 &mHostVisibleMemoryVirtInfo,
                 pAllocateInfo->memoryTypeIndex)) {
 
             input_result =
                 enc->vkAllocateMemory(
-                    device, pAllocateInfo, pAllocator, pMemory);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
@@ -875,7 +948,7 @@ public:
         if (!directMappingSupported) {
             input_result =
                 enc->vkAllocateMemory(
-                    device, pAllocateInfo, pAllocator, pMemory);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
@@ -894,6 +967,8 @@ public:
                 pAllocateInfo->memoryTypeIndex);
             return VK_SUCCESS;
         }
+
+        (void)finalAllocInfo;
 
         // Host visible memory with direct mapping
         AutoLock lock(mLock);
