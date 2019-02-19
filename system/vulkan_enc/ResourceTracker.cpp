@@ -848,7 +848,94 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        // Device local memory: pass through
+        VkMemoryAllocateInfo finalAllocInfo = *pAllocateInfo;
+        VkExportMemoryAllocateInfo exportAllocateInfo;
+        VkImportAndroidHardwareBufferInfoANDROID importAhbInfo;
+        VkMemoryDedicatedAllocateInfo dedicatedAllocInfo;
+
+        vk_struct_common* currentStructChainEnd =
+            (vk_struct_common*)&finalAllocInfo;
+        currentStructChainEnd->pNext = nullptr;
+
+        VkExportMemoryAllocateInfo* exportAllocateInfoPtr =
+            (VkExportMemoryAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO);
+
+        if (exportAllocateInfoPtr) {
+            exportAllocateInfo = *exportAllocateInfoPtr;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&exportAllocateInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&exportAllocateInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
+        VkImportAndroidHardwareBufferInfoANDROID* importAhbInfoPtr =
+            (VkImportAndroidHardwareBufferInfoANDROID*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID);
+
+        if (importAhbInfoPtr) {
+            importAhbInfo = *importAhbInfoPtr;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&importAhbInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&importAhbInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
+        // TODO: Fuchsia image
+
+        VkMemoryDedicatedAllocateInfo* dedicatedAllocInfoPtr =
+            (VkMemoryDedicatedAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO);
+
+        bool shouldPassThroughDedicatedAllocInfo =
+            !isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex);
+
+        if (!exportAllocateInfoPtr &&
+            importAhbInfoPtr && // TODO: Fuchsia image
+            dedicatedAllocInfoPtr &&
+            isHostVisibleMemoryTypeIndexForGuest(
+                &mHostVisibleMemoryVirtInfo,
+                pAllocateInfo->memoryTypeIndex)) {
+            ALOGE("FATAL: It is not yet supported to import-allocate "
+                  "external memory that is both host visible and dedicated.");
+            abort();
+        }
+
+        if (shouldPassThroughDedicatedAllocInfo &&
+            dedicatedAllocInfoPtr) {
+            dedicatedAllocInfo = *dedicatedAllocInfoPtr;
+            currentStructChainEnd->pNext =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            currentStructChainEnd =
+                (vk_struct_common*)(&dedicatedAllocInfo);
+            currentStructChainEnd->pNext = nullptr;
+        }
+
+        // Device local memory: pass through.
+        // If we are importing AHB memory,,
+        // that needs to be translated to
+        // importing the fd or win32 handle on the host.
+
+        // How this would happen is:
+        // replace the AHB field of the import
+        // with actually, the uint32_t
+        // ColorBuffer handle. Weird? Yup
+
+        // Once it arrives on the host,
+        // we would look up the ext memory handle
+        // associated with that AHB, whether it is
+        // a win32 handle or an opaque fd,
+        // and replace the AHB import struct
+        // with a win32 or fd import struct.
+
+        // For now, use the previous pAllocateInfo
+        // (no-op this)
+        (void)finalAllocInfo;
+
         if (!isHostVisibleMemoryTypeIndexForGuest(
                 &mHostVisibleMemoryVirtInfo,
                 pAllocateInfo->memoryTypeIndex)) {
@@ -893,6 +980,8 @@ public:
                 pAllocateInfo->memoryTypeIndex);
             return VK_SUCCESS;
         }
+
+        (void)finalAllocInfo;
 
         // Host visible memory with direct mapping
         AutoLock lock(mLock);
