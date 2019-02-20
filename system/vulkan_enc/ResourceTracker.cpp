@@ -22,6 +22,21 @@
 typedef uint32_t zx_handle_t;
 #define ZX_HANDLE_INVALID         ((zx_handle_t)0)
 void zx_handle_close(zx_handle_t) { }
+void zx_event_create(int, zx_handle_t*) { }
+
+typedef struct VkImportMemoryFuchsiaHandleInfoKHR {
+    VkStructureType                       sType;
+    const void*                           pNext;
+    VkExternalMemoryHandleTypeFlagBits    handleType;
+    uint32_t                              handle;
+} VkImportMemoryFuchsiaHandleInfoKHR;
+
+#define VK_STRUCTURE_TYPE_IMPORT_MEMORY_FUCHSIA_HANDLE_INFO_KHR \
+    ((VkStructureType)1001000000)
+#define VK_EXTERNAL_MEMORY_HANDLE_TYPE_FUCHSIA_VMO_BIT_KHR \
+    ((VkStructureType)0x00000800)
+#define VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_FUCHSIA_FENCE_BIT_KHR \
+    ((VkStructureType)0x00000020)
 
 #include "AndroidHardwareBuffer.h"
 
@@ -29,14 +44,51 @@ void zx_handle_close(zx_handle_t) { }
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
 
-typedef uint32_t AHardwareBuffer;
-void AHardwareBuffer_release(AHardwareBuffer*) { }
-
+#include <cutils/native_handle.h>
 #include <fuchsia/hardware/goldfish/c/fidl.h>
 #include <lib/fzl/fdio.h>
 #include <zircon/process.h>
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/object.h>
+
+struct AHardwareBuffer;
+
+typedef struct VkImportAndroidHardwareBufferInfoANDROID {
+    VkStructureType            sType;
+    const void*                pNext;
+    struct AHardwareBuffer*    buffer;
+} VkImportAndroidHardwareBufferInfoANDROID;
+
+typedef struct VkAndroidHardwareBufferPropertiesANDROID {
+    VkStructureType    sType;
+    void*              pNext;
+    VkDeviceSize       allocationSize;
+    uint32_t           memoryTypeBits;
+} VkAndroidHardwareBufferPropertiesANDROID;
+
+void AHardwareBuffer_release(AHardwareBuffer*) { }
+
+native_handle_t *AHardwareBuffer_getNativeHandle(AHardwareBuffer*) { return NULL; }
+
+VkResult importAndroidHardwareBuffer(
+    const VkImportAndroidHardwareBufferInfoANDROID* info,
+    struct AHardwareBuffer **importOut) {
+  return VK_SUCCESS;
+}
+
+VkResult createAndroidHardwareBuffer(
+    bool hasDedicatedImage,
+    bool hasDedicatedBuffer,
+    const VkExtent3D& imageExtent,
+    uint32_t imageLayers,
+    VkFormat imageFormat,
+    VkImageUsageFlags imageUsage,
+    VkImageCreateFlags imageCreateFlags,
+    VkDeviceSize bufferSize,
+    VkDeviceSize allocationInfoAllocSize,
+    struct AHardwareBuffer **out) {
+  return VK_SUCCESS;
+}
 
 #endif // VK_USE_PLATFORM_FUCHSIA
 
@@ -78,36 +130,6 @@ using android::base::guest::AutoLock;
 using android::base::guest::Lock;
 
 namespace goldfish_vk {
-
-namespace {
-
-template<typename T>
-bool GetImportHandle(const void* pNext, VkStructureType import_type,
-                     uint32_t bit, uint32_t* pHandle) {
-    while (pNext) {
-        auto info = static_cast<const T*>(pNext);
-        if (info->sType == import_type && info->handleType & bit) {
-            *pHandle = info->handle;
-            return true;
-        }
-        pNext = info->pNext;
-    }
-    return false;
-}
-
-template<typename T>
-bool HasExportBit(const void* pNext, VkStructureType export_type, uint32_t bit) {
-    while (pNext) {
-        auto info = static_cast<const T*>(pNext);
-        if (info->sType == export_type && info->handleTypes & bit) {
-            return true;
-        }
-        pNext = info->pNext;
-    }
-    return false;
-}
-
-} // namespace
 
 #define MAKE_HANDLE_MAPPING_FOREACH(type_name, map_impl, map_to_u64_impl, map_from_u64_impl) \
     void mapHandles_##type_name(type_name* handles, size_t count) override { \
@@ -207,6 +229,7 @@ public:
         VkDeviceMemory currentBacking = VK_NULL_HANDLE;
         VkDeviceSize currentBackingOffset = 0;
         VkDeviceSize currentBackingSize = 0;
+        uint32_t cbHandle = 0;
     };
 
     struct VkBuffer_Info {
@@ -216,6 +239,11 @@ public:
         VkDeviceSize currentBackingOffset = 0;
         VkDeviceSize currentBackingSize = 0;
     };
+
+    struct VkSemaphore_Info {
+        zx_handle_t eventHandle = ZX_HANDLE_INVALID;
+    };
+
 
 #define HANDLE_REGISTER_IMPL_IMPL(type) \
     std::unordered_map<type, type##_Info> info_##type; \
@@ -265,7 +293,7 @@ public:
             AHardwareBuffer_release(memInfo.ahw);
         }
 
-        if (memInfo.vmoHandle) {
+        if (memInfo.vmoHandle != ZX_HANDLE_INVALID) {
             zx_handle_close(memInfo.vmoHandle);
         }
 
@@ -290,6 +318,11 @@ public:
         auto it = info_VkImage.find(img);
         if (it == info_VkImage.end()) return;
 
+        auto& imageInfo = it->second;
+        if (imageInfo.cbHandle) {
+            (*mCloseColorBuffer)(imageInfo.cbHandle);
+        }
+
         info_VkImage.erase(img);
     }
 
@@ -300,6 +333,21 @@ public:
         if (it == info_VkBuffer.end()) return;
 
         info_VkBuffer.erase(buf);
+    }
+
+    void unregister_VkSemaphore(VkSemaphore sem) {
+        AutoLock lock(mLock);
+
+        auto it = info_VkSemaphore.find(sem);
+        if (it == info_VkSemaphore.end()) return;
+
+        auto& semInfo = it->second;
+
+        if (semInfo.eventHandle != ZX_HANDLE_INVALID) {
+            zx_handle_close(semInfo.eventHandle);
+        }
+
+        info_VkSemaphore.erase(sem);
     }
 
     // TODO: Upgrade to 1.1
@@ -362,6 +410,16 @@ public:
         info.memoryTypeIndex = memoryTypeIndex;
         info.ahw = ahw;
         info.vmoHandle = vmoHandle;
+    }
+
+    void setImageInfo(VkImage image,
+                      VkDevice device,
+                      const VkImageCreateInfo *pCreateInfo) {
+        AutoLock lock(mLock);
+        auto& info = info_VkImage[image];
+
+        info.device = device;
+        info.createInfo = *pCreateInfo;
     }
 
     bool isMemoryTypeHostVisible(VkDevice device, uint32_t typeIndex) const {
@@ -465,6 +523,12 @@ public:
             ++i;
         }
         return -1;
+    }
+
+    void setColorBufferFunctions(PFN_CreateColorBuffer create,
+                                 PFN_CloseColorBuffer close) {
+        mCreateColorBuffer = create;
+        mCloseColorBuffer = close;
     }
 
     void deviceMemoryTransform_tohost(
@@ -627,11 +691,19 @@ public:
             }
         }
 
-        VkExtensionProperties anbExtProp = {
-            "VK_ANDROID_native_buffer", 7,
+        VkExtensionProperties anbExtProps[] = {
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+            { "VK_ANDROID_native_buffer", 7 },
+#endif
+#ifdef VK_USE_PLATFORM_FUCHSIA
+            { "VK_KHR_external_memory_capabilities", 1},
+            { "VK_KHR_external_semaphore_capabilities", 1},
+#endif
         };
 
-        filteredExts.push_back(anbExtProp);
+        for (auto& anbExtProp: anbExtProps) {
+            filteredExts.push_back(anbExtProp);
+        }
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();
@@ -690,11 +762,21 @@ public:
             }
         }
 
-        VkExtensionProperties anbExtProp = {
-            "VK_ANDROID_native_buffer", 7,
+        VkExtensionProperties anbExtProps[] = {
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+            { "VK_ANDROID_native_buffer", 7 },
+#endif
+#ifdef VK_USE_PLATFORM_FUCHSIA
+            { "VK_KHR_external_memory", 1 },
+            { "VK_KHR_external_memory_fuchsia", 1 },
+            { "VK_KHR_external_semaphore", 1 },
+            { "VK_KHR_external_semaphore_fuchsia", 1 },
+#endif
         };
 
-        filteredExts.push_back(anbExtProp);
+        for (auto& anbExtProp: anbExtProps) {
+            filteredExts.push_back(anbExtProp);
+        }
 
         if (pPropertyCount) {
             *pPropertyCount = filteredExts.size();
@@ -861,6 +943,7 @@ public:
         }
     }
 
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
     VkResult on_vkGetAndroidHardwareBufferPropertiesANDROID(
         VkDevice device,
         const AHardwareBuffer* buffer,
@@ -903,6 +986,116 @@ public:
 
         return queryRes;
     }
+#endif
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    VkResult on_vkGetMemoryFuchsiaHandleKHR(
+        VkDevice device,
+        const VkMemoryGetFuchsiaHandleInfoKHR* pInfo,
+        uint32_t* pHandle) {
+
+        if (!pInfo) return VK_ERROR_INITIALIZATION_FAILED;
+        if (!pInfo->memory) return VK_ERROR_INITIALIZATION_FAILED;
+
+        AutoLock lock(mLock);
+
+        auto deviceIt = info_VkDevice.find(device);
+
+        if (deviceIt == info_VkDevice.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto memoryIt = info_VkDeviceMemory.find(pInfo->memory);
+
+        if (memoryIt == info_VkDeviceMemory.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto& info = memoryIt->second;
+
+        if (info.vmoHandle == ZX_HANDLE_INVALID) {
+            ALOGE("%s: memory cannot be exported: %d", __func__);
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        *pHandle = ZX_HANDLE_INVALID;
+        zx_handle_duplicate(info.vmoHandle, ZX_RIGHT_SAME_RIGHTS, pHandle);
+        return VK_SUCCESS;
+    }
+
+    VkResult on_vkGetMemoryFuchsiaHandlePropertiesKHR(
+        VkDevice device,
+        VkExternalMemoryHandleTypeFlagBitsKHR handleType,
+        uint32_t handle,
+        VkMemoryFuchsiaHandlePropertiesKHR* pProperties) {
+        ALOGW("%s", __FUNCTION__);
+        return VK_ERROR_INITIALIZATION_FAILED;
+    }
+
+    VkResult on_vkImportSemaphoreFuchsiaHandleKHR(
+        VkDevice device,
+        const VkImportSemaphoreFuchsiaHandleInfoKHR* pInfo) {
+
+        if (!pInfo) return VK_ERROR_INITIALIZATION_FAILED;
+        if (!pInfo->semaphore) return VK_ERROR_INITIALIZATION_FAILED;
+
+        AutoLock lock(mLock);
+
+        auto deviceIt = info_VkDevice.find(device);
+
+        if (deviceIt == info_VkDevice.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto semaphoreIt = info_VkSemaphore.find(pInfo->semaphore);
+
+        if (semaphoreIt == info_VkSemaphore.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto& info = semaphoreIt->second;
+
+        if (info.eventHandle != ZX_HANDLE_INVALID) {
+            zx_handle_close(info.eventHandle);
+        }
+        info.eventHandle = pInfo->handle;
+
+        return VK_SUCCESS;
+    }
+
+    VkResult on_vkGetSemaphoreFuchsiaHandleKHR(
+        VkDevice device,
+        const VkSemaphoreGetFuchsiaHandleInfoKHR* pInfo,
+        uint32_t* pHandle) {
+
+        if (!pInfo) return VK_ERROR_INITIALIZATION_FAILED;
+        if (!pInfo->semaphore) return VK_ERROR_INITIALIZATION_FAILED;
+
+        AutoLock lock(mLock);
+
+        auto deviceIt = info_VkDevice.find(device);
+
+        if (deviceIt == info_VkDevice.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto semaphoreIt = info_VkSemaphore.find(pInfo->semaphore);
+
+        if (semaphoreIt == info_VkSemaphore.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto& info = semaphoreIt->second;
+
+        if (info.eventHandle == ZX_HANDLE_INVALID) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        *pHandle = ZX_HANDLE_INVALID;
+        zx_handle_duplicate(info.eventHandle, ZX_RIGHT_SAME_RIGHTS, pHandle);
+        return VK_SUCCESS;
+    }
+#endif
 
     VkResult on_vkAllocateMemory(
         void* context,
@@ -938,8 +1131,9 @@ public:
             (VkImportAndroidHardwareBufferInfoANDROID*)vk_find_struct((vk_struct_common*)pAllocateInfo,
                 VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID);
 
-        // TODO: Fuchsia image works in a similar way but over vmo id (phys addr)?
-        VkImportPhysicalAddressGOOGLE* importPhysAddrInfoPtr = nullptr;
+        VkImportMemoryFuchsiaHandleInfoKHR* importPhysAddrInfoPtr =
+            (VkImportMemoryFuchsiaHandleInfoKHR*)vk_find_struct((vk_struct_common*)pAllocateInfo,
+                VK_STRUCTURE_TYPE_IMPORT_MEMORY_FUCHSIA_HANDLE_INFO_KHR);
 
         VkMemoryDedicatedAllocateInfo* dedicatedAllocInfoPtr =
             (VkMemoryDedicatedAllocateInfo*)vk_find_struct((vk_struct_common*)pAllocateInfo,
@@ -951,7 +1145,7 @@ public:
                 pAllocateInfo->memoryTypeIndex);
 
         if (!exportAllocateInfoPtr &&
-            importAhbInfoPtr && // TODO: Fuchsia image
+            (importAhbInfoPtr || importPhysAddrInfoPtr) &&
             dedicatedAllocInfoPtr &&
             isHostVisibleMemoryTypeIndexForGuest(
                 &mHostVisibleMemoryVirtInfo,
@@ -995,12 +1189,12 @@ public:
             exportAhb =
                 exportAllocateInfoPtr->handleTypes &
                 VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID;
+            exportPhysAddr =
+                exportAllocateInfoPtr->handleTypes &
+                VK_EXTERNAL_MEMORY_HANDLE_TYPE_FUCHSIA_VMO_BIT_KHR;
         } else if (importAhbInfoPtr) {
             importAhb = true;
-        }
-
-        if (importPhysAddrInfoPtr) {
-            importPhysAddrInfo = *importPhysAddrInfoPtr;
+        } else if (importPhysAddrInfoPtr) {
             importPhysAddr = true;
         }
 
@@ -1081,6 +1275,21 @@ public:
                 vk_append_struct(structChain, (vk_struct_common*)(&importCbInfo));
         }
 
+        if (importPhysAddr) {
+            vmo_handle = importPhysAddrInfoPtr->handle;
+            uint64_t cb = 0;
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+            zx_object_get_cookie(vmo_handle, vmo_handle, &cb);
+#endif
+
+            if (cb) {
+                importCbInfo.colorBuffer = cb;
+                structChain =
+                    vk_append_struct(structChain, (vk_struct_common*)(&importCbInfo));
+            }
+        }
+
         // TODO if (exportPhysAddr) { }
 
         if (!isHostVisibleMemoryTypeIndexForGuest(
@@ -1111,6 +1320,13 @@ public:
         if (ahw) {
             ALOGE("%s: Host visible export/import allocation "
                   "of Android hardware buffers is not supported.",
+                  __func__);
+            abort();
+        }
+
+        if (vmo_handle != ZX_HANDLE_INVALID) {
+            ALOGE("%s: Host visible export/import allocation "
+                  "of VMO is not supported yet.",
                   __func__);
             abort();
         }
@@ -1317,6 +1533,37 @@ public:
         VkImage *pImage) {
         VkEncoder* enc = (VkEncoder*)context;
 
+        uint32_t cbHandle = 0;
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        VkNativeBufferANDROID native_info = {
+            .sType = VK_STRUCTURE_TYPE_NATIVE_BUFFER_ANDROID,
+            .pNext = NULL,
+        };
+        cb_handle_t native_handle(
+            0, 0, 0, 0, 0, 0, 0, 0, 0, FRAMEWORK_FORMAT_GL_COMPATIBLE);
+        VkImageCreateInfo localCreateInfo = *pCreateInfo;
+        pCreateInfo = &localCreateInfo;
+
+        if (pCreateInfo->usage &
+            (VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
+             VK_IMAGE_USAGE_SCANOUT_BIT_GOOGLE)) {
+            if (localCreateInfo.pNext) {
+                abort();
+            }
+            // Create color buffer.
+            cbHandle = (*mCreateColorBuffer)(localCreateInfo.extent.width,
+                                             localCreateInfo.extent.height,
+                                             0x1908 /*GL_RGBA*/);
+            native_handle.hostHandle = cbHandle;
+            native_info.handle = (uint32_t*)&native_handle;
+            native_info.stride = 0;
+            native_info.format = 1; // RGBA
+            native_info.usage = GRALLOC_USAGE_HW_FB;
+            localCreateInfo.pNext = &native_info;
+        }
+#endif
+
         VkResult res = enc->vkCreateImage(device, pCreateInfo, pAllocator, pImage);
 
         if (res != VK_SUCCESS) return res;
@@ -1328,8 +1575,10 @@ public:
 
         auto& info = it->second;
 
+        info.device = device;
         info.createInfo = *pCreateInfo;
         info.createInfo.pNext = nullptr;
+        info.cbHandle = cbHandle;
 
         return res;
     }
@@ -1366,22 +1615,57 @@ public:
     }
 
     VkResult on_vkBindImageMemory(
-        void* context, VkResult,
+        void* context, VkResult input_result,
         VkDevice device, VkImage image, VkDeviceMemory memory,
         VkDeviceSize memoryOffset) {
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        auto imageIt = info_VkImage.find(image);
+        if (imageIt == info_VkImage.end()) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+        auto& imageInfo = imageIt->second;
+
+        if (imageInfo.cbHandle) {
+            auto memoryIt = info_VkDeviceMemory.find(memory);
+            if (memoryIt == info_VkDeviceMemory.end()) {
+                return VK_ERROR_INITIALIZATION_FAILED;
+            }
+            auto& memoryInfo = memoryIt->second;
+
+            zx_status_t status;
+            if (memoryInfo.vmoHandle == ZX_HANDLE_INVALID) {
+                status = zx_vmo_create(memoryInfo.allocationSize, 0,
+                                       &memoryInfo.vmoHandle);
+                if (status != ZX_OK) {
+                    ALOGE("%s: failed to alloc vmo", __func__);
+                    abort();
+                }
+            }
+            status = zx_object_set_cookie(memoryInfo.vmoHandle,
+                                          memoryInfo.vmoHandle,
+                                          imageInfo.cbHandle);
+            if (status != ZX_OK) {
+                ALOGE("%s: failed to set color buffer cookie", __func__);
+                abort();
+            }
+            // Color buffer backed images are already bound.
+            return VK_SUCCESS;
+        }
+#endif
+
         VkEncoder* enc = (VkEncoder*)context;
         return enc->vkBindImageMemory(device, image, memory, memoryOffset);
     }
 
     VkResult on_vkBindImageMemory2(
-        void* context, VkResult,
+        void* context, VkResult input_result,
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
         return enc->vkBindImageMemory2(device, bindingCount, pBindInfos);
     }
 
     VkResult on_vkBindImageMemory2KHR(
-        void* context, VkResult,
+        void* context, VkResult input_result,
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
         return enc->vkBindImageMemory2KHR(device, bindingCount, pBindInfos);
@@ -1464,13 +1748,45 @@ public:
     }
 
     VkResult on_vkCreateSemaphore(
-        void* context, VkResult,
+        void* context, VkResult input_result,
         VkDevice device, const VkSemaphoreCreateInfo* pCreateInfo,
         const VkAllocationCallbacks* pAllocator,
         VkSemaphore* pSemaphore) {
+
         VkEncoder* enc = (VkEncoder*)context;
-        return enc->vkCreateSemaphore(
+
+        input_result = enc->vkCreateSemaphore(
             device, pCreateInfo, pAllocator, pSemaphore);
+
+        if (input_result != VK_SUCCESS) return input_result;
+
+        bool exportFence = false;
+        zx_handle_t event_handle = ZX_HANDLE_INVALID;
+
+        VkExportSemaphoreCreateInfoKHR* exportSemaphoreInfoPtr =
+            (VkExportSemaphoreCreateInfoKHR*)vk_find_struct((vk_struct_common*)pCreateInfo,
+                VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO_KHR);
+
+        if (exportSemaphoreInfoPtr) {
+            exportFence =
+                exportSemaphoreInfoPtr->handleTypes &
+                VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_FUCHSIA_FENCE_BIT_KHR;
+        }
+
+        if (exportFence) {
+            zx_event_create(0, &event_handle);
+        }
+
+        AutoLock lock(mLock);
+
+        auto it = info_VkSemaphore.find(*pSemaphore);
+        if (it == info_VkSemaphore.end()) return VK_ERROR_INITIALIZATION_FAILED;
+
+        auto& info = it->second;
+
+        info.eventHandle = event_handle;
+
+        return VK_SUCCESS;
     }
 
     void on_vkDestroySemaphore(
@@ -1517,7 +1833,53 @@ public:
         }
     }
 
-    void unwrap_vkQueueSubmit(uint32_t, const VkSubmitInfo*, VkSubmitInfo*) {
+    void unwrap_vkQueueSubmit(
+        uint32_t submitCount,
+        const VkSubmitInfo* pSubmits,
+        VkSubmitInfo* local_pSubmits) {
+
+        (void)submitCount;
+        (void)pSubmits;
+        (void)local_pSubmits;
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        AutoLock lock(mLock);
+
+        for (uint32_t i = 0; i < submitCount; ++i) {
+            uint32_t waitCount = 0;
+            auto pWaitSemaphores = const_cast<VkSemaphore*>(
+                local_pSubmits[i].pWaitSemaphores);
+            memset(pWaitSemaphores, 0, sizeof(*pWaitSemaphores) *
+                   pSubmits[i].waitSemaphoreCount);
+            for (uint32_t j = 0; j < pSubmits[i].waitSemaphoreCount; ++j) {
+                auto it = info_VkSemaphore.find(pSubmits[i].pWaitSemaphores[j]);
+                if (it != info_VkSemaphore.end()) {
+                    auto& semInfo = it->second;
+                    if (semInfo.eventHandle) {
+                        // Wait here instead of passing semaphore to host.
+                        zx_object_wait_one(semInfo.eventHandle,
+                                           ZX_EVENT_SIGNALED,
+                                           ZX_TIME_INFINITE,
+                                           nullptr);
+                        continue;
+                    }
+                }
+                pWaitSemaphores[waitCount++] = pSubmits[i].pWaitSemaphores[j];
+            }
+            local_pSubmits[i].waitSemaphoreCount = waitCount;
+
+            for (uint32_t j = 0; j < pSubmits[i].signalSemaphoreCount; ++j) {
+                auto it = info_VkSemaphore.find(pSubmits[i].pSignalSemaphores[j]);
+                if (it != info_VkSemaphore.end()) {
+                    auto& semInfo = it->second;
+                    if (semInfo.eventHandle) {
+                        // TODO: Pass fence and connect it to this event.
+                        zx_object_signal(semInfo.eventHandle, 0, ZX_EVENT_SIGNALED);
+                    }
+                }
+            }
+        }
+#endif
     }
 
     // Action of vkMapMemoryIntoAddressSpaceGOOGLE:
@@ -1649,6 +2011,8 @@ private:
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
     std::unique_ptr<EmulatorFeatureInfo> mFeatureInfo;
     std::unique_ptr<GoldfishAddressSpaceBlockProvider> mGoldfishAddressSpaceBlockProvider;
+    PFN_CreateColorBuffer mCreateColorBuffer;
+    PFN_CloseColorBuffer mCloseColorBuffer;
 
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
     std::vector<VkExtensionProperties> mHostDeviceExtensions;
@@ -1733,6 +2097,11 @@ bool ResourceTracker::hasInstanceExtension(VkInstance instance, const std::strin
 }
 bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &name) const {
     return mImpl->hasDeviceExtension(device, name);
+}
+
+void ResourceTracker::setColorBufferFunctions(
+    PFN_CreateColorBuffer create, PFN_CloseColorBuffer close) {
+    mImpl->setColorBufferFunctions(create, close);
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceVersion(
@@ -2010,9 +2379,33 @@ void ResourceTracker::unwrap_vkAcquireImageANDROID_nativeFenceFd(int fd, int* fd
 }
 
 void ResourceTracker::unwrap_vkQueueSubmit(
-    uint32_t submitCount, const VkSubmitInfo* pSubmits, VkSubmitInfo* local_pSubmits) {
+    uint32_t submitCount,
+    const VkSubmitInfo* pSubmits,
+    VkSubmitInfo* local_pSubmits) {
     mImpl->unwrap_vkQueueSubmit(submitCount, pSubmits, local_pSubmits);
 }
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+VkResult ResourceTracker::on_vkGetMemoryFuchsiaHandleKHR(
+    VkDevice device,
+    const VkMemoryGetFuchsiaHandleInfoKHR* pInfo,
+    uint32_t* pHandle) {
+    return mImpl->on_vkGetMemoryFuchsiaHandleKHR(device, pInfo, pHandle);
+}
+
+VkResult ResourceTracker::on_vkGetSemaphoreFuchsiaHandleKHR(
+    VkDevice device,
+    const VkSemaphoreGetFuchsiaHandleInfoKHR* pInfo,
+    uint32_t* pHandle) {
+    return mImpl->on_vkGetSemaphoreFuchsiaHandleKHR(device, pInfo, pHandle);
+}
+
+VkResult ResourceTracker::on_vkImportSemaphoreFuchsiaHandleKHR(
+    VkDevice device,
+    const VkImportSemaphoreFuchsiaHandleInfoKHR* pInfo) {
+    return mImpl->on_vkImportSemaphoreFuchsiaHandleKHR(device, pInfo);
+}
+#endif
 
 VkResult ResourceTracker::on_vkMapMemoryIntoAddressSpaceGOOGLE_pre(
     void* context,
