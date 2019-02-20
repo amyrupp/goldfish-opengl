@@ -103,6 +103,39 @@ EnumeratePhysicalDeviceGroups(VkInstance /*instance*/,
     return VK_SUCCESS;
 }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+VkResult
+GetMemoryFuchsiaHandleKHR(VkDevice /*device*/,
+                          const VkMemoryGetFuchsiaHandleInfoKHR* /*pInfo*/,
+                          uint32_t* pHandle) {
+    *pHandle = 0;
+    return VK_SUCCESS;
+}
+
+VkResult
+GetSemaphoreFuchsiaHandleKHR(VkDevice /*device*/,
+                             const VkSemaphoreGetFuchsiaHandleInfoKHR* /*pInfo*/,
+                             uint32_t* pHandle) {
+    *pHandle = 0;
+    return VK_SUCCESS;
+}
+
+VkResult
+ImportSemaphoreFuchsiaHandleKHR(VkDevice /*device*/,
+                                const VkImportSemaphoreFuchsiaHandleInfoKHR* /*pInfo*/) {
+    return VK_SUCCESS;
+}
+
+VkResult
+QueueSignalReleaseImageFuchsiaKHR(VkQueue /*queue*/,
+                                  uint32_t /*waitSemaphoreCount*/,
+                                  const VkSemaphore* /*pWaitSemaphores*/,
+                                  VkImage /*image*/,
+                                  uint32_t* /*pHandle*/) {
+    return VK_SUCCESS;
+}
+#endif
+
 PFN_vkVoidFunction GetInstanceProcAddr(VkInstance instance,
                                        const char* name) {
     AEMU_SCOPED_TRACE("vkstubhal::GetInstanceProcAddr");
@@ -120,6 +153,16 @@ PFN_vkVoidFunction GetInstanceProcAddr(VkInstance instance,
             EnumeratePhysicalDeviceGroups);
     if (strcmp(name, "vkGetInstanceProcAddr") == 0)
         return reinterpret_cast<PFN_vkVoidFunction>(GetInstanceProcAddr);
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    if (strcmp(name, "vkGetMemoryFuchsiaHandleKHR") == 0)
+        return reinterpret_cast<PFN_vkVoidFunction>(GetMemoryFuchsiaHandleKHR);
+    if (strcmp(name, "vkGetSemaphoreFuchsiaHandleKHR") == 0)
+        return reinterpret_cast<PFN_vkVoidFunction>(GetSemaphoreFuchsiaHandleKHR);
+    if (strcmp(name, "vkImportSemaphoreFuchsiaHandleKHR") == 0)
+        return reinterpret_cast<PFN_vkVoidFunction>(ImportSemaphoreFuchsiaHandleKHR);
+    if (strcmp(name, "vkQueueSignalReleaseImageFuchsiaKHR") == 0)
+        return reinterpret_cast<PFN_vkVoidFunction>(QueueSignalReleaseImageFuchsiaKHR);
+#endif
     // Per the spec, return NULL if instance is NULL.
     if (!instance)
         return nullptr;
@@ -218,6 +261,79 @@ VkResult CreateInstance(const VkInstanceCreateInfo* create_info,
     return res;
 }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+VKAPI_ATTR
+VkResult GetMemoryFuchsiaHandleKHR(
+    VkDevice device,
+    const VkMemoryGetFuchsiaHandleInfoKHR* pInfo,
+    uint32_t* pHandle) {
+    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+
+    if (!hostSupportsVulkan) {
+        return vkstubhal::GetMemoryFuchsiaHandleKHR(device, pInfo, pHandle);
+    }
+
+    VkResult res = goldfish_vk::ResourceTracker::get()->
+        on_vkGetMemoryFuchsiaHandleKHR(device, pInfo, pHandle);
+
+    return res;
+}
+
+VKAPI_ATTR
+VkResult GetSemaphoreFuchsiaHandleKHR(
+    VkDevice device,
+    const VkSemaphoreGetFuchsiaHandleInfoKHR* pInfo,
+    uint32_t* pHandle) {
+    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+
+    if (!hostSupportsVulkan) {
+        return vkstubhal::GetSemaphoreFuchsiaHandleKHR(device, pInfo, pHandle);
+    }
+
+    VkResult res = goldfish_vk::ResourceTracker::get()->
+        on_vkGetSemaphoreFuchsiaHandleKHR(device, pInfo, pHandle);
+
+    return res;
+}
+
+VKAPI_ATTR
+VkResult ImportSemaphoreFuchsiaHandleKHR(
+    VkDevice device,
+    const VkImportSemaphoreFuchsiaHandleInfoKHR* pInfo) {
+    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+
+    if (!hostSupportsVulkan) {
+        return vkstubhal::ImportSemaphoreFuchsiaHandleKHR(device, pInfo);
+    }
+
+    VkResult res = goldfish_vk::ResourceTracker::get()->
+        on_vkImportSemaphoreFuchsiaHandleKHR(device, pInfo);
+
+    return res;
+}
+
+VKAPI_ATTR
+VkResult QueueSignalReleaseImageFuchsiaKHR(
+    VkQueue queue,
+    uint32_t waitSemaphoreCount,
+    const VkSemaphore* pWaitSemaphores,
+    VkImage image,
+    uint32_t* pHandle) {
+    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+
+    if (!hostSupportsVulkan) {
+        return vkstubhal::QueueSignalReleaseImageFuchsiaKHR(
+            queue, waitSemaphoreCount, pWaitSemaphores, image, pHandle);
+    }
+
+    VkResult res = goldfish_vk::ResourceTracker::get()->
+        on_vkQueueSignalReleaseImageFuchsiaKHR(
+            vkEnc, queue, waitSemaphoreCount, pWaitSemaphores, image, pHandle);
+
+    return res;
+}
+#endif
+
 static PFN_vkVoidFunction GetDeviceProcAddr(VkDevice device, const char* name) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetDeviceProcAddr");
 
@@ -227,6 +343,20 @@ static PFN_vkVoidFunction GetDeviceProcAddr(VkDevice device, const char* name) {
         return nullptr;
     }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    if (!strcmp(name, "vkGetMemoryFuchsiaHandleKHR")) {
+        return (PFN_vkVoidFunction)GetMemoryFuchsiaHandleKHR;
+    }
+    if (!strcmp(name, "vkGetSemaphoreFuchsiaHandleKHR")) {
+        return (PFN_vkVoidFunction)GetSemaphoreFuchsiaHandleKHR;
+    }
+    if (!strcmp(name, "vkImportSemaphoreFuchsiaHandleKHR")) {
+        return (PFN_vkVoidFunction)ImportSemaphoreFuchsiaHandleKHR;
+    }
+    if (!strcmp(name, "vkQueueSignalReleaseImageFuchsiaKHR")) {
+        return (PFN_vkVoidFunction)QueueSignalReleaseImageFuchsiaKHR;
+    }
+#endif
     if (!strcmp(name, "vkGetDeviceProcAddr")) {
         return (PFN_vkVoidFunction)(GetDeviceProcAddr);
     }
