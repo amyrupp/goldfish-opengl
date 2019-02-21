@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "168d355a_f76447ea",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-21T18:27:11Z",
+      "side": 1,
+      "message": "nit: remove |input_result| or (void)input_result;",
+      "revId": "35cd5bd3df0fd21b1880dec9c243461a45d4a4db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7625eeeb_29a4b3c5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-21T18:27:11Z",
+      "side": 1,
+      "message": "nit: there are stricter compile warnings on the system image build, recommend removing unused terms, either with\n\n(void)submitCount\n\nor\n\n void unwrap_vkQueueSubmit(\n        uint32_t,",
+      "revId": "35cd5bd3df0fd21b1880dec9c243461a45d4a4db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
