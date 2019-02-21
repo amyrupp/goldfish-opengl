@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb768e09_0dabeeb6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-21T23:49:23Z",
+      "side": 1,
+      "message": "Ah, sorry, missed this:\n\nld.lld: error: undefined symbol: goldfish_vk::ResourceTracker::unwrap_vkQueueSubmit(unsigned int, VkSubmitInfo const*, VkSubmitInfo*)",
+      "revId": "ecb46449811d0a0e740970e13c11585448836501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bd9eb0_dc5c1159",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-21T23:49:23Z",
+      "side": 1,
+      "message": "example",
+      "revId": "ecb46449811d0a0e740970e13c11585448836501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
