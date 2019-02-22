@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e7bf61b_cfc95193",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-02-22T02:10:28Z",
+      "side": 1,
+      "message": "Ah, failed to bring this over from the fuchsia CL. Thanks!",
+      "parentUuid": "bb768e09_0dabeeb6",
+      "revId": "ecb46449811d0a0e740970e13c11585448836501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27bd9eb0_dc5c1159",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "ecb46449811d0a0e740970e13c11585448836501",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e757b47_c690e3dd",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-02-22T02:10:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27bd9eb0_dc5c1159",
+      "revId": "ecb46449811d0a0e740970e13c11585448836501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
