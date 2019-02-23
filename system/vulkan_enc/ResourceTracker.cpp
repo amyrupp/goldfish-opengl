@@ -484,9 +484,11 @@ public:
         if (!hostVirt.virtualizationSupported) return;
 
         if (memory) {
+            fprintf(stderr, "%s: found mem\n", __func__);
             AutoLock lock (mLock);
 
             for (uint32_t i = 0; i < memoryCount; ++i) {
+            fprintf(stderr, "%s: do mem\n", __func__);
                 VkDeviceMemory mem = memory[i];
 
                 auto it = info_VkDeviceMemory.find(mem);
@@ -499,7 +501,11 @@ public:
                 memory[i] = info.subAlloc.baseMemory;
 
                 if (offset) {
+            fprintf(stderr, "%s: did mem. off before: 0x%llx\n", __func__,
+                    (unsigned long long)offset[i]);
                     offset[i] = info.subAlloc.baseOffset + offset[i];
+            fprintf(stderr, "%s: did off. base 0x%llx\n", __func__,
+                    (unsigned long long)info.subAlloc.baseOffset);
                 }
 
                 if (size) {
