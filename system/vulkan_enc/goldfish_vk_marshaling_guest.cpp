@@ -69,7 +69,6 @@ void unmarshal_VkApplicationInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -116,16 +115,19 @@ void unmarshal_VkInstanceCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkInstanceCreateFlags*)&forUnmarshaling->flags, sizeof(VkInstanceCreateFlags));
     // WARNING PTR CHECK
-    forUnmarshaling->pApplicationInfo = (const VkApplicationInfo*)(uintptr_t)vkStream->getBe64();
+    const VkApplicationInfo* check_pApplicationInfo;
+    check_pApplicationInfo = (const VkApplicationInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pApplicationInfo)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pApplicationInfo, sizeof(const VkApplicationInfo));
+        if (!(check_pApplicationInfo))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pApplicationInfo inconsistent between guest and host\n");
+        }
         unmarshal_VkApplicationInfo(vkStream, (VkApplicationInfo*)(forUnmarshaling->pApplicationInfo));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->enabledLayerCount, sizeof(uint32_t));
@@ -162,10 +164,14 @@ void unmarshal_VkAllocationCallbacks(
     VkAllocationCallbacks* forUnmarshaling)
 {
     // WARNING PTR CHECK
-    forUnmarshaling->pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_pUserData;
+    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pUserData)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pUserData, sizeof(uint8_t));
+        if (!(check_pUserData))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pUserData, sizeof(uint8_t));
     }
     forUnmarshaling->pfnAllocation = (PFN_vkAllocationFunction)vkStream->getBe64();
@@ -744,14 +750,12 @@ void unmarshal_VkDeviceQueueCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDeviceQueueCreateFlags*)&forUnmarshaling->flags, sizeof(VkDeviceQueueCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndex, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->queueCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pQueuePriorities, forUnmarshaling->queueCount * sizeof(const float));
     vkStream->read((float*)forUnmarshaling->pQueuePriorities, forUnmarshaling->queueCount * sizeof(const float));
 }
 
@@ -796,13 +800,11 @@ void unmarshal_VkDeviceCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDeviceCreateFlags*)&forUnmarshaling->flags, sizeof(VkDeviceCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->queueCreateInfoCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pQueueCreateInfos, forUnmarshaling->queueCreateInfoCount * sizeof(const VkDeviceQueueCreateInfo));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->queueCreateInfoCount; ++i)
     {
         unmarshal_VkDeviceQueueCreateInfo(vkStream, (VkDeviceQueueCreateInfo*)(forUnmarshaling->pQueueCreateInfos + i));
@@ -812,10 +814,14 @@ void unmarshal_VkDeviceCreateInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->enabledExtensionCount, sizeof(uint32_t));
     vkStream->loadStringArrayInPlace((char***)&forUnmarshaling->ppEnabledExtensionNames);
     // WARNING PTR CHECK
-    forUnmarshaling->pEnabledFeatures = (const VkPhysicalDeviceFeatures*)(uintptr_t)vkStream->getBe64();
+    const VkPhysicalDeviceFeatures* check_pEnabledFeatures;
+    check_pEnabledFeatures = (const VkPhysicalDeviceFeatures*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pEnabledFeatures)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pEnabledFeatures, sizeof(const VkPhysicalDeviceFeatures));
+        if (!(check_pEnabledFeatures))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pEnabledFeatures inconsistent between guest and host\n");
+        }
         unmarshal_VkPhysicalDeviceFeatures(vkStream, (VkPhysicalDeviceFeatures*)(forUnmarshaling->pEnabledFeatures));
     }
 }
@@ -905,12 +911,10 @@ void unmarshal_VkSubmitInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount * sizeof(const VkSemaphore));
     if (forUnmarshaling->waitSemaphoreCount)
     {
         uint64_t* cgen_var_21;
@@ -918,10 +922,8 @@ void unmarshal_VkSubmitInfo(
         vkStream->read((uint64_t*)cgen_var_21, forUnmarshaling->waitSemaphoreCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_21, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pWaitDstStageMask, forUnmarshaling->waitSemaphoreCount * sizeof(const VkPipelineStageFlags));
     vkStream->read((VkPipelineStageFlags*)forUnmarshaling->pWaitDstStageMask, forUnmarshaling->waitSemaphoreCount * sizeof(const VkPipelineStageFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->commandBufferCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pCommandBuffers, forUnmarshaling->commandBufferCount * sizeof(const VkCommandBuffer));
     if (forUnmarshaling->commandBufferCount)
     {
         uint64_t* cgen_var_22;
@@ -930,7 +932,6 @@ void unmarshal_VkSubmitInfo(
         vkStream->handleMapping()->mapHandles_u64_VkCommandBuffer(cgen_var_22, (VkCommandBuffer*)forUnmarshaling->pCommandBuffers, forUnmarshaling->commandBufferCount);
     }
     vkStream->read((uint32_t*)&forUnmarshaling->signalSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSignalSemaphores, forUnmarshaling->signalSemaphoreCount * sizeof(const VkSemaphore));
     if (forUnmarshaling->signalSemaphoreCount)
     {
         uint64_t* cgen_var_23;
@@ -966,7 +967,6 @@ void unmarshal_VkMemoryAllocateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1003,7 +1003,6 @@ void unmarshal_VkMappedMemoryRange(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1120,7 +1119,6 @@ void unmarshal_VkSparseBufferMemoryBindInfo(
     vkStream->read((uint64_t*)&cgen_var_29, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_29, (VkBuffer*)&forUnmarshaling->buffer, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->bindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBinds, forUnmarshaling->bindCount * sizeof(const VkSparseMemoryBind));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
     {
         unmarshal_VkSparseMemoryBind(vkStream, (VkSparseMemoryBind*)(forUnmarshaling->pBinds + i));
@@ -1149,7 +1147,6 @@ void unmarshal_VkSparseImageOpaqueMemoryBindInfo(
     vkStream->read((uint64_t*)&cgen_var_31, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_31, (VkImage*)&forUnmarshaling->image, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->bindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBinds, forUnmarshaling->bindCount * sizeof(const VkSparseMemoryBind));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
     {
         unmarshal_VkSparseMemoryBind(vkStream, (VkSparseMemoryBind*)(forUnmarshaling->pBinds + i));
@@ -1242,7 +1239,6 @@ void unmarshal_VkSparseImageMemoryBindInfo(
     vkStream->read((uint64_t*)&cgen_var_35, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_35, (VkImage*)&forUnmarshaling->image, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->bindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBinds, forUnmarshaling->bindCount * sizeof(const VkSparseImageMemoryBind));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
     {
         unmarshal_VkSparseImageMemoryBind(vkStream, (VkSparseImageMemoryBind*)(forUnmarshaling->pBinds + i));
@@ -1304,12 +1300,10 @@ void unmarshal_VkBindSparseInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount * sizeof(const VkSemaphore));
     if (forUnmarshaling->waitSemaphoreCount)
     {
         uint64_t* cgen_var_38;
@@ -1318,25 +1312,21 @@ void unmarshal_VkBindSparseInfo(
         vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_38, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
     }
     vkStream->read((uint32_t*)&forUnmarshaling->bufferBindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBufferBinds, forUnmarshaling->bufferBindCount * sizeof(const VkSparseBufferMemoryBindInfo));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bufferBindCount; ++i)
     {
         unmarshal_VkSparseBufferMemoryBindInfo(vkStream, (VkSparseBufferMemoryBindInfo*)(forUnmarshaling->pBufferBinds + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->imageOpaqueBindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pImageOpaqueBinds, forUnmarshaling->imageOpaqueBindCount * sizeof(const VkSparseImageOpaqueMemoryBindInfo));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->imageOpaqueBindCount; ++i)
     {
         unmarshal_VkSparseImageOpaqueMemoryBindInfo(vkStream, (VkSparseImageOpaqueMemoryBindInfo*)(forUnmarshaling->pImageOpaqueBinds + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->imageBindCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pImageBinds, forUnmarshaling->imageBindCount * sizeof(const VkSparseImageMemoryBindInfo));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->imageBindCount; ++i)
     {
         unmarshal_VkSparseImageMemoryBindInfo(vkStream, (VkSparseImageMemoryBindInfo*)(forUnmarshaling->pImageBinds + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->signalSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSignalSemaphores, forUnmarshaling->signalSemaphoreCount * sizeof(const VkSemaphore));
     if (forUnmarshaling->signalSemaphoreCount)
     {
         uint64_t* cgen_var_39;
@@ -1371,7 +1361,6 @@ void unmarshal_VkFenceCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1403,7 +1392,6 @@ void unmarshal_VkSemaphoreCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1435,7 +1423,6 @@ void unmarshal_VkEventCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1470,7 +1457,6 @@ void unmarshal_VkQueryPoolCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1516,7 +1502,6 @@ void unmarshal_VkBufferCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1526,10 +1511,14 @@ void unmarshal_VkBufferCreateInfo(
     vkStream->read((VkSharingMode*)&forUnmarshaling->sharingMode, sizeof(VkSharingMode));
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    const uint32_t* check_pQueueFamilyIndices;
+    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pQueueFamilyIndices)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
+        if (!(check_pQueueFamilyIndices))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
+        }
         vkStream->read((uint32_t*)forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
     }
 }
@@ -1565,7 +1554,6 @@ void unmarshal_VkBufferViewCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1621,7 +1609,6 @@ void unmarshal_VkImageCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1637,10 +1624,14 @@ void unmarshal_VkImageCreateInfo(
     vkStream->read((VkSharingMode*)&forUnmarshaling->sharingMode, sizeof(VkSharingMode));
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    const uint32_t* check_pQueueFamilyIndices;
+    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pQueueFamilyIndices)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
+        if (!(check_pQueueFamilyIndices))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
+        }
         vkStream->read((uint32_t*)forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
     }
     vkStream->read((VkImageLayout*)&forUnmarshaling->initialLayout, sizeof(VkImageLayout));
@@ -1742,7 +1733,6 @@ void unmarshal_VkImageViewCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1784,13 +1774,11 @@ void unmarshal_VkShaderModuleCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkShaderModuleCreateFlags*)&forUnmarshaling->flags, sizeof(VkShaderModuleCreateFlags));
     forUnmarshaling->codeSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pCode, (forUnmarshaling->codeSize / 4) * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pCode, (forUnmarshaling->codeSize / 4) * sizeof(const uint32_t));
 }
 
@@ -1822,13 +1810,11 @@ void unmarshal_VkPipelineCacheCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineCacheCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineCacheCreateFlags));
     forUnmarshaling->initialDataSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
     vkStream->read((void*)forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -1870,13 +1856,11 @@ void unmarshal_VkSpecializationInfo(
     VkSpecializationInfo* forUnmarshaling)
 {
     vkStream->read((uint32_t*)&forUnmarshaling->mapEntryCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pMapEntries, forUnmarshaling->mapEntryCount * sizeof(const VkSpecializationMapEntry));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->mapEntryCount; ++i)
     {
         unmarshal_VkSpecializationMapEntry(vkStream, (VkSpecializationMapEntry*)(forUnmarshaling->pMapEntries + i));
     }
     forUnmarshaling->dataSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pData, forUnmarshaling->dataSize * sizeof(const uint8_t));
     vkStream->read((void*)forUnmarshaling->pData, forUnmarshaling->dataSize * sizeof(const uint8_t));
 }
 
@@ -1917,7 +1901,6 @@ void unmarshal_VkPipelineShaderStageCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -1928,10 +1911,14 @@ void unmarshal_VkPipelineShaderStageCreateInfo(
     vkStream->handleMapping()->mapHandles_u64_VkShaderModule(&cgen_var_58, (VkShaderModule*)&forUnmarshaling->module, 1);
     vkStream->loadStringInPlace((char**)&forUnmarshaling->pName);
     // WARNING PTR CHECK
-    forUnmarshaling->pSpecializationInfo = (const VkSpecializationInfo*)(uintptr_t)vkStream->getBe64();
+    const VkSpecializationInfo* check_pSpecializationInfo;
+    check_pSpecializationInfo = (const VkSpecializationInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pSpecializationInfo)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pSpecializationInfo, sizeof(const VkSpecializationInfo));
+        if (!(check_pSpecializationInfo))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pSpecializationInfo inconsistent between guest and host\n");
+        }
         unmarshal_VkSpecializationInfo(vkStream, (VkSpecializationInfo*)(forUnmarshaling->pSpecializationInfo));
     }
 }
@@ -2009,19 +1996,16 @@ void unmarshal_VkPipelineVertexInputStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineVertexInputStateCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineVertexInputStateCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->vertexBindingDescriptionCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pVertexBindingDescriptions, forUnmarshaling->vertexBindingDescriptionCount * sizeof(const VkVertexInputBindingDescription));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexBindingDescriptionCount; ++i)
     {
         unmarshal_VkVertexInputBindingDescription(vkStream, (VkVertexInputBindingDescription*)(forUnmarshaling->pVertexBindingDescriptions + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->vertexAttributeDescriptionCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pVertexAttributeDescriptions, forUnmarshaling->vertexAttributeDescriptionCount * sizeof(const VkVertexInputAttributeDescription));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexAttributeDescriptionCount; ++i)
     {
         unmarshal_VkVertexInputAttributeDescription(vkStream, (VkVertexInputAttributeDescription*)(forUnmarshaling->pVertexAttributeDescriptions + i));
@@ -2055,7 +2039,6 @@ void unmarshal_VkPipelineInputAssemblyStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2090,7 +2073,6 @@ void unmarshal_VkPipelineTessellationStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2217,17 +2199,20 @@ void unmarshal_VkPipelineViewportStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineViewportStateCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineViewportStateCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pViewports = (const VkViewport*)(uintptr_t)vkStream->getBe64();
+    const VkViewport* check_pViewports;
+    check_pViewports = (const VkViewport*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pViewports)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pViewports, forUnmarshaling->viewportCount * sizeof(const VkViewport));
+        if (!(check_pViewports))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pViewports inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
         {
             unmarshal_VkViewport(vkStream, (VkViewport*)(forUnmarshaling->pViewports + i));
@@ -2235,10 +2220,14 @@ void unmarshal_VkPipelineViewportStateCreateInfo(
     }
     vkStream->read((uint32_t*)&forUnmarshaling->scissorCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pScissors = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
+    const VkRect2D* check_pScissors;
+    check_pScissors = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pScissors)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pScissors, forUnmarshaling->scissorCount * sizeof(const VkRect2D));
+        if (!(check_pScissors))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pScissors inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->scissorCount; ++i)
         {
             unmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pScissors + i));
@@ -2281,7 +2270,6 @@ void unmarshal_VkPipelineRasterizationStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2335,7 +2323,6 @@ void unmarshal_VkPipelineMultisampleStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2344,10 +2331,14 @@ void unmarshal_VkPipelineMultisampleStateCreateInfo(
     vkStream->read((VkBool32*)&forUnmarshaling->sampleShadingEnable, sizeof(VkBool32));
     vkStream->read((float*)&forUnmarshaling->minSampleShading, sizeof(float));
     // WARNING PTR CHECK
-    forUnmarshaling->pSampleMask = (const VkSampleMask*)(uintptr_t)vkStream->getBe64();
+    const VkSampleMask* check_pSampleMask;
+    check_pSampleMask = (const VkSampleMask*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pSampleMask)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pSampleMask, (((forUnmarshaling->rasterizationSamples) + 31) / 32) * sizeof(const VkSampleMask));
+        if (!(check_pSampleMask))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pSampleMask inconsistent between guest and host\n");
+        }
         vkStream->read((VkSampleMask*)forUnmarshaling->pSampleMask, (((forUnmarshaling->rasterizationSamples) + 31) / 32) * sizeof(const VkSampleMask));
     }
     vkStream->read((VkBool32*)&forUnmarshaling->alphaToCoverageEnable, sizeof(VkBool32));
@@ -2414,7 +2405,6 @@ void unmarshal_VkPipelineDepthStencilStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2491,7 +2481,6 @@ void unmarshal_VkPipelineColorBlendStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2499,7 +2488,6 @@ void unmarshal_VkPipelineColorBlendStateCreateInfo(
     vkStream->read((VkBool32*)&forUnmarshaling->logicOpEnable, sizeof(VkBool32));
     vkStream->read((VkLogicOp*)&forUnmarshaling->logicOp, sizeof(VkLogicOp));
     vkStream->read((uint32_t*)&forUnmarshaling->attachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAttachments, forUnmarshaling->attachmentCount * sizeof(const VkPipelineColorBlendAttachmentState));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
     {
         unmarshal_VkPipelineColorBlendAttachmentState(vkStream, (VkPipelineColorBlendAttachmentState*)(forUnmarshaling->pAttachments + i));
@@ -2534,13 +2522,11 @@ void unmarshal_VkPipelineDynamicStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineDynamicStateCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineDynamicStateCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->dynamicStateCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDynamicStates, forUnmarshaling->dynamicStateCount * sizeof(const VkDynamicState));
     vkStream->read((VkDynamicState*)forUnmarshaling->pDynamicStates, forUnmarshaling->dynamicStateCount * sizeof(const VkDynamicState));
 }
 
@@ -2630,63 +2616,82 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->stageCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pStages, forUnmarshaling->stageCount * sizeof(const VkPipelineShaderStageCreateInfo));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->stageCount; ++i)
     {
         unmarshal_VkPipelineShaderStageCreateInfo(vkStream, (VkPipelineShaderStageCreateInfo*)(forUnmarshaling->pStages + i));
     }
-    vkStream->alloc((void**)&forUnmarshaling->pVertexInputState, sizeof(const VkPipelineVertexInputStateCreateInfo));
     unmarshal_VkPipelineVertexInputStateCreateInfo(vkStream, (VkPipelineVertexInputStateCreateInfo*)(forUnmarshaling->pVertexInputState));
-    vkStream->alloc((void**)&forUnmarshaling->pInputAssemblyState, sizeof(const VkPipelineInputAssemblyStateCreateInfo));
     unmarshal_VkPipelineInputAssemblyStateCreateInfo(vkStream, (VkPipelineInputAssemblyStateCreateInfo*)(forUnmarshaling->pInputAssemblyState));
     // WARNING PTR CHECK
-    forUnmarshaling->pTessellationState = (const VkPipelineTessellationStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineTessellationStateCreateInfo* check_pTessellationState;
+    check_pTessellationState = (const VkPipelineTessellationStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pTessellationState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pTessellationState, sizeof(const VkPipelineTessellationStateCreateInfo));
+        if (!(check_pTessellationState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pTessellationState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineTessellationStateCreateInfo(vkStream, (VkPipelineTessellationStateCreateInfo*)(forUnmarshaling->pTessellationState));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pViewportState = (const VkPipelineViewportStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineViewportStateCreateInfo* check_pViewportState;
+    check_pViewportState = (const VkPipelineViewportStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pViewportState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pViewportState, sizeof(const VkPipelineViewportStateCreateInfo));
+        if (!(check_pViewportState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pViewportState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineViewportStateCreateInfo(vkStream, (VkPipelineViewportStateCreateInfo*)(forUnmarshaling->pViewportState));
     }
-    vkStream->alloc((void**)&forUnmarshaling->pRasterizationState, sizeof(const VkPipelineRasterizationStateCreateInfo));
     unmarshal_VkPipelineRasterizationStateCreateInfo(vkStream, (VkPipelineRasterizationStateCreateInfo*)(forUnmarshaling->pRasterizationState));
     // WARNING PTR CHECK
-    forUnmarshaling->pMultisampleState = (const VkPipelineMultisampleStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineMultisampleStateCreateInfo* check_pMultisampleState;
+    check_pMultisampleState = (const VkPipelineMultisampleStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pMultisampleState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pMultisampleState, sizeof(const VkPipelineMultisampleStateCreateInfo));
+        if (!(check_pMultisampleState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pMultisampleState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineMultisampleStateCreateInfo(vkStream, (VkPipelineMultisampleStateCreateInfo*)(forUnmarshaling->pMultisampleState));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pDepthStencilState = (const VkPipelineDepthStencilStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineDepthStencilStateCreateInfo* check_pDepthStencilState;
+    check_pDepthStencilState = (const VkPipelineDepthStencilStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pDepthStencilState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pDepthStencilState, sizeof(const VkPipelineDepthStencilStateCreateInfo));
+        if (!(check_pDepthStencilState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineDepthStencilStateCreateInfo(vkStream, (VkPipelineDepthStencilStateCreateInfo*)(forUnmarshaling->pDepthStencilState));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pColorBlendState = (const VkPipelineColorBlendStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineColorBlendStateCreateInfo* check_pColorBlendState;
+    check_pColorBlendState = (const VkPipelineColorBlendStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pColorBlendState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pColorBlendState, sizeof(const VkPipelineColorBlendStateCreateInfo));
+        if (!(check_pColorBlendState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pColorBlendState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineColorBlendStateCreateInfo(vkStream, (VkPipelineColorBlendStateCreateInfo*)(forUnmarshaling->pColorBlendState));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pDynamicState = (const VkPipelineDynamicStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    const VkPipelineDynamicStateCreateInfo* check_pDynamicState;
+    check_pDynamicState = (const VkPipelineDynamicStateCreateInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pDynamicState)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pDynamicState, sizeof(const VkPipelineDynamicStateCreateInfo));
+        if (!(check_pDynamicState))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pDynamicState inconsistent between guest and host\n");
+        }
         unmarshal_VkPipelineDynamicStateCreateInfo(vkStream, (VkPipelineDynamicStateCreateInfo*)(forUnmarshaling->pDynamicState));
     }
     uint64_t cgen_var_81;
@@ -2735,7 +2740,6 @@ void unmarshal_VkComputePipelineCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2806,13 +2810,11 @@ void unmarshal_VkPipelineLayoutCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineLayoutCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineLayoutCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->setLayoutCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSetLayouts, forUnmarshaling->setLayoutCount * sizeof(const VkDescriptorSetLayout));
     if (forUnmarshaling->setLayoutCount)
     {
         uint64_t* cgen_var_89;
@@ -2821,7 +2823,6 @@ void unmarshal_VkPipelineLayoutCreateInfo(
         vkStream->handleMapping()->mapHandles_u64_VkDescriptorSetLayout(cgen_var_89, (VkDescriptorSetLayout*)forUnmarshaling->pSetLayouts, forUnmarshaling->setLayoutCount);
     }
     vkStream->read((uint32_t*)&forUnmarshaling->pushConstantRangeCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPushConstantRanges, forUnmarshaling->pushConstantRangeCount * sizeof(const VkPushConstantRange));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->pushConstantRangeCount; ++i)
     {
         unmarshal_VkPushConstantRange(vkStream, (VkPushConstantRange*)(forUnmarshaling->pPushConstantRanges + i));
@@ -2868,7 +2869,6 @@ void unmarshal_VkSamplerCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -2922,10 +2922,14 @@ void unmarshal_VkDescriptorSetLayoutBinding(
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorCount, sizeof(uint32_t));
     vkStream->read((VkShaderStageFlags*)&forUnmarshaling->stageFlags, sizeof(VkShaderStageFlags));
     // WARNING PTR CHECK
-    forUnmarshaling->pImmutableSamplers = (const VkSampler*)(uintptr_t)vkStream->getBe64();
+    const VkSampler* check_pImmutableSamplers;
+    check_pImmutableSamplers = (const VkSampler*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pImmutableSamplers)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pImmutableSamplers, forUnmarshaling->descriptorCount * sizeof(const VkSampler));
+        if (!(check_pImmutableSamplers))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pImmutableSamplers inconsistent between guest and host\n");
+        }
         if (forUnmarshaling->descriptorCount)
         {
             uint64_t* cgen_var_93;
@@ -2966,13 +2970,11 @@ void unmarshal_VkDescriptorSetLayoutCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDescriptorSetLayoutCreateFlags*)&forUnmarshaling->flags, sizeof(VkDescriptorSetLayoutCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->bindingCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBindings, forUnmarshaling->bindingCount * sizeof(const VkDescriptorSetLayoutBinding));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindingCount; ++i)
     {
         unmarshal_VkDescriptorSetLayoutBinding(vkStream, (VkDescriptorSetLayoutBinding*)(forUnmarshaling->pBindings + i));
@@ -3026,14 +3028,12 @@ void unmarshal_VkDescriptorPoolCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDescriptorPoolCreateFlags*)&forUnmarshaling->flags, sizeof(VkDescriptorPoolCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->maxSets, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->poolSizeCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPoolSizes, forUnmarshaling->poolSizeCount * sizeof(const VkDescriptorPoolSize));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->poolSizeCount; ++i)
     {
         unmarshal_VkDescriptorPoolSize(vkStream, (VkDescriptorPoolSize*)(forUnmarshaling->pPoolSizes + i));
@@ -3075,7 +3075,6 @@ void unmarshal_VkDescriptorSetAllocateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3083,7 +3082,6 @@ void unmarshal_VkDescriptorSetAllocateInfo(
     vkStream->read((uint64_t*)&cgen_var_96, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkDescriptorPool(&cgen_var_96, (VkDescriptorPool*)&forUnmarshaling->descriptorPool, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorSetCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSetLayouts, forUnmarshaling->descriptorSetCount * sizeof(const VkDescriptorSetLayout));
     if (forUnmarshaling->descriptorSetCount)
     {
         uint64_t* cgen_var_97;
@@ -3205,7 +3203,6 @@ void unmarshal_VkWriteDescriptorSet(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3217,30 +3214,42 @@ void unmarshal_VkWriteDescriptorSet(
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorCount, sizeof(uint32_t));
     vkStream->read((VkDescriptorType*)&forUnmarshaling->descriptorType, sizeof(VkDescriptorType));
     // WARNING PTR CHECK
-    forUnmarshaling->pImageInfo = (const VkDescriptorImageInfo*)(uintptr_t)vkStream->getBe64();
+    const VkDescriptorImageInfo* check_pImageInfo;
+    check_pImageInfo = (const VkDescriptorImageInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pImageInfo)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pImageInfo, forUnmarshaling->descriptorCount * sizeof(const VkDescriptorImageInfo));
+        if (!(check_pImageInfo))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pImageInfo inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorCount; ++i)
         {
             unmarshal_VkDescriptorImageInfo(vkStream, (VkDescriptorImageInfo*)(forUnmarshaling->pImageInfo + i));
         }
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pBufferInfo = (const VkDescriptorBufferInfo*)(uintptr_t)vkStream->getBe64();
+    const VkDescriptorBufferInfo* check_pBufferInfo;
+    check_pBufferInfo = (const VkDescriptorBufferInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pBufferInfo)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pBufferInfo, forUnmarshaling->descriptorCount * sizeof(const VkDescriptorBufferInfo));
+        if (!(check_pBufferInfo))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pBufferInfo inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorCount; ++i)
         {
             unmarshal_VkDescriptorBufferInfo(vkStream, (VkDescriptorBufferInfo*)(forUnmarshaling->pBufferInfo + i));
         }
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pTexelBufferView = (const VkBufferView*)(uintptr_t)vkStream->getBe64();
+    const VkBufferView* check_pTexelBufferView;
+    check_pTexelBufferView = (const VkBufferView*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pTexelBufferView)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pTexelBufferView, forUnmarshaling->descriptorCount * sizeof(const VkBufferView));
+        if (!(check_pTexelBufferView))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pTexelBufferView inconsistent between guest and host\n");
+        }
         if (forUnmarshaling->descriptorCount)
         {
             uint64_t* cgen_var_113;
@@ -3286,7 +3295,6 @@ void unmarshal_VkCopyDescriptorSet(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3342,7 +3350,6 @@ void unmarshal_VkFramebufferCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3351,7 +3358,6 @@ void unmarshal_VkFramebufferCreateInfo(
     vkStream->read((uint64_t*)&cgen_var_120, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkRenderPass(&cgen_var_120, (VkRenderPass*)&forUnmarshaling->renderPass, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->attachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAttachments, forUnmarshaling->attachmentCount * sizeof(const VkImageView));
     if (forUnmarshaling->attachmentCount)
     {
         uint64_t* cgen_var_121;
@@ -3454,36 +3460,41 @@ void unmarshal_VkSubpassDescription(
     vkStream->read((VkSubpassDescriptionFlags*)&forUnmarshaling->flags, sizeof(VkSubpassDescriptionFlags));
     vkStream->read((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, sizeof(VkPipelineBindPoint));
     vkStream->read((uint32_t*)&forUnmarshaling->inputAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pInputAttachments, forUnmarshaling->inputAttachmentCount * sizeof(const VkAttachmentReference));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->inputAttachmentCount; ++i)
     {
         unmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pInputAttachments + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->colorAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pColorAttachments, forUnmarshaling->colorAttachmentCount * sizeof(const VkAttachmentReference));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
     {
         unmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pColorAttachments + i));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pResolveAttachments = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
+    const VkAttachmentReference* check_pResolveAttachments;
+    check_pResolveAttachments = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pResolveAttachments)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pResolveAttachments, forUnmarshaling->colorAttachmentCount * sizeof(const VkAttachmentReference));
+        if (!(check_pResolveAttachments))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pResolveAttachments inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
         {
             unmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pResolveAttachments + i));
         }
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pDepthStencilAttachment = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
+    const VkAttachmentReference* check_pDepthStencilAttachment;
+    check_pDepthStencilAttachment = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pDepthStencilAttachment)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pDepthStencilAttachment, sizeof(const VkAttachmentReference));
+        if (!(check_pDepthStencilAttachment))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilAttachment inconsistent between guest and host\n");
+        }
         unmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pDepthStencilAttachment));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->preserveAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPreserveAttachments, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pPreserveAttachments, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
 }
 
@@ -3553,25 +3564,21 @@ void unmarshal_VkRenderPassCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkRenderPassCreateFlags*)&forUnmarshaling->flags, sizeof(VkRenderPassCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->attachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAttachments, forUnmarshaling->attachmentCount * sizeof(const VkAttachmentDescription));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
     {
         unmarshal_VkAttachmentDescription(vkStream, (VkAttachmentDescription*)(forUnmarshaling->pAttachments + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->subpassCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSubpasses, forUnmarshaling->subpassCount * sizeof(const VkSubpassDescription));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->subpassCount; ++i)
     {
         unmarshal_VkSubpassDescription(vkStream, (VkSubpassDescription*)(forUnmarshaling->pSubpasses + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->dependencyCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDependencies, forUnmarshaling->dependencyCount * sizeof(const VkSubpassDependency));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->dependencyCount; ++i)
     {
         unmarshal_VkSubpassDependency(vkStream, (VkSubpassDependency*)(forUnmarshaling->pDependencies + i));
@@ -3604,7 +3611,6 @@ void unmarshal_VkCommandPoolCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3641,7 +3647,6 @@ void unmarshal_VkCommandBufferAllocateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3686,7 +3691,6 @@ void unmarshal_VkCommandBufferInheritanceInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -3734,16 +3738,19 @@ void unmarshal_VkCommandBufferBeginInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkCommandBufferUsageFlags*)&forUnmarshaling->flags, sizeof(VkCommandBufferUsageFlags));
     // WARNING PTR CHECK
-    forUnmarshaling->pInheritanceInfo = (const VkCommandBufferInheritanceInfo*)(uintptr_t)vkStream->getBe64();
+    const VkCommandBufferInheritanceInfo* check_pInheritanceInfo;
+    check_pInheritanceInfo = (const VkCommandBufferInheritanceInfo*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pInheritanceInfo)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pInheritanceInfo, sizeof(const VkCommandBufferInheritanceInfo));
+        if (!(check_pInheritanceInfo))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pInheritanceInfo inconsistent between guest and host\n");
+        }
         unmarshal_VkCommandBufferInheritanceInfo(vkStream, (VkCommandBufferInheritanceInfo*)(forUnmarshaling->pInheritanceInfo));
     }
 }
@@ -3992,7 +3999,6 @@ void unmarshal_VkMemoryBarrier(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4033,7 +4039,6 @@ void unmarshal_VkBufferMemoryBarrier(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4082,7 +4087,6 @@ void unmarshal_VkImageMemoryBarrier(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4140,7 +4144,6 @@ void unmarshal_VkRenderPassBeginInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4153,10 +4156,14 @@ void unmarshal_VkRenderPassBeginInfo(
     unmarshal_VkRect2D(vkStream, (VkRect2D*)(&forUnmarshaling->renderArea));
     vkStream->read((uint32_t*)&forUnmarshaling->clearValueCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pClearValues = (const VkClearValue*)(uintptr_t)vkStream->getBe64();
+    const VkClearValue* check_pClearValues;
+    check_pClearValues = (const VkClearValue*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pClearValues)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pClearValues, forUnmarshaling->clearValueCount * sizeof(const VkClearValue));
+        if (!(check_pClearValues))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pClearValues inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->clearValueCount; ++i)
         {
             unmarshal_VkClearValue(vkStream, (VkClearValue*)(forUnmarshaling->pClearValues + i));
@@ -4248,7 +4255,6 @@ void unmarshal_VkBaseOutStructure(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((VkBaseOutStructure*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4278,7 +4284,6 @@ void unmarshal_VkBaseInStructure(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((VkBaseInStructure*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4314,7 +4319,6 @@ void unmarshal_VkPhysicalDeviceSubgroupProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4355,7 +4359,6 @@ void unmarshal_VkBindBufferMemoryInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4399,7 +4402,6 @@ void unmarshal_VkBindImageMemoryInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4440,7 +4442,6 @@ void unmarshal_VkPhysicalDevice16BitStorageFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4476,7 +4477,6 @@ void unmarshal_VkMemoryDedicatedRequirements(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4514,7 +4514,6 @@ void unmarshal_VkMemoryDedicatedAllocateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4552,7 +4551,6 @@ void unmarshal_VkMemoryAllocateFlagsInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4590,13 +4588,11 @@ void unmarshal_VkDeviceGroupRenderPassBeginInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->deviceMask, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->deviceRenderAreaCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDeviceRenderAreas, forUnmarshaling->deviceRenderAreaCount * sizeof(const VkRect2D));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->deviceRenderAreaCount; ++i)
     {
         unmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pDeviceRenderAreas + i));
@@ -4628,7 +4624,6 @@ void unmarshal_VkDeviceGroupCommandBufferBeginInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4665,18 +4660,14 @@ void unmarshal_VkDeviceGroupSubmitInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pWaitSemaphoreDeviceIndices, forUnmarshaling->waitSemaphoreCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pWaitSemaphoreDeviceIndices, forUnmarshaling->waitSemaphoreCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->commandBufferCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pCommandBufferDeviceMasks, forUnmarshaling->commandBufferCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pCommandBufferDeviceMasks, forUnmarshaling->commandBufferCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->signalSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSignalSemaphoreDeviceIndices, forUnmarshaling->signalSemaphoreCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pSignalSemaphoreDeviceIndices, forUnmarshaling->signalSemaphoreCount * sizeof(const uint32_t));
 }
 
@@ -4706,7 +4697,6 @@ void unmarshal_VkDeviceGroupBindSparseInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4740,12 +4730,10 @@ void unmarshal_VkBindBufferMemoryDeviceGroupInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->deviceIndexCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDeviceIndices, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pDeviceIndices, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
 }
 
@@ -4780,15 +4768,12 @@ void unmarshal_VkBindImageMemoryDeviceGroupInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->deviceIndexCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDeviceIndices, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pDeviceIndices, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->splitInstanceBindRegionCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSplitInstanceBindRegions, forUnmarshaling->splitInstanceBindRegionCount * sizeof(const VkRect2D));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->splitInstanceBindRegionCount; ++i)
     {
         unmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pSplitInstanceBindRegions + i));
@@ -4822,7 +4807,6 @@ void unmarshal_VkPhysicalDeviceGroupProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4863,12 +4847,10 @@ void unmarshal_VkDeviceGroupDeviceCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->physicalDeviceCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPhysicalDevices, forUnmarshaling->physicalDeviceCount * sizeof(const VkPhysicalDevice));
     if (forUnmarshaling->physicalDeviceCount)
     {
         uint64_t* cgen_var_157;
@@ -4905,7 +4887,6 @@ void unmarshal_VkBufferMemoryRequirementsInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4941,7 +4922,6 @@ void unmarshal_VkImageMemoryRequirementsInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -4977,7 +4957,6 @@ void unmarshal_VkImageSparseMemoryRequirementsInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5011,7 +4990,6 @@ void unmarshal_VkMemoryRequirements2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5043,7 +5021,6 @@ void unmarshal_VkSparseImageMemoryRequirements2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5075,7 +5052,6 @@ void unmarshal_VkPhysicalDeviceFeatures2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5107,7 +5083,6 @@ void unmarshal_VkPhysicalDeviceProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5139,7 +5114,6 @@ void unmarshal_VkFormatProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5171,7 +5145,6 @@ void unmarshal_VkImageFormatProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5207,7 +5180,6 @@ void unmarshal_VkPhysicalDeviceImageFormatInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5243,7 +5215,6 @@ void unmarshal_VkQueueFamilyProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5275,7 +5246,6 @@ void unmarshal_VkPhysicalDeviceMemoryProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5307,7 +5277,6 @@ void unmarshal_VkSparseImageFormatProperties2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5343,7 +5312,6 @@ void unmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5379,7 +5347,6 @@ void unmarshal_VkPhysicalDevicePointClippingProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5433,12 +5400,10 @@ void unmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->aspectReferenceCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAspectReferences, forUnmarshaling->aspectReferenceCount * sizeof(const VkInputAttachmentAspectReference));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->aspectReferenceCount; ++i)
     {
         unmarshal_VkInputAttachmentAspectReference(vkStream, (VkInputAttachmentAspectReference*)(forUnmarshaling->pAspectReferences + i));
@@ -5470,7 +5435,6 @@ void unmarshal_VkImageViewUsageCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5502,7 +5466,6 @@ void unmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5539,18 +5502,14 @@ void unmarshal_VkRenderPassMultiviewCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->subpassCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pViewMasks, forUnmarshaling->subpassCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pViewMasks, forUnmarshaling->subpassCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->dependencyCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pViewOffsets, forUnmarshaling->dependencyCount * sizeof(const int32_t));
     vkStream->read((int32_t*)forUnmarshaling->pViewOffsets, forUnmarshaling->dependencyCount * sizeof(const int32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->correlationMaskCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pCorrelationMasks, forUnmarshaling->correlationMaskCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pCorrelationMasks, forUnmarshaling->correlationMaskCount * sizeof(const uint32_t));
 }
 
@@ -5581,7 +5540,6 @@ void unmarshal_VkPhysicalDeviceMultiviewFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5616,7 +5574,6 @@ void unmarshal_VkPhysicalDeviceMultiviewProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5650,7 +5607,6 @@ void unmarshal_VkPhysicalDeviceVariablePointerFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5683,7 +5639,6 @@ void unmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5715,7 +5670,6 @@ void unmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5749,7 +5703,6 @@ void unmarshal_VkDeviceQueueInfo2(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5783,7 +5736,6 @@ void unmarshal_VkProtectedSubmitInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5822,7 +5774,6 @@ void unmarshal_VkSamplerYcbcrConversionCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5863,7 +5814,6 @@ void unmarshal_VkSamplerYcbcrConversionInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5897,7 +5847,6 @@ void unmarshal_VkBindImagePlaneMemoryInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5929,7 +5878,6 @@ void unmarshal_VkImagePlaneMemoryRequirementsInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5961,7 +5909,6 @@ void unmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -5993,7 +5940,6 @@ void unmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6065,13 +6011,11 @@ void unmarshal_VkDescriptorUpdateTemplateCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDescriptorUpdateTemplateCreateFlags*)&forUnmarshaling->flags, sizeof(VkDescriptorUpdateTemplateCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorUpdateEntryCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDescriptorUpdateEntries, forUnmarshaling->descriptorUpdateEntryCount * sizeof(const VkDescriptorUpdateTemplateEntry));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorUpdateEntryCount; ++i)
     {
         unmarshal_VkDescriptorUpdateTemplateEntry(vkStream, (VkDescriptorUpdateTemplateEntry*)(forUnmarshaling->pDescriptorUpdateEntries + i));
@@ -6130,7 +6074,6 @@ void unmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6162,7 +6105,6 @@ void unmarshal_VkExternalImageFormatProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6196,7 +6138,6 @@ void unmarshal_VkPhysicalDeviceExternalBufferInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6230,7 +6171,6 @@ void unmarshal_VkExternalBufferProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6266,7 +6206,6 @@ void unmarshal_VkPhysicalDeviceIDProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6302,7 +6241,6 @@ void unmarshal_VkExternalMemoryImageCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6334,7 +6272,6 @@ void unmarshal_VkExternalMemoryBufferCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6366,7 +6303,6 @@ void unmarshal_VkExportMemoryAllocateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6398,7 +6334,6 @@ void unmarshal_VkPhysicalDeviceExternalFenceInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6432,7 +6367,6 @@ void unmarshal_VkExternalFenceProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6466,7 +6400,6 @@ void unmarshal_VkExportFenceCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6498,7 +6431,6 @@ void unmarshal_VkExportSemaphoreCreateInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6530,7 +6462,6 @@ void unmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6564,7 +6495,6 @@ void unmarshal_VkExternalSemaphoreProperties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6599,7 +6529,6 @@ void unmarshal_VkPhysicalDeviceMaintenance3Properties(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6632,7 +6561,6 @@ void unmarshal_VkDescriptorSetLayoutSupport(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6664,7 +6592,6 @@ void unmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6773,7 +6700,6 @@ void unmarshal_VkSwapchainCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6790,10 +6716,14 @@ void unmarshal_VkSwapchainCreateInfoKHR(
     vkStream->read((VkSharingMode*)&forUnmarshaling->imageSharingMode, sizeof(VkSharingMode));
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    const uint32_t* check_pQueueFamilyIndices;
+    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pQueueFamilyIndices)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
+        if (!(check_pQueueFamilyIndices))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
+        }
         vkStream->read((uint32_t*)forUnmarshaling->pQueueFamilyIndices, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
     }
     vkStream->read((VkSurfaceTransformFlagBitsKHR*)&forUnmarshaling->preTransform, sizeof(VkSurfaceTransformFlagBitsKHR));
@@ -6853,12 +6783,10 @@ void unmarshal_VkPresentInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount * sizeof(const VkSemaphore));
     if (forUnmarshaling->waitSemaphoreCount)
     {
         uint64_t* cgen_var_183;
@@ -6867,7 +6795,6 @@ void unmarshal_VkPresentInfoKHR(
         vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_183, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
     }
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSwapchains, forUnmarshaling->swapchainCount * sizeof(const VkSwapchainKHR));
     if (forUnmarshaling->swapchainCount)
     {
         uint64_t* cgen_var_184;
@@ -6875,13 +6802,16 @@ void unmarshal_VkPresentInfoKHR(
         vkStream->read((uint64_t*)cgen_var_184, forUnmarshaling->swapchainCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(cgen_var_184, (VkSwapchainKHR*)forUnmarshaling->pSwapchains, forUnmarshaling->swapchainCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pImageIndices, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pImageIndices, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pResults = (VkResult*)(uintptr_t)vkStream->getBe64();
+    VkResult* check_pResults;
+    check_pResults = (VkResult*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pResults)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pResults, forUnmarshaling->swapchainCount * sizeof(VkResult));
+        if (!(check_pResults))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pResults inconsistent between guest and host\n");
+        }
         vkStream->read((VkResult*)forUnmarshaling->pResults, forUnmarshaling->swapchainCount * sizeof(VkResult));
     }
 }
@@ -6913,7 +6843,6 @@ void unmarshal_VkImageSwapchainCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6950,7 +6879,6 @@ void unmarshal_VkBindImageMemorySwapchainInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -6995,7 +6923,6 @@ void unmarshal_VkAcquireNextImageInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7038,7 +6965,6 @@ void unmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7073,12 +6999,10 @@ void unmarshal_VkDeviceGroupPresentInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDeviceMasks, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pDeviceMasks, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
     vkStream->read((VkDeviceGroupPresentModeFlagBitsKHR*)&forUnmarshaling->mode, sizeof(VkDeviceGroupPresentModeFlagBitsKHR));
 }
@@ -7108,7 +7032,6 @@ void unmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7209,7 +7132,6 @@ void unmarshal_VkDisplayModeCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7301,7 +7223,6 @@ void unmarshal_VkDisplaySurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7346,7 +7267,6 @@ void unmarshal_VkDisplayPresentInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7390,16 +7310,19 @@ void unmarshal_VkXlibSurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkXlibSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkXlibSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
-    forUnmarshaling->dpy = (Display*)(uintptr_t)vkStream->getBe64();
+    Display* check_dpy;
+    check_dpy = (Display*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->dpy)
     {
-        vkStream->alloc((void**)&forUnmarshaling->dpy, sizeof(Display));
+        if (!(check_dpy))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->dpy inconsistent between guest and host\n");
+        }
         vkStream->read((Display*)forUnmarshaling->dpy, sizeof(Display));
     }
     vkStream->read((Window*)&forUnmarshaling->window, sizeof(Window));
@@ -7440,16 +7363,19 @@ void unmarshal_VkXcbSurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkXcbSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkXcbSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
-    forUnmarshaling->connection = (xcb_connection_t*)(uintptr_t)vkStream->getBe64();
+    xcb_connection_t* check_connection;
+    check_connection = (xcb_connection_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->connection)
     {
-        vkStream->alloc((void**)&forUnmarshaling->connection, sizeof(xcb_connection_t));
+        if (!(check_connection))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->connection inconsistent between guest and host\n");
+        }
         vkStream->read((xcb_connection_t*)forUnmarshaling->connection, sizeof(xcb_connection_t));
     }
     vkStream->read((xcb_window_t*)&forUnmarshaling->window, sizeof(xcb_window_t));
@@ -7496,23 +7422,30 @@ void unmarshal_VkWaylandSurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkWaylandSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkWaylandSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
-    forUnmarshaling->display = (wl_display*)(uintptr_t)vkStream->getBe64();
+    wl_display* check_display;
+    check_display = (wl_display*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->display)
     {
-        vkStream->alloc((void**)&forUnmarshaling->display, sizeof(wl_display));
+        if (!(check_display))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->display inconsistent between guest and host\n");
+        }
         vkStream->read((wl_display*)forUnmarshaling->display, sizeof(wl_display));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->surface = (wl_surface*)(uintptr_t)vkStream->getBe64();
+    wl_surface* check_surface;
+    check_surface = (wl_surface*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->surface)
     {
-        vkStream->alloc((void**)&forUnmarshaling->surface, sizeof(wl_surface));
+        if (!(check_surface))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->surface inconsistent between guest and host\n");
+        }
         vkStream->read((wl_surface*)forUnmarshaling->surface, sizeof(wl_surface));
     }
 }
@@ -7558,23 +7491,30 @@ void unmarshal_VkMirSurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkMirSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkMirSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
-    forUnmarshaling->connection = (MirConnection*)(uintptr_t)vkStream->getBe64();
+    MirConnection* check_connection;
+    check_connection = (MirConnection*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->connection)
     {
-        vkStream->alloc((void**)&forUnmarshaling->connection, sizeof(MirConnection));
+        if (!(check_connection))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->connection inconsistent between guest and host\n");
+        }
         vkStream->read((MirConnection*)forUnmarshaling->connection, sizeof(MirConnection));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->mirSurface = (MirSurface*)(uintptr_t)vkStream->getBe64();
+    MirSurface* check_mirSurface;
+    check_mirSurface = (MirSurface*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->mirSurface)
     {
-        vkStream->alloc((void**)&forUnmarshaling->mirSurface, sizeof(MirSurface));
+        if (!(check_mirSurface))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->mirSurface inconsistent between guest and host\n");
+        }
         vkStream->read((MirSurface*)forUnmarshaling->mirSurface, sizeof(MirSurface));
     }
 }
@@ -7613,16 +7553,19 @@ void unmarshal_VkAndroidSurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkAndroidSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkAndroidSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
-    forUnmarshaling->window = (ANativeWindow*)(uintptr_t)vkStream->getBe64();
+    ANativeWindow* check_window;
+    check_window = (ANativeWindow*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->window)
     {
-        vkStream->alloc((void**)&forUnmarshaling->window, sizeof(ANativeWindow));
+        if (!(check_window))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->window inconsistent between guest and host\n");
+        }
         vkStream->read((ANativeWindow*)forUnmarshaling->window, sizeof(ANativeWindow));
     }
 }
@@ -7656,7 +7599,6 @@ void unmarshal_VkWin32SurfaceCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7712,7 +7654,6 @@ void unmarshal_VkImportMemoryWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7754,15 +7695,18 @@ void unmarshal_VkExportMemoryWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    const SECURITY_ATTRIBUTES* check_pAttributes;
+    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pAttributes)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
+        if (!(check_pAttributes))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
+        }
         vkStream->read((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
     }
     vkStream->read((DWORD*)&forUnmarshaling->dwAccess, sizeof(DWORD));
@@ -7794,7 +7738,6 @@ void unmarshal_VkMemoryWin32HandlePropertiesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7829,7 +7772,6 @@ void unmarshal_VkMemoryGetWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7867,7 +7809,6 @@ void unmarshal_VkImportMemoryFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7900,7 +7841,6 @@ void unmarshal_VkMemoryFdPropertiesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7935,7 +7875,6 @@ void unmarshal_VkMemoryGetFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -7990,12 +7929,10 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->acquireCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount * sizeof(const VkDeviceMemory));
     if (forUnmarshaling->acquireCount)
     {
         uint64_t* cgen_var_226;
@@ -8003,12 +7940,9 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
         vkStream->read((uint64_t*)cgen_var_226, forUnmarshaling->acquireCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_226, (VkDeviceMemory*)forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireKeys, forUnmarshaling->acquireCount * sizeof(const uint64_t));
     vkStream->read((uint64_t*)forUnmarshaling->pAcquireKeys, forUnmarshaling->acquireCount * sizeof(const uint64_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireTimeouts, forUnmarshaling->acquireCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pAcquireTimeouts, forUnmarshaling->acquireCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->releaseCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount * sizeof(const VkDeviceMemory));
     if (forUnmarshaling->releaseCount)
     {
         uint64_t* cgen_var_227;
@@ -8016,7 +7950,6 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
         vkStream->read((uint64_t*)cgen_var_227, forUnmarshaling->releaseCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_227, (VkDeviceMemory*)forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pReleaseKeys, forUnmarshaling->releaseCount * sizeof(const uint64_t));
     vkStream->read((uint64_t*)forUnmarshaling->pReleaseKeys, forUnmarshaling->releaseCount * sizeof(const uint64_t));
 }
 
@@ -8057,7 +7990,6 @@ void unmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8103,15 +8035,18 @@ void unmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    const SECURITY_ATTRIBUTES* check_pAttributes;
+    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pAttributes)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
+        if (!(check_pAttributes))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
+        }
         vkStream->read((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
     }
     vkStream->read((DWORD*)&forUnmarshaling->dwAccess, sizeof(DWORD));
@@ -8158,24 +8093,31 @@ void unmarshal_VkD3D12FenceSubmitInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pWaitSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
+    const uint64_t* check_pWaitSemaphoreValues;
+    check_pWaitSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pWaitSemaphoreValues)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pWaitSemaphoreValues, forUnmarshaling->waitSemaphoreValuesCount * sizeof(const uint64_t));
+        if (!(check_pWaitSemaphoreValues))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pWaitSemaphoreValues inconsistent between guest and host\n");
+        }
         vkStream->read((uint64_t*)forUnmarshaling->pWaitSemaphoreValues, forUnmarshaling->waitSemaphoreValuesCount * sizeof(const uint64_t));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->signalSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pSignalSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
+    const uint64_t* check_pSignalSemaphoreValues;
+    check_pSignalSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pSignalSemaphoreValues)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pSignalSemaphoreValues, forUnmarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t));
+        if (!(check_pSignalSemaphoreValues))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pSignalSemaphoreValues inconsistent between guest and host\n");
+        }
         vkStream->read((uint64_t*)forUnmarshaling->pSignalSemaphoreValues, forUnmarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t));
     }
 }
@@ -8208,7 +8150,6 @@ void unmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8250,7 +8191,6 @@ void unmarshal_VkImportSemaphoreFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8290,7 +8230,6 @@ void unmarshal_VkSemaphoreGetFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8327,7 +8266,6 @@ void unmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8379,10 +8317,14 @@ void unmarshal_VkPresentRegionKHR(
 {
     vkStream->read((uint32_t*)&forUnmarshaling->rectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pRectangles = (const VkRectLayerKHR*)(uintptr_t)vkStream->getBe64();
+    const VkRectLayerKHR* check_pRectangles;
+    check_pRectangles = (const VkRectLayerKHR*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pRectangles)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pRectangles, forUnmarshaling->rectangleCount * sizeof(const VkRectLayerKHR));
+        if (!(check_pRectangles))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pRectangles inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->rectangleCount; ++i)
         {
             unmarshal_VkRectLayerKHR(vkStream, (VkRectLayerKHR*)(forUnmarshaling->pRectangles + i));
@@ -8425,16 +8367,19 @@ void unmarshal_VkPresentRegionsKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pRegions = (const VkPresentRegionKHR*)(uintptr_t)vkStream->getBe64();
+    const VkPresentRegionKHR* check_pRegions;
+    check_pRegions = (const VkPresentRegionKHR*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pRegions)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pRegions, forUnmarshaling->swapchainCount * sizeof(const VkPresentRegionKHR));
+        if (!(check_pRegions))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pRegions inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->swapchainCount; ++i)
         {
             unmarshal_VkPresentRegionKHR(vkStream, (VkPresentRegionKHR*)(forUnmarshaling->pRegions + i));
@@ -8479,7 +8424,6 @@ void unmarshal_VkAttachmentDescription2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8521,7 +8465,6 @@ void unmarshal_VkAttachmentReference2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8586,7 +8529,6 @@ void unmarshal_VkSubpassDescription2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8594,36 +8536,41 @@ void unmarshal_VkSubpassDescription2KHR(
     vkStream->read((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, sizeof(VkPipelineBindPoint));
     vkStream->read((uint32_t*)&forUnmarshaling->viewMask, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->inputAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pInputAttachments, forUnmarshaling->inputAttachmentCount * sizeof(const VkAttachmentReference2KHR));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->inputAttachmentCount; ++i)
     {
         unmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pInputAttachments + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->colorAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pColorAttachments, forUnmarshaling->colorAttachmentCount * sizeof(const VkAttachmentReference2KHR));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
     {
         unmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pColorAttachments + i));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pResolveAttachments = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
+    const VkAttachmentReference2KHR* check_pResolveAttachments;
+    check_pResolveAttachments = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pResolveAttachments)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pResolveAttachments, forUnmarshaling->colorAttachmentCount * sizeof(const VkAttachmentReference2KHR));
+        if (!(check_pResolveAttachments))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pResolveAttachments inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
         {
             unmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pResolveAttachments + i));
         }
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pDepthStencilAttachment = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
+    const VkAttachmentReference2KHR* check_pDepthStencilAttachment;
+    check_pDepthStencilAttachment = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pDepthStencilAttachment)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pDepthStencilAttachment, sizeof(const VkAttachmentReference2KHR));
+        if (!(check_pDepthStencilAttachment))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilAttachment inconsistent between guest and host\n");
+        }
         unmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pDepthStencilAttachment));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->preserveAttachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPreserveAttachments, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pPreserveAttachments, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
 }
 
@@ -8659,7 +8606,6 @@ void unmarshal_VkSubpassDependency2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8715,31 +8661,26 @@ void unmarshal_VkRenderPassCreateInfo2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkRenderPassCreateFlags*)&forUnmarshaling->flags, sizeof(VkRenderPassCreateFlags));
     vkStream->read((uint32_t*)&forUnmarshaling->attachmentCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAttachments, forUnmarshaling->attachmentCount * sizeof(const VkAttachmentDescription2KHR));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
     {
         unmarshal_VkAttachmentDescription2KHR(vkStream, (VkAttachmentDescription2KHR*)(forUnmarshaling->pAttachments + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->subpassCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSubpasses, forUnmarshaling->subpassCount * sizeof(const VkSubpassDescription2KHR));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->subpassCount; ++i)
     {
         unmarshal_VkSubpassDescription2KHR(vkStream, (VkSubpassDescription2KHR*)(forUnmarshaling->pSubpasses + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->dependencyCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDependencies, forUnmarshaling->dependencyCount * sizeof(const VkSubpassDependency2KHR));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->dependencyCount; ++i)
     {
         unmarshal_VkSubpassDependency2KHR(vkStream, (VkSubpassDependency2KHR*)(forUnmarshaling->pDependencies + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->correlatedViewMaskCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pCorrelatedViewMasks, forUnmarshaling->correlatedViewMaskCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pCorrelatedViewMasks, forUnmarshaling->correlatedViewMaskCount * sizeof(const uint32_t));
 }
 
@@ -8768,7 +8709,6 @@ void unmarshal_VkSubpassBeginInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8799,7 +8739,6 @@ void unmarshal_VkSubpassEndInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8832,7 +8771,6 @@ void unmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8876,7 +8814,6 @@ void unmarshal_VkImportFenceWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -8922,15 +8859,18 @@ void unmarshal_VkExportFenceWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    const SECURITY_ATTRIBUTES* check_pAttributes;
+    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pAttributes)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
+        if (!(check_pAttributes))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
+        }
         vkStream->read((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
     }
     vkStream->read((DWORD*)&forUnmarshaling->dwAccess, sizeof(DWORD));
@@ -8965,7 +8905,6 @@ void unmarshal_VkFenceGetWin32HandleInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9007,7 +8946,6 @@ void unmarshal_VkImportFenceFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9047,7 +8985,6 @@ void unmarshal_VkFenceGetFdInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9088,7 +9025,6 @@ void unmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9122,7 +9058,6 @@ void unmarshal_VkSurfaceCapabilities2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9154,7 +9089,6 @@ void unmarshal_VkSurfaceFormat2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9190,7 +9124,6 @@ void unmarshal_VkDisplayProperties2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9222,7 +9155,6 @@ void unmarshal_VkDisplayPlaneProperties2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9254,7 +9186,6 @@ void unmarshal_VkDisplayModeProperties2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9289,7 +9220,6 @@ void unmarshal_VkDisplayPlaneInfo2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9324,7 +9254,6 @@ void unmarshal_VkDisplayPlaneCapabilities2KHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9367,12 +9296,10 @@ void unmarshal_VkImageFormatListCreateInfoKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->viewFormatCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pViewFormats, forUnmarshaling->viewFormatCount * sizeof(const VkFormat));
     vkStream->read((VkFormat*)forUnmarshaling->pViewFormats, forUnmarshaling->viewFormatCount * sizeof(const VkFormat));
 }
 
@@ -9413,7 +9340,6 @@ void unmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9460,15 +9386,18 @@ void unmarshal_VkNativeBufferANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->handle = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    const uint32_t* check_handle;
+    check_handle = (const uint32_t*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->handle)
     {
-        vkStream->alloc((void**)&forUnmarshaling->handle, sizeof(const uint32_t));
+        if (!(check_handle))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->handle inconsistent between guest and host\n");
+        }
         vkStream->read((uint32_t*)forUnmarshaling->handle, sizeof(const uint32_t));
     }
     vkStream->read((int*)&forUnmarshaling->stride, sizeof(int));
@@ -9514,17 +9443,20 @@ void unmarshal_VkDebugReportCallbackCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDebugReportFlagsEXT*)&forUnmarshaling->flags, sizeof(VkDebugReportFlagsEXT));
     forUnmarshaling->pfnCallback = (PFN_vkDebugReportCallbackEXT)vkStream->getBe64();
     // WARNING PTR CHECK
-    forUnmarshaling->pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_pUserData;
+    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pUserData)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pUserData, sizeof(uint8_t));
+        if (!(check_pUserData))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pUserData, sizeof(uint8_t));
     }
 }
@@ -9562,7 +9494,6 @@ void unmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9602,7 +9533,6 @@ void unmarshal_VkDebugMarkerObjectNameInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9641,7 +9571,6 @@ void unmarshal_VkDebugMarkerObjectTagInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9649,7 +9578,6 @@ void unmarshal_VkDebugMarkerObjectTagInfoEXT(
     vkStream->read((uint64_t*)&forUnmarshaling->object, sizeof(uint64_t));
     vkStream->read((uint64_t*)&forUnmarshaling->tagName, sizeof(uint64_t));
     forUnmarshaling->tagSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
     vkStream->read((void*)forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -9679,7 +9607,6 @@ void unmarshal_VkDebugMarkerMarkerInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9716,7 +9643,6 @@ void unmarshal_VkDedicatedAllocationImageCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9748,7 +9674,6 @@ void unmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9785,7 +9710,6 @@ void unmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9832,7 +9756,6 @@ void unmarshal_VkTextureLODGatherFormatPropertiesAMD(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9944,7 +9867,6 @@ void unmarshal_VkExternalMemoryImageCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -9976,7 +9898,6 @@ void unmarshal_VkExportMemoryAllocateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10011,7 +9932,6 @@ void unmarshal_VkImportMemoryWin32HandleInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10051,15 +9971,18 @@ void unmarshal_VkExportMemoryWin32HandleInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     // WARNING PTR CHECK
-    forUnmarshaling->pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    const SECURITY_ATTRIBUTES* check_pAttributes;
+    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pAttributes)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
+        if (!(check_pAttributes))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
+        }
         vkStream->read((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
     }
     vkStream->read((DWORD*)&forUnmarshaling->dwAccess, sizeof(DWORD));
@@ -10110,12 +10033,10 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->acquireCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount * sizeof(const VkDeviceMemory));
     if (forUnmarshaling->acquireCount)
     {
         uint64_t* cgen_var_284;
@@ -10123,12 +10044,9 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
         vkStream->read((uint64_t*)cgen_var_284, forUnmarshaling->acquireCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_284, (VkDeviceMemory*)forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireKeys, forUnmarshaling->acquireCount * sizeof(const uint64_t));
     vkStream->read((uint64_t*)forUnmarshaling->pAcquireKeys, forUnmarshaling->acquireCount * sizeof(const uint64_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAcquireTimeoutMilliseconds, forUnmarshaling->acquireCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pAcquireTimeoutMilliseconds, forUnmarshaling->acquireCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->releaseCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount * sizeof(const VkDeviceMemory));
     if (forUnmarshaling->releaseCount)
     {
         uint64_t* cgen_var_285;
@@ -10136,7 +10054,6 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
         vkStream->read((uint64_t*)cgen_var_285, forUnmarshaling->releaseCount * 8);
         vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_285, (VkDeviceMemory*)forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount);
     }
-    vkStream->alloc((void**)&forUnmarshaling->pReleaseKeys, forUnmarshaling->releaseCount * sizeof(const uint64_t));
     vkStream->read((uint64_t*)forUnmarshaling->pReleaseKeys, forUnmarshaling->releaseCount * sizeof(const uint64_t));
 }
 
@@ -10168,12 +10085,10 @@ void unmarshal_VkValidationFlagsEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->disabledValidationCheckCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDisabledValidationChecks, forUnmarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT));
     vkStream->read((VkValidationCheckEXT*)forUnmarshaling->pDisabledValidationChecks, forUnmarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT));
 }
 
@@ -10211,16 +10126,19 @@ void unmarshal_VkViSurfaceCreateInfoNN(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkViSurfaceCreateFlagsNN*)&forUnmarshaling->flags, sizeof(VkViSurfaceCreateFlagsNN));
     // WARNING PTR CHECK
-    forUnmarshaling->window = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_window;
+    check_window = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->window)
     {
-        vkStream->alloc((void**)&forUnmarshaling->window, sizeof(uint8_t));
+        if (!(check_window))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->window inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->window, sizeof(uint8_t));
     }
 }
@@ -10260,7 +10178,6 @@ void unmarshal_VkConditionalRenderingBeginInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10297,7 +10214,6 @@ void unmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10330,7 +10246,6 @@ void unmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10364,7 +10279,6 @@ void unmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10400,7 +10314,6 @@ void unmarshal_VkDeviceGeneratedCommandsLimitsNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10484,14 +10397,12 @@ void unmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, sizeof(VkPipelineBindPoint));
     vkStream->read((VkIndirectCommandsLayoutUsageFlagsNVX*)&forUnmarshaling->flags, sizeof(VkIndirectCommandsLayoutUsageFlagsNVX));
     vkStream->read((uint32_t*)&forUnmarshaling->tokenCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pTokens, forUnmarshaling->tokenCount * sizeof(const VkIndirectCommandsLayoutTokenNVX));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->tokenCount; ++i)
     {
         unmarshal_VkIndirectCommandsLayoutTokenNVX(vkStream, (VkIndirectCommandsLayoutTokenNVX*)(forUnmarshaling->pTokens + i));
@@ -10545,7 +10456,6 @@ void unmarshal_VkCmdProcessCommandsInfoNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10556,7 +10466,6 @@ void unmarshal_VkCmdProcessCommandsInfoNVX(
     vkStream->read((uint64_t*)&cgen_var_298, 1 * 8);
     vkStream->handleMapping()->mapHandles_u64_VkIndirectCommandsLayoutNVX(&cgen_var_298, (VkIndirectCommandsLayoutNVX*)&forUnmarshaling->indirectCommandsLayout, 1);
     vkStream->read((uint32_t*)&forUnmarshaling->indirectCommandsTokenCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pIndirectCommandsTokens, forUnmarshaling->indirectCommandsTokenCount * sizeof(const VkIndirectCommandsTokenNVX));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->indirectCommandsTokenCount; ++i)
     {
         unmarshal_VkIndirectCommandsTokenNVX(vkStream, (VkIndirectCommandsTokenNVX*)(forUnmarshaling->pIndirectCommandsTokens + i));
@@ -10606,7 +10515,6 @@ void unmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10652,16 +10560,12 @@ void unmarshal_VkObjectTableCreateInfoNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->objectCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pObjectEntryTypes, forUnmarshaling->objectCount * sizeof(const VkObjectEntryTypeNVX));
     vkStream->read((VkObjectEntryTypeNVX*)forUnmarshaling->pObjectEntryTypes, forUnmarshaling->objectCount * sizeof(const VkObjectEntryTypeNVX));
-    vkStream->alloc((void**)&forUnmarshaling->pObjectEntryCounts, forUnmarshaling->objectCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pObjectEntryCounts, forUnmarshaling->objectCount * sizeof(const uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pObjectEntryUsageFlags, forUnmarshaling->objectCount * sizeof(const VkObjectEntryUsageFlagsNVX));
     vkStream->read((VkObjectEntryUsageFlagsNVX*)forUnmarshaling->pObjectEntryUsageFlags, forUnmarshaling->objectCount * sizeof(const VkObjectEntryUsageFlagsNVX));
     vkStream->read((uint32_t*)&forUnmarshaling->maxUniformBuffersPerDescriptor, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->maxStorageBuffersPerDescriptor, sizeof(uint32_t));
@@ -10860,17 +10764,20 @@ void unmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkBool32*)&forUnmarshaling->viewportWScalingEnable, sizeof(VkBool32));
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pViewportWScalings = (const VkViewportWScalingNV*)(uintptr_t)vkStream->getBe64();
+    const VkViewportWScalingNV* check_pViewportWScalings;
+    check_pViewportWScalings = (const VkViewportWScalingNV*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pViewportWScalings)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pViewportWScalings, forUnmarshaling->viewportCount * sizeof(const VkViewportWScalingNV));
+        if (!(check_pViewportWScalings))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pViewportWScalings inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
         {
             unmarshal_VkViewportWScalingNV(vkStream, (VkViewportWScalingNV*)(forUnmarshaling->pViewportWScalings + i));
@@ -10919,7 +10826,6 @@ void unmarshal_VkSurfaceCapabilities2EXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10963,7 +10869,6 @@ void unmarshal_VkDisplayPowerInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -10995,7 +10900,6 @@ void unmarshal_VkDeviceEventInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11027,7 +10931,6 @@ void unmarshal_VkDisplayEventInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11059,7 +10962,6 @@ void unmarshal_VkSwapchainCounterCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11155,16 +11057,19 @@ void unmarshal_VkPresentTimesInfoGOOGLE(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pTimes = (const VkPresentTimeGOOGLE*)(uintptr_t)vkStream->getBe64();
+    const VkPresentTimeGOOGLE* check_pTimes;
+    check_pTimes = (const VkPresentTimeGOOGLE*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pTimes)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pTimes, forUnmarshaling->swapchainCount * sizeof(const VkPresentTimeGOOGLE));
+        if (!(check_pTimes))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pTimes inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->swapchainCount; ++i)
         {
             unmarshal_VkPresentTimeGOOGLE(vkStream, (VkPresentTimeGOOGLE*)(forUnmarshaling->pTimes + i));
@@ -11205,7 +11110,6 @@ void unmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11270,17 +11174,20 @@ void unmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineViewportSwizzleStateCreateFlagsNV*)&forUnmarshaling->flags, sizeof(VkPipelineViewportSwizzleStateCreateFlagsNV));
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pViewportSwizzles = (const VkViewportSwizzleNV*)(uintptr_t)vkStream->getBe64();
+    const VkViewportSwizzleNV* check_pViewportSwizzles;
+    check_pViewportSwizzles = (const VkViewportSwizzleNV*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pViewportSwizzles)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pViewportSwizzles, forUnmarshaling->viewportCount * sizeof(const VkViewportSwizzleNV));
+        if (!(check_pViewportSwizzles))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pViewportSwizzles inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
         {
             unmarshal_VkViewportSwizzleNV(vkStream, (VkViewportSwizzleNV*)(forUnmarshaling->pViewportSwizzles + i));
@@ -11315,7 +11222,6 @@ void unmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11359,7 +11265,6 @@ void unmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11367,10 +11272,14 @@ void unmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     vkStream->read((VkDiscardRectangleModeEXT*)&forUnmarshaling->discardRectangleMode, sizeof(VkDiscardRectangleModeEXT));
     vkStream->read((uint32_t*)&forUnmarshaling->discardRectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pDiscardRectangles = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
+    const VkRect2D* check_pDiscardRectangles;
+    check_pDiscardRectangles = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pDiscardRectangles)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pDiscardRectangles, forUnmarshaling->discardRectangleCount * sizeof(const VkRect2D));
+        if (!(check_pDiscardRectangles))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pDiscardRectangles inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->discardRectangleCount; ++i)
         {
             unmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pDiscardRectangles + i));
@@ -11413,7 +11322,6 @@ void unmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11455,7 +11363,6 @@ void unmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11516,7 +11423,6 @@ void unmarshal_VkHdrMetadataEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11564,16 +11470,19 @@ void unmarshal_VkIOSSurfaceCreateInfoMVK(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkIOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, sizeof(VkIOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
-    forUnmarshaling->pView = (const void*)(uintptr_t)vkStream->getBe64();
+    const void* check_pView;
+    check_pView = (const void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pView)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pView, sizeof(const uint8_t));
+        if (!(check_pView))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pView inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pView, sizeof(const uint8_t));
     }
 }
@@ -11612,16 +11521,19 @@ void unmarshal_VkMacOSSurfaceCreateInfoMVK(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkMacOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, sizeof(VkMacOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
-    forUnmarshaling->pView = (const void*)(uintptr_t)vkStream->getBe64();
+    const void* check_pView;
+    check_pView = (const void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pView)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pView, sizeof(const uint8_t));
+        if (!(check_pView))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pView inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pView, sizeof(const uint8_t));
     }
 }
@@ -11659,7 +11571,6 @@ void unmarshal_VkDebugUtilsObjectNameInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11698,7 +11609,6 @@ void unmarshal_VkDebugUtilsObjectTagInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11706,7 +11616,6 @@ void unmarshal_VkDebugUtilsObjectTagInfoEXT(
     vkStream->read((uint64_t*)&forUnmarshaling->objectHandle, sizeof(uint64_t));
     vkStream->read((uint64_t*)&forUnmarshaling->tagName, sizeof(uint64_t));
     forUnmarshaling->tagSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
     vkStream->read((void*)forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -11736,7 +11645,6 @@ void unmarshal_VkDebugUtilsLabelEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11805,7 +11713,6 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11815,10 +11722,14 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->loadStringInPlace((char**)&forUnmarshaling->pMessage);
     vkStream->read((uint32_t*)&forUnmarshaling->queueLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pQueueLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
+    VkDebugUtilsLabelEXT* check_pQueueLabels;
+    check_pQueueLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pQueueLabels)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pQueueLabels, forUnmarshaling->queueLabelCount * sizeof(VkDebugUtilsLabelEXT));
+        if (!(check_pQueueLabels))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pQueueLabels inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->queueLabelCount; ++i)
         {
             unmarshal_VkDebugUtilsLabelEXT(vkStream, (VkDebugUtilsLabelEXT*)(forUnmarshaling->pQueueLabels + i));
@@ -11826,10 +11737,14 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     }
     vkStream->read((uint32_t*)&forUnmarshaling->cmdBufLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pCmdBufLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
+    VkDebugUtilsLabelEXT* check_pCmdBufLabels;
+    check_pCmdBufLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pCmdBufLabels)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pCmdBufLabels, forUnmarshaling->cmdBufLabelCount * sizeof(VkDebugUtilsLabelEXT));
+        if (!(check_pCmdBufLabels))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pCmdBufLabels inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->cmdBufLabelCount; ++i)
         {
             unmarshal_VkDebugUtilsLabelEXT(vkStream, (VkDebugUtilsLabelEXT*)(forUnmarshaling->pCmdBufLabels + i));
@@ -11837,10 +11752,14 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     }
     vkStream->read((uint32_t*)&forUnmarshaling->objectCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pObjects = (VkDebugUtilsObjectNameInfoEXT*)(uintptr_t)vkStream->getBe64();
+    VkDebugUtilsObjectNameInfoEXT* check_pObjects;
+    check_pObjects = (VkDebugUtilsObjectNameInfoEXT*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pObjects)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pObjects, forUnmarshaling->objectCount * sizeof(VkDebugUtilsObjectNameInfoEXT));
+        if (!(check_pObjects))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pObjects inconsistent between guest and host\n");
+        }
         for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->objectCount; ++i)
         {
             unmarshal_VkDebugUtilsObjectNameInfoEXT(vkStream, (VkDebugUtilsObjectNameInfoEXT*)(forUnmarshaling->pObjects + i));
@@ -11884,7 +11803,6 @@ void unmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11893,10 +11811,14 @@ void unmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     vkStream->read((VkDebugUtilsMessageTypeFlagsEXT*)&forUnmarshaling->messageType, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
     forUnmarshaling->pfnUserCallback = (PFN_vkDebugUtilsMessengerCallbackEXT)vkStream->getBe64();
     // WARNING PTR CHECK
-    forUnmarshaling->pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_pUserData;
+    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pUserData)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pUserData, sizeof(uint8_t));
+        if (!(check_pUserData))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pUserData, sizeof(uint8_t));
     }
 }
@@ -11928,7 +11850,6 @@ void unmarshal_VkAndroidHardwareBufferUsageANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -11961,7 +11882,6 @@ void unmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12001,7 +11921,6 @@ void unmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12040,11 +11959,9 @@ void unmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
-    vkStream->alloc((void**)&forUnmarshaling->buffer, sizeof(AHardwareBuffer));
     vkStream->read((AHardwareBuffer*)forUnmarshaling->buffer, sizeof(AHardwareBuffer));
 }
 
@@ -12075,7 +11992,6 @@ void unmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12109,7 +12025,6 @@ void unmarshal_VkExternalFormatANDROID(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12143,7 +12058,6 @@ void unmarshal_VkSamplerReductionModeCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12176,7 +12090,6 @@ void unmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12241,14 +12154,12 @@ void unmarshal_VkSampleLocationsInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkSampleCountFlagBits*)&forUnmarshaling->sampleLocationsPerPixel, sizeof(VkSampleCountFlagBits));
     unmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->sampleLocationGridSize));
     vkStream->read((uint32_t*)&forUnmarshaling->sampleLocationsCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pSampleLocations, forUnmarshaling->sampleLocationsCount * sizeof(const VkSampleLocationEXT));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->sampleLocationsCount; ++i)
     {
         unmarshal_VkSampleLocationEXT(vkStream, (VkSampleLocationEXT*)(forUnmarshaling->pSampleLocations + i));
@@ -12321,18 +12232,15 @@ void unmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->attachmentInitialSampleLocationsCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pAttachmentInitialSampleLocations, forUnmarshaling->attachmentInitialSampleLocationsCount * sizeof(const VkAttachmentSampleLocationsEXT));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentInitialSampleLocationsCount; ++i)
     {
         unmarshal_VkAttachmentSampleLocationsEXT(vkStream, (VkAttachmentSampleLocationsEXT*)(forUnmarshaling->pAttachmentInitialSampleLocations + i));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->postSubpassSampleLocationsCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pPostSubpassSampleLocations, forUnmarshaling->postSubpassSampleLocationsCount * sizeof(const VkSubpassSampleLocationsEXT));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->postSubpassSampleLocationsCount; ++i)
     {
         unmarshal_VkSubpassSampleLocationsEXT(vkStream, (VkSubpassSampleLocationsEXT*)(forUnmarshaling->pPostSubpassSampleLocations + i));
@@ -12365,7 +12273,6 @@ void unmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12402,7 +12309,6 @@ void unmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12438,7 +12344,6 @@ void unmarshal_VkMultisamplePropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12472,7 +12377,6 @@ void unmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12509,7 +12413,6 @@ void unmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12548,7 +12451,6 @@ void unmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12586,7 +12488,6 @@ void unmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12632,7 +12533,6 @@ void unmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12641,10 +12541,14 @@ void unmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     vkStream->read((VkBool32*)&forUnmarshaling->coverageModulationTableEnable, sizeof(VkBool32));
     vkStream->read((uint32_t*)&forUnmarshaling->coverageModulationTableCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    forUnmarshaling->pCoverageModulationTable = (const float*)(uintptr_t)vkStream->getBe64();
+    const float* check_pCoverageModulationTable;
+    check_pCoverageModulationTable = (const float*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pCoverageModulationTable)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pCoverageModulationTable, forUnmarshaling->coverageModulationTableCount * sizeof(const float));
+        if (!(check_pCoverageModulationTable))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pCoverageModulationTable inconsistent between guest and host\n");
+        }
         vkStream->read((float*)forUnmarshaling->pCoverageModulationTable, forUnmarshaling->coverageModulationTableCount * sizeof(const float));
     }
 }
@@ -12683,13 +12587,11 @@ void unmarshal_VkValidationCacheCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkValidationCacheCreateFlagsEXT*)&forUnmarshaling->flags, sizeof(VkValidationCacheCreateFlagsEXT));
     forUnmarshaling->initialDataSize = (size_t)vkStream->getBe64();
-    vkStream->alloc((void**)&forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
     vkStream->read((void*)forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -12720,7 +12622,6 @@ void unmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12757,12 +12658,10 @@ void unmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->bindingCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pBindingFlags, forUnmarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT));
     vkStream->read((VkDescriptorBindingFlagsEXT*)forUnmarshaling->pBindingFlags, forUnmarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT));
 }
 
@@ -12810,7 +12709,6 @@ void unmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12883,7 +12781,6 @@ void unmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -12938,12 +12835,10 @@ void unmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorSetCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pDescriptorCounts, forUnmarshaling->descriptorSetCount * sizeof(const uint32_t));
     vkStream->read((uint32_t*)forUnmarshaling->pDescriptorCounts, forUnmarshaling->descriptorSetCount * sizeof(const uint32_t));
 }
 
@@ -12972,7 +12867,6 @@ void unmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13008,7 +12902,6 @@ void unmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13049,16 +12942,19 @@ void unmarshal_VkImportMemoryHostPointerInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
     // WARNING PTR CHECK
-    forUnmarshaling->pHostPointer = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_pHostPointer;
+    check_pHostPointer = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pHostPointer)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pHostPointer, sizeof(uint8_t));
+        if (!(check_pHostPointer))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pHostPointer inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pHostPointer, sizeof(uint8_t));
     }
 }
@@ -13088,7 +12984,6 @@ void unmarshal_VkMemoryHostPointerPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13120,7 +13015,6 @@ void unmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13169,7 +13063,6 @@ void unmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13216,7 +13109,6 @@ void unmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13268,12 +13160,10 @@ void unmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((uint32_t*)&forUnmarshaling->vertexBindingDivisorCount, sizeof(uint32_t));
-    vkStream->alloc((void**)&forUnmarshaling->pVertexBindingDivisors, forUnmarshaling->vertexBindingDivisorCount * sizeof(const VkVertexInputBindingDivisorDescriptionEXT));
     for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexBindingDivisorCount; ++i)
     {
         unmarshal_VkVertexInputBindingDivisorDescriptionEXT(vkStream, (VkVertexInputBindingDivisorDescriptionEXT*)(forUnmarshaling->pVertexBindingDivisors + i));
@@ -13309,7 +13199,6 @@ void unmarshal_VkQueueFamilyCheckpointPropertiesNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13348,16 +13237,19 @@ void unmarshal_VkCheckpointDataNV(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineStageFlagBits*)&forUnmarshaling->stage, sizeof(VkPipelineStageFlagBits));
     // WARNING PTR CHECK
-    forUnmarshaling->pCheckpointMarker = (void*)(uintptr_t)vkStream->getBe64();
+    void* check_pCheckpointMarker;
+    check_pCheckpointMarker = (void*)(uintptr_t)vkStream->getBe64();
     if (forUnmarshaling->pCheckpointMarker)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pCheckpointMarker, sizeof(uint8_t));
+        if (!(check_pCheckpointMarker))
+        {
+            fprintf(stderr, "fatal: forUnmarshaling->pCheckpointMarker inconsistent between guest and host\n");
+        }
         vkStream->read((void*)forUnmarshaling->pCheckpointMarker, sizeof(uint8_t));
     }
 }
@@ -13391,7 +13283,6 @@ void unmarshal_VkImportColorBufferGOOGLE(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
@@ -13427,7 +13318,6 @@ void unmarshal_VkImportPhysicalAddressGOOGLE(
     forUnmarshaling->pNext = nullptr;
     if (pNext_size)
     {
-        vkStream->alloc((void**)&forUnmarshaling->pNext, pNext_size);
         vkStream->read((void*)forUnmarshaling->pNext, sizeof(VkStructureType));
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
