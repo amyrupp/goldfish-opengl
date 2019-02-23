@@ -16,6 +16,7 @@
 #include "IOStream.h"
 
 #include "android/base/Pool.h"
+#include "android/base/Tracing.h"
 
 #include <vector>
 
@@ -47,6 +48,7 @@ public:
 
     ssize_t read(void *buffer, size_t size) override {
         commitWrite();
+        android::base::ScopedTrace("VulkanStream readback");
         if (!mStream->readFully(buffer, size)) {
             ALOGE("FATAL: Could not read back %zu bytes", size);
             abort();
@@ -84,6 +86,7 @@ private:
     }
 
     void commitWrite() {
+        android::base::ScopedTrace("VulkanStream host write");
         mStream->flush();
 
         if (!valid()) {
