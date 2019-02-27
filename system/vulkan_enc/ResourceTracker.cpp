@@ -663,8 +663,7 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_get_physical_device_properties2",
             "VK_KHR_sampler_ycbcr_conversion",
-            // TODO:
-            // VK_KHR_external_memory_capabilities
+            "VK_KHR_external_memory_capabilities",
         };
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -734,6 +733,7 @@ public:
             "VK_KHR_dedicated_allocation",
             "VK_KHR_bind_memory2",
             "VK_KHR_sampler_ycbcr_conversion",
+            "VK_KHR_external_memory",
             // "VK_KHR_maintenance2",
             // "VK_KHR_maintenance3",
             // TODO:
@@ -741,6 +741,8 @@ public:
         };
 
         VkEncoder* enc = (VkEncoder*)context;
+
+        bool hostHasExternalMemorySupport = false;
 
         if (mHostDeviceExtensions.empty()) {
             uint32_t hostPropCount = 0;
@@ -753,6 +755,15 @@ public:
 
             if (hostRes != VK_SUCCESS) {
                 return hostRes;
+            }
+
+            for (uint32_t i = 0; i < hostPropCount; ++i) {
+                if (!strcmp("VK_KHR_external_memory_win32",
+                            mHostDeviceExtensions[i].extensionName) ||
+                    !strcmp("VK_KHR_external_memory_fd",
+                            mHostDeviceExtensions[i].extensionName)) {
+                    hostHasExternalMemorySupport = true;
+                }
             }
         }
 
@@ -779,6 +790,14 @@ public:
 
         for (auto& anbExtProp: anbExtProps) {
             filteredExts.push_back(anbExtProp);
+        }
+
+        if (hostHasExternalMemorySupport) {
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+            filteredExts.push_back({
+                "VK_ANDROID_external_memory_android_hardware_buffer", 7
+            });
+#endif
         }
 
         if (pPropertyCount) {
