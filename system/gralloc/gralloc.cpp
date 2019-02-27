@@ -530,20 +530,24 @@ static int gralloc_alloc(alloc_device_t* dev,
 
     int bpp = 0;
     int align = 1;
+            fprintf(stderr, "%s: format 0x%x!\n", __func__, format);
     switch (format) {
         case HAL_PIXEL_FORMAT_RGBA_8888:
         case HAL_PIXEL_FORMAT_RGBX_8888:
         case HAL_PIXEL_FORMAT_BGRA_8888:
+            fprintf(stderr, "%s: rgba8\n", __func__);
             bpp = 4;
             glFormat = GL_RGBA;
             glType = GL_UNSIGNED_BYTE;
             break;
         case HAL_PIXEL_FORMAT_RGB_888:
+            fprintf(stderr, "%s: rgb8\n", __func__);
             bpp = 3;
             glFormat = GL_RGB;
             glType = GL_UNSIGNED_BYTE;
             break;
         case HAL_PIXEL_FORMAT_RGB_565:
+            fprintf(stderr, "%s: rgb565\n", __func__);
             bpp = 2;
             // Workaround: distinguish vs the RGB8/RGBA8
             // by changing |glFormat| to GL_RGB565
@@ -553,11 +557,13 @@ static int gralloc_alloc(alloc_device_t* dev,
             break;
 #if PLATFORM_SDK_VERSION >= 26
         case HAL_PIXEL_FORMAT_RGBA_FP16:
+            fprintf(stderr, "%s: rgba16f\n", __func__);
             bpp = 8;
             glFormat = GL_RGBA16F;
             glType = GL_HALF_FLOAT;
             break;
         case HAL_PIXEL_FORMAT_RGBA_1010102:
+            fprintf(stderr, "%s: rgba1010102\n", __func__);
             bpp = 4;
             glFormat = GL_RGB10_A2;
             glType = GL_UNSIGNED_INT_2_10_10_10_REV;
@@ -569,6 +575,7 @@ static int gralloc_alloc(alloc_device_t* dev,
 #elif PLATFORM_SDK_VERSION >= 16
         case HAL_PIXEL_FORMAT_RAW_SENSOR:
 #endif
+            fprintf(stderr, "%s: raw16y16sensor\n", __func__);
             bpp = 2;
             align = 16*bpp;
             if (! ((sw_read || hw_cam_read) && (sw_write || hw_cam_write) ) ) {
@@ -582,6 +589,9 @@ static int gralloc_alloc(alloc_device_t* dev,
 #if PLATFORM_SDK_VERSION >= 17
         case HAL_PIXEL_FORMAT_BLOB:
             bpp = 1;
+
+            fprintf(stderr, "%s: blob format!\n", __func__);
+
             if (! (sw_read) ) {
                 // Blob data cannot be used by HW other than camera emulator
                 // But there is a CTS test trying to have access to it
@@ -594,12 +604,14 @@ static int gralloc_alloc(alloc_device_t* dev,
             break;
 #endif // PLATFORM_SDK_VERSION >= 17
         case HAL_PIXEL_FORMAT_YCrCb_420_SP:
+            fprintf(stderr, "%s: yuv420\n", __func__);
             align = 1;
             bpp = 1; // per-channel bpp
             yuv_format = true;
             // Not expecting to actually create any GL surfaces for this
             break;
         case HAL_PIXEL_FORMAT_YV12:
+            fprintf(stderr, "%s: yv12\n", __func__);
             align = 16;
             bpp = 1; // per-channel bpp
             yuv_format = true;
@@ -609,6 +621,7 @@ static int gralloc_alloc(alloc_device_t* dev,
             selectedEmuFrameworkFormat = FRAMEWORK_FORMAT_YV12;
             break;
         case HAL_PIXEL_FORMAT_YCbCr_420_888:
+            fprintf(stderr, "%s: yuv420888\n", __func__);
             align = 1;
             bpp = 1; // per-channel bpp
             yuv_format = true;
@@ -630,7 +643,7 @@ static int gralloc_alloc(alloc_device_t* dev,
     // read back from the color buffer, which requires that there is a buffer
     //
 #if PLATFORM_SDK_VERSION >= 17
-    bool needHostCb = ((!yuv_format && frameworkFormat != HAL_PIXEL_FORMAT_BLOB) ||
+    bool needHostCb = ((!yuv_format) ||
 #else
     bool needHostCb = (!yuv_format ||
 #endif
@@ -692,7 +705,7 @@ static int gralloc_alloc(alloc_device_t* dev,
         // round to page size;
         ashmem_size = (ashmem_size + (PAGE_SIZE-1)) & ~(PAGE_SIZE-1);
 
-        ALOGD("%s: Creating ashmem region of size %d\n", __FUNCTION__, ashmem_size);
+        ALOGD("%s: Creating ashmem region of size %d----------------\n", __FUNCTION__, ashmem_size);
         fd = ashmem_create_region("gralloc-buffer", ashmem_size);
         if (fd < 0) {
             ALOGE("gralloc_alloc failed to create ashmem region: %s\n",

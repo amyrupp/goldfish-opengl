@@ -663,8 +663,7 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_get_physical_device_properties2",
             "VK_KHR_sampler_ycbcr_conversion",
-            // TODO:
-            // VK_KHR_external_memory_capabilities
+            "VK_KHR_external_memory_capabilities",
         };
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -734,6 +733,7 @@ public:
             "VK_KHR_dedicated_allocation",
             "VK_KHR_bind_memory2",
             "VK_KHR_sampler_ycbcr_conversion",
+            "VK_KHR_external_memory",
             // "VK_KHR_maintenance2",
             // "VK_KHR_maintenance3",
             // TODO:
@@ -768,6 +768,7 @@ public:
         VkExtensionProperties anbExtProps[] = {
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
             { "VK_ANDROID_native_buffer", 7 },
+            { "VK_ANDROID_external_memory_android_hardware_buffer", 7 },
 #endif
 #ifdef VK_USE_PLATFORM_FUCHSIA
             { "VK_KHR_external_memory", 1 },
@@ -1146,6 +1147,7 @@ public:
             !isHostVisibleMemoryTypeIndexForGuest(
                 &mHostVisibleMemoryVirtInfo,
                 pAllocateInfo->memoryTypeIndex);
+            ALOGD("%s: should pass through dedicated? %d\n", __func__, shouldPassThroughDedicatedAllocInfo);
 
         if (!exportAllocateInfoPtr &&
             (importAhbInfoPtr || importPhysAddrInfoPtr) &&
@@ -1160,6 +1162,7 @@ public:
 
         if (shouldPassThroughDedicatedAllocInfo &&
             dedicatedAllocInfoPtr) {
+            ALOGD("%s: Pass through dedicated\n", __func__);
             dedicatedAllocInfo = *dedicatedAllocInfoPtr;
             structChain->pNext =
                 (vk_struct_common*)(&dedicatedAllocInfo);
@@ -1243,6 +1246,7 @@ public:
                 bufferSize = bufCi.size;
             }
 
+            ALOGD("%s: img buf %d %d\n", __func__, hasDedicatedImage, hasDedicatedBuffer);
             VkResult ahbCreateRes =
                 createAndroidHardwareBuffer(
                     hasDedicatedImage,
@@ -1273,6 +1277,7 @@ public:
                 AHardwareBuffer_getNativeHandle(ahw);
             const cb_handle_t* cb_handle =
                 reinterpret_cast<const cb_handle_t*>(handle);
+            fprintf(stderr, "%s: add cb info. cb host handle %u\n", __func__, cb_handle->hostHandle);;
             importCbInfo.colorBuffer = cb_handle->hostHandle;
             structChain =
                 vk_append_struct(structChain, (vk_struct_common*)(&importCbInfo));

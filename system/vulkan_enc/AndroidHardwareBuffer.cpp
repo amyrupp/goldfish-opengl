@@ -18,6 +18,8 @@
 #include "vk_format_info.h"
 #include "vk_util.h"
 
+#include <log/log.h>
+
 namespace goldfish_vk {
 
 // From Intel ANV implementation.
@@ -203,23 +205,27 @@ VkResult createAndroidHardwareBuffer(
     uint32_t format = 0;
     uint64_t usage = 0;
 
+    ALOGD("%s: call img %d buf %d\n", __func__, hasDedicatedImage, hasDedicatedBuffer);
     /* If caller passed dedicated information. */
     if (hasDedicatedImage) {
        w = imageExtent.width;
        h = imageExtent.height;
        layers = imageLayers;
+        ALOGD("%s: dedicated image; w h %u %u\n", __func__, w, h);
        format = android_format_from_vk(imageFormat);
        usage = goldfish_ahw_usage_from_vk_usage(imageCreateFlags, imageUsage);
     } else if (hasDedicatedBuffer) {
        w = bufferSize;
        format = AHARDWAREBUFFER_FORMAT_BLOB;
        usage = AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN |
-               AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN;
+               AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN |
+               AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE;
     } else {
        w = allocationInfoAllocSize;
        format = AHARDWAREBUFFER_FORMAT_BLOB;
        usage = AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN |
-               AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN;
+               AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN |
+               AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE;
     }
 
     struct AHardwareBuffer *ahw = NULL;
