@@ -663,8 +663,7 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_get_physical_device_properties2",
             "VK_KHR_sampler_ycbcr_conversion",
-            // TODO:
-            // VK_KHR_external_memory_capabilities
+            "VK_KHR_external_memory_capabilities",
         };
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -734,6 +733,7 @@ public:
             "VK_KHR_dedicated_allocation",
             "VK_KHR_bind_memory2",
             "VK_KHR_sampler_ycbcr_conversion",
+            "VK_KHR_external_memory",
             // "VK_KHR_maintenance2",
             // "VK_KHR_maintenance3",
             // TODO:
@@ -768,6 +768,7 @@ public:
         VkExtensionProperties anbExtProps[] = {
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
             { "VK_ANDROID_native_buffer", 7 },
+            { "VK_ANDROID_external_memory_android_hardware_buffer", 7 },
 #endif
 #ifdef VK_USE_PLATFORM_FUCHSIA
             { "VK_KHR_external_memory", 1 },
