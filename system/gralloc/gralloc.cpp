@@ -530,6 +530,7 @@ static int gralloc_alloc(alloc_device_t* dev,
 
     int bpp = 0;
     int align = 1;
+            fprintf(stderr, "%s: format 0x%x!\n", __func__, format);
     switch (format) {
         case HAL_PIXEL_FORMAT_RGBA_8888:
         case HAL_PIXEL_FORMAT_RGBX_8888:
@@ -582,6 +583,9 @@ static int gralloc_alloc(alloc_device_t* dev,
 #if PLATFORM_SDK_VERSION >= 17
         case HAL_PIXEL_FORMAT_BLOB:
             bpp = 1;
+
+            fprintf(stderr, "%s: blob format!\n", __func__);
+
             if (! (sw_read) ) {
                 // Blob data cannot be used by HW other than camera emulator
                 // But there is a CTS test trying to have access to it
@@ -630,7 +634,7 @@ static int gralloc_alloc(alloc_device_t* dev,
     // read back from the color buffer, which requires that there is a buffer
     //
 #if PLATFORM_SDK_VERSION >= 17
-    bool needHostCb = ((!yuv_format && frameworkFormat != HAL_PIXEL_FORMAT_BLOB) ||
+    bool needHostCb = ((!yuv_format) ||
 #else
     bool needHostCb = (!yuv_format ||
 #endif
@@ -692,7 +696,7 @@ static int gralloc_alloc(alloc_device_t* dev,
         // round to page size;
         ashmem_size = (ashmem_size + (PAGE_SIZE-1)) & ~(PAGE_SIZE-1);
 
-        ALOGD("%s: Creating ashmem region of size %d\n", __FUNCTION__, ashmem_size);
+        ALOGD("%s: Creating ashmem region of size %d----------------\n", __FUNCTION__, ashmem_size);
         fd = ashmem_create_region("gralloc-buffer", ashmem_size);
         if (fd < 0) {
             ALOGE("gralloc_alloc failed to create ashmem region: %s\n",
