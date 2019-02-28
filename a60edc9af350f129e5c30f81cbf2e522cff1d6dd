@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "574a62e4_b7302404",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-28T00:26:58Z",
+      "side": 1,
+      "message": "TBD: whether this is that or (usage \u0026 VK_USAGE_COLOR_ATTACHMENT_BIT) \u0026\u0026 (usage \u0026 VK_IMAGE_USAGE_SCANOUT_BIT_GOOGLE)",
+      "revId": "a60edc9af350f129e5c30f81cbf2e522cff1d6dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
