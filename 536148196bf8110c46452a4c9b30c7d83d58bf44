@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d281aed7_cf272ef9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-02-28T20:11:26Z",
+      "side": 1,
+      "message": "does this work on mac? (host build)",
+      "range": {
+        "startLine": 1829,
+        "startChar": 15,
+        "endLine": 1829,
+        "endChar": 27
+      },
+      "revId": "536148196bf8110c46452a4c9b30c7d83d58bf44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
