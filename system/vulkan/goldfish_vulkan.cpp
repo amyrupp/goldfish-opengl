@@ -237,6 +237,7 @@ VKAPI_ATTR
 VkResult CreateInstance(const VkInstanceCreateInfo* create_info,
                         const VkAllocationCallbacks* allocator,
                         VkInstance* out_instance) {
+    ALOGD("%s: call\n", __func__);
     AEMU_SCOPED_TRACE("goldfish_vulkan::CreateInstance");
 
     VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
@@ -246,6 +247,7 @@ VkResult CreateInstance(const VkInstanceCreateInfo* create_info,
     }
 
     VkResult res = vkEnc->vkCreateInstance(create_info, nullptr, out_instance);
+    ALOGD("%s: call. host res: %d\n", __func__, res);
 
     return res;
 }
@@ -373,6 +375,7 @@ int OpenDevice(const hw_module_t* /*module*/,
                hw_device_t** device) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::OpenDevice");
 
+    ALOGD("%s: call\n", __func__);
     if (strcmp(id, HWVULKAN_DEVICE_0) == 0) {
         *device = &goldfish_vulkan_device.common;
 #ifdef VK_USE_PLATFORM_FUCHSIA
