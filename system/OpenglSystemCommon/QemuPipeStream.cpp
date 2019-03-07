@@ -15,7 +15,7 @@
 */
 #include "QemuPipeStream.h"
 
-#include <cutils/log.h>
+#include <log/log.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>

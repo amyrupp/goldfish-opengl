@@ -17,7 +17,7 @@
 #define _ERROR_LOG_H_
 
 #if defined(__ANDROID__)
-#    include <cutils/log.h>
+#    include <log/log.h>
 #    define ERR(...)    ALOGE(__VA_ARGS__)
 #    ifdef EMUGL_DEBUG
 #        define DBG(...)    ALOGD(__VA_ARGS__)

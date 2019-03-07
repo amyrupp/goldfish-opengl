@@ -15,7 +15,7 @@
 
 #include "android/emulation/hostpipe/HostGoldfishPipe.h"
 
-#include <cutils/log.h>
+#include <log/log.h>
 
 using android::HostGoldfishPipeDevice;
 
