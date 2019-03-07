@@ -55,7 +55,7 @@ typedef int QEMU_PIPE_HANDLE;
 #include <stdint.h>
 #endif
 
-#include <cutils/log.h>
+#include <log/log.h>
 #ifdef __ANDROID__
 #include <sys/cdefs.h>
 #endif
