@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a59d580b_7d6f0c8a",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-03-11T18:41:10Z",
+      "side": 1,
+      "message": "If host changes are required, suggest protecting this behind a member in EmulatorFeatures struct (EmulatorFeatures.h) and verifying host code path taken.",
+      "revId": "357ca519262eb2b3dfb22327dbde49c91292512e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
