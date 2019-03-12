@@ -22,6 +22,30 @@
       "revId": "95cdab1774c121d278b503876a112498077593f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c4650e_4d9ba5a2",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-12T23:27:05Z",
+      "side": 0,
+      "message": "YV12 is exactly like I420, but the order of the U and V planes is reversed. In the name, \"YV\" refers to the plane order: Y, then V (then U). \"12\" refers to the pixel depth: 12-bits per pixel as for I420.",
+      "parentUuid": "d8e31798_dda762c3",
+      "range": {
+        "startLine": 207,
+        "startChar": 13,
+        "endLine": 207,
+        "endChar": 20
+      },
+      "revId": "95cdab1774c121d278b503876a112498077593f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
