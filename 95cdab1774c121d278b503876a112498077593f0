@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e31798_dda762c3",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-12T23:22:33Z",
+      "side": 0,
+      "message": "Is this true that yv12 has YVU and yun420p has YUV in memory?",
+      "range": {
+        "startLine": 207,
+        "startChar": 13,
+        "endLine": 207,
+        "endChar": 20
+      },
+      "revId": "95cdab1774c121d278b503876a112498077593f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
