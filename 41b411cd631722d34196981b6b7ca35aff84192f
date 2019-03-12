@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac83a039_a5daa5db",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-12T22:41:15Z",
+      "side": 1,
+      "message": "I thought once again, do we assume src and dst have the same size or we convert a subimage from yv12 to (j-top+1)*(right-left+1) in rgb?",
+      "parentUuid": "4ef8cc11_cc8aa614",
+      "range": {
+        "startLine": 261,
+        "startChar": 38,
+        "endLine": 261,
+        "endChar": 75
+      },
+      "revId": "41b411cd631722d34196981b6b7ca35aff84192f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "837caf3c_740de082",
         "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
         "patchSetId": 1
