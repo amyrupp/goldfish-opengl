@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "582579cd_5f5695d2",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-03-13T22:51:59Z",
+      "side": 1,
+      "message": "please see https://b.corp.google.com/issues/64724103; esp on older api levels, this might regress.\n\nPreferred: add new field to cb, glUnsizedFormat, that makes the distinction and is passed to rcUpdateColorBuffer.",
+      "range": {
+        "startLine": 554,
+        "startChar": 12,
+        "endLine": 554,
+        "endChar": 30
+      },
+      "revId": "b60011d27afbde98550bc1a63c5642627ee8440f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
