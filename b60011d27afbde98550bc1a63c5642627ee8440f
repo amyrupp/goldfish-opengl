@@ -22,6 +22,30 @@
       "revId": "b60011d27afbde98550bc1a63c5642627ee8440f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9962551_cce43860",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-03-13T22:59:44Z",
+      "side": 1,
+      "message": "Then maybe unsize the format in ColorBuffer::subUpdate right before glTexSubImage2D? That seeems to be easiest, without changing any rc API",
+      "parentUuid": "582579cd_5f5695d2",
+      "range": {
+        "startLine": 554,
+        "startChar": 12,
+        "endLine": 554,
+        "endChar": 30
+      },
+      "revId": "b60011d27afbde98550bc1a63c5642627ee8440f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
