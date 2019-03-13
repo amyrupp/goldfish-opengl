@@ -551,21 +551,18 @@ static int gralloc_alloc(alloc_device_t* dev,
             break;
         case HAL_PIXEL_FORMAT_RGB_565:
             bpp = 2;
-            // Workaround: distinguish vs the RGB8/RGBA8
-            // by changing |glFormat| to GL_RGB565
-            // (previously, it was still GL_RGB)
-            glFormat = GL_RGB565;
+            glFormat = GL_RGB;
             glType = GL_UNSIGNED_SHORT_5_6_5;
             break;
 #if PLATFORM_SDK_VERSION >= 26
         case HAL_PIXEL_FORMAT_RGBA_FP16:
             bpp = 8;
-            glFormat = GL_RGBA16F;
+            glFormat = GL_RGBA;
             glType = GL_HALF_FLOAT;
             break;
         case HAL_PIXEL_FORMAT_RGBA_1010102:
             bpp = 4;
-            glFormat = GL_RGB10_A2;
+            glFormat = GL_RGBA;
             glType = GL_UNSIGNED_INT_2_10_10_10_REV;
             break;
 #endif // PLATFORM_SDK_VERSION >= 26
