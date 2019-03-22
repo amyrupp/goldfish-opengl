@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8171db92_cfcbefcd",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-22T16:56:52Z",
+      "side": 1,
+      "message": "Is this class only to pass arguments to mAlloc? We could put everything else into GoldfishAddressSpaceBlockProvider.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3194fa6b_33449466",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
         "patchSetId": 3
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "it\u0027s not correct to do that since we can have multiple providers and they all need to only refer to a shared suballocator",
       "parentUuid": "3194fa6b_33449466",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167ad2c6_89f7aa9b",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-22T16:56:52Z",
+      "side": 1,
+      "message": "Could you please add a comment why we cannot have several suballocators?",
+      "parentUuid": "e7f175cb_2bdd98fd",
       "range": {
         "startLine": 39,
         "startChar": 4,
