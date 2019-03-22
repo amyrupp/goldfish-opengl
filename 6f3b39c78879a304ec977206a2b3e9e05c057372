@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7e1206b_21fd0112",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-03-22T17:21:38Z",
+      "side": 1,
+      "message": "The other thing this class does is to cast the void* from SubAllocator to uint64_t; I think it\u0027s worth having this separate since it captures the concept of using SubAllocator only to get physical address numbers,\nand to capture that it is a global object. static SubAllocator* member in the provider class would be less clear, at least to me.",
+      "parentUuid": "8171db92_cfcbefcd",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3194fa6b_33449466",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d82ab6_5d8e9db7",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-03-22T17:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "167ad2c6_89f7aa9b",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
