@@ -296,4 +296,11 @@ void subFreeHostMemory(SubAlloc* toFree) {
     memset(toFree, 0x0, sizeof(SubAlloc));
 }
 
+bool canSubAlloc(android::base::SubAllocator* subAlloc, VkDeviceSize size) {
+    auto ptr = subAlloc->alloc(size);
+    if (!ptr) return false;
+    subAlloc->free(ptr);
+    return true;
+}
+
 } // namespace goldfish_vk
