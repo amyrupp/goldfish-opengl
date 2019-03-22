@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3194fa6b_33449466",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-22T16:35:27Z",
+      "side": 1,
+      "message": "Is it possible to put android::base::SubAllocator into GoldfishAddressSpaceBlockProvider instead of creating another global variable?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
