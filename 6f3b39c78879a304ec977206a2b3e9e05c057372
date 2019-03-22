@@ -22,6 +22,29 @@
       "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175ab62e_8e022412",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-03-22T16:39:10Z",
+      "side": 1,
+      "message": "Will we get a race condition if [i] will be occupied from here to where it is used?",
+      "range": {
+        "startLine": 1310,
+        "startChar": 20,
+        "endLine": 1310,
+        "endChar": 31
+      },
+      "revId": "6f3b39c78879a304ec977206a2b3e9e05c057372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
