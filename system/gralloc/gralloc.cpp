@@ -138,9 +138,9 @@ static gralloc_memregions_t* init_gralloc_memregions() {
     return s_memregions;
 }
 
-static void init_gralloc_dmaregion() {
-    D("%s: call\n", __FUNCTION__);
-    if (s_grdma) return;
+static gralloc_dmaregion_t* init_gralloc_dmaregion() {
+    D("%s: call\n", __func__);
+    if (s_grdma) return s_grdma;
 
     s_grdma = new gralloc_dmaregion_t;
     s_grdma->sz = INITIAL_DMA_REGION_SIZE;
@@ -151,68 +151,73 @@ static void init_gralloc_dmaregion() {
     pthread_mutex_lock(&s_grdma->lock);
     goldfish_dma_create_region(s_grdma->sz, &s_grdma->goldfish_dma);
     pthread_mutex_unlock(&s_grdma->lock);
+
+    return s_grdma;
 }
 
 static void get_gralloc_dmaregion() {
-    if (!s_grdma) return;
-    pthread_mutex_lock(&s_grdma->lock);
-    s_grdma->refcount++;
-    D("%s: call. refcount: %u\n", __FUNCTION__, s_grdma->refcount);
-    pthread_mutex_unlock(&s_grdma->lock);
+    gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
+
+    pthread_mutex_lock(&grdma->lock);
+    grdma->refcount++;
+    D("%s: call. refcount: %u\n", __func__, grdma->refcount);
+    pthread_mutex_unlock(&grdma->lock);
 }
 
 static void resize_gralloc_dmaregion_locked(uint32_t new_sz) {
-    if (!s_grdma) return;
-    if (s_grdma->goldfish_dma.mapped_addr) {
-        goldfish_dma_unmap(&s_grdma->goldfish_dma);
+    gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
+
+    if (grdma->goldfish_dma.mapped_addr) {
+        goldfish_dma_unmap(&grdma->goldfish_dma);
     }
-    close(s_grdma->goldfish_dma.fd);
-    goldfish_dma_create_region(new_sz, &s_grdma->goldfish_dma);
-    s_grdma->sz = new_sz;
+    close(grdma->goldfish_dma.fd);
+    goldfish_dma_create_region(new_sz, &grdma->goldfish_dma);
+    grdma->sz = new_sz;
 }
 
 // max dma size: 2x 4K rgba8888
 #define MAX_DMA_SIZE 66355200
 
 static bool put_gralloc_dmaregion(uint32_t sz) {
-    if (!s_grdma) return false;
-    pthread_mutex_lock(&s_grdma->lock);
-    D("%s: call. refcount before: %u\n", __FUNCTION__, s_grdma->refcount);
-    s_grdma->refcount--;
-    if (sz > MAX_DMA_SIZE &&
-        s_grdma->bigbufCount) {
-        s_grdma->bigbufCount--;
+    gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
+
+    pthread_mutex_lock(&grdma->lock);
+    D("%s: call. refcount before: %u\n", __func__, grdma->refcount);
+    grdma->refcount--;
+    if (sz > MAX_DMA_SIZE && grdma->bigbufCount) {
+        grdma->bigbufCount--;
     }
-    bool shouldDelete = !s_grdma->refcount;
+    bool shouldDelete = !grdma->refcount;
     if (shouldDelete) {
-        D("%s: should delete!\n", __FUNCTION__);
+        D("%s: should delete!\n", __func__);
         resize_gralloc_dmaregion_locked(INITIAL_DMA_REGION_SIZE);
-        D("%s: done\n", __FUNCTION__);
+        D("%s: done\n", __func__);
     }
-    pthread_mutex_unlock(&s_grdma->lock);
-    D("%s: exit\n", __FUNCTION__);
+    pthread_mutex_unlock(&grdma->lock);
+    D("%s: exit\n", __func__);
     return shouldDelete;
 }
 
 static void gralloc_dmaregion_register_ashmem(uint32_t sz) {
-    if (!s_grdma) return;
-    pthread_mutex_lock(&s_grdma->lock);
-    D("%s: for sz %u, refcount %u", __FUNCTION__, sz, s_grdma->refcount);
-    uint32_t new_sz = std::max(s_grdma->sz, sz);
-    if (new_sz != s_grdma->sz) {
+    gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
+
+    pthread_mutex_lock(&grdma->lock);
+    D("%s: for sz %u, refcount %u", __func__, sz, grdma->refcount);
+    uint32_t new_sz = std::max(grdma->sz, sz);
+    if (new_sz != grdma->sz) {
         if (new_sz > MAX_DMA_SIZE)  {
             D("%s: requested sz %u too large (limit %u), set to fallback.",
               __FUNCTION__, sz, MAX_DMA_SIZE);
-            s_grdma->bigbufCount++;
+            grdma->bigbufCount++;
         } else {
-            D("%s: change sz from %u to %u", __FUNCTION__, s_grdma->sz, sz);
+            D("%s: change sz from %u to %u", __func__, grdma->sz, sz);
             resize_gralloc_dmaregion_locked(new_sz);
         }
     }
-    if (!s_grdma->goldfish_dma.mapped_addr) {
-        goldfish_dma_map(&s_grdma->goldfish_dma);
+    if (!grdma->goldfish_dma.mapped_addr) {
+        goldfish_dma_map(&grdma->goldfish_dma);
     }
-    pthread_mutex_unlock(&s_grdma->lock);
+    pthread_mutex_unlock(&grdma->lock);
 }
 
 static void get_mem_region(void* ashmemBase) {
@@ -346,6 +351,8 @@ static HostConnection* createOrGetHostConnection() {
 static void updateHostColorBuffer(cb_handle_t* cb,
                               bool doLocked,
                               char* pixels) {
+    gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
+
     D("%s: call. doLocked=%d", __FUNCTION__, doLocked);
     DEFINE_HOST_CONNECTION;
     int bpp = glUtilsPixelBitSize(cb->glFormat, cb->glType) >> 3;
@@ -363,8 +370,7 @@ static void updateHostColorBuffer(cb_handle_t* cb,
 
     char* convertedBuf = NULL;
     if ((doLocked && is_rgb_format) ||
-        (!s_grdma &&
-         (doLocked || !is_rgb_format))) {
+        (!grdma && (doLocked || !is_rgb_format))) {
         convertedBuf = new char[rgbSz];
         to_send = convertedBuf;
         send_buffer_size = rgbSz;
@@ -377,12 +383,12 @@ static void updateHostColorBuffer(cb_handle_t* cb,
                 width, height, top, left, bpp);
     }
 
-    if (s_grdma && s_grdma->bigbufCount) {
+    if (grdma && grdma->bigbufCount) {
         D("%s: there are big buffers alive, use fallback (count %u)", __FUNCTION__,
-          s_grdma->bigbufCount);
+          grdma->bigbufCount);
     }
 
-    if (s_grdma && !s_grdma->bigbufCount) {
+    if (grdma && !grdma->bigbufCount) {
         if (cb->frameworkFormat == HAL_PIXEL_FORMAT_YV12) {
             get_yv12_offsets(width, height, NULL, NULL,
                              &send_buffer_size);
@@ -392,14 +398,14 @@ static void updateHostColorBuffer(cb_handle_t* cb,
                                 &send_buffer_size);
         }
 
-        rcEnc->bindDmaContext(&s_grdma->goldfish_dma);
-        D("%s: call. dma update with sz=%u", __FUNCTION__, send_buffer_size);
-        pthread_mutex_lock(&s_grdma->lock);
+        rcEnc->bindDmaContext(&grdma->goldfish_dma);
+        D("%s: call. dma update with sz=%u", __func__, send_buffer_size);
+        pthread_mutex_lock(&grdma->lock);
         rcEnc->rcUpdateColorBufferDMA(rcEnc, cb->hostHandle,
                 left, top, width, height,
                 cb->glFormat, cb->glType,
                 to_send, send_buffer_size);
-        pthread_mutex_unlock(&s_grdma->lock);
+        pthread_mutex_unlock(&grdma->lock);
     } else {
         if (cb->frameworkFormat == HAL_PIXEL_FORMAT_YV12) {
             yv12_to_rgb888(to_send, pixels,
@@ -714,7 +720,6 @@ static int gralloc_alloc(alloc_device_t* dev,
 
         if (rcEnc->getDmaVersion() > 0) {
             D("%s: creating goldfish dma region of size %lu (cb fd %d)\n", __FUNCTION__, ashmem_size, cb->fd);
-            init_gralloc_dmaregion();
             get_gralloc_dmaregion();
         } else {
             cb->goldfish_dma.fd = -1;
@@ -735,6 +740,8 @@ static int gralloc_alloc(alloc_device_t* dev,
             if (HAL_PIXEL_FORMAT_RGBX_8888 == format) {
                 allocFormat = GL_RGB;
             }
+
+            gralloc_dmaregion_t* grdma = init_gralloc_dmaregion();
             hostCon->lock();
             if (rcEnc->getDmaVersion() > 0)
                 cb->hostHandle = rcEnc->rcCreateColorBufferDMA(rcEnc, w, h, allocFormat, cb->emuFrameworkFormat);
@@ -1005,7 +1012,6 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
         DEFINE_AND_VALIDATE_HOST_CONNECTION;
         hostCon->lock();
         if (rcEnc->getDmaVersion() > 0) {
-            init_gralloc_dmaregion();
             gralloc_dmaregion_register_ashmem(cb->ashmemSize);
         }
         hostCon->unlock();
