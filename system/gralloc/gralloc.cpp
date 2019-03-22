@@ -138,9 +138,9 @@ static gralloc_memregions_t* init_gralloc_memregions() {
     return s_memregions;
 }
 
-static void init_gralloc_dmaregion() {
-    D("%s: call\n", __FUNCTION__);
-    if (s_grdma) return;
+static gralloc_dmaregion_t* init_gralloc_dmaregion() {
+    D("%s: call\n", __func__);
+    if (s_grdma) return s_grdma;
 
     s_grdma = new gralloc_dmaregion_t;
     s_grdma->sz = INITIAL_DMA_REGION_SIZE;
@@ -151,6 +151,8 @@ static void init_gralloc_dmaregion() {
     pthread_mutex_lock(&s_grdma->lock);
     goldfish_dma_create_region(s_grdma->sz, &s_grdma->goldfish_dma);
     pthread_mutex_unlock(&s_grdma->lock);
+
+    return s_grdma;
 }
 
 static void get_gralloc_dmaregion() {
@@ -714,7 +716,6 @@ static int gralloc_alloc(alloc_device_t* dev,
 
         if (rcEnc->getDmaVersion() > 0) {
             D("%s: creating goldfish dma region of size %lu (cb fd %d)\n", __FUNCTION__, ashmem_size, cb->fd);
-            init_gralloc_dmaregion();
             get_gralloc_dmaregion();
         } else {
             cb->goldfish_dma.fd = -1;
@@ -1005,7 +1006,6 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
         DEFINE_AND_VALIDATE_HOST_CONNECTION;
         hostCon->lock();
         if (rcEnc->getDmaVersion() > 0) {
-            init_gralloc_dmaregion();
             gralloc_dmaregion_register_ashmem(cb->ashmemSize);
         }
         hostCon->unlock();
