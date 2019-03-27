@@ -29,6 +29,7 @@
 #endif
 
 #include "goldfish_dma.h"
+#include "goldfish_address_space.h"
 #include "FormatConversions.h"
 #include "HostConnection.h"
 #include "ProcessPipe.h"
@@ -122,11 +123,16 @@ struct gralloc_dmaregion_t {
     gralloc_dmaregion_t(ExtendedRCEncoderContext *rcEnc)
       : sz(0), refcount(0), bigbufCount(0) {
         pthread_mutex_init(&lock, NULL);
-        sz = INITIAL_DMA_REGION_SIZE;
-        goldfish_dma_create_region(sz, &goldfish_dma);
+
+        if (!rcEnc->hasDirectMem()) {
+            sz = INITIAL_DMA_REGION_SIZE;
+            goldfish_dma_create_region(sz, &goldfish_dma);
+        }
     }
 
     goldfish_dma_context goldfish_dma;
+    GoldfishAddressSpaceBlockProvider goldfish_address_space_block_provider;
+    GoldfishAddressSpaceBlock goldfish_address_space_block;
     uint32_t sz;
     uint32_t refcount;
     pthread_mutex_t lock;
@@ -174,6 +180,10 @@ static void resize_gralloc_dmaregion_locked(gralloc_dmaregion_t* grdma, uint32_t
 // max dma size: 2x 4K rgba8888
 #define MAX_DMA_SIZE 66355200
 
+static bool put_gralloc_region_direct_mem_locked(gralloc_dmaregion_t* grdma, uint32_t sz) {
+    return false;
+}
+
 static bool put_gralloc_region_dma_locked(gralloc_dmaregion_t* grdma, uint32_t sz) {
     D("%s: call. refcount before: %u\n", __func__, grdma->refcount);
     grdma->refcount--;
@@ -195,10 +205,29 @@ static bool put_gralloc_region(ExtendedRCEncoderContext *rcEnc, uint32_t sz) {
 
     gralloc_dmaregion_t* grdma = init_gralloc_dmaregion(rcEnc);
     pthread_mutex_lock(&grdma->lock);
-    shouldDelete = put_gralloc_region_dma_locked(grdma, sz);
+    if (rcEnc->hasDirectMem()) {
+        shouldDelete = put_gralloc_region_direct_mem_locked(grdma, sz);
+    } else {
+        shouldDelete = put_gralloc_region_dma_locked(grdma, sz);
+    }
     pthread_mutex_unlock(&grdma->lock);
 
     return shouldDelete;
+}
+
+static void gralloc_dmaregion_register_ashmem_direct_mem_locked(gralloc_dmaregion_t* grdma, uint32_t new_sz) {
+    if (new_sz == grdma->sz) return;
+
+    GoldfishAddressSpaceBlockProvider* provider = &grdma->goldfish_address_space_block_provider;
+    GoldfishAddressSpaceBlock* block = &grdma->goldfish_address_space_block;
+
+    const uint64_t old_paddr = block->physAddr();
+    block->replace(NULL);
+    provider->hostFree(old_paddr);
+    block->allocate(provider, new_sz);
+    const uint64_t new_paddr = provider->hostMalloc(new_sz);
+    block->mmap(new_paddr);
+    grdma->sz = new_sz;
 }
 
 static void gralloc_dmaregion_register_ashmem_dma(gralloc_dmaregion_t* grdma, uint32_t new_sz) {
@@ -223,7 +252,13 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
     pthread_mutex_lock(&grdma->lock);
     D("%s: for sz %u, refcount %u", __func__, sz, grdma->refcount);
     const uint32_t new_sz = std::max(grdma->sz, sz);
-    gralloc_dmaregion_register_ashmem_dma(grdma, new_sz);
+
+    if (rcEnc->hasDirectMem()) {
+        gralloc_dmaregion_register_ashmem_direct_mem_locked(grdma, new_sz);
+    } else {
+        gralloc_dmaregion_register_ashmem_dma(grdma, new_sz);
+    }
+
     pthread_mutex_unlock(&grdma->lock);
 }
 
@@ -414,7 +449,11 @@ static void updateHostColorBuffer(cb_handle_t* cb,
                                 &send_buffer_size);
         }
 
-        rcEnc->bindDmaContext(&grdma->goldfish_dma);
+        if (grdma->goldfish_address_space_block.guestPtr()) {
+            rcEnc->bindAddressSpaceBlock(&grdma->goldfish_address_space_block);
+        } else {
+            rcEnc->bindDmaContext(&grdma->goldfish_dma);
+        }
 
         D("%s: call. dma update with sz=%u", __func__, send_buffer_size);
         pthread_mutex_lock(&grdma->lock);
