@@ -338,6 +338,15 @@ GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
     ::close(m_fd);
 }
 
+uint64_t GoldfishAddressSpaceBlockProvider::hostMalloc(uint64_t size)
+{
+    return 0;
+}
+
+void GoldfishAddressSpaceBlockProvider::hostFree(uint64_t addr)
+{
+}
+
 GoldfishAddressSpaceBlock::GoldfishAddressSpaceBlock()
     : m_mmaped_ptr(NULL)
     , m_phys_addr(0)
