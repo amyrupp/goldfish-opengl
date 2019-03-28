@@ -1,0 +1,9 @@
+Verified+1: David Reveman <reveman@google.com>
+Autosubmit+1: David Reveman <reveman@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: David Reveman <reveman@google.com>
+Submitted-at: Thu, 28 Mar 2019 16:29:01 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/934614
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
