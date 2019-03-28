@@ -26,6 +26,9 @@ public:
     GoldfishAddressSpaceBlockProvider();
     ~GoldfishAddressSpaceBlockProvider();
 
+    uint64_t hostMalloc(uint64_t phys_addr, uint64_t size);
+    void hostFree(uint64_t phys_addr, uint64_t host_addr);
+
     uint64_t allocPhys(size_t size);
     void freePhys(uint64_t phys);
 
@@ -39,6 +42,9 @@ class GoldfishAddressSpaceBlockProvider {
 public:
     GoldfishAddressSpaceBlockProvider();
     ~GoldfishAddressSpaceBlockProvider();
+
+    uint64_t hostMalloc(uint64_t phys_addr, uint64_t size);
+    void hostFree(uint64_t phys_addr, uint64_t host_addr);
 
 private:
    GoldfishAddressSpaceBlockProvider(const GoldfishAddressSpaceBlockProvider &rhs);

@@ -53,6 +53,13 @@ GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider()
 
 GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider() { }
 
+uint64_t GoldfishAddressSpaceBlockProvider::hostMalloc(uint64_t phys_addr, uint64_t size) {
+    return 0;
+}
+
+void GoldfishAddressSpaceBlockProvider::hostFree(uint64_t phys_addr, uint64_t host_addr) {
+}
+
 uint64_t GoldfishAddressSpaceBlockProvider::allocPhys(size_t size) {
     AddressSpaceHost* hostAlloc = reinterpret_cast<AddressSpaceHost*>(mAlloc);
     return hostAlloc->alloc(size);
@@ -336,6 +343,15 @@ GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider()
 GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
 {
     ::close(m_fd);
+}
+
+uint64_t GoldfishAddressSpaceBlockProvider::hostMalloc(uint64_t phys_addr, uint64_t size)
+{
+    return 0;
+}
+
+void GoldfishAddressSpaceBlockProvider::hostFree(uint64_t phys_addr, uint64_t host_addr)
+{
 }
 
 GoldfishAddressSpaceBlock::GoldfishAddressSpaceBlock()
