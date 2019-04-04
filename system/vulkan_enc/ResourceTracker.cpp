@@ -1701,7 +1701,14 @@ public:
             uint64_t cb = 0;
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
-            zx_object_get_cookie(vmo_handle, vmo_handle, &cb);
+            // TODO(reveman): Remove use of zx_object_get_property. Goldfish FIDL
+            // interface should provide a mechanism to query the color buffer ID
+            // associated with a VMO.
+            char cb_name[ZX_MAX_NAME_LEN] = {};
+            zx_object_get_property(vmo_handle, ZX_PROP_NAME, cb_name, ZX_MAX_NAME_LEN);
+            if (cb_name[0] != '\0') {
+                cb = atoi(cb_name);
+            }
 #endif
 
             if (cb) {
@@ -2377,11 +2384,19 @@ public:
                     abort();
                 }
             }
-            status = zx_object_set_cookie(memoryInfo.vmoHandle,
-                                          memoryInfo.vmoHandle,
-                                          imageInfo.cbHandle);
+            // TODO(reveman): Remove use of zx_object_set_property. Sysmem
+            // and goldfish pipe driver should manage this association.
+            char cb_name[ZX_MAX_NAME_LEN] = {};
+            int count = snprintf(cb_name, ZX_MAX_NAME_LEN, "%d",
+                                 imageInfo.cbHandle);
+            if (count < 0 || count >= static_cast<int>(ZX_MAX_NAME_LEN)) {
+                ALOGE("%s: failed to create color buffer name", __func__);
+                abort();
+            }
+            status = zx_object_set_property(memoryInfo.vmoHandle, ZX_PROP_NAME,
+                                            cb_name, count);
             if (status != ZX_OK) {
-                ALOGE("%s: failed to set color buffer cookie", __func__);
+                ALOGE("%s: failed to set color buffer name", __func__);
                 abort();
             }
             // Color buffer backed images are already bound.
