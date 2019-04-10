@@ -1893,6 +1893,9 @@ EGLBoolean eglQueryContext(EGLDisplay dpy, EGLContext ctx, EGLint attribute, EGL
             else
                 *value = EGL_BACK_BUFFER; //single buffer not supported
             break;
+        case EGL_CONTEXT_PRIORITY_LEVEL_IMG:
+            *value = EGL_CONTEXT_PRIORITY_MEDIUM_IMG;
+            break;
         default:
             ALOGE("eglQueryContext %x  EGL_BAD_ATTRIBUTE", attribute);
             setErrorReturn(EGL_BAD_ATTRIBUTE, EGL_FALSE);
