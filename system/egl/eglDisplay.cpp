@@ -37,6 +37,8 @@ static const char systemStaticEGLExtensions[] =
             "EGL_KHR_fence_sync "
             "EGL_KHR_image_base "
             "EGL_KHR_gl_texture_2d_image ";
+            "EGL_KHR_gl_texture_2d_image ";
+            "EGL_IMG_context_priority ";
 
 // extensions to add dynamically depending on host-side support
 static const char kDynamicEGLExtNativeSync[] = "EGL_ANDROID_native_fence_sync ";
