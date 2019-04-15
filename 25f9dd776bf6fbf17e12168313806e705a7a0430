@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e185b1be_7defb8c4",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1060513
+      },
+      "writtenOn": "2019-04-15T22:46:09Z",
+      "side": 1,
+      "message": "more precisely it\u0027s assuming NV21 (there are other interleaved formats such as NV12)",
+      "range": {
+        "startLine": 627,
+        "startChar": 57,
+        "endLine": 627,
+        "endChar": 68
+      },
+      "revId": "25f9dd776bf6fbf17e12168313806e705a7a0430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
