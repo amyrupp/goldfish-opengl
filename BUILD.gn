@@ -84,6 +84,8 @@ source_set("goldfish_vulkan") {
     "-Wno-missing-field-initializers",
   ]
 
+  ldflags = [ "-static-libstdc++", "-Wl,--build-id=sha1" ]
+
   if (target_os == "fuchsia") {
     sources += [ "fuchsia/port.cc" ]
 
