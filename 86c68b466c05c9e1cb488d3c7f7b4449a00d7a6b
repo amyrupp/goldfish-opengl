@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0e37aec_3d76511d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-25T14:57:01Z",
+      "side": 1,
+      "message": "c.f. the local cb_handle variable for AHB",
+      "range": {
+        "startLine": 1708,
+        "startChar": 11,
+        "endLine": 1712,
+        "endChar": 82
+      },
+      "revId": "86c68b466c05c9e1cb488d3c7f7b4449a00d7a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c161e8_9dc5c29b",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-25T14:57:01Z",
+      "side": 1,
+      "message": "Can we move the logic here...",
+      "range": {
+        "startLine": 1715,
+        "startChar": 0,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "86c68b466c05c9e1cb488d3c7f7b4449a00d7a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7761532d_03643abb",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-25T14:57:01Z",
+      "side": 1,
+      "message": "...to right before this line? I am thinking that the variables above are used only in the vmo import path, so they should stay grouped there. It could lead to some confusion if cb handle variables are at the \"top-level\" scope.",
+      "range": {
+        "startLine": 1747,
+        "startChar": 5,
+        "endLine": 1747,
+        "endChar": 46
+      },
+      "revId": "86c68b466c05c9e1cb488d3c7f7b4449a00d7a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ba5c13_7a315553",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-25T14:57:01Z",
+      "side": 1,
+      "message": "note: hasDedicatedImage seems to only be used in the part where vmo_handle \u003d\u003d ZX_HANDLE_INVALID \u0026\u0026 !isHostVisibleMemoryTypeIndexForGuest",
+      "range": {
+        "startLine": 1750,
+        "startChar": 0,
+        "endLine": 1751,
+        "endChar": 65
+      },
+      "revId": "86c68b466c05c9e1cb488d3c7f7b4449a00d7a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13da480_b1b52295",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-25T14:57:01Z",
+      "side": 1,
+      "message": "Let\u0027s also move this closer to where it was written, inside if (vmo_handle !\u003d ZX_HANDLE_INVALID) or something",
+      "range": {
+        "startLine": 1838,
+        "startChar": 0,
+        "endLine": 1843,
+        "endChar": 0
+      },
+      "revId": "86c68b466c05c9e1cb488d3c7f7b4449a00d7a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
