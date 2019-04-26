@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794140bb_fb83fed0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-26T00:56:33Z",
+      "side": 1,
+      "message": "Missing vk_append_struct?",
+      "range": {
+        "startLine": 2252,
+        "startChar": 31,
+        "endLine": 2252,
+        "endChar": 44
+      },
+      "revId": "574e472ab637915946f99a4e0f865ff3962d1e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
