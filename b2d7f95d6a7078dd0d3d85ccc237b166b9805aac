@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cc53ec3_f4a0ae33",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-26T19:14:00Z",
+      "side": 1,
+      "message": "I believe we will have both VkBufferCollectionImageCreateInfoFUCHSIA and VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA or none of them. I need to add similar ifdef into vk_struct_id.h.",
+      "parentUuid": "b2696f13_7d65db44",
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06636b80_ca151f8c",
         "filename": "system/vulkan_enc/vk_struct_id.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-04-26T18:23:10Z",
       "side": 1,
       "message": "David, what kinds of VK_STRUCTURE_TYPE_\u0027s do we need to add to this for Fuchsia? Will it break existing usage?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 92
+      },
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fe18f9_a9924a1c",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-26T19:14:00Z",
+      "side": 1,
+      "message": "All we refer to should be enough to build. We can add more later.",
+      "parentUuid": "06636b80_ca151f8c",
       "range": {
         "startLine": 22,
         "startChar": 0,
