@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2696f13_7d65db44",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-26T18:23:10Z",
+      "side": 1,
+      "message": "This may break in the Fuchsia build if VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA (or whatever it is) is not available",
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06636b80_ca151f8c",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-04-26T18:23:10Z",
+      "side": 1,
+      "message": "David, what kinds of VK_STRUCTURE_TYPE_\u0027s do we need to add to this for Fuchsia? Will it break existing usage?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 92
+      },
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
