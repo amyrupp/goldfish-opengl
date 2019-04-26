@@ -22,6 +22,30 @@
       "revId": "d24bb5c37b1c6401c220811ca3f96e9161371eb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b49c969_a07d41ee",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-26T18:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac37219_080a3685",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "d24bb5c37b1c6401c220811ca3f96e9161371eb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
