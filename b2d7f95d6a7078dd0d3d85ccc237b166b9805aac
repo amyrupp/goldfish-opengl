@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d7e72faf_7aee952b",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-30T18:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc53ec3_f4a0ae33",
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06636b80_ca151f8c",
         "filename": "system/vulkan_enc/vk_struct_id.h",
         "patchSetId": 3
@@ -81,6 +99,30 @@
       "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06885be6_ce4d7982",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-04-30T18:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fe18f9_a9924a1c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 92
+      },
+      "revId": "b2d7f95d6a7078dd0d3d85ccc237b166b9805aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
