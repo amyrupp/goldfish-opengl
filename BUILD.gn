@@ -80,6 +80,7 @@ shared_library("vulkan_goldfish") {
 
   cflags_cc = [
     "-Wno-missing-field-initializers",
+    "-Wno-newline-eof",
     "-Wno-unused-function",
     "-Wno-unused-value",
     "-Wno-unused-variable",
