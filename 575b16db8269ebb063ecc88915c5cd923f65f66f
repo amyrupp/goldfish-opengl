@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "722a4fdd_d79714a6",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-05-02T00:15:21Z",
+      "side": 1,
+      "message": "\"void*\" vs \"const void*\" depends on if it\u0027s an input or output parameter. e.g. this is input but VkBufferCollectionPropertiesFUCHSIA used below is an output parameter.",
+      "parentUuid": "2b455a77_a92d6c41",
+      "revId": "575b16db8269ebb063ecc88915c5cd923f65f66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b91d28b_31d5c283",
         "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
         "patchSetId": 1
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "2082d64f_d2c71a90",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-05-02T00:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b91d28b_31d5c283",
+      "range": {
+        "startLine": 466,
+        "startChar": 1,
+        "endLine": 466,
+        "endChar": 6
+      },
+      "revId": "575b16db8269ebb063ecc88915c5cd923f65f66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f2690e_4244a0ef",
         "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
         "patchSetId": 1
@@ -80,6 +122,30 @@
       "revId": "575b16db8269ebb063ecc88915c5cd923f65f66f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d02989_13ffbc9e",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-05-02T00:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f2690e_4244a0ef",
+      "range": {
+        "startLine": 524,
+        "startChar": 1,
+        "endLine": 524,
+        "endChar": 6
+      },
+      "revId": "575b16db8269ebb063ecc88915c5cd923f65f66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
