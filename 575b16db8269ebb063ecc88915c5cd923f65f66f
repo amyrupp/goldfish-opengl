@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b455a77_a92d6c41",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-05-02T00:01:24Z",
+      "side": 1,
+      "message": "Unfortunately, there isn\u0027t. I believe const void* is the canonical version.",
+      "parentUuid": "ecd8426a_d08eccf0",
+      "revId": "575b16db8269ebb063ecc88915c5cd923f65f66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b91d28b_31d5c283",
         "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
         "patchSetId": 1
