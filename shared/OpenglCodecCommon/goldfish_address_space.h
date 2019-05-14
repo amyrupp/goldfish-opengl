@@ -23,76 +23,81 @@
 #endif
 
 class GoldfishAddressSpaceBlock;
+class GoldfishAddressSpaceHostMemoryAllocator;
+
+class GoldfishAddressSpaceBlockProvider {
+public:
+    GoldfishAddressSpaceBlockProvider();
+    ~GoldfishAddressSpaceBlockProvider();
+
+private:
+    GoldfishAddressSpaceBlockProvider(const GoldfishAddressSpaceBlockProvider &rhs);
+    GoldfishAddressSpaceBlockProvider &operator=(const GoldfishAddressSpaceBlockProvider &rhs);
+    friend class GoldfishAddressSpaceBlock;
+    friend class GoldfishAddressSpaceHostMemoryAllocator;
 
 #ifdef HOST_BUILD
-class GoldfishAddressSpaceBlockProvider {
-public:
-    GoldfishAddressSpaceBlockProvider();
-    ~GoldfishAddressSpaceBlockProvider();
-
-    uint64_t allocPhys(size_t size);
-    void freePhys(uint64_t phys);
-
-private:
-   void* mAlloc;
-
-   friend class GoldfishAddressSpaceBlock;
-};
+    void *mAlloc;
 #else
-class GoldfishAddressSpaceBlockProvider {
-public:
-    GoldfishAddressSpaceBlockProvider();
-    ~GoldfishAddressSpaceBlockProvider();
+    bool is_opened();
+    long ping(void *request);
 
-private:
-   GoldfishAddressSpaceBlockProvider(const GoldfishAddressSpaceBlockProvider &rhs);
-   GoldfishAddressSpaceBlockProvider &operator=(const GoldfishAddressSpaceBlockProvider &rhs);
-
-   bool is_opened();
 #ifdef __Fuchsia__
-   fuchsia::hardware::goldfish::address::space::DeviceSyncPtr m_device;
+    fuchsia::hardware::goldfish::address::space::DeviceSyncPtr m_device;
 #else
-   int m_fd;
-#endif
-
-   friend class GoldfishAddressSpaceBlock;
+    int m_fd;
+#endif  // #ifdef __Fuchsia__
+#endif  // #ifdef HOST_BUILD
 };
-#endif
+
+class GoldfishAddressSpaceHostMemoryAllocator {
+public:
+    GoldfishAddressSpaceHostMemoryAllocator();
+
+    long hostMalloc(uint64_t offset, size_t size);
+    void hostFree(uint64_t offset);
+    GoldfishAddressSpaceBlockProvider *get_block_provider();
+
+private:
+    GoldfishAddressSpaceBlockProvider m_provider;
+};
 
 class GoldfishAddressSpaceBlock {
 public:
     GoldfishAddressSpaceBlock();
     ~GoldfishAddressSpaceBlock();
 
+    size_t size() const { return m_size; }
     bool allocate(GoldfishAddressSpaceBlockProvider *provider, size_t size);
     uint64_t physAddr() const;
     uint64_t hostAddr() const;
+    uint64_t offset() const;
     void *mmap(uint64_t opaque);
     void *guestPtr() const;
-    void replace(GoldfishAddressSpaceBlock *x);
+    void replace(GoldfishAddressSpaceBlock *other);
 
 private:
     void destroy();
     GoldfishAddressSpaceBlock &operator=(const GoldfishAddressSpaceBlock &);
 
+    uint64_t m_size;
+    uint64_t m_phys_addr;
+
 #ifdef HOST_BUILD
-    bool        m_alloced;
     void     *m_guest_ptr;
-    uint64_t  m_phys_addr;
     GoldfishAddressSpaceBlockProvider* m_provider;
 #else
-#ifdef __Fuchsia__
-    fuchsia::hardware::goldfish::address::space::DeviceSyncPtr* m_device;
-    uint32_t  m_vmo;
-#else
-    int       m_fd;
-#endif
+    #ifdef __Fuchsia__
+        fuchsia::hardware::goldfish::address::space::DeviceSyncPtr* m_device;
+        uint32_t  m_vmo;
+    #else
+        int       m_fd;
+    #endif  // #ifdef __Fuchsia__
+
     void     *m_mmaped_ptr;
-    uint64_t  m_phys_addr;
     uint64_t  m_host_addr;
     uint64_t  m_offset;
-    size_t    m_size;
-#endif
+#endif  // #ifdef HOST_BUILD
 };
 
-#endif
+#endif  // #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
