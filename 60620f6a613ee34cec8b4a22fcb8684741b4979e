@@ -46,6 +46,30 @@
       "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11bb11a3_9125d233",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-05-14T21:15:01Z",
+      "side": 1,
+      "message": "yeah and make the fd for that part of the fd\u0027s of the native handle. so we don\u0027t need an explicit delete, the last close of the native handle will close all of its fds, and then call the close on the host.",
+      "parentUuid": "d5b4d9c4_9f391d05",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
