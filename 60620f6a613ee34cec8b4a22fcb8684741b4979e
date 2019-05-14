@@ -22,6 +22,30 @@
       "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b4d9c4_9f391d05",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-05-14T21:10:05Z",
+      "side": 1,
+      "message": "Do you mean to put GoldfishAddressSpaceBlock into cb_handle_t?",
+      "parentUuid": "ed6973a1_f8a9b5fe",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
