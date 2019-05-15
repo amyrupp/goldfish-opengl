@@ -70,6 +70,30 @@
       "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c89d1a4_0d8c33fb",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-05-15T20:03:29Z",
+      "side": 1,
+      "message": "discussed offline; refcount pipe style does not apply unless we are going for replacing ashmem. this is to replace goldfish dma as a shared pool, not yet to replace ashmem as the cpu visible memory backing for each gralloc buffer.",
+      "parentUuid": "11bb11a3_9125d233",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "60620f6a613ee34cec8b4a22fcb8684741b4979e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
