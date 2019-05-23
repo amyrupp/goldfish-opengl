@@ -620,12 +620,16 @@ egl_pbuffer_surface_t::egl_pbuffer_surface_t(EGLDisplay dpy, EGLConfig config,
 
 egl_pbuffer_surface_t::~egl_pbuffer_surface_t()
 {
+    fprintf(stderr, "egl_pbuffer_surface_t::%s\n", __func__);
     DEFINE_HOST_CONNECTION;
     if (rcEnc) {
         if (rcColorBuffer){
+            fprintf(stderr, "%s: try to close\n", __func__);
             if(qemu_pipe_valid(refcountPipeFd)) {
+                fprintf(stderr, "%s: close via refcount pipe\n", __func__);
                 qemu_pipe_close(refcountPipeFd);
             } else {
+                fprintf(stderr, "%s: close via rc\n", __func__);
                 rcEnc->rcCloseColorBuffer(rcEnc, rcColorBuffer);
             }
         }

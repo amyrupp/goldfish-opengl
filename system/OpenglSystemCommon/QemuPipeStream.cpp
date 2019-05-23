@@ -45,8 +45,11 @@ QemuPipeStream::QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize) :
 QemuPipeStream::~QemuPipeStream()
 {
     if (valid()) {
+        fprintf(stderr, "QemuPipeStream::%s valid close %p\n", __func__, m_sock);
         flush();
         qemu_pipe_close(m_sock);
+    } else {
+        fprintf(stderr, "QemuPipeStream::%s invalid close %p\n", __func__, m_sock);
     }
     if (m_buf != NULL) {
         free(m_buf);

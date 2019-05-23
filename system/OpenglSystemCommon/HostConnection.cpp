@@ -197,8 +197,8 @@ HostConnection* HostConnection::connect(HostConnection* con) {
     *pClientFlags = 0;
     con->m_stream->commitBuffer(sizeof(unsigned int));
 
-    ALOGD("HostConnection::get() New Host Connection established %p, tid %d\n",
-          con, getCurrentThreadId());
+    ALOGD("HostConnection::get() New Host Connection established %p, tid %d pipe %p\n",
+          con, getCurrentThreadId(), ((QemuPipeStream*)con->m_stream)->getSocket());
     return con;
 }
 
@@ -217,6 +217,7 @@ HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
     }
 
     if (tinfo->hostConn == NULL) {
+        fprintf(stderr, "%s: tinfp %p new host conn\n", __func__, tinfo);
         HostConnection *con = new HostConnection();
         con = connect(con);
 
@@ -233,6 +234,7 @@ void HostConnection::exit() {
     }
 
     if (tinfo->hostConn) {
+        fprintf(stderr, "%s: %p DELETE HOST CONNECTION!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n", __func__, tinfo);
         delete tinfo->hostConn;
         tinfo->hostConn = NULL;
     }
