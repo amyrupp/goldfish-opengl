@@ -1,0 +1,9 @@
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Verified+1: Lingfeng Yang <lfy@google.com>
+Autosubmit+1: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Fri, 24 May 2019 20:48:37 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/970103
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
