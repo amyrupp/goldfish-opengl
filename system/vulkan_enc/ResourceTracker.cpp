@@ -2207,12 +2207,23 @@ public:
         // Note: This causes external to be set to true below. The result
         // is that a dedicated memory allocation is required for the image,
         // which allows the memory to be exported.
+        // TODO(reveman): Remove this when Fuchsia code is explicitly
+        // specifying external memory image info.
         if (localCreateInfo.usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) {
             if (!extImgCiPtr) {
                 localExtImgCi.sType = VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO;
                 localExtImgCi.pNext = nullptr;
-                localExtImgCi.handleTypes = ~0; // handle type just needs to be non-zero
-                extImgCiPtr = &localExtImgCi;   // no vk_append_struct required
+                localExtImgCi.handleTypes = 0;
+                if (getHostDeviceExtensionIndex("VK_KHR_external_memory_win32") != -1) {
+                    localExtImgCi.handleTypes |=
+                        VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32_BIT;
+                }
+                if (getHostDeviceExtensionIndex("VK_KHR_external_memory_fd") != -1) {
+                    localExtImgCi.handleTypes |=
+                        VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT;
+                }
+                extImgCiPtr = &localExtImgCi;
+                vk_append_struct(&structChainIter, &localExtImgCi);
             }
         }
 #endif
