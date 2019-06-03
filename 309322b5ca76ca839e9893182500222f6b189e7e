@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89d2bbdd_b150ef21",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-03T19:14:05Z",
+      "side": 1,
+      "message": "A few things to check that might have the benefit of either uncovering other possible bugs, or making it more consistent w/ how android guest works:\n\n1. what if we keep the ~0 and add only the vk append struct? thats because we auto translate some ext image handle types to host handle types on the host already: https://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emugl/host/libs/libOpenglRender/vulkan/VkDecoderGlobalState.cpp#2909\n\n2. if we specizlie this to fuchsia external memory type, and try to let the host translate it, we may need to add a case for it here on the host: https://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emugl/host/libs/libOpenglRender/vulkan/VkCommonOperations.cpp#1626",
+      "range": {
+        "startLine": 2217,
+        "startChar": 0,
+        "endLine": 2224,
+        "endChar": 17
+      },
+      "revId": "309322b5ca76ca839e9893182500222f6b189e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
