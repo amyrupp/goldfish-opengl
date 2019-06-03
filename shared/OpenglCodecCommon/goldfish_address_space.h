@@ -56,7 +56,8 @@ private:
 #endif // !__Fuchsia__
 #endif // !HOST_BUILD
 
-   friend class GoldfishAddressSpaceBlock;
+    friend class GoldfishAddressSpaceBlock;
+    friend class GoldfishAddressSpaceHostMemoryAllocator;
 };
 
 class GoldfishAddressSpaceBlock {
@@ -97,6 +98,18 @@ private:
     uint64_t  m_host_addr;
     uint64_t  m_offset;
     uint64_t  m_size;
+};
+
+class GoldfishAddressSpaceHostMemoryAllocator {
+public:
+    GoldfishAddressSpaceHostMemoryAllocator();
+
+    long hostMalloc(GoldfishAddressSpaceBlock *block, size_t size);
+    void hostFree(GoldfishAddressSpaceBlock *block);
+    GoldfishAddressSpaceBlockProvider *get_block_provider();
+
+private:
+    GoldfishAddressSpaceBlockProvider m_provider;
 };
 
 #endif  // #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
