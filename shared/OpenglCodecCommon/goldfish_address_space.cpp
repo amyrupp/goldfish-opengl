@@ -21,6 +21,11 @@
 #include "goldfish_address_space_android.impl"
 #endif
 
+GoldfishAddressSpaceBlockProvider *GoldfishAddressSpaceHostMemoryAllocator::get_block_provider()
+{
+    return &m_provider;
+}
+
 void GoldfishAddressSpaceBlock::replace(GoldfishAddressSpaceBlock *other)
 {
     destroy();
