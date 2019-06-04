@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9656c8ef_eade1d26",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_android.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-04T02:57:17Z",
+      "side": 0,
+      "message": "I moved the to the next commit.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "5a907bca6ef267abeceba444d60c59c49ca05e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
