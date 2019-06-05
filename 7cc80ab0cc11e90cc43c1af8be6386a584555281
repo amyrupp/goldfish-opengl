@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24a48cc9_079e0aa2",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-05T17:47:30Z",
+      "side": 1,
+      "message": "I alsready see this in internal master. Do I remove from there first or put \"DO NOT MERGE\"?",
+      "range": {
+        "startLine": 1556,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 45
+      },
+      "revId": "7cc80ab0cc11e90cc43c1af8be6386a584555281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
