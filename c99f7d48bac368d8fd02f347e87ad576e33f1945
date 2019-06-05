@@ -22,6 +22,30 @@
       "revId": "c99f7d48bac368d8fd02f347e87ad576e33f1945",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33524c42_91db36ff",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-05T20:06:46Z",
+      "side": 1,
+      "message": "It is a cherry-pick. I don\u0027t think we want to diverge.",
+      "parentUuid": "3ce43631_fd81655c",
+      "range": {
+        "startLine": 1559,
+        "startChar": 27,
+        "endLine": 1559,
+        "endChar": 31
+      },
+      "revId": "c99f7d48bac368d8fd02f347e87ad576e33f1945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
