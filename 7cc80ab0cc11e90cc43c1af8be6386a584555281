@@ -46,6 +46,30 @@
       "revId": "7cc80ab0cc11e90cc43c1af8be6386a584555281",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018d511b_803654d9",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-05T18:04:18Z",
+      "side": 1,
+      "message": "Do you know if it is safe to reset internal master to mirror-aosp-master? It is 3 commits to cherry-pick to aosp and then back to qt-emu-dev.",
+      "parentUuid": "501bbdfa_5579399c",
+      "range": {
+        "startLine": 1556,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 45
+      },
+      "revId": "7cc80ab0cc11e90cc43c1af8be6386a584555281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
