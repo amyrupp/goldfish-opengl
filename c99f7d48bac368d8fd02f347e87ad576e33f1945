@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce43631_fd81655c",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-06-05T20:04:23Z",
+      "side": 1,
+      "message": "nit: \u003e\u003d",
+      "range": {
+        "startLine": 1559,
+        "startChar": 27,
+        "endLine": 1559,
+        "endChar": 31
+      },
+      "revId": "c99f7d48bac368d8fd02f347e87ad576e33f1945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
