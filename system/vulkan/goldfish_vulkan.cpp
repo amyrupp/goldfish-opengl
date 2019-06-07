@@ -35,10 +35,12 @@
 // Copied from frameworks/native/vulkan/libvulkan/stubhal.cpp
 namespace vkstubhal {
 
+#ifndef VK_USE_PLATFORM_FUCHSIA
 const size_t kMaxInstances = 32;
 static std::mutex g_instance_mutex;
 static std::bitset<kMaxInstances> g_instance_used(false);
 static std::array<hwvulkan_dispatch_t, kMaxInstances> g_instances;
+#endif
 
 [[noreturn]] VKAPI_ATTR void NoOp() {
     LOG_ALWAYS_FATAL("invalid stub function called");
@@ -65,6 +67,12 @@ VkResult CreateInstance(const VkInstanceCreateInfo* /*create_info*/,
                         const VkAllocationCallbacks* /*allocator*/,
                         VkInstance* instance) {
     AEMU_SCOPED_TRACE("vkstubhal::CreateInstance");
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    auto dispatch = new hwvulkan_dispatch_t;
+    dispatch->magic = HWVULKAN_DISPATCH_MAGIC;
+    *instance = reinterpret_cast<VkInstance>(dispatch);
+    return VK_SUCCESS;
+#else
     std::lock_guard<std::mutex> lock(g_instance_mutex);
     for (size_t i = 0; i < kMaxInstances; i++) {
         if (!g_instance_used[i]) {
@@ -76,17 +84,22 @@ VkResult CreateInstance(const VkInstanceCreateInfo* /*create_info*/,
     }
     ALOGE("no more instances available (max=%zu)", kMaxInstances);
     return VK_ERROR_INITIALIZATION_FAILED;
+#endif
 }
 
 void DestroyInstance(VkInstance instance,
                      const VkAllocationCallbacks* /*allocator*/) {
     AEMU_SCOPED_TRACE("vkstubhal::DestroyInstance");
+#ifdef VK_USE_PLATFORM_FUCHSIA
+    delete reinterpret_cast<hwvulkan_dispatch_t*>(instance);
+#else
     std::lock_guard<std::mutex> lock(g_instance_mutex);
     ssize_t idx =
         reinterpret_cast<hwvulkan_dispatch_t*>(instance) - &g_instances[0];
     ALOG_ASSERT(idx >= 0 && static_cast<size_t>(idx) < g_instance_used.size(),
                 "DestroyInstance: invalid instance handle");
     g_instance_used[static_cast<size_t>(idx)] = false;
+#endif
 }
 
 VkResult EnumeratePhysicalDevices(VkInstance /*instance*/,
