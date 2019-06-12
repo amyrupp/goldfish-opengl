@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb5f34c_a392e8cd",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-12T04:49:57Z",
+      "side": 1,
+      "message": "I also saw something like this, but I fixed it by updating the drivers.",
+      "range": {
+        "startLine": 800,
+        "startChar": 13,
+        "endLine": 800,
+        "endChar": 37
+      },
+      "revId": "a416b7919fc415e613e52cebd25eb5ce3f78ce3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
