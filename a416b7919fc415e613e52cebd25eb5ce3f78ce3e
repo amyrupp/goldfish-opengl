@@ -70,6 +70,30 @@
       "revId": "a416b7919fc415e613e52cebd25eb5ce3f78ce3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788b6939_65ee004c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-12T18:20:35Z",
+      "side": 1,
+      "message": "NVIDIA-SMI 410.93       Driver Version: 410.93       CUDA Version: 10.0",
+      "parentUuid": "9d635efc_4b966034",
+      "range": {
+        "startLine": 800,
+        "startChar": 13,
+        "endLine": 800,
+        "endChar": 37
+      },
+      "revId": "a416b7919fc415e613e52cebd25eb5ce3f78ce3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
