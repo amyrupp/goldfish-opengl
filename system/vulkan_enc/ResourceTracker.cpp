@@ -251,6 +251,11 @@ public:
         zx_handle_t vmoHandle = ZX_HANDLE_INVALID;
     };
 
+    struct VkCommandBuffer_Info {
+        VkEncoder* lastUsedEncoder = nullptr;
+        uint32_t sequenceNumber = 0;
+    };
+
     // custom guest-side structs for images/buffers because of AHardwareBuffer :((
     struct VkImage_Info {
         VkDevice device;
@@ -323,6 +328,16 @@ public:
         if (it == info_VkDevice.end()) return;
         auto info = it->second;
         info_VkDevice.erase(device);
+        lock.unlock();
+    }
+
+    void unregister_VkCommandBuffer(VkCommandBuffer commandBuffer) {
+        AutoLock lock(mLock);
+
+        auto it = info_VkCommandBuffer.find(commandBuffer);
+        if (it == info_VkCommandBuffer.end()) return;
+        auto info = it->second;
+        info_VkCommandBuffer.erase(commandBuffer);
         lock.unlock();
     }
 
@@ -3050,6 +3065,30 @@ public:
             physicalDevice, pImageFormatInfo, pImageFormatProperties);
     }
 
+    uint32_t syncEncodersForCommandBuffer(VkCommandBuffer commandBuffer, VkEncoder* current, uint32_t* prevSequenceNumber) {
+
+        AutoLock lock(mLock);
+
+        auto it = info_VkCommandBuffer.find(commandBuffer);
+        if (it == info_VkCommandBuffer.end()) return 0;
+        auto& info = it->second;
+
+        auto lastEncoder = info.lastUsedEncoder;
+
+        info.lastUsedEncoder = current;
+        ++info.sequenceNumber;
+        if (info.sequenceNumber == 0) {
+            info.sequenceNumber = 1;
+        }
+        *prevSequenceNumber = info.sequenceNumber;
+
+        if (!lastEncoder) return 0;
+        if (lastEncoder == current) return 0;
+
+        lastEncoder->flush();
+        return 1;
+    }
+
     VkResult on_vkBeginCommandBuffer(
         void* context, VkResult input_result,
         VkCommandBuffer commandBuffer,
@@ -3062,7 +3101,12 @@ public:
             return enc->vkBeginCommandBuffer(commandBuffer, pBeginInfo);
         }
 
-        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
+        uint32_t prevSequenceNumber;
+        uint32_t needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
+
+        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo, needHostSync, prevSequenceNumber);
+
         return VK_SUCCESS;
     }
 
@@ -3077,7 +3121,11 @@ public:
             return enc->vkEndCommandBuffer(commandBuffer);
         }
 
-        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
+        uint32_t prevSequenceNumber;
+        bool needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
+
+        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer, needHostSync, prevSequenceNumber);
         return VK_SUCCESS;
     }
 
@@ -3093,7 +3141,11 @@ public:
             return enc->vkResetCommandBuffer(commandBuffer, flags);
         }
 
-        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
+        uint32_t prevSequenceNumber;
+        bool needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
+
+        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags, needHostSync, prevSequenceNumber);
         return VK_SUCCESS;
     }
 
@@ -3176,6 +3228,8 @@ private:
 
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
     std::vector<VkExtensionProperties> mHostDeviceExtensions;
+
+    std::vector<VkEncoder*> mPendingEncoderFlushes;
 
     int mSyncDeviceFd = -1;
 
