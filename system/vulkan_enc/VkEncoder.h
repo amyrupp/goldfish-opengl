@@ -1783,6 +1783,10 @@ public:
     void vkResetCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
         VkCommandBufferResetFlags flags);
+    void vkCommandBufferHostSyncGOOGLE(
+    VkCommandBuffer commandBuffer,
+        uint32_t needHostSync,
+        uint32_t sequenceNumber);
 #endif
 
 private:
