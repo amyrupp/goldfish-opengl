@@ -3063,6 +3063,10 @@ public:
         }
 
         enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
+
+        AutoLock lock(mLock);
+        mPendingEncoderFlushes.push_back(enc);
+
         return VK_SUCCESS;
     }
 
@@ -3076,6 +3080,14 @@ public:
         if (!supportsDeferredCommands()) {
             return enc->vkEndCommandBuffer(commandBuffer);
         }
+
+        AutoLock lock(mLock);
+        for (auto otherEnc : mPendingEncoderFlushes) {
+            if (otherEnc != enc) {
+                otherEnc->flush();
+            }
+        }
+        mPendingEncoderFlushes.clear();
 
         enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
         return VK_SUCCESS;
@@ -3091,6 +3103,11 @@ public:
 
         if (!supportsDeferredCommands()) {
             return enc->vkResetCommandBuffer(commandBuffer, flags);
+        }
+
+        AutoLock lock(mLock);
+        for (auto otherEnc : mPendingEncoderFlushes) {
+            otherEnc->flush();
         }
 
         enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
@@ -3176,6 +3193,8 @@ private:
 
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
     std::vector<VkExtensionProperties> mHostDeviceExtensions;
+
+    std::vector<VkEncoder*> mPendingEncoderFlushes;
 
     int mSyncDeviceFd = -1;
 
