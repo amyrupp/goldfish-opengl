@@ -22882,7 +22882,9 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
 #ifdef VK_GOOGLE_async_command_buffers
 void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-    const VkCommandBufferBeginInfo* pBeginInfo)
+    const VkCommandBufferBeginInfo* pBeginInfo,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE encode");
@@ -22894,6 +22896,8 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     stream->setHandleMapping(resources->unwrapMapping());
     VkCommandBuffer local_commandBuffer;
     VkCommandBufferBeginInfo* local_pBeginInfo;
+    uint32_t local_needHostSync;
+    uint32_t local_sequenceNumber;
     local_commandBuffer = commandBuffer;
     local_pBeginInfo = nullptr;
     if (pBeginInfo)
@@ -22901,6 +22905,8 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
         local_pBeginInfo = (VkCommandBufferBeginInfo*)pool->alloc(sizeof(const VkCommandBufferBeginInfo));
         deepcopy_VkCommandBufferBeginInfo(pool, pBeginInfo, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
+    local_needHostSync = needHostSync;
+    local_sequenceNumber = sequenceNumber;
     if (local_pBeginInfo)
     {
         transform_tohost_VkCommandBufferBeginInfo(mImpl->resources(), (VkCommandBufferBeginInfo*)(local_pBeginInfo));
@@ -22911,6 +22917,8 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
         countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1512, 1);
         countingStream->write((uint64_t*)&cgen_var_1512, 1 * 8);
         marshal_VkCommandBufferBeginInfo(countingStream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+        countingStream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+        countingStream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     }
     uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
     countingStream->rewind();
@@ -22921,13 +22929,17 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1513, 1);
     stream->write((uint64_t*)&cgen_var_1513, 1 * 8);
     marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+    stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+    stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE returnUnmarshal");
     mImpl->log("finish vkBeginCommandBufferAsyncGOOGLE");;
 }
 
 void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
-    VkCommandBuffer commandBuffer)
+    VkCommandBuffer commandBuffer,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE encode");
@@ -22938,12 +22950,18 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
     auto pool = mImpl->pool();
     stream->setHandleMapping(resources->unwrapMapping());
     VkCommandBuffer local_commandBuffer;
+    uint32_t local_needHostSync;
+    uint32_t local_sequenceNumber;
     local_commandBuffer = commandBuffer;
+    local_needHostSync = needHostSync;
+    local_sequenceNumber = sequenceNumber;
     countingStream->rewind();
     {
         uint64_t cgen_var_1514;
         countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1514, 1);
         countingStream->write((uint64_t*)&cgen_var_1514, 1 * 8);
+        countingStream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+        countingStream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     }
     uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
     countingStream->rewind();
@@ -22953,6 +22971,8 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
     uint64_t cgen_var_1515;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1515, 1);
     stream->write((uint64_t*)&cgen_var_1515, 1 * 8);
+    stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+    stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE returnUnmarshal");
     mImpl->log("finish vkEndCommandBufferAsyncGOOGLE");;
@@ -22960,7 +22980,9 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
 
 void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-    VkCommandBufferResetFlags flags)
+    VkCommandBufferResetFlags flags,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE encode");
@@ -22972,14 +22994,20 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     stream->setHandleMapping(resources->unwrapMapping());
     VkCommandBuffer local_commandBuffer;
     VkCommandBufferResetFlags local_flags;
+    uint32_t local_needHostSync;
+    uint32_t local_sequenceNumber;
     local_commandBuffer = commandBuffer;
     local_flags = flags;
+    local_needHostSync = needHostSync;
+    local_sequenceNumber = sequenceNumber;
     countingStream->rewind();
     {
         uint64_t cgen_var_1516;
         countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1516, 1);
         countingStream->write((uint64_t*)&cgen_var_1516, 1 * 8);
         countingStream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+        countingStream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+        countingStream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     }
     uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
     countingStream->rewind();
@@ -22990,6 +23018,8 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1517, 1);
     stream->write((uint64_t*)&cgen_var_1517, 1 * 8);
     stream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+    stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
+    stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE returnUnmarshal");
     mImpl->log("finish vkResetCommandBufferAsyncGOOGLE");;

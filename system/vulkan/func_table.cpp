@@ -3734,26 +3734,32 @@ static void entry_vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
 #ifdef VK_GOOGLE_async_command_buffers
 static void entry_vkBeginCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-    const VkCommandBufferBeginInfo* pBeginInfo)
+    const VkCommandBufferBeginInfo* pBeginInfo,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE");
     auto vkEnc = HostConnection::get()->vkEncoder();
-    vkEnc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
+    vkEnc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo, needHostSync, sequenceNumber);
 }
 static void entry_vkEndCommandBufferAsyncGOOGLE(
-    VkCommandBuffer commandBuffer)
+    VkCommandBuffer commandBuffer,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE");
     auto vkEnc = HostConnection::get()->vkEncoder();
-    vkEnc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
+    vkEnc->vkEndCommandBufferAsyncGOOGLE(commandBuffer, needHostSync, sequenceNumber);
 }
 static void entry_vkResetCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-    VkCommandBufferResetFlags flags)
+    VkCommandBufferResetFlags flags,
+    uint32_t needHostSync,
+    uint32_t sequenceNumber)
 {
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE");
     auto vkEnc = HostConnection::get()->vkEncoder();
-    vkEnc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
+    vkEnc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags, needHostSync, sequenceNumber);
 }
 #endif
 void* goldfish_vulkan_get_proc_address(const char* name){
