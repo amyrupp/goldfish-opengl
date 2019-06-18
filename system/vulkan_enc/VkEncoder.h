@@ -1777,12 +1777,18 @@ public:
 #ifdef VK_GOOGLE_async_command_buffers
     void vkBeginCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-        const VkCommandBufferBeginInfo* pBeginInfo);
+        const VkCommandBufferBeginInfo* pBeginInfo,
+        uint32_t needHostSync,
+        uint32_t sequenceNumber);
     void vkEndCommandBufferAsyncGOOGLE(
-    VkCommandBuffer commandBuffer);
+    VkCommandBuffer commandBuffer,
+        uint32_t needHostSync,
+        uint32_t sequenceNumber);
     void vkResetCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
-        VkCommandBufferResetFlags flags);
+        VkCommandBufferResetFlags flags,
+        uint32_t needHostSync,
+        uint32_t sequenceNumber);
 #endif
 
 private:

@@ -251,6 +251,11 @@ public:
         zx_handle_t vmoHandle = ZX_HANDLE_INVALID;
     };
 
+    struct VkCommandBuffer_Info {
+        VkEncoder* lastUsedEncoder = nullptr;
+        uint32_t sequenceNumber = 0;
+    };
+
     // custom guest-side structs for images/buffers because of AHardwareBuffer :((
     struct VkImage_Info {
         VkDevice device;
@@ -3050,6 +3055,27 @@ public:
             physicalDevice, pImageFormatInfo, pImageFormatProperties);
     }
 
+    uint32_t syncEncodersForCommandBuffer(VkCommandBuffer commandBuffer, VkEncoder* current, uint32_t* prevSequenceNumber) {
+
+        AutoLock lock(mLock);
+
+        auto it = info_VkCommandBuffer.find(commandBuffer);
+        if (it == info_VkCommandBuffer.end()) return 0;
+        auto& info = it->second;
+
+        auto lastEncoder = info.lastUsedEncoder;
+        *prevSequenceNumber = info.sequenceNumber;
+
+        info.lastUsedEncoder = current;
+        ++info.sequenceNumber;
+
+        if (!lastEncoder) return 0;
+        if (lastEncoder == current) return 0;
+
+        info.lastUsedEncoder->flush();
+        return 1;
+    }
+
     VkResult on_vkBeginCommandBuffer(
         void* context, VkResult input_result,
         VkCommandBuffer commandBuffer,
@@ -3062,22 +3088,13 @@ public:
             return enc->vkBeginCommandBuffer(commandBuffer, pBeginInfo);
         }
 
-        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
+        uint32_t prevSequenceNumber;
+        uint32_t needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
 
-        AutoLock lock(mLock);
-        mPendingEncoderFlushes.push_back(enc);
+        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo, needHostSync, prevSequenceNumber);
 
         return VK_SUCCESS;
-    }
-
-    void doPendingEncoderFlushes(VkEncoder* except) {
-        AutoLock lock(mLock);
-        for (auto otherEnc : mPendingEncoderFlushes) {
-            if (otherEnc != except) {
-                otherEnc->flush();
-            }
-        }
-        mPendingEncoderFlushes.clear();
     }
 
     VkResult on_vkEndCommandBuffer(
@@ -3091,9 +3108,11 @@ public:
             return enc->vkEndCommandBuffer(commandBuffer);
         }
 
-        doPendingEncoderFlushes(enc);
+        uint32_t prevSequenceNumber;
+        bool needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
 
-        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
+        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer, needHostSync, prevSequenceNumber);
         return VK_SUCCESS;
     }
 
@@ -3109,9 +3128,11 @@ public:
             return enc->vkResetCommandBuffer(commandBuffer, flags);
         }
 
-        doPendingEncoderFlushes(enc);
+        uint32_t prevSequenceNumber;
+        bool needHostSync =
+            syncEncodersForCommandBuffer(commandBuffer, enc, &prevSequenceNumber);
 
-        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
+        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags, needHostSync, prevSequenceNumber);
         return VK_SUCCESS;
     }
 
