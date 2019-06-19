@@ -1783,6 +1783,8 @@ public:
     void vkResetCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer,
         VkCommandBufferResetFlags flags);
+    VkResult vkFinishRoundTripGOOGLE(
+    VkQueue queue);
 #endif
 
 private:

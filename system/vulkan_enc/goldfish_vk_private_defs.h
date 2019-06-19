@@ -424,6 +424,7 @@ typedef void (VKAPI_PTR *PFN_vkEndCommandBufferAsyncGOOGLE)(
 typedef void (VKAPI_PTR *PFN_vkResetCommandBufferAsyncGOOGLE)(
     VkCommandBuffer commandBuffer,
     VkCommandBufferResetFlags flags);
+typedef VkResult (VKAPI_PTR *PFN_vkFinishRoundTripGOOGLE)(VkQueue queue);
 
 #ifndef VK_FUCHSIA_buffer_collection
 #define VK_FUCHSIA_buffer_collection 1

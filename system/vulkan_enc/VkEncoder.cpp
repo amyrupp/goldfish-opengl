@@ -22995,6 +22995,44 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     mImpl->log("finish vkResetCommandBufferAsyncGOOGLE");;
 }
 
+VkResult VkEncoder::vkFinishRoundTripGOOGLE(
+    VkQueue queue)
+{
+    AutoLock encoderLock(mImpl->lock);
+    AEMU_SCOPED_TRACE("vkFinishRoundTripGOOGLE encode");
+    mImpl->log("start vkFinishRoundTripGOOGLE");
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    stream->setHandleMapping(resources->unwrapMapping());
+    VkQueue local_queue;
+    local_queue = queue;
+    countingStream->rewind();
+    {
+        uint64_t cgen_var_1518;
+        countingStream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1518, 1);
+        countingStream->write((uint64_t*)&cgen_var_1518, 1 * 8);
+    }
+    uint32_t packetSize_vkFinishRoundTripGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkFinishRoundTripGOOGLE = OP_vkFinishRoundTripGOOGLE;
+    stream->write(&opcode_vkFinishRoundTripGOOGLE, sizeof(uint32_t));
+    stream->write(&packetSize_vkFinishRoundTripGOOGLE, sizeof(uint32_t));
+    uint64_t cgen_var_1519;
+    stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1519, 1);
+    stream->write((uint64_t*)&cgen_var_1519, 1 * 8);
+    AEMU_SCOPED_TRACE("vkFinishRoundTripGOOGLE readParams");
+    AEMU_SCOPED_TRACE("vkFinishRoundTripGOOGLE returnUnmarshal");
+    VkResult vkFinishRoundTripGOOGLE_VkResult_return = (VkResult)0;
+    stream->read(&vkFinishRoundTripGOOGLE_VkResult_return, sizeof(VkResult));
+    countingStream->clearPool();
+    stream->clearPool();
+    pool->freeAll();
+    mImpl->log("finish vkFinishRoundTripGOOGLE");;
+    return vkFinishRoundTripGOOGLE_VkResult_return;
+}
+
 #endif
 
 } // namespace goldfish_vk
