@@ -34,6 +34,7 @@ LOCAL_CFLAGS += \
     -DVK_NO_PROTOTYPES \
 
 LOCAL_SRC_FILES := \
+    CommandBufferHostConnection.cpp \
     func_table.cpp \
     goldfish_vulkan.cpp \
 
