@@ -26,6 +26,7 @@
 
 
 #include "VkEncoder.h"
+#include "CommandBufferHostConnection.h"
 #include "HostConnection.h"
 #include "ResourceTracker.h"
 
@@ -47,6 +48,7 @@ static VkResult entry_vkCreateInstance(
     VkInstance* pInstance)
 {
     AEMU_SCOPED_TRACE("vkCreateInstance");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateInstance_VkResult_return = (VkResult)0;
     vkCreateInstance_VkResult_return = vkEnc->vkCreateInstance(pCreateInfo, pAllocator, pInstance);
@@ -57,6 +59,7 @@ static void entry_vkDestroyInstance(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyInstance");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyInstance(instance, pAllocator);
 }
@@ -66,6 +69,7 @@ static VkResult entry_vkEnumeratePhysicalDevices(
     VkPhysicalDevice* pPhysicalDevices)
 {
     AEMU_SCOPED_TRACE("vkEnumeratePhysicalDevices");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkEnumeratePhysicalDevices_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -156,6 +160,7 @@ static VkResult entry_vkCreateDevice(
     VkDevice* pDevice)
 {
     AEMU_SCOPED_TRACE("vkCreateDevice");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDevice_VkResult_return = (VkResult)0;
     vkCreateDevice_VkResult_return = vkEnc->vkCreateDevice(physicalDevice, pCreateInfo, pAllocator, pDevice);
@@ -166,6 +171,7 @@ static void entry_vkDestroyDevice(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDevice");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDevice(device, pAllocator);
 }
@@ -222,6 +228,7 @@ static void entry_vkGetDeviceQueue(
     VkQueue* pQueue)
 {
     AEMU_SCOPED_TRACE("vkGetDeviceQueue");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, pQueue);
 }
@@ -232,6 +239,7 @@ static VkResult entry_vkQueueSubmit(
     VkFence fence)
 {
     AEMU_SCOPED_TRACE("vkQueueSubmit");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkQueueSubmit_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -242,6 +250,7 @@ static VkResult entry_vkQueueWaitIdle(
     VkQueue queue)
 {
     AEMU_SCOPED_TRACE("vkQueueWaitIdle");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkQueueWaitIdle_VkResult_return = (VkResult)0;
     vkQueueWaitIdle_VkResult_return = vkEnc->vkQueueWaitIdle(queue);
@@ -251,6 +260,7 @@ static VkResult entry_vkDeviceWaitIdle(
     VkDevice device)
 {
     AEMU_SCOPED_TRACE("vkDeviceWaitIdle");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkDeviceWaitIdle_VkResult_return = (VkResult)0;
     vkDeviceWaitIdle_VkResult_return = vkEnc->vkDeviceWaitIdle(device);
@@ -263,6 +273,7 @@ static VkResult entry_vkAllocateMemory(
     VkDeviceMemory* pMemory)
 {
     AEMU_SCOPED_TRACE("vkAllocateMemory");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkAllocateMemory_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -275,6 +286,7 @@ static void entry_vkFreeMemory(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkFreeMemory");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     auto resources = ResourceTracker::get();
     resources->on_vkFreeMemory(vkEnc, device, memory, pAllocator);
@@ -421,6 +433,7 @@ static VkResult entry_vkCreateFence(
     VkFence* pFence)
 {
     AEMU_SCOPED_TRACE("vkCreateFence");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateFence_VkResult_return = (VkResult)0;
     vkCreateFence_VkResult_return = vkEnc->vkCreateFence(device, pCreateInfo, pAllocator, pFence);
@@ -432,6 +445,7 @@ static void entry_vkDestroyFence(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyFence");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyFence(device, fence, pAllocator);
 }
@@ -476,6 +490,7 @@ static VkResult entry_vkCreateSemaphore(
     VkSemaphore* pSemaphore)
 {
     AEMU_SCOPED_TRACE("vkCreateSemaphore");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateSemaphore_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -488,6 +503,7 @@ static void entry_vkDestroySemaphore(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySemaphore");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     auto resources = ResourceTracker::get();
     resources->on_vkDestroySemaphore(vkEnc, device, semaphore, pAllocator);
@@ -499,6 +515,7 @@ static VkResult entry_vkCreateEvent(
     VkEvent* pEvent)
 {
     AEMU_SCOPED_TRACE("vkCreateEvent");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateEvent_VkResult_return = (VkResult)0;
     vkCreateEvent_VkResult_return = vkEnc->vkCreateEvent(device, pCreateInfo, pAllocator, pEvent);
@@ -510,6 +527,7 @@ static void entry_vkDestroyEvent(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyEvent");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyEvent(device, event, pAllocator);
 }
@@ -550,6 +568,7 @@ static VkResult entry_vkCreateQueryPool(
     VkQueryPool* pQueryPool)
 {
     AEMU_SCOPED_TRACE("vkCreateQueryPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateQueryPool_VkResult_return = (VkResult)0;
     vkCreateQueryPool_VkResult_return = vkEnc->vkCreateQueryPool(device, pCreateInfo, pAllocator, pQueryPool);
@@ -561,6 +580,7 @@ static void entry_vkDestroyQueryPool(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyQueryPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyQueryPool(device, queryPool, pAllocator);
 }
@@ -587,6 +607,7 @@ static VkResult entry_vkCreateBuffer(
     VkBuffer* pBuffer)
 {
     AEMU_SCOPED_TRACE("vkCreateBuffer");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateBuffer_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -599,6 +620,7 @@ static void entry_vkDestroyBuffer(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyBuffer");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     auto resources = ResourceTracker::get();
     resources->on_vkDestroyBuffer(vkEnc, device, buffer, pAllocator);
@@ -610,6 +632,7 @@ static VkResult entry_vkCreateBufferView(
     VkBufferView* pView)
 {
     AEMU_SCOPED_TRACE("vkCreateBufferView");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateBufferView_VkResult_return = (VkResult)0;
     vkCreateBufferView_VkResult_return = vkEnc->vkCreateBufferView(device, pCreateInfo, pAllocator, pView);
@@ -621,6 +644,7 @@ static void entry_vkDestroyBufferView(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyBufferView");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyBufferView(device, bufferView, pAllocator);
 }
@@ -631,6 +655,7 @@ static VkResult entry_vkCreateImage(
     VkImage* pImage)
 {
     AEMU_SCOPED_TRACE("vkCreateImage");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateImage_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -643,6 +668,7 @@ static void entry_vkDestroyImage(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyImage");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     auto resources = ResourceTracker::get();
     resources->on_vkDestroyImage(vkEnc, device, image, pAllocator);
@@ -664,6 +690,7 @@ static VkResult entry_vkCreateImageView(
     VkImageView* pView)
 {
     AEMU_SCOPED_TRACE("vkCreateImageView");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateImageView_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -676,6 +703,7 @@ static void entry_vkDestroyImageView(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyImageView");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyImageView(device, imageView, pAllocator);
 }
@@ -686,6 +714,7 @@ static VkResult entry_vkCreateShaderModule(
     VkShaderModule* pShaderModule)
 {
     AEMU_SCOPED_TRACE("vkCreateShaderModule");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateShaderModule_VkResult_return = (VkResult)0;
     vkCreateShaderModule_VkResult_return = vkEnc->vkCreateShaderModule(device, pCreateInfo, pAllocator, pShaderModule);
@@ -697,6 +726,7 @@ static void entry_vkDestroyShaderModule(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyShaderModule");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyShaderModule(device, shaderModule, pAllocator);
 }
@@ -707,6 +737,7 @@ static VkResult entry_vkCreatePipelineCache(
     VkPipelineCache* pPipelineCache)
 {
     AEMU_SCOPED_TRACE("vkCreatePipelineCache");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreatePipelineCache_VkResult_return = (VkResult)0;
     vkCreatePipelineCache_VkResult_return = vkEnc->vkCreatePipelineCache(device, pCreateInfo, pAllocator, pPipelineCache);
@@ -718,6 +749,7 @@ static void entry_vkDestroyPipelineCache(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyPipelineCache");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyPipelineCache(device, pipelineCache, pAllocator);
 }
@@ -754,6 +786,7 @@ static VkResult entry_vkCreateGraphicsPipelines(
     VkPipeline* pPipelines)
 {
     AEMU_SCOPED_TRACE("vkCreateGraphicsPipelines");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateGraphicsPipelines_VkResult_return = (VkResult)0;
     vkCreateGraphicsPipelines_VkResult_return = vkEnc->vkCreateGraphicsPipelines(device, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
@@ -768,6 +801,7 @@ static VkResult entry_vkCreateComputePipelines(
     VkPipeline* pPipelines)
 {
     AEMU_SCOPED_TRACE("vkCreateComputePipelines");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateComputePipelines_VkResult_return = (VkResult)0;
     vkCreateComputePipelines_VkResult_return = vkEnc->vkCreateComputePipelines(device, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
@@ -779,6 +813,7 @@ static void entry_vkDestroyPipeline(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyPipeline");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyPipeline(device, pipeline, pAllocator);
 }
@@ -789,6 +824,7 @@ static VkResult entry_vkCreatePipelineLayout(
     VkPipelineLayout* pPipelineLayout)
 {
     AEMU_SCOPED_TRACE("vkCreatePipelineLayout");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreatePipelineLayout_VkResult_return = (VkResult)0;
     vkCreatePipelineLayout_VkResult_return = vkEnc->vkCreatePipelineLayout(device, pCreateInfo, pAllocator, pPipelineLayout);
@@ -800,6 +836,7 @@ static void entry_vkDestroyPipelineLayout(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyPipelineLayout");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyPipelineLayout(device, pipelineLayout, pAllocator);
 }
@@ -810,6 +847,7 @@ static VkResult entry_vkCreateSampler(
     VkSampler* pSampler)
 {
     AEMU_SCOPED_TRACE("vkCreateSampler");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateSampler_VkResult_return = (VkResult)0;
     vkCreateSampler_VkResult_return = vkEnc->vkCreateSampler(device, pCreateInfo, pAllocator, pSampler);
@@ -821,6 +859,7 @@ static void entry_vkDestroySampler(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySampler");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroySampler(device, sampler, pAllocator);
 }
@@ -831,6 +870,7 @@ static VkResult entry_vkCreateDescriptorSetLayout(
     VkDescriptorSetLayout* pSetLayout)
 {
     AEMU_SCOPED_TRACE("vkCreateDescriptorSetLayout");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDescriptorSetLayout_VkResult_return = (VkResult)0;
     vkCreateDescriptorSetLayout_VkResult_return = vkEnc->vkCreateDescriptorSetLayout(device, pCreateInfo, pAllocator, pSetLayout);
@@ -842,6 +882,7 @@ static void entry_vkDestroyDescriptorSetLayout(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDescriptorSetLayout");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDescriptorSetLayout(device, descriptorSetLayout, pAllocator);
 }
@@ -852,6 +893,7 @@ static VkResult entry_vkCreateDescriptorPool(
     VkDescriptorPool* pDescriptorPool)
 {
     AEMU_SCOPED_TRACE("vkCreateDescriptorPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDescriptorPool_VkResult_return = (VkResult)0;
     vkCreateDescriptorPool_VkResult_return = vkEnc->vkCreateDescriptorPool(device, pCreateInfo, pAllocator, pDescriptorPool);
@@ -863,6 +905,7 @@ static void entry_vkDestroyDescriptorPool(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDescriptorPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator);
 }
@@ -883,6 +926,7 @@ static VkResult entry_vkAllocateDescriptorSets(
     VkDescriptorSet* pDescriptorSets)
 {
     AEMU_SCOPED_TRACE("vkAllocateDescriptorSets");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkAllocateDescriptorSets_VkResult_return = (VkResult)0;
     vkAllocateDescriptorSets_VkResult_return = vkEnc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets);
@@ -895,6 +939,7 @@ static VkResult entry_vkFreeDescriptorSets(
     const VkDescriptorSet* pDescriptorSets)
 {
     AEMU_SCOPED_TRACE("vkFreeDescriptorSets");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkFreeDescriptorSets_VkResult_return = (VkResult)0;
     vkFreeDescriptorSets_VkResult_return = vkEnc->vkFreeDescriptorSets(device, descriptorPool, descriptorSetCount, pDescriptorSets);
@@ -908,6 +953,7 @@ static void entry_vkUpdateDescriptorSets(
     const VkCopyDescriptorSet* pDescriptorCopies)
 {
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSets");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkUpdateDescriptorSets(device, descriptorWriteCount, pDescriptorWrites, descriptorCopyCount, pDescriptorCopies);
 }
@@ -918,6 +964,7 @@ static VkResult entry_vkCreateFramebuffer(
     VkFramebuffer* pFramebuffer)
 {
     AEMU_SCOPED_TRACE("vkCreateFramebuffer");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateFramebuffer_VkResult_return = (VkResult)0;
     vkCreateFramebuffer_VkResult_return = vkEnc->vkCreateFramebuffer(device, pCreateInfo, pAllocator, pFramebuffer);
@@ -929,6 +976,7 @@ static void entry_vkDestroyFramebuffer(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyFramebuffer");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyFramebuffer(device, framebuffer, pAllocator);
 }
@@ -939,6 +987,7 @@ static VkResult entry_vkCreateRenderPass(
     VkRenderPass* pRenderPass)
 {
     AEMU_SCOPED_TRACE("vkCreateRenderPass");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateRenderPass_VkResult_return = (VkResult)0;
     vkCreateRenderPass_VkResult_return = vkEnc->vkCreateRenderPass(device, pCreateInfo, pAllocator, pRenderPass);
@@ -950,6 +999,7 @@ static void entry_vkDestroyRenderPass(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyRenderPass");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyRenderPass(device, renderPass, pAllocator);
 }
@@ -969,6 +1019,7 @@ static VkResult entry_vkCreateCommandPool(
     VkCommandPool* pCommandPool)
 {
     AEMU_SCOPED_TRACE("vkCreateCommandPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateCommandPool_VkResult_return = (VkResult)0;
     vkCreateCommandPool_VkResult_return = vkEnc->vkCreateCommandPool(device, pCreateInfo, pAllocator, pCommandPool);
@@ -980,6 +1031,7 @@ static void entry_vkDestroyCommandPool(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyCommandPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyCommandPool(device, commandPool, pAllocator);
 }
@@ -989,6 +1041,7 @@ static VkResult entry_vkResetCommandPool(
     VkCommandPoolResetFlags flags)
 {
     AEMU_SCOPED_TRACE("vkResetCommandPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkResetCommandPool_VkResult_return = (VkResult)0;
     vkResetCommandPool_VkResult_return = vkEnc->vkResetCommandPool(device, commandPool, flags);
@@ -1000,6 +1053,7 @@ static VkResult entry_vkAllocateCommandBuffers(
     VkCommandBuffer* pCommandBuffers)
 {
     AEMU_SCOPED_TRACE("vkAllocateCommandBuffers");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkAllocateCommandBuffers_VkResult_return = (VkResult)0;
     vkAllocateCommandBuffers_VkResult_return = vkEnc->vkAllocateCommandBuffers(device, pAllocateInfo, pCommandBuffers);
@@ -1012,6 +1066,7 @@ static void entry_vkFreeCommandBuffers(
     const VkCommandBuffer* pCommandBuffers)
 {
     AEMU_SCOPED_TRACE("vkFreeCommandBuffers");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkFreeCommandBuffers(device, commandPool, commandBufferCount, pCommandBuffers);
 }
@@ -1020,7 +1075,7 @@ static VkResult entry_vkBeginCommandBuffer(
     const VkCommandBufferBeginInfo* pBeginInfo)
 {
     AEMU_SCOPED_TRACE("vkBeginCommandBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     VkResult vkBeginCommandBuffer_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
     vkBeginCommandBuffer_VkResult_return = resources->on_vkBeginCommandBuffer(vkEnc, VK_SUCCESS, commandBuffer, pBeginInfo);
@@ -1030,7 +1085,7 @@ static VkResult entry_vkEndCommandBuffer(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkEndCommandBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     VkResult vkEndCommandBuffer_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
     vkEndCommandBuffer_VkResult_return = resources->on_vkEndCommandBuffer(vkEnc, VK_SUCCESS, commandBuffer);
@@ -1041,7 +1096,7 @@ static VkResult entry_vkResetCommandBuffer(
     VkCommandBufferResetFlags flags)
 {
     AEMU_SCOPED_TRACE("vkResetCommandBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     VkResult vkResetCommandBuffer_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
     vkResetCommandBuffer_VkResult_return = resources->on_vkResetCommandBuffer(vkEnc, VK_SUCCESS, commandBuffer, flags);
@@ -1053,7 +1108,7 @@ static void entry_vkCmdBindPipeline(
     VkPipeline pipeline)
 {
     AEMU_SCOPED_TRACE("vkCmdBindPipeline");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBindPipeline(commandBuffer, pipelineBindPoint, pipeline);
 }
 static void entry_vkCmdSetViewport(
@@ -1063,7 +1118,7 @@ static void entry_vkCmdSetViewport(
     const VkViewport* pViewports)
 {
     AEMU_SCOPED_TRACE("vkCmdSetViewport");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetViewport(commandBuffer, firstViewport, viewportCount, pViewports);
 }
 static void entry_vkCmdSetScissor(
@@ -1073,7 +1128,7 @@ static void entry_vkCmdSetScissor(
     const VkRect2D* pScissors)
 {
     AEMU_SCOPED_TRACE("vkCmdSetScissor");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetScissor(commandBuffer, firstScissor, scissorCount, pScissors);
 }
 static void entry_vkCmdSetLineWidth(
@@ -1081,7 +1136,7 @@ static void entry_vkCmdSetLineWidth(
     float lineWidth)
 {
     AEMU_SCOPED_TRACE("vkCmdSetLineWidth");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetLineWidth(commandBuffer, lineWidth);
 }
 static void entry_vkCmdSetDepthBias(
@@ -1091,7 +1146,7 @@ static void entry_vkCmdSetDepthBias(
     float depthBiasSlopeFactor)
 {
     AEMU_SCOPED_TRACE("vkCmdSetDepthBias");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetDepthBias(commandBuffer, depthBiasConstantFactor, depthBiasClamp, depthBiasSlopeFactor);
 }
 static void entry_vkCmdSetBlendConstants(
@@ -1099,7 +1154,7 @@ static void entry_vkCmdSetBlendConstants(
     const float blendConstants[4])
 {
     AEMU_SCOPED_TRACE("vkCmdSetBlendConstants");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetBlendConstants(commandBuffer, blendConstants);
 }
 static void entry_vkCmdSetDepthBounds(
@@ -1108,7 +1163,7 @@ static void entry_vkCmdSetDepthBounds(
     float maxDepthBounds)
 {
     AEMU_SCOPED_TRACE("vkCmdSetDepthBounds");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetDepthBounds(commandBuffer, minDepthBounds, maxDepthBounds);
 }
 static void entry_vkCmdSetStencilCompareMask(
@@ -1117,7 +1172,7 @@ static void entry_vkCmdSetStencilCompareMask(
     uint32_t compareMask)
 {
     AEMU_SCOPED_TRACE("vkCmdSetStencilCompareMask");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetStencilCompareMask(commandBuffer, faceMask, compareMask);
 }
 static void entry_vkCmdSetStencilWriteMask(
@@ -1126,7 +1181,7 @@ static void entry_vkCmdSetStencilWriteMask(
     uint32_t writeMask)
 {
     AEMU_SCOPED_TRACE("vkCmdSetStencilWriteMask");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetStencilWriteMask(commandBuffer, faceMask, writeMask);
 }
 static void entry_vkCmdSetStencilReference(
@@ -1135,7 +1190,7 @@ static void entry_vkCmdSetStencilReference(
     uint32_t reference)
 {
     AEMU_SCOPED_TRACE("vkCmdSetStencilReference");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetStencilReference(commandBuffer, faceMask, reference);
 }
 static void entry_vkCmdBindDescriptorSets(
@@ -1149,7 +1204,7 @@ static void entry_vkCmdBindDescriptorSets(
     const uint32_t* pDynamicOffsets)
 {
     AEMU_SCOPED_TRACE("vkCmdBindDescriptorSets");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBindDescriptorSets(commandBuffer, pipelineBindPoint, layout, firstSet, descriptorSetCount, pDescriptorSets, dynamicOffsetCount, pDynamicOffsets);
 }
 static void entry_vkCmdBindIndexBuffer(
@@ -1159,7 +1214,7 @@ static void entry_vkCmdBindIndexBuffer(
     VkIndexType indexType)
 {
     AEMU_SCOPED_TRACE("vkCmdBindIndexBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBindIndexBuffer(commandBuffer, buffer, offset, indexType);
 }
 static void entry_vkCmdBindVertexBuffers(
@@ -1170,7 +1225,7 @@ static void entry_vkCmdBindVertexBuffers(
     const VkDeviceSize* pOffsets)
 {
     AEMU_SCOPED_TRACE("vkCmdBindVertexBuffers");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBindVertexBuffers(commandBuffer, firstBinding, bindingCount, pBuffers, pOffsets);
 }
 static void entry_vkCmdDraw(
@@ -1181,7 +1236,7 @@ static void entry_vkCmdDraw(
     uint32_t firstInstance)
 {
     AEMU_SCOPED_TRACE("vkCmdDraw");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDraw(commandBuffer, vertexCount, instanceCount, firstVertex, firstInstance);
 }
 static void entry_vkCmdDrawIndexed(
@@ -1193,7 +1248,7 @@ static void entry_vkCmdDrawIndexed(
     uint32_t firstInstance)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndexed");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndexed(commandBuffer, indexCount, instanceCount, firstIndex, vertexOffset, firstInstance);
 }
 static void entry_vkCmdDrawIndirect(
@@ -1204,7 +1259,7 @@ static void entry_vkCmdDrawIndirect(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndirect");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndirect(commandBuffer, buffer, offset, drawCount, stride);
 }
 static void entry_vkCmdDrawIndexedIndirect(
@@ -1215,7 +1270,7 @@ static void entry_vkCmdDrawIndexedIndirect(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndexedIndirect");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndexedIndirect(commandBuffer, buffer, offset, drawCount, stride);
 }
 static void entry_vkCmdDispatch(
@@ -1225,7 +1280,7 @@ static void entry_vkCmdDispatch(
     uint32_t groupCountZ)
 {
     AEMU_SCOPED_TRACE("vkCmdDispatch");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDispatch(commandBuffer, groupCountX, groupCountY, groupCountZ);
 }
 static void entry_vkCmdDispatchIndirect(
@@ -1234,7 +1289,7 @@ static void entry_vkCmdDispatchIndirect(
     VkDeviceSize offset)
 {
     AEMU_SCOPED_TRACE("vkCmdDispatchIndirect");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDispatchIndirect(commandBuffer, buffer, offset);
 }
 static void entry_vkCmdCopyBuffer(
@@ -1245,7 +1300,7 @@ static void entry_vkCmdCopyBuffer(
     const VkBufferCopy* pRegions)
 {
     AEMU_SCOPED_TRACE("vkCmdCopyBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdCopyBuffer(commandBuffer, srcBuffer, dstBuffer, regionCount, pRegions);
 }
 static void entry_vkCmdCopyImage(
@@ -1258,7 +1313,7 @@ static void entry_vkCmdCopyImage(
     const VkImageCopy* pRegions)
 {
     AEMU_SCOPED_TRACE("vkCmdCopyImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdCopyImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions);
 }
 static void entry_vkCmdBlitImage(
@@ -1272,7 +1327,7 @@ static void entry_vkCmdBlitImage(
     VkFilter filter)
 {
     AEMU_SCOPED_TRACE("vkCmdBlitImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBlitImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions, filter);
 }
 static void entry_vkCmdCopyBufferToImage(
@@ -1284,7 +1339,7 @@ static void entry_vkCmdCopyBufferToImage(
     const VkBufferImageCopy* pRegions)
 {
     AEMU_SCOPED_TRACE("vkCmdCopyBufferToImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdCopyBufferToImage(commandBuffer, srcBuffer, dstImage, dstImageLayout, regionCount, pRegions);
 }
 static void entry_vkCmdCopyImageToBuffer(
@@ -1296,7 +1351,7 @@ static void entry_vkCmdCopyImageToBuffer(
     const VkBufferImageCopy* pRegions)
 {
     AEMU_SCOPED_TRACE("vkCmdCopyImageToBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdCopyImageToBuffer(commandBuffer, srcImage, srcImageLayout, dstBuffer, regionCount, pRegions);
 }
 static void entry_vkCmdUpdateBuffer(
@@ -1307,7 +1362,7 @@ static void entry_vkCmdUpdateBuffer(
     const void* pData)
 {
     AEMU_SCOPED_TRACE("vkCmdUpdateBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdUpdateBuffer(commandBuffer, dstBuffer, dstOffset, dataSize, pData);
 }
 static void entry_vkCmdFillBuffer(
@@ -1318,7 +1373,7 @@ static void entry_vkCmdFillBuffer(
     uint32_t data)
 {
     AEMU_SCOPED_TRACE("vkCmdFillBuffer");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdFillBuffer(commandBuffer, dstBuffer, dstOffset, size, data);
 }
 static void entry_vkCmdClearColorImage(
@@ -1330,7 +1385,7 @@ static void entry_vkCmdClearColorImage(
     const VkImageSubresourceRange* pRanges)
 {
     AEMU_SCOPED_TRACE("vkCmdClearColorImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdClearColorImage(commandBuffer, image, imageLayout, pColor, rangeCount, pRanges);
 }
 static void entry_vkCmdClearDepthStencilImage(
@@ -1342,7 +1397,7 @@ static void entry_vkCmdClearDepthStencilImage(
     const VkImageSubresourceRange* pRanges)
 {
     AEMU_SCOPED_TRACE("vkCmdClearDepthStencilImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdClearDepthStencilImage(commandBuffer, image, imageLayout, pDepthStencil, rangeCount, pRanges);
 }
 static void entry_vkCmdClearAttachments(
@@ -1353,7 +1408,7 @@ static void entry_vkCmdClearAttachments(
     const VkClearRect* pRects)
 {
     AEMU_SCOPED_TRACE("vkCmdClearAttachments");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdClearAttachments(commandBuffer, attachmentCount, pAttachments, rectCount, pRects);
 }
 static void entry_vkCmdResolveImage(
@@ -1366,7 +1421,7 @@ static void entry_vkCmdResolveImage(
     const VkImageResolve* pRegions)
 {
     AEMU_SCOPED_TRACE("vkCmdResolveImage");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdResolveImage(commandBuffer, srcImage, srcImageLayout, dstImage, dstImageLayout, regionCount, pRegions);
 }
 static void entry_vkCmdSetEvent(
@@ -1375,7 +1430,7 @@ static void entry_vkCmdSetEvent(
     VkPipelineStageFlags stageMask)
 {
     AEMU_SCOPED_TRACE("vkCmdSetEvent");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetEvent(commandBuffer, event, stageMask);
 }
 static void entry_vkCmdResetEvent(
@@ -1384,7 +1439,7 @@ static void entry_vkCmdResetEvent(
     VkPipelineStageFlags stageMask)
 {
     AEMU_SCOPED_TRACE("vkCmdResetEvent");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdResetEvent(commandBuffer, event, stageMask);
 }
 static void entry_vkCmdWaitEvents(
@@ -1401,7 +1456,7 @@ static void entry_vkCmdWaitEvents(
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
     AEMU_SCOPED_TRACE("vkCmdWaitEvents");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdWaitEvents(commandBuffer, eventCount, pEvents, srcStageMask, dstStageMask, memoryBarrierCount, pMemoryBarriers, bufferMemoryBarrierCount, pBufferMemoryBarriers, imageMemoryBarrierCount, pImageMemoryBarriers);
 }
 static void entry_vkCmdPipelineBarrier(
@@ -1417,7 +1472,7 @@ static void entry_vkCmdPipelineBarrier(
     const VkImageMemoryBarrier* pImageMemoryBarriers)
 {
     AEMU_SCOPED_TRACE("vkCmdPipelineBarrier");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdPipelineBarrier(commandBuffer, srcStageMask, dstStageMask, dependencyFlags, memoryBarrierCount, pMemoryBarriers, bufferMemoryBarrierCount, pBufferMemoryBarriers, imageMemoryBarrierCount, pImageMemoryBarriers);
 }
 static void entry_vkCmdBeginQuery(
@@ -1427,7 +1482,7 @@ static void entry_vkCmdBeginQuery(
     VkQueryControlFlags flags)
 {
     AEMU_SCOPED_TRACE("vkCmdBeginQuery");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBeginQuery(commandBuffer, queryPool, query, flags);
 }
 static void entry_vkCmdEndQuery(
@@ -1436,7 +1491,7 @@ static void entry_vkCmdEndQuery(
     uint32_t query)
 {
     AEMU_SCOPED_TRACE("vkCmdEndQuery");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdEndQuery(commandBuffer, queryPool, query);
 }
 static void entry_vkCmdResetQueryPool(
@@ -1446,7 +1501,7 @@ static void entry_vkCmdResetQueryPool(
     uint32_t queryCount)
 {
     AEMU_SCOPED_TRACE("vkCmdResetQueryPool");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdResetQueryPool(commandBuffer, queryPool, firstQuery, queryCount);
 }
 static void entry_vkCmdWriteTimestamp(
@@ -1456,7 +1511,7 @@ static void entry_vkCmdWriteTimestamp(
     uint32_t query)
 {
     AEMU_SCOPED_TRACE("vkCmdWriteTimestamp");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdWriteTimestamp(commandBuffer, pipelineStage, queryPool, query);
 }
 static void entry_vkCmdCopyQueryPoolResults(
@@ -1470,7 +1525,7 @@ static void entry_vkCmdCopyQueryPoolResults(
     VkQueryResultFlags flags)
 {
     AEMU_SCOPED_TRACE("vkCmdCopyQueryPoolResults");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdCopyQueryPoolResults(commandBuffer, queryPool, firstQuery, queryCount, dstBuffer, dstOffset, stride, flags);
 }
 static void entry_vkCmdPushConstants(
@@ -1482,7 +1537,7 @@ static void entry_vkCmdPushConstants(
     const void* pValues)
 {
     AEMU_SCOPED_TRACE("vkCmdPushConstants");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdPushConstants(commandBuffer, layout, stageFlags, offset, size, pValues);
 }
 static void entry_vkCmdBeginRenderPass(
@@ -1491,7 +1546,7 @@ static void entry_vkCmdBeginRenderPass(
     VkSubpassContents contents)
 {
     AEMU_SCOPED_TRACE("vkCmdBeginRenderPass");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBeginRenderPass(commandBuffer, pRenderPassBegin, contents);
 }
 static void entry_vkCmdNextSubpass(
@@ -1499,14 +1554,14 @@ static void entry_vkCmdNextSubpass(
     VkSubpassContents contents)
 {
     AEMU_SCOPED_TRACE("vkCmdNextSubpass");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdNextSubpass(commandBuffer, contents);
 }
 static void entry_vkCmdEndRenderPass(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkCmdEndRenderPass");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdEndRenderPass(commandBuffer);
 }
 static void entry_vkCmdExecuteCommands(
@@ -1515,7 +1570,7 @@ static void entry_vkCmdExecuteCommands(
     const VkCommandBuffer* pCommandBuffers)
 {
     AEMU_SCOPED_TRACE("vkCmdExecuteCommands");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers);
 }
 #endif
@@ -1569,7 +1624,7 @@ static void entry_vkCmdSetDeviceMask(
     uint32_t deviceMask)
 {
     AEMU_SCOPED_TRACE("vkCmdSetDeviceMask");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetDeviceMask(commandBuffer, deviceMask);
 }
 static void entry_vkCmdDispatchBase(
@@ -1582,7 +1637,7 @@ static void entry_vkCmdDispatchBase(
     uint32_t groupCountZ)
 {
     AEMU_SCOPED_TRACE("vkCmdDispatchBase");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDispatchBase(commandBuffer, baseGroupX, baseGroupY, baseGroupZ, groupCountX, groupCountY, groupCountZ);
 }
 static VkResult entry_vkEnumeratePhysicalDeviceGroups(
@@ -1696,6 +1751,7 @@ static void entry_vkTrimCommandPool(
     VkCommandPoolTrimFlags flags)
 {
     AEMU_SCOPED_TRACE("vkTrimCommandPool");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkTrimCommandPool(device, commandPool, flags);
 }
@@ -1715,6 +1771,7 @@ static VkResult entry_vkCreateSamplerYcbcrConversion(
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
     AEMU_SCOPED_TRACE("vkCreateSamplerYcbcrConversion");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateSamplerYcbcrConversion_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -1727,6 +1784,7 @@ static void entry_vkDestroySamplerYcbcrConversion(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySamplerYcbcrConversion");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroySamplerYcbcrConversion(device, ycbcrConversion, pAllocator);
 }
@@ -1737,6 +1795,7 @@ static VkResult entry_vkCreateDescriptorUpdateTemplate(
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
     AEMU_SCOPED_TRACE("vkCreateDescriptorUpdateTemplate");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDescriptorUpdateTemplate_VkResult_return = (VkResult)0;
     vkCreateDescriptorUpdateTemplate_VkResult_return = vkEnc->vkCreateDescriptorUpdateTemplate(device, pCreateInfo, pAllocator, pDescriptorUpdateTemplate);
@@ -1748,6 +1807,7 @@ static void entry_vkDestroyDescriptorUpdateTemplate(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDescriptorUpdateTemplate");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDescriptorUpdateTemplate(device, descriptorUpdateTemplate, pAllocator);
 }
@@ -1758,6 +1818,7 @@ static void entry_vkUpdateDescriptorSetWithTemplate(
     const void* pData)
 {
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSetWithTemplate");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     auto resources = ResourceTracker::get();
     resources->on_vkUpdateDescriptorSetWithTemplate(vkEnc, device, descriptorSet, descriptorUpdateTemplate, pData);
@@ -1806,6 +1867,7 @@ static void entry_vkDestroySurfaceKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySurfaceKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroySurfaceKHR(instance, surface, pAllocator);
 }
@@ -1865,6 +1927,7 @@ static VkResult entry_vkCreateSwapchainKHR(
     VkSwapchainKHR* pSwapchain)
 {
     AEMU_SCOPED_TRACE("vkCreateSwapchainKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateSwapchainKHR_VkResult_return = (VkResult)0;
     vkCreateSwapchainKHR_VkResult_return = vkEnc->vkCreateSwapchainKHR(device, pCreateInfo, pAllocator, pSwapchain);
@@ -1876,6 +1939,7 @@ static void entry_vkDestroySwapchainKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySwapchainKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroySwapchainKHR(device, swapchain, pAllocator);
 }
@@ -2015,6 +2079,7 @@ static VkResult entry_vkCreateDisplayModeKHR(
     VkDisplayModeKHR* pMode)
 {
     AEMU_SCOPED_TRACE("vkCreateDisplayModeKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDisplayModeKHR_VkResult_return = (VkResult)0;
     vkCreateDisplayModeKHR_VkResult_return = vkEnc->vkCreateDisplayModeKHR(physicalDevice, display, pCreateInfo, pAllocator, pMode);
@@ -2287,7 +2352,7 @@ static void entry_vkCmdSetDeviceMaskKHR(
     uint32_t deviceMask)
 {
     AEMU_SCOPED_TRACE("vkCmdSetDeviceMaskKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetDeviceMaskKHR(commandBuffer, deviceMask);
 }
 static void entry_vkCmdDispatchBaseKHR(
@@ -2300,7 +2365,7 @@ static void entry_vkCmdDispatchBaseKHR(
     uint32_t groupCountZ)
 {
     AEMU_SCOPED_TRACE("vkCmdDispatchBaseKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDispatchBaseKHR(commandBuffer, baseGroupX, baseGroupY, baseGroupZ, groupCountX, groupCountY, groupCountZ);
 }
 #endif
@@ -2313,6 +2378,7 @@ static void entry_vkTrimCommandPoolKHR(
     VkCommandPoolTrimFlags flags)
 {
     AEMU_SCOPED_TRACE("vkTrimCommandPoolKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkTrimCommandPoolKHR(device, commandPool, flags);
 }
@@ -2466,7 +2532,7 @@ static void entry_vkCmdPushDescriptorSetKHR(
     const VkWriteDescriptorSet* pDescriptorWrites)
 {
     AEMU_SCOPED_TRACE("vkCmdPushDescriptorSetKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdPushDescriptorSetKHR(commandBuffer, pipelineBindPoint, layout, set, descriptorWriteCount, pDescriptorWrites);
 }
 static void entry_vkCmdPushDescriptorSetWithTemplateKHR(
@@ -2477,7 +2543,7 @@ static void entry_vkCmdPushDescriptorSetWithTemplateKHR(
     const void* pData)
 {
     AEMU_SCOPED_TRACE("vkCmdPushDescriptorSetWithTemplateKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdPushDescriptorSetWithTemplateKHR(commandBuffer, descriptorUpdateTemplate, layout, set, pData);
 }
 #endif
@@ -2493,6 +2559,7 @@ static VkResult entry_vkCreateDescriptorUpdateTemplateKHR(
     VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate)
 {
     AEMU_SCOPED_TRACE("vkCreateDescriptorUpdateTemplateKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDescriptorUpdateTemplateKHR_VkResult_return = (VkResult)0;
     vkCreateDescriptorUpdateTemplateKHR_VkResult_return = vkEnc->vkCreateDescriptorUpdateTemplateKHR(device, pCreateInfo, pAllocator, pDescriptorUpdateTemplate);
@@ -2504,6 +2571,7 @@ static void entry_vkDestroyDescriptorUpdateTemplateKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDescriptorUpdateTemplateKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDescriptorUpdateTemplateKHR(device, descriptorUpdateTemplate, pAllocator);
 }
@@ -2514,6 +2582,7 @@ static void entry_vkUpdateDescriptorSetWithTemplateKHR(
     const void* pData)
 {
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSetWithTemplateKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkUpdateDescriptorSetWithTemplateKHR(device, descriptorSet, descriptorUpdateTemplate, pData);
 }
@@ -2537,7 +2606,7 @@ static void entry_vkCmdBeginRenderPass2KHR(
     const VkSubpassBeginInfoKHR* pSubpassBeginInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdBeginRenderPass2KHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBeginRenderPass2KHR(commandBuffer, pRenderPassBegin, pSubpassBeginInfo);
 }
 static void entry_vkCmdNextSubpass2KHR(
@@ -2546,7 +2615,7 @@ static void entry_vkCmdNextSubpass2KHR(
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdNextSubpass2KHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdNextSubpass2KHR(commandBuffer, pSubpassBeginInfo, pSubpassEndInfo);
 }
 static void entry_vkCmdEndRenderPass2KHR(
@@ -2554,7 +2623,7 @@ static void entry_vkCmdEndRenderPass2KHR(
     const VkSubpassEndInfoKHR* pSubpassEndInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdEndRenderPass2KHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdEndRenderPass2KHR(commandBuffer, pSubpassEndInfo);
 }
 #endif
@@ -2753,6 +2822,7 @@ static VkResult entry_vkCreateSamplerYcbcrConversionKHR(
     VkSamplerYcbcrConversion* pYcbcrConversion)
 {
     AEMU_SCOPED_TRACE("vkCreateSamplerYcbcrConversionKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateSamplerYcbcrConversionKHR_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
@@ -2765,6 +2835,7 @@ static void entry_vkDestroySamplerYcbcrConversionKHR(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroySamplerYcbcrConversionKHR");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroySamplerYcbcrConversionKHR(device, ycbcrConversion, pAllocator);
 }
@@ -2817,7 +2888,7 @@ static void entry_vkCmdDrawIndirectCountKHR(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndirectCountKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndirectCountKHR(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 }
 static void entry_vkCmdDrawIndexedIndirectCountKHR(
@@ -2830,7 +2901,7 @@ static void entry_vkCmdDrawIndexedIndirectCountKHR(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndexedIndirectCountKHR");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndexedIndirectCountKHR(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 }
 #endif
@@ -2884,6 +2955,7 @@ static VkResult entry_vkCreateDebugReportCallbackEXT(
     VkDebugReportCallbackEXT* pCallback)
 {
     AEMU_SCOPED_TRACE("vkCreateDebugReportCallbackEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDebugReportCallbackEXT_VkResult_return = (VkResult)0;
     vkCreateDebugReportCallbackEXT_VkResult_return = vkEnc->vkCreateDebugReportCallbackEXT(instance, pCreateInfo, pAllocator, pCallback);
@@ -2895,6 +2967,7 @@ static void entry_vkDestroyDebugReportCallbackEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDebugReportCallbackEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDebugReportCallbackEXT(instance, callback, pAllocator);
 }
@@ -2951,14 +3024,14 @@ static void entry_vkCmdDebugMarkerBeginEXT(
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdDebugMarkerBeginEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDebugMarkerBeginEXT(commandBuffer, pMarkerInfo);
 }
 static void entry_vkCmdDebugMarkerEndEXT(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkCmdDebugMarkerEndEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDebugMarkerEndEXT(commandBuffer);
 }
 static void entry_vkCmdDebugMarkerInsertEXT(
@@ -2966,7 +3039,7 @@ static void entry_vkCmdDebugMarkerInsertEXT(
     const VkDebugMarkerMarkerInfoEXT* pMarkerInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdDebugMarkerInsertEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDebugMarkerInsertEXT(commandBuffer, pMarkerInfo);
 }
 #endif
@@ -2985,7 +3058,7 @@ static void entry_vkCmdDrawIndirectCountAMD(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndirectCountAMD");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndirectCountAMD(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 }
 static void entry_vkCmdDrawIndexedIndirectCountAMD(
@@ -2998,7 +3071,7 @@ static void entry_vkCmdDrawIndexedIndirectCountAMD(
     uint32_t stride)
 {
     AEMU_SCOPED_TRACE("vkCmdDrawIndexedIndirectCountAMD");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdDrawIndexedIndirectCountAMD(commandBuffer, buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
 }
 #endif
@@ -3092,14 +3165,14 @@ static void entry_vkCmdBeginConditionalRenderingEXT(
     const VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin)
 {
     AEMU_SCOPED_TRACE("vkCmdBeginConditionalRenderingEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBeginConditionalRenderingEXT(commandBuffer, pConditionalRenderingBegin);
 }
 static void entry_vkCmdEndConditionalRenderingEXT(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkCmdEndConditionalRenderingEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdEndConditionalRenderingEXT(commandBuffer);
 }
 #endif
@@ -3109,7 +3182,7 @@ static void entry_vkCmdProcessCommandsNVX(
     const VkCmdProcessCommandsInfoNVX* pProcessCommandsInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdProcessCommandsNVX");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdProcessCommandsNVX(commandBuffer, pProcessCommandsInfo);
 }
 static void entry_vkCmdReserveSpaceForCommandsNVX(
@@ -3117,7 +3190,7 @@ static void entry_vkCmdReserveSpaceForCommandsNVX(
     const VkCmdReserveSpaceForCommandsInfoNVX* pReserveSpaceInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdReserveSpaceForCommandsNVX");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdReserveSpaceForCommandsNVX(commandBuffer, pReserveSpaceInfo);
 }
 static VkResult entry_vkCreateIndirectCommandsLayoutNVX(
@@ -3127,6 +3200,7 @@ static VkResult entry_vkCreateIndirectCommandsLayoutNVX(
     VkIndirectCommandsLayoutNVX* pIndirectCommandsLayout)
 {
     AEMU_SCOPED_TRACE("vkCreateIndirectCommandsLayoutNVX");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateIndirectCommandsLayoutNVX_VkResult_return = (VkResult)0;
     vkCreateIndirectCommandsLayoutNVX_VkResult_return = vkEnc->vkCreateIndirectCommandsLayoutNVX(device, pCreateInfo, pAllocator, pIndirectCommandsLayout);
@@ -3138,6 +3212,7 @@ static void entry_vkDestroyIndirectCommandsLayoutNVX(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyIndirectCommandsLayoutNVX");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyIndirectCommandsLayoutNVX(device, indirectCommandsLayout, pAllocator);
 }
@@ -3148,6 +3223,7 @@ static VkResult entry_vkCreateObjectTableNVX(
     VkObjectTableNVX* pObjectTable)
 {
     AEMU_SCOPED_TRACE("vkCreateObjectTableNVX");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateObjectTableNVX_VkResult_return = (VkResult)0;
     vkCreateObjectTableNVX_VkResult_return = vkEnc->vkCreateObjectTableNVX(device, pCreateInfo, pAllocator, pObjectTable);
@@ -3159,6 +3235,7 @@ static void entry_vkDestroyObjectTableNVX(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyObjectTableNVX");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyObjectTableNVX(device, objectTable, pAllocator);
 }
@@ -3206,7 +3283,7 @@ static void entry_vkCmdSetViewportWScalingNV(
     const VkViewportWScalingNV* pViewportWScalings)
 {
     AEMU_SCOPED_TRACE("vkCmdSetViewportWScalingNV");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetViewportWScalingNV(commandBuffer, firstViewport, viewportCount, pViewportWScalings);
 }
 #endif
@@ -3353,7 +3430,7 @@ static void entry_vkCmdSetDiscardRectangleEXT(
     const VkRect2D* pDiscardRectangles)
 {
     AEMU_SCOPED_TRACE("vkCmdSetDiscardRectangleEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetDiscardRectangleEXT(commandBuffer, firstDiscardRectangle, discardRectangleCount, pDiscardRectangles);
 }
 #endif
@@ -3454,14 +3531,14 @@ static void entry_vkCmdBeginDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdBeginDebugUtilsLabelEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdBeginDebugUtilsLabelEXT(commandBuffer, pLabelInfo);
 }
 static void entry_vkCmdEndDebugUtilsLabelEXT(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkCmdEndDebugUtilsLabelEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdEndDebugUtilsLabelEXT(commandBuffer);
 }
 static void entry_vkCmdInsertDebugUtilsLabelEXT(
@@ -3469,7 +3546,7 @@ static void entry_vkCmdInsertDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdInsertDebugUtilsLabelEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdInsertDebugUtilsLabelEXT(commandBuffer, pLabelInfo);
 }
 static VkResult entry_vkCreateDebugUtilsMessengerEXT(
@@ -3479,6 +3556,7 @@ static VkResult entry_vkCreateDebugUtilsMessengerEXT(
     VkDebugUtilsMessengerEXT* pMessenger)
 {
     AEMU_SCOPED_TRACE("vkCreateDebugUtilsMessengerEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateDebugUtilsMessengerEXT_VkResult_return = (VkResult)0;
     vkCreateDebugUtilsMessengerEXT_VkResult_return = vkEnc->vkCreateDebugUtilsMessengerEXT(instance, pCreateInfo, pAllocator, pMessenger);
@@ -3490,6 +3568,7 @@ static void entry_vkDestroyDebugUtilsMessengerEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyDebugUtilsMessengerEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyDebugUtilsMessengerEXT(instance, messenger, pAllocator);
 }
@@ -3546,7 +3625,7 @@ static void entry_vkCmdSetSampleLocationsEXT(
     const VkSampleLocationsInfoEXT* pSampleLocationsInfo)
 {
     AEMU_SCOPED_TRACE("vkCmdSetSampleLocationsEXT");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetSampleLocationsEXT(commandBuffer, pSampleLocationsInfo);
 }
 static void entry_vkGetPhysicalDeviceMultisamplePropertiesEXT(
@@ -3577,6 +3656,7 @@ static VkResult entry_vkCreateValidationCacheEXT(
     VkValidationCacheEXT* pValidationCache)
 {
     AEMU_SCOPED_TRACE("vkCreateValidationCacheEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateValidationCacheEXT_VkResult_return = (VkResult)0;
     vkCreateValidationCacheEXT_VkResult_return = vkEnc->vkCreateValidationCacheEXT(device, pCreateInfo, pAllocator, pValidationCache);
@@ -3588,6 +3668,7 @@ static void entry_vkDestroyValidationCacheEXT(
     const VkAllocationCallbacks* pAllocator)
 {
     AEMU_SCOPED_TRACE("vkDestroyValidationCacheEXT");
+    CommandBufferHostConnection::get()->finish();
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkDestroyValidationCacheEXT(device, validationCache, pAllocator);
 }
@@ -3645,7 +3726,7 @@ static void entry_vkCmdWriteBufferMarkerAMD(
     uint32_t marker)
 {
     AEMU_SCOPED_TRACE("vkCmdWriteBufferMarkerAMD");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdWriteBufferMarkerAMD(commandBuffer, pipelineStage, dstBuffer, dstOffset, marker);
 }
 #endif
@@ -3661,7 +3742,7 @@ static void entry_vkCmdSetCheckpointNV(
     const void* pCheckpointMarker)
 {
     AEMU_SCOPED_TRACE("vkCmdSetCheckpointNV");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkCmdSetCheckpointNV(commandBuffer, pCheckpointMarker);
 }
 static void entry_vkGetQueueCheckpointDataNV(
@@ -3737,14 +3818,14 @@ static void entry_vkBeginCommandBufferAsyncGOOGLE(
     const VkCommandBufferBeginInfo* pBeginInfo)
 {
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
 }
 static void entry_vkEndCommandBufferAsyncGOOGLE(
     VkCommandBuffer commandBuffer)
 {
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
 }
 static void entry_vkResetCommandBufferAsyncGOOGLE(
@@ -3752,8 +3833,17 @@ static void entry_vkResetCommandBufferAsyncGOOGLE(
     VkCommandBufferResetFlags flags)
 {
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE");
-    auto vkEnc = HostConnection::get()->vkEncoder();
+    auto vkEnc = CommandBufferHostConnection::get()->vkEncoder();
     vkEnc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
+}
+static VkResult entry_vkFinishRoundTripGOOGLE(
+    uint32_t flags)
+{
+    AEMU_SCOPED_TRACE("vkFinishRoundTripGOOGLE");
+    auto vkEnc = HostConnection::get()->vkEncoder();
+    VkResult vkFinishRoundTripGOOGLE_VkResult_return = (VkResult)0;
+    vkFinishRoundTripGOOGLE_VkResult_return = vkEnc->vkFinishRoundTripGOOGLE(flags);
+    return vkFinishRoundTripGOOGLE_VkResult_return;
 }
 #endif
 void* goldfish_vulkan_get_proc_address(const char* name){
@@ -5183,6 +5273,10 @@ void* goldfish_vulkan_get_proc_address(const char* name){
         return nullptr;
     }
     if (!strcmp(name, "vkResetCommandBufferAsyncGOOGLE"))
+    {
+        return nullptr;
+    }
+    if (!strcmp(name, "vkFinishRoundTripGOOGLE"))
     {
         return nullptr;
     }
@@ -6780,6 +6874,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
         bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_async_command_buffers");
         return hasExt ? (void*)entry_vkResetCommandBufferAsyncGOOGLE : nullptr;
     }
+    if (!strcmp(name, "vkFinishRoundTripGOOGLE"))
+    {
+        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_async_command_buffers");
+        return hasExt ? (void*)entry_vkFinishRoundTripGOOGLE : nullptr;
+    }
 #endif
     return nullptr;
 }
@@ -8373,6 +8472,11 @@ void* goldfish_vulkan_get_device_proc_address(VkDevice device, const char* name)
     {
         bool hasExt = resources->hasDeviceExtension(device, "VK_GOOGLE_async_command_buffers");
         return hasExt ? (void*)entry_vkResetCommandBufferAsyncGOOGLE : nullptr;
+    }
+    if (!strcmp(name, "vkFinishRoundTripGOOGLE"))
+    {
+        bool hasExt = resources->hasDeviceExtension(device, "VK_GOOGLE_async_command_buffers");
+        return hasExt ? (void*)entry_vkFinishRoundTripGOOGLE : nullptr;
     }
 #endif
     return nullptr;
