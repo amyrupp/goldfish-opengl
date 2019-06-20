@@ -447,3 +447,10 @@ void HostConnection::queryAndSetDeferredVulkanCommandsSupport(ExtendedRCEncoderC
         rcEnc->featureInfo()->hasDeferredVulkanCommands = true;
     }
 }
+
+void HostConnection::queryAndSetVulkanNullOptionalStringsSupport(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kVulkanNullOptionalStrings) != std::string::npos) {
+        rcEnc->featureInfo()->hasVulkanNullOptionalStrings = true;
+    }
+}

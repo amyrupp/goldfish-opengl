@@ -14,6 +14,7 @@
 #include "VulkanStreamGuest.h"
 
 #include "IOStream.h"
+#include "ResourceTracker.h"
 
 #include "android/base/Pool.h"
 #include "android/base/Tracing.h"
@@ -27,7 +28,14 @@ namespace goldfish_vk {
 
 class VulkanStreamGuest::Impl : public android::base::Stream {
 public:
-    Impl(IOStream* stream) : mStream(stream) { unsetHandleMapping(); }
+    Impl(IOStream* stream) : mStream(stream) {
+        unsetHandleMapping();
+        mFeatureBits = ResourceTracker::get()->getStreamFeatures();
+
+        if (!mFeatureBits) {
+            fprintf(stderr, "%s: stream features zero, you sure this is right?\n", __func__);
+        }
+    }
 
     ~Impl() { }
 
@@ -77,6 +85,10 @@ public:
         commitWrite();
     }
 
+    uint32_t getFeatureBits() const {
+        return mFeatureBits;
+    }
+
 private:
     size_t oustandingWriteBuffer() const {
         return mWritePos;
@@ -107,6 +119,7 @@ private:
     IOStream* mStream = nullptr;
     DefaultHandleMapping mDefaultHandleMapping;
     VulkanHandleMapping* mCurrentHandleMapping;
+    uint32_t mFeatureBits = 0;
 };
 
 VulkanStreamGuest::VulkanStreamGuest(IOStream *stream) :
@@ -176,6 +189,10 @@ VulkanHandleMapping* VulkanStreamGuest::handleMapping() const {
 
 void VulkanStreamGuest::flush() {
     mImpl->flush();
+}
+
+uint32_t VulkanStreamGuest::getFeatureBits() const {
+    return mImpl->getFeatureBits();
 }
 
 VulkanCountingStream::VulkanCountingStream() : VulkanStreamGuest(nullptr) { }
