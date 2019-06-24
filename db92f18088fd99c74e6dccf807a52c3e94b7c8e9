@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca4aef64_b0dde358",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "Done (Kept the part where we get the actual iterator; moved the erase to the end as it was unsafe)",
+      "parentUuid": "179bbdab_86339d9c",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39a94d27_020239fc",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ba27b522_f195030d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "Done (kept the previous commands; moved the erase to the end)",
+      "parentUuid": "39a94d27_020239fc",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 25
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d591c387_6d3a56c2",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-24T19:25:27Z",
       "side": 1,
       "message": "Can we have more structured memory management?",
+      "range": {
+        "startLine": 347,
+        "startChar": 12,
+        "endLine": 347,
+        "endChar": 18
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aad9249_90118bb3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "What should we be looking for? This lives in a map, so anything other than a POD pointer risks funny behavior from being shifted around while the map is being maintained.",
+      "parentUuid": "d591c387_6d3a56c2",
       "range": {
         "startLine": 347,
         "startChar": 12,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "425df2a3_bd366206",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81633d9b_607b69fa",
+      "range": {
+        "startLine": 350,
+        "startChar": 13,
+        "endLine": 350,
+        "endChar": 19
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1abe4a0f_2deb6ded",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 10
@@ -105,6 +201,30 @@
       "writtenOn": "2019-06-24T19:25:27Z",
       "side": 1,
       "message": "I believe it is better to put this line after we know this write is required.",
+      "range": {
+        "startLine": 3101,
+        "startChar": 8,
+        "endLine": 3101,
+        "endChar": 47
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d72ad5_9fc9e924",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it should be moved later or earlier; in the place where it is, it is needed, as even if the last encoder is null, we still need to update it, for instance.",
+      "parentUuid": "1abe4a0f_2deb6ded",
       "range": {
         "startLine": 3101,
         "startChar": 8,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "123bc7f3_962f8319",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9482a4e4_73b68ccd",
+      "range": {
+        "startLine": 3253,
+        "startChar": 28,
+        "endLine": 3253,
+        "endChar": 50
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a4fa69_558cdfa9",
         "filename": "system/vulkan_enc/VkEncoder.cpp",
         "patchSetId": 10
@@ -160,6 +304,30 @@
       "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38738a81_23d2a4c6",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-24T19:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a4fa69_558cdfa9",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
