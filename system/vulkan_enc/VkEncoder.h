@@ -1793,6 +1793,14 @@ public:
         uint32_t needHostSync,
         uint32_t sequenceNumber);
 #endif
+#ifdef VK_GOOGLE_create_resources_with_requirements
+    VkResult vkCreateImageWithRequirementsGOOGLE(
+    VkDevice device,
+        const VkImageCreateInfo* pCreateInfo,
+        const VkAllocationCallbacks* pAllocator,
+        VkImage* pImage,
+        VkMemoryRequirements* pMemoryRequirements);
+#endif
 
 private:
     class Impl;
