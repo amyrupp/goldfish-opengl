@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "179bbdab_86339d9c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "size_type erase( const key_type\u0026 key );\n\nif (info_VkCommandBuffer.erase(commandBuffer) \u003d\u003d 0) return;",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a94d27_020239fc",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "Wait. Is it safe to deref an iterator after erase?",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 25
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d591c387_6d3a56c2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "Can we have more structured memory management?",
+      "range": {
+        "startLine": 347,
+        "startChar": 12,
+        "endLine": 347,
+        "endChar": 18
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81633d9b_607b69fa",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 350,
+        "startChar": 13,
+        "endLine": 350,
+        "endChar": 19
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1abe4a0f_2deb6ded",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "I believe it is better to put this line after we know this write is required.",
+      "range": {
+        "startLine": 3101,
+        "startChar": 8,
+        "endLine": 3101,
+        "endChar": 47
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9482a4e4_73b68ccd",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3253,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 3253,
+        "startChar": 28,
+        "endLine": 3253,
+        "endChar": 50
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a4fa69_558cdfa9",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-24T19:25:27Z",
+      "side": 1,
+      "message": "Just insert?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "db92f18088fd99c74e6dccf807a52c3e94b7c8e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
