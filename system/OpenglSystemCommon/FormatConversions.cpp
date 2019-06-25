@@ -54,9 +54,9 @@ void get_yuv420p_offsets(int width, int height,
                                 uint32_t* totalSz_out) {
     uint32_t align = 1;
     uint32_t yStride = (width + (align - 1)) & ~(align-1);
-    uint32_t uvStride = (yStride / 2 + (align - 1)) & ~(align-1);
+    uint32_t uvStride = yStride;
     uint32_t uvHeight = height / 2;
-    uint32_t sz = yStride * height + 2 * (uvHeight * uvStride);
+    uint32_t sz = yStride * height + uvHeight * uvStride;
 
     if (yStride_out) *yStride_out = yStride;
     if (cStride_out) *cStride_out = uvStride;
@@ -151,24 +151,25 @@ void rgb888_to_yv12(char* dest, char* src, int width, int height,
     }
 }
 
+//HAL_PIXEL_FORMAT_YCbCr_420_888, or yuv420p is treated as NV21 across our
+//gralloc and camera module
 void rgb888_to_yuv420p(char* dest, char* src, int width, int height,
         int left, int top, int right, int bottom) {
     const int rgb_stride = 3;
 
     DD("%s convert %d by %d", __func__, width, height);
     int yStride = width;
-    int cStride = yStride / 2;
+    int cStride = yStride;
     int yOffset = 0;
-    int cSize = cStride * height/2;
 
     uint8_t *rgb_ptr0 = (uint8_t *)src;
-    uint8_t *yv12_y0 = (uint8_t *)dest;
-    uint8_t *yv12_u0 = yv12_y0 + yStride * height;
+    uint8_t *nv21_y0 = (uint8_t *)dest;
+    uint8_t *nv21_v0 = nv21_y0 + yStride * height;
 
     for (int j = top; j <= bottom; ++j) {
-        uint8_t *yv12_y = yv12_y0 + j * yStride;
-        uint8_t *yv12_u = yv12_u0 + (j/2) * cStride;
-        uint8_t *yv12_v = yv12_u + cSize;
+        uint8_t *nv21_y = nv21_y0 + j * yStride;
+        uint8_t *nv21_v = nv21_v0 + (j/2) * cStride;
+        uint8_t *nv21_u = nv21_v + 1;
         uint8_t *rgb_ptr = rgb_ptr0 + get_rgb_offset(j, width, rgb_stride);
         bool jeven = (j & 1) == 0;
         for (int i = left; i <= right; ++i) {
@@ -177,11 +178,11 @@ void rgb888_to_yuv420p(char* dest, char* src, int width, int height,
             uint8_t B = rgb_ptr[i*rgb_stride+2];
             // convert to YV12
             // frameworks/base/core/jni/android_hardware_camera2_legacy_LegacyCameraDevice.cpp
-            yv12_y[i] = clamp_rgb((77 * R + 150 * G +  29 * B) >> 8);
+            nv21_y[i] = clamp_rgb((77 * R + 150 * G +  29 * B) >> 8);
             bool ieven = (i & 1) == 0;
             if (jeven && ieven) {
-                yv12_u[i] = clamp_rgb((( -43 * R - 85 * G + 128 * B) >> 8) + 128);
-                yv12_v[i] = clamp_rgb((( 128 * R - 107 * G - 21 * B) >> 8) + 128);
+                nv21_u[i] = clamp_rgb((( -43 * R - 85 * G + 128 * B) >> 8) + 128);
+                nv21_v[i] = clamp_rgb((( 128 * R - 107 * G - 21 * B) >> 8) + 128);
             }
         }
     }
@@ -278,33 +279,32 @@ void yv12_to_rgb888(char* dest, char* src, int width, int height,
     }
 }
 
-// YV12 is aka YUV420Planar, or YUV420p; the only difference is that YV12 has
-// certain stride requirements for Y and UV respectively.
+//HAL_PIXEL_FORMAT_YCbCr_420_888, or yuv420p is treated as NV21 across our
+//gralloc and camera module
 void yuv420p_to_rgb888(char* dest, char* src, int width, int height,
         int left, int top, int right, int bottom) {
     const int rgb_stride = 3;
 
     DD("%s convert %d by %d", __func__, width, height);
     int yStride = width;
-    int cStride = yStride / 2;
+    int cStride = yStride;
     int yOffset = 0;
-    int cSize = cStride * height/2;
 
     uint8_t *rgb_ptr0 = (uint8_t *)dest;
-    uint8_t *yv12_y0 = (uint8_t *)src;
-    uint8_t *yv12_u0 = yv12_y0 + yStride * height;
+    uint8_t *nv21_y0 = (uint8_t *)src;
+    uint8_t *nv21_v0 = nv21_y0 + yStride * height;
 
     for (int j = top; j <= bottom; ++j) {
-        uint8_t *yv12_y = yv12_y0 + j * yStride;
-        uint8_t *yv12_u = yv12_u0 + (j/2) * cStride;
-        uint8_t *yv12_v = yv12_u + cSize;
+        uint8_t *nv21_y = nv21_y0 + j * yStride;
+        uint8_t *nv21_v = nv21_v0 + (j/2) * cStride;
+        uint8_t *nv21_u = nv21_v + 1;
         uint8_t *rgb_ptr = rgb_ptr0 + get_rgb_offset(j - top, right - left + 1, rgb_stride);
         for (int i = left; i <= right; ++i) {
             // convert to rgb
             // frameworks/av/media/libstagefright/colorconversion/ColorConverter.cpp
-            signed y1 = (signed)yv12_y[i] - 16;
-            signed u = (signed)yv12_u[i / 2] - 128;
-            signed v = (signed)yv12_v[i / 2] - 128;
+            signed y1 = (signed)nv21_y[i] - 16;
+            signed u = (signed)nv21_u[i / 2] - 128;
+            signed v = (signed)nv21_v[i / 2] - 128;
 
             signed u_b = u * 517;
             signed u_g = -u * 100;
