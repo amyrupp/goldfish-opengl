@@ -1268,15 +1268,26 @@ static int gralloc_lock(gralloc_module_t const* module,
             void* rgb_addr = cpu_addr;
             char* tmpBuf = 0;
             if (cb->frameworkFormat == HAL_PIXEL_FORMAT_YV12 ||
-                cb->frameworkFormat == HAL_PIXEL_FORMAT_YCbCr_420_888) {
+                cb->frameworkFormat == HAL_PIXEL_FORMAT_YCbCr_420_888 &&
+                !rcEnc->hasYUV420Cache()) {
                 // We are using RGB888
                 tmpBuf = new char[cb->width * cb->height * 3];
                 rgb_addr = tmpBuf;
             }
             D("gralloc_lock read back color buffer %d %d ashmem base %p sz %d\n",
               cb->width, cb->height, cb->ashmemBase, cb->ashmemSize);
-            rcEnc->rcReadColorBuffer(rcEnc, cb->hostHandle,
-                    0, 0, cb->width, cb->height, cb->glFormat, cb->glType, rgb_addr);
+            if (cb->frameworkFormat == HAL_PIXEL_FORMAT_YCbCr_420_888 &&
+                rcEnc->hasYUV420Cache()) {
+                uint32_t send_buffer_size;
+                get_yuv420p_offsets(cb->width, cb->height, NULL, NULL,
+                                    &send_buffer_size);
+                rcEnc->rcReadColorBufferYUV(rcEnc, cb->hostHandle,
+                                            0, 0, cb->width, cb->height,
+                                            rgb_addr, send_buffer_size);
+            } else {
+                rcEnc->rcReadColorBuffer(rcEnc, cb->hostHandle,
+                        0, 0, cb->width, cb->height, cb->glFormat, cb->glType, rgb_addr);
+            }
             if (tmpBuf) {
                 if (cb->frameworkFormat == HAL_PIXEL_FORMAT_YV12) {
                     D("convert rgb888 to yv12 here");
