@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e886bf3c_71b79db5",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-06-25T18:16:02Z",
+      "side": 1,
+      "message": "Could you please elaborate why? It will do two searches instead of one.",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "d3064505bf3d715c557cad28d23e6cc9ee13de81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
