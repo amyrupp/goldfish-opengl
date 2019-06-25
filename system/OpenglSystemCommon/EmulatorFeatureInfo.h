@@ -82,6 +82,9 @@ static const char kDeferredVulkanCommands[] = "ANDROID_EMU_deferred_vulkan_comma
 // Vulkan null optional strings
 static const char kVulkanNullOptionalStrings[] = "ANDROID_EMU_vulkan_null_optional_strings";
 
+// YUV420_888 to NV21
+static const char kYUV420888toNV21[] = "ANDROID_EMU_YUV420_888_to_NV21";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -93,7 +96,8 @@ struct EmulatorFeatureInfo {
         hasDirectMem(false),
         hasVulkan(false),
         hasDeferredVulkanCommands(false),
-        hasVulkanNullOptionalStrings(false) { }
+        hasVulkanNullOptionalStrings(false),
+        hasYUV420888toNV21(false) { }
 
     SyncImpl syncImpl;
     DmaImpl dmaImpl;
@@ -103,6 +107,7 @@ struct EmulatorFeatureInfo {
     bool hasVulkan;
     bool hasDeferredVulkanCommands;
     bool hasVulkanNullOptionalStrings;
+    bool hasYUV420888toNV21;
 };
 
 #endif // __COMMON_EMULATOR_FEATURE_INFO_H
