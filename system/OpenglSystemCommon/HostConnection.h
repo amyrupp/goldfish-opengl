@@ -58,6 +58,8 @@ public:
         return m_featureInfo.hostComposition == HOST_COMPOSITION_V1; }
     bool hasYUV420toNV21() const {
         return m_featureInfo.hasYUV420888toNV21; }
+    bool hasYUV420Cache() const {
+        return m_featureInfo.hasYUV420888Cache; }
     DmaImpl getDmaVersion() const { return m_featureInfo.dmaImpl; }
     void bindDmaContext(struct goldfish_dma_context* cxt) { m_dmaCxt = cxt; }
     virtual uint64_t lockAndWriteDma(void* data, uint32_t size) {
@@ -171,6 +173,7 @@ private:
     void queryAndSetVulkanNullOptionalStringsSupport(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanCreateResourcesWithRequirementsSupport(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetYUV420888toNV21(ExtendedRCEncoderContext *mrcEnc);
+    void queryAndSetYUV420888Cache(ExtendedRCEncoderContext *mrcEnc);
 
 private:
     IOStream *m_stream;
