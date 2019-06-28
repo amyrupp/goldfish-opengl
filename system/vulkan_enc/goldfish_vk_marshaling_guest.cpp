@@ -46,7 +46,7 @@ void marshal_VkApplicationInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -56,7 +56,7 @@ void marshal_VkApplicationInfo(
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_0 = (uint64_t)(uintptr_t)forMarshaling->pApplicationName;
-        vkStream->putBe64(cgen_var_0);
+        vkStream->write(&cgen_var_0, 8);
         if (forMarshaling->pApplicationName)
         {
             vkStream->putString(forMarshaling->pApplicationName);
@@ -71,7 +71,7 @@ void marshal_VkApplicationInfo(
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_1 = (uint64_t)(uintptr_t)forMarshaling->pEngineName;
-        vkStream->putBe64(cgen_var_1);
+        vkStream->write(&cgen_var_1, 8);
         if (forMarshaling->pEngineName)
         {
             vkStream->putString(forMarshaling->pEngineName);
@@ -90,8 +90,8 @@ void unmarshal_VkApplicationInfo(
     VkApplicationInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -102,7 +102,7 @@ void unmarshal_VkApplicationInfo(
     {
         // WARNING PTR CHECK
         const char* check_pApplicationName;
-        check_pApplicationName = (const char*)(uintptr_t)vkStream->getBe64();
+        vkStream->read(&check_pApplicationName, 8);
         if (forUnmarshaling->pApplicationName)
         {
             if (!(check_pApplicationName))
@@ -121,7 +121,7 @@ void unmarshal_VkApplicationInfo(
     {
         // WARNING PTR CHECK
         const char* check_pEngineName;
-        check_pEngineName = (const char*)(uintptr_t)vkStream->getBe64();
+        vkStream->read(&check_pEngineName, 8);
         if (forUnmarshaling->pEngineName)
         {
             if (!(check_pEngineName))
@@ -145,7 +145,7 @@ void marshal_VkInstanceCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -154,7 +154,7 @@ void marshal_VkInstanceCreateInfo(
     vkStream->write((VkInstanceCreateFlags*)&forMarshaling->flags, sizeof(VkInstanceCreateFlags));
     // WARNING PTR CHECK
     uint64_t cgen_var_4 = (uint64_t)(uintptr_t)forMarshaling->pApplicationInfo;
-    vkStream->putBe64(cgen_var_4);
+    vkStream->write(&cgen_var_4, 8);
     if (forMarshaling->pApplicationInfo)
     {
         marshal_VkApplicationInfo(vkStream, (const VkApplicationInfo*)(forMarshaling->pApplicationInfo));
@@ -170,8 +170,8 @@ void unmarshal_VkInstanceCreateInfo(
     VkInstanceCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -181,7 +181,7 @@ void unmarshal_VkInstanceCreateInfo(
     vkStream->read((VkInstanceCreateFlags*)&forUnmarshaling->flags, sizeof(VkInstanceCreateFlags));
     // WARNING PTR CHECK
     const VkApplicationInfo* check_pApplicationInfo;
-    check_pApplicationInfo = (const VkApplicationInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pApplicationInfo, 8);
     if (forUnmarshaling->pApplicationInfo)
     {
         if (!(check_pApplicationInfo))
@@ -202,21 +202,21 @@ void marshal_VkAllocationCallbacks(
 {
     // WARNING PTR CHECK
     uint64_t cgen_var_6 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    vkStream->putBe64(cgen_var_6);
+    vkStream->write(&cgen_var_6, 8);
     if (forMarshaling->pUserData)
     {
         vkStream->write((void*)forMarshaling->pUserData, sizeof(uint8_t));
     }
     uint64_t cgen_var_7 = (uint64_t)forMarshaling->pfnAllocation;
-    vkStream->putBe64(cgen_var_7);
+    vkStream->write(&cgen_var_7, 8);
     uint64_t cgen_var_8 = (uint64_t)forMarshaling->pfnReallocation;
-    vkStream->putBe64(cgen_var_8);
+    vkStream->write(&cgen_var_8, 8);
     uint64_t cgen_var_9 = (uint64_t)forMarshaling->pfnFree;
-    vkStream->putBe64(cgen_var_9);
+    vkStream->write(&cgen_var_9, 8);
     uint64_t cgen_var_10 = (uint64_t)forMarshaling->pfnInternalAllocation;
-    vkStream->putBe64(cgen_var_10);
+    vkStream->write(&cgen_var_10, 8);
     uint64_t cgen_var_11 = (uint64_t)forMarshaling->pfnInternalFree;
-    vkStream->putBe64(cgen_var_11);
+    vkStream->write(&cgen_var_11, 8);
 }
 
 void unmarshal_VkAllocationCallbacks(
@@ -225,7 +225,7 @@ void unmarshal_VkAllocationCallbacks(
 {
     // WARNING PTR CHECK
     void* check_pUserData;
-    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pUserData, 8);
     if (forUnmarshaling->pUserData)
     {
         if (!(check_pUserData))
@@ -234,11 +234,11 @@ void unmarshal_VkAllocationCallbacks(
         }
         vkStream->read((void*)forUnmarshaling->pUserData, sizeof(uint8_t));
     }
-    forUnmarshaling->pfnAllocation = (PFN_vkAllocationFunction)vkStream->getBe64();
-    forUnmarshaling->pfnReallocation = (PFN_vkReallocationFunction)vkStream->getBe64();
-    forUnmarshaling->pfnFree = (PFN_vkFreeFunction)vkStream->getBe64();
-    forUnmarshaling->pfnInternalAllocation = (PFN_vkInternalAllocationNotification)vkStream->getBe64();
-    forUnmarshaling->pfnInternalFree = (PFN_vkInternalFreeNotification)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->pfnAllocation, 8);
+    vkStream->read(&forUnmarshaling->pfnReallocation, 8);
+    vkStream->read(&forUnmarshaling->pfnFree, 8);
+    vkStream->read(&forUnmarshaling->pfnInternalAllocation, 8);
+    vkStream->read(&forUnmarshaling->pfnInternalFree, 8);
 }
 
 void marshal_VkPhysicalDeviceFeatures(
@@ -492,7 +492,7 @@ void marshal_VkPhysicalDeviceLimits(
     vkStream->write((float*)forMarshaling->viewportBoundsRange, 2 * sizeof(float));
     vkStream->write((uint32_t*)&forMarshaling->viewportSubPixelBits, sizeof(uint32_t));
     uint64_t cgen_var_18 = (uint64_t)forMarshaling->minMemoryMapAlignment;
-    vkStream->putBe64(cgen_var_18);
+    vkStream->write(&cgen_var_18, 8);
     vkStream->write((VkDeviceSize*)&forMarshaling->minTexelBufferOffsetAlignment, sizeof(VkDeviceSize));
     vkStream->write((VkDeviceSize*)&forMarshaling->minUniformBufferOffsetAlignment, sizeof(VkDeviceSize));
     vkStream->write((VkDeviceSize*)&forMarshaling->minStorageBufferOffsetAlignment, sizeof(VkDeviceSize));
@@ -604,7 +604,7 @@ void unmarshal_VkPhysicalDeviceLimits(
     vkStream->read((uint32_t*)forUnmarshaling->maxViewportDimensions, 2 * sizeof(uint32_t));
     vkStream->read((float*)forUnmarshaling->viewportBoundsRange, 2 * sizeof(float));
     vkStream->read((uint32_t*)&forUnmarshaling->viewportSubPixelBits, sizeof(uint32_t));
-    forUnmarshaling->minMemoryMapAlignment = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->minMemoryMapAlignment, 8);
     vkStream->read((VkDeviceSize*)&forUnmarshaling->minTexelBufferOffsetAlignment, sizeof(VkDeviceSize));
     vkStream->read((VkDeviceSize*)&forUnmarshaling->minUniformBufferOffsetAlignment, sizeof(VkDeviceSize));
     vkStream->read((VkDeviceSize*)&forUnmarshaling->minStorageBufferOffsetAlignment, sizeof(VkDeviceSize));
@@ -788,7 +788,7 @@ void marshal_VkDeviceQueueCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -805,8 +805,8 @@ void unmarshal_VkDeviceQueueCreateInfo(
     VkDeviceQueueCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -825,7 +825,7 @@ void marshal_VkDeviceCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -843,7 +843,7 @@ void marshal_VkDeviceCreateInfo(
     saveStringArray(vkStream, forMarshaling->ppEnabledExtensionNames, forMarshaling->enabledExtensionCount);
     // WARNING PTR CHECK
     uint64_t cgen_var_20 = (uint64_t)(uintptr_t)forMarshaling->pEnabledFeatures;
-    vkStream->putBe64(cgen_var_20);
+    vkStream->write(&cgen_var_20, 8);
     if (forMarshaling->pEnabledFeatures)
     {
         marshal_VkPhysicalDeviceFeatures(vkStream, (const VkPhysicalDeviceFeatures*)(forMarshaling->pEnabledFeatures));
@@ -855,8 +855,8 @@ void unmarshal_VkDeviceCreateInfo(
     VkDeviceCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -875,7 +875,7 @@ void unmarshal_VkDeviceCreateInfo(
     vkStream->loadStringArrayInPlace((char***)&forUnmarshaling->ppEnabledExtensionNames);
     // WARNING PTR CHECK
     const VkPhysicalDeviceFeatures* check_pEnabledFeatures;
-    check_pEnabledFeatures = (const VkPhysicalDeviceFeatures*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pEnabledFeatures, 8);
     if (forUnmarshaling->pEnabledFeatures)
     {
         if (!(check_pEnabledFeatures))
@@ -928,7 +928,7 @@ void marshal_VkSubmitInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -966,8 +966,8 @@ void unmarshal_VkSubmitInfo(
     VkSubmitInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1007,7 +1007,7 @@ void marshal_VkMemoryAllocateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1022,8 +1022,8 @@ void unmarshal_VkMemoryAllocateInfo(
     VkMemoryAllocateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1040,7 +1040,7 @@ void marshal_VkMappedMemoryRange(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1058,8 +1058,8 @@ void unmarshal_VkMappedMemoryRange(
     VkMappedMemoryRange* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1311,7 +1311,7 @@ void marshal_VkBindSparseInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1355,8 +1355,8 @@ void unmarshal_VkBindSparseInfo(
     VkBindSparseInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1402,7 +1402,7 @@ void marshal_VkFenceCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1416,8 +1416,8 @@ void unmarshal_VkFenceCreateInfo(
     VkFenceCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1433,7 +1433,7 @@ void marshal_VkSemaphoreCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1447,8 +1447,8 @@ void unmarshal_VkSemaphoreCreateInfo(
     VkSemaphoreCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1464,7 +1464,7 @@ void marshal_VkEventCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1478,8 +1478,8 @@ void unmarshal_VkEventCreateInfo(
     VkEventCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1495,7 +1495,7 @@ void marshal_VkQueryPoolCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1512,8 +1512,8 @@ void unmarshal_VkQueryPoolCreateInfo(
     VkQueryPoolCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1532,7 +1532,7 @@ void marshal_VkBufferCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1545,7 +1545,7 @@ void marshal_VkBufferCreateInfo(
     vkStream->write((uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_44 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    vkStream->putBe64(cgen_var_44);
+    vkStream->write(&cgen_var_44, 8);
     if (forMarshaling->pQueueFamilyIndices)
     {
         vkStream->write((const uint32_t*)forMarshaling->pQueueFamilyIndices, forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
@@ -1557,8 +1557,8 @@ void unmarshal_VkBufferCreateInfo(
     VkBufferCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1572,7 +1572,7 @@ void unmarshal_VkBufferCreateInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const uint32_t* check_pQueueFamilyIndices;
-    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pQueueFamilyIndices, 8);
     if (forUnmarshaling->pQueueFamilyIndices)
     {
         if (!(check_pQueueFamilyIndices))
@@ -1589,7 +1589,7 @@ void marshal_VkBufferViewCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1609,8 +1609,8 @@ void unmarshal_VkBufferViewCreateInfo(
     VkBufferViewCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1632,7 +1632,7 @@ void marshal_VkImageCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1651,7 +1651,7 @@ void marshal_VkImageCreateInfo(
     vkStream->write((uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_48 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    vkStream->putBe64(cgen_var_48);
+    vkStream->write(&cgen_var_48, 8);
     if (forMarshaling->pQueueFamilyIndices)
     {
         vkStream->write((const uint32_t*)forMarshaling->pQueueFamilyIndices, forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
@@ -1664,8 +1664,8 @@ void unmarshal_VkImageCreateInfo(
     VkImageCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1685,7 +1685,7 @@ void unmarshal_VkImageCreateInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const uint32_t* check_pQueueFamilyIndices;
-    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pQueueFamilyIndices, 8);
     if (forUnmarshaling->pQueueFamilyIndices)
     {
         if (!(check_pQueueFamilyIndices))
@@ -1767,7 +1767,7 @@ void marshal_VkImageViewCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1788,8 +1788,8 @@ void unmarshal_VkImageViewCreateInfo(
     VkImageViewCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1812,7 +1812,7 @@ void marshal_VkShaderModuleCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1820,7 +1820,7 @@ void marshal_VkShaderModuleCreateInfo(
     }
     vkStream->write((VkShaderModuleCreateFlags*)&forMarshaling->flags, sizeof(VkShaderModuleCreateFlags));
     uint64_t cgen_var_52 = (uint64_t)forMarshaling->codeSize;
-    vkStream->putBe64(cgen_var_52);
+    vkStream->write(&cgen_var_52, 8);
     vkStream->write((const uint32_t*)forMarshaling->pCode, (forMarshaling->codeSize / 4) * sizeof(const uint32_t));
 }
 
@@ -1829,8 +1829,8 @@ void unmarshal_VkShaderModuleCreateInfo(
     VkShaderModuleCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1838,7 +1838,7 @@ void unmarshal_VkShaderModuleCreateInfo(
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkShaderModuleCreateFlags*)&forUnmarshaling->flags, sizeof(VkShaderModuleCreateFlags));
-    forUnmarshaling->codeSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->codeSize, 8);
     vkStream->read((uint32_t*)forUnmarshaling->pCode, (forUnmarshaling->codeSize / 4) * sizeof(const uint32_t));
 }
 
@@ -1848,7 +1848,7 @@ void marshal_VkPipelineCacheCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1856,7 +1856,7 @@ void marshal_VkPipelineCacheCreateInfo(
     }
     vkStream->write((VkPipelineCacheCreateFlags*)&forMarshaling->flags, sizeof(VkPipelineCacheCreateFlags));
     uint64_t cgen_var_54 = (uint64_t)forMarshaling->initialDataSize;
-    vkStream->putBe64(cgen_var_54);
+    vkStream->write(&cgen_var_54, 8);
     vkStream->write((const void*)forMarshaling->pInitialData, forMarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -1865,8 +1865,8 @@ void unmarshal_VkPipelineCacheCreateInfo(
     VkPipelineCacheCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1874,7 +1874,7 @@ void unmarshal_VkPipelineCacheCreateInfo(
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkPipelineCacheCreateFlags*)&forUnmarshaling->flags, sizeof(VkPipelineCacheCreateFlags));
-    forUnmarshaling->initialDataSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->initialDataSize, 8);
     vkStream->read((void*)forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -1885,7 +1885,7 @@ void marshal_VkSpecializationMapEntry(
     vkStream->write((uint32_t*)&forMarshaling->constantID, sizeof(uint32_t));
     vkStream->write((uint32_t*)&forMarshaling->offset, sizeof(uint32_t));
     uint64_t cgen_var_56 = (uint64_t)forMarshaling->size;
-    vkStream->putBe64(cgen_var_56);
+    vkStream->write(&cgen_var_56, 8);
 }
 
 void unmarshal_VkSpecializationMapEntry(
@@ -1894,7 +1894,7 @@ void unmarshal_VkSpecializationMapEntry(
 {
     vkStream->read((uint32_t*)&forUnmarshaling->constantID, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->offset, sizeof(uint32_t));
-    forUnmarshaling->size = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->size, 8);
 }
 
 void marshal_VkSpecializationInfo(
@@ -1907,7 +1907,7 @@ void marshal_VkSpecializationInfo(
         marshal_VkSpecializationMapEntry(vkStream, (const VkSpecializationMapEntry*)(forMarshaling->pMapEntries + i));
     }
     uint64_t cgen_var_58 = (uint64_t)forMarshaling->dataSize;
-    vkStream->putBe64(cgen_var_58);
+    vkStream->write(&cgen_var_58, 8);
     vkStream->write((const void*)forMarshaling->pData, forMarshaling->dataSize * sizeof(const uint8_t));
 }
 
@@ -1920,7 +1920,7 @@ void unmarshal_VkSpecializationInfo(
     {
         unmarshal_VkSpecializationMapEntry(vkStream, (VkSpecializationMapEntry*)(forUnmarshaling->pMapEntries + i));
     }
-    forUnmarshaling->dataSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->dataSize, 8);
     vkStream->read((void*)forUnmarshaling->pData, forUnmarshaling->dataSize * sizeof(const uint8_t));
 }
 
@@ -1930,7 +1930,7 @@ void marshal_VkPipelineShaderStageCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -1944,7 +1944,7 @@ void marshal_VkPipelineShaderStageCreateInfo(
     vkStream->putString(forMarshaling->pName);
     // WARNING PTR CHECK
     uint64_t cgen_var_61 = (uint64_t)(uintptr_t)forMarshaling->pSpecializationInfo;
-    vkStream->putBe64(cgen_var_61);
+    vkStream->write(&cgen_var_61, 8);
     if (forMarshaling->pSpecializationInfo)
     {
         marshal_VkSpecializationInfo(vkStream, (const VkSpecializationInfo*)(forMarshaling->pSpecializationInfo));
@@ -1956,8 +1956,8 @@ void unmarshal_VkPipelineShaderStageCreateInfo(
     VkPipelineShaderStageCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -1972,7 +1972,7 @@ void unmarshal_VkPipelineShaderStageCreateInfo(
     vkStream->loadStringInPlace((char**)&forUnmarshaling->pName);
     // WARNING PTR CHECK
     const VkSpecializationInfo* check_pSpecializationInfo;
-    check_pSpecializationInfo = (const VkSpecializationInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pSpecializationInfo, 8);
     if (forUnmarshaling->pSpecializationInfo)
     {
         if (!(check_pSpecializationInfo))
@@ -2027,7 +2027,7 @@ void marshal_VkPipelineVertexInputStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2051,8 +2051,8 @@ void unmarshal_VkPipelineVertexInputStateCreateInfo(
     VkPipelineVertexInputStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2078,7 +2078,7 @@ void marshal_VkPipelineInputAssemblyStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2094,8 +2094,8 @@ void unmarshal_VkPipelineInputAssemblyStateCreateInfo(
     VkPipelineInputAssemblyStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2113,7 +2113,7 @@ void marshal_VkPipelineTessellationStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2128,8 +2128,8 @@ void unmarshal_VkPipelineTessellationStateCreateInfo(
     VkPipelineTessellationStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2218,7 +2218,7 @@ void marshal_VkPipelineViewportStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2228,7 +2228,7 @@ void marshal_VkPipelineViewportStateCreateInfo(
     vkStream->write((uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_64 = (uint64_t)(uintptr_t)forMarshaling->pViewports;
-    vkStream->putBe64(cgen_var_64);
+    vkStream->write(&cgen_var_64, 8);
     if (forMarshaling->pViewports)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->viewportCount; ++i)
@@ -2239,7 +2239,7 @@ void marshal_VkPipelineViewportStateCreateInfo(
     vkStream->write((uint32_t*)&forMarshaling->scissorCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_65 = (uint64_t)(uintptr_t)forMarshaling->pScissors;
-    vkStream->putBe64(cgen_var_65);
+    vkStream->write(&cgen_var_65, 8);
     if (forMarshaling->pScissors)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->scissorCount; ++i)
@@ -2254,8 +2254,8 @@ void unmarshal_VkPipelineViewportStateCreateInfo(
     VkPipelineViewportStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2266,7 +2266,7 @@ void unmarshal_VkPipelineViewportStateCreateInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkViewport* check_pViewports;
-    check_pViewports = (const VkViewport*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pViewports, 8);
     if (forUnmarshaling->pViewports)
     {
         if (!(check_pViewports))
@@ -2281,7 +2281,7 @@ void unmarshal_VkPipelineViewportStateCreateInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->scissorCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkRect2D* check_pScissors;
-    check_pScissors = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pScissors, 8);
     if (forUnmarshaling->pScissors)
     {
         if (!(check_pScissors))
@@ -2301,7 +2301,7 @@ void marshal_VkPipelineRasterizationStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2325,8 +2325,8 @@ void unmarshal_VkPipelineRasterizationStateCreateInfo(
     VkPipelineRasterizationStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2352,7 +2352,7 @@ void marshal_VkPipelineMultisampleStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2364,7 +2364,7 @@ void marshal_VkPipelineMultisampleStateCreateInfo(
     vkStream->write((float*)&forMarshaling->minSampleShading, sizeof(float));
     // WARNING PTR CHECK
     uint64_t cgen_var_68 = (uint64_t)(uintptr_t)forMarshaling->pSampleMask;
-    vkStream->putBe64(cgen_var_68);
+    vkStream->write(&cgen_var_68, 8);
     if (forMarshaling->pSampleMask)
     {
         vkStream->write((const VkSampleMask*)forMarshaling->pSampleMask, (((forMarshaling->rasterizationSamples) + 31) / 32) * sizeof(const VkSampleMask));
@@ -2378,8 +2378,8 @@ void unmarshal_VkPipelineMultisampleStateCreateInfo(
     VkPipelineMultisampleStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2392,7 +2392,7 @@ void unmarshal_VkPipelineMultisampleStateCreateInfo(
     vkStream->read((float*)&forUnmarshaling->minSampleShading, sizeof(float));
     // WARNING PTR CHECK
     const VkSampleMask* check_pSampleMask;
-    check_pSampleMask = (const VkSampleMask*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pSampleMask, 8);
     if (forUnmarshaling->pSampleMask)
     {
         if (!(check_pSampleMask))
@@ -2437,7 +2437,7 @@ void marshal_VkPipelineDepthStencilStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2460,8 +2460,8 @@ void unmarshal_VkPipelineDepthStencilStateCreateInfo(
     VkPipelineDepthStencilStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2514,7 +2514,7 @@ void marshal_VkPipelineColorBlendStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2536,8 +2536,8 @@ void unmarshal_VkPipelineColorBlendStateCreateInfo(
     VkPipelineColorBlendStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2561,7 +2561,7 @@ void marshal_VkPipelineDynamicStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2577,8 +2577,8 @@ void unmarshal_VkPipelineDynamicStateCreateInfo(
     VkPipelineDynamicStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2596,7 +2596,7 @@ void marshal_VkGraphicsPipelineCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2612,14 +2612,14 @@ void marshal_VkGraphicsPipelineCreateInfo(
     marshal_VkPipelineInputAssemblyStateCreateInfo(vkStream, (const VkPipelineInputAssemblyStateCreateInfo*)(forMarshaling->pInputAssemblyState));
     // WARNING PTR CHECK
     uint64_t cgen_var_70 = (uint64_t)(uintptr_t)forMarshaling->pTessellationState;
-    vkStream->putBe64(cgen_var_70);
+    vkStream->write(&cgen_var_70, 8);
     if (forMarshaling->pTessellationState)
     {
         marshal_VkPipelineTessellationStateCreateInfo(vkStream, (const VkPipelineTessellationStateCreateInfo*)(forMarshaling->pTessellationState));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_71 = (uint64_t)(uintptr_t)forMarshaling->pViewportState;
-    vkStream->putBe64(cgen_var_71);
+    vkStream->write(&cgen_var_71, 8);
     if (forMarshaling->pViewportState)
     {
         marshal_VkPipelineViewportStateCreateInfo(vkStream, (const VkPipelineViewportStateCreateInfo*)(forMarshaling->pViewportState));
@@ -2627,28 +2627,28 @@ void marshal_VkGraphicsPipelineCreateInfo(
     marshal_VkPipelineRasterizationStateCreateInfo(vkStream, (const VkPipelineRasterizationStateCreateInfo*)(forMarshaling->pRasterizationState));
     // WARNING PTR CHECK
     uint64_t cgen_var_72 = (uint64_t)(uintptr_t)forMarshaling->pMultisampleState;
-    vkStream->putBe64(cgen_var_72);
+    vkStream->write(&cgen_var_72, 8);
     if (forMarshaling->pMultisampleState)
     {
         marshal_VkPipelineMultisampleStateCreateInfo(vkStream, (const VkPipelineMultisampleStateCreateInfo*)(forMarshaling->pMultisampleState));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_73 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilState;
-    vkStream->putBe64(cgen_var_73);
+    vkStream->write(&cgen_var_73, 8);
     if (forMarshaling->pDepthStencilState)
     {
         marshal_VkPipelineDepthStencilStateCreateInfo(vkStream, (const VkPipelineDepthStencilStateCreateInfo*)(forMarshaling->pDepthStencilState));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_74 = (uint64_t)(uintptr_t)forMarshaling->pColorBlendState;
-    vkStream->putBe64(cgen_var_74);
+    vkStream->write(&cgen_var_74, 8);
     if (forMarshaling->pColorBlendState)
     {
         marshal_VkPipelineColorBlendStateCreateInfo(vkStream, (const VkPipelineColorBlendStateCreateInfo*)(forMarshaling->pColorBlendState));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_75 = (uint64_t)(uintptr_t)forMarshaling->pDynamicState;
-    vkStream->putBe64(cgen_var_75);
+    vkStream->write(&cgen_var_75, 8);
     if (forMarshaling->pDynamicState)
     {
         marshal_VkPipelineDynamicStateCreateInfo(vkStream, (const VkPipelineDynamicStateCreateInfo*)(forMarshaling->pDynamicState));
@@ -2671,8 +2671,8 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     VkGraphicsPipelineCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2689,7 +2689,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     unmarshal_VkPipelineInputAssemblyStateCreateInfo(vkStream, (VkPipelineInputAssemblyStateCreateInfo*)(forUnmarshaling->pInputAssemblyState));
     // WARNING PTR CHECK
     const VkPipelineTessellationStateCreateInfo* check_pTessellationState;
-    check_pTessellationState = (const VkPipelineTessellationStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pTessellationState, 8);
     if (forUnmarshaling->pTessellationState)
     {
         if (!(check_pTessellationState))
@@ -2700,7 +2700,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     }
     // WARNING PTR CHECK
     const VkPipelineViewportStateCreateInfo* check_pViewportState;
-    check_pViewportState = (const VkPipelineViewportStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pViewportState, 8);
     if (forUnmarshaling->pViewportState)
     {
         if (!(check_pViewportState))
@@ -2712,7 +2712,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     unmarshal_VkPipelineRasterizationStateCreateInfo(vkStream, (VkPipelineRasterizationStateCreateInfo*)(forUnmarshaling->pRasterizationState));
     // WARNING PTR CHECK
     const VkPipelineMultisampleStateCreateInfo* check_pMultisampleState;
-    check_pMultisampleState = (const VkPipelineMultisampleStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pMultisampleState, 8);
     if (forUnmarshaling->pMultisampleState)
     {
         if (!(check_pMultisampleState))
@@ -2723,7 +2723,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     }
     // WARNING PTR CHECK
     const VkPipelineDepthStencilStateCreateInfo* check_pDepthStencilState;
-    check_pDepthStencilState = (const VkPipelineDepthStencilStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pDepthStencilState, 8);
     if (forUnmarshaling->pDepthStencilState)
     {
         if (!(check_pDepthStencilState))
@@ -2734,7 +2734,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     }
     // WARNING PTR CHECK
     const VkPipelineColorBlendStateCreateInfo* check_pColorBlendState;
-    check_pColorBlendState = (const VkPipelineColorBlendStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pColorBlendState, 8);
     if (forUnmarshaling->pColorBlendState)
     {
         if (!(check_pColorBlendState))
@@ -2745,7 +2745,7 @@ void unmarshal_VkGraphicsPipelineCreateInfo(
     }
     // WARNING PTR CHECK
     const VkPipelineDynamicStateCreateInfo* check_pDynamicState;
-    check_pDynamicState = (const VkPipelineDynamicStateCreateInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pDynamicState, 8);
     if (forUnmarshaling->pDynamicState)
     {
         if (!(check_pDynamicState))
@@ -2773,7 +2773,7 @@ void marshal_VkComputePipelineCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2795,8 +2795,8 @@ void unmarshal_VkComputePipelineCreateInfo(
     VkComputePipelineCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2838,7 +2838,7 @@ void marshal_VkPipelineLayoutCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2865,8 +2865,8 @@ void unmarshal_VkPipelineLayoutCreateInfo(
     VkPipelineLayoutCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2895,7 +2895,7 @@ void marshal_VkSamplerCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -2924,8 +2924,8 @@ void unmarshal_VkSamplerCreateInfo(
     VkSamplerCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -2960,7 +2960,7 @@ void marshal_VkDescriptorSetLayoutBinding(
     vkStream->write((VkShaderStageFlags*)&forMarshaling->stageFlags, sizeof(VkShaderStageFlags));
     // WARNING PTR CHECK
     uint64_t cgen_var_94 = (uint64_t)(uintptr_t)forMarshaling->pImmutableSamplers;
-    vkStream->putBe64(cgen_var_94);
+    vkStream->write(&cgen_var_94, 8);
     if (forMarshaling->pImmutableSamplers)
     {
         if (forMarshaling->descriptorCount)
@@ -2983,7 +2983,7 @@ void unmarshal_VkDescriptorSetLayoutBinding(
     vkStream->read((VkShaderStageFlags*)&forUnmarshaling->stageFlags, sizeof(VkShaderStageFlags));
     // WARNING PTR CHECK
     const VkSampler* check_pImmutableSamplers;
-    check_pImmutableSamplers = (const VkSampler*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pImmutableSamplers, 8);
     if (forUnmarshaling->pImmutableSamplers)
     {
         if (!(check_pImmutableSamplers))
@@ -3006,7 +3006,7 @@ void marshal_VkDescriptorSetLayoutCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3025,8 +3025,8 @@ void unmarshal_VkDescriptorSetLayoutCreateInfo(
     VkDescriptorSetLayoutCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3063,7 +3063,7 @@ void marshal_VkDescriptorPoolCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3083,8 +3083,8 @@ void unmarshal_VkDescriptorPoolCreateInfo(
     VkDescriptorPoolCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3106,7 +3106,7 @@ void marshal_VkDescriptorSetAllocateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3130,8 +3130,8 @@ void unmarshal_VkDescriptorSetAllocateInfo(
     VkDescriptorSetAllocateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3205,7 +3205,7 @@ void marshal_VkWriteDescriptorSet(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3220,7 +3220,7 @@ void marshal_VkWriteDescriptorSet(
     vkStream->write((VkDescriptorType*)&forMarshaling->descriptorType, sizeof(VkDescriptorType));
     // WARNING PTR CHECK
     uint64_t cgen_var_109 = (uint64_t)(uintptr_t)forMarshaling->pImageInfo;
-    vkStream->putBe64(cgen_var_109);
+    vkStream->write(&cgen_var_109, 8);
     if (forMarshaling->pImageInfo)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->descriptorCount; ++i)
@@ -3230,7 +3230,7 @@ void marshal_VkWriteDescriptorSet(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_110 = (uint64_t)(uintptr_t)forMarshaling->pBufferInfo;
-    vkStream->putBe64(cgen_var_110);
+    vkStream->write(&cgen_var_110, 8);
     if (forMarshaling->pBufferInfo)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->descriptorCount; ++i)
@@ -3240,7 +3240,7 @@ void marshal_VkWriteDescriptorSet(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_111 = (uint64_t)(uintptr_t)forMarshaling->pTexelBufferView;
-    vkStream->putBe64(cgen_var_111);
+    vkStream->write(&cgen_var_111, 8);
     if (forMarshaling->pTexelBufferView)
     {
         if (forMarshaling->descriptorCount)
@@ -3258,8 +3258,8 @@ void unmarshal_VkWriteDescriptorSet(
     VkWriteDescriptorSet* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3275,7 +3275,7 @@ void unmarshal_VkWriteDescriptorSet(
     vkStream->read((VkDescriptorType*)&forUnmarshaling->descriptorType, sizeof(VkDescriptorType));
     // WARNING PTR CHECK
     const VkDescriptorImageInfo* check_pImageInfo;
-    check_pImageInfo = (const VkDescriptorImageInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pImageInfo, 8);
     if (forUnmarshaling->pImageInfo)
     {
         if (!(check_pImageInfo))
@@ -3289,7 +3289,7 @@ void unmarshal_VkWriteDescriptorSet(
     }
     // WARNING PTR CHECK
     const VkDescriptorBufferInfo* check_pBufferInfo;
-    check_pBufferInfo = (const VkDescriptorBufferInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pBufferInfo, 8);
     if (forUnmarshaling->pBufferInfo)
     {
         if (!(check_pBufferInfo))
@@ -3303,7 +3303,7 @@ void unmarshal_VkWriteDescriptorSet(
     }
     // WARNING PTR CHECK
     const VkBufferView* check_pTexelBufferView;
-    check_pTexelBufferView = (const VkBufferView*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pTexelBufferView, 8);
     if (forUnmarshaling->pTexelBufferView)
     {
         if (!(check_pTexelBufferView))
@@ -3326,7 +3326,7 @@ void marshal_VkCopyDescriptorSet(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3350,8 +3350,8 @@ void unmarshal_VkCopyDescriptorSet(
     VkCopyDescriptorSet* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3377,7 +3377,7 @@ void marshal_VkFramebufferCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3405,8 +3405,8 @@ void unmarshal_VkFramebufferCreateInfo(
     VkFramebufferCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3494,7 +3494,7 @@ void marshal_VkSubpassDescription(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_126 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
-    vkStream->putBe64(cgen_var_126);
+    vkStream->write(&cgen_var_126, 8);
     if (forMarshaling->pResolveAttachments)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->colorAttachmentCount; ++i)
@@ -3504,7 +3504,7 @@ void marshal_VkSubpassDescription(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_127 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
-    vkStream->putBe64(cgen_var_127);
+    vkStream->write(&cgen_var_127, 8);
     if (forMarshaling->pDepthStencilAttachment)
     {
         marshal_VkAttachmentReference(vkStream, (const VkAttachmentReference*)(forMarshaling->pDepthStencilAttachment));
@@ -3531,7 +3531,7 @@ void unmarshal_VkSubpassDescription(
     }
     // WARNING PTR CHECK
     const VkAttachmentReference* check_pResolveAttachments;
-    check_pResolveAttachments = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pResolveAttachments, 8);
     if (forUnmarshaling->pResolveAttachments)
     {
         if (!(check_pResolveAttachments))
@@ -3545,7 +3545,7 @@ void unmarshal_VkSubpassDescription(
     }
     // WARNING PTR CHECK
     const VkAttachmentReference* check_pDepthStencilAttachment;
-    check_pDepthStencilAttachment = (const VkAttachmentReference*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pDepthStencilAttachment, 8);
     if (forUnmarshaling->pDepthStencilAttachment)
     {
         if (!(check_pDepthStencilAttachment))
@@ -3590,7 +3590,7 @@ void marshal_VkRenderPassCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3619,8 +3619,8 @@ void unmarshal_VkRenderPassCreateInfo(
     VkRenderPassCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3651,7 +3651,7 @@ void marshal_VkCommandPoolCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3666,8 +3666,8 @@ void unmarshal_VkCommandPoolCreateInfo(
     VkCommandPoolCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3684,7 +3684,7 @@ void marshal_VkCommandBufferAllocateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3702,8 +3702,8 @@ void unmarshal_VkCommandBufferAllocateInfo(
     VkCommandBufferAllocateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3723,7 +3723,7 @@ void marshal_VkCommandBufferInheritanceInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3746,8 +3746,8 @@ void unmarshal_VkCommandBufferInheritanceInfo(
     VkCommandBufferInheritanceInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3772,7 +3772,7 @@ void marshal_VkCommandBufferBeginInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -3781,7 +3781,7 @@ void marshal_VkCommandBufferBeginInfo(
     vkStream->write((VkCommandBufferUsageFlags*)&forMarshaling->flags, sizeof(VkCommandBufferUsageFlags));
     // WARNING PTR CHECK
     uint64_t cgen_var_136 = (uint64_t)(uintptr_t)forMarshaling->pInheritanceInfo;
-    vkStream->putBe64(cgen_var_136);
+    vkStream->write(&cgen_var_136, 8);
     if (forMarshaling->pInheritanceInfo)
     {
         marshal_VkCommandBufferInheritanceInfo(vkStream, (const VkCommandBufferInheritanceInfo*)(forMarshaling->pInheritanceInfo));
@@ -3793,8 +3793,8 @@ void unmarshal_VkCommandBufferBeginInfo(
     VkCommandBufferBeginInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -3804,7 +3804,7 @@ void unmarshal_VkCommandBufferBeginInfo(
     vkStream->read((VkCommandBufferUsageFlags*)&forUnmarshaling->flags, sizeof(VkCommandBufferUsageFlags));
     // WARNING PTR CHECK
     const VkCommandBufferInheritanceInfo* check_pInheritanceInfo;
-    check_pInheritanceInfo = (const VkCommandBufferInheritanceInfo*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pInheritanceInfo, 8);
     if (forUnmarshaling->pInheritanceInfo)
     {
         if (!(check_pInheritanceInfo))
@@ -4039,7 +4039,7 @@ void marshal_VkMemoryBarrier(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4054,8 +4054,8 @@ void unmarshal_VkMemoryBarrier(
     VkMemoryBarrier* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4072,7 +4072,7 @@ void marshal_VkBufferMemoryBarrier(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4094,8 +4094,8 @@ void unmarshal_VkBufferMemoryBarrier(
     VkBufferMemoryBarrier* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4119,7 +4119,7 @@ void marshal_VkImageMemoryBarrier(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4142,8 +4142,8 @@ void unmarshal_VkImageMemoryBarrier(
     VkImageMemoryBarrier* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4168,7 +4168,7 @@ void marshal_VkRenderPassBeginInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4184,7 +4184,7 @@ void marshal_VkRenderPassBeginInfo(
     vkStream->write((uint32_t*)&forMarshaling->clearValueCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_144 = (uint64_t)(uintptr_t)forMarshaling->pClearValues;
-    vkStream->putBe64(cgen_var_144);
+    vkStream->write(&cgen_var_144, 8);
     if (forMarshaling->pClearValues)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->clearValueCount; ++i)
@@ -4199,8 +4199,8 @@ void unmarshal_VkRenderPassBeginInfo(
     VkRenderPassBeginInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4217,7 +4217,7 @@ void unmarshal_VkRenderPassBeginInfo(
     vkStream->read((uint32_t*)&forUnmarshaling->clearValueCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkClearValue* check_pClearValues;
-    check_pClearValues = (const VkClearValue*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pClearValues, 8);
     if (forUnmarshaling->pClearValues)
     {
         if (!(check_pClearValues))
@@ -4297,7 +4297,7 @@ void marshal_VkBaseOutStructure(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((VkBaseOutStructure*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4310,8 +4310,8 @@ void unmarshal_VkBaseOutStructure(
     VkBaseOutStructure* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4326,7 +4326,7 @@ void marshal_VkBaseInStructure(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const VkBaseInStructure*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4339,8 +4339,8 @@ void unmarshal_VkBaseInStructure(
     VkBaseInStructure* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4357,7 +4357,7 @@ void marshal_VkPhysicalDeviceSubgroupProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4374,8 +4374,8 @@ void unmarshal_VkPhysicalDeviceSubgroupProperties(
     VkPhysicalDeviceSubgroupProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4394,7 +4394,7 @@ void marshal_VkBindBufferMemoryInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4414,8 +4414,8 @@ void unmarshal_VkBindBufferMemoryInfo(
     VkBindBufferMemoryInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4437,7 +4437,7 @@ void marshal_VkBindImageMemoryInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4457,8 +4457,8 @@ void unmarshal_VkBindImageMemoryInfo(
     VkBindImageMemoryInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4480,7 +4480,7 @@ void marshal_VkPhysicalDevice16BitStorageFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4497,8 +4497,8 @@ void unmarshal_VkPhysicalDevice16BitStorageFeatures(
     VkPhysicalDevice16BitStorageFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4517,7 +4517,7 @@ void marshal_VkMemoryDedicatedRequirements(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4532,8 +4532,8 @@ void unmarshal_VkMemoryDedicatedRequirements(
     VkMemoryDedicatedRequirements* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4550,7 +4550,7 @@ void marshal_VkMemoryDedicatedAllocateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4569,8 +4569,8 @@ void unmarshal_VkMemoryDedicatedAllocateInfo(
     VkMemoryDedicatedAllocateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4591,7 +4591,7 @@ void marshal_VkMemoryAllocateFlagsInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4606,8 +4606,8 @@ void unmarshal_VkMemoryAllocateFlagsInfo(
     VkMemoryAllocateFlagsInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4624,7 +4624,7 @@ void marshal_VkDeviceGroupRenderPassBeginInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4643,8 +4643,8 @@ void unmarshal_VkDeviceGroupRenderPassBeginInfo(
     VkDeviceGroupRenderPassBeginInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4665,7 +4665,7 @@ void marshal_VkDeviceGroupCommandBufferBeginInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4679,8 +4679,8 @@ void unmarshal_VkDeviceGroupCommandBufferBeginInfo(
     VkDeviceGroupCommandBufferBeginInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4696,7 +4696,7 @@ void marshal_VkDeviceGroupSubmitInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4715,8 +4715,8 @@ void unmarshal_VkDeviceGroupSubmitInfo(
     VkDeviceGroupSubmitInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4737,7 +4737,7 @@ void marshal_VkDeviceGroupBindSparseInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4752,8 +4752,8 @@ void unmarshal_VkDeviceGroupBindSparseInfo(
     VkDeviceGroupBindSparseInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4770,7 +4770,7 @@ void marshal_VkBindBufferMemoryDeviceGroupInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4785,8 +4785,8 @@ void unmarshal_VkBindBufferMemoryDeviceGroupInfo(
     VkBindBufferMemoryDeviceGroupInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4803,7 +4803,7 @@ void marshal_VkBindImageMemoryDeviceGroupInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4823,8 +4823,8 @@ void unmarshal_VkBindImageMemoryDeviceGroupInfo(
     VkBindImageMemoryDeviceGroupInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4846,7 +4846,7 @@ void marshal_VkPhysicalDeviceGroupProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4862,8 +4862,8 @@ void unmarshal_VkPhysicalDeviceGroupProperties(
     VkPhysicalDeviceGroupProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4881,7 +4881,7 @@ void marshal_VkDeviceGroupDeviceCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4902,8 +4902,8 @@ void unmarshal_VkDeviceGroupDeviceCreateInfo(
     VkDeviceGroupDeviceCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4926,7 +4926,7 @@ void marshal_VkBufferMemoryRequirementsInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4942,8 +4942,8 @@ void unmarshal_VkBufferMemoryRequirementsInfo2(
     VkBufferMemoryRequirementsInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4961,7 +4961,7 @@ void marshal_VkImageMemoryRequirementsInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -4977,8 +4977,8 @@ void unmarshal_VkImageMemoryRequirementsInfo2(
     VkImageMemoryRequirementsInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -4996,7 +4996,7 @@ void marshal_VkImageSparseMemoryRequirementsInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5012,8 +5012,8 @@ void unmarshal_VkImageSparseMemoryRequirementsInfo2(
     VkImageSparseMemoryRequirementsInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5031,7 +5031,7 @@ void marshal_VkMemoryRequirements2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5045,8 +5045,8 @@ void unmarshal_VkMemoryRequirements2(
     VkMemoryRequirements2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5062,7 +5062,7 @@ void marshal_VkSparseImageMemoryRequirements2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5076,8 +5076,8 @@ void unmarshal_VkSparseImageMemoryRequirements2(
     VkSparseImageMemoryRequirements2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5093,7 +5093,7 @@ void marshal_VkPhysicalDeviceFeatures2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5107,8 +5107,8 @@ void unmarshal_VkPhysicalDeviceFeatures2(
     VkPhysicalDeviceFeatures2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5124,7 +5124,7 @@ void marshal_VkPhysicalDeviceProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5138,8 +5138,8 @@ void unmarshal_VkPhysicalDeviceProperties2(
     VkPhysicalDeviceProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5155,7 +5155,7 @@ void marshal_VkFormatProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5169,8 +5169,8 @@ void unmarshal_VkFormatProperties2(
     VkFormatProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5186,7 +5186,7 @@ void marshal_VkImageFormatProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5200,8 +5200,8 @@ void unmarshal_VkImageFormatProperties2(
     VkImageFormatProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5217,7 +5217,7 @@ void marshal_VkPhysicalDeviceImageFormatInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5235,8 +5235,8 @@ void unmarshal_VkPhysicalDeviceImageFormatInfo2(
     VkPhysicalDeviceImageFormatInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5256,7 +5256,7 @@ void marshal_VkQueueFamilyProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5270,8 +5270,8 @@ void unmarshal_VkQueueFamilyProperties2(
     VkQueueFamilyProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5287,7 +5287,7 @@ void marshal_VkPhysicalDeviceMemoryProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5301,8 +5301,8 @@ void unmarshal_VkPhysicalDeviceMemoryProperties2(
     VkPhysicalDeviceMemoryProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5318,7 +5318,7 @@ void marshal_VkSparseImageFormatProperties2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5332,8 +5332,8 @@ void unmarshal_VkSparseImageFormatProperties2(
     VkSparseImageFormatProperties2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5349,7 +5349,7 @@ void marshal_VkPhysicalDeviceSparseImageFormatInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5367,8 +5367,8 @@ void unmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     VkPhysicalDeviceSparseImageFormatInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5388,7 +5388,7 @@ void marshal_VkPhysicalDevicePointClippingProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5402,8 +5402,8 @@ void unmarshal_VkPhysicalDevicePointClippingProperties(
     VkPhysicalDevicePointClippingProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5437,7 +5437,7 @@ void marshal_VkRenderPassInputAttachmentAspectCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5455,8 +5455,8 @@ void unmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     VkRenderPassInputAttachmentAspectCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5476,7 +5476,7 @@ void marshal_VkImageViewUsageCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5490,8 +5490,8 @@ void unmarshal_VkImageViewUsageCreateInfo(
     VkImageViewUsageCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5507,7 +5507,7 @@ void marshal_VkPipelineTessellationDomainOriginStateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5521,8 +5521,8 @@ void unmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     VkPipelineTessellationDomainOriginStateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5538,7 +5538,7 @@ void marshal_VkRenderPassMultiviewCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5557,8 +5557,8 @@ void unmarshal_VkRenderPassMultiviewCreateInfo(
     VkRenderPassMultiviewCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5579,7 +5579,7 @@ void marshal_VkPhysicalDeviceMultiviewFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5595,8 +5595,8 @@ void unmarshal_VkPhysicalDeviceMultiviewFeatures(
     VkPhysicalDeviceMultiviewFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5614,7 +5614,7 @@ void marshal_VkPhysicalDeviceMultiviewProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5629,8 +5629,8 @@ void unmarshal_VkPhysicalDeviceMultiviewProperties(
     VkPhysicalDeviceMultiviewProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5647,7 +5647,7 @@ void marshal_VkPhysicalDeviceVariablePointerFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5662,8 +5662,8 @@ void unmarshal_VkPhysicalDeviceVariablePointerFeatures(
     VkPhysicalDeviceVariablePointerFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5680,7 +5680,7 @@ void marshal_VkPhysicalDeviceProtectedMemoryFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5694,8 +5694,8 @@ void unmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     VkPhysicalDeviceProtectedMemoryFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5711,7 +5711,7 @@ void marshal_VkPhysicalDeviceProtectedMemoryProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5725,8 +5725,8 @@ void unmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     VkPhysicalDeviceProtectedMemoryProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5742,7 +5742,7 @@ void marshal_VkDeviceQueueInfo2(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5758,8 +5758,8 @@ void unmarshal_VkDeviceQueueInfo2(
     VkDeviceQueueInfo2* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5777,7 +5777,7 @@ void marshal_VkProtectedSubmitInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5791,8 +5791,8 @@ void unmarshal_VkProtectedSubmitInfo(
     VkProtectedSubmitInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5808,7 +5808,7 @@ void marshal_VkSamplerYcbcrConversionCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5829,8 +5829,8 @@ void unmarshal_VkSamplerYcbcrConversionCreateInfo(
     VkSamplerYcbcrConversionCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5853,7 +5853,7 @@ void marshal_VkSamplerYcbcrConversionInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5869,8 +5869,8 @@ void unmarshal_VkSamplerYcbcrConversionInfo(
     VkSamplerYcbcrConversionInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5888,7 +5888,7 @@ void marshal_VkBindImagePlaneMemoryInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5902,8 +5902,8 @@ void unmarshal_VkBindImagePlaneMemoryInfo(
     VkBindImagePlaneMemoryInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5919,7 +5919,7 @@ void marshal_VkImagePlaneMemoryRequirementsInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5933,8 +5933,8 @@ void unmarshal_VkImagePlaneMemoryRequirementsInfo(
     VkImagePlaneMemoryRequirementsInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5950,7 +5950,7 @@ void marshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5964,8 +5964,8 @@ void unmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     VkPhysicalDeviceSamplerYcbcrConversionFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -5981,7 +5981,7 @@ void marshal_VkSamplerYcbcrConversionImageFormatProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -5995,8 +5995,8 @@ void unmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     VkSamplerYcbcrConversionImageFormatProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6015,9 +6015,9 @@ void marshal_VkDescriptorUpdateTemplateEntry(
     vkStream->write((uint32_t*)&forMarshaling->descriptorCount, sizeof(uint32_t));
     vkStream->write((VkDescriptorType*)&forMarshaling->descriptorType, sizeof(VkDescriptorType));
     uint64_t cgen_var_170 = (uint64_t)forMarshaling->offset;
-    vkStream->putBe64(cgen_var_170);
+    vkStream->write(&cgen_var_170, 8);
     uint64_t cgen_var_171 = (uint64_t)forMarshaling->stride;
-    vkStream->putBe64(cgen_var_171);
+    vkStream->write(&cgen_var_171, 8);
 }
 
 void unmarshal_VkDescriptorUpdateTemplateEntry(
@@ -6028,8 +6028,8 @@ void unmarshal_VkDescriptorUpdateTemplateEntry(
     vkStream->read((uint32_t*)&forUnmarshaling->dstArrayElement, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->descriptorCount, sizeof(uint32_t));
     vkStream->read((VkDescriptorType*)&forUnmarshaling->descriptorType, sizeof(VkDescriptorType));
-    forUnmarshaling->offset = (size_t)vkStream->getBe64();
-    forUnmarshaling->stride = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->offset, 8);
+    vkStream->read(&forUnmarshaling->stride, 8);
 }
 
 void marshal_VkDescriptorUpdateTemplateCreateInfo(
@@ -6038,7 +6038,7 @@ void marshal_VkDescriptorUpdateTemplateCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6066,8 +6066,8 @@ void unmarshal_VkDescriptorUpdateTemplateCreateInfo(
     VkDescriptorUpdateTemplateCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6115,7 +6115,7 @@ void marshal_VkPhysicalDeviceExternalImageFormatInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6129,8 +6129,8 @@ void unmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     VkPhysicalDeviceExternalImageFormatInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6146,7 +6146,7 @@ void marshal_VkExternalImageFormatProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6160,8 +6160,8 @@ void unmarshal_VkExternalImageFormatProperties(
     VkExternalImageFormatProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6177,7 +6177,7 @@ void marshal_VkPhysicalDeviceExternalBufferInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6193,8 +6193,8 @@ void unmarshal_VkPhysicalDeviceExternalBufferInfo(
     VkPhysicalDeviceExternalBufferInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6212,7 +6212,7 @@ void marshal_VkExternalBufferProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6226,8 +6226,8 @@ void unmarshal_VkExternalBufferProperties(
     VkExternalBufferProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6243,7 +6243,7 @@ void marshal_VkPhysicalDeviceIDProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6261,8 +6261,8 @@ void unmarshal_VkPhysicalDeviceIDProperties(
     VkPhysicalDeviceIDProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6282,7 +6282,7 @@ void marshal_VkExternalMemoryImageCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6296,8 +6296,8 @@ void unmarshal_VkExternalMemoryImageCreateInfo(
     VkExternalMemoryImageCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6313,7 +6313,7 @@ void marshal_VkExternalMemoryBufferCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6327,8 +6327,8 @@ void unmarshal_VkExternalMemoryBufferCreateInfo(
     VkExternalMemoryBufferCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6344,7 +6344,7 @@ void marshal_VkExportMemoryAllocateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6358,8 +6358,8 @@ void unmarshal_VkExportMemoryAllocateInfo(
     VkExportMemoryAllocateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6375,7 +6375,7 @@ void marshal_VkPhysicalDeviceExternalFenceInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6389,8 +6389,8 @@ void unmarshal_VkPhysicalDeviceExternalFenceInfo(
     VkPhysicalDeviceExternalFenceInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6406,7 +6406,7 @@ void marshal_VkExternalFenceProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6422,8 +6422,8 @@ void unmarshal_VkExternalFenceProperties(
     VkExternalFenceProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6441,7 +6441,7 @@ void marshal_VkExportFenceCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6455,8 +6455,8 @@ void unmarshal_VkExportFenceCreateInfo(
     VkExportFenceCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6472,7 +6472,7 @@ void marshal_VkExportSemaphoreCreateInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6486,8 +6486,8 @@ void unmarshal_VkExportSemaphoreCreateInfo(
     VkExportSemaphoreCreateInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6503,7 +6503,7 @@ void marshal_VkPhysicalDeviceExternalSemaphoreInfo(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6517,8 +6517,8 @@ void unmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     VkPhysicalDeviceExternalSemaphoreInfo* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6534,7 +6534,7 @@ void marshal_VkExternalSemaphoreProperties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6550,8 +6550,8 @@ void unmarshal_VkExternalSemaphoreProperties(
     VkExternalSemaphoreProperties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6569,7 +6569,7 @@ void marshal_VkPhysicalDeviceMaintenance3Properties(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6584,8 +6584,8 @@ void unmarshal_VkPhysicalDeviceMaintenance3Properties(
     VkPhysicalDeviceMaintenance3Properties* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6602,7 +6602,7 @@ void marshal_VkDescriptorSetLayoutSupport(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6616,8 +6616,8 @@ void unmarshal_VkDescriptorSetLayoutSupport(
     VkDescriptorSetLayoutSupport* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6633,7 +6633,7 @@ void marshal_VkPhysicalDeviceShaderDrawParameterFeatures(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6647,8 +6647,8 @@ void unmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
     VkPhysicalDeviceShaderDrawParameterFeatures* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6716,7 +6716,7 @@ void marshal_VkSwapchainCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6736,7 +6736,7 @@ void marshal_VkSwapchainCreateInfoKHR(
     vkStream->write((uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_179 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    vkStream->putBe64(cgen_var_179);
+    vkStream->write(&cgen_var_179, 8);
     if (forMarshaling->pQueueFamilyIndices)
     {
         vkStream->write((const uint32_t*)forMarshaling->pQueueFamilyIndices, forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
@@ -6755,8 +6755,8 @@ void unmarshal_VkSwapchainCreateInfoKHR(
     VkSwapchainCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6777,7 +6777,7 @@ void unmarshal_VkSwapchainCreateInfoKHR(
     vkStream->read((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const uint32_t* check_pQueueFamilyIndices;
-    check_pQueueFamilyIndices = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pQueueFamilyIndices, 8);
     if (forUnmarshaling->pQueueFamilyIndices)
     {
         if (!(check_pQueueFamilyIndices))
@@ -6801,7 +6801,7 @@ void marshal_VkPresentInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6826,7 +6826,7 @@ void marshal_VkPresentInfoKHR(
     vkStream->write((const uint32_t*)forMarshaling->pImageIndices, forMarshaling->swapchainCount * sizeof(const uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_186 = (uint64_t)(uintptr_t)forMarshaling->pResults;
-    vkStream->putBe64(cgen_var_186);
+    vkStream->write(&cgen_var_186, 8);
     if (forMarshaling->pResults)
     {
         vkStream->write((VkResult*)forMarshaling->pResults, forMarshaling->swapchainCount * sizeof(VkResult));
@@ -6838,8 +6838,8 @@ void unmarshal_VkPresentInfoKHR(
     VkPresentInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6865,7 +6865,7 @@ void unmarshal_VkPresentInfoKHR(
     vkStream->read((uint32_t*)forUnmarshaling->pImageIndices, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
     // WARNING PTR CHECK
     VkResult* check_pResults;
-    check_pResults = (VkResult*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pResults, 8);
     if (forUnmarshaling->pResults)
     {
         if (!(check_pResults))
@@ -6882,7 +6882,7 @@ void marshal_VkImageSwapchainCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6898,8 +6898,8 @@ void unmarshal_VkImageSwapchainCreateInfoKHR(
     VkImageSwapchainCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6917,7 +6917,7 @@ void marshal_VkBindImageMemorySwapchainInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6934,8 +6934,8 @@ void unmarshal_VkBindImageMemorySwapchainInfoKHR(
     VkBindImageMemorySwapchainInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -6954,7 +6954,7 @@ void marshal_VkAcquireNextImageInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -6978,8 +6978,8 @@ void unmarshal_VkAcquireNextImageInfoKHR(
     VkAcquireNextImageInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7005,7 +7005,7 @@ void marshal_VkDeviceGroupPresentCapabilitiesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7020,8 +7020,8 @@ void unmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     VkDeviceGroupPresentCapabilitiesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7038,7 +7038,7 @@ void marshal_VkDeviceGroupPresentInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7054,8 +7054,8 @@ void unmarshal_VkDeviceGroupPresentInfoKHR(
     VkDeviceGroupPresentInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7073,7 +7073,7 @@ void marshal_VkDeviceGroupSwapchainCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7087,8 +7087,8 @@ void unmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     VkDeviceGroupSwapchainCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7172,7 +7172,7 @@ void marshal_VkDisplayModeCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7187,8 +7187,8 @@ void unmarshal_VkDisplayModeCreateInfoKHR(
     VkDisplayModeCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7255,7 +7255,7 @@ void marshal_VkDisplaySurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7278,8 +7278,8 @@ void unmarshal_VkDisplaySurfaceCreateInfoKHR(
     VkDisplaySurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7306,7 +7306,7 @@ void marshal_VkDisplayPresentInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7322,8 +7322,8 @@ void unmarshal_VkDisplayPresentInfoKHR(
     VkDisplayPresentInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7343,7 +7343,7 @@ void marshal_VkXlibSurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7352,7 +7352,7 @@ void marshal_VkXlibSurfaceCreateInfoKHR(
     vkStream->write((VkXlibSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkXlibSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     uint64_t cgen_var_208 = (uint64_t)(uintptr_t)forMarshaling->dpy;
-    vkStream->putBe64(cgen_var_208);
+    vkStream->write(&cgen_var_208, 8);
     if (forMarshaling->dpy)
     {
         vkStream->write((Display*)forMarshaling->dpy, sizeof(Display));
@@ -7365,8 +7365,8 @@ void unmarshal_VkXlibSurfaceCreateInfoKHR(
     VkXlibSurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7376,7 +7376,7 @@ void unmarshal_VkXlibSurfaceCreateInfoKHR(
     vkStream->read((VkXlibSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkXlibSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     Display* check_dpy;
-    check_dpy = (Display*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_dpy, 8);
     if (forUnmarshaling->dpy)
     {
         if (!(check_dpy))
@@ -7396,7 +7396,7 @@ void marshal_VkXcbSurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7405,7 +7405,7 @@ void marshal_VkXcbSurfaceCreateInfoKHR(
     vkStream->write((VkXcbSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkXcbSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     uint64_t cgen_var_210 = (uint64_t)(uintptr_t)forMarshaling->connection;
-    vkStream->putBe64(cgen_var_210);
+    vkStream->write(&cgen_var_210, 8);
     if (forMarshaling->connection)
     {
         vkStream->write((xcb_connection_t*)forMarshaling->connection, sizeof(xcb_connection_t));
@@ -7418,8 +7418,8 @@ void unmarshal_VkXcbSurfaceCreateInfoKHR(
     VkXcbSurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7429,7 +7429,7 @@ void unmarshal_VkXcbSurfaceCreateInfoKHR(
     vkStream->read((VkXcbSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkXcbSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     xcb_connection_t* check_connection;
-    check_connection = (xcb_connection_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_connection, 8);
     if (forUnmarshaling->connection)
     {
         if (!(check_connection))
@@ -7449,7 +7449,7 @@ void marshal_VkWaylandSurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7458,14 +7458,14 @@ void marshal_VkWaylandSurfaceCreateInfoKHR(
     vkStream->write((VkWaylandSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkWaylandSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     uint64_t cgen_var_212 = (uint64_t)(uintptr_t)forMarshaling->display;
-    vkStream->putBe64(cgen_var_212);
+    vkStream->write(&cgen_var_212, 8);
     if (forMarshaling->display)
     {
         vkStream->write((wl_display*)forMarshaling->display, sizeof(wl_display));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_213 = (uint64_t)(uintptr_t)forMarshaling->surface;
-    vkStream->putBe64(cgen_var_213);
+    vkStream->write(&cgen_var_213, 8);
     if (forMarshaling->surface)
     {
         vkStream->write((wl_surface*)forMarshaling->surface, sizeof(wl_surface));
@@ -7477,8 +7477,8 @@ void unmarshal_VkWaylandSurfaceCreateInfoKHR(
     VkWaylandSurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7488,7 +7488,7 @@ void unmarshal_VkWaylandSurfaceCreateInfoKHR(
     vkStream->read((VkWaylandSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkWaylandSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     wl_display* check_display;
-    check_display = (wl_display*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_display, 8);
     if (forUnmarshaling->display)
     {
         if (!(check_display))
@@ -7499,7 +7499,7 @@ void unmarshal_VkWaylandSurfaceCreateInfoKHR(
     }
     // WARNING PTR CHECK
     wl_surface* check_surface;
-    check_surface = (wl_surface*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_surface, 8);
     if (forUnmarshaling->surface)
     {
         if (!(check_surface))
@@ -7518,7 +7518,7 @@ void marshal_VkMirSurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7527,14 +7527,14 @@ void marshal_VkMirSurfaceCreateInfoKHR(
     vkStream->write((VkMirSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkMirSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     uint64_t cgen_var_216 = (uint64_t)(uintptr_t)forMarshaling->connection;
-    vkStream->putBe64(cgen_var_216);
+    vkStream->write(&cgen_var_216, 8);
     if (forMarshaling->connection)
     {
         vkStream->write((MirConnection*)forMarshaling->connection, sizeof(MirConnection));
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_217 = (uint64_t)(uintptr_t)forMarshaling->mirSurface;
-    vkStream->putBe64(cgen_var_217);
+    vkStream->write(&cgen_var_217, 8);
     if (forMarshaling->mirSurface)
     {
         vkStream->write((MirSurface*)forMarshaling->mirSurface, sizeof(MirSurface));
@@ -7546,8 +7546,8 @@ void unmarshal_VkMirSurfaceCreateInfoKHR(
     VkMirSurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7557,7 +7557,7 @@ void unmarshal_VkMirSurfaceCreateInfoKHR(
     vkStream->read((VkMirSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkMirSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     MirConnection* check_connection;
-    check_connection = (MirConnection*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_connection, 8);
     if (forUnmarshaling->connection)
     {
         if (!(check_connection))
@@ -7568,7 +7568,7 @@ void unmarshal_VkMirSurfaceCreateInfoKHR(
     }
     // WARNING PTR CHECK
     MirSurface* check_mirSurface;
-    check_mirSurface = (MirSurface*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_mirSurface, 8);
     if (forUnmarshaling->mirSurface)
     {
         if (!(check_mirSurface))
@@ -7587,7 +7587,7 @@ void marshal_VkAndroidSurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7596,7 +7596,7 @@ void marshal_VkAndroidSurfaceCreateInfoKHR(
     vkStream->write((VkAndroidSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkAndroidSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     uint64_t cgen_var_220 = (uint64_t)(uintptr_t)forMarshaling->window;
-    vkStream->putBe64(cgen_var_220);
+    vkStream->write(&cgen_var_220, 8);
     if (forMarshaling->window)
     {
         vkStream->write((ANativeWindow*)forMarshaling->window, sizeof(ANativeWindow));
@@ -7608,8 +7608,8 @@ void unmarshal_VkAndroidSurfaceCreateInfoKHR(
     VkAndroidSurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7619,7 +7619,7 @@ void unmarshal_VkAndroidSurfaceCreateInfoKHR(
     vkStream->read((VkAndroidSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, sizeof(VkAndroidSurfaceCreateFlagsKHR));
     // WARNING PTR CHECK
     ANativeWindow* check_window;
-    check_window = (ANativeWindow*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_window, 8);
     if (forUnmarshaling->window)
     {
         if (!(check_window))
@@ -7638,7 +7638,7 @@ void marshal_VkWin32SurfaceCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7654,8 +7654,8 @@ void unmarshal_VkWin32SurfaceCreateInfoKHR(
     VkWin32SurfaceCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7693,7 +7693,7 @@ void marshal_VkImportMemoryWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7709,8 +7709,8 @@ void unmarshal_VkImportMemoryWin32HandleInfoKHR(
     VkImportMemoryWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7728,7 +7728,7 @@ void marshal_VkExportMemoryWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7736,7 +7736,7 @@ void marshal_VkExportMemoryWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_222 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    vkStream->putBe64(cgen_var_222);
+    vkStream->write(&cgen_var_222, 8);
     if (forMarshaling->pAttributes)
     {
         vkStream->write((const SECURITY_ATTRIBUTES*)forMarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
@@ -7750,8 +7750,8 @@ void unmarshal_VkExportMemoryWin32HandleInfoKHR(
     VkExportMemoryWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7760,7 +7760,7 @@ void unmarshal_VkExportMemoryWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     const SECURITY_ATTRIBUTES* check_pAttributes;
-    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pAttributes, 8);
     if (forUnmarshaling->pAttributes)
     {
         if (!(check_pAttributes))
@@ -7779,7 +7779,7 @@ void marshal_VkMemoryWin32HandlePropertiesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7793,8 +7793,8 @@ void unmarshal_VkMemoryWin32HandlePropertiesKHR(
     VkMemoryWin32HandlePropertiesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7810,7 +7810,7 @@ void marshal_VkMemoryGetWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7827,8 +7827,8 @@ void unmarshal_VkMemoryGetWin32HandleInfoKHR(
     VkMemoryGetWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7849,7 +7849,7 @@ void marshal_VkImportMemoryFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7864,8 +7864,8 @@ void unmarshal_VkImportMemoryFdInfoKHR(
     VkImportMemoryFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7882,7 +7882,7 @@ void marshal_VkMemoryFdPropertiesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7896,8 +7896,8 @@ void unmarshal_VkMemoryFdPropertiesKHR(
     VkMemoryFdPropertiesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7913,7 +7913,7 @@ void marshal_VkMemoryGetFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7930,8 +7930,8 @@ void unmarshal_VkMemoryGetFdInfoKHR(
     VkMemoryGetFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -7952,7 +7952,7 @@ void marshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -7984,8 +7984,8 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     VkWin32KeyedMutexAcquireReleaseInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8025,7 +8025,7 @@ void marshal_VkImportSemaphoreWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8045,8 +8045,8 @@ void unmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     VkImportSemaphoreWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8068,7 +8068,7 @@ void marshal_VkExportSemaphoreWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8076,7 +8076,7 @@ void marshal_VkExportSemaphoreWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_234 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    vkStream->putBe64(cgen_var_234);
+    vkStream->write(&cgen_var_234, 8);
     if (forMarshaling->pAttributes)
     {
         vkStream->write((const SECURITY_ATTRIBUTES*)forMarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
@@ -8090,8 +8090,8 @@ void unmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     VkExportSemaphoreWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8100,7 +8100,7 @@ void unmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     const SECURITY_ATTRIBUTES* check_pAttributes;
-    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pAttributes, 8);
     if (forUnmarshaling->pAttributes)
     {
         if (!(check_pAttributes))
@@ -8119,7 +8119,7 @@ void marshal_VkD3D12FenceSubmitInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8128,7 +8128,7 @@ void marshal_VkD3D12FenceSubmitInfoKHR(
     vkStream->write((uint32_t*)&forMarshaling->waitSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_236 = (uint64_t)(uintptr_t)forMarshaling->pWaitSemaphoreValues;
-    vkStream->putBe64(cgen_var_236);
+    vkStream->write(&cgen_var_236, 8);
     if (forMarshaling->pWaitSemaphoreValues)
     {
         vkStream->write((const uint64_t*)forMarshaling->pWaitSemaphoreValues, forMarshaling->waitSemaphoreValuesCount * sizeof(const uint64_t));
@@ -8136,7 +8136,7 @@ void marshal_VkD3D12FenceSubmitInfoKHR(
     vkStream->write((uint32_t*)&forMarshaling->signalSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_237 = (uint64_t)(uintptr_t)forMarshaling->pSignalSemaphoreValues;
-    vkStream->putBe64(cgen_var_237);
+    vkStream->write(&cgen_var_237, 8);
     if (forMarshaling->pSignalSemaphoreValues)
     {
         vkStream->write((const uint64_t*)forMarshaling->pSignalSemaphoreValues, forMarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t));
@@ -8148,8 +8148,8 @@ void unmarshal_VkD3D12FenceSubmitInfoKHR(
     VkD3D12FenceSubmitInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8159,7 +8159,7 @@ void unmarshal_VkD3D12FenceSubmitInfoKHR(
     vkStream->read((uint32_t*)&forUnmarshaling->waitSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const uint64_t* check_pWaitSemaphoreValues;
-    check_pWaitSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pWaitSemaphoreValues, 8);
     if (forUnmarshaling->pWaitSemaphoreValues)
     {
         if (!(check_pWaitSemaphoreValues))
@@ -8171,7 +8171,7 @@ void unmarshal_VkD3D12FenceSubmitInfoKHR(
     vkStream->read((uint32_t*)&forUnmarshaling->signalSemaphoreValuesCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const uint64_t* check_pSignalSemaphoreValues;
-    check_pSignalSemaphoreValues = (const uint64_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pSignalSemaphoreValues, 8);
     if (forUnmarshaling->pSignalSemaphoreValues)
     {
         if (!(check_pSignalSemaphoreValues))
@@ -8188,7 +8188,7 @@ void marshal_VkSemaphoreGetWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8205,8 +8205,8 @@ void unmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     VkSemaphoreGetWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8227,7 +8227,7 @@ void marshal_VkImportSemaphoreFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8246,8 +8246,8 @@ void unmarshal_VkImportSemaphoreFdInfoKHR(
     VkImportSemaphoreFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8268,7 +8268,7 @@ void marshal_VkSemaphoreGetFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8285,8 +8285,8 @@ void unmarshal_VkSemaphoreGetFdInfoKHR(
     VkSemaphoreGetFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8307,7 +8307,7 @@ void marshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8321,8 +8321,8 @@ void unmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     VkPhysicalDevicePushDescriptorPropertiesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8361,7 +8361,7 @@ void marshal_VkPresentRegionKHR(
     vkStream->write((uint32_t*)&forMarshaling->rectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_246 = (uint64_t)(uintptr_t)forMarshaling->pRectangles;
-    vkStream->putBe64(cgen_var_246);
+    vkStream->write(&cgen_var_246, 8);
     if (forMarshaling->pRectangles)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->rectangleCount; ++i)
@@ -8378,7 +8378,7 @@ void unmarshal_VkPresentRegionKHR(
     vkStream->read((uint32_t*)&forUnmarshaling->rectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkRectLayerKHR* check_pRectangles;
-    check_pRectangles = (const VkRectLayerKHR*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pRectangles, 8);
     if (forUnmarshaling->pRectangles)
     {
         if (!(check_pRectangles))
@@ -8398,7 +8398,7 @@ void marshal_VkPresentRegionsKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8407,7 +8407,7 @@ void marshal_VkPresentRegionsKHR(
     vkStream->write((uint32_t*)&forMarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_248 = (uint64_t)(uintptr_t)forMarshaling->pRegions;
-    vkStream->putBe64(cgen_var_248);
+    vkStream->write(&cgen_var_248, 8);
     if (forMarshaling->pRegions)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->swapchainCount; ++i)
@@ -8422,8 +8422,8 @@ void unmarshal_VkPresentRegionsKHR(
     VkPresentRegionsKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8433,7 +8433,7 @@ void unmarshal_VkPresentRegionsKHR(
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkPresentRegionKHR* check_pRegions;
-    check_pRegions = (const VkPresentRegionKHR*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pRegions, 8);
     if (forUnmarshaling->pRegions)
     {
         if (!(check_pRegions))
@@ -8457,7 +8457,7 @@ void marshal_VkAttachmentDescription2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8479,8 +8479,8 @@ void unmarshal_VkAttachmentDescription2KHR(
     VkAttachmentDescription2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8504,7 +8504,7 @@ void marshal_VkAttachmentReference2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8520,8 +8520,8 @@ void unmarshal_VkAttachmentReference2KHR(
     VkAttachmentReference2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8539,7 +8539,7 @@ void marshal_VkSubpassDescription2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8560,7 +8560,7 @@ void marshal_VkSubpassDescription2KHR(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_250 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
-    vkStream->putBe64(cgen_var_250);
+    vkStream->write(&cgen_var_250, 8);
     if (forMarshaling->pResolveAttachments)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->colorAttachmentCount; ++i)
@@ -8570,7 +8570,7 @@ void marshal_VkSubpassDescription2KHR(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_251 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
-    vkStream->putBe64(cgen_var_251);
+    vkStream->write(&cgen_var_251, 8);
     if (forMarshaling->pDepthStencilAttachment)
     {
         marshal_VkAttachmentReference2KHR(vkStream, (const VkAttachmentReference2KHR*)(forMarshaling->pDepthStencilAttachment));
@@ -8584,8 +8584,8 @@ void unmarshal_VkSubpassDescription2KHR(
     VkSubpassDescription2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8607,7 +8607,7 @@ void unmarshal_VkSubpassDescription2KHR(
     }
     // WARNING PTR CHECK
     const VkAttachmentReference2KHR* check_pResolveAttachments;
-    check_pResolveAttachments = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pResolveAttachments, 8);
     if (forUnmarshaling->pResolveAttachments)
     {
         if (!(check_pResolveAttachments))
@@ -8621,7 +8621,7 @@ void unmarshal_VkSubpassDescription2KHR(
     }
     // WARNING PTR CHECK
     const VkAttachmentReference2KHR* check_pDepthStencilAttachment;
-    check_pDepthStencilAttachment = (const VkAttachmentReference2KHR*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pDepthStencilAttachment, 8);
     if (forUnmarshaling->pDepthStencilAttachment)
     {
         if (!(check_pDepthStencilAttachment))
@@ -8640,7 +8640,7 @@ void marshal_VkSubpassDependency2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8661,8 +8661,8 @@ void unmarshal_VkSubpassDependency2KHR(
     VkSubpassDependency2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8685,7 +8685,7 @@ void marshal_VkRenderPassCreateInfo2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8716,8 +8716,8 @@ void unmarshal_VkRenderPassCreateInfo2KHR(
     VkRenderPassCreateInfo2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8750,7 +8750,7 @@ void marshal_VkSubpassBeginInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8764,8 +8764,8 @@ void unmarshal_VkSubpassBeginInfoKHR(
     VkSubpassBeginInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8781,7 +8781,7 @@ void marshal_VkSubpassEndInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8794,8 +8794,8 @@ void unmarshal_VkSubpassEndInfoKHR(
     VkSubpassEndInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8812,7 +8812,7 @@ void marshal_VkSharedPresentSurfaceCapabilitiesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8826,8 +8826,8 @@ void unmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     VkSharedPresentSurfaceCapabilitiesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8849,7 +8849,7 @@ void marshal_VkImportFenceWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8869,8 +8869,8 @@ void unmarshal_VkImportFenceWin32HandleInfoKHR(
     VkImportFenceWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8892,7 +8892,7 @@ void marshal_VkExportFenceWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8900,7 +8900,7 @@ void marshal_VkExportFenceWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_256 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    vkStream->putBe64(cgen_var_256);
+    vkStream->write(&cgen_var_256, 8);
     if (forMarshaling->pAttributes)
     {
         vkStream->write((const SECURITY_ATTRIBUTES*)forMarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
@@ -8914,8 +8914,8 @@ void unmarshal_VkExportFenceWin32HandleInfoKHR(
     VkExportFenceWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8924,7 +8924,7 @@ void unmarshal_VkExportFenceWin32HandleInfoKHR(
     }
     // WARNING PTR CHECK
     const SECURITY_ATTRIBUTES* check_pAttributes;
-    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pAttributes, 8);
     if (forUnmarshaling->pAttributes)
     {
         if (!(check_pAttributes))
@@ -8943,7 +8943,7 @@ void marshal_VkFenceGetWin32HandleInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -8960,8 +8960,8 @@ void unmarshal_VkFenceGetWin32HandleInfoKHR(
     VkFenceGetWin32HandleInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -8982,7 +8982,7 @@ void marshal_VkImportFenceFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9001,8 +9001,8 @@ void unmarshal_VkImportFenceFdInfoKHR(
     VkImportFenceFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9023,7 +9023,7 @@ void marshal_VkFenceGetFdInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9040,8 +9040,8 @@ void unmarshal_VkFenceGetFdInfoKHR(
     VkFenceGetFdInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9064,7 +9064,7 @@ void marshal_VkPhysicalDeviceSurfaceInfo2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9080,8 +9080,8 @@ void unmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     VkPhysicalDeviceSurfaceInfo2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9099,7 +9099,7 @@ void marshal_VkSurfaceCapabilities2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9113,8 +9113,8 @@ void unmarshal_VkSurfaceCapabilities2KHR(
     VkSurfaceCapabilities2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9130,7 +9130,7 @@ void marshal_VkSurfaceFormat2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9144,8 +9144,8 @@ void unmarshal_VkSurfaceFormat2KHR(
     VkSurfaceFormat2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9165,7 +9165,7 @@ void marshal_VkDisplayProperties2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9179,8 +9179,8 @@ void unmarshal_VkDisplayProperties2KHR(
     VkDisplayProperties2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9196,7 +9196,7 @@ void marshal_VkDisplayPlaneProperties2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9210,8 +9210,8 @@ void unmarshal_VkDisplayPlaneProperties2KHR(
     VkDisplayPlaneProperties2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9227,7 +9227,7 @@ void marshal_VkDisplayModeProperties2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9241,8 +9241,8 @@ void unmarshal_VkDisplayModeProperties2KHR(
     VkDisplayModeProperties2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9258,7 +9258,7 @@ void marshal_VkDisplayPlaneInfo2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9275,8 +9275,8 @@ void unmarshal_VkDisplayPlaneInfo2KHR(
     VkDisplayPlaneInfo2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9295,7 +9295,7 @@ void marshal_VkDisplayPlaneCapabilities2KHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9309,8 +9309,8 @@ void unmarshal_VkDisplayPlaneCapabilities2KHR(
     VkDisplayPlaneCapabilities2KHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9336,7 +9336,7 @@ void marshal_VkImageFormatListCreateInfoKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9351,8 +9351,8 @@ void unmarshal_VkImageFormatListCreateInfoKHR(
     VkImageFormatListCreateInfoKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9379,7 +9379,7 @@ void marshal_VkPhysicalDevice8BitStorageFeaturesKHR(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9395,8 +9395,8 @@ void unmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
     VkPhysicalDevice8BitStorageFeaturesKHR* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9416,7 +9416,7 @@ void marshal_VkNativeBufferANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9424,7 +9424,7 @@ void marshal_VkNativeBufferANDROID(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_268 = (uint64_t)(uintptr_t)forMarshaling->handle;
-    vkStream->putBe64(cgen_var_268);
+    vkStream->write(&cgen_var_268, 8);
     if (forMarshaling->handle)
     {
         vkStream->write((const uint32_t*)forMarshaling->handle, sizeof(const uint32_t));
@@ -9441,8 +9441,8 @@ void unmarshal_VkNativeBufferANDROID(
     VkNativeBufferANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9451,7 +9451,7 @@ void unmarshal_VkNativeBufferANDROID(
     }
     // WARNING PTR CHECK
     const uint32_t* check_handle;
-    check_handle = (const uint32_t*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_handle, 8);
     if (forUnmarshaling->handle)
     {
         if (!(check_handle))
@@ -9475,7 +9475,7 @@ void marshal_VkDebugReportCallbackCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9483,10 +9483,10 @@ void marshal_VkDebugReportCallbackCreateInfoEXT(
     }
     vkStream->write((VkDebugReportFlagsEXT*)&forMarshaling->flags, sizeof(VkDebugReportFlagsEXT));
     uint64_t cgen_var_270 = (uint64_t)forMarshaling->pfnCallback;
-    vkStream->putBe64(cgen_var_270);
+    vkStream->write(&cgen_var_270, 8);
     // WARNING PTR CHECK
     uint64_t cgen_var_271 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    vkStream->putBe64(cgen_var_271);
+    vkStream->write(&cgen_var_271, 8);
     if (forMarshaling->pUserData)
     {
         vkStream->write((void*)forMarshaling->pUserData, sizeof(uint8_t));
@@ -9498,8 +9498,8 @@ void unmarshal_VkDebugReportCallbackCreateInfoEXT(
     VkDebugReportCallbackCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9507,10 +9507,10 @@ void unmarshal_VkDebugReportCallbackCreateInfoEXT(
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkDebugReportFlagsEXT*)&forUnmarshaling->flags, sizeof(VkDebugReportFlagsEXT));
-    forUnmarshaling->pfnCallback = (PFN_vkDebugReportCallbackEXT)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->pfnCallback, 8);
     // WARNING PTR CHECK
     void* check_pUserData;
-    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pUserData, 8);
     if (forUnmarshaling->pUserData)
     {
         if (!(check_pUserData))
@@ -9535,7 +9535,7 @@ void marshal_VkPipelineRasterizationStateRasterizationOrderAMD(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9549,8 +9549,8 @@ void unmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     VkPipelineRasterizationStateRasterizationOrderAMD* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9572,7 +9572,7 @@ void marshal_VkDebugMarkerObjectNameInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9588,8 +9588,8 @@ void unmarshal_VkDebugMarkerObjectNameInfoEXT(
     VkDebugMarkerObjectNameInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9607,7 +9607,7 @@ void marshal_VkDebugMarkerObjectTagInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9617,7 +9617,7 @@ void marshal_VkDebugMarkerObjectTagInfoEXT(
     vkStream->write((uint64_t*)&forMarshaling->object, sizeof(uint64_t));
     vkStream->write((uint64_t*)&forMarshaling->tagName, sizeof(uint64_t));
     uint64_t cgen_var_274 = (uint64_t)forMarshaling->tagSize;
-    vkStream->putBe64(cgen_var_274);
+    vkStream->write(&cgen_var_274, 8);
     vkStream->write((const void*)forMarshaling->pTag, forMarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -9626,8 +9626,8 @@ void unmarshal_VkDebugMarkerObjectTagInfoEXT(
     VkDebugMarkerObjectTagInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9637,7 +9637,7 @@ void unmarshal_VkDebugMarkerObjectTagInfoEXT(
     vkStream->read((VkDebugReportObjectTypeEXT*)&forUnmarshaling->objectType, sizeof(VkDebugReportObjectTypeEXT));
     vkStream->read((uint64_t*)&forUnmarshaling->object, sizeof(uint64_t));
     vkStream->read((uint64_t*)&forUnmarshaling->tagName, sizeof(uint64_t));
-    forUnmarshaling->tagSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->tagSize, 8);
     vkStream->read((void*)forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -9647,7 +9647,7 @@ void marshal_VkDebugMarkerMarkerInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9662,8 +9662,8 @@ void unmarshal_VkDebugMarkerMarkerInfoEXT(
     VkDebugMarkerMarkerInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9684,7 +9684,7 @@ void marshal_VkDedicatedAllocationImageCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9698,8 +9698,8 @@ void unmarshal_VkDedicatedAllocationImageCreateInfoNV(
     VkDedicatedAllocationImageCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9715,7 +9715,7 @@ void marshal_VkDedicatedAllocationBufferCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9729,8 +9729,8 @@ void unmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     VkDedicatedAllocationBufferCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9746,7 +9746,7 @@ void marshal_VkDedicatedAllocationMemoryAllocateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9765,8 +9765,8 @@ void unmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     VkDedicatedAllocationMemoryAllocateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9797,7 +9797,7 @@ void marshal_VkTextureLODGatherFormatPropertiesAMD(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9811,8 +9811,8 @@ void unmarshal_VkTextureLODGatherFormatPropertiesAMD(
     VkTextureLODGatherFormatPropertiesAMD* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9832,9 +9832,9 @@ void marshal_VkShaderResourceUsageAMD(
     vkStream->write((uint32_t*)&forMarshaling->numUsedSgprs, sizeof(uint32_t));
     vkStream->write((uint32_t*)&forMarshaling->ldsSizePerLocalWorkGroup, sizeof(uint32_t));
     uint64_t cgen_var_280 = (uint64_t)forMarshaling->ldsUsageSizeInBytes;
-    vkStream->putBe64(cgen_var_280);
+    vkStream->write(&cgen_var_280, 8);
     uint64_t cgen_var_281 = (uint64_t)forMarshaling->scratchMemUsageInBytes;
-    vkStream->putBe64(cgen_var_281);
+    vkStream->write(&cgen_var_281, 8);
 }
 
 void unmarshal_VkShaderResourceUsageAMD(
@@ -9844,8 +9844,8 @@ void unmarshal_VkShaderResourceUsageAMD(
     vkStream->read((uint32_t*)&forUnmarshaling->numUsedVgprs, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->numUsedSgprs, sizeof(uint32_t));
     vkStream->read((uint32_t*)&forUnmarshaling->ldsSizePerLocalWorkGroup, sizeof(uint32_t));
-    forUnmarshaling->ldsUsageSizeInBytes = (size_t)vkStream->getBe64();
-    forUnmarshaling->scratchMemUsageInBytes = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->ldsUsageSizeInBytes, 8);
+    vkStream->read(&forUnmarshaling->scratchMemUsageInBytes, 8);
 }
 
 void marshal_VkShaderStatisticsInfoAMD(
@@ -9908,7 +9908,7 @@ void marshal_VkExternalMemoryImageCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9922,8 +9922,8 @@ void unmarshal_VkExternalMemoryImageCreateInfoNV(
     VkExternalMemoryImageCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9939,7 +9939,7 @@ void marshal_VkExportMemoryAllocateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9953,8 +9953,8 @@ void unmarshal_VkExportMemoryAllocateInfoNV(
     VkExportMemoryAllocateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -9972,7 +9972,7 @@ void marshal_VkImportMemoryWin32HandleInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -9987,8 +9987,8 @@ void unmarshal_VkImportMemoryWin32HandleInfoNV(
     VkImportMemoryWin32HandleInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10005,7 +10005,7 @@ void marshal_VkExportMemoryWin32HandleInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10013,7 +10013,7 @@ void marshal_VkExportMemoryWin32HandleInfoNV(
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_284 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    vkStream->putBe64(cgen_var_284);
+    vkStream->write(&cgen_var_284, 8);
     if (forMarshaling->pAttributes)
     {
         vkStream->write((const SECURITY_ATTRIBUTES*)forMarshaling->pAttributes, sizeof(const SECURITY_ATTRIBUTES));
@@ -10026,8 +10026,8 @@ void unmarshal_VkExportMemoryWin32HandleInfoNV(
     VkExportMemoryWin32HandleInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10036,7 +10036,7 @@ void unmarshal_VkExportMemoryWin32HandleInfoNV(
     }
     // WARNING PTR CHECK
     const SECURITY_ATTRIBUTES* check_pAttributes;
-    check_pAttributes = (const SECURITY_ATTRIBUTES*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pAttributes, 8);
     if (forUnmarshaling->pAttributes)
     {
         if (!(check_pAttributes))
@@ -10056,7 +10056,7 @@ void marshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10088,8 +10088,8 @@ void unmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     VkWin32KeyedMutexAcquireReleaseInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10125,7 +10125,7 @@ void marshal_VkValidationFlagsEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10140,8 +10140,8 @@ void unmarshal_VkValidationFlagsEXT(
     VkValidationFlagsEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10160,7 +10160,7 @@ void marshal_VkViSurfaceCreateInfoNN(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10169,7 +10169,7 @@ void marshal_VkViSurfaceCreateInfoNN(
     vkStream->write((VkViSurfaceCreateFlagsNN*)&forMarshaling->flags, sizeof(VkViSurfaceCreateFlagsNN));
     // WARNING PTR CHECK
     uint64_t cgen_var_290 = (uint64_t)(uintptr_t)forMarshaling->window;
-    vkStream->putBe64(cgen_var_290);
+    vkStream->write(&cgen_var_290, 8);
     if (forMarshaling->window)
     {
         vkStream->write((void*)forMarshaling->window, sizeof(uint8_t));
@@ -10181,8 +10181,8 @@ void unmarshal_VkViSurfaceCreateInfoNN(
     VkViSurfaceCreateInfoNN* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10192,7 +10192,7 @@ void unmarshal_VkViSurfaceCreateInfoNN(
     vkStream->read((VkViSurfaceCreateFlagsNN*)&forUnmarshaling->flags, sizeof(VkViSurfaceCreateFlagsNN));
     // WARNING PTR CHECK
     void* check_window;
-    check_window = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_window, 8);
     if (forUnmarshaling->window)
     {
         if (!(check_window))
@@ -10215,7 +10215,7 @@ void marshal_VkConditionalRenderingBeginInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10233,8 +10233,8 @@ void unmarshal_VkConditionalRenderingBeginInfoEXT(
     VkConditionalRenderingBeginInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10254,7 +10254,7 @@ void marshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10269,8 +10269,8 @@ void unmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     VkPhysicalDeviceConditionalRenderingFeaturesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10287,7 +10287,7 @@ void marshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10301,8 +10301,8 @@ void unmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     VkCommandBufferInheritanceConditionalRenderingInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10320,7 +10320,7 @@ void marshal_VkDeviceGeneratedCommandsFeaturesNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10334,8 +10334,8 @@ void unmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
     VkDeviceGeneratedCommandsFeaturesNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10351,7 +10351,7 @@ void marshal_VkDeviceGeneratedCommandsLimitsNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10369,8 +10369,8 @@ void unmarshal_VkDeviceGeneratedCommandsLimitsNVX(
     VkDeviceGeneratedCommandsLimitsNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10432,7 +10432,7 @@ void marshal_VkIndirectCommandsLayoutCreateInfoNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10452,8 +10452,8 @@ void unmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
     VkIndirectCommandsLayoutCreateInfoNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10475,7 +10475,7 @@ void marshal_VkCmdProcessCommandsInfoNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10511,8 +10511,8 @@ void unmarshal_VkCmdProcessCommandsInfoNVX(
     VkCmdProcessCommandsInfoNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10550,7 +10550,7 @@ void marshal_VkCmdReserveSpaceForCommandsInfoNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10570,8 +10570,8 @@ void unmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
     VkCmdReserveSpaceForCommandsInfoNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10593,7 +10593,7 @@ void marshal_VkObjectTableCreateInfoNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10615,8 +10615,8 @@ void unmarshal_VkObjectTableCreateInfoNVX(
     VkObjectTableCreateInfoNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10794,7 +10794,7 @@ void marshal_VkPipelineViewportWScalingStateCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10804,7 +10804,7 @@ void marshal_VkPipelineViewportWScalingStateCreateInfoNV(
     vkStream->write((uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_322 = (uint64_t)(uintptr_t)forMarshaling->pViewportWScalings;
-    vkStream->putBe64(cgen_var_322);
+    vkStream->write(&cgen_var_322, 8);
     if (forMarshaling->pViewportWScalings)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->viewportCount; ++i)
@@ -10819,8 +10819,8 @@ void unmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     VkPipelineViewportWScalingStateCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10831,7 +10831,7 @@ void unmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkViewportWScalingNV* check_pViewportWScalings;
-    check_pViewportWScalings = (const VkViewportWScalingNV*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pViewportWScalings, 8);
     if (forUnmarshaling->pViewportWScalings)
     {
         if (!(check_pViewportWScalings))
@@ -10857,7 +10857,7 @@ void marshal_VkSurfaceCapabilities2EXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10881,8 +10881,8 @@ void unmarshal_VkSurfaceCapabilities2EXT(
     VkSurfaceCapabilities2EXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10910,7 +10910,7 @@ void marshal_VkDisplayPowerInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10924,8 +10924,8 @@ void unmarshal_VkDisplayPowerInfoEXT(
     VkDisplayPowerInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10941,7 +10941,7 @@ void marshal_VkDeviceEventInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10955,8 +10955,8 @@ void unmarshal_VkDeviceEventInfoEXT(
     VkDeviceEventInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -10972,7 +10972,7 @@ void marshal_VkDisplayEventInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -10986,8 +10986,8 @@ void unmarshal_VkDisplayEventInfoEXT(
     VkDisplayEventInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11003,7 +11003,7 @@ void marshal_VkSwapchainCounterCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11017,8 +11017,8 @@ void unmarshal_VkSwapchainCounterCreateInfoEXT(
     VkSwapchainCounterCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11088,7 +11088,7 @@ void marshal_VkPresentTimesInfoGOOGLE(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11097,7 +11097,7 @@ void marshal_VkPresentTimesInfoGOOGLE(
     vkStream->write((uint32_t*)&forMarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_324 = (uint64_t)(uintptr_t)forMarshaling->pTimes;
-    vkStream->putBe64(cgen_var_324);
+    vkStream->write(&cgen_var_324, 8);
     if (forMarshaling->pTimes)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->swapchainCount; ++i)
@@ -11112,8 +11112,8 @@ void unmarshal_VkPresentTimesInfoGOOGLE(
     VkPresentTimesInfoGOOGLE* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11123,7 +11123,7 @@ void unmarshal_VkPresentTimesInfoGOOGLE(
     vkStream->read((uint32_t*)&forUnmarshaling->swapchainCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkPresentTimeGOOGLE* check_pTimes;
-    check_pTimes = (const VkPresentTimeGOOGLE*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pTimes, 8);
     if (forUnmarshaling->pTimes)
     {
         if (!(check_pTimes))
@@ -11151,7 +11151,7 @@ void marshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11165,8 +11165,8 @@ void unmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11204,7 +11204,7 @@ void marshal_VkPipelineViewportSwizzleStateCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11214,7 +11214,7 @@ void marshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     vkStream->write((uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_326 = (uint64_t)(uintptr_t)forMarshaling->pViewportSwizzles;
-    vkStream->putBe64(cgen_var_326);
+    vkStream->write(&cgen_var_326, 8);
     if (forMarshaling->pViewportSwizzles)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->viewportCount; ++i)
@@ -11229,8 +11229,8 @@ void unmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     VkPipelineViewportSwizzleStateCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11241,7 +11241,7 @@ void unmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     vkStream->read((uint32_t*)&forUnmarshaling->viewportCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkViewportSwizzleNV* check_pViewportSwizzles;
-    check_pViewportSwizzles = (const VkViewportSwizzleNV*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pViewportSwizzles, 8);
     if (forUnmarshaling->pViewportSwizzles)
     {
         if (!(check_pViewportSwizzles))
@@ -11263,7 +11263,7 @@ void marshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11277,8 +11277,8 @@ void unmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     VkPhysicalDeviceDiscardRectanglePropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11294,7 +11294,7 @@ void marshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11305,7 +11305,7 @@ void marshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     vkStream->write((uint32_t*)&forMarshaling->discardRectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_328 = (uint64_t)(uintptr_t)forMarshaling->pDiscardRectangles;
-    vkStream->putBe64(cgen_var_328);
+    vkStream->write(&cgen_var_328, 8);
     if (forMarshaling->pDiscardRectangles)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->discardRectangleCount; ++i)
@@ -11320,8 +11320,8 @@ void unmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     VkPipelineDiscardRectangleStateCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11333,7 +11333,7 @@ void unmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     vkStream->read((uint32_t*)&forUnmarshaling->discardRectangleCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const VkRect2D* check_pDiscardRectangles;
-    check_pDiscardRectangles = (const VkRect2D*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pDiscardRectangles, 8);
     if (forUnmarshaling->pDiscardRectangles)
     {
         if (!(check_pDiscardRectangles))
@@ -11355,7 +11355,7 @@ void marshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11377,8 +11377,8 @@ void unmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     VkPhysicalDeviceConservativeRasterizationPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11402,7 +11402,7 @@ void marshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11418,8 +11418,8 @@ void unmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     VkPipelineRasterizationConservativeStateCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11457,7 +11457,7 @@ void marshal_VkHdrMetadataEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11478,8 +11478,8 @@ void unmarshal_VkHdrMetadataEXT(
     VkHdrMetadataEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11504,7 +11504,7 @@ void marshal_VkIOSSurfaceCreateInfoMVK(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11513,7 +11513,7 @@ void marshal_VkIOSSurfaceCreateInfoMVK(
     vkStream->write((VkIOSSurfaceCreateFlagsMVK*)&forMarshaling->flags, sizeof(VkIOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
     uint64_t cgen_var_330 = (uint64_t)(uintptr_t)forMarshaling->pView;
-    vkStream->putBe64(cgen_var_330);
+    vkStream->write(&cgen_var_330, 8);
     if (forMarshaling->pView)
     {
         vkStream->write((const void*)forMarshaling->pView, sizeof(const uint8_t));
@@ -11525,8 +11525,8 @@ void unmarshal_VkIOSSurfaceCreateInfoMVK(
     VkIOSSurfaceCreateInfoMVK* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11536,7 +11536,7 @@ void unmarshal_VkIOSSurfaceCreateInfoMVK(
     vkStream->read((VkIOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, sizeof(VkIOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
     const void* check_pView;
-    check_pView = (const void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pView, 8);
     if (forUnmarshaling->pView)
     {
         if (!(check_pView))
@@ -11555,7 +11555,7 @@ void marshal_VkMacOSSurfaceCreateInfoMVK(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11564,7 +11564,7 @@ void marshal_VkMacOSSurfaceCreateInfoMVK(
     vkStream->write((VkMacOSSurfaceCreateFlagsMVK*)&forMarshaling->flags, sizeof(VkMacOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
     uint64_t cgen_var_332 = (uint64_t)(uintptr_t)forMarshaling->pView;
-    vkStream->putBe64(cgen_var_332);
+    vkStream->write(&cgen_var_332, 8);
     if (forMarshaling->pView)
     {
         vkStream->write((const void*)forMarshaling->pView, sizeof(const uint8_t));
@@ -11576,8 +11576,8 @@ void unmarshal_VkMacOSSurfaceCreateInfoMVK(
     VkMacOSSurfaceCreateInfoMVK* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11587,7 +11587,7 @@ void unmarshal_VkMacOSSurfaceCreateInfoMVK(
     vkStream->read((VkMacOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, sizeof(VkMacOSSurfaceCreateFlagsMVK));
     // WARNING PTR CHECK
     const void* check_pView;
-    check_pView = (const void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pView, 8);
     if (forUnmarshaling->pView)
     {
         if (!(check_pView))
@@ -11610,7 +11610,7 @@ void marshal_VkDebugUtilsObjectNameInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11622,7 +11622,7 @@ void marshal_VkDebugUtilsObjectNameInfoEXT(
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_334 = (uint64_t)(uintptr_t)forMarshaling->pObjectName;
-        vkStream->putBe64(cgen_var_334);
+        vkStream->write(&cgen_var_334, 8);
         if (forMarshaling->pObjectName)
         {
             vkStream->putString(forMarshaling->pObjectName);
@@ -11639,8 +11639,8 @@ void unmarshal_VkDebugUtilsObjectNameInfoEXT(
     VkDebugUtilsObjectNameInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11653,7 +11653,7 @@ void unmarshal_VkDebugUtilsObjectNameInfoEXT(
     {
         // WARNING PTR CHECK
         const char* check_pObjectName;
-        check_pObjectName = (const char*)(uintptr_t)vkStream->getBe64();
+        vkStream->read(&check_pObjectName, 8);
         if (forUnmarshaling->pObjectName)
         {
             if (!(check_pObjectName))
@@ -11675,7 +11675,7 @@ void marshal_VkDebugUtilsObjectTagInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11685,7 +11685,7 @@ void marshal_VkDebugUtilsObjectTagInfoEXT(
     vkStream->write((uint64_t*)&forMarshaling->objectHandle, sizeof(uint64_t));
     vkStream->write((uint64_t*)&forMarshaling->tagName, sizeof(uint64_t));
     uint64_t cgen_var_336 = (uint64_t)forMarshaling->tagSize;
-    vkStream->putBe64(cgen_var_336);
+    vkStream->write(&cgen_var_336, 8);
     vkStream->write((const void*)forMarshaling->pTag, forMarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -11694,8 +11694,8 @@ void unmarshal_VkDebugUtilsObjectTagInfoEXT(
     VkDebugUtilsObjectTagInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11705,7 +11705,7 @@ void unmarshal_VkDebugUtilsObjectTagInfoEXT(
     vkStream->read((VkObjectType*)&forUnmarshaling->objectType, sizeof(VkObjectType));
     vkStream->read((uint64_t*)&forUnmarshaling->objectHandle, sizeof(uint64_t));
     vkStream->read((uint64_t*)&forUnmarshaling->tagName, sizeof(uint64_t));
-    forUnmarshaling->tagSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->tagSize, 8);
     vkStream->read((void*)forUnmarshaling->pTag, forUnmarshaling->tagSize * sizeof(const uint8_t));
 }
 
@@ -11715,7 +11715,7 @@ void marshal_VkDebugUtilsLabelEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11730,8 +11730,8 @@ void unmarshal_VkDebugUtilsLabelEXT(
     VkDebugUtilsLabelEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11748,7 +11748,7 @@ void marshal_VkDebugUtilsMessengerCallbackDataEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11759,7 +11759,7 @@ void marshal_VkDebugUtilsMessengerCallbackDataEXT(
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_338 = (uint64_t)(uintptr_t)forMarshaling->pMessageIdName;
-        vkStream->putBe64(cgen_var_338);
+        vkStream->write(&cgen_var_338, 8);
         if (forMarshaling->pMessageIdName)
         {
             vkStream->putString(forMarshaling->pMessageIdName);
@@ -11774,7 +11774,7 @@ void marshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->write((uint32_t*)&forMarshaling->queueLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_339 = (uint64_t)(uintptr_t)forMarshaling->pQueueLabels;
-    vkStream->putBe64(cgen_var_339);
+    vkStream->write(&cgen_var_339, 8);
     if (forMarshaling->pQueueLabels)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->queueLabelCount; ++i)
@@ -11785,7 +11785,7 @@ void marshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->write((uint32_t*)&forMarshaling->cmdBufLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_340 = (uint64_t)(uintptr_t)forMarshaling->pCmdBufLabels;
-    vkStream->putBe64(cgen_var_340);
+    vkStream->write(&cgen_var_340, 8);
     if (forMarshaling->pCmdBufLabels)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->cmdBufLabelCount; ++i)
@@ -11796,7 +11796,7 @@ void marshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->write((uint32_t*)&forMarshaling->objectCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_341 = (uint64_t)(uintptr_t)forMarshaling->pObjects;
-    vkStream->putBe64(cgen_var_341);
+    vkStream->write(&cgen_var_341, 8);
     if (forMarshaling->pObjects)
     {
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->objectCount; ++i)
@@ -11811,8 +11811,8 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     VkDebugUtilsMessengerCallbackDataEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11824,7 +11824,7 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     {
         // WARNING PTR CHECK
         const char* check_pMessageIdName;
-        check_pMessageIdName = (const char*)(uintptr_t)vkStream->getBe64();
+        vkStream->read(&check_pMessageIdName, 8);
         if (forUnmarshaling->pMessageIdName)
         {
             if (!(check_pMessageIdName))
@@ -11843,7 +11843,7 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->read((uint32_t*)&forUnmarshaling->queueLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     VkDebugUtilsLabelEXT* check_pQueueLabels;
-    check_pQueueLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pQueueLabels, 8);
     if (forUnmarshaling->pQueueLabels)
     {
         if (!(check_pQueueLabels))
@@ -11858,7 +11858,7 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->read((uint32_t*)&forUnmarshaling->cmdBufLabelCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     VkDebugUtilsLabelEXT* check_pCmdBufLabels;
-    check_pCmdBufLabels = (VkDebugUtilsLabelEXT*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pCmdBufLabels, 8);
     if (forUnmarshaling->pCmdBufLabels)
     {
         if (!(check_pCmdBufLabels))
@@ -11873,7 +11873,7 @@ void unmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     vkStream->read((uint32_t*)&forUnmarshaling->objectCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     VkDebugUtilsObjectNameInfoEXT* check_pObjects;
-    check_pObjects = (VkDebugUtilsObjectNameInfoEXT*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pObjects, 8);
     if (forUnmarshaling->pObjects)
     {
         if (!(check_pObjects))
@@ -11893,7 +11893,7 @@ void marshal_VkDebugUtilsMessengerCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11903,10 +11903,10 @@ void marshal_VkDebugUtilsMessengerCreateInfoEXT(
     vkStream->write((VkDebugUtilsMessageSeverityFlagsEXT*)&forMarshaling->messageSeverity, sizeof(VkDebugUtilsMessageSeverityFlagsEXT));
     vkStream->write((VkDebugUtilsMessageTypeFlagsEXT*)&forMarshaling->messageType, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
     uint64_t cgen_var_346 = (uint64_t)forMarshaling->pfnUserCallback;
-    vkStream->putBe64(cgen_var_346);
+    vkStream->write(&cgen_var_346, 8);
     // WARNING PTR CHECK
     uint64_t cgen_var_347 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    vkStream->putBe64(cgen_var_347);
+    vkStream->write(&cgen_var_347, 8);
     if (forMarshaling->pUserData)
     {
         vkStream->write((void*)forMarshaling->pUserData, sizeof(uint8_t));
@@ -11918,8 +11918,8 @@ void unmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     VkDebugUtilsMessengerCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11929,10 +11929,10 @@ void unmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     vkStream->read((VkDebugUtilsMessengerCreateFlagsEXT*)&forUnmarshaling->flags, sizeof(VkDebugUtilsMessengerCreateFlagsEXT));
     vkStream->read((VkDebugUtilsMessageSeverityFlagsEXT*)&forUnmarshaling->messageSeverity, sizeof(VkDebugUtilsMessageSeverityFlagsEXT));
     vkStream->read((VkDebugUtilsMessageTypeFlagsEXT*)&forUnmarshaling->messageType, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
-    forUnmarshaling->pfnUserCallback = (PFN_vkDebugUtilsMessengerCallbackEXT)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->pfnUserCallback, 8);
     // WARNING PTR CHECK
     void* check_pUserData;
-    check_pUserData = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pUserData, 8);
     if (forUnmarshaling->pUserData)
     {
         if (!(check_pUserData))
@@ -11951,7 +11951,7 @@ void marshal_VkAndroidHardwareBufferUsageANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11965,8 +11965,8 @@ void unmarshal_VkAndroidHardwareBufferUsageANDROID(
     VkAndroidHardwareBufferUsageANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -11982,7 +11982,7 @@ void marshal_VkAndroidHardwareBufferPropertiesANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -11997,8 +11997,8 @@ void unmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     VkAndroidHardwareBufferPropertiesANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12015,7 +12015,7 @@ void marshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12036,8 +12036,8 @@ void unmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     VkAndroidHardwareBufferFormatPropertiesANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12060,7 +12060,7 @@ void marshal_VkImportAndroidHardwareBufferInfoANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12074,8 +12074,8 @@ void unmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     VkImportAndroidHardwareBufferInfoANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12091,7 +12091,7 @@ void marshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12107,8 +12107,8 @@ void unmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     VkMemoryGetAndroidHardwareBufferInfoANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12126,7 +12126,7 @@ void marshal_VkExternalFormatANDROID(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12140,8 +12140,8 @@ void unmarshal_VkExternalFormatANDROID(
     VkExternalFormatANDROID* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12159,7 +12159,7 @@ void marshal_VkSamplerReductionModeCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12173,8 +12173,8 @@ void unmarshal_VkSamplerReductionModeCreateInfoEXT(
     VkSamplerReductionModeCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12190,7 +12190,7 @@ void marshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12205,8 +12205,8 @@ void unmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
     VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12249,7 +12249,7 @@ void marshal_VkSampleLocationsInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12269,8 +12269,8 @@ void unmarshal_VkSampleLocationsInfoEXT(
     VkSampleLocationsInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12324,7 +12324,7 @@ void marshal_VkRenderPassSampleLocationsBeginInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12347,8 +12347,8 @@ void unmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     VkRenderPassSampleLocationsBeginInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12373,7 +12373,7 @@ void marshal_VkPipelineSampleLocationsStateCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12388,8 +12388,8 @@ void unmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     VkPipelineSampleLocationsStateCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12406,7 +12406,7 @@ void marshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12424,8 +12424,8 @@ void unmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     VkPhysicalDeviceSampleLocationsPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12445,7 +12445,7 @@ void marshal_VkMultisamplePropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12459,8 +12459,8 @@ void unmarshal_VkMultisamplePropertiesEXT(
     VkMultisamplePropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12478,7 +12478,7 @@ void marshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12492,8 +12492,8 @@ void unmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12509,7 +12509,7 @@ void marshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12528,8 +12528,8 @@ void unmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12550,7 +12550,7 @@ void marshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12566,8 +12566,8 @@ void unmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     VkPipelineColorBlendAdvancedStateCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12587,7 +12587,7 @@ void marshal_VkPipelineCoverageToColorStateCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12603,8 +12603,8 @@ void unmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     VkPipelineCoverageToColorStateCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12624,7 +12624,7 @@ void marshal_VkPipelineCoverageModulationStateCreateInfoNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12636,7 +12636,7 @@ void marshal_VkPipelineCoverageModulationStateCreateInfoNV(
     vkStream->write((uint32_t*)&forMarshaling->coverageModulationTableCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     uint64_t cgen_var_352 = (uint64_t)(uintptr_t)forMarshaling->pCoverageModulationTable;
-    vkStream->putBe64(cgen_var_352);
+    vkStream->write(&cgen_var_352, 8);
     if (forMarshaling->pCoverageModulationTable)
     {
         vkStream->write((const float*)forMarshaling->pCoverageModulationTable, forMarshaling->coverageModulationTableCount * sizeof(const float));
@@ -12648,8 +12648,8 @@ void unmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     VkPipelineCoverageModulationStateCreateInfoNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12662,7 +12662,7 @@ void unmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     vkStream->read((uint32_t*)&forUnmarshaling->coverageModulationTableCount, sizeof(uint32_t));
     // WARNING PTR CHECK
     const float* check_pCoverageModulationTable;
-    check_pCoverageModulationTable = (const float*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pCoverageModulationTable, 8);
     if (forUnmarshaling->pCoverageModulationTable)
     {
         if (!(check_pCoverageModulationTable))
@@ -12685,7 +12685,7 @@ void marshal_VkValidationCacheCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12693,7 +12693,7 @@ void marshal_VkValidationCacheCreateInfoEXT(
     }
     vkStream->write((VkValidationCacheCreateFlagsEXT*)&forMarshaling->flags, sizeof(VkValidationCacheCreateFlagsEXT));
     uint64_t cgen_var_354 = (uint64_t)forMarshaling->initialDataSize;
-    vkStream->putBe64(cgen_var_354);
+    vkStream->write(&cgen_var_354, 8);
     vkStream->write((const void*)forMarshaling->pInitialData, forMarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -12702,8 +12702,8 @@ void unmarshal_VkValidationCacheCreateInfoEXT(
     VkValidationCacheCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12711,7 +12711,7 @@ void unmarshal_VkValidationCacheCreateInfoEXT(
         unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
     }
     vkStream->read((VkValidationCacheCreateFlagsEXT*)&forUnmarshaling->flags, sizeof(VkValidationCacheCreateFlagsEXT));
-    forUnmarshaling->initialDataSize = (size_t)vkStream->getBe64();
+    vkStream->read(&forUnmarshaling->initialDataSize, 8);
     vkStream->read((void*)forUnmarshaling->pInitialData, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
 }
 
@@ -12721,7 +12721,7 @@ void marshal_VkShaderModuleValidationCacheCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12737,8 +12737,8 @@ void unmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     VkShaderModuleValidationCacheCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12758,7 +12758,7 @@ void marshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12773,8 +12773,8 @@ void unmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
     VkDescriptorSetLayoutBindingFlagsCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12791,7 +12791,7 @@ void marshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12824,8 +12824,8 @@ void unmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
     VkPhysicalDeviceDescriptorIndexingFeaturesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12860,7 +12860,7 @@ void marshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12896,8 +12896,8 @@ void unmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
     VkPhysicalDeviceDescriptorIndexingPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12935,7 +12935,7 @@ void marshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12950,8 +12950,8 @@ void unmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
     VkDescriptorSetVariableDescriptorCountAllocateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -12968,7 +12968,7 @@ void marshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -12982,8 +12982,8 @@ void unmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
     VkDescriptorSetVariableDescriptorCountLayoutSupportEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13003,7 +13003,7 @@ void marshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13017,8 +13017,8 @@ void unmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     VkDeviceQueueGlobalPriorityCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13036,7 +13036,7 @@ void marshal_VkImportMemoryHostPointerInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13045,7 +13045,7 @@ void marshal_VkImportMemoryHostPointerInfoEXT(
     vkStream->write((VkExternalMemoryHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
     // WARNING PTR CHECK
     uint64_t cgen_var_358 = (uint64_t)(uintptr_t)forMarshaling->pHostPointer;
-    vkStream->putBe64(cgen_var_358);
+    vkStream->write(&cgen_var_358, 8);
     if (forMarshaling->pHostPointer)
     {
         vkStream->write((void*)forMarshaling->pHostPointer, sizeof(uint8_t));
@@ -13057,8 +13057,8 @@ void unmarshal_VkImportMemoryHostPointerInfoEXT(
     VkImportMemoryHostPointerInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13068,7 +13068,7 @@ void unmarshal_VkImportMemoryHostPointerInfoEXT(
     vkStream->read((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
     // WARNING PTR CHECK
     void* check_pHostPointer;
-    check_pHostPointer = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pHostPointer, 8);
     if (forUnmarshaling->pHostPointer)
     {
         if (!(check_pHostPointer))
@@ -13085,7 +13085,7 @@ void marshal_VkMemoryHostPointerPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13099,8 +13099,8 @@ void unmarshal_VkMemoryHostPointerPropertiesEXT(
     VkMemoryHostPointerPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13116,7 +13116,7 @@ void marshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13130,8 +13130,8 @@ void unmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     VkPhysicalDeviceExternalMemoryHostPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13151,7 +13151,7 @@ void marshal_VkPhysicalDeviceShaderCorePropertiesAMD(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13178,8 +13178,8 @@ void unmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     VkPhysicalDeviceShaderCorePropertiesAMD* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13210,7 +13210,7 @@ void marshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13224,8 +13224,8 @@ void unmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13257,7 +13257,7 @@ void marshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((const void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13275,8 +13275,8 @@ void unmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     VkPipelineVertexInputDivisorStateCreateInfoEXT* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13300,7 +13300,7 @@ void marshal_VkQueueFamilyCheckpointPropertiesNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13314,8 +13314,8 @@ void unmarshal_VkQueueFamilyCheckpointPropertiesNV(
     VkQueueFamilyCheckpointPropertiesNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13331,7 +13331,7 @@ void marshal_VkCheckpointDataNV(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13340,7 +13340,7 @@ void marshal_VkCheckpointDataNV(
     vkStream->write((VkPipelineStageFlagBits*)&forMarshaling->stage, sizeof(VkPipelineStageFlagBits));
     // WARNING PTR CHECK
     uint64_t cgen_var_360 = (uint64_t)(uintptr_t)forMarshaling->pCheckpointMarker;
-    vkStream->putBe64(cgen_var_360);
+    vkStream->write(&cgen_var_360, 8);
     if (forMarshaling->pCheckpointMarker)
     {
         vkStream->write((void*)forMarshaling->pCheckpointMarker, sizeof(uint8_t));
@@ -13352,8 +13352,8 @@ void unmarshal_VkCheckpointDataNV(
     VkCheckpointDataNV* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13363,7 +13363,7 @@ void unmarshal_VkCheckpointDataNV(
     vkStream->read((VkPipelineStageFlagBits*)&forUnmarshaling->stage, sizeof(VkPipelineStageFlagBits));
     // WARNING PTR CHECK
     void* check_pCheckpointMarker;
-    check_pCheckpointMarker = (void*)(uintptr_t)vkStream->getBe64();
+    vkStream->read(&check_pCheckpointMarker, 8);
     if (forUnmarshaling->pCheckpointMarker)
     {
         if (!(check_pCheckpointMarker))
@@ -13384,7 +13384,7 @@ void marshal_VkImportColorBufferGOOGLE(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13398,8 +13398,8 @@ void unmarshal_VkImportColorBufferGOOGLE(
     VkImportColorBufferGOOGLE* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
@@ -13415,7 +13415,7 @@ void marshal_VkImportPhysicalAddressGOOGLE(
 {
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
-    vkStream->putBe32(pNext_size);
+    vkStream->write((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         vkStream->write((void*)forMarshaling->pNext, sizeof(VkStructureType));
@@ -13433,8 +13433,8 @@ void unmarshal_VkImportPhysicalAddressGOOGLE(
     VkImportPhysicalAddressGOOGLE* forUnmarshaling)
 {
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
-    size_t pNext_size;
-    pNext_size = vkStream->getBe32();
+    size_t pNext_size = 0;
+    vkStream->read((uint32_t*)&pNext_size, 4);
     if (pNext_size)
     {
         uint64_t pNext_placeholder;
