@@ -56,6 +56,8 @@ public:
 
     uint32_t getFeatureBits() const;
 
+    void setExpectedReadback(size_t bytes);
+
 private:
     class Impl;
     std::unique_ptr<Impl> mImpl;

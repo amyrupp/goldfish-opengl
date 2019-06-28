@@ -28,9 +28,13 @@ namespace goldfish_vk {
 
 class VulkanStreamGuest::Impl : public android::base::Stream {
 public:
+
+    static const size_t kDefaultReadbackElements = 256;
+
     Impl(IOStream* stream) : mStream(stream) {
         unsetHandleMapping();
         mFeatureBits = ResourceTracker::get()->getStreamFeatures();
+        mReadDestinations.reserve(kDefaultReadbackElements);
     }
 
     ~Impl() { }
@@ -54,9 +58,33 @@ public:
 
     ssize_t read(void *buffer, size_t size) override {
         commitWrite();
-        if (!mStream->readFully(buffer, size)) {
+        if (!mExpectedReadbackSize && !mStream->readFully(buffer, size)) {
             ALOGE("FATAL: Could not read back %zu bytes", size);
             abort();
+        }
+
+        if (mExpectedReadbackSize) {
+
+            mReadDestinations.push_back({ buffer, size, mExpectedReadbackPos });
+
+            mExpectedReadbackPos += size;
+
+            if (mExpectedReadbackPos == mExpectedReadbackSize) {
+                if (!mStream->readFully(mReadBuffer.data(), mExpectedReadbackSize)) {
+                    ALOGE("FATAL: Could not read back %zu bytes (buffered readback)", mExpectedReadbackSize);
+                    abort();
+                }
+
+                for (size_t i = 0; i < mReadDestinations.size(); ++i) {
+                    memcpy(
+                        mReadDestinations[i].ptr,
+                        mReadBuffer.data() + mReadDestinations[i].offset,
+                        mReadDestinations[i].size);
+                }
+
+                mExpectedReadbackSize = 0;
+                mReadDestinations.clear();
+            }
         }
         return size;
     }
@@ -83,6 +111,17 @@ public:
 
     uint32_t getFeatureBits() const {
         return mFeatureBits;
+    }
+
+    void setExpectedReadback(size_t bytes) {
+        mExpectedReadbackSize = bytes;
+        mExpectedReadbackPos = 0;
+
+        if (mReadBuffer.size() < mExpectedReadbackSize) {
+            mReadBuffer.resize(mExpectedReadbackSize * 2);
+        }
+
+        mReadDestinations.clear();
     }
 
 private:
@@ -116,6 +155,18 @@ private:
     DefaultHandleMapping mDefaultHandleMapping;
     VulkanHandleMapping* mCurrentHandleMapping;
     uint32_t mFeatureBits = 0;
+
+    size_t mExpectedReadbackSize = 0;
+    size_t mExpectedReadbackPos = 0;
+    std::vector<uint8_t> mReadBuffer;
+
+    struct ReadDestination {
+        void* ptr;
+        size_t size;
+        size_t offset;
+    };
+
+    std::vector<ReadDestination> mReadDestinations;
 };
 
 VulkanStreamGuest::VulkanStreamGuest(IOStream *stream) :
@@ -189,6 +240,10 @@ void VulkanStreamGuest::flush() {
 
 uint32_t VulkanStreamGuest::getFeatureBits() const {
     return mImpl->getFeatureBits();
+}
+
+void VulkanStreamGuest::setExpectedReadback(size_t bytes) {
+    mImpl->setExpectedReadback(bytes);
 }
 
 VulkanCountingStream::VulkanCountingStream() : VulkanStreamGuest(nullptr) { }
