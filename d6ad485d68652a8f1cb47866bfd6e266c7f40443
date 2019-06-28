@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5de0f39_1c2b1938",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-06-28T17:04:39Z",
+      "side": 1,
+      "message": "device/generic/goldfish-opengl/system/OpenglSystemCommon/QemuPipeStream.cpp:178:21: error: return type of out-of-line definition of \u0027QemuPipeStream::commitBufferAndReadFully\u0027 differs from that in the declaration\nint QemuPipeStream::commitBufferAndReadFully(size_t size, void *buf, size_t len)\n~~~                 ^\ndevice/generic/goldfish-opengl/system/OpenglSystemCommon/QemuPipeStream.h:45:34: note: previous declaration is here\n    virtual const unsigned char *commitBufferAndReadFully(size_t size, void *buf, size_t len);\n                  ~~~~~~~~~~~~~~~^\ndevice/generic/goldfish-opengl/system/OpenglSystemCommon/QemuPipeStream.cpp:180:12: error: cannot initialize return object of type \u0027int\u0027 with an rvalue of type \u0027const unsigned char *\u0027\n    return commitBuffer(size) ? nullptr : readFully(buf, len);\n           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 3
+      },
+      "revId": "d6ad485d68652a8f1cb47866bfd6e266c7f40443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
