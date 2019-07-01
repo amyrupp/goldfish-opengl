@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8fcca53_9b077ef5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T21:56:49Z",
+      "side": 1,
+      "message": "do we still need a feature flag / gl extension string for this (relying on the conversion existing on host)?",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "48da10951605690b1ff5aa1a597573925605f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
