@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f408d03_a196ee36",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef22df30_fde0146e",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "15effb5637d9bf0d6cc3ee19a71ba3724f49636f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0245c574_37cd1816",
         "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "90ef016b_90479d3b",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0245c574_37cd1816",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 4
+      },
+      "revId": "15effb5637d9bf0d6cc3ee19a71ba3724f49636f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52bf9147_28eea0c7",
         "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-01T20:45:35Z",
       "side": 1,
       "message": "Do we need this cast?",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 22
+      },
+      "revId": "15effb5637d9bf0d6cc3ee19a71ba3724f49636f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c80642_6de3af51",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:02:50Z",
+      "side": 1,
+      "message": "I think so, as |buf| arrives as a void*.",
+      "parentUuid": "52bf9147_28eea0c7",
       "range": {
         "startLine": 278,
         "startChar": 11,
