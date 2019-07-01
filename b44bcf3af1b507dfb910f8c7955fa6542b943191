@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70f07394_5a8cb4c5",
+        "filename": "shared/OpenglCodecCommon/qemu_pipe.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6375f11d_a9c1db72",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 78
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be30127_4a8836e6",
         "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "976205b9_24ef1f0b",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be30127_4a8836e6",
+      "range": {
+        "startLine": 156,
+        "startChar": 69,
+        "endLine": 156,
+        "endChar": 73
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50043b12_a08f2870",
         "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-01T22:18:49Z",
       "side": 1,
       "message": "We might not need this \"if\"? If you remove it then the first read loop will just do it.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 5
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c956cd5_0622755d",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-07-01T22:30:39Z",
+      "side": 1,
+      "message": "if we remove the if, actual is still 0, and it might wrongly exit early, or update the m_read/m_readLeft vars.",
+      "parentUuid": "50043b12_a08f2870",
       "range": {
         "startLine": 193,
         "startChar": 0,
