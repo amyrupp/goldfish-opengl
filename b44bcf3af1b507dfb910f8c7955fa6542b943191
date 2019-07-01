@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6375f11d_a9c1db72",
+        "filename": "shared/OpenglCodecCommon/qemu_pipe.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-07-01T22:18:49Z",
+      "side": 1,
+      "message": "nit: brackets after if?",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 78
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be30127_4a8836e6",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-07-01T22:18:49Z",
+      "side": 1,
+      "message": "I think we should use better parameter naming for this function (size \u003c-  writeSize, len \u003c- readSize). But let\u0027s not worry about it in this CL.",
+      "range": {
+        "startLine": 156,
+        "startChar": 69,
+        "endLine": 156,
+        "endChar": 73
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50043b12_a08f2870",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-07-01T22:18:49Z",
+      "side": 1,
+      "message": "We might not need this \"if\"? If you remove it then the first read loop will just do it.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 5
+      },
+      "revId": "b44bcf3af1b507dfb910f8c7955fa6542b943191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
