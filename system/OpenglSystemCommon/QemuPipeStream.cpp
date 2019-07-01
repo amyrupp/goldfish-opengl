@@ -211,8 +211,9 @@ int QemuPipeStream::recv(void *buf, size_t len)
         if (res == 0) { /* EOF */
              break;
         }
-        if (qemu_pipe_try_again())
+        if (qemu_pipe_try_again()) {
             continue;
+        }
 
         /* A real error */
         if (ret == 0)
