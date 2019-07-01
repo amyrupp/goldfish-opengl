@@ -45,6 +45,29 @@
       "revId": "15effb5637d9bf0d6cc3ee19a71ba3724f49636f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bf9147_28eea0c7",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-01T20:45:35Z",
+      "side": 1,
+      "message": "Do we need this cast?",
+      "range": {
+        "startLine": 278,
+        "startChar": 11,
+        "endLine": 278,
+        "endChar": 22
+      },
+      "revId": "15effb5637d9bf0d6cc3ee19a71ba3724f49636f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

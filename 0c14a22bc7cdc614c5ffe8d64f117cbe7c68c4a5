@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d032395d_dbdf9087",
+        "filename": "system/OpenglSystemCommon/QemuPipeStreamFuchsia.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-01T20:45:35Z",
+      "side": 0,
+      "message": "Maybe move this to a separate (whitespace-only) cl?",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "0c14a22bc7cdc614c5ffe8d64f117cbe7c68c4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
