@@ -22,6 +22,30 @@
       "revId": "86739750eb49c132f2683a5af6eda3773ca48949",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4921d59c_921194a8",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-07-03T16:49:50Z",
+      "side": 1,
+      "message": "this NV21 format has interleaved vu as vuvuvu..., we only fill vu value when i, j are even number. The actual vu row filled as: v[0]u[0]v[2]u[2].",
+      "parentUuid": "74bd1dc7_cfe40461",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 26
+      },
+      "revId": "86739750eb49c132f2683a5af6eda3773ca48949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
