@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ed2633_c1a2539f",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-03T22:05:34Z",
+      "side": 1,
+      "message": "Can we do this in the integer space?",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 44
+      },
+      "revId": "8db86dfd6dc0907596d58aa07b8d5bbfea266259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c810f4c2_caf0e1c4",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-03T22:05:34Z",
+      "side": 1,
+      "message": "We already have convertedBuf above, do we need another one?",
+      "range": {
+        "startLine": 434,
+        "startChar": 21,
+        "endLine": 434,
+        "endChar": 29
+      },
+      "revId": "8db86dfd6dc0907596d58aa07b8d5bbfea266259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
