@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54280ff2_c2fac4f5",
+        "filename": "system/renderControl_enc/renderControl_entry.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-07-03T20:49:15Z",
+      "side": 1,
+      "message": "nit: please use int32_t",
+      "revId": "228bb1a1e7b3dd9b4d22cd092b9b6b96284a1ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
