@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74bd1dc7_cfe40461",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-07-03T16:37:06Z",
+      "side": 1,
+      "message": "I think there is a bug here: should use nv21_u[i/2]",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 26
+      },
+      "revId": "86739750eb49c132f2683a5af6eda3773ca48949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
