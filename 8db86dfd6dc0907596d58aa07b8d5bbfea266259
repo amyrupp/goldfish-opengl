@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "08efef3b_047fac82",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-07-03T22:14:31Z",
+      "side": 1,
+      "message": "integer space might be a bit challenging. if we get approved to looseup\nthe tolerance in cts test, I can give it another shot with integer conversion.",
+      "parentUuid": "7f403b62_f2fd21b4",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 44
+      },
+      "revId": "8db86dfd6dc0907596d58aa07b8d5bbfea266259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c810f4c2_caf0e1c4",
         "filename": "system/gralloc/gralloc.cpp",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "writtenOn": "2019-07-03T22:05:34Z",
       "side": 1,
       "message": "We already have convertedBuf above, do we need another one?",
+      "range": {
+        "startLine": 434,
+        "startChar": 21,
+        "endLine": 434,
+        "endChar": 29
+      },
+      "revId": "8db86dfd6dc0907596d58aa07b8d5bbfea266259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8005ae_d092c672",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-07-03T22:14:31Z",
+      "side": 1,
+      "message": "It apparently does not use that one; and just crashes.",
+      "parentUuid": "c810f4c2_caf0e1c4",
       "range": {
         "startLine": 434,
         "startChar": 21,
