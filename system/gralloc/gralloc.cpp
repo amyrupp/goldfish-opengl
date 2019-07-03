@@ -1188,6 +1188,10 @@ static int gralloc_lock(gralloc_module_t const* module,
         DEFINE_AND_VALIDATE_HOST_CONNECTION;
         hostCon->lock();
 
+        if (has_DMA_support(rcEnc)) {
+            gralloc_dmaregion_register_ashmem(rcEnc, cb->ashmemSize);
+        }
+
         //
         // flush color buffer write cache on host and get its sync status.
         //
