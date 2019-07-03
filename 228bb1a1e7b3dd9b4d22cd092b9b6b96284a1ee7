@@ -16,6 +16,24 @@
       "revId": "228bb1a1e7b3dd9b4d22cd092b9b6b96284a1ee7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2439d4f4_4c80360b",
+        "filename": "system/renderControl_enc/renderControl_entry.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2019-07-03T20:51:23Z",
+      "side": 1,
+      "message": "It turns out that int32_t is not recognized by the render control emugen for some reason. I don\u0027t know this part very well.",
+      "parentUuid": "54280ff2_c2fac4f5",
+      "revId": "228bb1a1e7b3dd9b4d22cd092b9b6b96284a1ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
