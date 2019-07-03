@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c4bba989_4daf58ce",
+        "filename": "system/OpenglSystemCommon/FormatConversions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-07-03T22:13:24Z",
+      "side": 1,
+      "message": "We can do this in uint32_t, not uint8_t. It is about the same precision as float.\n\nhttps://stackoverflow.com/questions/1737726/how-to-perform-rgb-yuv-conversion-in-c-c",
+      "parentUuid": "7f403b62_f2fd21b4",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 44
+      },
+      "revId": "8db86dfd6dc0907596d58aa07b8d5bbfea266259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c810f4c2_caf0e1c4",
         "filename": "system/gralloc/gralloc.cpp",
         "patchSetId": 1
