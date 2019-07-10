@@ -34,6 +34,24 @@
       "revId": "228bb1a1e7b3dd9b4d22cd092b9b6b96284a1ee7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ced7265_b061f90e",
+        "filename": "system/renderControl_enc/renderControl_entry.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2019-07-10T20:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2439d4f4_4c80360b",
+      "revId": "228bb1a1e7b3dd9b4d22cd092b9b6b96284a1ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
