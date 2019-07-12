@@ -45,10 +45,18 @@
 #define GOLDFISH_DMA_IOC_UNLOCK			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 1, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_GETOFF			_IOWR(GOLDFISH_DMA_IOC_MAGIC, 2, struct goldfish_dma_ioctl_info)
 #define GOLDFISH_DMA_IOC_CREATE_REGION	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 3, struct goldfish_dma_ioctl_info)
+#define GOLDFISH_DMA_IOC_PIPE_CALL	_IOWR(GOLDFISH_DMA_IOC_MAGIC, 4, struct goldfish_dma_pipe_call_info)
 
 struct goldfish_dma_ioctl_info {
     uint64_t phys_begin;
     uint64_t size;
+};
+
+struct goldfish_dma_pipe_call_info {
+    uint64_t write_size;
+    uint64_t read_size;
+    uint64_t write_address;
+    uint64_t read_address;
 };
 
 int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
@@ -120,4 +128,13 @@ uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
     struct goldfish_dma_ioctl_info info;
     ioctl(cxt->fd, GOLDFISH_DMA_IOC_GETOFF, &info);
     return info.phys_begin;
+}
+
+int goldfish_dma_pipe_call(DMA_HANDLE_TYPE pipe_fd, size_t write_size, size_t read_size, const char* write_buf, char* read_buf) {
+    struct goldfish_dma_pipe_call_info info;
+    info.write_size = (uint64_t)write_size;
+    info.read_size = (uint64_t)read_size;
+    info.write_address = (uint64_t)(uintptr_t)write_buf;
+    info.read_address = (uint64_t)(uintptr_t)read_buf;
+    return ioctl(pipe_fd, GOLDFISH_DMA_IOC_PIPE_CALL, &info);
 }
