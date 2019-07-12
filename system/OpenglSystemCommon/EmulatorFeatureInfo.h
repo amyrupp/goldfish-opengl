@@ -93,6 +93,9 @@ static const char kYUV420888toNV21[] = "ANDROID_EMU_YUV420_888_to_NV21";
 // YUV host cache
 static const char kYUVCache[] = "ANDROID_EMU_YUV_Cache";
 
+// GLPipeCall
+static const char kGLPipeCall[] = "ANDROID_EMU_gl_pipe_call";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -107,7 +110,8 @@ struct EmulatorFeatureInfo {
         hasVulkanNullOptionalStrings(false),
         hasVulkanCreateResourcesWithRequirements(false),
         hasYUV420888toNV21(false),
-        hasYUVCache (false) { }
+        hasYUVCache (false),
+        hasGLPipeCall (false) { }
 
     SyncImpl syncImpl;
     DmaImpl dmaImpl;
@@ -120,6 +124,7 @@ struct EmulatorFeatureInfo {
     bool hasVulkanCreateResourcesWithRequirements;
     bool hasYUV420888toNV21;
     bool hasYUVCache;
+    bool hasGLPipeCall;
 };
 
 #endif // __COMMON_EMULATOR_FEATURE_INFO_H
