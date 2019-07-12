@@ -36,4 +36,7 @@ void goldfish_dma_write(struct goldfish_dma_context* cxt,
 void goldfish_dma_free(goldfish_dma_context* cxt);
 uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt);
 
+int goldfish_dma_pipe_call(int fd, size_t write_size, size_t read_size, const char* write_buf, char* read_buf);
+
+
 #endif
