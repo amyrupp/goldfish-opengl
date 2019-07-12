@@ -65,6 +65,11 @@ private:
 #endif
     QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize);
     uint32_t mEagainReadCount = 0;
+    uint64_t mCallBeginTimeUs = 0;
+    uint64_t mCallEndTimeUs = 0;
+    uint64_t mCallDurationAvg = 0;
+    uint64_t mCallLoopsAvg = 0;
+    uint32_t mCallCounter = 0;
 };
 
 #endif

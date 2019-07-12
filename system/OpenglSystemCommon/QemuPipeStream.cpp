@@ -15,6 +15,8 @@
 */
 #include "QemuPipeStream.h"
 
+#include "goldfish_dma.h"
+
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
 #else
@@ -25,6 +27,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <sys/time.h>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
@@ -153,7 +156,15 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
     return commitBufferAndReadFully(0, buf, len);
 }
 
+static uint64_t currus() {
+    struct timeval tv;
+    gettimeofday(&tv, 0);
+    return (uint64_t)(tv.tv_usec + 1000000ULL * tv.tv_sec);
+}
+
 const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, void *userReadBufPtr, size_t totalReadSize) {
+
+    // ALOGD("%s: writeSize %zu readSize %zu\n", __func__, writeSize, totalReadSize);
 
     unsigned char* userReadBuf = static_cast<unsigned char*>(userReadBufPtr);
 
@@ -184,33 +195,87 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
         return userReadBuf;
     }
 
-    writeFully(m_buf + kWriteOffset, writeSize);
-
-    // Now done writing. Early out if no reading left to do.
-    if (!remaining) {
-        return userReadBuf;
-    }
-
     // Read up to kReadSize bytes if all buffered read has been consumed.
     size_t maxRead = m_readLeft ? 0 : kReadSize;
-
     ssize_t actual = 0;
 
-    if (maxRead) {
-        actual = qemu_pipe_read(m_sock, m_buf, maxRead);
-        // Updated buffered read size.
-        if (actual > 0) {
-            m_read = m_readLeft = actual;
-        }
+        size_t callConsumed = 0;
+        size_t spinCount = 0;
+        uint64_t callStartUs = currus();
+        uint64_t callLoops = 0;
+    {
+        size_t writeConsumed = 0;
+        // Block on write.
+        size_t totalWantedRead = maxRead < totalReadSize ? maxRead : totalReadSize;
+        size_t totalWanted = writeSize + totalWantedRead;
+                    // ALOGD("%s: start call\n", __func__);
+        while (callConsumed < totalWanted) {
+            ++callLoops;
+            // ALOGD("%s: do pipe call. writeSize %zu read %zu writePtr %p readPtr %p call Consumed %zu totalReadSize %zu totalwanted %zu\n", __func__, writeSize - writeConsumed, maxRead, (char*)(m_buf + kWriteOffset + writeConsumed), (char*)m_buf, callConsumed, totalReadSize, writeSize + totalReadSize);
 
-        if (actual == 0) {
-            ALOGD("%s: end of pipe", __FUNCTION__);
-            return NULL;
+            actual = goldfish_dma_pipe_call(
+                m_sock,
+                writeSize - writeConsumed, maxRead,
+                (char*)(m_buf + kWriteOffset + writeConsumed), (char*)m_buf);
+
+            // ALOGD("%s: actual: %zu\n", __func__, actual);
+            if (actual > 0) {
+                callConsumed += actual;
+                writeConsumed =
+                    ((writeConsumed + actual) < writeSize) ? (writeConsumed + actual) : writeSize;
+                // ALOGD("%s: consumed %zu\n", __func__, callConsumed);
+                if (callConsumed > totalWanted) {
+                    // ALOGD("%s: done\n", __func__);
+                }
+                continue;
+            }
+
+            if (actual == 0) {
+                ALOGD("%s: end of pipe", __FUNCTION__);
+                return NULL;
+            }
+
+            if (!qemu_pipe_try_again()) {
+                ALOGD("%s: Error reading from pipe: %d %zd", __FUNCTION__, errno, actual);
+                return NULL;
+            }
+
+            // ALOGD("%s: just spinning...\n", __func__);
+            ++spinCount;
         }
     }
+        uint64_t callEndUs = currus();
+        mCallDurationAvg += (callEndUs - callStartUs);
+        mCallLoopsAvg += callLoops;
+        ++mCallCounter;
+        if (mCallCounter == 1000) {
+            float avgUs = (float)mCallDurationAvg / 1000.0f;
+            ALOGD("%s: avg call time: %f us loops: %f\n", __func__, avgUs, (float)mCallLoopsAvg / 1000.0f);
+            mCallDurationAvg = 0;
+            mCallLoopsAvg = 0;
+            mCallCounter = 0;
+        }
+
+    if (spinCount > 0) {
+        ALOGD("%s: did spin. count: %zu\n", __func__, spinCount);
+    }
+
+
+    if (remaining) {
+        // ALOGD("%s: has remaining. callConsumed: %zu\n", __func__, callConsumed);
+    }
+
+    // Updated buffered read size.
+    if ((callConsumed > writeSize) && (callConsumed - writeSize) > 0) {
+        // ALOGD("%s: read something in there: %zu\n", __func__, callConsumed - writeSize);
+        m_read = m_readLeft = (callConsumed - writeSize);
+    }
+
+    bool checkRemaining = false;
 
     // Consume buffered read and read more if necessary.
     while (remaining) {
+        // ALOGD("%s: remaining: %zu\n", __func__, remaining);
         bufferedReadSize = m_readLeft < remaining ? m_readLeft : remaining;
         if (bufferedReadSize) {
             memcpy(userReadBuf + (totalReadSize - remaining),
@@ -218,10 +283,17 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
                    bufferedReadSize);
             remaining -= bufferedReadSize;
             m_readLeft -= bufferedReadSize;
+            // ALOGD("%s: consumed buffered read. remaining: %zu\n", __func__, remaining);
             continue;
         }
 
+        if (!checkRemaining) {
+            ALOGD("%s: need extra pipe read. remaining: %zu\n", __func__, remaining);
+            checkRemaining = true;
+        }
+        // ALOGD("%s: remaining: %zu. pipe read\n", __func__, remaining);
         actual = qemu_pipe_read(m_sock, m_buf, kReadSize);
+        // ALOGD("%s: got: %zd\n", __func__, actual);
 
         if (actual == 0) {
             ALOGD("%s: Failed reading from pipe: %d", __FUNCTION__,  errno);
@@ -242,7 +314,6 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
         if (mEagainReadCount % 1000 == 0)  {
             ALOGD("%s: eagains on read: %u\n", __func__, mEagainReadCount);
         }
-
     }
 
     return userReadBuf;
