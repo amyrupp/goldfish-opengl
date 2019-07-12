@@ -15,6 +15,8 @@
 */
 #include "QemuPipeStream.h"
 
+#include "goldfish_dma.h"
+
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
 #else
@@ -25,6 +27,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <sys/time.h>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
@@ -35,7 +38,8 @@ QemuPipeStream::QemuPipeStream(size_t bufSize) :
     m_bufsize(bufSize),
     m_buf(NULL),
     m_read(0),
-    m_readLeft(0)
+    m_readLeft(0),
+    m_pipeCallAllowed(true)
 {
 }
 
@@ -45,7 +49,8 @@ QemuPipeStream::QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize) :
     m_bufsize(bufSize),
     m_buf(NULL),
     m_read(0),
-    m_readLeft(0)
+    m_readLeft(0),
+    m_pipeCallAllowed(true)
 {
 }
 
@@ -155,6 +160,8 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
 
 const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, void *userReadBufPtr, size_t totalReadSize) {
 
+    // ALOGD("%s: writeSize %zu readSize %zu\n", __func__, writeSize, totalReadSize);
+
     unsigned char* userReadBuf = static_cast<unsigned char*>(userReadBufPtr);
 
     if (!valid()) return NULL;
@@ -184,28 +191,62 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
         return userReadBuf;
     }
 
-    writeFully(m_buf + kWriteOffset, writeSize);
-
-    // Now done writing. Early out if no reading left to do.
-    if (!remaining) {
-        return userReadBuf;
-    }
-
-    // Read up to kReadSize bytes if all buffered read has been consumed.
-    size_t maxRead = m_readLeft ? 0 : kReadSize;
-
     ssize_t actual = 0;
 
-    if (maxRead) {
-        actual = qemu_pipe_read(m_sock, m_buf, maxRead);
-        // Updated buffered read size.
-        if (actual > 0) {
-            m_read = m_readLeft = actual;
+    if (m_pipeCallAllowed) {
+        size_t maxRead = m_readLeft ? 0 : kReadSize;
+        size_t callConsumed = 0;
+        size_t writeConsumed = 0;
+        size_t totalWantedRead = maxRead < totalReadSize ? maxRead : totalReadSize;
+        size_t totalWanted = writeSize + totalWantedRead;
+
+        while (callConsumed < totalWanted) {
+            actual = goldfish_dma_pipe_call(
+                    m_sock,
+                    writeSize - writeConsumed, maxRead,
+                    (char*)(m_buf + kWriteOffset + writeConsumed), (char*)m_buf);
+
+            if (actual < 0 && errno == ENOTTY) {
+                m_pipeCallAllowed = false;
+                break;
+            }
+
+            if (actual > 0) {
+                callConsumed += actual;
+                writeConsumed =
+                    ((writeConsumed + actual) < writeSize) ? (writeConsumed + actual) : writeSize;
+                continue;
+            }
+
+            if (actual == 0) {
+                ALOGD("%s: end of pipe", __FUNCTION__);
+                return NULL;
+            }
+
+            if (!qemu_pipe_try_again()) {
+                ALOGD("%s: Error reading from pipe: %d %zd", __FUNCTION__, errno, actual);
+                return NULL;
+            }
         }
 
-        if (actual == 0) {
-            ALOGD("%s: end of pipe", __FUNCTION__);
-            return NULL;
+        // Updated buffered read size.
+        if ((callConsumed > writeSize) && (callConsumed - writeSize) > 0) {
+            m_read = m_readLeft = (callConsumed - writeSize);
+        }
+    }
+
+    if (!m_pipeCallAllowed) {
+        writeFully(m_buf + kWriteOffset, writeSize);
+        // Now done writing. Early out if no reading left to do.
+        if (!remaining) return userReadBuf;
+        // Read up to kReadSize bytes if all buffered read has been consumed.
+        size_t maxRead = m_readLeft ? 0 : kReadSize;
+        actual = 0;
+        if (maxRead) {
+            actual = qemu_pipe_read(m_sock, m_buf, maxRead);
+            // Updated buffered read size.
+            if (actual > 0) m_read = m_readLeft = actual;
+            if (actual == 0) return NULL;
         }
     }
 
@@ -214,8 +255,8 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
         bufferedReadSize = m_readLeft < remaining ? m_readLeft : remaining;
         if (bufferedReadSize) {
             memcpy(userReadBuf + (totalReadSize - remaining),
-                   m_buf + (m_read - m_readLeft),
-                   bufferedReadSize);
+                    m_buf + (m_read - m_readLeft),
+                    bufferedReadSize);
             remaining -= bufferedReadSize;
             m_readLeft -= bufferedReadSize;
             continue;
@@ -238,7 +279,6 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
             return NULL;
         }
     }
-
     return userReadBuf;
 }
 

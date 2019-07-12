@@ -13,6 +13,12 @@
 // limitations under the License.
 #include "goldfish_dma.h"
 
+#include "android/emulation/hostdevices/HostGoldfishPipe.h"
+
+#include <errno.h>
+
+using android::HostGoldfishPipeDevice;
+
 int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
     return 0;
 }
@@ -37,3 +43,10 @@ uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
     return 0;
 }
 
+int goldfish_dma_pipe_call(
+    DMA_HANDLE_TYPE pipe,
+    size_t writeSize, size_t readSize,
+    const char* writeBuf, char* readBuf) {
+    return HostGoldfishPipeDevice::get()->call(
+        pipe, writeBuf, readBuf, writeSize, readSize);
+}
