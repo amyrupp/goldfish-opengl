@@ -13,6 +13,8 @@
 // limitations under the License.
 #include "goldfish_dma.h"
 
+#include <errno.h>
+
 int goldfish_dma_create_region(uint32_t sz, struct goldfish_dma_context* res) {
     return 0;
 }
@@ -37,3 +39,7 @@ uint64_t goldfish_dma_guest_paddr(const struct goldfish_dma_context* cxt) {
     return 0;
 }
 
+int goldfish_dma_pipe_call(DMA_HANDLE_TYPE, size_t, size_t, const char*, char*) {
+    errno = ENOTTY;
+    return -ENOTTY;
+}
