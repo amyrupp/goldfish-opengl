@@ -1,0 +1,9 @@
+Verified+1: Luca Stefani <luca.stefani.ge1@gmail.com>
+Code-Review+1: Luca Stefani <luca.stefani.ge1@gmail.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Wed, 31 Jul 2019 21:28:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1094509
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
