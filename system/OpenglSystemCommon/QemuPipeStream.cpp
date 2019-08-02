@@ -20,11 +20,14 @@
 #else
 #include <log/log.h>
 #endif
+#include <poll.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+
+#include <sys/time.h>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
@@ -153,7 +156,16 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
     return commitBufferAndReadFully(0, buf, len);
 }
 
+uint64_t curr_time_us() {
+    struct timeval tv;
+    gettimeofday(&tv, 0);
+
+    return (uint64_t)(tv.tv_usec + tv.tv_sec * 1000000ULL);
+}
+
 const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, void *userReadBufPtr, size_t totalReadSize) {
+
+    // ALOGD("%s: begin. writeSize %zu readSize %zu\n", __func__, writeSize, totalReadSize);
 
     unsigned char* userReadBuf = static_cast<unsigned char*>(userReadBufPtr);
 
@@ -174,6 +186,7 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
     size_t remaining = totalReadSize;
     size_t bufferedReadSize = m_readLeft < remaining ? m_readLeft : remaining;
     if (bufferedReadSize) {
+        // ALOGD("%s: begin. has buffered read. readLeft %zu read %zu\n", __func__, m_readLeft, bufferedReadSize);
         memcpy(userReadBuf, m_buf + (m_read - m_readLeft), bufferedReadSize);
         remaining -= bufferedReadSize;
         m_readLeft -= bufferedReadSize;
@@ -181,11 +194,13 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
 
     // Early out if nothing left to do.
     if (!writeSize && !remaining) {
+        // ALOGD("%s: early out, nothing left\n", __func__);
         return userReadBuf;
     }
 
     int writeFullyRes = writeFully(m_buf + kWriteOffset, writeSize);
 
+        // ALOGD("%s: done write fully\n", __func__);
     // Now done writing. Early out if no reading left to do.
     if (!remaining) {
         return userReadBuf;
@@ -197,22 +212,45 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
     ssize_t actual = 0;
 
     if (maxRead) {
+        // ALOGD("%s: start poll (1st stage)\n", __func__);
+        pollfd read_ready_pollfd;
+        read_ready_pollfd.fd = m_sock;
+        read_ready_pollfd.events = POLLIN;
+        read_ready_pollfd.revents = 0;
+        auto start = curr_time_us();
+        // int res = poll(&read_ready_pollfd, 1, 1000ULL /* 1 second */);
+        int res = ppoll(&read_ready_pollfd, 1, 0, 0);
+        auto end = curr_time_us();
+        if (end - start > 100000ULL) {
+        ALOGD("%s: WARNING: long poll %f ms\n", __func__, (float)(end - start) / 1000.0f);
+        }
+        // ALOGD("%s: poll done. res %d\n", __func__, res);
+
+        if (res < 0) {
+            // ALOGD("%s: poll timeout\n", __func__);
+        }
+
+        // ALOGD("%s: do pipe read for %zu\n", __func__, maxRead);
         actual = qemu_pipe_read(m_sock, m_buf, maxRead);
         // Updated buffered read size.
         if (actual > 0) {
+        // ALOGD("%s: got actual data %d\n", __func__, actual);
             m_read = m_readLeft = actual;
         }
 
         if (actual == 0) {
-            ALOGD("%s: end of pipe", __FUNCTION__);
+            // ALOGD("%s: end of pipe", __FUNCTION__);
             return NULL;
         }
     }
 
+        // ALOGD("%s: consume buffered read and read more\n", __func__);
     // Consume buffered read and read more if necessary.
+    bool didPoll = false;
     while (remaining) {
         bufferedReadSize = m_readLeft < remaining ? m_readLeft : remaining;
         if (bufferedReadSize) {
+            // ALOGD("%s: has bufferead read: left: %zu read: %zu\n", __func__, m_readLeft, bufferedReadSize);
             memcpy(userReadBuf + (totalReadSize - remaining),
                    m_buf + (m_read - m_readLeft),
                    bufferedReadSize);
@@ -221,21 +259,41 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
             continue;
         }
 
+        if (!didPoll) {
+            // ALOGD("%s: not polled yet, poll.\n", __func__);
+            pollfd read_ready_pollfd;
+            read_ready_pollfd.fd = m_sock;
+            read_ready_pollfd.events = POLLIN;
+            read_ready_pollfd.revents = 0;
+            // int polres = poll(&read_ready_pollfd, 1, 1000ULL);
+            int polres = ppoll(&read_ready_pollfd, 1, 0, 0);
+            // ALOGD("%s: done poll.\n", __func__);
+            if (polres < 0) {
+                // ALOGD("%s: poll timeout (second stage read)\n", __func__);
+            }
+            didPoll = true;
+        }
+
+            // ALOGD("%s: do pipe read second stage\n", __func__);
         actual = qemu_pipe_read(m_sock, m_buf, kReadSize);
+            // ALOGD("%s: do pipe read second stage (done). got %d\n", __func__, actual);
 
         if (actual == 0) {
-            ALOGD("%s: Failed reading from pipe: %d", __FUNCTION__,  errno);
+            // ALOGD("%s: Failed reading from pipe: %d", __FUNCTION__,  errno);
             return NULL;
         }
 
         if (actual > 0) {
+            // ALOGD("%s: set buffered read to %d\n", __func__, actual);
             m_read = m_readLeft = actual;
             continue;
         }
 
         if (!qemu_pipe_try_again()) {
-            ALOGD("%s: Error reading from pipe: %d", __FUNCTION__, errno);
+            // ALOGD("%s: Error reading from pipe: %d", __FUNCTION__, errno);
             return NULL;
+        } else {
+            // ALOGD("%s: eagain, continue\n", __func__);
         }
     }
 
@@ -244,6 +302,7 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
 
 const unsigned char *QemuPipeStream::read( void *buf, size_t *inout_len)
 {
+    // ALOGD("%s: call (where from?)\n", __func__);
     //DBG(">> QemuPipeStream::read %d\n", *inout_len);
     if (!valid()) return NULL;
     if (!buf) {
