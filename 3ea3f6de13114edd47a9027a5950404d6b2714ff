@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "079f46a0_14afffbd",
+        "filename": "system/hwc2/EmuHWC2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-08-08T23:41:48Z",
+      "side": 1,
+      "message": "place displayId first so that it can be compatible with v1 from version part.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "3ea3f6de13114edd47a9027a5950404d6b2714ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
