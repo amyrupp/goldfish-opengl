@@ -22,6 +22,30 @@
       "revId": "3ea3f6de13114edd47a9027a5950404d6b2714ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5987da_1c6df0f7",
+        "filename": "system/hwc2/EmuHWC2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-08-08T23:48:06Z",
+      "side": 1,
+      "message": "We need to put version first, this is how we distinguish on host side which version of message we are dealing with.",
+      "parentUuid": "079f46a0_14afffbd",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "3ea3f6de13114edd47a9027a5950404d6b2714ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
