@@ -361,6 +361,9 @@ void HostConnection::queryAndSetHostCompositionImpl(ExtendedRCEncoderContext *rc
     if (glExtensions.find(kHostCompositionV1) != std::string::npos) {
         rcEnc->setHostComposition(HOST_COMPOSITION_V1);
     }
+    else if (glExtensions.find(kHostCompositionV2) != std::string::npos) {
+        rcEnc->setHostComposition(HOST_COMPOSITION_V2);
+    }
     else {
         rcEnc->setHostComposition(HOST_COMPOSITION_NONE);
     }
