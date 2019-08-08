@@ -175,20 +175,20 @@ private:
     class ComposeMsg {
     public:
         ComposeMsg(uint32_t layerCnt = 0) :
-          mData(sizeof(ComposeDevice) + layerCnt * sizeof(ComposeLayer))
+          mData(sizeof(ComposeDevice_v2) + layerCnt * sizeof(ComposeLayer))
         {
-            mComposeDevice = reinterpret_cast<ComposeDevice*>(mData.data());
+            mComposeDevice = reinterpret_cast<ComposeDevice_v2*>(mData.data());
             mLayerCnt = layerCnt;
         }
 
-        ComposeDevice* get() { return mComposeDevice; }
+        ComposeDevice_v2* get() { return mComposeDevice; }
 
         uint32_t getLayerCnt() { return mLayerCnt; }
 
     private:
         std::vector<uint8_t> mData;
         uint32_t mLayerCnt;
-        ComposeDevice* mComposeDevice;
+        ComposeDevice_v2* mComposeDevice;
     };
 
     class Display {
