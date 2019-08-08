@@ -725,7 +725,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         }
 
         // Handle the composition
-        ComposeDevice* p = mComposeMsg->get();
+        ComposeDevice_v2* p = mComposeMsg->get();
         ComposeLayer* l = p->layer;
 
         for (auto layer: mLayers) {
@@ -781,13 +781,14 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
                   layer->getZ(), l->composeMode, l->transform);
             l++;
         }
-        p->version = 1;
+        p->version = 2;
+        p->displayId = (uint32_t)mId;
         p->targetHandle = mGralloc->getTargetCb();
         p->numLayers = numLayer;
 
         hostCon->lock();
         rcEnc->rcCompose(rcEnc,
-                         sizeof(ComposeDevice) + numLayer * sizeof(ComposeLayer),
+                         sizeof(ComposeDevice_v2) + numLayer * sizeof(ComposeLayer),
                          (void *)p);
         hostCon->unlock();
 
