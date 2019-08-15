@@ -1,0 +1,10 @@
+Code-Review+2: Huan Song <huans@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Keun-young Park <keunyoung@google.com>
+Verified+1: Huihong Luo <huisinro@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Huihong Luo <huisinro@google.com>
+Submitted-at: Thu, 15 Aug 2019 22:21:21 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1099371
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
