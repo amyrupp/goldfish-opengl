@@ -59,16 +59,20 @@ public:
     }
 
     // wait on all of or any of the associated tasks to complete.
-    void waitAllLocked(WorkPool::TimeoutUs timeout) {
+    bool waitAllLocked(WorkPool::TimeoutUs timeout) {
         while (mNumTasksRemaining > 0) {
-            doWait(timeout);
+            bool waitRes = doWait(timeout);
+            if (!waitRes) return waitRes;
         }
+        return true;
     }
 
-    void waitAnyLocked(WorkPool::TimeoutUs timeout) {
+    bool waitAnyLocked(WorkPool::TimeoutUs timeout) {
         while (mNumTasksRemaining == mNumTasksInitial) {
-            mCv.timedWait(&mLock, getDeadline(timeout));
+            bool waitRes = doWait(timeout);
+            if (!waitRes) return waitRes;
         }
+        return true;
     }
 
     // broadcasts to all waiters that there has been a new job that has completed,
@@ -88,11 +92,12 @@ public:
 
 private:
 
-    void doWait(WorkPool::TimeoutUs timeout) {
+    bool doWait(WorkPool::TimeoutUs timeout) {
         if (timeout < 0) {
             mCv.wait(&mLock);
+            return true;
         } else {
-            mCv.timedWait(&mLock, getDeadline(timeout));
+            return mCv.timedWait(&mLock, getDeadline(timeout));
         }
     }
     struct timespec getDeadline(WorkPool::TimeoutUs relative) {
@@ -349,14 +354,16 @@ public:
         waitGroup->acquire();
         lock.unlock();
 
+        bool waitRes = false;
+
         {
             AutoLock waitGroupLock(waitGroup->getLock());
-            waitGroup->waitAnyLocked(timeout);
+            waitRes = waitGroup->waitAnyLocked(timeout);
         }
 
         waitGroup->release();
 
-        return false;
+        return waitRes;
     }
 
     bool waitAll(WorkPool::WaitGroupHandle waitGroupHandle, WorkPool::TimeoutUs timeout) {
@@ -368,14 +375,16 @@ public:
         waitGroup->acquire();
         lock.unlock();
 
+        bool waitRes = false;
+
         {
             AutoLock waitGroupLock(waitGroup->getLock());
-            waitGroup->waitAllLocked(timeout);
+            waitRes = waitGroup->waitAllLocked(timeout);
         }
 
         waitGroup->release();
 
-        return true;
+        return waitRes;
     }
 
 private:
