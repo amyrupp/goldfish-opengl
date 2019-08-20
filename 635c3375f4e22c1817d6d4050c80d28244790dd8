@@ -22,6 +22,30 @@
       "revId": "635c3375f4e22c1817d6d4050c80d28244790dd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ee337b_53094d7f",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-08-20T21:42:40Z",
+      "side": 1,
+      "message": "Switched to setting the fields to 0 individually at the beginning, then only if syncfd is requested, setting them to nonzero values.",
+      "parentUuid": "e87c821d_f7361236",
+      "range": {
+        "startLine": 2554,
+        "startChar": 12,
+        "endLine": 2554,
+        "endChar": 18
+      },
+      "revId": "635c3375f4e22c1817d6d4050c80d28244790dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
