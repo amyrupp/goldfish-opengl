@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87c821d_f7361236",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-20T17:53:15Z",
+      "side": 1,
+      "message": "It looks like we memset it to zero in both cases, can we move memset outside?",
+      "range": {
+        "startLine": 2554,
+        "startChar": 12,
+        "endLine": 2554,
+        "endChar": 18
+      },
+      "revId": "635c3375f4e22c1817d6d4050c80d28244790dd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
