@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c721aa_8c3a986a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-21T18:20:19Z",
+      "side": 1,
+      "message": "Should we check here for .end()?",
+      "range": {
+        "startLine": 2646,
+        "startChar": 25,
+        "endLine": 2646,
+        "endChar": 35
+      },
+      "revId": "0a1411fe9544177084fb4c5db9c21d9b336db632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e476132_c6b011bc",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-21T18:20:19Z",
+      "side": 1,
+      "message": "Do we want to call .reserve(fenceCount) for these vectors?",
+      "range": {
+        "startLine": 2815,
+        "startChar": 29,
+        "endLine": 2815,
+        "endChar": 43
+      },
+      "revId": "0a1411fe9544177084fb4c5db9c21d9b336db632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f23872e_597eaf04",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-21T18:20:19Z",
+      "side": 1,
+      "message": "This line looks unexpected. Why [0] is special and where does 3000 come from?",
+      "range": {
+        "startLine": 2837,
+        "startChar": 12,
+        "endLine": 2837,
+        "endChar": 54
+      },
+      "revId": "0a1411fe9544177084fb4c5db9c21d9b336db632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
