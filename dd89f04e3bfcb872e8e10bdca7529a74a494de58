@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "839b21c0_5bd9f10e",
+        "filename": "system/gralloc/gralloc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2019-08-22T14:09:08Z",
+      "side": 1,
+      "message": "Add the ifnded check here as well in case you enable DEBUG",
+      "revId": "dd89f04e3bfcb872e8e10bdca7529a74a494de58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
