@@ -1,6 +1,6 @@
 LOCAL_PATH := $(call my-dir)
 
-$(call emugl-begin-static-library,libandroidemu)
+$(call emugl-begin-shared-library,libandroidemu)
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-export,SHARED_LIBRARIES,libcutils libutils liblog)
 
