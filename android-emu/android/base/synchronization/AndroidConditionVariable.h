@@ -150,6 +150,10 @@ private:
         return pthread_cond_timedwait(&mCond, &userLock->mLock, &abstime) == 0;
     }
 
+    bool timedWait(StaticLock* userLock, timespec abstime) {
+        return pthread_cond_timedwait(&mCond, &userLock->mLock, &abstime) == 0;
+    }
+
     void signal() {
         pthread_cond_signal(&mCond);
     }
