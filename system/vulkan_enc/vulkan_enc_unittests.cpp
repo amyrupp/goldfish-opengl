@@ -1,0 +1,124 @@
+#include <gtest/gtest.h>
+
+#include "WorkPool.h"
+
+#include <atomic>
+#include <vector>
+
+namespace goldfish_vk {
+
+// Tests basic default construction/deconstruction.
+TEST(WorkPool, Basic) {
+    WorkPool p;
+}
+
+// Tests sending one task.
+TEST(WorkPool, One) {
+    WorkPool p;
+
+    WorkPool::Task task = [] {
+        fprintf(stderr, "do something\n");
+    };
+
+    std::vector<WorkPool::Task> tasks { task };
+
+    p.schedule(tasks);
+}
+
+// Tests sending two tasks.
+TEST(WorkPool, Two) {
+    WorkPool p;
+
+    std::vector<WorkPool::Task> tasks {
+        [] { fprintf(stderr, "do something 1\n"); },
+        [] { fprintf(stderr, "do something 2\n"); },
+    };
+
+    p.schedule(tasks);
+}
+
+// Tests sending eight tasks (can require spawning more threads)
+TEST(WorkPool, Eight) {
+    WorkPool p;
+
+    std::vector<WorkPool::Task> tasks {
+        [] { fprintf(stderr, "do something 1\n"); },
+        [] { fprintf(stderr, "do something 2\n"); },
+        [] { fprintf(stderr, "do something 3\n"); },
+        [] { fprintf(stderr, "do something 4\n"); },
+        [] { fprintf(stderr, "do something 5\n"); },
+        [] { fprintf(stderr, "do something 6\n"); },
+        [] { fprintf(stderr, "do something 7\n"); },
+        [] { fprintf(stderr, "do something 8\n"); },
+    };
+
+    p.schedule(tasks);
+}
+
+// Tests waitAny primitive; if at least one of the tasks successfully run,
+// at least one of them will read 0 and store back 1 in |x|, or more,
+// so check that x >= 1.
+TEST(WorkPool, WaitAny) {
+    WorkPool p;
+    int x = 0;
+
+    std::vector<WorkPool::Task> tasks;
+
+    for (int i = 0; i < 8; ++i) {
+        tasks.push_back([&x] { ++x; });
+    }
+
+    auto handle = p.schedule(tasks);
+
+    p.waitAny(handle, -1);
+
+    EXPECT_GE(x, 1);
+}
+
+// Tests waitAll primitive; each worker increments the atomic int once,
+// so we expect it to end up at 8 (8 workers).
+TEST(WorkPool, WaitAll) {
+    WorkPool p;
+    std::atomic<int> x { 0 };
+
+    std::vector<WorkPool::Task> tasks;
+
+    for (int i = 0; i < 8; ++i) {
+        tasks.push_back([&x] { ++x; });
+    }
+
+    auto handle = p.schedule(tasks);
+
+    p.waitAll(handle, -1);
+
+    EXPECT_EQ(x, 8);
+}
+
+// Tests waitAll primitive with two concurrent wait groups in flight.
+// The second wait group is scheduled after the first, but
+// we wait on the second wait group first. This is to ensure that
+// order of submission does not enforce order of waiting / completion.
+TEST(WorkPool, WaitAllTwoWaitGroups) {
+    WorkPool p;
+    std::atomic<int> x { 0 };
+    std::atomic<int> y { 0 };
+
+    std::vector<WorkPool::Task> tasks1;
+    std::vector<WorkPool::Task> tasks2;
+
+    for (int i = 0; i < 8; ++i) {
+        tasks1.push_back([&x] { ++x; });
+        tasks2.push_back([&y] { ++y; });
+    }
+
+    auto handle1 = p.schedule(tasks1);
+    auto handle2 = p.schedule(tasks2);
+
+    p.waitAll(handle2, -1);
+    p.waitAll(handle1, -1);
+
+    EXPECT_EQ(x, 8);
+    EXPECT_EQ(y, 8);
+}
+
+} // namespace goldfish_vk
