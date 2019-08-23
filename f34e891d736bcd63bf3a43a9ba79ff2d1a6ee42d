@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35040a7c_8c716e5a",
+        "filename": "system/vulkan_enc/ResourceTracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-23T16:55:52Z",
+      "side": 1,
+      "message": "I noticed the code does not support nullptr for callbacks, maybe put a reference here?",
+      "range": {
+        "startLine": 379,
+        "startChar": 55,
+        "endLine": 379,
+        "endChar": 56
+      },
+      "revId": "f34e891d736bcd63bf3a43a9ba79ff2d1a6ee42d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
