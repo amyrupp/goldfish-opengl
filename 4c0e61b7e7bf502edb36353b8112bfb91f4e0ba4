@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd84a8fe_c6303672",
+        "filename": "android-emu/android/base/synchronization/AndroidConditionVariable.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-27T03:25:39Z",
+      "side": 1,
+      "message": "Should we call one below?",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 37
+      },
+      "revId": "4c0e61b7e7bf502edb36353b8112bfb91f4e0ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1025495f_dc4524f0",
+        "filename": "android-emu/android/base/threads/AndroidWorkPool.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-27T03:25:39Z",
+      "side": 1,
+      "message": "Will std::unique_ptr work here?",
+      "range": {
+        "startLine": 291,
+        "startChar": 26,
+        "endLine": 291,
+        "endChar": 29
+      },
+      "revId": "4c0e61b7e7bf502edb36353b8112bfb91f4e0ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
