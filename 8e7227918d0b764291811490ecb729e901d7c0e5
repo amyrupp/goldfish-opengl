@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae08be9_6af36691",
+        "filename": "android-emu/android/base/threads/AndroidWorkPool.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-28T14:58:18Z",
+      "side": 1,
+      "message": "I believe this should be (end - now()) to take retries into account.",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "8e7227918d0b764291811490ecb729e901d7c0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
