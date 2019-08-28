@@ -22,6 +22,29 @@
       "revId": "8e7227918d0b764291811490ecb729e901d7c0e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b45eaa_06a2a467",
+        "filename": "android-emu/android/base/threads/AndroidWorkPool.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-08-28T15:01:08Z",
+      "side": 1,
+      "message": "Should we unlock first? I would prefer to move this block into a separate function to avoid manual unlocking.",
+      "range": {
+        "startLine": 376,
+        "startChar": 13,
+        "endLine": 376,
+        "endChar": 19
+      },
+      "revId": "8e7227918d0b764291811490ecb729e901d7c0e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
