@@ -2587,7 +2587,7 @@ public:
              VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT);
 
         if (exportSyncFd) {
-            ALOGD("%s: exporting sync fd, do not send pNext to host\n", __func__);
+            ALOGV("%s: exporting sync fd, do not send pNext to host\n", __func__);
             finalCreateInfo.pNext = nullptr;
         }
 #endif
@@ -2599,10 +2599,10 @@ public:
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         if (exportSyncFd) {
-            ALOGD("%s: ensure sync device\n", __func__);
+            ALOGV("%s: ensure sync device\n", __func__);
             ensureSyncDeviceFd();
 
-            ALOGD("%s: getting fence info\n", __func__);
+            ALOGV("%s: getting fence info\n", __func__);
             AutoLock lock(mLock);
             auto it = info_VkFence.find(*pFence);
 
@@ -2613,7 +2613,7 @@ public:
 
             info.external = true;
             info.exportFenceCreateInfo = *exportFenceInfoPtr;
-            ALOGD("%s: info set (fence still -1). fence: %p\n", __func__, (void*)(*pFence));
+            ALOGV("%s: info set (fence still -1). fence: %p\n", __func__, (void*)(*pFence));
             // syncFd is still -1 because we expect user to explicitly
             // export it via vkGetFenceFdKHR
         }
@@ -2657,7 +2657,7 @@ public:
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
             if (info.syncFd >= 0) {
-                ALOGD("%s: resetting fence. make fd -1\n", __func__);
+                ALOGV("%s: resetting fence. make fd -1\n", __func__);
                 goldfish_sync_signal(info.syncFd);
                 close(info.syncFd);
                 info.syncFd = -1;
@@ -2693,35 +2693,30 @@ public:
             pImportFenceFdInfo->handleType & VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT;
 
         if (!syncFdImport) {
-            ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd import\n", __func__);
+            ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd import\n", __func__);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
 
         AutoLock lock(mLock);
         auto it = info_VkFence.find(pImportFenceFdInfo->fence);
         if (it == info_VkFence.end()) {
-            ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence info\n", __func__);
+            ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence info\n", __func__);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
 
         auto& info = it->second;
 
-        if (!info.external) {
-            ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: fence not external. fence; %p\n", __func__, (void*)pImportFenceFdInfo->fence);
-            // return VK_ERROR_OUT_OF_HOST_MEMORY;
-        }
-
         if (info.syncFd >= 0) {
-            ALOGD("%s: previous sync fd exists, close it\n", __func__);
+            ALOGV("%s: previous sync fd exists, close it\n", __func__);
             goldfish_sync_signal(info.syncFd);
             close(info.syncFd);
         }
 
         if (pImportFenceFdInfo->fd < 0) {
-            ALOGD("%s: import -1, set to -1 and exit\n", __func__);
+            ALOGV("%s: import -1, set to -1 and exit\n", __func__);
             info.syncFd = -1;
         } else {
-            ALOGD("%s: import actual fd, dup and close()\n", __func__);
+            ALOGV("%s: import actual fd, dup and close()\n", __func__);
             info.syncFd = dup(pImportFenceFdInfo->fd);
             close(pImportFenceFdInfo->fd);
         }
@@ -2748,7 +2743,7 @@ public:
         bool hasFence = pGetFdInfo->fence != VK_NULL_HANDLE;
 
         if (!hasFence) {
-            ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence\n", __func__);
+            ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence\n", __func__);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
 
@@ -2757,20 +2752,20 @@ public:
             pGetFdInfo->handleType & VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT;
 
         if (!syncFdExport) {
-            ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd fence\n", __func__);
+            ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd fence\n", __func__);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
 
         VkResult currentFenceStatus = enc->vkGetFenceStatus(device, pGetFdInfo->fence);
 
         if (VK_SUCCESS == currentFenceStatus) { // Fence already signaled
-            ALOGD("%s: VK_SUCCESS: already signaled\n", __func__);
+            ALOGV("%s: VK_SUCCESS: already signaled\n", __func__);
             *pFd = -1;
             return VK_SUCCESS;
         }
 
         if (VK_ERROR_DEVICE_LOST == currentFenceStatus) { // Other error
-            ALOGD("%s: VK_ERROR_DEVICE_LOST: Other error\n", __func__);
+            ALOGV("%s: VK_ERROR_DEVICE_LOST: Other error\n", __func__);
             *pFd = -1;
             return VK_ERROR_DEVICE_LOST;
         }
@@ -2780,7 +2775,7 @@ public:
 
             auto it = info_VkFence.find(pGetFdInfo->fence);
             if (it == info_VkFence.end()) {
-                ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence info\n", __func__);
+                ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no fence info\n", __func__);
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
             }
 
@@ -2792,7 +2787,7 @@ public:
                  VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT);
 
             if (!syncFdCreated) {
-                ALOGD("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd created\n", __func__);
+                ALOGV("%s: VK_ERROR_OUT_OF_HOST_MEMORY: no sync fd created\n", __func__);
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
             }
 
@@ -2803,7 +2798,7 @@ public:
                 pFd);
             // relinquish ownership
             info.syncFd = -1;
-            ALOGD("%s: got fd: %d\n", __func__, *pFd);
+            ALOGV("%s: got fd: %d\n", __func__, *pFd);
             return VK_SUCCESS;
         }
         return VK_ERROR_DEVICE_LOST;
@@ -2851,11 +2846,14 @@ public:
             // schedule a wait group with waitAny/waitAll
             std::vector<WorkPool::Task> tasks;
 
-            ALOGD("%s: scheduling ext waits\n", __func__);
+            ALOGV("%s: scheduling ext waits\n", __func__);
 
             for (auto fd : fencesExternalWaitFds) {
-                ALOGD("%s: wait on %d\n", __func__, fd);
-                tasks.push_back([fd] { sync_wait(fd, 3000); ALOGD("done waiting on fd %d\n", fd); });
+                ALOGV("%s: wait on %d\n", __func__, fd);
+                tasks.push_back([fd] {
+                    sync_wait(fd, 3000);
+                    ALOGV("done waiting on fd %d\n", fd);
+                });
             }
 
             if (!fencesNonExternal.empty()) {
@@ -2864,7 +2862,7 @@ public:
                                  device, waitAll, timeout] {
                     auto hostConn = mThreadingCallbacks.hostConnectionGetFunc();
                     auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
-                    ALOGD("%s: vkWaitForFences to host\n", __func__);
+                    ALOGV("%s: vkWaitForFences to host\n", __func__);
                     vkEncoder->vkWaitForFences(device, fencesNonExternal.size(), fencesNonExternal.data(), waitAll, timeout);
                 });
             }
@@ -2880,10 +2878,10 @@ public:
             }
 
             if (waitRes) {
-                ALOGD("%s: VK_SUCCESS\n", __func__);
+                ALOGV("%s: VK_SUCCESS\n", __func__);
                 return VK_SUCCESS;
             } else {
-                ALOGD("%s: VK_TIMEOUT\n", __func__);
+                ALOGV("%s: VK_TIMEOUT\n", __func__);
                 return VK_TIMEOUT;
             }
         }
@@ -3400,13 +3398,7 @@ public:
                              post_wait_sync_fds /* copy of sync fds */] {
                 auto hostConn = mThreadingCallbacks.hostConnectionGetFunc();
                 auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
-                // ALOGD("%s: begin waitidle\n", __func__);
                 auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue);
-                // if (waitIdleRes != VK_SUCCESS) {
-                    // ALOGD("%s: goofed: waitidle res %d\n", __func__, waitIdleRes);
-                // } else {
-                    // ALOGD("%s: success waitidle\n", __func__);
-                // }
 #ifdef VK_USE_PLATFORM_FUCHSIA
                 (void)externalFenceFdToSignal;
                 for (auto& event : post_wait_events) {
@@ -3419,7 +3411,7 @@ public:
                 }
 
                 if (externalFenceFdToSignal >= 0) {
-                    ALOGD("%s: external fence real signal: %d\n", __func__, externalFenceFdToSignal);
+                    ALOGV("%s: external fence real signal: %d\n", __func__, externalFenceFdToSignal);
                     goldfish_sync_signal(externalFenceFdToSignal);
                 }
 #endif
@@ -3433,7 +3425,7 @@ public:
     }
 
     VkResult on_vkQueueWaitIdle(
-        void* context, VkResult input_result,
+        void* context, VkResult,
         VkQueue queue) {
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -3445,11 +3437,12 @@ public:
         lock.unlock();
 
         if (toWait.empty()) {
+            ALOGV("%s: No queue-specific work pool items\n", __func__);
             return enc->vkQueueWaitIdle(queue);
         }
 
         for (auto handle : toWait) {
-            ALOGD("%s: waiting on work group item: %llu\n", __func__, 
+            ALOGV("%s: waiting on work group item: %llu\n", __func__, 
                   (unsigned long long)handle);
             mWorkPool.waitAll(handle);
         }
