@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7592842c_c38d1e5f",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-09-03T19:45:46Z",
+      "side": 1,
+      "message": "already initiated in primaryconfigs. Can be removed here.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 0,
+        "endLine": 1171,
+        "endChar": 69
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1bc4eb2_aaace6b1",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-09-03T19:45:46Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1173,
+        "endChar": 41
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbe6f77_e936801e",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-09-03T19:45:46Z",
+      "side": 1,
+      "message": "DEFINE_AND_VALIDATE_HOST_CONNECTION already defined, better to use this macro",
+      "range": {
+        "startLine": 1175,
+        "startChar": 0,
+        "endLine": 1184,
+        "endChar": 5
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
