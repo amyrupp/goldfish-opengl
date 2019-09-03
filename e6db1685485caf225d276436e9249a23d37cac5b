@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f2c46b4_59fa96b5",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-09-03T19:49:58Z",
+      "side": 1,
+      "message": "I tested, if I remove this, it does not work.",
+      "parentUuid": "7592842c_c38d1e5f",
+      "range": {
+        "startLine": 1168,
+        "startChar": 0,
+        "endLine": 1171,
+        "endChar": 69
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1bc4eb2_aaace6b1",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-03T19:45:46Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1173,
+        "endChar": 41
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93003e66_d65e26a4",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-09-03T19:49:58Z",
+      "side": 1,
+      "message": "I will double check this.",
+      "parentUuid": "e1bc4eb2_aaace6b1",
       "range": {
         "startLine": 1172,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1a9688_cc0caf37",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-09-03T19:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fbe6f77_e936801e",
+      "range": {
+        "startLine": 1175,
+        "startChar": 0,
+        "endLine": 1184,
+        "endChar": 5
+      },
+      "revId": "e6db1685485caf225d276436e9249a23d37cac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
