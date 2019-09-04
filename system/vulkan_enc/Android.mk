@@ -19,16 +19,17 @@ ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
     $(HOST_EMUGL_PATH)/host/include \
-    $(HOST_EMUGL_PATH)/host/include/vulkan
+    $(HOST_EMUGL_PATH)/host/include/vulkan \
+
 endif
 
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
     $(LOCAL_PATH)/../vulkan_enc \
+    frameworks/native/vulkan/include
 
 LOCAL_HEADER_LIBRARIES += \
-    hwvulkan_headers \
     vulkan_headers \
 
 endif
