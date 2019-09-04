@@ -3787,6 +3787,12 @@ public:
         if (hostRes != VK_SUCCESS) return hostRes;
 
         if (output_ahw_usage) {
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+#if PLATFORM_SDK_VERSION < 29
+            pImageFormatProperties->imageFormatProperties.maxMipLevels = 1;
+            pImageFormatProperties->imageFormatProperties.maxArrayLayers = 1;
+#endif // PLATFORM_SDK_VERSION < 29
+#endif // VK_USE_PLATFORM_ANDROID_KHR
             output_ahw_usage->androidHardwareBufferUsage =
                 getAndroidHardwareBufferUsageFromVkUsage(
                     pImageFormatInfo->flags,
