@@ -15,12 +15,13 @@ endif
 
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 
+LOCAL_C_INCLUDES += frameworks/native/vulkan/include
+
 # Only import androidemu if not building for host.
 # if building for host, we already import android-emu.
 $(call emugl-import,libandroidemu)
 
 LOCAL_HEADER_LIBRARIES += \
-    hwvulkan_headers \
     vulkan_headers \
 
 endif

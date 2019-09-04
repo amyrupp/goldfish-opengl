@@ -134,9 +134,7 @@ struct gralloc_dmaregion_t {
         memset(&goldfish_dma, 0, sizeof(goldfish_dma));
         pthread_mutex_init(&lock, NULL);
 
-        if (rcEnc->hasDirectMem()) {
-            host_memory_allocator.hostMalloc(&address_space_block, sz);
-        } else if (rcEnc->getDmaVersion() > 0) {
+        if (rcEnc->getDmaVersion() > 0) {
             goldfish_dma_create_region(sz, &goldfish_dma);
         }
     }
@@ -224,9 +222,7 @@ static bool put_gralloc_region(ExtendedRCEncoderContext *rcEnc, uint32_t sz) {
 
     gralloc_dmaregion_t* grdma = init_gralloc_dmaregion(rcEnc);
     pthread_mutex_lock(&grdma->lock);
-    if (rcEnc->hasDirectMem()) {
-        shouldDelete = put_gralloc_region_direct_mem_locked(grdma, sz);
-    } else if (rcEnc->getDmaVersion() > 0) {
+    if (rcEnc->getDmaVersion() > 0) {
         shouldDelete = put_gralloc_region_dma_locked(grdma, sz);
     } else {
         shouldDelete = false;
@@ -269,9 +265,7 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
     D("%s: for sz %u, refcount %u", __func__, sz, grdma->refcount);
     const uint32_t new_sz = std::max(grdma->sz, sz);
 
-    if (rcEnc->hasDirectMem()) {
-        gralloc_dmaregion_register_ashmem_direct_mem_locked(grdma, new_sz);
-    } else if (rcEnc->getDmaVersion() > 0) {
+    if (rcEnc->getDmaVersion() > 0) {
         gralloc_dmaregion_register_ashmem_dma_locked(grdma, new_sz);
     } else {
         ALOGE("%s: unexpected DMA type", __func__);
