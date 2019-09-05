@@ -125,7 +125,7 @@ VkResult getMemoryAndroidHardwareBufferANDROID(struct AHardwareBuffer **) { retu
 
 #ifdef HOST_BUILD
 #include "android/utils/tempfile.h"
-#endif
+#endif // HOST_BUILD
 
 static inline int
 inline_memfd_create(const char *name, unsigned int flags) {
