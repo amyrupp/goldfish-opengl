@@ -64,6 +64,7 @@ private:
     zx::vmo m_vmo;
 #endif
     QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize);
+    uint32_t mEagainReadCount = 0;
 };
 
 #endif
