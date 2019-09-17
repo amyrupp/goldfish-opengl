@@ -237,6 +237,12 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
             ALOGD("%s: Error reading from pipe: %d", __FUNCTION__, errno);
             return NULL;
         }
+
+        mEagainReadCount++;
+        if (mEagainReadCount % 1000 == 0)  {
+            ALOGD("%s: eagains on read: %u\n", __func__, mEagainReadCount);
+        }
+
     }
 
     return userReadBuf;
