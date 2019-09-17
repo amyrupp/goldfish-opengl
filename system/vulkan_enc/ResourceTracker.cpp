@@ -3759,6 +3759,16 @@ public:
             info.bufferViews.data());
     }
 
+    uint32_t gpdifp2Count = 0;
+    uint32_t gpdifp2AvgWindow = 1000;
+    std::vector<float> gpdifp2Runtimes { 1000, 0.0f };
+
+    uint64_t currus() {
+        struct timeval tv;
+        gettimeofday(&tv, 0);
+        return (uint64_t)(tv.tv_sec * 1000000ULL + tv.tv_usec);
+    }
+
     VkResult on_vkGetPhysicalDeviceImageFormatProperties2_common(
         bool isKhr,
         void* context, VkResult input_result,
@@ -3774,6 +3784,8 @@ public:
 
         VkResult hostRes;
 
+        auto beginTime = currus();
+
         if (isKhr) {
             hostRes = enc->vkGetPhysicalDeviceImageFormatProperties2KHR(
                 physicalDevice, pImageFormatInfo,
@@ -3782,6 +3794,25 @@ public:
             hostRes = enc->vkGetPhysicalDeviceImageFormatProperties2(
                 physicalDevice, pImageFormatInfo,
                 pImageFormatProperties);
+        }
+
+        auto endTime = currus();
+
+        float msDur = (endTime- beginTime) / 1000.0f;
+        gpdifp2AvgWindow = 1000;
+        if (gpdifp2Runtimes.size() != gpdifp2AvgWindow) {
+        gpdifp2Runtimes.resize(gpdifp2AvgWindow);
+        }
+        gpdifp2Runtimes[gpdifp2Count] = msDur;
+        ++gpdifp2Count;
+        if (gpdifp2Count == gpdifp2AvgWindow) {
+            gpdifp2Count = 0;
+            float avgTotal = 0.0f;
+            for (auto val : gpdifp2Runtimes) {
+                avgTotal += val;
+            }
+            avgTotal = avgTotal / ((float)gpdifp2AvgWindow);
+            ALOGD("%s: Avg runtime: %f ms\n", __func__, avgTotal);
         }
 
         if (hostRes != VK_SUCCESS) return hostRes;
