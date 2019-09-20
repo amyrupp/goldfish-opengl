@@ -1,0 +1,10 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Yahan Zhou <yahan@google.com>
+Code-Review+1: Yahan Zhou <yahan@google.com>
+Code-Review+1: Bo Hu <bohu@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Submitted-by: Bo Hu <bohu@google.com>
+Submitted-at: Fri, 20 Sep 2019 17:46:33 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1124200
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
