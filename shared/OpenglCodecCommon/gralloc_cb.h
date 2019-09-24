@@ -39,11 +39,10 @@ enum EmulatorFrameworkFormat {
 //
 struct cb_handle_t : public native_handle {
 
-    cb_handle_t(int p_fd, int p_ashmemSize, int p_usage,
+    cb_handle_t(int p_usage,
                 int p_width, int p_height, int p_frameworkFormat,
                 int p_format, int p_glFormat, int p_glType,
                 EmulatorFrameworkFormat p_emuFrameworkFormat) :
-        fd(p_fd),
         magic(BUFFER_HANDLE_MAGIC),
         usage(p_usage),
         width(p_width),
@@ -52,10 +51,6 @@ struct cb_handle_t : public native_handle {
         format(p_format),
         glFormat(p_glFormat),
         glType(p_glType),
-        ashmemSize(p_ashmemSize),
-        ashmemBase(0),
-        ashmemBasePid(0),
-        mappedPid(0),
         lockedLeft(0),
         lockedTop(0),
         lockedWidth(0),
@@ -125,7 +120,6 @@ struct cb_handle_t : public native_handle {
     }
 
     // file-descriptors
-    int fd;  // ashmem fd (-1 of ashmem region did not allocated, i.e. no SW access needed)
     QEMU_PIPE_HANDLE refcount_pipe_fd; // goldfish pipe service for gralloc refcounting fd.
 
     // ints
@@ -137,15 +131,6 @@ struct cb_handle_t : public native_handle {
     int format;             // real internal pixel format format
     int glFormat;           // OpenGL format enum used for host h/w color buffer
     int glType;             // OpenGL type enum used when uploading to host
-    int ashmemSize;         // ashmem region size for the buffer (0 unless is HW_FB buffer or
-                            //                                    s/w access is needed)
-    union {
-        intptr_t ashmemBase;    // CPU address of the mapped ashmem region
-        uint64_t padding;       // enforce same size on 32-bit/64-bit
-    } __attribute__((aligned(8)));
-
-    int ashmemBasePid;      // process id which mapped the ashmem region
-    int mappedPid;          // process id which succeeded gralloc_register call
     int lockedLeft;         // region of buffer locked for s/w write
     int lockedTop;
     int lockedWidth;

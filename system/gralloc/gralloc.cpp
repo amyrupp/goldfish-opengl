@@ -16,7 +16,7 @@
 #include <string.h>
 #include <pthread.h>
 #include <limits.h>
-#include <cutils/ashmem.h>
+//#include <cutils/ashmem.h>
 #include <unistd.h>
 #include <errno.h>
 #include <dlfcn.h>
@@ -79,8 +79,9 @@ static const bool isHidlGralloc = true;
 static const bool isHidlGralloc = false;
 #endif
 
-int32_t* getOpenCountPtr(cb_handle_t* cb) {
-    return ((int32_t*)cb->ashmemBase) + 1;
+int32_t* getOpenCountPtr(cb_handle_t* /*cb*/) {
+    //return ((int32_t*)cb->ashmemBase) + 1;
+    return 0;
 }
 
 uint32_t getAshmemColorOffset(cb_handle_t* cb) {
@@ -123,7 +124,7 @@ struct gralloc_memregions_t {
         pthread_mutex_init(&lock, NULL);
     }
 
-    MemRegionMap ashmemRegions;
+//    MemRegionMap ashmemRegions;
     pthread_mutex_t lock;
 };
 
@@ -280,24 +281,24 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
     pthread_mutex_unlock(&grdma->lock);
 }
 
-static void get_mem_region(void* ashmemBase) {
+static void get_mem_region(void* /*ashmemBase*/) {
     D("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
 
     pthread_mutex_lock(&memregions->lock);
-    ++memregions->ashmemRegions[ashmemBase];
+//    ++memregions->ashmemRegions[ashmemBase];
     pthread_mutex_unlock(&memregions->lock);
 }
 
-static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
+static bool put_mem_region(ExtendedRCEncoderContext *, void* /*ashmemBase*/) {
     D("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
-    bool shouldRemove;
+    bool shouldRemove = true;
 
     pthread_mutex_lock(&memregions->lock);
-    gralloc_memregions_t::MemRegionMap::iterator i = memregions->ashmemRegions.find(ashmemBase);
+/*    gralloc_memregions_t::MemRegionMap::iterator i = memregions->ashmemRegions.find(ashmemBase);
     if (i == memregions->ashmemRegions.end()) {
         shouldRemove = true;
         ALOGE("%s: error: tried to put a nonexistent mem region (%p)!", __func__, ashmemBase);
@@ -306,7 +307,7 @@ static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
         if (shouldRemove) {
             memregions->ashmemRegions.erase(i);
         }
-    }
+    }*/
     pthread_mutex_unlock(&memregions->lock);
 
     return shouldRemove;
@@ -324,12 +325,12 @@ static void dump_regions(ExtendedRCEncoderContext *) {
 }
 #endif
 
-static void get_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_t *cb) {
+static void get_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_t */*cb*/) {
 #if DEBUG
     dump_regions(rcEnc);
 #endif
 
-    get_mem_region((void*)cb->ashmemBase);
+//    get_mem_region((void*)cb->ashmemBase);
 
 #if DEBUG
     dump_regions(rcEnc);
@@ -338,18 +339,18 @@ static void get_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_t *cb) 
     get_gralloc_region(rcEnc);
 }
 
-static bool put_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_t *cb) {
+static bool put_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_t */*cb*/) {
 #if DEBUG
     dump_regions(rcEnc);
 #endif
 
-    const bool should_unmap = put_mem_region(rcEnc, (void*)cb->ashmemBase);
+    const bool should_unmap = put_mem_region(rcEnc, 0 /*(void*)cb->ashmemBase*/);
 
 #if DEBUG
     dump_regions(rcEnc);
 #endif
 
-    put_gralloc_region(rcEnc, cb->ashmemSize);
+    put_gralloc_region(rcEnc, 0 /*cb->ashmemSize*/);
 
     return should_unmap;
 }
@@ -363,6 +364,7 @@ struct fb_device_t {
 
 static int map_buffer(cb_handle_t *cb, void **vaddr)
 {
+#if 0
     if (cb->fd < 0 || cb->ashmemSize <= 0) {
         return -EINVAL;
     }
@@ -378,8 +380,9 @@ static int map_buffer(cb_handle_t *cb, void **vaddr)
     cb->ashmemBasePid = getpid();
     D("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
       cb, cb->ashmemBase, cb->ashmemSize);
+#endif
 
-    *vaddr = addr;
+    *vaddr = cb;
     return 0;
 }
 
@@ -599,7 +602,6 @@ static int gralloc_alloc(alloc_device_t* dev,
 #endif // PLATFORM_SDK_VERSION >= 17
     bool yuv_format = false;
 
-    int ashmem_size = 0;
     int stride = w;
 
     GLenum glFormat = 0;
@@ -738,12 +740,12 @@ static int gralloc_alloc(alloc_device_t* dev,
         if (needHostCb || (usage & GRALLOC_USAGE_HW_FB)) {
             // keep space for postCounter
             // AND openCounter for all host cb
-            ashmem_size += GOLDFISH_OFFSET_UNIT * 2;
+            //ashmem_size += GOLDFISH_OFFSET_UNIT * 2;
         }
     } else {
         if (usage & GRALLOC_USAGE_HW_FB) {
             // keep space for postCounter
-            ashmem_size += GOLDFISH_OFFSET_UNIT * 1;
+            //ashmem_size += GOLDFISH_OFFSET_UNIT * 1;
         }
     }
 
@@ -756,54 +758,20 @@ static int gralloc_alloc(alloc_device_t* dev,
         // or if the camera is doing writing
         if (yuv_format) {
             size_t yStride = (w*bpp + (align - 1)) & ~(align-1);
-            size_t uvStride = (yStride / 2 + (align - 1)) & ~(align-1);
-            size_t uvHeight = h / 2;
-            ashmem_size += yStride * h + 2 * (uvHeight * uvStride);
+            //size_t uvStride = (yStride / 2 + (align - 1)) & ~(align-1);
+            //size_t uvHeight = h / 2;
+            //ashmem_size += yStride * h + 2 * (uvHeight * uvStride);
             stride = yStride / bpp;
         } else {
             size_t bpr = (w*bpp + (align-1)) & ~(align-1);
-            ashmem_size += (bpr * h);
+            //ashmem_size += (bpr * h);
             stride = bpr / bpp;
         }
     }
 
-    D("gralloc_alloc format=%d, ashmem_size=%d, stride=%d, tid %d\n", format,
-      ashmem_size, stride, getCurrentThreadId());
-
-    //
-    // Allocate space in ashmem if needed
-    //
-    int fd = -1;
-    if (ashmem_size > 0) {
-        // round to page size;
-        ashmem_size = (ashmem_size + (PAGE_SIZE-1)) & ~(PAGE_SIZE-1);
-
-        ALOGD("%s: Creating ashmem region of size %d\n", __FUNCTION__, ashmem_size);
-        fd = ashmem_create_region("gralloc-buffer", ashmem_size);
-        if (fd < 0) {
-            ALOGE("gralloc_alloc failed to create ashmem region: %s\n",
-                    strerror(errno));
-            return -errno;
-        }
-    }
-
-    cb_handle_t *cb = new cb_handle_t(fd, ashmem_size, usage,
+    cb_handle_t *cb = new cb_handle_t(usage,
                                       w, h, frameworkFormat, format,
                                       glFormat, glType, selectedEmuFrameworkFormat);
-
-    if (ashmem_size > 0) {
-        //
-        // map ashmem region if exist
-        //
-        void *vaddr;
-        int err = map_buffer(cb, &vaddr);
-        if (err) {
-            close(fd);
-            delete cb;
-            return err;
-        }
-        cb->setFd(fd);
-    }
 
     const bool hasDMA = has_DMA_support(rcEnc);
 
@@ -830,7 +798,6 @@ static int gralloc_alloc(alloc_device_t* dev,
 
         if (!cb->hostHandle) {
             // Could not create colorbuffer on host !!!
-            close(fd);
             delete cb;
             ALOGE("%s: failed to create host cb! -EIO", __FUNCTION__);
             return -EIO;
@@ -892,9 +859,9 @@ static int gralloc_free(alloc_device_t* dev,
         int32_t openCount = 1;
         int32_t* openCountPtr = &openCount;
 
-        if (isHidlGralloc && cb->ashmemBase) {
+        /*if (isHidlGralloc && cb->ashmemBase) {
             openCountPtr = getOpenCountPtr(cb);
-        }
+        }*/
 
         if (*openCountPtr > 0) {
             D("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
@@ -905,18 +872,6 @@ static int gralloc_free(alloc_device_t* dev,
             D("A rcCloseColorBuffer is owed!!! sdk ver: %d", PLATFORM_SDK_VERSION);
             *openCountPtr = -1;
         }
-    }
-
-    //
-    // detach and unmap ashmem area if present
-    //
-    if (cb->fd > 0) {
-        if (cb->ashmemSize > 0 && cb->ashmemBase) {
-            D("%s: unmapped %p", __FUNCTION__, cb->ashmemBase);
-            munmap((void *)cb->ashmemBase, cb->ashmemSize);
-            put_gralloc_region(rcEnc, cb->ashmemSize);
-        }
-        close(cb->fd);
     }
 
     if(qemu_pipe_valid(cb->refcount_pipe_fd)) {
@@ -973,7 +928,7 @@ static int fb_post(struct framebuffer_device_t* dev, buffer_handle_t buffer)
     DEFINE_AND_VALIDATE_HOST_CONNECTION;
 
     // increment the post count of the buffer
-    intptr_t *postCountPtr = (intptr_t *)cb->ashmemBase;
+    intptr_t *postCountPtr = 0; //(intptr_t *)cb->ashmemBase;
     if (!postCountPtr) {
         // This should not happen
         return -EINVAL;
@@ -1078,29 +1033,6 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
         hostCon->unlock();
     }
 
-    //
-    // if the color buffer has ashmem region and it is not mapped in this
-    // process map it now.
-    //
-    if (cb->ashmemSize > 0 && cb->mappedPid != getpid()) {
-        void *vaddr;
-        int err = map_buffer(cb, &vaddr);
-        if (err) {
-            ERR("gralloc_register_buffer(%p): map failed: %s", cb, strerror(-err));
-            return -err;
-        }
-        cb->mappedPid = getpid();
-
-        if (isHidlGralloc) {
-            int32_t* openCountPtr = getOpenCountPtr(cb);
-            if (!*openCountPtr) *openCountPtr = 1;
-        }
-    }
-
-    if (cb->ashmemSize > 0) {
-        get_ashmem_region(rcEnc, cb);
-    }
-
     return 0;
 }
 
@@ -1126,41 +1058,9 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
         D("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
         hostCon->lock();
         rcEnc->rcCloseColorBuffer(rcEnc, cb->hostHandle);
-
-        if (isHidlGralloc) {
-            // Queue up another rcCloseColorBuffer if applicable.
-            // invariant: have ashmem.
-            if (cb->ashmemSize > 0 && cb->mappedPid == getpid()) {
-                int32_t* openCountPtr = getOpenCountPtr(cb);
-                if (*openCountPtr == -1) {
-                    D("%s: revenge of the rcCloseColorBuffer!", __func__);
-                    rcEnc->rcCloseColorBuffer(rcEnc, cb->hostHandle);
-                    *openCountPtr = -2;
-                }
-            }
-        }
         hostCon->unlock();
     }
 
-    //
-    // unmap ashmem region if it was previously mapped in this process
-    // (through register_buffer)
-    //
-    if (cb->ashmemSize > 0 && cb->mappedPid == getpid()) {
-        const bool should_unmap = put_ashmem_region(rcEnc, cb);
-        if (!should_unmap) goto done;
-
-        int err = munmap((void *)cb->ashmemBase, cb->ashmemSize);
-        if (err) {
-            ERR("gralloc_unregister_buffer(%p): unmap failed", cb);
-            return -EINVAL;
-        }
-        cb->ashmemBase = 0;
-        cb->mappedPid = 0;
-        D("%s: Unregister buffer previous mapped to pid %d", __FUNCTION__, getpid());
-    }
-
-done:
     D("gralloc_unregister_buffer(%p) done\n", cb);
     return 0;
 }
@@ -1238,11 +1138,11 @@ static int gralloc_lock(gralloc_module_t const* module,
     if (cb->canBePosted() || sw_read || sw_write ||
             hw_cam_write || hw_cam_read ||
             hw_vid_enc_read) {
-        if (cb->ashmemBasePid != getpid() || !cb->ashmemBase) {
+        /*if (cb->ashmemBasePid != getpid() || !cb->ashmemBase) {
             return -EACCES;
-        }
+        }*/
 
-        cpu_addr = (void *)(cb->ashmemBase + getAshmemColorOffset(cb));
+        cpu_addr = 0; //(void *)(cb->ashmemBase + getAshmemColorOffset(cb));
     }
 
     if (cb->hostHandle) {
@@ -1312,7 +1212,7 @@ static int gralloc_lock(gralloc_module_t const* module,
         }
 
         if (has_DMA_support(rcEnc)) {
-            gralloc_dmaregion_register_ashmem(rcEnc, cb->ashmemSize);
+            gralloc_dmaregion_register_ashmem(rcEnc, 0 /*cb->ashmemSize*/);
         }
         hostCon->unlock();
     }
@@ -1365,7 +1265,7 @@ static int gralloc_unlock(gralloc_module_t const* module,
         DEFINE_AND_VALIDATE_HOST_CONNECTION;
         hostCon->lock();
 
-        void *cpu_addr = (void *)(cb->ashmemBase + getAshmemColorOffset(cb));
+        void *cpu_addr = 0; //(void *)(cb->ashmemBase + getAshmemColorOffset(cb));
 
         char* rgb_addr = (char *)cpu_addr;
         if (cb->lockedWidth < cb->width || cb->lockedHeight < cb->height) {
