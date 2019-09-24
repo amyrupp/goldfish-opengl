@@ -128,8 +128,8 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
     }
 
     pProperties->memoryTypeBits = memoryTypeBits;
-    pProperties->allocationSize =
-        cb_handle->ashmemBase ? cb_handle->ashmemSize : 0;
+    pProperties->allocationSize = 0;
+//        cb_handle->ashmemBase ? cb_handle->ashmemSize : 0;
 
     return VK_SUCCESS;
 }
