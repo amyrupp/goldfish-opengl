@@ -20,6 +20,16 @@
 
 namespace goldfish_vk {
 
+namespace {
+uint32_t getAHardwareBufferHostHandle(const AHardwareBuffer* ahb)
+{
+    const native_handle_t *n = AHardwareBuffer_getNativeHandle(ahb);
+    const cb_handle_t* cb = cb_handle_t::from_native_handle(n);
+    return cb->hostHandle;
+}
+
+} // namespace
+
 // From Intel ANV implementation.
 /* Construct ahw usage mask from image usage bits, see
  * 'AHardwareBuffer Usage Equivalence' in Vulkan spec.
@@ -109,11 +119,7 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
         ahbFormatProps->suggestedYChromaOffset = VK_CHROMA_LOCATION_MIDPOINT;
     }
 
-    const native_handle_t *handle =
-       AHardwareBuffer_getNativeHandle(buffer);
-    const cb_handle_t* cb_handle =
-        reinterpret_cast<const cb_handle_t*>(handle);
-    uint32_t colorBufferHandle = cb_handle->hostHandle;
+    uint32_t colorBufferHandle = getAHardwareBufferHostHandle(buffer);
 
     if (!colorBufferHandle) {
         return VK_ERROR_INVALID_EXTERNAL_HANDLE;
@@ -164,11 +170,7 @@ VkResult importAndroidHardwareBuffer(
         return VK_ERROR_INVALID_EXTERNAL_HANDLE;
     }
 
-    const native_handle_t *handle =
-       AHardwareBuffer_getNativeHandle(info->buffer);
-    const cb_handle_t* cb_handle =
-        reinterpret_cast<const cb_handle_t*>(handle);
-    uint32_t colorBufferHandle = cb_handle->hostHandle;
+    uint32_t colorBufferHandle = getAHardwareBufferHostHandle(info->buffer);
 
     if (!colorBufferHandle) {
         return VK_ERROR_INVALID_EXTERNAL_HANDLE;
