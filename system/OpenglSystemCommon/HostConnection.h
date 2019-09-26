@@ -33,6 +33,8 @@
 
 #include <string>
 
+class GoldfishAddressSpaceGraphics;
+
 class GLEncoder;
 struct gl_client_context_t;
 class GL2Encoder;
@@ -219,6 +221,10 @@ private:
     mutable std::mutex m_lock;
 #else
     mutable android::Mutex m_lock;
+#endif
+
+#ifdef HOST_BUILD
+    GoldfishAddressSpaceGraphics* m_as_graphics;
 #endif
 };
 
