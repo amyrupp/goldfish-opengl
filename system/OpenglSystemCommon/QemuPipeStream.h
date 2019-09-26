@@ -57,6 +57,9 @@ private:
     unsigned char *m_buf;
     size_t m_read;
     size_t m_readLeft;
+
+    size_t m_totalSend;
+    size_t m_notifs;
 #ifdef __Fuchsia__
     fuchsia::hardware::goldfish::pipe::DeviceSyncPtr m_device;
     fuchsia::hardware::goldfish::pipe::PipeSyncPtr m_pipe;
