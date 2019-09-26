@@ -15,6 +15,8 @@
 #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
 #define ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
 
+#include "android/base/ring_buffer.h"
+
 #include <inttypes.h>
 #include <stddef.h>
 
@@ -24,6 +26,7 @@
 
 class GoldfishAddressSpaceBlock;
 class GoldfishAddressSpaceHostMemoryAllocator;
+class GoldfishAddressSpaceGraphics;
 
 #ifdef HOST_BUILD
 
@@ -58,6 +61,7 @@ private:
 
     friend class GoldfishAddressSpaceBlock;
     friend class GoldfishAddressSpaceHostMemoryAllocator;
+    friend class GoldfishAddressSpaceGraphics;
 };
 
 class GoldfishAddressSpaceBlock {
@@ -66,6 +70,7 @@ public:
     ~GoldfishAddressSpaceBlock();
 
     bool allocate(GoldfishAddressSpaceBlockProvider *provider, size_t size);
+    bool claimShared(GoldfishAddressSpaceBlockProvider *provider, uint64_t offset, uint64_t size);
     uint64_t physAddr() const;
     uint64_t hostAddr() const;
     uint64_t offset() const { return m_offset; }
@@ -98,6 +103,7 @@ private:
     uint64_t  m_host_addr;
     uint64_t  m_offset;
     uint64_t  m_size;
+    bool      m_is_shared_mapping;
 };
 
 class GoldfishAddressSpaceHostMemoryAllocator {
@@ -109,6 +115,93 @@ public:
 
 private:
     GoldfishAddressSpaceBlockProvider m_provider;
+};
+
+class GoldfishAddressSpaceGraphics {
+public:
+    static const int kDeviceId = 0;
+    static const int kDeviceVersion = 1;
+    
+    static const int kRingInfoSize = 4096;
+    static const int kToHostRingInfoOffset = 0;
+    static const int kFromHostRingInfoOffset = kRingInfoSize;
+    static const int kToHostRingBufferOffset = kRingInfoSize * 2;
+    static const int kRingSize = 16384;
+    static const int kFromHostRingBufferOffset = kToHostRingBufferOffset + kRingSize;
+
+    enum Command {
+        AllocOrGetOffset = 0,
+        GetSize = 1,
+        GuestInitializedRings = 2,
+        NotifyAvailable = 3,
+        Echo = 4,
+        EchoAsync = 5,
+        EchoAsyncStart = 6,
+        EchoAsyncStop = 7,
+        EchoAsyncWithHangup = 8,
+        CreateConsumer = 9,
+        DestroyConsumer = 10,
+        SetAndCreateOpenglConsumer = 11,
+    };
+
+    enum HostRingState {
+        NeedNotify = 0,
+        CanConsume = 1,
+        CanConsumeButWillHangup = 1,
+    };
+
+    GoldfishAddressSpaceGraphics();
+    ~GoldfishAddressSpaceGraphics();
+
+    void connectConsumer();
+    void destroyConsumer();
+
+    ssize_t transfer(
+        const void* writeBuffer, size_t writeSize,
+        void* readBuffer, size_t readSize);
+
+    // For testing/benchmark purposes
+    void echo();
+    void echoAsync();
+    void echoAsyncStop();
+    void echoAsyncWithHangup(int trials);
+
+    struct Benchmark {
+        uint32_t count;
+        uint64_t duration;
+        uint64_t start;
+        uint64_t end;
+        uint32_t interval;
+        uint32_t hangups;
+    };
+private:
+    uint64_t ping(uint64_t);
+
+    void ringWriteFullyWithHangup(
+        const void* writeBuffer, size_t writeSize);
+
+    struct Ring {
+        ring_buffer* ring;
+        ring_buffer_view view;
+    };
+
+    GoldfishAddressSpaceBlockProvider m_provider;
+    GoldfishAddressSpaceBlock m_block;
+
+    uint64_t m_offset;
+    uint64_t m_size;
+    bool m_valid;
+    char* m_shared_buffer;
+
+    Ring m_to_host;
+    Ring m_from_host;
+    uint32_t m_ring_version;
+    Benchmark m_bench;
+    Benchmark m_bench2;
+    Benchmark m_bench3;
+
+    char m_echo_buffer[1024];
+    char m_echo_readback_buffer[1024];
 };
 
 #endif  // #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
