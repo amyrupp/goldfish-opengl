@@ -40,7 +40,10 @@ $(call emugl-export,SHARED_LIBRARIES,libcutils libutils liblog)
 
 ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 $(call emugl-export,SHARED_LIBRARIES,android-emu-shared)
+else
+$(call emugl-export,SHARED_LIBRARIES,libandroidemu)
 endif
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
+$(call emugl-export,C_INCLUDES,$(LOCAL_PATH)/../../android-emu)
 $(call emugl-end-module)
