@@ -164,7 +164,19 @@ HostConnection* HostConnection::connect(HostConnection* con) {
     const enum HostConnectionType connType = getConnectionTypeFromProperty();
 
     switch (connType) {
-        default:
+        case HOST_CONNECTION_ADDRESS_SPACE: {
+            AddressSpaceStream *stream = new AddressSpaceStream(new GoldfishAddressSpaceGraphics);
+            if (!stream) {
+                ALOGE("Failed to create AddressSpaceStream for host connection!!!\n");
+                delete con;
+                return NULL;
+            }
+            con->m_connectionType = HOST_CONNECTION_ADDRESS_SPACE;
+            con->m_stream = stream;
+            con->m_grallocHelper = &m_goldfishGralloc;
+            con->m_processPipe = &m_goldfishProcessPipe;
+            break;
+        }
         case HOST_CONNECTION_ADDRESS_SPACE: // Not implemented yet
             ALOGE("Trying to use address space graphics device, not implemented yet\n");
         case HOST_CONNECTION_QEMU_PIPE: {
