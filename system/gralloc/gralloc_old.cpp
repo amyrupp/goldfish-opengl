@@ -13,6 +13,11 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
+#if PLATFORM_SDK_VERSION >= 30
+#error This file should not be compiler for PLATFORM_SDK_VERSION of 30 or above.
+#endif
+
 #include <string.h>
 #include <pthread.h>
 #include <limits.h>
@@ -27,6 +32,8 @@
 #else
 #include "../../shared/OpenglCodecCommon/gralloc_cb_old.h"
 #endif
+
+#include "gralloc_common.h"
 
 #include "goldfish_dma.h"
 #include "goldfish_address_space.h"
@@ -510,18 +517,6 @@ static void updateHostColorBuffer(cb_handle_old_t* cb,
     }
 }
 
-#ifndef GL_RGBA16F
-#define GL_RGBA16F                        0x881A
-#endif // GL_RGBA16F
-#ifndef GL_HALF_FLOAT
-#define GL_HALF_FLOAT                     0x140B
-#endif // GL_HALF_FLOAT
-#ifndef GL_RGB10_A2
-#define GL_RGB10_A2                       0x8059
-#endif // GL_RGB10_A2
-#ifndef GL_UNSIGNED_INT_2_10_10_10_REV
-#define GL_UNSIGNED_INT_2_10_10_10_REV    0x8368
-#endif // GL_UNSIGNED_INT_2_10_10_10_REV
 //
 // gralloc device functions (alloc interface)
 //
