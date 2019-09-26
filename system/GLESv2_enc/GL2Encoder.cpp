@@ -1306,9 +1306,9 @@ void GL2Encoder::flushDrawCall() {
     // now that we are using real GPU buffers on host,
     // set this to every 200 draw calls
     // (tuned on z840 linux NVIDIA Quadro K2200)
-    if (m_drawCallFlushCount % 200 == 0) {
-        m_stream->flush();
-    }
+    // if (m_drawCallFlushCount % 800 == 0) {
+        // m_stream->flush();
+    // }
     m_drawCallFlushCount++;
 }
 
@@ -1463,6 +1463,7 @@ void GL2Encoder::s_glDrawArraysNullAEMU(void *self, GLenum mode, GLint first, GL
         ctx->sendVertexAttributes(0, count, false);
         ctx->m_glDrawArraysNullAEMU_enc(ctx, mode, first, count);
     }
+    ctx->flushDrawCall();
 }
 
 void GL2Encoder::s_glDrawElementsNullAEMU(void *self, GLenum mode, GLsizei count, GLenum type, const void *indices)
@@ -3078,6 +3079,7 @@ GLboolean GL2Encoder::s_glUnmapBuffer(void* self, GLenum target) {
                 buf->m_mappedAccess,
                 (void*)((char*)buf->m_fixedBuffer.ptr() + buf->m_mappedOffset),
                 &host_res);
+        host_res = GL_TRUE;
     }
 
     buf->m_mapped = false;
