@@ -23,6 +23,9 @@
 #include <log/log.h>
 #endif
 
+#include <errno.h>
+#include <sys/time.h>
+
 #include "goldfish_address_space.h"
 
 namespace {
@@ -286,4 +289,3 @@ void GoldfishAddressSpaceHostMemoryAllocator::hostFree(GoldfishAddressSpaceBlock
 
     block->replace(NULL);
 }
-
