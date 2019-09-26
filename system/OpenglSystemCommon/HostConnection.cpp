@@ -15,6 +15,10 @@
 */
 #include "HostConnection.h"
 
+#ifdef HOST_BUILD
+#include "goldfish_address_space.h"
+#endif
+
 #ifdef GOLDFISH_NO_GL
 struct gl_client_context_t {
     int placeholder;
@@ -53,6 +57,7 @@ using goldfish_vk::VkEncoder;
 
 #include "ProcessPipe.h"
 #include "QemuPipeStream.h"
+#include "AddressSpaceStream.h"
 #include "TcpStream.h"
 #include "ThreadInfo.h"
 
@@ -77,6 +82,7 @@ enum HostConnectionType {
     HOST_CONNECTION_TCP = 0,
     HOST_CONNECTION_QEMU_PIPE = 1,
     HOST_CONNECTION_VIRTIO_GPU = 2,
+    HOST_CONNECTION_ADDRESS_SPACE = 3,
 };
 
 class GoldfishGralloc : public Gralloc
@@ -114,7 +120,8 @@ HostConnection::HostConnection() :
     m_checksumHelper(),
     m_glExtensions(),
     m_grallocOnly(true),
-    m_noHostError(false)
+    m_noHostError(false),
+    m_as_graphics(NULL)
 {
 }
 
@@ -129,16 +136,36 @@ HostConnection::~HostConnection()
     delete m_glEnc;
     delete m_gl2Enc;
     delete m_rcEnc;
+
+    if (m_as_graphics) {
+        delete m_as_graphics;
+    }
 }
 
 // static
 HostConnection* HostConnection::connect(HostConnection* con) {
     if (!con) return con;
 
-    const enum HostConnectionType connType = HOST_CONNECTION_VIRTIO_GPU;
+    const enum HostConnectionType connType = HOST_CONNECTION_ADDRESS_SPACE;
+    // const enum HostConnectionType connType = HOST_CONNECTION_VIRTIO_GPU;
 
     switch (connType) {
         default:
+        case HOST_CONNECTION_ADDRESS_SPACE: {
+                                                ALOGE("HOST_CONNECTION_ADDRESS_SPACE: unimplemented");
+            AddressSpaceStream *stream = new AddressSpaceStream();
+                                                ALOGE("HOST_CONNECTION_ADDRESS_SPACE: unimplemented");
+            if (!stream) {
+                ALOGE("Failed to create AddressSpaceStream for host connection!!!\n");
+                delete con;
+                return NULL;
+            }
+            con->m_stream = stream;
+            con->m_grallocHelper = &m_goldfishGralloc;
+            con->m_processPipe = &m_goldfishProcessPipe;
+                                                ALOGE("HOST_CONNECTION_ADDRESS_SPACE: unimplemented");
+            break;
+        }
         case HOST_CONNECTION_QEMU_PIPE: {
             QemuPipeStream *stream = new QemuPipeStream(STREAM_BUFFER_SIZE);
             if (!stream) {
@@ -206,6 +233,15 @@ HostConnection* HostConnection::connect(HostConnection* con) {
 
     ALOGD("HostConnection::get() New Host Connection established %p, tid %d\n",
           con, getCurrentThreadId());
+
+    // ALOGD("Address space echo latency check\n");
+    // if (!con->m_as_graphics) {
+    //     con->m_as_graphics = new GoldfishAddressSpaceGraphics;
+    // }
+
+    // con->m_as_graphics->echoAsyncWithHangup(1000);
+
+    // ALOGD("Address space echo latency check done\n");
     return con;
 }
 
