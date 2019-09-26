@@ -1,0 +1,138 @@
+/*
+* Copyright 2011 The Android Open Source Project
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+* http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+#ifndef __GRALLOC_CB_30_H__
+#define __GRALLOC_CB_30_H__
+
+#include <hardware/hardware.h>
+#include <hardware/gralloc.h>
+#include <cutils/native_handle.h>
+
+#include "gralloc_cb_common.h"
+#include "qemu_pipe.h"
+
+struct cb_handle_30_t : public native_handle_t {
+    static constexpr uint32_t MAGIC = 0x51525354;
+
+    cb_handle_30_t(
+        int32_t p_usage,
+        int32_t p_width,
+        int32_t p_height,
+        int32_t p_frameworkFormat,
+        int32_t p_format,
+        int32_t p_glFormat,
+        int32_t p_glType,
+        EmulatorFrameworkFormat p_emuFrameworkFormat)
+            : addressSpaceFd(-1),
+              refcountPipeFd(QEMU_PIPE_INVALID_HANDLE),
+              magic(MAGIC),
+              usage(p_usage),
+              width(p_width),
+              height(p_height),
+              frameworkFormat(p_frameworkFormat),
+              format(p_format),
+              glFormat(p_glFormat),
+              glType(p_glType),
+              emuFrameworkFormat(p_emuFrameworkFormat),
+              mmapedPid(-1),
+              mmapedSize(0),
+              mmapedPtrLo(0),
+              mmapedPtrHi(0),
+              lockedLeft(0),
+              lockedTop(0),
+              lockedWidth(0),
+              hostHandle(-1)
+    {
+        version = sizeof(native_handle_t);
+        setNumFds(0);
+    }
+
+    ~cb_handle_30_t() {
+        if (addressSpaceFd >= 0) { ::close(addressSpaceFd); }
+        if (qemu_pipe_valid(refcountPipeFd)) { qemu_pipe_close(addressSpaceFd); }
+    }
+
+    uint32_t allocationSize() const {
+        return mmapedSize;
+    }
+
+    void* getMmapedPtr() const {
+        const uint64_t addr = (uint64_t(mmapedPtrHi) << 32) | mmapedPtrLo;
+        return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+    }
+
+    void setMmapedPtr(void* ptr) {
+        const uint64_t addr = static_cast<uint64_t>(reinterpret_cast<uintptr_t>(ptr));
+        mmapedPtrLo = uint32_t(addr);
+        mmapedPtrHi = uint32_t(addr >> 32);
+    }
+
+    bool isValid() const { return magic == MAGIC; }
+
+    void setNumFds(int n) {
+        numFds = n;
+        numInts = (sizeof(cb_handle_30_t) - sizeof(native_handle_t)
+                   - n * sizeof(int32_t)) / sizeof(int32_t);
+    }
+
+    static cb_handle_30_t* from_native_handle(native_handle_t* n) {
+        cb_handle_30_t* h = static_cast<cb_handle_30_t*>(n);
+        return h->isValid() ? h : nullptr;
+    }
+
+    static const cb_handle_30_t* from_native_handle(const native_handle_t* n) {
+        const cb_handle_30_t* h = static_cast<const cb_handle_30_t*>(n);
+        return h->isValid() ? h : nullptr;
+    }
+
+    static cb_handle_30_t* from_raw_pointer(void* ptr) {
+        return from_native_handle(static_cast<native_handle_t*>(ptr));
+    }
+
+    static const cb_handle_30_t* from_raw_pointer(const void* ptr) {
+        return from_native_handle(static_cast<const native_handle_t*>(ptr));
+    }
+
+    static cb_handle_30_t* from_raw_pointer_unconst(const void* ptr) {
+        return const_cast<cb_handle_30_t*>(from_raw_pointer(ptr));
+    }
+
+    // fds
+    int32_t addressSpaceFd;
+    QEMU_PIPE_HANDLE refcountPipeFd;
+
+    // ints
+    uint32_t magic;              // magic number (as type information)
+    int32_t  usage;              // usage bits the buffer was created with
+    int32_t  width;              // buffer width
+    int32_t  height;             // buffer height
+    int32_t  frameworkFormat;    // format requested by the Android framework
+    int32_t  format;             // real internal pixel format format
+    int32_t  glFormat;           // OpenGL format enum used for host h/w color buffer
+    int32_t  glType;             // OpenGL type enum used when uploading to host
+    int32_t  emuFrameworkFormat; //
+    int32_t  mmapedPid;          // memory mmaped fields: pid, size, offset
+    uint32_t mmapedSize;
+    uint32_t mmapedPtrLo;
+    uint32_t mmapedPtrHi;
+    int32_t  lockedLeft;         // region of buffer locked for s/w write
+    int32_t  lockedTop;
+    int32_t  lockedWidth;
+    int32_t  lockedHeight;
+    int32_t  hostHandle;         //
+};
+
+#endif //__GRALLOC_CB_30_H__
