@@ -47,9 +47,15 @@ public:
     }
 
     ssize_t write(const void *buffer, size_t size) override {
-        uint8_t* streamBuf = (uint8_t*)mStream->alloc(size);
-        memcpy(streamBuf, buffer, size);
-        return size;
+        if (size > 8192) {
+            mStream->flush();
+            mStream->writeFully(buffer, size);
+            return size;
+        } else {
+            uint8_t* streamBuf = (uint8_t*)mStream->alloc(size);
+            memcpy(streamBuf, buffer, size);
+            return size;
+        }
     }
 
     ssize_t read(void *buffer, size_t size) override {

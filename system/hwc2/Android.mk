@@ -39,7 +39,8 @@ emulator_hwcomposer_c_includes += \
     device/generic/goldfish-opengl/system/OpenglSystemCommon \
     device/generic/goldfish-opengl/host/include/libOpenglRender \
     device/generic/goldfish-opengl/shared/OpenglCodecCommon \
-    device/generic/goldfish-opengl/system/renderControl_enc
+    device/generic/goldfish-opengl/system/renderControl_enc \
+    device/generic/goldfish-opengl/android-emu \
 
 emulator_hwcomposer_relative_path := hw
 
