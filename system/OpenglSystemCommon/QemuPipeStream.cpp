@@ -35,7 +35,9 @@ QemuPipeStream::QemuPipeStream(size_t bufSize) :
     m_bufsize(bufSize),
     m_buf(NULL),
     m_read(0),
-    m_readLeft(0)
+    m_readLeft(0),
+    m_totalSend(0),
+    m_notifs(0)
 {
 }
 
@@ -100,7 +102,9 @@ void *QemuPipeStream::allocBuffer(size_t minSize)
 int QemuPipeStream::commitBuffer(size_t size)
 {
     if (size == 0) return 0;
-    return writeFully(m_buf + kWriteOffset, size);
+    int res = writeFully(m_buf + kWriteOffset, size);
+    m_totalSend += size;
+    return res;
 }
 
 int QemuPipeStream::writeFully(const void *buf, size_t len)
@@ -123,6 +127,7 @@ int QemuPipeStream::writeFully(const void *buf, size_t len)
 
     while (res > 0) {
         ssize_t stat = qemu_pipe_write(m_sock, (const char *)(buf) + (len - res), res);
+        ++m_notifs;
         if (stat > 0) {
             res -= stat;
             continue;
@@ -140,6 +145,15 @@ int QemuPipeStream::writeFully(const void *buf, size_t len)
                 strerror(errno));
         abort();
     }
+
+    float mb = (float)m_totalSend / 1048576.0f;
+    if (mb > 25.0f) {
+        ALOGD("%s: sent %f mb with %zu notifs. %f mb/notif\n", __func__,
+              mb, m_notifs, mb / (float)m_notifs);
+        m_notifs = 0;
+        m_totalSend = 0;
+
+    }
     //DBG("<< QemuPipeStream::writeFully %d\n", len );
     return retval;
 }
@@ -156,6 +170,8 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
 const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, void *userReadBufPtr, size_t totalReadSize) {
 
     unsigned char* userReadBuf = static_cast<unsigned char*>(userReadBufPtr);
+
+    m_totalSend += writeSize;
 
     if (!valid()) return NULL;
 
