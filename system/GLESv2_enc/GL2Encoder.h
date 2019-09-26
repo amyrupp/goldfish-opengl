@@ -28,6 +28,9 @@ class GL2Encoder : public gl2_encoder_context_t {
 public:
     GL2Encoder(IOStream *stream, ChecksumCalculator* protocol);
     virtual ~GL2Encoder();
+    void setUsingPipe(bool usingPipe) {
+        m_usingPipeStream = usingPipe;
+    }
     void setNoHostError(bool noHostError) {
         m_noHostError = noHostError;
     }
@@ -131,6 +134,7 @@ private:
 
     FixedBuffer m_fixedBuffer;
 
+    bool m_usingPipeStream;
     int m_drawCallFlushCount;
 
     bool m_primitiveRestartEnabled;
