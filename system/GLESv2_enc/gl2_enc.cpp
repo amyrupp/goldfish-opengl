@@ -5007,18 +5007,26 @@ void glShaderString_enc(void *self , GLuint shader, const GLchar* string, GLsize
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_string + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
-	buf = stream->alloc(totalSize);
+	buf = stream->alloc(8 + 4);
 	ptr = buf;
 	int tmp = OP_glShaderString;memcpy(ptr, &tmp, 4); ptr += 4;
 	memcpy(ptr, &totalSize, 4);  ptr += 4;
 
 		memcpy(ptr, &shader, 4); ptr += 4;
-	*(unsigned int *)(ptr) = __size_string; ptr += 4;
-	memcpy(ptr, string, __size_string);ptr += __size_string;
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	stream->flush();
+	stream->writeFully(&__size_string,4);
+	if (useChecksum) checksumCalculator->addBuffer(&__size_string,4);
+		stream->writeFully(string, __size_string);
+		if (useChecksum) checksumCalculator->addBuffer(string, __size_string);
+	buf = stream->alloc(4);
+	ptr = buf;
 		memcpy(ptr, &len, 4); ptr += 4;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
-	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+	buf = stream->alloc(checksumSize);
+	if (useChecksum) checksumCalculator->writeChecksum(buf, checksumSize);
 
 }
 
@@ -5249,10 +5257,10 @@ void glUnmapBufferAEMU_enc(void *self , GLenum target, GLintptr offset, GLsizeip
 	const unsigned int __size_out_res =  (sizeof(GLboolean));
 	 unsigned char *ptr;
 	 unsigned char *buf;
-	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_guest_buffer + 0 + 2*4;
+	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_guest_buffer + __size_out_res + 2*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
-	buf = stream->alloc(totalSize);
+	buf = stream->alloc(8 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glUnmapBufferAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
 	memcpy(ptr, &totalSize, 4);  ptr += 4;
@@ -5261,25 +5269,24 @@ void glUnmapBufferAEMU_enc(void *self , GLenum target, GLintptr offset, GLsizeip
 		memcpy(ptr, &offset, 4); ptr += 4;
 		memcpy(ptr, &length, 4); ptr += 4;
 		memcpy(ptr, &access, 4); ptr += 4;
-	*(unsigned int *)(ptr) = __size_guest_buffer; ptr += 4;
-	if (guest_buffer != NULL) memcpy(ptr, guest_buffer, __size_guest_buffer);ptr += __size_guest_buffer;
-	*(unsigned int *)(ptr) = __size_out_res; ptr += 4;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
-	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
-
-	stream->readback(out_res, __size_out_res);
-	if (useChecksum) checksumCalculator->addBuffer(out_res, __size_out_res);
-	if (useChecksum) {
-		unsigned char *checksumBufPtr = NULL;
-		unsigned char checksumBuf[ChecksumCalculator::kMaxChecksumSize];
-		if (checksumSize > 0) checksumBufPtr = &checksumBuf[0];
-		stream->readback(checksumBufPtr, checksumSize);
-		if (!checksumCalculator->validate(checksumBufPtr, checksumSize)) {
-			ALOGE("glUnmapBufferAEMU: GL communication error, please report this issue to b.android.com.\n");
-			abort();
-		}
+	stream->flush();
+	stream->writeFully(&__size_guest_buffer,4);
+	if (useChecksum) checksumCalculator->addBuffer(&__size_guest_buffer,4);
+	if (guest_buffer != NULL) {
+		stream->writeFully(guest_buffer, __size_guest_buffer);
+		if (useChecksum) checksumCalculator->addBuffer(guest_buffer, __size_guest_buffer);
 	}
+	buf = stream->alloc(__size_out_res + 1*4);
+	ptr = buf;
+	*(unsigned int *)(ptr) = __size_out_res; ptr += 4;
+	memcpy(ptr, out_res, __size_out_res);ptr += __size_out_res;
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	buf = stream->alloc(checksumSize);
+	if (useChecksum) checksumCalculator->writeChecksum(buf, checksumSize);
+
 }
 
 void glFlushMappedBufferRangeAEMU_enc(void *self , GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer)
@@ -5296,7 +5303,7 @@ void glFlushMappedBufferRangeAEMU_enc(void *self , GLenum target, GLintptr offse
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + 4 + 4 + __size_guest_buffer + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
-	buf = stream->alloc(totalSize);
+	buf = stream->alloc(8 + 4 + 4 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glFlushMappedBufferRangeAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
 	memcpy(ptr, &totalSize, 4);  ptr += 4;
@@ -5305,11 +5312,17 @@ void glFlushMappedBufferRangeAEMU_enc(void *self , GLenum target, GLintptr offse
 		memcpy(ptr, &offset, 4); ptr += 4;
 		memcpy(ptr, &length, 4); ptr += 4;
 		memcpy(ptr, &access, 4); ptr += 4;
-	*(unsigned int *)(ptr) = __size_guest_buffer; ptr += 4;
-	if (guest_buffer != NULL) memcpy(ptr, guest_buffer, __size_guest_buffer);ptr += __size_guest_buffer;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
-	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+	stream->flush();
+	stream->writeFully(&__size_guest_buffer,4);
+	if (useChecksum) checksumCalculator->addBuffer(&__size_guest_buffer,4);
+	if (guest_buffer != NULL) {
+		stream->writeFully(guest_buffer, __size_guest_buffer);
+		if (useChecksum) checksumCalculator->addBuffer(guest_buffer, __size_guest_buffer);
+	}
+	buf = stream->alloc(checksumSize);
+	if (useChecksum) checksumCalculator->writeChecksum(buf, checksumSize);
 
 }
 
@@ -8227,19 +8240,27 @@ void glProgramBinary_enc(void *self , GLuint program, GLenum binaryFormat, const
 	 const size_t sizeWithoutChecksum = 8 + 4 + 4 + __size_binary + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
-	buf = stream->alloc(totalSize);
+	buf = stream->alloc(8 + 4 + 4);
 	ptr = buf;
 	int tmp = OP_glProgramBinary;memcpy(ptr, &tmp, 4); ptr += 4;
 	memcpy(ptr, &totalSize, 4);  ptr += 4;
 
 		memcpy(ptr, &program, 4); ptr += 4;
 		memcpy(ptr, &binaryFormat, 4); ptr += 4;
-	*(unsigned int *)(ptr) = __size_binary; ptr += 4;
-	memcpy(ptr, binary, __size_binary);ptr += __size_binary;
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	stream->flush();
+	stream->writeFully(&__size_binary,4);
+	if (useChecksum) checksumCalculator->addBuffer(&__size_binary,4);
+		stream->writeFully(binary, __size_binary);
+		if (useChecksum) checksumCalculator->addBuffer(binary, __size_binary);
+	buf = stream->alloc(4);
+	ptr = buf;
 		memcpy(ptr, &length, 4); ptr += 4;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
-	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+	buf = stream->alloc(checksumSize);
+	if (useChecksum) checksumCalculator->writeChecksum(buf, checksumSize);
 
 }
 
@@ -10699,18 +10720,26 @@ void glDrawArraysIndirectDataAEMU_enc(void *self , GLenum mode, const void* indi
 	 const size_t sizeWithoutChecksum = 8 + 4 + __size_indirect + 4 + 1*4;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
-	buf = stream->alloc(totalSize);
+	buf = stream->alloc(8 + 4);
 	ptr = buf;
 	int tmp = OP_glDrawArraysIndirectDataAEMU;memcpy(ptr, &tmp, 4); ptr += 4;
 	memcpy(ptr, &totalSize, 4);  ptr += 4;
 
 		memcpy(ptr, &mode, 4); ptr += 4;
-	*(unsigned int *)(ptr) = __size_indirect; ptr += 4;
-	memcpy(ptr, indirect, __size_indirect);ptr += __size_indirect;
+
+	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
+	stream->flush();
+	stream->writeFully(&__size_indirect,4);
+	if (useChecksum) checksumCalculator->addBuffer(&__size_indirect,4);
+		stream->writeFully(indirect, __size_indirect);
+		if (useChecksum) checksumCalculator->addBuffer(indirect, __size_indirect);
+	buf = stream->alloc(4);
+	ptr = buf;
 		memcpy(ptr, &datalen, 4); ptr += 4;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
-	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
+	buf = stream->alloc(checksumSize);
+	if (useChecksum) checksumCalculator->writeChecksum(buf, checksumSize);
 
 }
 
