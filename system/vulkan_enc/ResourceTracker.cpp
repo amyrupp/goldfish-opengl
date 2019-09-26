@@ -3784,7 +3784,7 @@ public:
 
         VkResult hostRes;
 
-        auto beginTime = currus();
+        // auto beginTime = currus();
 
         if (isKhr) {
             hostRes = enc->vkGetPhysicalDeviceImageFormatProperties2KHR(
@@ -3796,24 +3796,24 @@ public:
                 pImageFormatProperties);
         }
 
-        auto endTime = currus();
+        // auto endTime = currus();
 
-        float msDur = (endTime- beginTime) / 1000.0f;
-        gpdifp2AvgWindow = 1000;
-        if (gpdifp2Runtimes.size() != gpdifp2AvgWindow) {
-        gpdifp2Runtimes.resize(gpdifp2AvgWindow);
-        }
-        gpdifp2Runtimes[gpdifp2Count] = msDur;
-        ++gpdifp2Count;
-        if (gpdifp2Count == gpdifp2AvgWindow) {
-            gpdifp2Count = 0;
-            float avgTotal = 0.0f;
-            for (auto val : gpdifp2Runtimes) {
-                avgTotal += val;
-            }
-            avgTotal = avgTotal / ((float)gpdifp2AvgWindow);
-            ALOGD("%s: Avg runtime: %f ms\n", __func__, avgTotal);
-        }
+        // float msDur = (endTime- beginTime) / 1000.0f;
+        // gpdifp2AvgWindow = 1000;
+        // if (gpdifp2Runtimes.size() != gpdifp2AvgWindow) {
+        // gpdifp2Runtimes.resize(gpdifp2AvgWindow);
+        // }
+        // gpdifp2Runtimes[gpdifp2Count] = msDur;
+        // ++gpdifp2Count;
+        // if (gpdifp2Count == gpdifp2AvgWindow) {
+        //     gpdifp2Count = 0;
+        //     float avgTotal = 0.0f;
+        //     for (auto val : gpdifp2Runtimes) {
+        //         avgTotal += val;
+        //     }
+        //     avgTotal = avgTotal / ((float)gpdifp2AvgWindow);
+        //     ALOGD("%s: Avg runtime: %f ms\n", __func__, avgTotal);
+        // }
 
         if (hostRes != VK_SUCCESS) return hostRes;
 

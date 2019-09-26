@@ -201,7 +201,9 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
 
         size_t callConsumed = 0;
         size_t spinCount = 0;
-        uint64_t callStartUs = currus();
+        if (mCallCounter == 0) {
+            mCallBeginTimeUs = currus();
+        }
         uint64_t callLoops = 0;
     {
         size_t writeConsumed = 0;
@@ -244,16 +246,18 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
             ++spinCount;
         }
     }
-        uint64_t callEndUs = currus();
-        mCallDurationAvg += (callEndUs - callStartUs);
         mCallLoopsAvg += callLoops;
         ++mCallCounter;
         if (mCallCounter == 1000) {
+            mCallEndTimeUs = currus();
+            mCallDurationAvg = mCallEndTimeUs - mCallBeginTimeUs;
             float avgUs = (float)mCallDurationAvg / 1000.0f;
             ALOGD("%s: avg call time: %f us loops: %f\n", __func__, avgUs, (float)mCallLoopsAvg / 1000.0f);
             mCallDurationAvg = 0;
             mCallLoopsAvg = 0;
             mCallCounter = 0;
+            mCallBeginTimeUs = 0;
+            mCallEndTimeUs = 0;
         }
 
     if (spinCount > 0) {
