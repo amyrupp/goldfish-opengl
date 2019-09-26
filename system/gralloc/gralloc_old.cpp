@@ -13,6 +13,11 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
+#if PLATFORM_SDK_VERSION >= 30
+#error This file should not be compiler for PLATFORM_SDK_VERSION of 30 or above.
+#endif
+
 #include <string.h>
 #include <pthread.h>
 #include <limits.h>
@@ -123,7 +128,7 @@ struct gralloc_memregions_t {
         pthread_mutex_init(&lock, NULL);
     }
 
-    MemRegionMap ashmemRegions;
+//    MemRegionMap ashmemRegions;
     pthread_mutex_t lock;
 };
 
@@ -280,24 +285,24 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
     pthread_mutex_unlock(&grdma->lock);
 }
 
-static void get_mem_region(void* ashmemBase) {
+static void get_mem_region(void* /*ashmemBase*/) {
     D("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
 
     pthread_mutex_lock(&memregions->lock);
-    ++memregions->ashmemRegions[ashmemBase];
+//    ++memregions->ashmemRegions[ashmemBase];
     pthread_mutex_unlock(&memregions->lock);
 }
 
-static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
+static bool put_mem_region(ExtendedRCEncoderContext *, void* /*ashmemBase*/) {
     D("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
-    bool shouldRemove;
+    bool shouldRemove = true;
 
     pthread_mutex_lock(&memregions->lock);
-    gralloc_memregions_t::MemRegionMap::iterator i = memregions->ashmemRegions.find(ashmemBase);
+/*    gralloc_memregions_t::MemRegionMap::iterator i = memregions->ashmemRegions.find(ashmemBase);
     if (i == memregions->ashmemRegions.end()) {
         shouldRemove = true;
         ALOGE("%s: error: tried to put a nonexistent mem region (%p)!", __func__, ashmemBase);
@@ -306,7 +311,7 @@ static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
         if (shouldRemove) {
             memregions->ashmemRegions.erase(i);
         }
-    }
+    }*/
     pthread_mutex_unlock(&memregions->lock);
 
     return shouldRemove;
@@ -599,7 +604,6 @@ static int gralloc_alloc(alloc_device_t* dev,
 #endif // PLATFORM_SDK_VERSION >= 17
     bool yuv_format = false;
 
-    int ashmem_size = 0;
     int stride = w;
 
     GLenum glFormat = 0;
@@ -738,12 +742,12 @@ static int gralloc_alloc(alloc_device_t* dev,
         if (needHostCb || (usage & GRALLOC_USAGE_HW_FB)) {
             // keep space for postCounter
             // AND openCounter for all host cb
-            ashmem_size += GOLDFISH_OFFSET_UNIT * 2;
+            //ashmem_size += GOLDFISH_OFFSET_UNIT * 2;
         }
     } else {
         if (usage & GRALLOC_USAGE_HW_FB) {
             // keep space for postCounter
-            ashmem_size += GOLDFISH_OFFSET_UNIT * 1;
+            //ashmem_size += GOLDFISH_OFFSET_UNIT * 1;
         }
     }
 
@@ -893,9 +897,9 @@ static int gralloc_free(alloc_device_t* dev,
         int32_t openCount = 1;
         int32_t* openCountPtr = &openCount;
 
-        if (isHidlGralloc && cb->ashmemBase) {
+        /*if (isHidlGralloc && cb->ashmemBase) {
             openCountPtr = getOpenCountPtr(cb);
-        }
+        }*/
 
         if (*openCountPtr > 0) {
             D("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
@@ -974,7 +978,7 @@ static int fb_post(struct framebuffer_device_t* dev, buffer_handle_t buffer)
     DEFINE_AND_VALIDATE_HOST_CONNECTION;
 
     // increment the post count of the buffer
-    intptr_t *postCountPtr = (intptr_t *)cb->ashmemBase;
+    intptr_t *postCountPtr = 0; //(intptr_t *)cb->ashmemBase;
     if (!postCountPtr) {
         // This should not happen
         return -EINVAL;
