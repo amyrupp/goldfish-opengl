@@ -51,11 +51,18 @@ struct goldfish_address_space_ping {
     __u32 direction;
 };
 
+struct goldfish_address_space_claim_shared {
+    __u64 offset;
+    __u64 size;
+};
+
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_MAGIC		'G'
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_OP(OP, T)		_IOWR(GOLDFISH_ADDRESS_SPACE_IOCTL_MAGIC, OP, T)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_ALLOCATE_BLOCK	GOLDFISH_ADDRESS_SPACE_IOCTL_OP(10, struct goldfish_address_space_allocate_block)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_DEALLOCATE_BLOCK	GOLDFISH_ADDRESS_SPACE_IOCTL_OP(11, __u64)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_PING		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(12, struct goldfish_address_space_ping)
+#define GOLDFISH_ADDRESS_SPACE_IOCTL_CLAIM_SHARED		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(13, struct goldfish_address_space_claim_shared)
+#define GOLDFISH_ADDRESS_SPACE_IOCTL_UNCLAIM_SHARED		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(14, __u64)
 
 const char GOLDFISH_ADDRESS_SPACE_DEVICE_NAME[] = "/dev/goldfish_address_space";
 
@@ -76,6 +83,16 @@ long ioctl_deallocate(int fd, uint64_t offset)
 long ioctl_ping(int fd, struct goldfish_address_space_ping *request)
 {
     return ::ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_PING, request);
+}
+
+long ioctl_claim_shared(int fd, struct goldfish_address_space_claim_shared *request)
+{
+    return ::ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_CLAIM_SHARED, request);
+}
+
+long ioctl_unclaim_shared(int fd, uint64_t offset)
+{
+    return ::ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_UNCLAIM_SHARED, &offset);
 }
 
 }  // namespace
@@ -158,6 +175,35 @@ bool GoldfishAddressSpaceBlock::allocate(GoldfishAddressSpaceBlockProvider *prov
     }
 }
 
+bool GoldfishAddressSpaceBlock::claimShared(GoldfishAddressSpaceBlockProvider *provider, uint64_t offset, uint64_t size)
+{
+    ALOGD("%s: Ask to claim region [0x%llx 0x%llx]\n", __func__,
+         (unsigned long long)offset,
+         (unsigned long long)offset + size);
+
+    destroy();
+
+    if (!provider->is_opened()) {
+        return false;
+    }
+
+    struct goldfish_address_space_claim_shared request;
+    request.offset = offset;
+    request.size = size;
+    long res = ioctl_claim_shared(provider->m_fd, &request);
+
+    if (res) {
+        return false;
+    }
+
+    m_offset = offset;
+    m_size = size;
+    m_fd = provider->m_fd;
+    m_is_shared_mapping = true;
+
+    return true;
+}
+
 uint64_t GoldfishAddressSpaceBlock::physAddr() const
 {
     return m_phys_addr;
@@ -207,8 +253,14 @@ void GoldfishAddressSpaceBlock::destroy()
     }
 
     if (m_size) {
-        const long res = ioctl_deallocate(m_fd, m_offset);
-        if (res) {
+        const long res;
+
+        if (m_is_shared_mapping) {
+            res = ioctl_unclaim_shared(m_fd, m_offset);
+            ALOGE("ioctl_unclaim_shared failed, res=%ld", res);
+            ::abort();
+        } else {
+            res = ioctl_deallocate(m_fd, m_offset);
             ALOGE("ioctl_deallocate failed, res=%ld", res);
             ::abort();
         }
@@ -299,3 +351,104 @@ void GoldfishAddressSpaceHostMemoryAllocator::hostFree(GoldfishAddressSpaceBlock
 
     block->replace(NULL);
 }
+
+GoldfishAddressSpaceGraphics::GoldfishAddressSpaceGraphics() :
+    m_offset(0),
+    m_size(0),
+    m_valid(false),
+    m_shared_buffer(0) {
+
+    if (!m_provider.is_opened()) {
+        ALOGE("%s: could not open device\n", __func__);
+        return;
+    }
+
+    ALOGD("%s: Initialization\n", __func__);
+
+    struct goldfish_address_space_ping request;
+    ::memset(&request, 0, sizeof(request));
+    request.metadata = kDeviceId;
+    ioctl_ping(m_provider.fd, &request);
+
+    request.metadata = Command::AllocOrGetOffset;
+    ioctl_ping(m_provider.fd, &request);
+    m_offset = request.metadata;
+
+    request.metadata = Command::GetSize;
+    ioctl_ping(m_provider.fd, &request);
+    m_size = request.metadata;
+
+    if (!m_block.claimShared(&m_provider, m_offset, m_size)) {
+        ALOGE("%s: Failed to claim shared region!\n", __func__);
+        return;
+    }
+
+    void *hostPtr = m_block.mmap(0);
+    m_shared_buffer = reinterpret_cast<char*>(hostPtr);
+
+    m_to_host.ring = reinterpret_cast<ring_buffer*>(m_shared_buffer + kToHostRingInfoOffset);
+    m_from_host.ring = reinterpret_cast<ring_buffer*>(m_shared_buffer + kFromHostRingInfoOffset);
+
+    ring_buffer_view_init(
+        m_to_host.ring,
+        &m_to_host.view,
+        reinterpret_cast<uint8_t*>(m_shared_buffer + kToHostRingBufferOffset),
+        kRingSize);
+
+    ring_buffer_view_init(
+        m_from_host.ring,
+        &m_from_host.view,
+        reinterpret_cast<uint8_t*>(m_shared_buffer + kFromHostRingBufferOffset),
+        kRingSize);
+
+    m_ring_version =
+        (m_to_host.ring->host_version > m_to_host.ring->guest_version) ?
+            m_to_host.ring->guest_version : m_to_host.ring->host_version;
+
+    request.metadata = Command::GuestInitializedRings;
+    ioctl_ping(m_provider.fd, &request);
+
+    m_valid = true;
+}
+
+GoldfishAddressSpaceGraphics::~GoldfishAddressSpaceGraphics() = default;
+
+void GoldfishAddressSpaceGraphics::transfer(
+    const void* writeBuffer, size_t writeSize,
+    void* readBuffer, size_t readSize) {
+
+    ring_buffer_write_fully(
+        m_to_host.ring,
+        &m_to_host.view,
+        writeBuffer,
+        (uint32_t)writeSize);
+
+    ring_buffer_read_fully(
+        m_from_host.ring,
+        &m_from_host.view,
+        readBuffer,
+        (uint32_t)readSize);
+}
+
+void GoldfishAddressSpaceGraphics::echo() {
+    char echoBuffer[1024];
+    char echoReadbackBuffer[1024];
+    memset(echoBuffer, 0xaa, 1024);
+    memset(echoReadbackBuffer, 0xbb, 1024);
+
+    ring_buffer_write_fully(
+        m_to_host.ring,
+        &m_to_host.view,
+        echoBuffer, 1024);
+
+    request.metadata = Command::GetSize;
+    ::memset(&request, 0, sizeof(request));
+    request.metadata = Command::Echo;
+    ioctl_ping(m_provider.fd, &request);
+
+    ring_buffer_read_fully(
+        m_from_host.ring,
+        &m_from_host.view,
+        echoReadbackBuffer, 1024);
+}
+
