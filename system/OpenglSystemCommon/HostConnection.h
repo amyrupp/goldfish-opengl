@@ -32,6 +32,8 @@
 
 #include <string>
 
+class GoldfishAddressSpaceGraphics;
+
 class GLEncoder;
 struct gl_client_context_t;
 class GL2Encoder;
