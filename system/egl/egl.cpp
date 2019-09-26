@@ -377,6 +377,7 @@ private:
     ANativeWindow*              nativeWindow;
     android_native_buffer_t*    buffer;
     bool collectingTimestamps;
+    bool isFirstSwap;
 };
 
 egl_window_surface_t::egl_window_surface_t (
@@ -431,6 +432,7 @@ egl_window_surface_t* egl_window_surface_t::create(
         delete wnd;
         wnd = NULL;
     }
+    wnd->isFirstSwap = true;
     return wnd;
 }
 
@@ -514,6 +516,79 @@ EGLBoolean egl_window_surface_t::swapBuffers()
 
     DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
 
+    if (isFirstSwap) {
+        isFirstSwap = false;
+    // Follow up flushWindowColorBuffer with a fence command.
+    // When the fence command finishes,
+    // we're sure that the buffer on the host
+    // has been blitted.
+    //
+    // |presentFenceFd| guards the presentation of the
+    // current frame with a goldfish sync fence fd.
+    //
+    // When |presentFenceFd| is signaled, the recipient
+    // of the buffer that was sent through queueBuffer
+    // can be sure that the buffer is current.
+    //
+    // If we don't take care of this synchronization,
+    // an old frame can be processed by surfaceflinger,
+    // resulting in out of order frames.
+
+    int presentFenceFd = -1;
+
+    if (buffer == NULL) {
+        ALOGE("egl_window_surface_t::swapBuffers called with NULL buffer");
+        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
+    }
+
+#if PLATFORM_SDK_VERSION <= 16
+    rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
+    // equivalent to glFinish if no native sync
+    eglWaitClient();
+    nativeWindow->queueBuffer(nativeWindow, buffer);
+#else
+    if (rcEnc->hasNativeSync()) {
+        rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
+        createGoldfishOpenGLNativeSync(&presentFenceFd);
+    } else {
+        rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
+        // equivalent to glFinish if no native sync
+        eglWaitClient();
+    }
+
+    DPRINT("queueBuffer with fence %d", presentFenceFd);
+    nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
+#endif
+    } else {
+        isFirstSwap = false;
+
+    DPRINT("calling dequeueBuffer...");
+
+#if PLATFORM_SDK_VERSION <= 16
+    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer)) {
+        buffer = NULL;
+        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
+    }
+#else
+    int acquireFenceFd = -1;
+    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
+        buffer = NULL;
+        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
+    }
+
+    DPRINT("dequeueBuffer with fence %d", acquireFenceFd);
+
+    if (acquireFenceFd > 0) {
+        close(acquireFenceFd);
+    }
+#endif
+
+    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
+            grallocHelper->getHostHandle(buffer->handle));
+
+    setWidth(buffer->width);
+    setHeight(buffer->height);
+
     // Follow up flushWindowColorBuffer with a fence command.
     // When the fence command finishes,
     // we're sure that the buffer on the host
@@ -556,32 +631,7 @@ EGLBoolean egl_window_surface_t::swapBuffers()
     nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
 #endif
 
-    DPRINT("calling dequeueBuffer...");
-
-#if PLATFORM_SDK_VERSION <= 16
-    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer)) {
-        buffer = NULL;
-        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
-#else
-    int acquireFenceFd = -1;
-    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
-        buffer = NULL;
-        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
-    }
-
-    DPRINT("dequeueBuffer with fence %d", acquireFenceFd);
-
-    if (acquireFenceFd > 0) {
-        close(acquireFenceFd);
-    }
-#endif
-
-    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
-            grallocHelper->getHostHandle(buffer->handle));
-
-    setWidth(buffer->width);
-    setHeight(buffer->height);
 
     return EGL_TRUE;
 }
