@@ -152,7 +152,7 @@ bool goldfish_address_space_unclaim_shared(
 
 // pgoff is the offset into the page to return in the result
 void* goldfish_address_space_map(
-    address_space_handle_t, uint64_t offset, uint64_t pgoff = 0);
+    address_space_handle_t, uint64_t offset, uint64_t size, uint64_t pgoff = 0);
 void goldfish_address_space_unmap(void* ptr, uint64_t size);
 
 bool goldfish_address_space_ping(address_space_handle_t, struct goldfish_address_space_ping*);
