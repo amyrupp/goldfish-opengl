@@ -15,6 +15,10 @@
 */
 #include "HostConnection.h"
 
+#ifdef HOST_BUILD
+#include "goldfish_address_space.h"
+#endif
+
 #ifdef GOLDFISH_NO_GL
 struct gl_client_context_t {
     int placeholder;
@@ -114,7 +118,8 @@ HostConnection::HostConnection() :
     m_checksumHelper(),
     m_glExtensions(),
     m_grallocOnly(true),
-    m_noHostError(false)
+    m_noHostError(false),
+    m_as_graphics(NULL)
 {
 }
 
@@ -129,6 +134,10 @@ HostConnection::~HostConnection()
     delete m_glEnc;
     delete m_gl2Enc;
     delete m_rcEnc;
+
+    if (m_as_graphics) {
+        delete m_as_graphics;
+    }
 }
 
 // static
@@ -206,6 +215,15 @@ HostConnection* HostConnection::connect(HostConnection* con) {
 
     ALOGD("HostConnection::get() New Host Connection established %p, tid %d\n",
           con, getCurrentThreadId());
+
+    ALOGD("Address space echo latency check\n");
+    if (!con->m_as_graphics) {
+        con->m_as_graphics = new GoldfishAddressSpaceGraphics;
+    }
+
+    con->m_as_graphics->echo();
+
+    ALOGD("Address space echo latency check done\n");
     return con;
 }
 
