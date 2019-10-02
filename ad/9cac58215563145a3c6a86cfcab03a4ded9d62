@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Christopher Ferris <cferris@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Wed, 02 Oct 2019 19:01:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1132194
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
