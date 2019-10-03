@@ -22,6 +22,23 @@
       "revId": "bb150de79310849a2f2676bddfbd75c46c305729",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f538164_8079cd12",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-10-03T21:46:45Z",
+      "side": 1,
+      "message": "nit: alignment",
+      "revId": "bb150de79310849a2f2676bddfbd75c46c305729",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
