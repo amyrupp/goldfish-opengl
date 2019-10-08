@@ -42,6 +42,8 @@ GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider() {
     m_device.Bind(std::move(channel));
 }
 
+// GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider(uint64_t subdevice) - not implemented
+
 GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
 {
 }

@@ -12,6 +12,7 @@ LOCAL_CFLAGS += -Wno-missing-field-initializers
 LOCAL_CFLAGS += -Wno-gnu-designator
 
 LOCAL_SRC_FILES := gralloc_old.cpp
+#LOCAL_SRC_FILES := gralloc_30.cpp
 
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 LOCAL_SHARED_LIBRARIES += libdl
