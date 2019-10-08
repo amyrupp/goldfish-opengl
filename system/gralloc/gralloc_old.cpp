@@ -13,6 +13,11 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
+#if PLATFORM_SDK_VERSION >= 30
+#error This file should not be compiler for PLATFORM_SDK_VERSION of 30 or above.
+#endif
+
 #include <string.h>
 #include <pthread.h>
 #include <limits.h>
@@ -467,7 +472,8 @@ static void updateHostColorBuffer(cb_handle_old_t* cb,
         }
 
         if (grdma->address_space_block.guestPtr()) {
-            rcEnc->bindAddressSpaceBlock(&grdma->address_space_block);
+            rcEnc->bindAddressSpaceBlock(grdma->address_space_block.guestPtr(),
+                                         grdma->address_space_block.physAddr());
         } else if (grdma->goldfish_dma.mapped_addr) {
             rcEnc->bindDmaContext(&grdma->goldfish_dma);
         } else {
