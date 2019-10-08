@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "397b0a5f_de813641",
+        "filename": "system/gralloc/gralloc_old.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2019-10-08T22:18:01Z",
+      "side": 1,
+      "message": "update the log msg.",
+      "revId": "42a0688780b1504fe2f80f01d231e2ad1f0ff2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
