@@ -1,0 +1,933 @@
+/*
+* Copyright (C) 2011 The Android Open Source Project
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+* http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+/*#if PLATFORM_SDK_VERSION < 30
+#error This file should not be compiler for PLATFORM_SDK_VERSION below 30.
+#endif*/
+
+#include <string.h>
+#include <pthread.h>
+#include <limits.h>
+#include <unistd.h>
+#include <errno.h>
+
+#include <set>
+#include <map>
+#include <vector>
+#include <string>
+#include <sstream>
+
+#include <log/log.h>
+
+//#include <dlfcn.h>
+//#include <sys/mman.h>
+//#include <cutils/properties.h>
+
+#include "../../shared/OpenglCodecCommon/gralloc_cb_30.h"
+#include "gralloc_common.h"
+#include "goldfish_address_space.h"
+#include "HostConnection.h"
+#include "FormatConversions.h"
+//#include "ProcessPipe.h"
+//#include "ThreadInfo.h"
+//#include "glUtils.h"
+#include "qemu_pipe.h"
+
+#define RETURN_ERROR(X) do { ALOGE("rkir555-error %s:%d failed", __func__, __LINE__); return (X); } while (false)
+#define CRASH() do { ALOGE("rkir555-crash  %s:%d crash", __func__, __LINE__); ::abort(); } while (false)
+#define IAMHERE() ALOGE("rkir555-here  %s:%d here", __func__, __LINE__)
+#define IAMHERETHIS() ALOGE("rkir555-herethis  %s:%d here, this=%p", __func__, __LINE__, this)
+
+namespace {
+
+hw_device_t make_hw_device(hw_module_t* module, int (*close)(hw_device_t*)) {
+    IAMHERE();
+
+    hw_device_t result = {};
+
+    result.tag = HARDWARE_DEVICE_TAG;
+    result.version = 0;
+    result.module = module;
+    result.close = close;
+
+    return result;
+}
+
+size_t align(const size_t v, const size_t a) { return (v + a - 1) & ~(a - 1); }
+
+class HostConnectionSession {
+public:
+    explicit HostConnectionSession(HostConnection* hc) : conn(hc) { IAMHERETHIS(); hc->lock(); }
+    ~HostConnectionSession() { IAMHERETHIS(); conn->unlock(); }
+    HostConnection* operator->() const { IAMHERETHIS(); return conn; }
+
+    HostConnectionSession(const HostConnectionSession&) = delete;
+    HostConnectionSession& operator=(const HostConnectionSession&) = delete;
+    HostConnectionSession(HostConnectionSession &&) = delete;
+    HostConnectionSession& operator=(HostConnectionSession&&) = delete;
+
+private:
+    HostConnection* conn;
+};
+
+class goldfish_gralloc30_device_t;
+class goldfish_fb30_device_t;
+
+class goldfish_gralloc30_module_t {
+public:
+    goldfish_gralloc30_module_t(): hostConn(HostConnection::createUnique()) {
+        IAMHERETHIS();
+        if (!hostConn) { CRASH(); }
+    }
+
+    ~goldfish_gralloc30_module_t() { IAMHERETHIS(); }
+
+    HostConnectionSession getHostConnectionSession() const {
+        IAMHERETHIS();
+        return HostConnectionSession(hostConn.get());
+    }
+
+    int register_buffer(cb_handle_30_t& handle) {
+        IAMHERETHIS();
+
+        if (!handle.hostHandle) { RETURN_ERROR(-EBADF); }
+
+        if (handle.mmapedSize > 0) {
+            const int mypid = getpid();
+            if (handle.mmapedPid == mypid) { RETURN_ERROR(-EACCES); }
+
+            void* ptr = ::mmap64(handle.getMmapedPtr(),
+                                 handle.mmapedSize,
+                                 PROT_WRITE,
+                                 MAP_SHARED,
+                                 handle.addressSpaceFd,
+                                 handle.getMmapedOffset());
+            if (MAP_FAILED == ptr) {
+                RETURN_ERROR(-errno);
+            } else {
+                handle.setMmapedPtr(ptr, mypid);
+            }
+        }
+        {
+            const HostConnectionSession conn = getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+            rcEnc->rcOpenColorBuffer2(rcEnc, handle.hostHandle);
+        }
+
+        return 0;
+    }
+
+    int unregister_buffer(cb_handle_30_t& handle) {
+        IAMHERETHIS();
+
+        if (!handle.hostHandle) { RETURN_ERROR(-EBADF); }
+        if (handle.mmapedSize > 0 && handle.mmapedPid != getpid()) { RETURN_ERROR(-EACCES); }
+
+        {
+            const HostConnectionSession conn = getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+            rcEnc->rcCloseColorBuffer(rcEnc, handle.hostHandle);
+        }
+        if (handle.mmapedSize > 0) {
+            ::munmap(handle.getMmapedPtr(), handle.mmapedSize);
+            handle.setMmapedPtr(nullptr, -1);
+            handle.mmapedSize = 0;
+        }
+
+        return 0;
+    }
+
+    int lock(cb_handle_30_t& handle,
+             const int usage,
+             const int left, const int top, const int width, const int height,
+             void** vaddr) {
+        IAMHERETHIS();
+
+        if ((left < 0) || (top < 0) || (width <= 0) || (height <= 0)
+            || ((left + width) > handle.width)
+            || ((top + height) > handle.height)) {
+            RETURN_ERROR(-EINVAL);
+        }
+
+        const uint32_t hostHandle = handle.hostHandle;
+        if (!hostHandle) { RETURN_ERROR(-EBADF); }
+
+        char* const bufferBits = static_cast<char*>(handle.getMmapedPtr());
+        if (!bufferBits) { RETURN_ERROR(-EACCES); }
+
+        if (handle.mmapedPid != getpid()) { RETURN_ERROR(-EACCES); }
+
+        const bool usageSwRead = usage & GRALLOC_USAGE_SW_READ_MASK;
+        const bool usageSwWrite = usage & GRALLOC_USAGE_SW_WRITE_MASK;
+        const bool usageHwCamera = usage & GRALLOC_USAGE_HW_CAMERA_MASK;
+        const bool usageHwCameraWrite = usage & GRALLOC_USAGE_HW_CAMERA_WRITE;
+
+        {
+            const HostConnectionSession conn = getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+
+            const int ret = rcEnc->rcColorBufferCacheFlush(
+                rcEnc, hostHandle, 0, usageSwRead);
+            if (ret < 0) {
+                RETURN_ERROR(-EBUSY);
+            }
+
+            // camera delivers bits to the buffer directly and does not require
+            // an explicit read, it also writes in YUV_420 (interleaved)
+            if (usageSwRead && !usageHwCamera) {
+                if (gralloc_is_yuv_format(handle.format)) {
+                    if (rcEnc->hasYUVCache()) {
+                        uint32_t bufferSize;
+
+                        switch (handle.format) {
+                        case HAL_PIXEL_FORMAT_YV12:
+                            get_yv12_offsets(handle.width, handle.height,
+                                            nullptr, nullptr, &bufferSize);
+                            break;
+                        case HAL_PIXEL_FORMAT_YCbCr_420_888:
+                            get_yuv420p_offsets(handle.width, handle.height,
+                                                nullptr, nullptr, &bufferSize);
+                            break;
+                        default:
+                            CRASH();
+                            break;
+                        }
+
+                        rcEnc->rcReadColorBufferYUV(rcEnc, hostHandle,
+                            0, 0, handle.width, handle.height,
+                            bufferBits, bufferSize);
+                    } else {
+                        // We are using RGB888
+                        std::vector<char> tmpBuf(handle.width * handle.height * 3);
+                        rcEnc->rcReadColorBuffer(rcEnc, hostHandle,
+                                                 0, 0, handle.width, handle.height,
+                                                 handle.glFormat, handle.glType,
+                                                 tmpBuf.data());
+
+                        switch (handle.format) {
+                        case HAL_PIXEL_FORMAT_YV12:
+                            rgb888_to_yv12(bufferBits, tmpBuf.data(),
+                                           handle.width, handle.height,
+                                           left, top,
+                                           left + width - 1, top + height - 1);
+                            break;
+                        case HAL_PIXEL_FORMAT_YCbCr_420_888:
+                            if (rcEnc->hasYUV420toNV21()) {
+                                rgb888_to_nv21(bufferBits, tmpBuf.data(),
+                                               handle.width, handle.height,
+                                               left, top,
+                                               left + width -1, top + height - 1);
+                            } else {
+                                rgb888_to_yuv420p(bufferBits, tmpBuf.data(),
+                                                  handle.width, handle.height,
+                                                  left, top,
+                                                  left + width - 1, top + height - 1);
+                            }
+                            break;
+                        default:
+                            CRASH();
+                            break;
+                        }
+                    }
+                } else {
+                    rcEnc->rcReadColorBuffer(rcEnc,
+                                             hostHandle,
+                                             0, 0, handle.width, handle.height,
+                                             handle.glFormat, handle.glType,
+                                             bufferBits);
+                }
+            }
+        }
+
+        *vaddr = bufferBits;
+
+        if (usageSwWrite || usageHwCameraWrite) {
+            handle.lockedLeft = left;
+            handle.lockedTop = top;
+            handle.lockedWidth = width;
+            handle.lockedHeight = height;
+        }
+
+        return 0;
+    }
+
+    void unlock_impl(cb_handle_30_t& handle,
+                     const uint32_t hostHandle,
+                     char* const bufferBits,
+                     const bool doLocked) {
+        IAMHERETHIS();
+
+        const int bpp = glUtilsPixelBitSize(handle.glFormat, handle.glType) >> 3;
+        const int left = doLocked ? handle.lockedLeft : 0;
+        const int top = doLocked ? handle.lockedTop : 0;
+        const int width = doLocked ? handle.lockedWidth : handle.width;
+        const int height = doLocked ? handle.lockedHeight : handle.height;
+        const uint32_t rgbSize = width * height * bpp;
+
+        std::vector<char> convertedBuf;
+        const char* bitsToSend;
+        uint32_t sizeToSend;
+        if (gralloc_is_yuv_format(handle.format)) {
+            bitsToSend = bufferBits;
+            switch (handle.format) {
+            case HAL_PIXEL_FORMAT_YV12:
+                get_yv12_offsets(width, height, nullptr, nullptr, &sizeToSend);
+                break;
+
+            case HAL_PIXEL_FORMAT_YCbCr_420_888:
+                get_yuv420p_offsets(width, height, nullptr, nullptr, &sizeToSend);
+                break;
+
+            default:
+                CRASH();
+                break;
+            }
+        } else {
+            convertedBuf.resize(rgbSize);
+            copy_rgb_buffer_from_unlocked(
+                convertedBuf.data(), bufferBits,
+                handle.width,
+                width, height, top, left, bpp);
+            bitsToSend = convertedBuf.data();
+            sizeToSend = rgbSize;
+        }
+
+        {
+            const HostConnectionSession conn = getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+
+            rcEnc->bindAddressSpaceBlock(bufferBits, handle.getMmapedPhysAddr());
+
+            rcEnc->rcUpdateColorBufferDMA(rcEnc, hostHandle,
+                    left, top, width, height,
+                    handle.glFormat, handle.glType,
+                    const_cast<char*>(bitsToSend), sizeToSend);
+        }
+    }
+
+    int unlock(cb_handle_30_t& handle) {
+        IAMHERETHIS();
+
+        const uint32_t hostHandle = handle.hostHandle;
+        if (!hostHandle) { RETURN_ERROR(-EBADF); }
+
+        char* const bufferBits = static_cast<char*>(handle.getMmapedPtr());
+        if (!bufferBits) { RETURN_ERROR(-EACCES); }
+
+        if (handle.mmapedPid != getpid()) { RETURN_ERROR(-EACCES); }
+
+        if (handle.lockedWidth > 0 && handle.lockedHeight > 0) {
+            unlock_impl(handle, hostHandle, bufferBits, true);
+        } else {
+            unlock_impl(handle, hostHandle, bufferBits, false);
+        }
+
+        handle.lockedLeft = 0;
+        handle.lockedTop = 0;
+        handle.lockedWidth = 0;
+        handle.lockedHeight = 0;
+        return 0;
+    }
+
+    int lock_ycbcr(cb_handle_30_t& handle,
+                   const int usage,
+                   const int left, const int top, const int width, const int height,
+                   android_ycbcr* ycbcr) {
+        IAMHERETHIS();
+
+        if (!ycbcr) { RETURN_ERROR(-EINVAL); }
+
+        size_t uOffset;
+        size_t vOffset;
+        size_t yStride;
+        size_t cStride;
+        size_t cStep;
+
+        switch (handle.format) {
+        case HAL_PIXEL_FORMAT_YCrCb_420_SP:
+            yStride = width;
+            cStride = yStride;
+            vOffset = yStride * height;
+            uOffset = vOffset + 1;
+            cStep = 2;
+            break;
+
+        case HAL_PIXEL_FORMAT_YV12:
+            // https://developer.android.com/reference/android/graphics/ImageFormat.html#YV12
+            yStride = align(width, 16);
+            cStride = align(yStride / 2, 16);
+            vOffset = yStride * height;
+            uOffset = vOffset + (cStride * height / 2);
+            cStep = 1;
+            break;
+
+        case HAL_PIXEL_FORMAT_YCbCr_420_888:
+            {
+                const HostConnectionSession conn = getHostConnectionSession();
+                ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+
+                if (rcEnc->hasYUV420toNV21()) {
+                    yStride = width;
+                    cStride = yStride;
+                    vOffset = yStride * height;
+                    uOffset = vOffset + 1;
+                    cStep = 2;
+                } else {
+                    if (usage & GRALLOC_USAGE_HW_CAMERA_MASK) {
+                        yStride = width;
+                        cStride = yStride;
+                        vOffset = yStride * height;
+                        uOffset = vOffset + 1;
+                        cStep = 2;
+                    } else {
+                        yStride = width;
+                        cStride = yStride / 2;
+                        uOffset = height * yStride;
+                        vOffset = uOffset + cStride * height / 2;
+                        cStep = 1;
+                    }
+                }
+            }
+            break;
+
+        default:
+            RETURN_ERROR(-EINVAL);
+        }
+
+        void* vaddr;
+        const int res = lock(handle, usage, left, top, width, height, &vaddr);
+        if (res) { return res; }
+
+        memset(ycbcr->reserved, 0, sizeof(ycbcr->reserved));
+        char* const vaddr1 = static_cast<char*>(vaddr);
+        ycbcr->y = vaddr1;
+        ycbcr->cb = vaddr1 + uOffset;
+        ycbcr->cr = vaddr1 + vOffset;
+        ycbcr->ystride = yStride;
+        ycbcr->cstride = cStride;
+        ycbcr->chroma_step = cStep;
+        return 0;
+    }
+
+private:
+    std::unique_ptr<HostConnection> hostConn;
+};
+
+// no ctor/dctor here
+struct private_module_t {
+    goldfish_gralloc30_module_t* impl() const {
+        IAMHERETHIS();
+        return goldfish_gralloc30_module;
+    }
+
+    static const private_module_t* from_gralloc_module(const gralloc_module_t* p) {
+        IAMHERE();
+        return reinterpret_cast<const private_module_t*>(p);
+    }
+
+    gralloc_module_t base;
+    goldfish_gralloc30_module_t* goldfish_gralloc30_module;
+};
+
+class goldfish_gralloc30_device_t {
+    alloc_device_t device;
+    goldfish_gralloc30_module_t* gralloc_module;
+
+public:
+    goldfish_gralloc30_device_t(private_module_t* module)
+            : gralloc_module(module->impl()) {
+        IAMHERETHIS();
+
+        memset(&device, 0, sizeof(device));
+        device.common = make_hw_device(&module->base.common,
+                                       &s_goldfish_gralloc30_device_close);
+        device.alloc = &s_gralloc_alloc;
+        device.free  = &s_gralloc_free;
+    }
+
+    ~goldfish_gralloc30_device_t() { IAMHERETHIS(); }
+
+    hw_device_t* get_hw_device_ptr() { IAMHERETHIS(); return &device.common; }
+
+private:
+    static int get_buffer_format(const int frameworkFormat, const int usage) {
+        IAMHERE();
+
+        if (frameworkFormat == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED) {
+            if (usage & GRALLOC_USAGE_HW_CAMERA_WRITE) {
+                if (usage & GRALLOC_USAGE_HW_TEXTURE) {
+                    // Camera-to-display is RGBA
+                    return HAL_PIXEL_FORMAT_RGBA_8888;
+                } else if (usage & GRALLOC_USAGE_HW_VIDEO_ENCODER) {
+                    // Camera-to-encoder is NV21
+                    return HAL_PIXEL_FORMAT_YCrCb_420_SP;
+                }
+            }
+
+            RETURN_ERROR(-1);
+        } else  {
+            return frameworkFormat;
+        }
+    }
+
+    int gralloc_alloc(const int width, const int height,
+                      const int frameworkFormat,
+                      const int usage,
+                      buffer_handle_t* pHandle,
+                      int* pStride) {
+        IAMHERETHIS();
+
+        const bool usage_sw_write = usage & GRALLOC_USAGE_SW_WRITE_MASK;
+        const bool usage_sw_read = usage & GRALLOC_USAGE_SW_READ_MASK;
+        const bool usage_hw_texture = usage & GRALLOC_USAGE_HW_TEXTURE;
+        const bool usage_hw_render = usage & GRALLOC_USAGE_HW_RENDER;
+        const bool usage_hw_2d = usage & GRALLOC_USAGE_HW_2D;
+        const bool usage_hw_composer = usage & GRALLOC_USAGE_HW_COMPOSER;
+        const bool usage_hw_fb = usage & GRALLOC_USAGE_HW_FB;
+        const bool usage_hw_cam_write = usage & GRALLOC_USAGE_HW_CAMERA_WRITE;
+        const bool usage_hw_cam_read = usage & GRALLOC_USAGE_HW_CAMERA_READ;
+        const bool usage_hw_vid_enc_read = usage & GRALLOC_USAGE_HW_VIDEO_ENCODER;
+        const bool usage_gpu_buffer = usage & GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER;
+        const bool usage_rgb888_unsupported = usage_hw_texture
+            || usage_hw_render ||usage_hw_2d
+            || usage_hw_composer || usage_hw_fb;
+
+        int bpp = 1;
+        int glFormat = 0;
+        int glType = 0;
+        int align = 1;
+        bool yuv_format = false;
+        EmulatorFrameworkFormat emulatorFrameworkFormat = FRAMEWORK_FORMAT_GL_COMPATIBLE;
+
+        const int format = get_buffer_format(frameworkFormat, usage);
+        switch (format) {
+        case HAL_PIXEL_FORMAT_RGBA_8888:
+        case HAL_PIXEL_FORMAT_RGBX_8888:
+        case HAL_PIXEL_FORMAT_BGRA_8888:
+            bpp = 4;
+            glFormat = GL_RGBA;
+            glType = GL_UNSIGNED_BYTE;
+            break;
+
+        case HAL_PIXEL_FORMAT_RGB_888:
+            if (usage_rgb888_unsupported) {
+                RETURN_ERROR(-EINVAL);  // we dont support RGB_888 for HW usage
+            } else {
+                bpp = 3;
+                glFormat = GL_RGB;
+                glType = GL_UNSIGNED_BYTE;
+            }
+            break;
+
+        case HAL_PIXEL_FORMAT_RGB_565:
+            bpp = 2;
+            glFormat = GL_RGB565;
+            glType = GL_UNSIGNED_SHORT_5_6_5;
+            break;
+
+        case HAL_PIXEL_FORMAT_RGBA_FP16:
+            bpp = 8;
+            glFormat = GL_RGBA16F;
+            glType = GL_HALF_FLOAT;
+            break;
+
+        case HAL_PIXEL_FORMAT_RGBA_1010102:
+            bpp = 4;
+            glFormat = GL_RGB10_A2;
+            glType = GL_UNSIGNED_INT_2_10_10_10_REV;
+            break;
+
+        case HAL_PIXEL_FORMAT_RAW16:
+        case HAL_PIXEL_FORMAT_Y16:
+            bpp = 2;
+            align = 16 * bpp;
+            if (!((usage_sw_read || usage_hw_cam_read) && (usage_sw_write || usage_hw_cam_write))) {
+                // Raw sensor data or Y16 only goes between camera and CPU
+                RETURN_ERROR(-EINVAL);
+            }
+            // Not expecting to actually create any GL surfaces for this
+            glFormat = GL_LUMINANCE;
+            glType = GL_UNSIGNED_SHORT;
+            break;
+
+        case HAL_PIXEL_FORMAT_BLOB:
+            if (!usage_sw_read) {
+                // Blob data cannot be used by HW other than camera emulator
+                // But there is a CTS test trying to have access to it
+                // BUG: https://buganizer.corp.google.com/issues/37719518
+                RETURN_ERROR(-EINVAL);
+            }
+            // Not expecting to actually create any GL surfaces for this
+            glFormat = GL_LUMINANCE;
+            glType = GL_UNSIGNED_BYTE;
+            break;
+
+        case HAL_PIXEL_FORMAT_YCrCb_420_SP:
+            yuv_format = true;
+            // Not expecting to actually create any GL surfaces for this
+            break;
+
+        case HAL_PIXEL_FORMAT_YV12:
+            align = 16;
+            yuv_format = true;
+            // We are going to use RGB8888 on the host for Vulkan
+            glFormat = GL_RGBA;
+            glType = GL_UNSIGNED_BYTE;
+            emulatorFrameworkFormat = FRAMEWORK_FORMAT_YV12;
+            break;
+
+        case HAL_PIXEL_FORMAT_YCbCr_420_888:
+            yuv_format = true;
+            // We are going to use RGB888 on the host
+            glFormat = GL_RGB;
+            glType = GL_UNSIGNED_BYTE;
+            emulatorFrameworkFormat = FRAMEWORK_FORMAT_YUV_420_888;
+            break;
+
+        default:
+            ALOGE("%s:%d Unknown format=%d, frameworkFormat=%d, usage=%x",
+                  __func__, __LINE__, format, frameworkFormat, usage);
+            RETURN_ERROR(-EINVAL);
+        }
+
+        const size_t align1 = align - 1;
+        int stride;
+        size_t bufferSize;
+
+        if (yuv_format) {
+            const size_t yStride = (width * bpp + align1) & ~align1;
+            const size_t uvStride = (yStride / 2 + align1) & ~align1;
+            const size_t uvHeight = height / 2;
+            bufferSize = yStride * height + 2 * (uvHeight * uvStride);
+            stride = yStride / bpp;
+        } else {
+            const size_t bpr = (width * bpp + align1) & ~align1;
+            bufferSize = bpr * height;
+            stride = bpr / bpp;
+        }
+
+        GoldfishAddressSpaceHostMemoryAllocator host_memory_allocator;
+        if (!host_memory_allocator.is_opened()) { RETURN_ERROR(-EIO); }
+
+        GoldfishAddressSpaceBlock bufferBits;
+        if (host_memory_allocator.hostMalloc(&bufferBits, bufferSize)) { RETURN_ERROR(-EIO); }
+
+        const QEMU_PIPE_HANDLE refcountPipeFd = qemu_pipe_open("refcount");
+        if (!qemu_pipe_valid(refcountPipeFd)) { RETURN_ERROR(-EIO); }
+
+        uint32_t hostHandle;
+        {
+            const GLenum allocFormat =
+                (HAL_PIXEL_FORMAT_RGBX_8888 == format) ? GL_RGB : glFormat;
+
+            const HostConnectionSession conn = gralloc_module->getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = conn->rcEncoder();
+
+            hostHandle = rcEnc->rcCreateColorBufferDMA(
+                rcEnc,
+                width, height,
+                allocFormat, emulatorFrameworkFormat);
+            if (!hostHandle) {
+                qemu_pipe_close(refcountPipeFd);
+                RETURN_ERROR(-EIO);
+            }
+        }
+        qemu_pipe_write(refcountPipeFd, &hostHandle, sizeof(hostHandle));
+
+        std::unique_ptr<cb_handle_30_t> cb_handle =
+            std::make_unique<cb_handle_30_t>(
+                host_memory_allocator.release(), refcountPipeFd,
+                usage, width, height,
+                format, emulatorFrameworkFormat,
+                glFormat, glType,
+                getpid(),
+                bufferBits.size(), bufferBits.offset(), bufferBits.physAddr(), bufferBits.guestPtr(),
+                hostHandle);
+        bufferBits.release();
+
+        *pHandle = cb_handle.release();
+        *pStride = stride;
+        return 0;
+    }
+
+    int gralloc_free(const cb_handle_30_t& handle) {
+        IAMHERETHIS();
+        qemu_pipe_close(handle.refcountPipeFd);
+
+        if (handle.mmapedPid == getpid()) {
+            ::munmap(handle.getMmapedPtr(), handle.mmapedSize);
+        }
+
+        ::close(handle.addressSpaceFd);
+
+        return 0;
+    }
+
+    static int s_goldfish_gralloc30_device_close(hw_device_t* p) {
+        IAMHERE();
+        delete from_hw_device(p);
+        return 0;
+    }
+
+    static int s_gralloc_alloc(alloc_device_t* dev,
+                         int w, int h, int format, int usage,
+                         buffer_handle_t* pHandle, int* pStride) {
+        IAMHERE();
+        return from_hw_device(&dev->common)->gralloc_alloc(
+            w, h, format, usage, pHandle, pStride);
+    }
+
+    static int s_gralloc_free(alloc_device_t* dev, buffer_handle_t handle) {
+        IAMHERE();
+        std::unique_ptr<const cb_handle_30_t> cb_handle(
+            cb_handle_30_t::from_raw_pointer(handle));
+
+        return from_hw_device(&dev->common)->gralloc_free(*cb_handle);
+    }
+
+    static goldfish_gralloc30_device_t* from_hw_device(hw_device_t* p) {
+        IAMHERE();
+        return reinterpret_cast<goldfish_gralloc30_device_t*>(p);
+    }
+};
+
+template <class T> T& unconst(const T& x) { return const_cast<T&>(x); }
+
+class goldfish_fb30_device_t {
+private:
+    framebuffer_device_t device;
+    goldfish_gralloc30_module_t* gralloc_module;
+
+public:
+    goldfish_fb30_device_t(private_module_t* module)
+            : device({}), gralloc_module(module->impl()) {
+        IAMHERETHIS();
+
+        device.common = make_hw_device(&module->base.common,
+                                       &s_goldfish_fb30_device_close);
+        device.setSwapInterval     = &s_setSwapInterval;
+        device.post                = &s_post;
+
+        {
+            const HostConnectionSession hostConn = gralloc_module->getHostConnectionSession();
+            ExtendedRCEncoderContext *const rcEnc = hostConn->rcEncoder();
+
+            unconst(device.flags) = 0;
+            unconst(device.width) = rcEnc->rcGetFBParam(rcEnc, FB_WIDTH);
+            unconst(device.height) = rcEnc->rcGetFBParam(rcEnc, FB_HEIGHT);;
+            unconst(device.stride) = device.width;
+            unconst(device.format) = HAL_PIXEL_FORMAT_RGBA_8888;
+            unconst(device.xdpi) = rcEnc->rcGetFBParam(rcEnc, FB_XDPI);
+            unconst(device.ydpi) = rcEnc->rcGetFBParam(rcEnc, FB_YDPI);
+            unconst(device.fps) = rcEnc->rcGetFBParam(rcEnc, FB_FPS);
+            unconst(device.minSwapInterval) = rcEnc->rcGetFBParam(rcEnc, FB_MIN_SWAP_INTERVAL);
+            unconst(device.maxSwapInterval) = rcEnc->rcGetFBParam(rcEnc, FB_MAX_SWAP_INTERVAL);
+        }
+    }
+
+    ~goldfish_fb30_device_t() { IAMHERETHIS(); }
+
+    hw_device_t* get_hw_device_ptr() { IAMHERETHIS(); return &device.common; }
+
+private:
+    int setSwapInterval(const int interval) {
+        IAMHERETHIS();
+        const HostConnectionSession hostConn = gralloc_module->getHostConnectionSession();
+        ExtendedRCEncoderContext *const rcEnc = hostConn->rcEncoder();
+
+        rcEnc->rcFBSetSwapInterval(rcEnc, interval);
+        return 0;
+    }
+
+    int post(cb_handle_30_t& handle) {
+        IAMHERETHIS();
+        const HostConnectionSession hostConn = gralloc_module->getHostConnectionSession();
+        ExtendedRCEncoderContext *const rcEnc = hostConn->rcEncoder();
+
+        rcEnc->rcFBPost(rcEnc, handle.hostHandle);
+        return 0;
+    }
+
+    static int s_goldfish_fb30_device_close(struct hw_device_t *p) {
+        IAMHERE();
+        delete from_hw_device(p);
+        return 0;
+    }
+
+    static int s_setSwapInterval(struct framebuffer_device_t* dev, int interval) {
+        IAMHERE();
+        return from_hw_device(&dev->common)->setSwapInterval(interval);
+    }
+
+    static int s_post(struct framebuffer_device_t* dev, buffer_handle_t handle) {
+        IAMHERE();
+
+        cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+        if (cb_handle) {
+            return from_hw_device(&dev->common)->post(*cb_handle);
+        } else {
+            RETURN_ERROR(-EINVAL);
+        }
+    }
+
+    static goldfish_fb30_device_t* from_hw_device(hw_device_t* p) {
+        IAMHERE();
+        return reinterpret_cast<goldfish_fb30_device_t*>(p);
+    }
+};
+
+int gralloc_register_buffer(const gralloc_module_t* module, buffer_handle_t handle) {
+    IAMHERE();
+
+    cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+    if (cb_handle) {
+        return private_module_t::from_gralloc_module(module)->impl()->register_buffer(*cb_handle);
+    } else {
+        RETURN_ERROR(-EINVAL);
+    }
+}
+
+int gralloc_unregister_buffer(const gralloc_module_t* module, buffer_handle_t handle) {
+    IAMHERE();
+
+    cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+    if (cb_handle) {
+        return private_module_t::from_gralloc_module(module)->impl()->unregister_buffer(*cb_handle);
+    } else {
+        RETURN_ERROR(-EINVAL);
+    }
+}
+
+int gralloc_lock(const gralloc_module_t* module,
+                 buffer_handle_t handle, int usage,
+                 int l, int t, int w, int h,
+                 void** vaddr) {
+    IAMHERE();
+
+    cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+    if (cb_handle) {
+        return private_module_t::from_gralloc_module(module)->impl()->lock(
+            *cb_handle, usage, l, t, w, h, vaddr);
+    } else {
+        RETURN_ERROR(-EINVAL);
+    }
+}
+
+int gralloc_unlock(const gralloc_module_t* module, buffer_handle_t handle) {
+    IAMHERE();
+
+    cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+    if (cb_handle) {
+        return private_module_t::from_gralloc_module(module)->impl()->unlock(*cb_handle);
+    } else {
+        RETURN_ERROR(-EINVAL);
+    }
+}
+
+int gralloc_lock_ycbcr(const gralloc_module_t* module,
+                       buffer_handle_t handle, int usage,
+                       int l, int t, int w, int h,
+                       android_ycbcr *ycbcr) {
+    IAMHERE();
+
+    cb_handle_30_t* cb_handle = cb_handle_30_t::from_raw_pointer_unconst(handle);
+    if (cb_handle) {
+        return private_module_t::from_gralloc_module(module)->impl()->lock_ycbcr(
+            *cb_handle, usage, l, t, w, h, ycbcr);
+    } else {
+        RETURN_ERROR(-EINVAL);
+    }
+}
+
+int gralloc_device_open_gpu0(const hw_module_t* const_module, hw_device_t** device) {
+    IAMHERE();
+
+    hw_module_t* module = const_cast<hw_module_t*>(const_module);
+    private_module_t* private_module = reinterpret_cast<private_module_t*>(module);
+
+    std::unique_ptr<goldfish_gralloc30_device_t> gralloc_device =
+        std::make_unique<goldfish_gralloc30_device_t>(private_module);
+    if (!gralloc_device) {
+        RETURN_ERROR(-ENOMEM);
+    }
+
+    *device = gralloc_device->get_hw_device_ptr();
+    gralloc_device.release();
+    return 0;
+}
+
+int gralloc_device_open_fb0(const hw_module_t* const_module, hw_device_t** device) {
+    IAMHERE();
+
+    hw_module_t* module = const_cast<hw_module_t*>(const_module);
+    private_module_t* private_module = reinterpret_cast<private_module_t*>(module);
+
+    std::unique_ptr<goldfish_fb30_device_t> fb_device =
+        std::make_unique<goldfish_fb30_device_t>(private_module);
+    if (!fb_device) {
+        RETURN_ERROR(-ENOMEM);
+    }
+
+    *device = fb_device->get_hw_device_ptr();
+    fb_device.release();
+    return 0;
+}
+
+int gralloc_device_open(const hw_module_t* module, const char* name, hw_device_t** device) {
+    IAMHERE();
+
+    if (!strcmp(name, GRALLOC_HARDWARE_GPU0)) {
+        return gralloc_device_open_gpu0(module, device);
+    }
+
+    if (!strcmp(name, GRALLOC_HARDWARE_FB0)) {
+        return gralloc_device_open_fb0(module, device);
+    }
+
+    RETURN_ERROR(-EINVAL);
+}
+
+struct hw_module_methods_t gralloc_module_methods = {
+    .open = &gralloc_device_open
+};
+
+goldfish_gralloc30_module_t goldfish_gralloc30_module_instance;
+}  // namespace
+
+
+extern "C" __attribute__((visibility("default")))
+struct private_module_t HAL_MODULE_INFO_SYM = {
+    .base = {
+        .common = {
+            .tag = HARDWARE_MODULE_TAG,
+            .module_api_version = GRALLOC_MODULE_API_VERSION_0_2,
+            .hal_api_version = 0,
+            .id = GRALLOC_HARDWARE_MODULE_ID,
+            .name = "Graphics Memory Allocator Module",
+            .author = "The Android Open Source Project",
+            .methods = &gralloc_module_methods,
+            .dso = nullptr,
+            .reserved = {0}
+        },
+        .registerBuffer   = &gralloc_register_buffer,
+        .unregisterBuffer = &gralloc_unregister_buffer,
+        .lock             = &gralloc_lock,
+        .unlock           = &gralloc_unlock,
+        .perform          = nullptr,  /* reserved for future use */
+        .lock_ycbcr       = &gralloc_lock_ycbcr,
+    },
+    .goldfish_gralloc30_module = &goldfish_gralloc30_module_instance,
+};
