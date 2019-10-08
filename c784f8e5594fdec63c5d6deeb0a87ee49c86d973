@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73cab8f6_dc1ce2b8",
+        "filename": "system/gralloc/gralloc_old.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-10-08T22:53:48Z",
+      "side": 1,
+      "message": "remove this? please try to turn on debug flag and see if it compiles",
+      "range": {
+        "startLine": 1075,
+        "startChar": 51,
+        "endLine": 1075,
+        "endChar": 71
+      },
+      "revId": "c784f8e5594fdec63c5d6deeb0a87ee49c86d973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
