@@ -38,6 +38,12 @@ using android::emulation::AddressSpaceDevicePingInfo;
 GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider()
     : m_handle(HostAddressSpaceDevice::get()->open()) {}
 
+GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider(uint64_t subdevice)
+    : m_handle(HostAddressSpaceDevice::get()->open())
+{
+    ::abort();
+}
+
 GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
 {
     HostAddressSpaceDevice::get()->close(m_handle);
