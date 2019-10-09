@@ -41,6 +41,7 @@ public:
     ~GoldfishAddressSpaceBlockProvider();
 
 private:
+    GoldfishAddressSpaceBlockProvider(uint64_t subdevice);
     GoldfishAddressSpaceBlockProvider(const GoldfishAddressSpaceBlockProvider &rhs);
     GoldfishAddressSpaceBlockProvider &operator=(const GoldfishAddressSpaceBlockProvider &rhs);
 
