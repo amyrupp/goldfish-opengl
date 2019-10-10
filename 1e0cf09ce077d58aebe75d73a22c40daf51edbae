@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55f91e4e_b46924bb",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T00:45:13Z",
+      "side": 1,
+      "message": "add description on how these were generated.",
+      "range": {
+        "startLine": 1151,
+        "startChar": 35,
+        "endLine": 1151,
+        "endChar": 42
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a70f87_c4e0b7fd",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T00:45:13Z",
+      "side": 1,
+      "message": "add warning log if len is shorter than EDID0.size() as it looks the same mostly with only last parts different. So truncation can lead into issue.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1192,
+        "endChar": 69
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c1c4c3_4ca94909",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T00:45:13Z",
+      "side": 1,
+      "message": "what is this? sEDID?.size() instead (and all other places up to L1223",
+      "range": {
+        "startLine": 1218,
+        "startChar": 27,
+        "endLine": 1218,
+        "endChar": 30
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8707cf92_0afea139",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T00:45:13Z",
+      "side": 1,
+      "message": "what happens if it returns false? Better to return false if it is not doing anything.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 19,
+        "endLine": 1258,
+        "endChar": 23
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
