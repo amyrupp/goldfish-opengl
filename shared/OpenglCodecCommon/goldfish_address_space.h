@@ -47,12 +47,16 @@ private:
 
     bool is_opened() const;
     void close();
+
 #ifdef HOST_BUILD
+    uint32_t release();
     uint32_t m_handle;
 #else // HOST_BUILD
 #ifdef __Fuchsia__
+    // release() is not supported
     fuchsia::hardware::goldfish::address::space::DeviceSyncPtr m_device;
 #else // __Fuchsia__
+    int release();
     int m_fd;
 #endif // !__Fuchsia__
 #endif // !HOST_BUILD
@@ -74,6 +78,7 @@ public:
     void *mmap(uint64_t opaque);
     void *guestPtr() const;
     void replace(GoldfishAddressSpaceBlock *other);
+    void release();
 
 private:
     void destroy();
@@ -107,6 +112,18 @@ public:
 
     long hostMalloc(GoldfishAddressSpaceBlock *block, size_t size);
     void hostFree(GoldfishAddressSpaceBlock *block);
+
+    bool is_opened() const;
+
+#ifdef HOST_BUILD
+    uint32_t release() { return m_provider.release(); }
+#else // HOST_BUILD
+#ifdef __Fuchsia__
+    // release() is not supported
+#else // __Fuchsia__
+    int release() { return m_provider.release(); }
+#endif // !__Fuchsia__
+#endif // !HOST_BUILD
 
 private:
     GoldfishAddressSpaceBlockProvider m_provider;
