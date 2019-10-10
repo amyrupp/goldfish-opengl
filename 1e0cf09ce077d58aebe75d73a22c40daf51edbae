@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ada951e5_e306179e",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T21:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f91e4e_b46924bb",
+      "range": {
+        "startLine": 1151,
+        "startChar": 35,
+        "endLine": 1151,
+        "endChar": 42
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53a70f87_c4e0b7fd",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a45761_bc73f278",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T21:11:49Z",
+      "side": 1,
+      "message": "The caller usually calls into this method with 0 value for outDataSize, we return the size first, then caller makes another call to get the data. So we don\u0027t want to add warning log here for outDataSize has zero value, for none zero we can add warning.",
+      "parentUuid": "53a70f87_c4e0b7fd",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1192,
+        "endChar": 69
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2ec2e87c_9d368aad",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T21:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c1c4c3_4ca94909",
+      "range": {
+        "startLine": 1218,
+        "startChar": 27,
+        "endLine": 1218,
+        "endChar": 30
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8707cf92_0afea139",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b08819_6688468f",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T21:11:49Z",
+      "side": 1,
+      "message": "Done. false works too, just next call won\u0027t be called, then.",
+      "parentUuid": "8707cf92_0afea139",
+      "range": {
+        "startLine": 1258,
+        "startChar": 19,
+        "endLine": 1258,
+        "endChar": 23
+      },
+      "revId": "1e0cf09ce077d58aebe75d73a22c40daf51edbae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
