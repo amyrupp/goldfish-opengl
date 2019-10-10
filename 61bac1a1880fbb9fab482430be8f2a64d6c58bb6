@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8ead701_2ca3a3b8",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-10T23:10:36Z",
+      "side": 1,
+      "message": "can we implement the same interface once, here, so theres less ifdef dependent stuff?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e38c7a_211b5fa0",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-10T23:10:36Z",
+      "side": 1,
+      "message": "we can probably just cast it to int here",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 8
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
