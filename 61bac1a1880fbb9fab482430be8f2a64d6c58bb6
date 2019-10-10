@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eea3837f_00cf4cd3",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-10T23:23:42Z",
+      "side": 1,
+      "message": "I could introduce a typedef for the return type and then use it with release, but I am not sure what to put for fuchsia to keep it building.",
+      "parentUuid": "b8ead701_2ca3a3b8",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85e38c7a_211b5fa0",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
         "patchSetId": 2
