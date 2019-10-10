@@ -69,6 +69,30 @@
       "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6617451_42963bdd",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-10T23:27:16Z",
+      "side": 1,
+      "message": "Should I use \u0027int\u0027 as the field type then?",
+      "parentUuid": "85e38c7a_211b5fa0",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 8
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
