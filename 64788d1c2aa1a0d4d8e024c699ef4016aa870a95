@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fc4d6b1_176ff1ca",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T22:22:59Z",
+      "side": 1,
+      "message": "not necessary. just describe the flow to generate it. If the program is not in this CL, no point in mentioning it.",
+      "range": {
+        "startLine": 1151,
+        "startChar": 40,
+        "endLine": 1151,
+        "endChar": 79
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdedfc58_293820b4",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T22:22:59Z",
+      "side": 1,
+      "message": "what is this? abbreviation for Google?",
+      "range": {
+        "startLine": 1153,
+        "startChar": 11,
+        "endLine": 1153,
+        "endChar": 14
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92ac2db_99f82600",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T22:22:59Z",
+      "side": 1,
+      "message": "problematic for 0 or negative length",
+      "range": {
+        "startLine": 1196,
+        "startChar": 7,
+        "endLine": 1196,
+        "endChar": 15
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7f336b_a597b876",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2019-10-10T22:22:59Z",
+      "side": 1,
+      "message": "break line",
+      "range": {
+        "startLine": 1197,
+        "startChar": 98,
+        "endLine": 1197,
+        "endChar": 103
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
