@@ -1816,7 +1816,9 @@ void GL2Encoder::s_glLinkProgram(void * self, GLuint program)
     {
         ctx->glGetActiveUniform(self, program, i, maxLength, NULL, &size, &type, name);
         location = ctx->m_glGetUniformLocation_enc(self, program, name);
-        ctx->m_shared->setProgramIndexInfo(program, i, location, size, type, name);
+        if (location >= 0) {
+            ctx->m_shared->setProgramIndexInfo(program, i, location, size, type, name);
+        }
     }
     ctx->m_shared->setupLocationShiftWAR(program);
 
@@ -4883,7 +4885,9 @@ GLuint GL2Encoder::s_glCreateShaderProgramv(void* self, GLenum type, GLsizei cou
     for (GLint i = 0; i < numUniforms; ++i) {
         ctx->glGetActiveUniform(self, res, i, maxLength, NULL, &size, &uniformType, name);
         GLint location = ctx->m_glGetUniformLocation_enc(self, res, name);
-        ctx->m_shared->setShaderProgramIndexInfo(res, i, location, size, uniformType, name);
+        if (location >= 0) {
+            ctx->m_shared->setShaderProgramIndexInfo(res, i, location, size, uniformType, name);
+        }
     }
 
     ctx->m_shared->setupShaderProgramLocationShiftWAR(res);
