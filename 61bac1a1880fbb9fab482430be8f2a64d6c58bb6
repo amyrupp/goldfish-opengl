@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a5a91a88_c5a43351",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-10T23:37:46Z",
+      "side": 1,
+      "message": "let the handle type be void* then, and abort if release() path is taken",
+      "parentUuid": "9915095d_7164143f",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85e38c7a_211b5fa0",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
         "patchSetId": 2
