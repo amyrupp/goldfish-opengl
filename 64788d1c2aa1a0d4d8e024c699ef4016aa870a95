@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "391339d7_4c8b644d",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T22:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc4d6b1_176ff1ca",
+      "range": {
+        "startLine": 1151,
+        "startChar": 40,
+        "endLine": 1151,
+        "endChar": 79
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdedfc58_293820b4",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9556a886_7adb04e8",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T22:39:41Z",
+      "side": 1,
+      "message": "added into comment, here is the list: https://uefi.org/pnp_id_list",
+      "parentUuid": "fdedfc58_293820b4",
+      "range": {
+        "startLine": 1153,
+        "startChar": 11,
+        "endLine": 1153,
+        "endChar": 14
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5def2a_faff1451",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-10T22:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7f336b_a597b876",
+      "range": {
+        "startLine": 1197,
+        "startChar": 98,
+        "endLine": 1197,
+        "endChar": 103
+      },
+      "revId": "64788d1c2aa1a0d4d8e024c699ef4016aa870a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
