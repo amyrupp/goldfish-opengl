@@ -73,6 +73,11 @@ address_space_handle_t GoldfishAddressSpaceBlockProvider::release()
     return handle;
 }
 
+void GoldfishAddressSpaceBlockProvider::closeFd(address_space_handle_t handle)
+{
+    HostAddressSpaceDevice::get()->close(handle);
+}
+
 GoldfishAddressSpaceBlock::GoldfishAddressSpaceBlock()
     : m_handle(0)
     , m_mmaped_ptr(NULL)
