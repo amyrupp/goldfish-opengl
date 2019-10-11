@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "11e00e8c_75117e44",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-11T00:50:15Z",
+      "side": 1,
+      "message": "Yes, it should fail with a link error if code refers to the \u0027release\u0027 call.",
+      "parentUuid": "f7145c7a_2fa38ca1",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85e38c7a_211b5fa0",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
         "patchSetId": 2
@@ -237,6 +261,30 @@
       "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29971e89_1fd5f64b",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_host.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-11T00:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6617451_42963bdd",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 8
+      },
+      "revId": "61bac1a1880fbb9fab482430be8f2a64d6c58bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
