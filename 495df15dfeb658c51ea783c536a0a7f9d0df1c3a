@@ -22,6 +22,30 @@
       "revId": "495df15dfeb658c51ea783c536a0a7f9d0df1c3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeddb682_c9235dad",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2019-10-11T01:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2328bdd_c77cd0e6",
+      "range": {
+        "startLine": 1150,
+        "startChar": 39,
+        "endLine": 1150,
+        "endChar": 91
+      },
+      "revId": "495df15dfeb658c51ea783c536a0a7f9d0df1c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
