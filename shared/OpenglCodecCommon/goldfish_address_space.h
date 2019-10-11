@@ -61,6 +61,7 @@ private:
     bool is_opened() const;
     void close();
     address_space_handle_t release();
+    static void closeFd(address_space_handle_t handle);
 
 #ifdef __Fuchsia__
     fuchsia::hardware::goldfish::address::space::DeviceSyncPtr m_device;
@@ -114,6 +115,7 @@ public:
 
     bool is_opened() const;
     address_space_handle_t release() { return m_provider.release(); }
+    static void closeFd(address_space_handle_t handle) { GoldfishAddressSpaceBlockProvider::closeFd(handle); }
 
 private:
     GoldfishAddressSpaceBlockProvider m_provider;
