@@ -387,6 +387,7 @@ static const struct _gl2_funcs_by_name {
 	{"glGetnUniformivEXT", (void*)glGetnUniformivEXT},
 	{"glDrawArraysNullAEMU", (void*)glDrawArraysNullAEMU},
 	{"glDrawElementsNullAEMU", (void*)glDrawElementsNullAEMU},
+	{"glProgramBinary2", (void*)glProgramBinary2},
 };
 static const int gl2_num_funcs = sizeof(gl2_funcs_by_name) / sizeof(struct _gl2_funcs_by_name);
 

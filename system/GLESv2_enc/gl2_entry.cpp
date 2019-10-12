@@ -429,6 +429,18 @@ extern "C" {
 	void glDrawElementsNullAEMU(GLenum mode, GLsizei count, GLenum type, const GLvoid* indices);
 	void glDrawElementsOffsetNullAEMU(GLenum mode, GLsizei count, GLenum type, GLuint offset);
 	void glDrawElementsDataNullAEMU(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen);
+	void glUnmapBufferAsyncAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer, GLboolean* out_res);
+	void glVertexAttribPointerData2(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void* data, GLuint datalen);
+	void glDrawElementsData2(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen);
+	void glShaderString2(GLuint shader, const GLchar* string, GLsizei len);
+	void glFlushMappedBufferRangeAEMU2(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer);
+	void glVertexAttribIPointerDataAEMU2(GLuint index, GLint size, GLenum type, GLsizei stride, void* data, GLuint datalen);
+	void glDrawElementsInstancedDataAEMU2(GLenum mode, GLsizei count, GLenum type, const void* indices, GLsizei primcount, GLsizei datalen);
+	void glDrawRangeElementsDataAEMU2(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const GLvoid* indices, GLsizei datalen);
+	void glProgramBinary2(GLuint program, GLenum binaryFormat, const void* binary, GLsizei length);
+	void glDrawArraysIndirectDataAEMU2(GLenum mode, const void* indirect, GLuint datalen);
+	void glDrawElementsIndirectDataAEMU2(GLenum mode, GLenum type, const void* indirect, GLuint datalen);
+	void glDrawElementsDataNullAEMU2(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen);
 };
 
 #ifndef GET_CONTEXT
@@ -3016,5 +3028,77 @@ void glDrawElementsDataNullAEMU(GLenum mode, GLsizei count, GLenum type, void* d
 {
 	GET_CONTEXT;
 	ctx->glDrawElementsDataNullAEMU(ctx, mode, count, type, data, datalen);
+}
+
+void glUnmapBufferAsyncAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer, GLboolean* out_res)
+{
+	GET_CONTEXT;
+	ctx->glUnmapBufferAsyncAEMU(ctx, target, offset, length, access, guest_buffer, out_res);
+}
+
+void glVertexAttribPointerData2(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void* data, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glVertexAttribPointerData2(ctx, indx, size, type, normalized, stride, data, datalen);
+}
+
+void glDrawElementsData2(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawElementsData2(ctx, mode, count, type, data, datalen);
+}
+
+void glShaderString2(GLuint shader, const GLchar* string, GLsizei len)
+{
+	GET_CONTEXT;
+	ctx->glShaderString2(ctx, shader, string, len);
+}
+
+void glFlushMappedBufferRangeAEMU2(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer)
+{
+	GET_CONTEXT;
+	ctx->glFlushMappedBufferRangeAEMU2(ctx, target, offset, length, access, guest_buffer);
+}
+
+void glVertexAttribIPointerDataAEMU2(GLuint index, GLint size, GLenum type, GLsizei stride, void* data, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glVertexAttribIPointerDataAEMU2(ctx, index, size, type, stride, data, datalen);
+}
+
+void glDrawElementsInstancedDataAEMU2(GLenum mode, GLsizei count, GLenum type, const void* indices, GLsizei primcount, GLsizei datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawElementsInstancedDataAEMU2(ctx, mode, count, type, indices, primcount, datalen);
+}
+
+void glDrawRangeElementsDataAEMU2(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const GLvoid* indices, GLsizei datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawRangeElementsDataAEMU2(ctx, mode, start, end, count, type, indices, datalen);
+}
+
+void glProgramBinary2(GLuint program, GLenum binaryFormat, const void* binary, GLsizei length)
+{
+	GET_CONTEXT;
+	ctx->glProgramBinary2(ctx, program, binaryFormat, binary, length);
+}
+
+void glDrawArraysIndirectDataAEMU2(GLenum mode, const void* indirect, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawArraysIndirectDataAEMU2(ctx, mode, indirect, datalen);
+}
+
+void glDrawElementsIndirectDataAEMU2(GLenum mode, GLenum type, const void* indirect, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawElementsIndirectDataAEMU2(ctx, mode, type, indirect, datalen);
+}
+
+void glDrawElementsDataNullAEMU2(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen)
+{
+	GET_CONTEXT;
+	ctx->glDrawElementsDataNullAEMU2(ctx, mode, count, type, data, datalen);
 }
 

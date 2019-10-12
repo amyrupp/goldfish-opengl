@@ -434,6 +434,18 @@ int gl2_client_context_t::initDispatchByName(void *(*getProc)(const char *, void
 	glDrawElementsNullAEMU = (glDrawElementsNullAEMU_client_proc_t) getProc("glDrawElementsNullAEMU", userData);
 	glDrawElementsOffsetNullAEMU = (glDrawElementsOffsetNullAEMU_client_proc_t) getProc("glDrawElementsOffsetNullAEMU", userData);
 	glDrawElementsDataNullAEMU = (glDrawElementsDataNullAEMU_client_proc_t) getProc("glDrawElementsDataNullAEMU", userData);
+	glUnmapBufferAsyncAEMU = (glUnmapBufferAsyncAEMU_client_proc_t) getProc("glUnmapBufferAsyncAEMU", userData);
+	glVertexAttribPointerData2 = (glVertexAttribPointerData2_client_proc_t) getProc("glVertexAttribPointerData2", userData);
+	glDrawElementsData2 = (glDrawElementsData2_client_proc_t) getProc("glDrawElementsData2", userData);
+	glShaderString2 = (glShaderString2_client_proc_t) getProc("glShaderString2", userData);
+	glFlushMappedBufferRangeAEMU2 = (glFlushMappedBufferRangeAEMU2_client_proc_t) getProc("glFlushMappedBufferRangeAEMU2", userData);
+	glVertexAttribIPointerDataAEMU2 = (glVertexAttribIPointerDataAEMU2_client_proc_t) getProc("glVertexAttribIPointerDataAEMU2", userData);
+	glDrawElementsInstancedDataAEMU2 = (glDrawElementsInstancedDataAEMU2_client_proc_t) getProc("glDrawElementsInstancedDataAEMU2", userData);
+	glDrawRangeElementsDataAEMU2 = (glDrawRangeElementsDataAEMU2_client_proc_t) getProc("glDrawRangeElementsDataAEMU2", userData);
+	glProgramBinary2 = (glProgramBinary2_client_proc_t) getProc("glProgramBinary2", userData);
+	glDrawArraysIndirectDataAEMU2 = (glDrawArraysIndirectDataAEMU2_client_proc_t) getProc("glDrawArraysIndirectDataAEMU2", userData);
+	glDrawElementsIndirectDataAEMU2 = (glDrawElementsIndirectDataAEMU2_client_proc_t) getProc("glDrawElementsIndirectDataAEMU2", userData);
+	glDrawElementsDataNullAEMU2 = (glDrawElementsDataNullAEMU2_client_proc_t) getProc("glDrawElementsDataNullAEMU2", userData);
 	return 0;
 }
 

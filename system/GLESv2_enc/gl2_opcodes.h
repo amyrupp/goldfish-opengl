@@ -427,7 +427,19 @@
 #define OP_glDrawElementsNullAEMU 					2469
 #define OP_glDrawElementsOffsetNullAEMU 					2470
 #define OP_glDrawElementsDataNullAEMU 					2471
-#define OP_last 					2472
+#define OP_glUnmapBufferAsyncAEMU 					2472
+#define OP_glVertexAttribPointerData2 					2473
+#define OP_glDrawElementsData2 					2474
+#define OP_glShaderString2 					2475
+#define OP_glFlushMappedBufferRangeAEMU2 					2476
+#define OP_glVertexAttribIPointerDataAEMU2 					2477
+#define OP_glDrawElementsInstancedDataAEMU2 					2478
+#define OP_glDrawRangeElementsDataAEMU2 					2479
+#define OP_glProgramBinary2 					2480
+#define OP_glDrawArraysIndirectDataAEMU2 					2481
+#define OP_glDrawElementsIndirectDataAEMU2 					2482
+#define OP_glDrawElementsDataNullAEMU2 					2483
+#define OP_last 					2484
 
 
 #endif
