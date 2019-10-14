@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f2ed1ee_f8b95c0a",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-10-14T18:07:44Z",
+      "side": 1,
+      "message": "Missing a return in the \"if\"?",
+      "range": {
+        "startLine": 2963,
+        "startChar": 0,
+        "endLine": 2967,
+        "endChar": 22
+      },
+      "revId": "96c1c0ef26c43ca1f93038282d2d2e1a212bc6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ff6feb_3902801b",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3100,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-10-14T18:07:44Z",
+      "side": 1,
+      "message": "is this intentional to overwrite the host_res from the previous \"if\"?",
+      "range": {
+        "startLine": 3100,
+        "startChar": 12,
+        "endLine": 3100,
+        "endChar": 31
+      },
+      "revId": "96c1c0ef26c43ca1f93038282d2d2e1a212bc6b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
