@@ -22,6 +22,30 @@
       "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf5ecbc_c2a7612c",
+        "filename": "host/include/libOpenglRender/IOStream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-14T19:41:27Z",
+      "side": 1,
+      "message": "Not sure if it is the formal concept of ownership, or something in between independent ownership and that. I\u0027d like to delay making that kind of refactor until we know a lot more about the possible behaviors and code paths here",
+      "parentUuid": "ab1c62ec_ba8544c9",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
