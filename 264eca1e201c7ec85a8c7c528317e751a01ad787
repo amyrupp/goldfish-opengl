@@ -46,6 +46,30 @@
       "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb1b47f_de14f6aa",
+        "filename": "host/include/libOpenglRender/IOStream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-14T19:44:57Z",
+      "side": 1,
+      "message": "If child classes manage m_iostreamBuf, should they manage its size as well? I see a call to commitBuffer and then m_iostreamBuf is cleared. I don\u0027t think we want to do a part of work where and a part there.",
+      "parentUuid": "dbf5ecbc_c2a7612c",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
