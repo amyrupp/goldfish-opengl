@@ -70,6 +70,30 @@
       "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3a63aa_a8c22af5",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-14T18:39:07Z",
+      "side": 1,
+      "message": "The DMA codepath should be the goldfish_pipe DMA one, no KVM slots should be involved here. I retired goldfish-address-space from here.",
+      "parentUuid": "f97321e3_debf620d",
+      "range": {
+        "startLine": 3080,
+        "startChar": 8,
+        "endLine": 3080,
+        "endChar": 10
+      },
+      "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
