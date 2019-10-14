@@ -70,6 +70,30 @@
       "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc0125c_52787fb1",
+        "filename": "host/include/libOpenglRender/IOStream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-14T20:52:04Z",
+      "side": 1,
+      "message": "that\u0027s part of the confusing thing; the child class should not manage the size. IOStream\u0027s size is tracked totaly separately from the child class bufsize and represnts a different concept (where a buffer from allocBuffer is used once and then parts of it are reused in IOStream\u0027s alloc() cals)",
+      "parentUuid": "fbb1b47f_de14f6aa",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "264eca1e201c7ec85a8c7c528317e751a01ad787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
