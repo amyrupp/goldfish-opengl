@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea0ab046_e8823df0",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-14T18:58:56Z",
+      "side": 1,
+      "message": "I think these lines are not required.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "4d0ffea05f92a940b9070a7c724d57f560b99d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
