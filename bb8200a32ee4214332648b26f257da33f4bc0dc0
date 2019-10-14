@@ -46,6 +46,30 @@
       "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97321e3_debf620d",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-14T18:27:21Z",
+      "side": 1,
+      "message": "(the DMA implementation had 1:1 client gl buffer : KVM memslot and memory slot add/remove was slow, and on top of that, there are not enough memslots)\n\nLikely what we would ned to do to make the DMA case faster is to virtualize GL buffers on the host side and suballocate into them, as we do with Vk",
+      "parentUuid": "2e094c09_960e42c0",
+      "range": {
+        "startLine": 3080,
+        "startChar": 8,
+        "endLine": 3080,
+        "endChar": 10
+      },
+      "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
