@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "7b797563_a5ea2303",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-15T20:55:00Z",
+      "side": 1,
+      "message": "I was thinking to merge it as is and to add another codepath when this new allocator is ready (we need to check if host supports this here subdevice anyway). This way it will go through all CTS tests. Also, currently all DMA is done though GoldfishAddressSpaceHostMemoryAllocator, so should not be worse than we have today I hope.\n\nGoldfishAddressSpaceHostMemoryAllocatorShared host_memory_allocator_shared;\nif (host_memory_allocator_shared.is_opened()) {\n  .. new codepath\n} else {\n  .. existing codepath\n}",
+      "parentUuid": "40f8efaa_21a98788",
+      "range": {
+        "startLine": 730,
+        "startChar": 12,
+        "endLine": 730,
+        "endChar": 44
+      },
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1960e7d7_a441866d",
         "filename": "system/gralloc/gralloc_30.cpp",
         "patchSetId": 33
@@ -82,6 +106,24 @@
       "writtenOn": "2019-10-15T20:37:59Z",
       "side": 1,
       "message": "also I\u0027m wondering if there can be an abstraction layer over different possible memory allocators and refcounters; then we can make changes in one layer without affecting the general gralloc interface",
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ae6a7a_a8eb6943",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-15T20:55:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we can have virtual functions in native_handle because it moves between processes. We can add a field which say how to deal with refcounting, but do we need several strategies running together?",
+      "parentUuid": "1960e7d7_a441866d",
       "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
