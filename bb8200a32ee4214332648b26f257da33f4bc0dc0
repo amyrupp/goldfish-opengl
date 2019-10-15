@@ -94,6 +94,30 @@
       "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd82313_101589c1",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-15T06:56:12Z",
+      "side": 1,
+      "message": "Well, I\u0027m just going by what api calls actually happen; ok, so I will look into seeing what is making the dma path disabled. But it is still worth it to have this code path to improve existing use cases",
+      "parentUuid": "2c3a63aa_a8c22af5",
+      "range": {
+        "startLine": 3080,
+        "startChar": 8,
+        "endLine": 3080,
+        "endChar": 10
+      },
+      "revId": "bb8200a32ee4214332648b26f257da33f4bc0dc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
