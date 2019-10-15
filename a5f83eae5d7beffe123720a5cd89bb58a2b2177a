@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40f8efaa_21a98788",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-15T20:36:24Z",
+      "side": 1,
+      "message": "to save on KVM slots, this is where hostMalloc might have an alternate path that uses claimShared from a pool or memory blocks on the host",
+      "range": {
+        "startLine": 730,
+        "startChar": 12,
+        "endLine": 730,
+        "endChar": 44
+      },
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
