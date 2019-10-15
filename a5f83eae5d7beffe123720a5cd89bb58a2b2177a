@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "be105322_eca63f01",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-15T23:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c064b322_f4a70c77",
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c894b466_1d93110f",
         "filename": "system/gralloc/gralloc_30.cpp",
         "patchSetId": 33
@@ -192,6 +210,30 @@
       "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e1aeb2_882ca187",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-15T23:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c894b466_1d93110f",
+      "range": {
+        "startLine": 759,
+        "startChar": 12,
+        "endLine": 765,
+        "endChar": 28
+      },
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
