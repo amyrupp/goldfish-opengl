@@ -22,6 +22,30 @@
       "revId": "862cb0f1aa78e1eae09ff7f8c0268019b337ad19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b492774_320d8109",
+        "filename": "android-emu/android/base/ring_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-15T16:47:56Z",
+      "side": 1,
+      "message": "will be used in the ring buffer based graphics",
+      "parentUuid": "af46206d_8b8b2f50",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "862cb0f1aa78e1eae09ff7f8c0268019b337ad19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
