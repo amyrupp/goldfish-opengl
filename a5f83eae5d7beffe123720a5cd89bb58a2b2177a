@@ -39,6 +39,29 @@
       "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c894b466_1d93110f",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-15T20:42:57Z",
+      "side": 1,
+      "message": "abstraction layer can focus on something like an API or an abstract class that provides / processes cb_handle_30_t objects",
+      "range": {
+        "startLine": 759,
+        "startChar": 12,
+        "endLine": 765,
+        "endChar": 28
+      },
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
