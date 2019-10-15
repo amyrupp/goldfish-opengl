@@ -19,7 +19,7 @@
 #include <stddef.h>
 
 #ifdef __Fuchsia__
-#include <fuchsia/hardware/goldfish/address/space/cpp/fidl.h>
+#include <fuchsia/hardware/goldfish/addressspace/cpp/fidl.h>
 #endif
 
 class GoldfishAddressSpaceBlock;
@@ -50,7 +50,7 @@ private:
     uint32_t m_handle;
 #else // HOST_BUILD
 #ifdef __Fuchsia__
-    fuchsia::hardware::goldfish::address::space::DeviceSyncPtr m_device;
+    fuchsia::hardware::goldfish::addressspace::DeviceSyncPtr m_device;
 #else // __Fuchsia__
     int m_fd;
 #endif // !__Fuchsia__
@@ -83,7 +83,7 @@ private:
 #else // HOST_BUILD
 
 #ifdef __Fuchsia__
-    fuchsia::hardware::goldfish::address::space::DeviceSyncPtr* m_device;
+    fuchsia::hardware::goldfish::addressspace::DeviceSyncPtr* m_device;
     uint32_t  m_vmo;
 
 #else // __Fuchsia__
