@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "c064b322_f4a70c77",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-15T20:59:39Z",
+      "side": 1,
+      "message": "It might make the code easier to understand at least, separating how the memory is obtained vs the android gralloc specific stuff. Good point on virtual methods; let\u0027s probably just have a fixed api for the cb handle 30_t stuff",
+      "parentUuid": "e4ae6a7a_a8eb6943",
+      "revId": "a5f83eae5d7beffe123720a5cd89bb58a2b2177a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c894b466_1d93110f",
         "filename": "system/gralloc/gralloc_30.cpp",
         "patchSetId": 33
