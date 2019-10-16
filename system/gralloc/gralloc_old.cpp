@@ -13,6 +13,13 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
+#error !!!
+
+//#if PLATFORM_SDK_VERSION >= 29
+//#error This file should not be compiler for PLATFORM_SDK_VERSION of 30 or above.
+//#endif
+
 #include <string.h>
 #include <pthread.h>
 #include <limits.h>
