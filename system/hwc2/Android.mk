@@ -12,13 +12,22 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-#
 
 LOCAL_PATH:= $(call my-dir)
-
+EMUGL_COMMON_CFLAGS := $(EMUGL_COMMON_CFLAGS)
 include $(CLEAR_VARS)
+include $(LOCAL_PATH)/../../common.mk
+
+LOCAL_MODULE := hwcomposer.ranchu
 LOCAL_VENDOR_MODULE := true
-emulator_hwcomposer_shared_libraries := \
+LOCAL_MODULE_RELATIVE_PATH := hw
+LOCAL_MODULE_TAGS := optional
+
+LOCAL_CFLAGS += $(EMUGL_COMMON_CFLAGS) \
+    -DLOG_TAG=\"hwc2\" \
+    -DPLATFORM_SDK_VERSION=29 \
+
+LOCAL_SHARED_LIBRARIES += \
     liblog \
     libutils \
     libcutils \
@@ -27,36 +36,20 @@ emulator_hwcomposer_shared_libraries := \
     libhardware \
     libsync \
     libui \
+    libOpenglSystemCommon \
+    lib_renderControl_enc \
 
-emulator_hwcomposer_cflags += \
-    -DLOG_TAG=\"hwc2\" \
-    -DPLATFORM_SDK_VERSION=$(PLATFORM_SDK_VERSION) \
-
-emulator_hwcomposer_c_includes += \
+LOCAL_C_INCLUDES += \
     system/core/libsync \
     system/core/libsync/include \
     device/generic/goldfish-opengl/system/include \
     device/generic/goldfish-opengl/system/OpenglSystemCommon \
     device/generic/goldfish-opengl/host/include/libOpenglRender \
     device/generic/goldfish-opengl/shared/OpenglCodecCommon \
-    device/generic/goldfish-opengl/system/renderControl_enc
+    device/generic/goldfish-opengl/system/renderControl_enc \
 
-emulator_hwcomposer_relative_path := hw
-
-emulator_hwcomposer2_src_files := \
+LOCAL_SRC_FILES := \
     EmuHWC2.cpp \
-    MiniFence.cpp
-
-include $(CLEAR_VARS)
-
-LOCAL_VENDOR_MODULE := true
-LOCAL_SHARED_LIBRARIES := $(emulator_hwcomposer_shared_libraries)
-LOCAL_SHARED_LIBRARIES += libOpenglSystemCommon lib_renderControl_enc
-LOCAL_SRC_FILES := $(emulator_hwcomposer2_src_files)
-LOCAL_C_INCLUDES := $(emulator_hwcomposer_c_includes)
-LOCAL_MODULE_RELATIVE_PATH := $(emulator_hwcomposer_relative_path)
-
-LOCAL_MODULE := hwcomposer.ranchu
-LOCAL_MODULE_TAGS := optional
+    MiniFence.cpp \
 
 include $(BUILD_SHARED_LIBRARY)

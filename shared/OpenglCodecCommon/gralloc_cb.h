@@ -17,6 +17,10 @@
 #ifndef __GRALLOC_CB_H__
 #define __GRALLOC_CB_H__
 
+#ifndef PLATFORM_SDK_VERSION
+#error PLATFORM_SDK_VERSION must be defined to the SDK version
+#endif
+
 #include "gralloc_cb_old.h"
 typedef cb_handle_old_t cb_handle_t;
 
