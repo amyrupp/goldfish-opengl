@@ -68,6 +68,7 @@ cc_library_shared {
 
             srcs: [
                 "fuchsia/port.cc",
+                "fuchsia/service_connector.cc",
                 "system/OpenglSystemCommon/QemuPipeStreamFuchsia.cpp",
             ],
 
@@ -101,7 +102,6 @@ cc_library_shared {
 
             shared_libs: [
                 "libasync-default",
-                "libfdio",
             ],
 
             required: [
