@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b124bb11_dcf0b659",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-10-17T00:05:26Z",
+      "side": 0,
+      "message": "we\u0027re not using this file anymore. feel free to remove it as part of this CL.",
+      "revId": "5ae1f3b377d8fc61f02f5d7939d21b5d09dbc639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
