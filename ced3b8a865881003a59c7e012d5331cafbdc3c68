@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd25a93f_580b5600",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2019-10-17T18:53:49Z",
+      "side": 1,
+      "message": "This handles the compilation errors for ring_buffer.c",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5829b664_d6497b4f",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2019-10-17T18:53:49Z",
+      "side": 1,
+      "message": "Re: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1139355",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5edb858_e0067838",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2019-10-17T18:53:49Z",
+      "side": 1,
+      "message": "Creates two dummy functions for corresponding functions created in \nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1141780 .",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
