@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d38b8b9_88e2e48e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-17T20:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd25a93f_580b5600",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5829b664_d6497b4f",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3105c3d4_1e480982",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-17T20:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5829b664_d6497b4f",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5edb858_e0067838",
         "filename": "system/OpenglSystemCommon/HostConnection.cpp",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-17T18:53:49Z",
       "side": 1,
       "message": "Creates two dummy functions for corresponding functions created in \nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1141780 .",
+      "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74a1e1df_4d17beba",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-17T20:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5edb858_e0067838",
       "revId": "ced3b8a865881003a59c7e012d5331cafbdc3c68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
