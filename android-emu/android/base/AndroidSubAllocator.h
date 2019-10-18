@@ -19,6 +19,9 @@
 
 namespace android {
 namespace base {
+namespace guest {
+
+class Stream;
 
 // Class to create sub-allocations in an existing buffer. Similar interface to
 // Pool, but underlying mechanism is different as it's difficult to combine
@@ -36,11 +39,19 @@ public:
     // SubAllocator, but the prealloced buffer is not freed.
     ~SubAllocator();
 
+    // Snapshotting
+    bool save(Stream* stream);
+    bool load(Stream* stream);
+    bool postLoad(void* postLoadBuffer);
+
     // returns null if the allocation cannot be satisfied.
     void* alloc(size_t wantedSize);
-    void free(void* ptr);
+    // returns true if |ptr| came from alloc(), false otherwise
+    bool free(void* ptr);
     void freeAll();
     uint64_t getOffset(void* ptr);
+
+    bool empty() const;
 
     // Convenience function to allocate an array
     // of objects of type T.
@@ -80,5 +91,6 @@ private:
     Impl* mImpl = nullptr;
 };
 
+} // namespace guest
 } // namespace base
 } // namespace android
