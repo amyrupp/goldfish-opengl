@@ -1,0 +1,9 @@
+Verified+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Roman Kiryanov <rkir@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Presubmit-Ready+1: Roman Kiryanov <rkir@google.com>
+Submitted-by: Roman Kiryanov <rkir@google.com>
+Submitted-at: Fri, 18 Oct 2019 00:15:06 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1145165
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
