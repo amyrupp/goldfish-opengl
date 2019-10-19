@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b4fba01_6ec797a3",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_android.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-19T19:41:03Z",
+      "side": 1,
+      "message": "Should we migrate our classes to use these functions here?",
+      "range": {
+        "startLine": 408,
+        "startChar": 23,
+        "endLine": 408,
+        "endChar": 50
+      },
+      "revId": "06699bef56eb229e7f7d4aa16f2e6232437ab7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
