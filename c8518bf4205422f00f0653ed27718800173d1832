@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10a26673_a56a6c4d",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-19T06:05:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1103,
+        "startChar": 19,
+        "endLine": 1103,
+        "endChar": 37
+      },
+      "revId": "c8518bf4205422f00f0653ed27718800173d1832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
