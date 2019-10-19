@@ -22,6 +22,30 @@
       "revId": "8d04bdd651d717beb78bc42dc8ac0ce2b04ee50d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79620789_e24081b0",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-10-19T22:30:44Z",
+      "side": 1,
+      "message": "probably better as a runtime error IMO, since the rest of the build is still needed",
+      "parentUuid": "a4bc1314_52452147",
+      "range": {
+        "startLine": 123,
+        "startChar": 32,
+        "endLine": 123,
+        "endChar": 43
+      },
+      "revId": "8d04bdd651d717beb78bc42dc8ac0ce2b04ee50d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
