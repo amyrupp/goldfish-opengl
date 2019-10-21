@@ -435,17 +435,17 @@ uint32_t AddressSpaceStream::getAvailableForWrite() {
 }
 
 void AddressSpaceStream::advanceWrite() {
+    __atomic_add_fetch(
+        &m_context.ring_config->guest_write_pos,
+        m_context.ring_config->flush_interval,
+        __ATOMIC_SEQ_CST);
+
     uint32_t avail = getAvailableForWrite();
 
     while (avail < m_context.ring_config->flush_interval) {
         ensureConsumerFinishing();
         avail = getAvailableForWrite();
     }
-
-    __atomic_add_fetch(
-        &m_context.ring_config->guest_write_pos,
-        m_context.ring_config->flush_interval,
-        __ATOMIC_SEQ_CST);
 
     unsigned char* newBuffer =
         m_buf +
@@ -456,8 +456,7 @@ void AddressSpaceStream::advanceWrite() {
 }
 
 void AddressSpaceStream::ensureConsumerFinishing() {
-    uint32_t currAvailRead =
-        ring_buffer_available_read(m_context.to_host, 0);
+    uint32_t currAvailRead = ring_buffer_available_read(m_context.to_host, 0);
 
     while (currAvailRead) {
         ring_buffer_yield();
