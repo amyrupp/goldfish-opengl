@@ -22,6 +22,30 @@
       "revId": "c8518bf4205422f00f0653ed27718800173d1832",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408eea28_18b81f20",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-21T17:41:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10a26673_a56a6c4d",
+      "range": {
+        "startLine": 1103,
+        "startChar": 19,
+        "endLine": 1103,
+        "endChar": 37
+      },
+      "revId": "c8518bf4205422f00f0653ed27718800173d1832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
