@@ -76,6 +76,9 @@ private:
     unsigned char* m_buf;
     unsigned char* m_writeStart;
     uint32_t m_writeStep;
+
+    uint32_t m_notifs;
+    uint32_t m_written;
 };
 
 #endif

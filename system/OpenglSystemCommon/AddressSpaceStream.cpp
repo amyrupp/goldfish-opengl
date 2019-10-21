@@ -157,7 +157,9 @@ AddressSpaceStream::AddressSpaceStream(
     m_writeBufferMask(m_writeBufferSize - 1),
     m_buf((unsigned char*)context.buffer),
     m_writeStart(m_buf),
-    m_writeStep(context.ring_config->flush_interval) {
+    m_writeStep(context.ring_config->flush_interval),
+    m_notifs(0),
+    m_written(0) {
     // We'll use this in the future, but at the moment,
     // it's a potential compile Werror.
     (void)m_version;
@@ -359,6 +361,7 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
 
     ensureType3Finished();
     m_context.ring_config->transfer_mode = 1;
+    m_written += size;
     return 0;
 }
 
@@ -416,6 +419,7 @@ void AddressSpaceStream::notifyAvailable() {
     struct goldfish_address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
     goldfish_address_space_ping(m_handle, &request);
+    ++m_notifs;
 }
 
 uint32_t AddressSpaceStream::getRelativeBufferPos(uint32_t pos) {
@@ -435,17 +439,17 @@ uint32_t AddressSpaceStream::getAvailableForWrite() {
 }
 
 void AddressSpaceStream::advanceWrite() {
+    __atomic_add_fetch(
+        &m_context.ring_config->guest_write_pos,
+        m_context.ring_config->flush_interval,
+        __ATOMIC_SEQ_CST);
+
     uint32_t avail = getAvailableForWrite();
 
     while (avail < m_context.ring_config->flush_interval) {
         ensureConsumerFinishing();
         avail = getAvailableForWrite();
     }
-
-    __atomic_add_fetch(
-        &m_context.ring_config->guest_write_pos,
-        m_context.ring_config->flush_interval,
-        __ATOMIC_SEQ_CST);
 
     unsigned char* newBuffer =
         m_buf +
@@ -456,8 +460,7 @@ void AddressSpaceStream::advanceWrite() {
 }
 
 void AddressSpaceStream::ensureConsumerFinishing() {
-    uint32_t currAvailRead =
-        ring_buffer_available_read(m_context.to_host, 0);
+    uint32_t currAvailRead = ring_buffer_available_read(m_context.to_host, 0);
 
     while (currAvailRead) {
         ring_buffer_yield();
@@ -550,6 +553,15 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     }
 
     ensureConsumerFinishing();
+    m_written += size;
+
+    float mb = (float)m_written / 1048576.0f;
+    if (mb > 100.0f) {
+        ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
+              mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
+        m_notifs = 0;
+        m_written = 0;
+    }
 
     return 0;
 }
