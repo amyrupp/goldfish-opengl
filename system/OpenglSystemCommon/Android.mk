@@ -5,13 +5,15 @@ $(call emugl-import,libGLESv1_enc libGLESv2_enc lib_renderControl_enc)
 
 ifeq (true,$(BUILD_EMULATOR_VULKAN))
 $(call emugl-import,libvulkan_enc)
+
+LOCAL_SRC_FILES += AddressSpaceStream.cpp
+
 endif
 
 LOCAL_SRC_FILES := \
     FormatConversions.cpp \
     HostConnection.cpp \
     QemuPipeStream.cpp \
-    AddressSpaceStream.cpp \
     ProcessPipe.cpp    \
 
 LOCAL_CFLAGS += -Wno-unused-variable -Wno-unused-parameter
