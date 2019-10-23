@@ -14,6 +14,10 @@
 // limitations under the License.
 #pragma once
 
+// May be included from older API levels; guard against the potential
+// compile errors / non-C++11ness
+#ifdef GOLDFISH_VULKAN
+
 // Library to perform tracing. Talks to platform-specific
 // tracing libraries.
 namespace android {
@@ -43,3 +47,9 @@ private:
 #define AEMU_GENSYM(x) __AEMU_GENSYM1(x,__COUNTER__)
 
 #define AEMU_SCOPED_TRACE(tag) __attribute__ ((unused)) android::base::ScopedTrace AEMU_GENSYM(aemuScopedTrace_)(tag)
+
+#else // GOLDFISH_VULKAN
+
+#define AEMU_SCOPED_TRACE(tag)
+
+#endif // !GOLDFISH_VULKAN
