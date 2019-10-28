@@ -1473,6 +1473,9 @@ public:
         fuchsia::sysmem::ImageFormatConstraints& image_constraints =
             constraints.image_format_constraints[0];
         image_constraints.pixel_format.type = fuchsia::sysmem::PixelFormatType::BGRA32;
+        image_constraints.pixel_format.has_format_modifier = true;
+        image_constraints.pixel_format.format_modifier.value =
+            fuchsia::sysmem::FORMAT_MODIFIER_GOLDFISH_TILED;
         image_constraints.color_spaces_count = 1;
         image_constraints.color_space[0].type = fuchsia::sysmem::ColorSpaceType::SRGB;
         image_constraints.min_coded_width = pImageInfo->extent.width;
