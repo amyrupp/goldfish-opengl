@@ -16,6 +16,24 @@
       "revId": "edeeca5c983aa277f8ad232b7571c81b0d397a3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80b477d_5162a0c0",
+        "filename": "shared/OpenglCodecCommon/gralloc_cb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-10-30T16:28:15Z",
+      "side": 1,
+      "message": "Yes, 0 is a correct offset value.",
+      "parentUuid": "7fdf353c_5d3bca95",
+      "revId": "edeeca5c983aa277f8ad232b7571c81b0d397a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
