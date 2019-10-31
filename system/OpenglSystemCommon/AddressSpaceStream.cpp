@@ -26,8 +26,6 @@
 #include <unistd.h>
 #include <string.h>
 
-static const uint32_t kDeviceId = 0;
-
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
@@ -37,15 +35,13 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
 
     auto handle = goldfish_address_space_open();
 
-    struct goldfish_address_space_ping request;
-    request.metadata = kDeviceId;
-
-    if (!goldfish_address_space_ping(handle, &request)) {
+    if (!goldfish_address_space_set_subdevice_type(handle, GoldfishAddressSpaceSubdeviceType::Graphics)) {
         ALOGE("AddressSpaceStream::create failed (initial device create)\n");
         goldfish_address_space_close(handle);
         return nullptr;
     }
 
+    struct goldfish_address_space_ping request;
     request.metadata = ASG_GET_RING;
     if (!goldfish_address_space_ping(handle, &request)) {
         ALOGE("AddressSpaceStream::create failed (get ring)\n");

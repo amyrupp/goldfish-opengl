@@ -85,6 +85,8 @@ using goldfish_vk::VkEncoder;
 #define STREAM_PORT_NUM     22468
 
 static HostConnectionType getConnectionTypeFromProperty() {
+    return HOST_CONNECTION_ADDRESS_SPACE;
+
     char transportValue[PROPERTY_VALUE_MAX] = "";
     property_get("ro.kernel.qemu.gltransport", transportValue, "");
 
@@ -173,6 +175,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
 
     switch (connType) {
         case HOST_CONNECTION_ADDRESS_SPACE: {
+                                                ALOGE("%s: creating AddressSpaceStream\n", __func__);
             AddressSpaceStream *stream = createAddressSpaceStream(STREAM_BUFFER_SIZE);
             if (!stream) {
                 ALOGE("Failed to create AddressSpaceStream for host connection!!!\n");
