@@ -114,14 +114,14 @@ GLenum ProgramData::getTypeForLocation(GLint location) {
 
 void ProgramData::setupLocationShiftWAR() {
     m_locShiftWAR = false;
-    for (GLuint  i= 0; i < m_numIndexes; i++) {
-        if (0 != (m_Indexes[i].base & 0xffff)) {
-            return;
-        }
-    }
+    // for (GLuint  i= 0; i < m_numIndexes; i++) {
+    //     if (0 != (m_Indexes[i].base & 0xffff)) {
+    //         return;
+    //     }
+    // }
 
-    // if we have one uniform at location 0, we do not need the WAR.
-    if (m_numIndexes > 1) m_locShiftWAR = true;
+    // // if we have one uniform at location 0, we do not need the WAR.
+    // if (m_numIndexes > 1) m_locShiftWAR = true;
 }
 
 GLint ProgramData::locationWARHostToApp(GLint hostLoc, GLint arrIndex) {
