@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad87d3b_d7f8d637",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1097853
+      },
+      "writtenOn": "2019-11-08T17:45:40Z",
+      "side": 1,
+      "message": "Nobody is going to be thrilled to find this commit message in the future :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
