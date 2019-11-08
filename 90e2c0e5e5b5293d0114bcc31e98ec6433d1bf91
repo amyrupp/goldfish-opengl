@@ -39,6 +39,24 @@
       "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22e1bea_fdd49661",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-08T17:56:54Z",
+      "side": 1,
+      "message": "Good question; I tried both ways; callgrind said that this way resulted in 50 million cycles, while a single loop resulted in 70 million. It seems that this way results in more memory reads, but perhaps it thinks the CPU will speculated into all 16 attrib locations if we make it one loop",
+      "parentUuid": "f998899f_d4276161",
+      "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
