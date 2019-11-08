@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b36ad34_3d12f8cb",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-11-08T18:49:18Z",
+      "side": 1,
+      "message": "how many locations can we have? Is there a risk for overflow?",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 45
+      },
+      "revId": "d3f29884c57901ac0c87cb4933eb4308f9d2a32d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a147a0_5b441e33",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-11-08T18:49:18Z",
+      "side": 1,
+      "message": "is there a risk for overflow?",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 57
+      },
+      "revId": "d3f29884c57901ac0c87cb4933eb4308f9d2a32d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
