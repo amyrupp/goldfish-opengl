@@ -22,6 +22,23 @@
       "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f998899f_d4276161",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1097853
+      },
+      "writtenOn": "2019-11-08T17:47:36Z",
+      "side": 1,
+      "message": "Why the double-handling? Is there a reason not to just peel off the set bits in one loop?",
+      "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
