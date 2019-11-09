@@ -327,6 +327,8 @@ GLEncoder *HostConnection::glEncoder()
 GL2Encoder *HostConnection::gl2Encoder()
 {
     if (!m_gl2Enc) {
+        if (!m_stream) ALOGE("%s: no stream!!!!!!!!!\n", __func__);
+        if (!checksumHelper()) ALOGE("%s: no cheksum helper!!!!!!!!!!\n", __func__);
         m_gl2Enc = new GL2Encoder(m_stream, checksumHelper());
         DBG("HostConnection::gl2Encoder new encoder %p, tid %d",
             m_gl2Enc, getCurrentThreadId());
