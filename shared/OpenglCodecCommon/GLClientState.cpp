@@ -286,42 +286,41 @@ void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
 
     for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; i++) {
         if ((1 << i) & (m_attribEnableCache)) {
-            todo[todo_count] = i;
-            ++todo_count;
+            if (!(1 << i) & m_vaoAttribBindingCacheInvalid) {
+                if ((1 << i) & m_vaoAttribBindingHasClientArrayCache) {
+                    *hasClientArrays = true;
+                }
+                if ((1 << i) & m_vaoAttribBindingHasVboCache) {
+                    *hasVBOs = true;
+                }
+                if (*hasClientArrays && *hasVBOs) return;
+            } else {
+                todo[todo_count] = i;
+                ++todo_count;
+            }
         }
     }
 
     for (int k = 0; k < todo_count; ++k) {
         int i = todo[k];
-
-        if ((1 << i) & m_vaoAttribBindingCacheInvalid) {
-            const GLClientState::BufferBinding& curr_binding =
-                m_currVaoState.bufferBindings_const()[
-                    m_currVaoState[i].bindingindex];
-            GLuint bufferObject = curr_binding.buffer;
-            if (bufferObject == 0 && curr_binding.offset && hasClientArrays) {
-                *hasClientArrays = true;
-                m_vaoAttribBindingHasClientArrayCache |= (1 << i);
-            } else {
-                m_vaoAttribBindingHasClientArrayCache &= ~(1 << i);
-            }
-            if (bufferObject != 0 && hasVBOs) {
-                *hasVBOs = true;
-                m_vaoAttribBindingHasVboCache |= (1 << i);
-            } else {
-                m_vaoAttribBindingHasVboCache &= ~(1 << i);
-            }
-            m_vaoAttribBindingCacheInvalid &= ~(1 << i);
-            if (*hasClientArrays && *hasVBOs) return;
+        const GLClientState::BufferBinding& curr_binding =
+            m_currVaoState.bufferBindings_const()[
+                m_currVaoState[i].bindingindex];
+        GLuint bufferObject = curr_binding.buffer;
+        if (bufferObject == 0 && curr_binding.offset && hasClientArrays) {
+            *hasClientArrays = true;
+            m_vaoAttribBindingHasClientArrayCache |= (1 << i);
         } else {
-            if ((1 << i) & m_vaoAttribBindingHasClientArrayCache) {
-                *hasClientArrays = true;
-            }
-            if ((1 << i) & m_vaoAttribBindingHasVboCache) {
-                *hasVBOs = true;
-            }
-            if (*hasClientArrays && *hasVBOs) return;
+            m_vaoAttribBindingHasClientArrayCache &= ~(1 << i);
         }
+        if (bufferObject != 0 && hasVBOs) {
+            *hasVBOs = true;
+            m_vaoAttribBindingHasVboCache |= (1 << i);
+        } else {
+            m_vaoAttribBindingHasVboCache &= ~(1 << i);
+        }
+        m_vaoAttribBindingCacheInvalid &= ~(1 << i);
+        if (*hasClientArrays && *hasVBOs) return;
     }
 }
 
