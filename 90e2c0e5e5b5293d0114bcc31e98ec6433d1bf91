@@ -57,6 +57,24 @@
       "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a004731b_bb21853a",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-09T17:36:13Z",
+      "side": 1,
+      "message": "Unless maybe you\u0027re referring to this method?\n\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1163619",
+      "parentUuid": "c22e1bea_fdd49661",
+      "revId": "90e2c0e5e5b5293d0114bcc31e98ec6433d1bf91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
