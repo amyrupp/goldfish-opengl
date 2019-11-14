@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7120ecf8_21249cc2",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-14T23:54:22Z",
+      "side": 1,
+      "message": "crashes before this print",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 35
+      },
+      "revId": "7d3cd305d6468bd128ece4a62a4836f460a613a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
