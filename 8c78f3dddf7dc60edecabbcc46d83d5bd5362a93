@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28ea638d_0a932c79",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2019-11-14T05:57:43Z",
+      "side": 1,
+      "message": "I\u0027m getting false positives, this doesn\u0027t work...",
+      "revId": "8c78f3dddf7dc60edecabbcc46d83d5bd5362a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
