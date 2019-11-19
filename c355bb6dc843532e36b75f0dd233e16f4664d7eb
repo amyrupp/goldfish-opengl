@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a367172d_0bb0943b",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2019-11-19T20:41:22Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 1483,
+        "startChar": 9,
+        "endLine": 1483,
+        "endChar": 28
+      },
+      "revId": "c355bb6dc843532e36b75f0dd233e16f4664d7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
