@@ -22,6 +22,30 @@
       "revId": "42980b58399e77edaf8d2228d668d82394ed7807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7ed238_a492958e",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-19T21:46:08Z",
+      "side": 1,
+      "message": "nope, sorry, was debugging something unrelated",
+      "parentUuid": "7a90281f_beeaa0be",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 84
+      },
+      "revId": "42980b58399e77edaf8d2228d668d82394ed7807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
