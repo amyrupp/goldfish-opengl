@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "538d52d5_e96f3739",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-11-21T12:04:50Z",
+      "side": 1,
+      "message": "remove this log before landing?",
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e767a9_189064a1",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-11-21T12:04:50Z",
+      "side": 1,
+      "message": "indent?",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 16
+      },
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79189a73_15a9430a",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-11-21T12:04:50Z",
+      "side": 1,
+      "message": "remove this before landing?",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 101
+      },
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
