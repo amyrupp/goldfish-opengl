@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6575424_aa5aa824",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-21T15:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "538d52d5_e96f3739",
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67e767a9_189064a1",
         "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
         "patchSetId": 9
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "14b71e71_1fcbd4c4",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-21T15:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e767a9_189064a1",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 16
+      },
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79189a73_15a9430a",
         "filename": "system/OpenglSystemCommon/HostConnection.cpp",
         "patchSetId": 9
@@ -62,6 +104,30 @@
       "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae95c2d_5fe8bcd5",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-11-21T15:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79189a73_15a9430a",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 101
+      },
+      "revId": "e1e8f09a155cc3b862e7914a2ce649a345ad1f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
