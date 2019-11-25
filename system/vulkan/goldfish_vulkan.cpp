@@ -723,6 +723,8 @@ namespace {
 
 PFN_vkConnectToServiceAddr g_vulkan_connector;
 
+static pthread_once_t g_initialize_flag = PTHREAD_ONCE_INIT;
+
 zx_handle_t LocalConnectToServiceFunction(const char* pName) {
     zx::channel remote_endpoint, local_endpoint;
     zx_status_t status;
@@ -736,12 +738,27 @@ zx_handle_t LocalConnectToServiceFunction(const char* pName) {
     }
     return local_endpoint.release();
 }
+
+static void initialize() {
+   zx_handle_t channel = LocalConnectToServiceFunction("/svc/fuchsia.logger.LogSink");
+   if (channel == ZX_HANDLE_INVALID) {
+      // This may go nowhere
+      ALOGE("Connecting to log sink failed");
+      return;
+   }
+
+   printf("*** %s:%d\n", __FILE__, __LINE__);
+   ALOGE("GOldfish: logging initizzled");
+}
+
 }
 
 extern "C" __attribute__((visibility("default"))) void
 vk_icdInitializeConnectToServiceCallback(PFN_vkConnectToServiceAddr callback) {
     g_vulkan_connector = callback;
     SetConnectToServiceFunction(&LocalConnectToServiceFunction);
+
+    pthread_once(&g_initialize_flag, &initialize);
 }
 
 #endif
