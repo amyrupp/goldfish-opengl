@@ -18,7 +18,10 @@
 #include <errno.h>
 #include <string.h>
 #ifdef VK_USE_PLATFORM_FUCHSIA
+#include <fuchsia/logger/llcpp/fidl.h>
+#include <lib/syslog/global.h>
 #include <lib/zx/channel.h>
+#include <lib/zx/socket.h>
 #include <lib/zxio/zxio.h>
 #include <lib/zxio/inception.h>
 #include <unistd.h>
@@ -723,6 +726,8 @@ namespace {
 
 PFN_vkConnectToServiceAddr g_vulkan_connector;
 
+static pthread_once_t g_initialize_flag = PTHREAD_ONCE_INIT;
+
 zx_handle_t LocalConnectToServiceFunction(const char* pName) {
     zx::channel remote_endpoint, local_endpoint;
     zx_status_t status;
@@ -736,12 +741,44 @@ zx_handle_t LocalConnectToServiceFunction(const char* pName) {
     }
     return local_endpoint.release();
 }
+
+static void initialize() {
+   zx_handle_t channel = LocalConnectToServiceFunction("/svc/fuchsia.logger.LogSink");
+   if (channel == ZX_HANDLE_INVALID)
+      return;
+
+  zx::socket local_socket, remote_socket;
+  zx_status_t status = zx::socket::create(ZX_SOCKET_DATAGRAM, &local_socket, &remote_socket);
+  if (status != ZX_OK)
+    return;
+
+  auto result = llcpp::fuchsia::logger::LogSink::Call::Connect(
+      zx::unowned_channel(channel), std::move(remote_socket));
+  zx_handle_close(channel);
+
+  if (result.status() != ZX_OK)
+    return;
+
+  fx_logger_config_t config = {.min_severity = FX_LOG_INFO,
+                               .console_fd = -1,
+                               .log_service_channel = local_socket.release(),
+                               .tags = nullptr,
+                               .num_tags = 0};
+
+  fx_log_init_with_config(&config);
+
+  printf("PRINTF hello world\n");
+  fprintf(stderr, "stderr hello world\n");
+}
+
 }
 
 extern "C" __attribute__((visibility("default"))) void
 vk_icdInitializeConnectToServiceCallback(PFN_vkConnectToServiceAddr callback) {
     g_vulkan_connector = callback;
     SetConnectToServiceFunction(&LocalConnectToServiceFunction);
+
+    pthread_once(&g_initialize_flag, &initialize);
 }
 
 #endif
