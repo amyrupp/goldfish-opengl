@@ -384,13 +384,13 @@ EmuHWC2::GrallocModule::GrallocModule() {
     assert(ret == 0 && "Gralloc moudle not found");
     mGralloc = reinterpret_cast<const gralloc_module_t*>(mHw);
 
-    ret = framebuffer_open(mHw, &mFbDev);
-    assert(ret == 0 && "Fail to open FrameBuffer device");
+    //ret = framebuffer_open(mHw, &mFbDev);
+    //assert(ret == 0 && "Fail to open FrameBuffer device");
 }
 
 EmuHWC2::GrallocModule::~GrallocModule() {
     if (mHandle != nullptr) {
-        mGralloc->unregisterBuffer(mGralloc, mHandle);
+        //mGralloc->unregisterBuffer(mGralloc, mHandle);
         mAllocDev->free(mAllocDev, mHandle);
         ALOGI("free targetCb %u", cb_handle_t::from(mHandle)->hostHandle);
         gralloc_close(mAllocDev);
@@ -403,11 +403,12 @@ uint32_t EmuHWC2::GrallocModule::getTargetCb() {
         ret = gralloc_open(mHw, &mAllocDev);
         assert(ret == 0 && "Fail to open GPU device");
         ret = mAllocDev->alloc(mAllocDev,
-                               mFbDev->width, mFbDev->height, mFbDev->format,
+                               //mFbDev->width, mFbDev->height, mFbDev->format,
+                               0,               0,              0,
                                GRALLOC_USAGE_HW_COMPOSER|GRALLOC_USAGE_HW_RENDER,
                                &mHandle, &stride);
         assert(ret == 0 && "Fail to allocate target ColorBuffer");
-        mGralloc->registerBuffer(mGralloc, mHandle);
+        //mGralloc->registerBuffer(mGralloc, mHandle);
         ALOGI("targetCb %u", cb_handle_t::from(mHandle)->hostHandle);
     }
     return cb_handle_t::from(mHandle)->hostHandle;
@@ -761,7 +762,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
 
         if (numLayer == 0) {
             ALOGVV("No layers, exit");
-            mGralloc->getFb()->post(mGralloc->getFb(), mClientTarget.getBuffer());
+            //mGralloc->getFb()->post(mGralloc->getFb(), mClientTarget.getBuffer());
             *outRetireFence = mClientTarget.getFence();
             return Error::None;
         }
@@ -893,7 +894,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         hostCon->unlock();
     } else {
         // we set all layers Composition::Client, so do nothing.
-        mGralloc->getFb()->post(mGralloc->getFb(), mClientTarget.getBuffer());
+        //mGralloc->getFb()->post(mGralloc->getFb(), mClientTarget.getBuffer());
         *outRetireFence = mClientTarget.getFence();
         ALOGV("%s fallback to post, returns outRetireFence %d",
               __FUNCTION__, *outRetireFence);
@@ -1192,6 +1193,7 @@ static const uint8_t sEDID2[] = {
 };
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
+
 Error EmuHWC2::Display::getDisplayIdentificationData(uint8_t* outPort,
         uint32_t* outDataSize, uint8_t* outData) {
     ALOGVV("%s DisplayId %u", __FUNCTION__, (uint32_t)mId);
@@ -1288,10 +1290,10 @@ int EmuHWC2::Display::populatePrimaryConfigs() {
     auto newConfig = std::make_shared<Config>(*this);
     // vsync is 60 hz;
     newConfig->setAttribute(Attribute::VsyncPeriod, mVsyncPeriod);
-    newConfig->setAttribute(Attribute::Width, mGralloc->getFb()->width);
+    /*newConfig->setAttribute(Attribute::Width, mGralloc->getFb()->width);
     newConfig->setAttribute(Attribute::Height, mGralloc->getFb()->height);
     newConfig->setAttribute(Attribute::DpiX, mGralloc->getFb()->xdpi*1000);
-    newConfig->setAttribute(Attribute::DpiY, mGralloc->getFb()->ydpi*1000);
+    newConfig->setAttribute(Attribute::DpiY, mGralloc->getFb()->ydpi*1000);*/
 
     newConfig->setId(static_cast<hwc2_config_t>(mConfigs.size()));
     ALOGV("Found new config %d: %s", (uint32_t)newConfig->getId(),

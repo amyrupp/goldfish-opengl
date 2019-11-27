@@ -709,6 +709,7 @@ private:
 
 template <class T> T& unconst(const T& x) { return const_cast<T&>(x); }
 
+#if 0
 class goldfish_fb30_device_t {
 private:
     framebuffer_device_t device;
@@ -818,6 +819,7 @@ private:
         return from_hw_device(&d->common);
     }
 };
+#endif
 
 const uint32_t CB_HANDLE_MAGIC_30 = CB_HANDLE_MAGIC_BASE | 0x2;
 
@@ -1137,7 +1139,7 @@ int gralloc_device_open_gpu0(private_module_t* module, hw_device_t** device) {
     return 0;
 }
 
-int gralloc_device_open_fb0(private_module_t* module, hw_device_t** device) {
+/*int gralloc_device_open_fb0(private_module_t* module, hw_device_t** device) {
     std::unique_ptr<goldfish_fb30_device_t> fb_device =
         std::make_unique<goldfish_fb30_device_t>(module);
     if (!fb_device) {
@@ -1147,7 +1149,7 @@ int gralloc_device_open_fb0(private_module_t* module, hw_device_t** device) {
     *device = fb_device->get_hw_device_ptr();
     fb_device.release();
     return 0;
-}
+}*/
 
 int gralloc_device_open(const hw_module_t* hw_module,
                         const char* name,
@@ -1167,9 +1169,9 @@ int gralloc_device_open(const hw_module_t* hw_module,
         return gralloc_device_open_gpu0(module, device);
     }
 
-    if (!strcmp(name, GRALLOC_HARDWARE_FB0)) {
+    /*if (!strcmp(name, GRALLOC_HARDWARE_FB0)) {
         return gralloc_device_open_fb0(module, device);
-    }
+    }*/
 
     RETURN_ERROR_CODE(-EINVAL);
 }
