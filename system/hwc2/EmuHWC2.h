@@ -141,13 +141,11 @@ private:
     public:
         GrallocModule();
         ~GrallocModule();
-        framebuffer_device_t* getFb() { return mFbDev; }
         uint32_t getTargetCb();
     private:
         const hw_module_t* mHw = nullptr;
         const gralloc_module_t* mGralloc = nullptr;
         alloc_device_t* mAllocDev = nullptr;
-        framebuffer_device_t* mFbDev = nullptr;
         buffer_handle_t mHandle = nullptr;
     };
 
