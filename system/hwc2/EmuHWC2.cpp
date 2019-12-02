@@ -403,6 +403,7 @@ void EmuHWC2::freeDisplayColorBuffer(const cb_handle_t* h) {
 }
 
 //Gralloc Functions
+#if 0
 EmuHWC2::GrallocModule::GrallocModule() {
     int ret;
 
@@ -436,6 +437,68 @@ void EmuHWC2::GrallocModule::freeBuffer(const cb_handle_t* h) {
     ret = mAllocDev->free(mAllocDev, h);
     assert(ret == 0 && "Fail to free target ColorBuffer");
 }
+#else
+EmuHWC2::GrallocModule::GrallocModule()
+  : mMapperV2(IMapperV2::getService())
+  , mAllocatorV2(IAllocatorV2::getService()) {
+    ALOGE("rkir555 %s:%d:mMapperV2=%p mAllocatorV2=%p", __func__, __LINE__, &*mMapperV2, &*mAllocatorV2);
+}
+
+const cb_handle_t* EmuHWC2::GrallocModule::allocateBuffer(int width, int height, int format) {
+    using ::android::hardware::hidl_handle;
+    using ::android::hardware::hidl_vec;
+    using ::android::hardware::graphics::mapper::V2_0::Error;
+    using ::android::hardware::graphics::mapper::V2_0::BufferDescriptor;
+
+    IMapperV2::BufferDescriptorInfo descriptor_info;
+    descriptor_info.width = width;
+    descriptor_info.height = height;
+    descriptor_info.layerCount = 1;
+    descriptor_info.format = static_cast<android::hardware::graphics::common::V1_0::PixelFormat>(format);
+    descriptor_info.usage = GRALLOC_USAGE_HW_COMPOSER | GRALLOC_USAGE_HW_RENDER;
+    Error hidl_err = Error::NONE;
+
+    BufferDescriptor descriptor;
+    mMapperV2->createDescriptor(descriptor_info, [&](const Error &_error, const BufferDescriptor &_descriptor) {
+      hidl_err = _error;
+      descriptor = _descriptor;
+    });
+    if (hidl_err != Error::NONE) {
+      return NULL;
+    }
+
+    hidl_handle raw_handle = nullptr;
+    mAllocatorV2->allocate(descriptor, 1,
+                           [&](const Error &_error, uint32_t /*_stride*/, const hidl_vec<hidl_handle> &_buffers) {
+                               hidl_err = _error;
+                               raw_handle = _buffers[0];
+                           });
+    if (hidl_err != Error::NONE) {
+        return NULL;
+    }
+
+    const cb_handle_t *buf = nullptr;
+    mMapperV2->importBuffer(raw_handle, [&](const Error &_error, void *_buf) {
+      hidl_err = _error;
+      buf = cb_handle_t::from(_buf);
+    });
+    if (hidl_err != Error::NONE) {
+      return NULL;
+    }
+
+    return buf;
+}
+
+void EmuHWC2::GrallocModule::freeBuffer(const cb_handle_t* _h) {
+    using ::android::hardware::graphics::mapper::V2_0::Error;
+
+    cb_handle_t* h = const_cast<cb_handle_t*>(_h);
+
+    Error e = mMapperV2->freeBuffer(h);
+    native_handle_close(h);
+    native_handle_delete(h);
+}
+#endif
 
 // Display functions
 
