@@ -25,6 +25,13 @@
 #include <log/log.h>
 #include <sync/sync.h>
 
+#include <cutils/native_handle.h>
+
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+#include <android/hardware/graphics/allocator/2.0/IAllocator.h>
+#include <android/hardware/graphics/mapper/2.1/IMapper.h>
+#endif
+
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 
@@ -66,13 +73,145 @@ static HostConnection* createOrGetHostConnection() {
         return Error::NoResources; \
     }
 
-
 using namespace HWC2;
 
 namespace android {
 
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+namespace {
+using ::android::hardware::hidl_handle;
+using ::android::hardware::hidl_vec;
+using ::android::hardware::graphics::common::V1_0::PixelFormat;
+using ::android::hardware::graphics::common::V1_0::BufferUsage;
+
+using IMapperV2 = ::android::hardware::graphics::mapper::V2_0::IMapper;
+using IAllocatorV2 = ::android::hardware::graphics::allocator::V2_0::IAllocator;
+
+class CbManagerV2Impl : public EmuHWC2::CbManager {
+public:
+    CbManagerV2Impl(::android::sp<IMapperV2> mapper,
+                    ::android::sp<IAllocatorV2> allocator)
+      : mMapperV2(mapper), mAllocatorV2(allocator) {}
+
+    const cb_handle_t* allocateBuffer(int width, int height, int format) {
+        using ::android::hardware::graphics::mapper::V2_0::Error;
+        using ::android::hardware::graphics::mapper::V2_0::BufferDescriptor;
+
+        IMapperV2::BufferDescriptorInfo descriptor_info;
+        descriptor_info.width = width;
+        descriptor_info.height = height;
+        descriptor_info.layerCount = 1;
+        descriptor_info.format = static_cast<PixelFormat>(format);
+        descriptor_info.usage =
+            BufferUsage::COMPOSER_OVERLAY | BufferUsage::GPU_RENDER_TARGET;
+        Error hidl_err = Error::NONE;
+
+        BufferDescriptor descriptor;
+        mMapperV2->createDescriptor(descriptor_info,
+                                    [&](const Error &_error,
+                                        const BufferDescriptor &_descriptor) {
+            hidl_err = _error;
+            descriptor = _descriptor;
+        });
+        if (hidl_err != Error::NONE) {
+          return nullptr;
+        }
+
+        hidl_handle raw_handle = nullptr;
+        mAllocatorV2->allocate(descriptor, 1,
+                               [&](const Error &_error,
+                                   uint32_t /*_stride*/,
+                                   const hidl_vec<hidl_handle> &_buffers) {
+            hidl_err = _error;
+            raw_handle = _buffers[0];
+        });
+        if (hidl_err != Error::NONE) {
+            return nullptr;
+        }
+
+        const cb_handle_t *buf = nullptr;
+        mMapperV2->importBuffer(raw_handle, [&](const Error &_error,
+                                                void *_buf) {
+            hidl_err = _error;
+            buf = cb_handle_t::from(_buf);
+        });
+        if (hidl_err != Error::NONE) {
+          return nullptr;
+        }
+
+        return buf;
+    }
+
+    void freeBuffer(const cb_handle_t* _h) {
+        using ::android::hardware::graphics::mapper::V2_0::Error;
+
+        cb_handle_t* h = const_cast<cb_handle_t*>(_h);
+
+        mMapperV2->freeBuffer(h);
+        native_handle_close(h);
+        native_handle_delete(h);
+    }
+
+private:
+    const ::android::sp<IMapperV2> mMapperV2;
+    const ::android::sp<IAllocatorV2> mAllocatorV2;
+};
+}  // namespace
+
+std::unique_ptr<EmuHWC2::CbManager> EmuHWC2::buildCbManager() {
+    {
+        ::android::sp<IMapperV2> mapper = IMapperV2::getService();
+        ::android::sp<IAllocatorV2> allocator = IAllocatorV2::getService();
+        if (mapper && allocator) {
+            return std::make_unique<CbManagerV2Impl>(mapper, allocator);
+        }
+    }
+
+    ALOGE("%s:%d: no IMapper and IAllocator implementations found",
+          __func__, __LINE__);
+    return nullptr;
+}
+#else
+EmuHWC2::GrallocModule::GrallocModule() {
+    int ret;
+
+    ret = hw_get_module(GRALLOC_HARDWARE_MODULE_ID, &mHw);
+    assert(ret == 0 && "Gralloc moudle not found");
+    mGralloc = reinterpret_cast<const gralloc_module_t*>(mHw);
+    ret = gralloc_open(mHw, &mAllocDev);
+    assert(ret == 0 && "Fail to open GPU device");
+}
+
+EmuHWC2::GrallocModule::~GrallocModule() {
+    gralloc_close(mAllocDev);
+}
+
+const cb_handle_t* EmuHWC2::GrallocModule::allocateBuffer(int width, int height, int format) {
+    int ret;
+    int stride;
+    buffer_handle_t handle;
+
+    ret = mAllocDev->alloc(mAllocDev, width, height, format,
+                           GRALLOC_USAGE_HW_COMPOSER|GRALLOC_USAGE_HW_RENDER,
+                           &handle, &stride);
+    assert(ret == 0 && "Fail to allocate target ColorBuffer");
+
+    return cb_handle_t::from(handle);
+}
+
+void EmuHWC2::GrallocModule::freeBuffer(const cb_handle_t* h) {
+    int ret;
+
+    ret = mAllocDev->free(mAllocDev, h);
+    assert(ret == 0 && "Fail to free target ColorBuffer");
+}
+#endif
+
 EmuHWC2::EmuHWC2()
   : mStateMutex()
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+  , mCbManager(buildCbManager())
+#endif
 {
     common.tag = HARDWARE_DEVICE_TAG;
     common.version = HWC_DEVICE_API_VERSION_2_0;
@@ -391,50 +530,23 @@ Error EmuHWC2::registerCallback(Callback descriptor,
 }
 
 const cb_handle_t* EmuHWC2::allocateDisplayColorBuffer() {
-    // HAL_PIXEL_FORMAT_RGBA_8888 was hardcoded in framebuffer_device_t in
-    // gralloc
+    static const int kPixelFormat = HAL_PIXEL_FORMAT_RGBA_8888;
 
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+    return mCbManager->allocateBuffer(mDisplayWidth, mDisplayHeight,
+                                      kPixelFormat);
+#else
     return mGrallocModule.allocateBuffer(mDisplayWidth, mDisplayHeight,
-                                         HAL_PIXEL_FORMAT_RGBA_8888);
+                                         kPixelFormat);
+#endif
 }
 
 void EmuHWC2::freeDisplayColorBuffer(const cb_handle_t* h) {
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+    mCbManager->freeBuffer(h);
+#else
     mGrallocModule.freeBuffer(h);
-}
-
-//Gralloc Functions
-EmuHWC2::GrallocModule::GrallocModule() {
-    int ret;
-
-    ret = hw_get_module(GRALLOC_HARDWARE_MODULE_ID, &mHw);
-    assert(ret == 0 && "Gralloc moudle not found");
-    mGralloc = reinterpret_cast<const gralloc_module_t*>(mHw);
-    ret = gralloc_open(mHw, &mAllocDev);
-    assert(ret == 0 && "Fail to open GPU device");
-}
-
-EmuHWC2::GrallocModule::~GrallocModule() {
-    gralloc_close(mAllocDev);
-}
-
-const cb_handle_t* EmuHWC2::GrallocModule::allocateBuffer(int width, int height, int format) {
-    int ret;
-    int stride;
-    buffer_handle_t handle;
-
-    ret = mAllocDev->alloc(mAllocDev, width, height, format,
-                           GRALLOC_USAGE_HW_COMPOSER|GRALLOC_USAGE_HW_RENDER,
-                           &handle, &stride);
-    assert(ret == 0 && "Fail to allocate target ColorBuffer");
-
-    return cb_handle_t::from(handle);
-}
-
-void EmuHWC2::GrallocModule::freeBuffer(const cb_handle_t* h) {
-    int ret;
-
-    ret = mAllocDev->free(mAllocDev, h);
-    assert(ret == 0 && "Fail to free target ColorBuffer");
+#endif
 }
 
 // Display functions
