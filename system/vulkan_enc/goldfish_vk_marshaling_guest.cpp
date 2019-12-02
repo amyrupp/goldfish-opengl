@@ -3203,6 +3203,7 @@ void marshal_VkWriteDescriptorSet(
     VulkanStreamGuest* vkStream,
     const VkWriteDescriptorSet* forMarshaling)
 {
+    ALOGD("%s: call\n", __func__);
     vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     size_t pNext_size = goldfish_vk_extension_struct_size(forMarshaling->pNext);
     vkStream->putBe32(pNext_size);
@@ -3247,6 +3248,9 @@ void marshal_VkWriteDescriptorSet(
         {
             uint64_t* cgen_var_112;
             vkStream->alloc((void**)&cgen_var_112, forMarshaling->descriptorCount * 8);
+            for (int i = 0; i < forMarshaling->descriptorCount; ++i) {
+            ALOGD("%s: write buffer view 0x%llx\n", __func__, (unsigned long long)(forMarshaling->pTexelBufferView[i]));
+            }
             vkStream->handleMapping()->mapHandles_VkBufferView_u64(forMarshaling->pTexelBufferView, cgen_var_112, forMarshaling->descriptorCount);
             vkStream->write((uint64_t*)cgen_var_112, forMarshaling->descriptorCount * 8);
         }
