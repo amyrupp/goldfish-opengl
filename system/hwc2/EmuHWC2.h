@@ -17,6 +17,8 @@
 #ifndef ANDROID_HW_EMU_HWC2_H
 #define ANDROID_HW_EMU_HWC2_H
 
+#define HWC2_USE_HILD_GRAPHICS_HALS
+
 #define HWC2_INCLUDE_STRINGIFICATION
 #define HWC2_USE_CPP11
 #include <hardware/hwcomposer2.h>
@@ -33,7 +35,6 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <set>
-#include <cutils/native_handle.h>
 
 #include "gralloc_cb.h"
 #include "MiniFence.h"
@@ -46,6 +47,17 @@ public:
     EmuHWC2();
     int populatePrimary();
     int populateSecondaryDisplays();
+
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+    class CbManager {
+    public:
+        virtual ~CbManager() {}
+        virtual const cb_handle_t* allocateBuffer(int width,
+                                                  int height,
+                                                  int format) = 0;
+        virtual void freeBuffer(const cb_handle_t*) = 0;
+    };
+#endif
 
 private:
     static inline EmuHWC2* getHWC2(hwc2_device_t* device) {
@@ -136,20 +148,6 @@ private:
         private:
             buffer_handle_t mBuffer;
             sp<MiniFence> mFence;
-    };
-
-    class GrallocModule {
-    public:
-        GrallocModule();
-        ~GrallocModule();
-
-        const cb_handle_t* allocateBuffer(int width, int height, int format);
-        void freeBuffer(const cb_handle_t*);
-
-    private:
-        const hw_module_t* mHw = nullptr;
-        const gralloc_module_t* mGralloc = nullptr;
-        alloc_device_t* mAllocDev = nullptr;
     };
 
     typedef struct compose_layer {
@@ -480,7 +478,27 @@ private:
     const cb_handle_t* allocateDisplayColorBuffer();
     void freeDisplayColorBuffer(const cb_handle_t* h);
 
+#ifdef HWC2_USE_HILD_GRAPHICS_HALS
+    static std::unique_ptr<CbManager> buildCbManager();
+    std::unique_ptr<CbManager> mCbManager;
+#else
+    class GrallocModule {
+    public:
+        GrallocModule();
+        ~GrallocModule();
+
+        const cb_handle_t* allocateBuffer(int width, int height, int format);
+        void freeBuffer(const cb_handle_t*);
+
+    private:
+        const hw_module_t* mHw = nullptr;
+        const gralloc_module_t* mGralloc = nullptr;
+        alloc_device_t* mAllocDev = nullptr;
+    };
+
     GrallocModule mGrallocModule;
+#endif
+
     std::unordered_set<HWC2::Capability> mCapabilities;
 
     // These are potentially accessed from multiple threads, and are protected
