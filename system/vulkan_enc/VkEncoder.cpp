@@ -3943,6 +3943,9 @@ VkResult VkEncoder::vkCreateBufferView(
     stream->clearPool();
     pool->freeAll();
     mImpl->log("finish vkCreateBufferView");;
+    ALOGD("%s: resulting buffer view : host: 0x%llx guest: 0x%llx\n", __func__,
+            (unsigned long long)cgen_var_262,
+            (unsigned long long)(*pView));
     return vkCreateBufferView_VkResult_return;
 }
 
@@ -6107,6 +6110,7 @@ void VkEncoder::vkUpdateDescriptorSets(
     const VkCopyDescriptorSet* pDescriptorCopies)
 {
     AutoLock encoderLock(mImpl->lock);
+    ALOGD("vkUpdateDescriptorSets encode begin\n");
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSets encode");
     mImpl->log("start vkUpdateDescriptorSets");
     auto stream = mImpl->stream();
@@ -6127,7 +6131,20 @@ void VkEncoder::vkUpdateDescriptorSets(
         local_pDescriptorWrites = (VkWriteDescriptorSet*)pool->alloc(((descriptorWriteCount)) * sizeof(const VkWriteDescriptorSet));
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
         {
+
+            if (pDescriptorWrites[i].pTexelBufferView && pDescriptorWrites[i].descriptorCount) {
+                for (int j = 0; j < pDescriptorWrites[i].descriptorCount; ++j) {
+                    ALOGD("%s: write buffer view 0x%llx\n", __func__,
+                            (unsigned long long)(pDescriptorWrites[i].pTexelBufferView[j]));
+                }
+            }
             deepcopy_VkWriteDescriptorSet(pool, pDescriptorWrites + i, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
+            if (pDescriptorWrites[i].pTexelBufferView && pDescriptorWrites[i].descriptorCount) {
+                for (int j = 0; j < pDescriptorWrites[i].descriptorCount; ++j) {
+                    ALOGD("%s: write buffer view 0x%llx\n", __func__,
+                            (unsigned long long)(local_pDescriptorWrites[i].pTexelBufferView[j]));
+                }
+            }
         }
     }
     local_descriptorCopyCount = descriptorCopyCount;
@@ -6191,6 +6208,7 @@ void VkEncoder::vkUpdateDescriptorSets(
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSets readParams");
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSets returnUnmarshal");
     mImpl->log("finish vkUpdateDescriptorSets");;
+    ALOGD("vkUpdateDescriptorSets encode end\n");
 }
 
 VkResult VkEncoder::vkCreateFramebuffer(
