@@ -897,6 +897,7 @@ public:
             "VK_KHR_external_fence",
             "VK_KHR_external_fence_fd",
 #endif
+            "VK_EXT_descriptor_indexing",
             // TODO:
             // VK_KHR_external_memory_capabilities
         };

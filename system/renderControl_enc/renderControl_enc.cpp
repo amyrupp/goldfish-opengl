@@ -181,6 +181,7 @@ EGLint rcGetGLString_enc(void *self , EGLenum name, void* buffer, EGLint bufferS
 
 	EGLint retval;
 	stream->readback(&retval, 4);
+ALOGD("%s: retval: %d\n", __func__, retval);
 	if (useChecksum) checksumCalculator->addBuffer(&retval, 4);
 	if (useChecksum) {
 		unsigned char *checksumBufPtr = NULL;
