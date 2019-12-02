@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f07787_1692c1c1",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2019-12-02T23:33:31Z",
+      "side": 1,
+      "message": "avc:  denied  { find } for interface\u003dandroid.hardware.graphics.allocator::IAllocator sid\u003du:r:hal_graphics_composer_default:s0 pid\u003d2351 scontext\u003du:r:hal_graphics_composer_default:s0 tcontext\u003du:object_r:hal_graphics_allocator_hwservice:s0 tclass\u003dhwservice_manager permissive\u003d0",
+      "range": {
+        "startLine": 444,
+        "startChar": 4,
+        "endLine": 444,
+        "endChar": 9
+      },
+      "revId": "c6d57e344ca9de4da19ab560c7202938a98e13df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
