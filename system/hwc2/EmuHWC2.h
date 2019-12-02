@@ -33,7 +33,10 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <set>
+
 #include <cutils/native_handle.h>
+#include <android/hardware/graphics/allocator/2.0/IAllocator.h>
+#include <android/hardware/graphics/mapper/2.1/IMapper.h>
 
 #include "gralloc_cb.h"
 #include "MiniFence.h"
@@ -138,6 +141,7 @@ private:
             sp<MiniFence> mFence;
     };
 
+#if 0
     class GrallocModule {
     public:
         GrallocModule();
@@ -151,6 +155,22 @@ private:
         const gralloc_module_t* mGralloc = nullptr;
         alloc_device_t* mAllocDev = nullptr;
     };
+#else
+    class GrallocModule {
+    public:
+        GrallocModule();
+
+        const cb_handle_t* allocateBuffer(int width, int height, int format);
+        void freeBuffer(const cb_handle_t*);
+
+    private:
+        using IMapperV2 = ::android::hardware::graphics::mapper::V2_0::IMapper;
+        using IAllocatorV2 = ::android::hardware::graphics::allocator::V2_0::IAllocator;
+
+        android::sp<IMapperV2> mMapperV2;
+        android::sp<IAllocatorV2> mAllocatorV2;
+    };
+#endif
 
     typedef struct compose_layer {
         uint32_t cbHandle;
