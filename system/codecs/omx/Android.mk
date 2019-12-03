@@ -13,39 +13,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-
-LOCAL_PATH := $(call my-dir)
-include $(CLEAR_VARS)
-
-LOCAL_SRC_FILES := \
-    GoldfishOMXComponent.cpp \
-    GoldfishOMXPlugin.cpp \
-    GoldfishVideoDecoderOMXComponent.cpp \
-    SimpleGoldfishOMXComponent.cpp \
-
-
-LOCAL_CFLAGS := $(PV_CFLAGS_MINUS_VISIBILITY) -Werror
-
-
-LOCAL_C_INCLUDES:= \
-        $(call include-path-for, frameworks-native)/media/hardware \
-        $(call include-path-for, frameworks-native)/media/openmax \
-
-LOCAL_HEADER_LIBRARIES := media_plugin_headers \
-	                      libmedia_headers \
-	                      libbinder_headers \
-	                      libhidlbase_impl_internal \
-	                      libbase
-
-LOCAL_SHARED_LIBRARIES :=       \
-        libbinder               \
-        libutils                \
-        liblog                  \
-        libcutils               \
-        android.hardware.media.omx@1.0 \
-        libstagefright_foundation
-
-LOCAL_MODULE := libstagefrighthw
-LOCAL_VENDOR_MODULE := true
-
-include $(BUILD_SHARED_LIBRARY)
+include $(call all-subdir-makefiles)
