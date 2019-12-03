@@ -73,6 +73,8 @@ private:
     friend class GoldfishAddressSpaceHostMemoryAllocator;
 };
 
+bool goldfish_address_space_ping(address_space_handle_t, struct goldfish_address_space_ping*);
+
 class GoldfishAddressSpaceBlock {
 public:
     GoldfishAddressSpaceBlock();
@@ -82,6 +84,9 @@ public:
     bool claimShared(GoldfishAddressSpaceBlockProvider *provider, uint64_t offset, uint64_t size);
     uint64_t physAddr() const;
     uint64_t hostAddr() const;
+    bool ping(struct goldfish_address_space_ping* pinginfo) {
+      return goldfish_address_space_ping(m_handle, pinginfo);
+    }
     uint64_t offset() const { return m_offset; }
     size_t size() const { return m_size; }
     void *mmap(uint64_t opaque);
@@ -160,6 +165,5 @@ void* goldfish_address_space_map(
 void goldfish_address_space_unmap(void* ptr, uint64_t size);
 
 bool goldfish_address_space_set_subdevice_type(address_space_handle_t, GoldfishAddressSpaceSubdeviceType type, address_space_handle_t*);
-bool goldfish_address_space_ping(address_space_handle_t, struct goldfish_address_space_ping*);
 
 #endif  // #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H
