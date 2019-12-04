@@ -22,6 +22,30 @@
       "revId": "b3ec07af6e41c98c449453b39d52bdacb5b741d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46df9963_5f4d5ddd",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-04T17:55:39Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "68ad1e12_3c0d1a0e",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 94
+      },
+      "revId": "b3ec07af6e41c98c449453b39d52bdacb5b741d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
