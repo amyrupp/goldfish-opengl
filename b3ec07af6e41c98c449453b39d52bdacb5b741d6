@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68ad1e12_3c0d1a0e",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-04T15:52:57Z",
+      "side": 0,
+      "message": "I would probably just use this API directly instead of the provider class",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 94
+      },
+      "revId": "b3ec07af6e41c98c449453b39d52bdacb5b741d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
