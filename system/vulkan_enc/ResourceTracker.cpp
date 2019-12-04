@@ -1448,8 +1448,28 @@ public:
     }
 
     void setBufferCollectionConstraints(fuchsia::sysmem::BufferCollectionSyncPtr* collection,
+                                        const VkImageCreateInfo* pImageInfo) {
+      // Set up pixel format and calculate required image size.
+      // TODO(fxb/42358): Pixel format and number of bytes per pixel should be
+      //  consistent with the image format specified in pImageInfo.  Some
+      //  image formats are not supported in PixelFormat yet.
+      // TODO(fxb/42360): Get memory requirements from host GPU driver.
+
+      // Hardcoded for now.  Should be set based on pImageInfo->format;
+      const size_t bytesPerPixel = 4U;
+      // Currently we allocate memory size larger than our calculation since
+      // device may have some paddings.  We should set the minimum size based
+      // on device memory requirements instead.
+      constexpr double kMemScalingFactor = 1.15;
+      const size_t minSizeBytes = static_cast<size_t>(
+          pImageInfo->extent.width * pImageInfo->extent.height * bytesPerPixel * kMemScalingFactor);
+
+      setBufferCollectionConstraints(collection, pImageInfo, minSizeBytes);
+    }
+
+    void setBufferCollectionConstraints(fuchsia::sysmem::BufferCollectionSyncPtr* collection,
                                         const VkImageCreateInfo* pImageInfo,
-                                        size_t min_size_bytes) {
+                                        const size_t min_size_bytes) {
         fuchsia::sysmem::BufferCollectionConstraints constraints = {};
         constraints.usage.vulkan = fuchsia::sysmem::vulkanUsageColorAttachment |
                                    fuchsia::sysmem::vulkanUsageTransferSrc |
@@ -1499,9 +1519,7 @@ public:
         const VkImageCreateInfo* pImageInfo) {
         auto sysmem_collection =
             reinterpret_cast<fuchsia::sysmem::BufferCollectionSyncPtr*>(collection);
-        setBufferCollectionConstraints(
-            sysmem_collection, pImageInfo,
-            pImageInfo->extent.width * pImageInfo->extent.height * 4);
+        setBufferCollectionConstraints(sysmem_collection, pImageInfo);
         return VK_SUCCESS;
     }
 
