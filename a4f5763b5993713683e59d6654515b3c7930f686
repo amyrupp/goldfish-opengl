@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b79a4797_77dee311",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-05T16:29:04Z",
+      "side": 1,
+      "message": "looks good!",
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421a4234_59c9ed90",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-05T16:29:04Z",
+      "side": 1,
+      "message": "don\u0027t need those; then can build on host more easily",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7960aded_b7669750",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-05T16:29:04Z",
+      "side": 1,
+      "message": "please move this ID definition to goldfish_address_space.h and remove the enum here\n\nhttps://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/shared/OpenglCodecCommon/goldfish_address_space.h#46",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05096ace_dadf43b4",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-05T16:29:04Z",
+      "side": 1,
+      "message": "how many instances of GoldfishMediaTransportImpl will we have? (blocks of 10 pages) if it\u0027s a lot, we might want to save on KVM memory slots and sub-allocate those blocks from a bigger block on the host instead, and use a new ping message to get the sub-offset + address_space_claim_shared instead. see\n\nhttps://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emu/android/emulation/address_space_graphics.cpp#96\n\nand\n\nhttps://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/system/OpenglSystemCommon/AddressSpaceStream.cpp#55",
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
