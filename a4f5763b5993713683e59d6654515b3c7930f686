@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05fa4643_ede60915",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-05T17:13:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b79a4797_77dee311",
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "421a4234_59c9ed90",
         "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5143e52a_decf6c59",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-05T17:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421a4234_59c9ed90",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d31bbac1_c12e8154",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-05T17:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7960aded_b7669750",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05096ace_dadf43b4",
         "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
         "patchSetId": 5
@@ -76,6 +142,24 @@
       "writtenOn": "2019-12-05T16:29:04Z",
       "side": 1,
       "message": "how many instances of GoldfishMediaTransportImpl will we have? (blocks of 10 pages) if it\u0027s a lot, we might want to save on KVM memory slots and sub-allocate those blocks from a bigger block on the host instead, and use a new ping message to get the sub-offset + address_space_claim_shared instead. see\n\nhttps://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emu/android/emulation/address_space_graphics.cpp#96\n\nand\n\nhttps://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/system/OpenglSystemCommon/AddressSpaceStream.cpp#55",
+      "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e25132_c445c4e6",
+        "filename": "system/codecs/omx/common/goldfish_media_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-05T17:13:15Z",
+      "side": 1,
+      "message": "right now, only two, one for vpx and one for h264decoder.\nwhen they get bigger, yeah, should just allocate on giant slot.\n\nwill do once things are running.",
+      "parentUuid": "05096ace_dadf43b4",
       "revId": "a4f5763b5993713683e59d6654515b3c7930f686",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
