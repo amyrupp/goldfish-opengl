@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d26f92f_f33145b1",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2019-12-05T21:59:46Z",
+      "side": 0,
+      "message": "can we remove this right now?",
+      "revId": "23fef584217c3ca8bd5dbc5108452ef6d31883e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
