@@ -22,6 +22,30 @@
       "revId": "38543209e094ed7dc432a2bff045266528cbfa8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6e78ff_58122ee3",
+        "filename": "shared/OpenglCodecCommon/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-05T22:04:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca8bfd7_300202da",
+      "range": {
+        "startLine": 119,
+        "startChar": 65,
+        "endLine": 119,
+        "endChar": 71
+      },
+      "revId": "38543209e094ed7dc432a2bff045266528cbfa8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
