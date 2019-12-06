@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d4fb52_a88ba05a",
+        "filename": "system/cbmanager/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2019-12-06T18:18:33Z",
+      "side": 0,
+      "message": "you may need to update the selinux entry for libcbmanager in device/generic/goldfish",
+      "revId": "7132ca2bbc84391d1bff448ce956e4b0810203df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
