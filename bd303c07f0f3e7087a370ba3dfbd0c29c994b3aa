@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc3a0fea_699dce80",
+        "filename": "fuchsia/fuchsia_stdio.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2019-12-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a3253e_ab88a41d",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28b59aad_342de2b2",
         "filename": "fuchsia/fuchsia_stdio.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0303bdad_f5f1eb5c",
+        "filename": "fuchsia/fuchsia_stdio.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2019-12-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b59aad_342de2b2",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4207f627_15333656",
         "filename": "fuchsia/fuchsia_stdio.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07baee49_c25e2eb7",
+        "filename": "fuchsia/fuchsia_stdio.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2019-12-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4207f627_15333656",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
