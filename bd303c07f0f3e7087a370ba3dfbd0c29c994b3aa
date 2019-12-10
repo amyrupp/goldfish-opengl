@@ -175,6 +175,24 @@
       "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5d6549_a72bec92",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-12-10T21:19:53Z",
+      "side": 1,
+      "message": "Creation of a VulkanDevice instance should be the first thing that happens as vk_icdGetInstanceProcAddr is the only entry point and it\u0027s done first thing when that\u0027s called. \n\nI prefer to only have one singleton if possible. Would make it easier to add unit tests in the future and it makes the bringup/teardown order clear.",
+      "parentUuid": "b39f74c9_42151872",
+      "revId": "bd303c07f0f3e7087a370ba3dfbd0c29c994b3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
