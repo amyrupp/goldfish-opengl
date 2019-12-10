@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1520ac5_6b60f9a2",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-12-10T22:21:22Z",
+      "side": 1,
+      "message": "nit: call this before ResourceTracker::get() which will do work that can benefit from being able to produce logs?",
+      "range": {
+        "startLine": 675,
+        "startChar": 8,
+        "endLine": 675,
+        "endChar": 21
+      },
+      "revId": "7e7650daca24fbdfd65ba4e3fefae2d2a9598ecd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c83a75_0d2af59b",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2019-12-10T22:21:22Z",
+      "side": 1,
+      "message": "nit: InitLogger or LogInit",
+      "range": {
+        "startLine": 678,
+        "startChar": 16,
+        "endLine": 678,
+        "endChar": 27
+      },
+      "revId": "7e7650daca24fbdfd65ba4e3fefae2d2a9598ecd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
