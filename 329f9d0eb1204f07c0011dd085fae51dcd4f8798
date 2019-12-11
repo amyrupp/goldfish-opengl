@@ -16,6 +16,24 @@
       "revId": "329f9d0eb1204f07c0011dd085fae51dcd4f8798",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344085c9_71984ceb",
+        "filename": "system/codecs/omx/avcdec/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2019-12-11T17:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56604bbf_106a93cd",
+      "revId": "329f9d0eb1204f07c0011dd085fae51dcd4f8798",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
