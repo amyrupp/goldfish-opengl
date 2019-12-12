@@ -196,6 +196,23 @@ qemu_pipe_print_error(QEMU_PIPE_HANDLE pipe) {
     ALOGE("pipe error: fd %d errno %d", pipe, errno);
 }
 
+static __inline__ int
+qemu_pipe_qemud_send(QEMU_PIPE_HANDLE pipe, const void* buffer, size_t len) {
+    (void)pipe;
+    (void)buffer;
+    (void)len;
+
+    return 0;
+}
+
+static __inline__ int
+qemu_pipe_qemud_recv(QEMU_PIPE_HANDLE pipe, void* msg, int msgsize) {
+    (void)pipe;
+    (void)msg;
+    (void)msgsize;
+    return 0;
+}
+
 #endif // !HOST_BUILD
 
 #endif /* ANDROID_INCLUDE_HARDWARE_QEMU_PIPE_H */
