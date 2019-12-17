@@ -159,6 +159,7 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::internalGetParameter(
         }
 
         default:
+            ALOGW("bohu:does not support this GetParam index %d", (int)index);
             return OMX_ErrorUnsupportedIndex;
     }
 }

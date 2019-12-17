@@ -53,6 +53,7 @@ GoldfishVideoDecoderOMXComponent::GoldfishVideoDecoderOMXComponent(
         OMX_COMPONENTTYPE **component)
         : SimpleGoldfishOMXComponent(name, callbacks, appData, component),
         mIsAdaptive(false),
+        mEnableAndroidNativeBuffers(false),
         mAdaptiveMaxWidth(0),
         mAdaptiveMaxHeight(0),
         mWidth(width),
@@ -346,7 +347,8 @@ void GoldfishVideoDecoderOMXComponent::copyYV12FrameToOutputBuffer(
 
 OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
         OMX_INDEXTYPE index, OMX_PTR params) {
-    switch (index) {
+    const int32_t indexFull = index;
+    switch (indexFull) {
         case OMX_IndexParamVideoPortFormat:
         {
             OMX_VIDEO_PARAM_PORTFORMATTYPE *formatParams =
@@ -399,6 +401,11 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
 
             profileLevel->eProfile = mProfileLevels[profileLevel->nProfileIndex].mProfile;
             profileLevel->eLevel   = mProfileLevels[profileLevel->nProfileIndex].mLevel;
+            return OMX_ErrorNone;
+        }
+
+        case kGetAndroidNativeBufferUsageIndex:
+        {
             return OMX_ErrorNone;
         }
 
@@ -479,6 +486,25 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalSetParameter(
                 mAdaptiveMaxHeight = 0;
             }
             updatePortDefinitions(true /* updateCrop */, true /* updateInputSize */);
+            return OMX_ErrorNone;
+        }
+
+        case kEnableAndroidNativeBuffersIndex:
+        {
+            EnableAndroidNativeBuffersParams* enableNativeBuffers = (EnableAndroidNativeBuffersParams *) params;
+            if (enableNativeBuffers) {
+                mEnableAndroidNativeBuffers = enableNativeBuffers->enable;
+            }
+            return OMX_ErrorNone;
+        }
+
+        case kUseAndroidNativeBufferIndex:
+        {
+            UseAndroidNativeBufferParams *use_buffer_params = (UseAndroidNativeBufferParams *)params;
+            //if (use_buffer_params) {
+            //    sp<android_native_buffer_t> nBuf = use_buffer_params->nativeBuffer;
+            //    private_handle_t *handle = (private_handle_t *)nBuf->handle;
+            //}
             return OMX_ErrorNone;
         }
 
@@ -739,6 +765,15 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::getExtensionIndex(
         const char *name, OMX_INDEXTYPE *index) {
     if (!strcmp(name, "OMX.google.android.index.prepareForAdaptivePlayback")) {
         *(int32_t*)index = kPrepareForAdaptivePlaybackIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.enableAndroidNativeBuffers")) {
+        *(int32_t*)index = kEnableAndroidNativeBuffersIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.useAndroidNativeBuffer")) {
+        *(int32_t*)index = kUseAndroidNativeBufferIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.getAndroidNativeBufferUsage")) {
+        *(int32_t*)index = kGetAndroidNativeBufferUsageIndex;
         return OMX_ErrorNone;
     } else if (!strcmp(name, "OMX.google.android.index.describeColorAspects")
                 && supportsDescribeColorAspects()) {
