@@ -226,9 +226,10 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::useBuffer(
         OMX_PTR appPrivate,
         OMX_U32 size,
         OMX_U8 *ptr) {
-    Mutex::Autolock autoLock(mLock);
+    //Mutex::Autolock autoLock(mLock);
     CHECK_LT(portIndex, mPorts.size());
 
+    ALOGE("calling %s %d", __func__, __LINE__);
     PortInfo *port = &mPorts.editItemAt(portIndex);
     if (size < port->mDef.nBufferSize) {
         ALOGE("b/63522430, Buffer size is too small.");
