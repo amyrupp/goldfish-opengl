@@ -32,7 +32,8 @@ enum class MediaOperation : __u8 {
     GetImage = 3,
     Flush = 4,
     Reset = 5,
-    Max = 6,
+    RenderAndReturnImageMetadata = 6,
+    Max = 7,
 };
 
 // This class will abstract away the knowledge required to send media codec data
