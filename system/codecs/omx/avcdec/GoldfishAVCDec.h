@@ -42,9 +42,14 @@ namespace android {
 /** Used to remove warnings about unused parameters */
 #define UNUSED(x) ((void)(x))
 
+enum class RenderMode {
+  RENDER_BY_HOST_GPU = 1,
+  RENDER_BY_GUEST_CPU = 2,
+};
+
 struct GoldfishAVCDec : public GoldfishVideoDecoderOMXComponent {
     GoldfishAVCDec(const char *name, const OMX_CALLBACKTYPE *callbacks,
-            OMX_PTR appData, OMX_COMPONENTTYPE **component);
+            OMX_PTR appData, OMX_COMPONENTTYPE **component, RenderMode renderMode);
 
 protected:
     virtual ~GoldfishAVCDec();
@@ -53,12 +58,16 @@ protected:
     virtual void onPortFlushCompleted(OMX_U32 portIndex);
     virtual void onReset();
     virtual int getColorAspectPreference();
+
+    virtual OMX_ERRORTYPE getExtensionIndex(const char *name, OMX_INDEXTYPE *index);
+
 private:
     // Number of input and output buffers
     enum {
         kNumBuffers = 8
     };
 
+    RenderMode  mRenderMode = RenderMode::RENDER_BY_GUEST_CPU;
     size_t mNumCores;            // Number of cores to be uesd by the codec
 
     nsecs_t mTimeStart;   // Time at the start of decode()

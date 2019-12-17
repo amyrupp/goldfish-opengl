@@ -159,6 +159,7 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::internalGetParameter(
         }
 
         default:
+            ALOGW("bohu:does not support this GetParam index %d", (int)index);
             return OMX_ErrorUnsupportedIndex;
     }
 }
@@ -226,9 +227,10 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::useBuffer(
         OMX_PTR appPrivate,
         OMX_U32 size,
         OMX_U8 *ptr) {
-    Mutex::Autolock autoLock(mLock);
+    //Mutex::Autolock autoLock(mLock);
     CHECK_LT(portIndex, mPorts.size());
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     PortInfo *port = &mPorts.editItemAt(portIndex);
     if (size < port->mDef.nBufferSize) {
         ALOGE("b/63522430, Buffer size is too small.");
@@ -236,6 +238,7 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::useBuffer(
         return OMX_ErrorBadParameter;
     }
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     *header = new OMX_BUFFERHEADERTYPE;
     (*header)->nSize = sizeof(OMX_BUFFERHEADERTYPE);
     (*header)->nVersion.s.nVersionMajor = 1;
@@ -258,22 +261,29 @@ OMX_ERRORTYPE SimpleGoldfishOMXComponent::useBuffer(
     (*header)->nOutputPortIndex = portIndex;
     (*header)->nInputPortIndex = portIndex;
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     CHECK(mState == OMX_StateLoaded || port->mDef.bEnabled == OMX_FALSE);
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     CHECK_LT(port->mBuffers.size(), port->mDef.nBufferCountActual);
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     port->mBuffers.push();
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     BufferInfo *buffer =
         &port->mBuffers.editItemAt(port->mBuffers.size() - 1);
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     buffer->mHeader = *header;
     buffer->mOwnedByUs = false;
 
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
     if (port->mBuffers.size() == port->mDef.nBufferCountActual) {
         port->mDef.bPopulated = OMX_TRUE;
         checkTransitions();
     }
+    ALOGE("calling using buffer %s %d", __func__, __LINE__);
 
     return OMX_ErrorNone;
 }

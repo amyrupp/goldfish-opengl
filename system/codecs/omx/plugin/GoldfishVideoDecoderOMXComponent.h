@@ -26,10 +26,12 @@
 #include <media/IOMX.h>
 #include <media/hardware/HardwareAPI.h>
 
+#include "gralloc_cb.h"
 #include <utils/RefBase.h>
 #include <utils/threads.h>
 #include <utils/Vector.h>
 #include <utils/List.h>
+#include <ui/GraphicBuffer.h>
 
 namespace android {
 
@@ -51,6 +53,9 @@ protected:
         kDescribeColorAspectsIndex = kPrepareForAdaptivePlaybackIndex + 1,
         kDescribeHdrStaticInfoIndex = kPrepareForAdaptivePlaybackIndex + 2,
         kDescribeHdr10PlusInfoIndex = kPrepareForAdaptivePlaybackIndex + 3,
+        kEnableAndroidNativeBuffersIndex = kPrepareForAdaptivePlaybackIndex + 4,
+        kUseAndroidNativeBufferIndex = kPrepareForAdaptivePlaybackIndex + 5,
+        kGetAndroidNativeBufferUsageIndex = kPrepareForAdaptivePlaybackIndex + 6,
     };
 
     enum {
@@ -137,6 +142,9 @@ protected:
     };
 
     bool mIsAdaptive;
+    bool mEnableAndroidNativeBuffers;
+    cb_handle_t* mCbHandle[16];
+    sp<ANativeWindowBuffer> mNWBuffer[16];
     uint32_t mAdaptiveMaxWidth, mAdaptiveMaxHeight;
     uint32_t mWidth, mHeight;
     uint32_t mCropLeft, mCropTop, mCropWidth, mCropHeight;

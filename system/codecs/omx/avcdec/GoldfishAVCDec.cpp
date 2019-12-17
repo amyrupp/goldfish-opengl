@@ -58,7 +58,7 @@ GoldfishAVCDec::GoldfishAVCDec(
         const char *name,
         const OMX_CALLBACKTYPE *callbacks,
         OMX_PTR appData,
-        OMX_COMPONENTTYPE **component)
+        OMX_COMPONENTTYPE **component, RenderMode renderMode)
     : GoldfishVideoDecoderOMXComponent(
             name, componentName, codingType,
             kProfileLevels, ARRAY_SIZE(kProfileLevels),
@@ -67,7 +67,7 @@ GoldfishAVCDec::GoldfishAVCDec(
       mOmxColorFormat(OMX_COLOR_FormatYUV420Planar),
       mChangingResolution(false),
       mSignalledError(false),
-      mInputOffset(0){
+      mInputOffset(0), mRenderMode(renderMode){
     initPorts(
             1 /* numMinInputBuffers */, kNumBuffers, INPUT_BUF_SIZE,
             1 /* numMinOutputBuffers */, kNumBuffers, CODEC_MIME_TYPE);
@@ -488,6 +488,25 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
     }
 }
 
+OMX_ERRORTYPE GoldfishAVCDec::getExtensionIndex(
+        const char *name, OMX_INDEXTYPE *index) {
+
+    if (mRenderMode == RenderMode::RENDER_BY_HOST_GPU) {
+        if (!strcmp(name, "OMX.google.android.index.enableAndroidNativeBuffers")) {
+            ALOGE("hubo: calling getExtensionIndex for enable ANB");
+            *(int32_t*)index = kEnableAndroidNativeBuffersIndex;
+            return OMX_ErrorNone;
+        } else if (!strcmp(name, "OMX.google.android.index.useAndroidNativeBuffer")) {
+            *(int32_t*)index = kUseAndroidNativeBufferIndex;
+            return OMX_ErrorNone;
+        } else if (!strcmp(name, "OMX.google.android.index.getAndroidNativeBufferUsage")) {
+            *(int32_t*)index = kGetAndroidNativeBufferUsageIndex;
+            return OMX_ErrorNone;
+        }
+    }
+    return GoldfishVideoDecoderOMXComponent::getExtensionIndex(name, index);
+}
+
 int GoldfishAVCDec::getColorAspectPreference() {
     return kPreferBitstream;
 }
@@ -497,6 +516,10 @@ int GoldfishAVCDec::getColorAspectPreference() {
 android::GoldfishOMXComponent *createGoldfishOMXComponent(
         const char *name, const OMX_CALLBACKTYPE *callbacks, OMX_PTR appData,
         OMX_COMPONENTTYPE **component) {
-    return new android::GoldfishAVCDec(name, callbacks, appData, component);
+    if (!strncmp("OMX.android.goldfish", name, 20)) {
+      return new android::GoldfishAVCDec(name, callbacks, appData, component, android::RenderMode::RENDER_BY_HOST_GPU);
+    } else {
+      return new android::GoldfishAVCDec(name, callbacks, appData, component, android::RenderMode::RENDER_BY_GUEST_CPU);
+    }
 }
 
