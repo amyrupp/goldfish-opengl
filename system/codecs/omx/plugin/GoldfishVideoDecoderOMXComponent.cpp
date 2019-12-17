@@ -19,6 +19,25 @@
 //#define LOG_NDEBUG 0
 #define LOG_TAG "GoldfishVideoDecoderOMXComponent"
 #include <utils/Log.h>
+//#include <hardware/gralloc.h>
+#include <nativebase/nativebase.h>
+
+#include <android/hardware/graphics/allocator/3.0/IAllocator.h>
+#include <android/hardware/graphics/mapper/3.0/IMapper.h>
+#include <hidl/LegacySupport.h>
+/*
+#include "glUtils.h"
+#include "cb_handle_30.h"
+#include "host_connection_session.h"
+#include "types.h"
+#include "debug.h"
+*/
+
+using ::android::hardware::graphics::common::V1_2::PixelFormat;
+using ::android::hardware::graphics::common::V1_0::BufferUsage;
+
+
+#include "gralloc_cb.h"
 
 #include "GoldfishVideoDecoderOMXComponent.h"
 
@@ -53,6 +72,8 @@ GoldfishVideoDecoderOMXComponent::GoldfishVideoDecoderOMXComponent(
         OMX_COMPONENTTYPE **component)
         : SimpleGoldfishOMXComponent(name, callbacks, appData, component),
         mIsAdaptive(false),
+        mEnableAndroidNativeBuffers(false),
+        mCbHandle(),
         mAdaptiveMaxWidth(0),
         mAdaptiveMaxHeight(0),
         mWidth(width),
@@ -346,7 +367,8 @@ void GoldfishVideoDecoderOMXComponent::copyYV12FrameToOutputBuffer(
 
 OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
         OMX_INDEXTYPE index, OMX_PTR params) {
-    switch (index) {
+    const int32_t indexFull = index;
+    switch (indexFull) {
         case OMX_IndexParamVideoPortFormat:
         {
             OMX_VIDEO_PARAM_PORTFORMATTYPE *formatParams =
@@ -402,9 +424,38 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
             return OMX_ErrorNone;
         }
 
+        case kGetAndroidNativeBufferUsageIndex:
+        {
+            ALOGE("hubo: calling kGetAndroidNativeBufferUsageIndex");
+            GetAndroidNativeBufferUsageParams* nativeBuffersUsage = (GetAndroidNativeBufferUsageParams *) params;
+            nativeBuffersUsage->nUsage = (unsigned int)(BufferUsage::GPU_DATA_BUFFER);
+            return OMX_ErrorNone;
+        }
+
         default:
             return SimpleGoldfishOMXComponent::internalGetParameter(index, params);
     }
+}
+
+static int map_buffer(cb_handle_t *cb, OMX_U8 **vaddr)
+{
+    if (cb->bufferFd < 0) {
+        return -EINVAL;
+    }
+
+    void *addr = mmap(0, cb->bufferSize, PROT_READ | PROT_WRITE,
+                      MAP_SHARED, cb->bufferFd, 0);
+    if (addr == MAP_FAILED) {
+        ALOGE("%s: failed to map ashmem region!", __FUNCTION__);
+        return -errno;
+    }
+
+    cb->setBufferPtr(addr);
+    ALOGE("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
+      cb, addr, cb->bufferSize);
+
+    *vaddr = (OMX_U8*)addr;
+    return 0;
 }
 
 OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalSetParameter(
@@ -479,6 +530,48 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalSetParameter(
                 mAdaptiveMaxHeight = 0;
             }
             updatePortDefinitions(true /* updateCrop */, true /* updateInputSize */);
+            return OMX_ErrorNone;
+        }
+
+        case kEnableAndroidNativeBuffersIndex:
+        {
+            ALOGE("hubo: calling kEnableAndroidNativeBuffersIndex");
+            EnableAndroidNativeBuffersParams* enableNativeBuffers = (EnableAndroidNativeBuffersParams *) params;
+            if (enableNativeBuffers) {
+                mEnableAndroidNativeBuffers = enableNativeBuffers->enable;
+                if (mEnableAndroidNativeBuffers == false) {
+                    //mCbHandle = nullptr;
+                        ALOGE("hubo: disabled kEnableAndroidNativeBuffersIndex");
+                } else {
+                        ALOGE("hubo: enabled kEnableAndroidNativeBuffersIndex");
+                }
+            }
+            return OMX_ErrorNone;
+        }
+
+        case kUseAndroidNativeBufferIndex:
+        {
+            ALOGE("hubo: calling kUseAndroidNativeBufferIndex");
+            if (mEnableAndroidNativeBuffers == false) {
+                ALOGE("hubo: bad not enabled ANB");
+                return OMX_ErrorBadParameter;
+            }
+            UseAndroidNativeBufferParams *use_buffer_params = (UseAndroidNativeBufferParams *)params;
+            if (use_buffer_params) {
+                sp<ANativeWindowBuffer> nBuf = use_buffer_params->nativeBuffer;
+                cb_handle_t *handle = (cb_handle_t*)nBuf->handle;
+                ALOGE("hubo: calling kUseAndroidNativeBufferIndex with handle %p", handle);
+                mCbHandle[use_buffer_params->nPortIndex] = handle;
+                mNWBuffer[use_buffer_params->nPortIndex] = use_buffer_params->nativeBuffer;;
+                OMX_U8* vaddr=0;
+                int err = map_buffer(handle, &vaddr);
+                if (err) {
+                    ALOGE("failed to map buffer");
+                }
+                useBuffer(use_buffer_params->bufferHeader,use_buffer_params->nPortIndex,
+                        use_buffer_params->pAppPrivate,handle->allocatedSize(), vaddr);
+                ALOGE("hubo: done kUseAndroidNativeBufferIndex with handle %p", handle);
+            }
             return OMX_ErrorNone;
         }
 
@@ -739,6 +832,16 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::getExtensionIndex(
         const char *name, OMX_INDEXTYPE *index) {
     if (!strcmp(name, "OMX.google.android.index.prepareForAdaptivePlayback")) {
         *(int32_t*)index = kPrepareForAdaptivePlaybackIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.enableAndroidNativeBuffers")) {
+        ALOGE("hubo: calling getExtensionIndex for enable ANB");
+        *(int32_t*)index = kEnableAndroidNativeBuffersIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.useAndroidNativeBuffer")) {
+        *(int32_t*)index = kUseAndroidNativeBufferIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.getAndroidNativeBufferUsage")) {
+        *(int32_t*)index = kGetAndroidNativeBufferUsageIndex;
         return OMX_ErrorNone;
     } else if (!strcmp(name, "OMX.google.android.index.describeColorAspects")
                 && supportsDescribeColorAspects()) {
