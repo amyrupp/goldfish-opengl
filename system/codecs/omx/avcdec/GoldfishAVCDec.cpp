@@ -24,6 +24,23 @@
 #include <OMX_VideoExt.h>
 #include <inttypes.h>
 
+//#include <hardware/gralloc.h>
+#include <nativebase/nativebase.h>
+
+#include <android/hardware/graphics/allocator/3.0/IAllocator.h>
+#include <android/hardware/graphics/mapper/3.0/IMapper.h>
+#include <hidl/LegacySupport.h>
+/*
+#include "glUtils.h"
+#include "cb_handle_30.h"
+#include "host_connection_session.h"
+#include "types.h"
+#include "debug.h"
+*/
+
+using ::android::hardware::graphics::common::V1_2::PixelFormat;
+using ::android::hardware::graphics::common::V1_0::BufferUsage;
+
 namespace android {
 
 #define componentName                   "video_decoder.avc"
@@ -58,7 +75,7 @@ GoldfishAVCDec::GoldfishAVCDec(
         const char *name,
         const OMX_CALLBACKTYPE *callbacks,
         OMX_PTR appData,
-        OMX_COMPONENTTYPE **component)
+        OMX_COMPONENTTYPE **component, RenderMode renderMode)
     : GoldfishVideoDecoderOMXComponent(
             name, componentName, codingType,
             kProfileLevels, ARRAY_SIZE(kProfileLevels),
@@ -67,7 +84,7 @@ GoldfishAVCDec::GoldfishAVCDec(
       mOmxColorFormat(OMX_COLOR_FormatYUV420Planar),
       mChangingResolution(false),
       mSignalledError(false),
-      mInputOffset(0){
+      mInputOffset(0), mRenderMode(renderMode){
     initPorts(
             1 /* numMinInputBuffers */, kNumBuffers, INPUT_BUF_SIZE,
             1 /* numMinOutputBuffers */, kNumBuffers, CODEC_MIME_TYPE);
@@ -488,8 +505,121 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
     }
 }
 
+OMX_ERRORTYPE GoldfishAVCDec::internalGetParameter(
+        OMX_INDEXTYPE index, OMX_PTR params) {
+    const int32_t indexFull = index;
+    switch (indexFull) {
+        case kGetAndroidNativeBufferUsageIndex:
+        {
+            ALOGE("hubo: calling kGetAndroidNativeBufferUsageIndex");
+            GetAndroidNativeBufferUsageParams* nativeBuffersUsage = (GetAndroidNativeBufferUsageParams *) params;
+            nativeBuffersUsage->nUsage = (unsigned int)(BufferUsage::GPU_DATA_BUFFER);
+            return OMX_ErrorNone;
+        }
+
+        default:
+            return GoldfishVideoDecoderOMXComponent::internalGetParameter(index, params);
+    }
+}
+
+OMX_ERRORTYPE GoldfishAVCDec::internalSetParameter(
+        OMX_INDEXTYPE index, const OMX_PTR params) {
+    // Include extension index OMX_INDEXEXTTYPE.
+    const int32_t indexFull = index;
+
+    switch (indexFull) {
+        case kEnableAndroidNativeBuffersIndex:
+        {
+            ALOGE("hubo: calling kEnableAndroidNativeBuffersIndex");
+            EnableAndroidNativeBuffersParams* enableNativeBuffers = (EnableAndroidNativeBuffersParams *) params;
+            if (enableNativeBuffers) {
+                mEnableAndroidNativeBuffers = enableNativeBuffers->enable;
+                if (mEnableAndroidNativeBuffers == false) {
+                  mCbHandles.clear();
+                  mNWBuffers.clear();
+                        ALOGE("hubo: disabled kEnableAndroidNativeBuffersIndex");
+                } else {
+                  mCbHandles.resize(16, nullptr);
+                  mNWBuffers.resize(16);
+                        ALOGE("hubo: enabled kEnableAndroidNativeBuffersIndex");
+                }
+            }
+            return OMX_ErrorNone;
+        }
+
+        case kUseAndroidNativeBufferIndex:
+        {
+            ALOGE("hubo: calling kUseAndroidNativeBufferIndex");
+            if (mEnableAndroidNativeBuffers == false) {
+                ALOGE("hubo: bad not enabled ANB");
+                return OMX_ErrorBadParameter;
+            }
+            UseAndroidNativeBufferParams *use_buffer_params = (UseAndroidNativeBufferParams *)params;
+            if (use_buffer_params) {
+                sp<ANativeWindowBuffer> nBuf = use_buffer_params->nativeBuffer;
+                cb_handle_t *handle = (cb_handle_t*)nBuf->handle;
+                ALOGE("hubo: calling kUseAndroidNativeBufferIndex with handle %p", handle);
+                mCbHandles[use_buffer_params->nPortIndex] = handle;
+                mNWBuffers[use_buffer_params->nPortIndex] = use_buffer_params->nativeBuffer;;
+                OMX_U8* vaddr=0;
+                int err = mapBuffer(handle, &vaddr);
+                if (err) {
+                    ALOGE("failed to map buffer");
+                }
+                //useBuffer(use_buffer_params->bufferHeader,use_buffer_params->nPortIndex,
+                //        use_buffer_params->pAppPrivate,handle->allocatedSize(), vaddr);
+                ALOGE("hubo: done kUseAndroidNativeBufferIndex with handle %p", handle);
+            }
+            return OMX_ErrorNone;
+        }
+
+        default:
+            return GoldfishVideoDecoderOMXComponent::internalSetParameter(index, params);
+    }
+}
+
+OMX_ERRORTYPE GoldfishAVCDec::getExtensionIndex(
+        const char *name, OMX_INDEXTYPE *index) {
+
+    if (mRenderMode == RenderMode::RENDER_BY_HOST_GPU) {
+        if (!strcmp(name, "OMX.google.android.index.enableAndroidNativeBuffers")) {
+            ALOGE("hubo: calling getExtensionIndex for enable ANB");
+            *(int32_t*)index = kEnableAndroidNativeBuffersIndex;
+            return OMX_ErrorNone;
+        } else if (!strcmp(name, "OMX.google.android.index.useAndroidNativeBuffer")) {
+            *(int32_t*)index = kUseAndroidNativeBufferIndex;
+            return OMX_ErrorNone;
+        } else if (!strcmp(name, "OMX.google.android.index.getAndroidNativeBufferUsage")) {
+            *(int32_t*)index = kGetAndroidNativeBufferUsageIndex;
+            return OMX_ErrorNone;
+        }
+    }
+    return GoldfishVideoDecoderOMXComponent::getExtensionIndex(name, index);
+}
+
 int GoldfishAVCDec::getColorAspectPreference() {
     return kPreferBitstream;
+}
+
+int GoldfishAVCDec::mapBuffer(cb_handle_t *cb, OMX_U8 **vaddr)
+{
+    if (cb->bufferFd < 0) {
+        return -EINVAL;
+    }
+
+    void *addr = mmap(0, cb->bufferSize, PROT_READ | PROT_WRITE,
+                      MAP_SHARED, cb->bufferFd, 0);
+    if (addr == MAP_FAILED) {
+        ALOGE("%s: failed to map ashmem region!", __FUNCTION__);
+        return -errno;
+    }
+
+    cb->setBufferPtr(addr);
+    ALOGE("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
+      cb, addr, cb->bufferSize);
+
+    *vaddr = (OMX_U8*)addr;
+    return 0;
 }
 
 }  // namespace android
@@ -497,6 +627,10 @@ int GoldfishAVCDec::getColorAspectPreference() {
 android::GoldfishOMXComponent *createGoldfishOMXComponent(
         const char *name, const OMX_CALLBACKTYPE *callbacks, OMX_PTR appData,
         OMX_COMPONENTTYPE **component) {
-    return new android::GoldfishAVCDec(name, callbacks, appData, component);
+    if (!strncmp("OMX.android.goldfish", name, 20)) {
+      return new android::GoldfishAVCDec(name, callbacks, appData, component, android::RenderMode::RENDER_BY_HOST_GPU);
+    } else {
+      return new android::GoldfishAVCDec(name, callbacks, appData, component, android::RenderMode::RENDER_BY_GUEST_CPU);
+    }
 }
 
