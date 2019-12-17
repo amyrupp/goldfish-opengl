@@ -19,6 +19,10 @@
 //#define LOG_NDEBUG 0
 #define LOG_TAG "GoldfishVideoDecoderOMXComponent"
 #include <utils/Log.h>
+//#include <hardware/gralloc.h>
+#include <nativebase/nativebase.h>
+
+#include "gralloc_cb.h"
 
 #include "GoldfishVideoDecoderOMXComponent.h"
 
@@ -28,6 +32,10 @@
 #include <media/stagefright/foundation/AUtils.h>
 #include <media/stagefright/foundation/MediaDefs.h>
 #include <media/hardware/HardwareAPI.h>
+
+#ifndef GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER
+#define GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER (1ULL << 24)
+#endif // GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER
 
 namespace android {
 
@@ -53,6 +61,8 @@ GoldfishVideoDecoderOMXComponent::GoldfishVideoDecoderOMXComponent(
         OMX_COMPONENTTYPE **component)
         : SimpleGoldfishOMXComponent(name, callbacks, appData, component),
         mIsAdaptive(false),
+        mEnableAndroidNativeBuffers(false),
+        mCbHandle(nullptr),
         mAdaptiveMaxWidth(0),
         mAdaptiveMaxHeight(0),
         mWidth(width),
@@ -346,7 +356,8 @@ void GoldfishVideoDecoderOMXComponent::copyYV12FrameToOutputBuffer(
 
 OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
         OMX_INDEXTYPE index, OMX_PTR params) {
-    switch (index) {
+    const int32_t indexFull = index;
+    switch (indexFull) {
         case OMX_IndexParamVideoPortFormat:
         {
             OMX_VIDEO_PARAM_PORTFORMATTYPE *formatParams =
@@ -399,6 +410,13 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalGetParameter(
 
             profileLevel->eProfile = mProfileLevels[profileLevel->nProfileIndex].mProfile;
             profileLevel->eLevel   = mProfileLevels[profileLevel->nProfileIndex].mLevel;
+            return OMX_ErrorNone;
+        }
+
+        case kGetAndroidNativeBufferUsageIndex:
+        {
+            GetAndroidNativeBufferUsageParams* nativeBuffersUsage = (GetAndroidNativeBufferUsageParams *) params;
+            nativeBuffersUsage->nUsage = (GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER);
             return OMX_ErrorNone;
         }
 
@@ -479,6 +497,32 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::internalSetParameter(
                 mAdaptiveMaxHeight = 0;
             }
             updatePortDefinitions(true /* updateCrop */, true /* updateInputSize */);
+            return OMX_ErrorNone;
+        }
+
+        case kEnableAndroidNativeBuffersIndex:
+        {
+            EnableAndroidNativeBuffersParams* enableNativeBuffers = (EnableAndroidNativeBuffersParams *) params;
+            if (enableNativeBuffers) {
+                mEnableAndroidNativeBuffers = enableNativeBuffers->enable;
+                if (mEnableAndroidNativeBuffers == false) {
+                    mCbHandle = nullptr;
+                }
+            }
+            return OMX_ErrorNone;
+        }
+
+        case kUseAndroidNativeBufferIndex:
+        {
+            if (mEnableAndroidNativeBuffers == false) {
+                return OMX_ErrorBadParameter;
+            }
+            UseAndroidNativeBufferParams *use_buffer_params = (UseAndroidNativeBufferParams *)params;
+            if (use_buffer_params) {
+                sp<ANativeWindowBuffer> nBuf = use_buffer_params->nativeBuffer;
+                cb_handle_t *handle = (cb_handle_t*)nBuf->handle;
+                mCbHandle = handle;
+            }
             return OMX_ErrorNone;
         }
 
@@ -739,6 +783,15 @@ OMX_ERRORTYPE GoldfishVideoDecoderOMXComponent::getExtensionIndex(
         const char *name, OMX_INDEXTYPE *index) {
     if (!strcmp(name, "OMX.google.android.index.prepareForAdaptivePlayback")) {
         *(int32_t*)index = kPrepareForAdaptivePlaybackIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.enableAndroidNativeBuffers")) {
+        *(int32_t*)index = kEnableAndroidNativeBuffersIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.useAndroidNativeBuffer")) {
+        *(int32_t*)index = kUseAndroidNativeBufferIndex;
+        return OMX_ErrorNone;
+    } else if (!strcmp(name, "OMX.google.android.index.getAndroidNativeBufferUsage")) {
+        *(int32_t*)index = kGetAndroidNativeBufferUsageIndex;
         return OMX_ErrorNone;
     } else if (!strcmp(name, "OMX.google.android.index.describeColorAspects")
                 && supportsDescribeColorAspects()) {
