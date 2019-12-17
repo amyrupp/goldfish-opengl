@@ -32,11 +32,11 @@
 
 #include "ThreadInfo.h"
 
-#if defined(LOG_NNDEBUG) && LOG_NNDEBUG == 0
-#define ALOGVV ALOGV
-#else
-#define ALOGVV(...) ((void)0)
-#endif
+//#if defined(LOG_NNDEBUG) && LOG_NNDEBUG == 0
+//#define ALOGE ALOGE
+//#else
+//#define ALOGE(...) ((void)0)
+//#endif
 
 template <typename PFN, typename T>
 static hwc2_function_pointer_t asFP(T function)
@@ -323,25 +323,25 @@ hwc2_function_pointer_t EmuHWC2::doGetFunction(
 
 Error EmuHWC2::createVirtualDisplay(uint32_t /*width*/, uint32_t /*height*/,
         int32_t* /*format*/, hwc2_display_t* /*outDisplay*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     //TODO: VirtualDisplay support
     return Error::None;
 }
 
 Error EmuHWC2::destroyVirtualDisplay(hwc2_display_t /*displayId*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     //TODO: VirtualDisplay support
     return Error::None;
 }
 
 void EmuHWC2::dump(uint32_t* /*outSize*/, char* /*outBuffer*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     //TODO:
     return;
 }
 
 uint32_t EmuHWC2::getMaxVirtualDisplayCount() {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     //TODO: VirtualDisplay support
     return 0;
 }
@@ -357,13 +357,13 @@ static bool isValid(Callback descriptor) {
 
 Error EmuHWC2::registerCallback(Callback descriptor,
         hwc2_callback_data_t callbackData, hwc2_function_pointer_t pointer) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     if (!isValid(descriptor)) {
         ALOGE("registerCallback: Unkown function descriptor: %d",
                 static_cast<int32_t>(descriptor));
         return Error::BadParameter;
     }
-    ALOGV("registerCallback(%s, %p, %p)", to_string(descriptor).c_str(),
+    ALOGE("registerCallback(%s, %p, %p)", to_string(descriptor).c_str(),
             callbackData, pointer);
 
     std::unique_lock<std::mutex> lock(mStateMutex);
@@ -372,7 +372,7 @@ Error EmuHWC2::registerCallback(Callback descriptor,
         mCallbacks[descriptor] = {callbackData, pointer};
     }
     else {
-        ALOGV("unregisterCallback(%s)", to_string(descriptor).c_str());
+        ALOGE("unregisterCallback(%s)", to_string(descriptor).c_str());
         mCallbacks.erase(descriptor);
         return Error::None;
     }
@@ -449,7 +449,7 @@ EmuHWC2::Display::~Display() {
 }
 
 Error EmuHWC2::Display::acceptChanges() {
-    ALOGVV("%s: displayId %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s: displayId %u", __FUNCTION__, (uint32_t)mId);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!mChanges) {
@@ -477,19 +477,19 @@ Error EmuHWC2::Display::acceptChanges() {
 }
 
 Error EmuHWC2::Display::createLayer(hwc2_layer_t* outLayerId) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     auto layer = *mLayers.emplace(std::make_shared<Layer>(*this));
     mDevice.mLayers.emplace(std::make_pair(layer->getId(), layer));
     *outLayerId = layer->getId();
-    ALOGV("%s: Display %u created layer %u", __FUNCTION__, (uint32_t)mId,
+    ALOGE("%s: Display %u created layer %u", __FUNCTION__, (uint32_t)mId,
          (uint32_t)(*outLayerId));
     return Error::None;
 }
 
 Error EmuHWC2::Display::destroyLayer(hwc2_layer_t layerId) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     const auto mapLayer = mDevice.mLayers.find(layerId);
@@ -507,13 +507,13 @@ Error EmuHWC2::Display::destroyLayer(hwc2_layer_t layerId) {
             break;
         }
     }
-    ALOGV("%s: displayId %d layerId %d", __FUNCTION__, (uint32_t)mId,
+    ALOGE("%s: displayId %d layerId %d", __FUNCTION__, (uint32_t)mId,
          (uint32_t)layerId);
     return Error::None;
 }
 
 Error EmuHWC2::Display::getActiveConfig(hwc2_config_t* outConfig) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!mActiveConfig) {
@@ -522,7 +522,7 @@ Error EmuHWC2::Display::getActiveConfig(hwc2_config_t* outConfig) {
         return Error::BadConfig;
     }
     auto configId = mActiveConfig->getId();
-    ALOGV("%s: displayId %d configId %d", __FUNCTION__,
+    ALOGE("%s: displayId %d configId %d", __FUNCTION__,
           (uint32_t)mId, (uint32_t)configId);
     *outConfig = configId;
     return Error::None;
@@ -530,7 +530,7 @@ Error EmuHWC2::Display::getActiveConfig(hwc2_config_t* outConfig) {
 
 Error EmuHWC2::Display::getDisplayAttribute(hwc2_config_t configId,
         int32_t attribute, int32_t* outValue) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (configId > mConfigs.size() || !mConfigs[configId]->isOnDisplay(*this)) {
@@ -538,7 +538,7 @@ Error EmuHWC2::Display::getDisplayAttribute(hwc2_config_t configId,
         return Error::BadConfig;
     }
     *outValue = mConfigs[configId]->getAttribute((Attribute)attribute);
-    ALOGV("%s: (%d %d) %s --> %d", __FUNCTION__,
+    ALOGE("%s: (%d %d) %s --> %d", __FUNCTION__,
           (uint32_t)mId, (uint32_t)configId,
           to_string((Attribute)attribute).c_str(), *outValue);
     return Error::None;
@@ -546,7 +546,7 @@ Error EmuHWC2::Display::getDisplayAttribute(hwc2_config_t configId,
 
 Error EmuHWC2::Display::getChangedCompositionTypes(
         uint32_t* outNumElements, hwc2_layer_t* outLayers, int32_t* outTypes) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!mChanges) {
@@ -567,7 +567,7 @@ Error EmuHWC2::Display::getChangedCompositionTypes(
         }
         auto layerId = element.first;
         auto intType = static_cast<int32_t>(element.second);
-        ALOGV("%s: Adding layer %u %s", __FUNCTION__, (uint32_t)layerId,
+        ALOGE("%s: Adding layer %u %s", __FUNCTION__, (uint32_t)layerId,
                 to_string(element.second).c_str());
         outLayers[numWritten] = layerId;
         outTypes[numWritten] = intType;
@@ -579,7 +579,7 @@ Error EmuHWC2::Display::getChangedCompositionTypes(
 
 Error EmuHWC2::Display::getColorModes(uint32_t* outNumModes,
         int32_t* outModes) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!outModes) {
@@ -597,7 +597,7 @@ Error EmuHWC2::Display::getColorModes(uint32_t* outNumModes,
 
 Error EmuHWC2::Display::getConfigs(uint32_t* outNumConfigs,
         hwc2_config_t* outConfigs) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!outConfigs) {
@@ -617,7 +617,7 @@ Error EmuHWC2::Display::getConfigs(uint32_t* outNumConfigs,
 }
 
 Error EmuHWC2::Display::getDozeSupport(int32_t* outSupport) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     // We don't support so far
     *outSupport = 0;
     return Error::None;
@@ -626,14 +626,14 @@ Error EmuHWC2::Display::getDozeSupport(int32_t* outSupport) {
 Error EmuHWC2::Display::getHdrCapabilities(uint32_t* outNumTypes,
         int32_t* /*outTypes*/, float* /*outMaxLuminance*/,
         float* /*outMaxAverageLuminance*/, float* /*outMinLuminance*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     // We don't support so far
     *outNumTypes = 0;
     return Error::None;
 }
 
 Error EmuHWC2::Display::getName(uint32_t* outSize, char* outName) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!outName) {
@@ -647,20 +647,20 @@ Error EmuHWC2::Display::getName(uint32_t* outSize, char* outName) {
 
 Error EmuHWC2::Display::getReleaseFences(uint32_t* outNumElements,
         hwc2_layer_t* outLayers, int32_t* outFences) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
 
     *outNumElements = mReleaseLayerIds.size();
 
-    ALOGVV("%s. Got %u elements", __FUNCTION__, *outNumElements);
+    ALOGE("%s. Got %u elements", __FUNCTION__, *outNumElements);
 
     if (*outNumElements && outLayers) {
-        ALOGVV("%s. export release layers", __FUNCTION__);
+        ALOGE("%s. export release layers", __FUNCTION__);
         memcpy(outLayers, mReleaseLayerIds.data(),
                sizeof(hwc2_layer_t) * (*outNumElements));
     }
 
     if (*outNumElements && outFences) {
-        ALOGVV("%s. export release fences", __FUNCTION__);
+        ALOGE("%s. export release fences", __FUNCTION__);
         memcpy(outFences, mReleaseFences.data(),
                sizeof(int32_t) * (*outNumElements));
     }
@@ -671,7 +671,7 @@ Error EmuHWC2::Display::getReleaseFences(uint32_t* outNumElements,
 Error EmuHWC2::Display::getRequests(int32_t* outDisplayRequests,
         uint32_t* outNumElements, hwc2_layer_t* outLayers,
         int32_t* outLayerRequests) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!mChanges) {
@@ -701,7 +701,7 @@ Error EmuHWC2::Display::getRequests(int32_t* outDisplayRequests,
 }
 
 Error EmuHWC2::Display::getType(int32_t* outType) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     *outType = (int32_t)mType;
@@ -709,7 +709,7 @@ Error EmuHWC2::Display::getType(int32_t* outType) {
 }
 
 Error EmuHWC2::Display::present(int32_t* outRetireFence) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
 
     *outRetireFence = -1;
 
@@ -742,14 +742,14 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
             }
         }
 
-        ALOGVV("present %d layers total %u layers",
+        ALOGE("present %d layers total %u layers",
               numLayer, (uint32_t)mLayers.size());
 
         mReleaseLayerIds.clear();
         mReleaseFences.clear();
 
         if (numLayer == 0) {
-            ALOGVV("No layers, exit");
+            ALOGE("No layers, exit");
             post(hostCon, rcEnc, mClientTarget.getBuffer());
             *outRetireFence = mClientTarget.getFence();
             return Error::None;
@@ -779,6 +779,11 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         }
 
         for (auto layer: mLayers) {
+            {
+//                const cb_handle_t *cb =
+ //                   cb_handle_t::from(layer->getLayerBuffer().getBuffer());
+  //  ALOGE("%s %d hubo: %d %d", __func__, __LINE__, cb->width, cb->height);
+            }
             if (layer->getCompositionType() != Composition::Device &&
                 layer->getCompositionType() != Composition::SolidColor) {
                 ALOGE("%s: Unsupported composition types %d layer %u",
@@ -799,13 +804,38 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
                     close(fence);
                 }
                 else {
-                    ALOGV("%s: acquire fence not set for layer %u",
+                    ALOGE("%s: acquire fence not set for layer %u",
                           __FUNCTION__, (uint32_t)layer->getId());
                 }
                 const cb_handle_t *cb =
                     cb_handle_t::from(layer->getLayerBuffer().getBuffer());
+    ALOGE("%s %d hubo: %d %d", __func__, __LINE__, cb->width, cb->height);
                 if (cb != nullptr) {
                     l->cbHandle = cb->hostHandle;
+                    if (cb->width == 1280 && cb->height == 720) {
+                        //ok, this is my decoder output, try to print out something
+if(1){
+    if (cb->bufferFd < 0) {
+        abort();
+    }
+
+    void *addr = mmap(0, cb->bufferSize, PROT_READ | PROT_WRITE,
+                      MAP_SHARED, cb->bufferFd, 0);
+    if (addr == MAP_FAILED) {
+        ALOGE("%s: failed to map ashmem region!", __FUNCTION__);
+        abort();
+    }
+
+    ALOGE("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
+      cb, addr, cb->bufferSize);
+
+    //char *pch = (char*)addr;
+    //ALOGE("hubo: first char is %d host ColorBuffer 0x%x", (int)(*pch), cb->hostHandle);
+    //memset(pch, (*pch)*2, 1280*720*3/2);
+}
+
+
+                    }
                 }
                 else {
                     ALOGE("%s null buffer for layer %d", __FUNCTION__,
@@ -823,7 +853,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
             l->alpha = layer->getPlaneAlpha();
             l->color = layer->getColor();
             l->transform = layer->getTransform();
-            ALOGV("   cb %d blendmode %d alpha %f %d %d %d %d z %d"
+            ALOGE("   cb %d blendmode %d alpha %f %d %d %d %d z %d"
                   " composeMode %d, transform %d",
                   l->cbHandle, l->blendMode, l->alpha,
                   l->displayFrame.left, l->displayFrame.top,
@@ -884,7 +914,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         // we set all layers Composition::Client, so do nothing.
         post(hostCon, rcEnc, mClientTarget.getBuffer());
         *outRetireFence = mClientTarget.getFence();
-        ALOGV("%s fallback to post, returns outRetireFence %d",
+        ALOGE("%s fallback to post, returns outRetireFence %d",
               __FUNCTION__, *outRetireFence);
     }
 
@@ -892,7 +922,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
 }
 
 Error EmuHWC2::Display::setActiveConfig(hwc2_config_t configId) {
-    ALOGVV("%s %u", __FUNCTION__, (uint32_t)configId);
+    ALOGE("%s %u", __FUNCTION__, (uint32_t)configId);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (configId > mConfigs.size() || !mConfigs[configId]->isOnDisplay(*this)) {
@@ -911,11 +941,12 @@ Error EmuHWC2::Display::setActiveConfig(hwc2_config_t configId) {
 
 Error EmuHWC2::Display::setClientTarget(buffer_handle_t target,
         int32_t acquireFence, int32_t /*dataspace*/, hwc_region_t /*damage*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
 
     const cb_handle_t *cb = cb_handle_t::from(target);
-    ALOGV("%s: display(%u) buffer handle %p cb %d, acquireFence %d", __FUNCTION__,
+    ALOGE("%s: display(%u) buffer handle %p cb %d, acquireFence %d", __FUNCTION__,
           (uint32_t)mId, target, cb->hostHandle, acquireFence);
+    ALOGE("%s %d hubo: %d %d", __func__, __LINE__, cb->width, cb->height);
     std::unique_lock<std::mutex> lock(mStateMutex);
     mClientTarget.setBuffer(target);
     mClientTarget.setFence(acquireFence);
@@ -923,11 +954,11 @@ Error EmuHWC2::Display::setClientTarget(buffer_handle_t target,
 }
 
 Error EmuHWC2::Display::setColorMode(int32_t intMode) {
-    ALOGVV("%s %d", __FUNCTION__, intMode);
+    ALOGE("%s %d", __FUNCTION__, intMode);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     auto mode = static_cast<android_color_mode_t>(intMode);
-    ALOGV("%s: (display %u mode %d)", __FUNCTION__, (uint32_t)mId, intMode);
+    ALOGE("%s: (display %u mode %d)", __FUNCTION__, (uint32_t)mId, intMode);
     if (mode == mActiveColorMode) {
         return Error::None;
     }
@@ -942,7 +973,7 @@ Error EmuHWC2::Display::setColorMode(int32_t intMode) {
 
 Error EmuHWC2::Display::setColorTransform(const float* /*matrix*/,
                                           int32_t hint) {
-    ALOGVV("%s hint %d", __FUNCTION__, hint);
+    ALOGE("%s hint %d", __FUNCTION__, hint);
     std::unique_lock<std::mutex> lock(mStateMutex);
     //we force client composition if this is set
     if (hint == 0 ) {
@@ -956,7 +987,7 @@ Error EmuHWC2::Display::setColorTransform(const float* /*matrix*/,
 
 Error EmuHWC2::Display::setOutputBuffer(buffer_handle_t /*buffer*/,
         int32_t /*releaseFence*/) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     //TODO: for virtual display
     return Error::None;
 }
@@ -972,7 +1003,7 @@ static bool isValid(PowerMode mode) {
 }
 
 Error EmuHWC2::Display::setPowerMode(int32_t intMode) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     // Emulator always set screen ON
     PowerMode mode = static_cast<PowerMode>(intMode);
     if (!isValid(mode)) {
@@ -983,7 +1014,7 @@ Error EmuHWC2::Display::setPowerMode(int32_t intMode) {
     }
     std::unique_lock<std::mutex> lock(mStateMutex);
 
-    ALOGV("%s: (display %u mode %s)", __FUNCTION__,
+    ALOGE("%s: (display %u mode %s)", __FUNCTION__,
           (uint32_t)mId, to_string(mode).c_str());
     mPowerMode = mode;
     return Error::None;
@@ -998,7 +1029,7 @@ static bool isValid(Vsync enable) {
 }
 
 Error EmuHWC2::Display::setVsyncEnabled(int32_t intEnable) {
-    ALOGVV("%s %d", __FUNCTION__, intEnable);
+    ALOGE("%s %d", __FUNCTION__, intEnable);
     Vsync enable = static_cast<Vsync>(intEnable);
     if (!isValid(enable)) {
         return Error::BadParameter;
@@ -1015,7 +1046,7 @@ Error EmuHWC2::Display::setVsyncEnabled(int32_t intEnable) {
 
 Error EmuHWC2::Display::validate(uint32_t* outNumTypes,
         uint32_t* outNumRequests) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (!mChanges) {
@@ -1077,13 +1108,13 @@ Error EmuHWC2::Display::validate(uint32_t* outNumTypes,
 
     *outNumTypes = mChanges->getNumTypes();
     *outNumRequests = mChanges->getNumLayerRequests();
-    ALOGV("%s: displayId %u types %u, requests %u", __FUNCTION__,
+    ALOGE("%s: displayId %u types %u, requests %u", __FUNCTION__,
           (uint32_t)mId, *outNumTypes, *outNumRequests);
     return *outNumTypes > 0 ? Error::HasChanges : Error::None;
 }
 
 Error EmuHWC2::Display::updateLayerZ(hwc2_layer_t layerId, uint32_t z) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     const auto mapLayer = mDevice.mLayers.find(layerId);
@@ -1120,7 +1151,7 @@ Error EmuHWC2::Display::updateLayerZ(hwc2_layer_t layerId, uint32_t z) {
 
 Error EmuHWC2::Display::getClientTargetSupport(uint32_t width, uint32_t height,
                                       int32_t format, int32_t dataspace){
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     if (mActiveConfig == nullptr) {
@@ -1184,7 +1215,7 @@ static const uint8_t sEDID2[] = {
 
 Error EmuHWC2::Display::getDisplayIdentificationData(uint8_t* outPort,
         uint32_t* outDataSize, uint8_t* outData) {
-    ALOGVV("%s DisplayId %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s DisplayId %u", __FUNCTION__, (uint32_t)mId);
     if (outPort == nullptr || outDataSize == nullptr)
         return Error::BadParameter;
 
@@ -1271,7 +1302,7 @@ Error EmuHWC2::Display::setDisplayBrightness(float brightness) {
 }
 
 int EmuHWC2::Display::populatePrimaryConfigs(int width, int height, int dpiX, int dpiY) {
-    ALOGVV("%s DisplayId %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s DisplayId %u", __FUNCTION__, (uint32_t)mId);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
     auto newConfig = std::make_shared<Config>(*this);
@@ -1283,7 +1314,7 @@ int EmuHWC2::Display::populatePrimaryConfigs(int width, int height, int dpiX, in
     newConfig->setAttribute(Attribute::DpiY, dpiY * 1000);
 
     newConfig->setId(static_cast<hwc2_config_t>(mConfigs.size()));
-    ALOGV("Found new config %d: %s", (uint32_t)newConfig->getId(),
+    ALOGE("Found new config %d: %s", (uint32_t)newConfig->getId(),
             newConfig->toString().c_str());
     mConfigs.emplace_back(std::move(newConfig));
 
@@ -1303,6 +1334,7 @@ void EmuHWC2::Display::post(HostConnection *hostCon,
     const cb_handle_t* cb = cb_handle_t::from(h);
     assert(cb && "cb_handle_t::from(h) failed");
 
+    ALOGE("%s %d hubo: post %d %d", __func__, __LINE__, cb->width, cb->height);
     hostCon->lock();
     rcEnc->rcFBPost(rcEnc, cb->hostHandle);
     hostCon->unlock();
@@ -1310,7 +1342,7 @@ void EmuHWC2::Display::post(HostConnection *hostCon,
 
 HWC2::Error EmuHWC2::Display::populateSecondaryConfigs(uint32_t width, uint32_t height,
         uint32_t dpi) {
-    ALOGVV("%s DisplayId %u, width %u, height %u, dpi %u",
+    ALOGE("%s DisplayId %u, width %u, height %u, dpi %u",
             __FUNCTION__, (uint32_t)mId, width, height, dpi);
     std::unique_lock<std::mutex> lock(mStateMutex);
 
@@ -1323,7 +1355,7 @@ HWC2::Error EmuHWC2::Display::populateSecondaryConfigs(uint32_t width, uint32_t 
     newConfig->setAttribute(Attribute::DpiY, dpi*1000);
 
     newConfig->setId(static_cast<hwc2_config_t>(mConfigs.size()));
-    ALOGV("Found new secondary config %d: %s", (uint32_t)newConfig->getId(),
+    ALOGE("Found new secondary config %d: %s", (uint32_t)newConfig->getId(),
             newConfig->toString().c_str());
     mConfigs.emplace_back(std::move(newConfig));
 
@@ -1341,7 +1373,7 @@ HWC2::Error EmuHWC2::Display::populateSecondaryConfigs(uint32_t width, uint32_t 
     hostCon->unlock();
 
     mHostDisplayId = displayId;
-    ALOGVV("%s: mHostDisplayId=%d", __FUNCTION__, mHostDisplayId);
+    ALOGE("%s: mHostDisplayId=%d", __FUNCTION__, mHostDisplayId);
 
     return HWC2::Error::None;
 }
@@ -1443,7 +1475,7 @@ bool EmuHWC2::Display::VsyncThread::threadLoop() {
         }
 
         if (rt.tv_sec - lastLogged >= logInterval) {
-            ALOGVV("sent %d syncs in %ds", sent - lastSent, rt.tv_sec - lastLogged);
+            ALOGE("sent %d syncs in %ds", sent - lastSent, rt.tv_sec - lastLogged);
             lastLogged = rt.tv_sec;
             lastSent = sent;
         }
@@ -1480,7 +1512,7 @@ EmuHWC2::Layer::Layer(Display& display)
 
 Error EmuHWC2::Layer::setBuffer(buffer_handle_t buffer,
         int32_t acquireFence) {
-    ALOGVV("%s: Setting acquireFence %d for layer %u", __FUNCTION__,
+    ALOGE("%s: Setting acquireFence %d for layer %u", __FUNCTION__,
           acquireFence, (uint32_t)mId);
     mBuffer.setBuffer(buffer);
     mBuffer.setFence(acquireFence);
@@ -1489,7 +1521,7 @@ Error EmuHWC2::Layer::setBuffer(buffer_handle_t buffer,
 
 Error EmuHWC2::Layer::setCursorPosition(int32_t /*x*/,
                                         int32_t /*y*/) {
-    ALOGVV("%s layer %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s layer %u", __FUNCTION__, (uint32_t)mId);
     if (mCompositionType != Composition::Cursor) {
         ALOGE("%s: CompositionType not Cursor type", __FUNCTION__);
         return Error::BadLayer;
@@ -1500,61 +1532,61 @@ Error EmuHWC2::Layer::setCursorPosition(int32_t /*x*/,
 
 Error EmuHWC2::Layer::setSurfaceDamage(hwc_region_t /*damage*/) {
     // Emulator redraw whole layer per frame, so ignore this.
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     return Error::None;
 }
 
 // Layer state functions
 
 Error EmuHWC2::Layer::setBlendMode(int32_t mode) {
-    ALOGVV("%s %d for layer %u", __FUNCTION__, mode, (uint32_t)mId);
+    ALOGE("%s %d for layer %u", __FUNCTION__, mode, (uint32_t)mId);
     mBlendMode = static_cast<BlendMode>(mode);
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setColor(hwc_color_t color) {
-    ALOGVV("%s layer %u %d", __FUNCTION__, (uint32_t)mId, color);
+    ALOGE("%s layer %u %d", __FUNCTION__, (uint32_t)mId, color);
     mColor = color;
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setCompositionType(int32_t type) {
-    ALOGVV("%s layer %u %u", __FUNCTION__, (uint32_t)mId, type);
+    ALOGE("%s layer %u %u", __FUNCTION__, (uint32_t)mId, type);
     mCompositionType = static_cast<Composition>(type);
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setDataspace(int32_t) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setDisplayFrame(hwc_rect_t frame) {
-    ALOGVV("%s layer %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s layer %u", __FUNCTION__, (uint32_t)mId);
     mDisplayFrame = frame;
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setPlaneAlpha(float alpha) {
-    ALOGVV("%s layer %u %f", __FUNCTION__, (uint32_t)mId, alpha);
+    ALOGE("%s layer %u %f", __FUNCTION__, (uint32_t)mId, alpha);
     mPlaneAlpha = alpha;
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setSidebandStream(const native_handle_t* stream) {
-    ALOGVV("%s layer %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s layer %u", __FUNCTION__, (uint32_t)mId);
     mSidebandStream = stream;
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setSourceCrop(hwc_frect_t crop) {
-    ALOGVV("%s layer %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s layer %u", __FUNCTION__, (uint32_t)mId);
     mSourceCrop = crop;
     return Error::None;
 }
 
 Error EmuHWC2::Layer::setTransform(int32_t transform) {
-    ALOGVV("%s layer %u", __FUNCTION__, (uint32_t)mId);
+    ALOGE("%s layer %u", __FUNCTION__, (uint32_t)mId);
     mTransform = static_cast<Transform>(transform);
     return Error::None;
 }
@@ -1567,7 +1599,7 @@ static bool compareRects(const hwc_rect_t& rect1, const hwc_rect_t& rect2) {
 }
 
 Error EmuHWC2::Layer::setVisibleRegion(hwc_region_t visible) {
-    ALOGVV("%s", __FUNCTION__);
+    ALOGE("%s", __FUNCTION__);
     if ((getNumVisibleRegions() != visible.numRects) ||
         !std::equal(mVisibleRegion.begin(), mVisibleRegion.end(), visible.rects,
                     compareRects)) {
@@ -1578,7 +1610,7 @@ Error EmuHWC2::Layer::setVisibleRegion(hwc_region_t visible) {
 }
 
 Error EmuHWC2::Layer::setZ(uint32_t z) {
-    ALOGVV("%s layer %u %d", __FUNCTION__, (uint32_t)mId, z);
+    ALOGE("%s layer %u %d", __FUNCTION__, (uint32_t)mId, z);
     mZ = z;
     return Error::None;
 }
@@ -1704,7 +1736,7 @@ std::tuple<EmuHWC2::Layer*, Error> EmuHWC2::getLayer(
 
 static int hwc2DevOpen(const struct hw_module_t *module, const char *name,
         struct hw_device_t **dev) {
-    ALOGVV("%s ", __FUNCTION__);
+    ALOGE("%s ", __FUNCTION__);
     if (strcmp(name, HWC_HARDWARE_COMPOSER)) {
         ALOGE("Invalid module name- %s", name);
         return -EINVAL;

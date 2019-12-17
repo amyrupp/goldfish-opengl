@@ -23,6 +23,7 @@
 #include <media/stagefright/MediaDefs.h>
 #include <OMX_VideoExt.h>
 #include <inttypes.h>
+#include <ui/GraphicBufferMapper.h>
 
 namespace android {
 
@@ -410,7 +411,10 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
                 }
             }
 
+            static char mycount=0;
             if (img.data != nullptr) {
+                //char*pch = (char*)(img.data);
+                //*pch = mycount++;
                 outHeader->nFilledLen = img.ret;
                 memcpy(outHeader->pBuffer, img.data, img.ret);
                 outHeader->nTimeStamp = mTimeStamps[mCurrentTs];
@@ -419,6 +423,15 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
                 outInfo->mOwnedByUs = false;
                 outQueue.erase(outQueue.begin());
                 outInfo = NULL;
+                {
+                    sp<ANativeWindowBuffer> abuf = mNWBuffer[outHeader->nOutputPortIndex];
+                    GraphicBufferMapper& mapper = GraphicBufferMapper::get();
+                    Rect bounds(mWidth, mHeight);
+                    void* dst = NULL;
+                    mapper.lock(abuf->handle, GRALLOC_USAGE_SW_READ_NEVER | GRALLOC_USAGE_SW_WRITE_RARELY,
+                            bounds, &dst);
+                    mapper.unlock(abuf->handle);
+                }
                 notifyFillBufferDone(outHeader);
                 outHeader = NULL;
             } else if (mIsInFlush) {

@@ -91,7 +91,7 @@ protected:
 
     PortInfo *editPortInfo(OMX_U32 portIndex);
 
-private:
+protected:
     enum {
         kWhatSendCommand,
         kWhatEmptyThisBuffer,

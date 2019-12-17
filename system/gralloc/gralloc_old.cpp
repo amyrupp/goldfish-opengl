@@ -54,7 +54,7 @@
 #include <sstream>
 
 /* Set to 1 or 2 to enable debug traces */
-#define DEBUG  0
+#define DEBUG  2
 
 #ifndef D
 
@@ -85,7 +85,7 @@ static const bool isHidlGralloc = false;
 const uint32_t CB_HANDLE_MAGIC_OLD = CB_HANDLE_MAGIC_BASE | 0x1;
 
 struct cb_handle_old_t : public cb_handle_t {
-    cb_handle_old_t(int p_fd, int p_ashmemSize, int p_usage,
+    cb_handle_old_t(int p_fd, int bufferSize, int p_usage,
                     int p_width, int p_height,
                     int p_format, int p_glFormat, int p_glType)
             : cb_handle_t(p_fd,
@@ -98,7 +98,7 @@ struct cb_handle_old_t : public cb_handle_t {
                           p_format,
                           p_glFormat,
                           p_glType,
-                          p_ashmemSize,
+                          bufferSize,
                           NULL,
                           ~uint64_t(0)),
               ashmemBasePid(0),
@@ -231,7 +231,7 @@ static bool has_DMA_support(const ExtendedRCEncoderContext *rcEnc) {
 }
 
 static gralloc_dmaregion_t* init_gralloc_dmaregion(ExtendedRCEncoderContext *rcEnc) {
-    D("%s: call\n", __func__);
+    ALOGE("%s: call\n", __func__);
     if (!s_grdma) {
         s_grdma = new gralloc_dmaregion_t(rcEnc);
     }
@@ -243,7 +243,7 @@ static void get_gralloc_region(ExtendedRCEncoderContext *rcEnc) {
 
     pthread_mutex_lock(&grdma->lock);
     grdma->refcount++;
-    D("%s: call. refcount: %u\n", __func__, grdma->refcount);
+    ALOGE("%s: call. refcount: %u\n", __func__, grdma->refcount);
     pthread_mutex_unlock(&grdma->lock);
 }
 
@@ -269,18 +269,18 @@ static bool put_gralloc_region_direct_mem_locked(gralloc_dmaregion_t* grdma, uin
 }
 
 static bool put_gralloc_region_dma_locked(gralloc_dmaregion_t* grdma, uint32_t sz) {
-    D("%s: call. refcount before: %u\n", __func__, grdma->refcount);
+    ALOGE("%s: call. refcount before: %u\n", __func__, grdma->refcount);
     grdma->refcount--;
     if (sz > MAX_DMA_SIZE && grdma->bigbufCount) {
         grdma->bigbufCount--;
     }
     bool shouldDelete = !grdma->refcount;
     if (shouldDelete) {
-        D("%s: should delete!\n", __func__);
+        ALOGE("%s: should delete!\n", __func__);
         resize_gralloc_dmaregion_locked(grdma, INITIAL_DMA_REGION_SIZE);
-        D("%s: done\n", __func__);
+        ALOGE("%s: done\n", __func__);
     }
-    D("%s: exit\n", __func__);
+    ALOGE("%s: exit\n", __func__);
     return shouldDelete;
 }
 
@@ -314,11 +314,11 @@ static void gralloc_dmaregion_register_ashmem_direct_mem_locked(gralloc_dmaregio
 static void gralloc_dmaregion_register_ashmem_dma_locked(gralloc_dmaregion_t* grdma, uint32_t new_sz) {
     if (new_sz != grdma->sz) {
         if (new_sz > MAX_DMA_SIZE)  {
-            D("%s: requested sz %u too large (limit %u), set to fallback.",
+            ALOGE("%s: requested sz %u too large (limit %u), set to fallback.",
               __func__, new_sz, MAX_DMA_SIZE);
             grdma->bigbufCount++;
         } else {
-            D("%s: change sz from %u to %u", __func__, grdma->sz, new_sz);
+            ALOGE("%s: change sz from %u to %u", __func__, grdma->sz, new_sz);
             resize_gralloc_dmaregion_locked(grdma, new_sz);
         }
     }
@@ -331,7 +331,7 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
     gralloc_dmaregion_t* grdma = init_gralloc_dmaregion(rcEnc);
 
     pthread_mutex_lock(&grdma->lock);
-    D("%s: for sz %u, refcount %u", __func__, sz, grdma->refcount);
+    ALOGE("%s: for sz %u, refcount %u", __func__, sz, grdma->refcount);
     const uint32_t new_sz = std::max(grdma->sz, sz);
 
     if (rcEnc->hasDirectMem()) {
@@ -346,7 +346,7 @@ static void gralloc_dmaregion_register_ashmem(ExtendedRCEncoderContext *rcEnc, u
 }
 
 static void get_mem_region(void* ashmemBase) {
-    D("%s: call for %p", __func__, ashmemBase);
+    ALOGE("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
 
@@ -356,7 +356,7 @@ static void get_mem_region(void* ashmemBase) {
 }
 
 static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
-    D("%s: call for %p", __func__, ashmemBase);
+    ALOGE("%s: call for %p", __func__, ashmemBase);
 
     gralloc_memregions_t* memregions = init_gralloc_memregions();
     bool shouldRemove;
@@ -366,6 +366,7 @@ static bool put_mem_region(ExtendedRCEncoderContext *, void* ashmemBase) {
     if (i == memregions->ashmemRegions.end()) {
         shouldRemove = true;
         ALOGE("%s: error: tried to put a nonexistent mem region (%p)!", __func__, ashmemBase);
+        //abort();
     } else {
         shouldRemove = --i->second == 0;
         if (shouldRemove) {
@@ -390,14 +391,16 @@ static void dump_regions(ExtendedRCEncoderContext *) {
 #endif
 
 static void get_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_old_t *cb) {
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
 #if DEBUG
-    dump_regions(rcEnc);
+    //dump_regions(rcEnc);
 #endif
 
     get_mem_region(cb->getBufferPtr());
 
 #if DEBUG
-    dump_regions(rcEnc);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
+    //dump_regions(rcEnc);
 #endif
 
     get_gralloc_region(rcEnc);
@@ -405,13 +408,15 @@ static void get_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_old_t *
 
 static bool put_ashmem_region(ExtendedRCEncoderContext *rcEnc, cb_handle_old_t *cb) {
 #if DEBUG
-    dump_regions(rcEnc);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
+    //dump_regions(rcEnc);
 #endif
 
     const bool should_unmap = put_mem_region(rcEnc, cb->getBufferPtr());
 
 #if DEBUG
-    dump_regions(rcEnc);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
+    //dump_regions(rcEnc);
 #endif
 
     put_gralloc_region(rcEnc, cb->bufferSize);
@@ -434,7 +439,7 @@ static int map_buffer(cb_handle_old_t *cb, void **vaddr)
 
     cb->setBufferPtr(addr);
     cb->ashmemBasePid = getpid();
-    D("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
+    ALOGE("%s: %p mapped ashmem base %p size %d\n", __FUNCTION__,
       cb, addr, cb->bufferSize);
 
     *vaddr = addr;
@@ -476,7 +481,7 @@ static HostConnection* createOrGetHostConnection() {
 static void updateHostColorBuffer(cb_handle_old_t* cb,
                               bool doLocked,
                               char* pixels) {
-    D("%s: call. doLocked=%d", __FUNCTION__, doLocked);
+    ALOGE("%s: call. doLocked=%d", __FUNCTION__, doLocked);
 
     DEFINE_HOST_CONNECTION;
     gralloc_dmaregion_t* grdma = init_gralloc_dmaregion(rcEnc);
@@ -507,7 +512,7 @@ static void updateHostColorBuffer(cb_handle_old_t* cb,
 
     const bool hasDMA = has_DMA_support(rcEnc);
     if (hasDMA && grdma->bigbufCount) {
-        D("%s: there are big buffers alive, use fallback (count %u)", __FUNCTION__,
+        ALOGE("%s: there are big buffers alive, use fallback (count %u)", __FUNCTION__,
           grdma->bigbufCount);
     }
 
@@ -531,7 +536,7 @@ static void updateHostColorBuffer(cb_handle_old_t* cb,
             ALOGE("%s: Unexpected DMA", __func__);
         }
 
-        D("%s: call. dma update with sz=%u", __func__, send_buffer_size);
+        ALOGE("%s: call. dma update with sz=%u", __func__, send_buffer_size);
         pthread_mutex_lock(&grdma->lock);
         rcEnc->rcUpdateColorBufferDMA(rcEnc, cb->hostHandle,
                 left, top, width, height,
@@ -543,7 +548,7 @@ static void updateHostColorBuffer(cb_handle_old_t* cb,
         case HAL_PIXEL_FORMAT_YV12:
             convertedBuf.resize(rgbSz);
             to_send = &convertedBuf.front();
-            D("convert yv12 to rgb888 here");
+            ALOGE("convert yv12 to rgb888 here");
             yv12_to_rgb888(to_send, pixels,
                            width, height, left, top,
                            left + width - 1, top + height - 1);
@@ -591,6 +596,9 @@ static int gralloc_get_buffer_format(const int frameworkFormat, const int usage)
     } else if (frameworkFormat == HAL_PIXEL_FORMAT_YCbCr_420_888) {
         ALOGW("gralloc_alloc: Requested YCbCr_420_888, taking experimental path. "
               "usage=%x", usage);
+    }  else if (frameworkFormat == 19 && usage & GOLDFISH_GRALLOC_USAGE_GPU_DATA_BUFFER) {
+        ALOGE("hubo: returned 420 for omx 420");
+        return HAL_PIXEL_FORMAT_YCbCr_420_888;
     }
 #endif // PLATFORM_SDK_VERSION >= 17
 
@@ -601,7 +609,7 @@ static int gralloc_alloc(alloc_device_t* dev,
                          int w, int h, const int frameworkFormat, int usage,
                          buffer_handle_t* pHandle, int* pStride)
 {
-    D("gralloc_alloc w=%d h=%d usage=0x%x frameworkFormat=0x%x\n", w, h, usage, frameworkFormat);
+    ALOGE("gralloc_alloc w=%d h=%d usage=0x%x frameworkFormat=0x%x\n", w, h, usage, frameworkFormat);
 
     gralloc_device_t *grdev = (gralloc_device_t *)dev;
     if (!grdev || !pHandle || !pStride) {
@@ -812,7 +820,7 @@ static int gralloc_alloc(alloc_device_t* dev,
         }
     }
 
-    D("gralloc_alloc format=%d, ashmem_size=%d, stride=%d, tid %d\n", format,
+    ALOGE("gralloc_alloc format=%d, ashmem_size=%d, stride=%d, tid %d\n", format,
       ashmem_size, stride, getCurrentThreadId());
 
     //
@@ -830,29 +838,36 @@ static int gralloc_alloc(alloc_device_t* dev,
                     strerror(errno));
             return -errno;
         }
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     }
+    ALOGE("hubo: %s %d", __func__, __LINE__);
 
     cb_handle_old_t *cb = new cb_handle_old_t(fd, ashmem_size, usage,
                                               w, h, format,
                                               glFormat, glType);
 
     if (ashmem_size > 0) {
+    ALOGE("hubo: %s %d", __func__, __LINE__);
         //
         // map ashmem region if exist
         //
         void *vaddr;
         int err = map_buffer(cb, &vaddr);
         if (err) {
+    ALOGE("hubo: %s %d", __func__, __LINE__);
             close(fd);
             delete cb;
             return err;
         }
     }
 
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     const bool hasDMA = has_DMA_support(rcEnc);
 
     if (needHostCb) {
+    ALOGE("hubo: %s %d", __func__, __LINE__);
         if (hostCon && rcEnc) {
+    ALOGE("hubo: %s %d", __func__, __LINE__);
             GLenum allocFormat = glFormat;
             // The handling of RGBX_8888 is very subtle. Most of the time
             // we want it to be treated as RGBA_8888, with the exception
@@ -884,12 +899,15 @@ static int gralloc_alloc(alloc_device_t* dev,
                 cb->setRefcountPipeFd(refcountPipeFd);
                 qemu_pipe_write(refcountPipeFd, &cb->hostHandle, 4);
             }
-            D("Created host ColorBuffer 0x%x\n", cb->hostHandle);
+            ALOGE("Created host ColorBuffer 0x%x\n", cb->hostHandle);
         }
 
         if (isHidlGralloc) { *getOpenCountPtr(cb) = 0; }
+    } else {
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     }
 
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     //
     // alloc succeeded - insert the allocated handle to the allocated list
     //
@@ -898,8 +916,8 @@ static int gralloc_alloc(alloc_device_t* dev,
     pthread_mutex_unlock(&grdev->lock);
 
     *pHandle = cb;
-    D("%s: alloc succeded, new ashmem base and size: %p %d handle: %p",
-      __FUNCTION__, cb->ashmemBase, cb->ashmemSize, cb);
+    ALOGE("%s: alloc succeded, new ashmem base and size:  %d handle: %p",
+      __FUNCTION__, cb->bufferSize, cb);
     switch (frameworkFormat) {
     case HAL_PIXEL_FORMAT_YCbCr_420_888:
         *pStride = 0;
@@ -909,12 +927,14 @@ static int gralloc_alloc(alloc_device_t* dev,
         break;
     }
 
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     hostCon->lock();
     if (hasDMA) {
         get_gralloc_region(rcEnc);  // map_buffer(cb, ...) refers here
     }
     hostCon->unlock();
 
+    ALOGE("hubo: %s %d", __func__, __LINE__);
     return 0;
 }
 
@@ -929,7 +949,7 @@ static int gralloc_free(alloc_device_t* dev,
         return -EINVAL;
     }
 
-    D("%s: for buf %p ptr %p size %d\n",
+    ALOGE("%s: for buf %p ptr %p size %d\n",
       __FUNCTION__, handle, cb->getBufferPtr(), cb->bufferSize);
 
     if (cb->hostHandle && !cb->hasRefcountPipe()) {
@@ -941,12 +961,12 @@ static int gralloc_free(alloc_device_t* dev,
         }
 
         if (*openCountPtr > 0) {
-            D("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
+            ALOGE("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
             hostCon->lock();
             rcEnc->rcCloseColorBuffer(rcEnc, cb->hostHandle);
             hostCon->unlock();
         } else {
-            D("A rcCloseColorBuffer is owed!!! sdk ver: %d", PLATFORM_SDK_VERSION);
+            ALOGE("A rcCloseColorBuffer is owed!!! sdk ver: %d", PLATFORM_SDK_VERSION);
             *openCountPtr = -1;
         }
     }
@@ -956,7 +976,7 @@ static int gralloc_free(alloc_device_t* dev,
     //
     if (cb->bufferFd > 0) {
         if (cb->bufferSize > 0 && cb->getBufferPtr()) {
-            D("%s: unmapped %p", __FUNCTION__, cb->getBufferPtr());
+            ALOGE("%s: unmapped %p", __FUNCTION__, cb->getBufferPtr());
             munmap(cb->getBufferPtr(), cb->bufferSize);
             put_gralloc_region(rcEnc, cb->bufferSize);
         }
@@ -966,7 +986,7 @@ static int gralloc_free(alloc_device_t* dev,
     if(qemu_pipe_valid(cb->hostHandleRefCountFd)) {
         qemu_pipe_close(cb->hostHandleRefCountFd);
     }
-    D("%s: done", __FUNCTION__);
+    ALOGE("%s: done", __FUNCTION__);
     // remove it from the allocated list
     gralloc_device_t *grdev = (gralloc_device_t *)dev;
 
@@ -976,7 +996,7 @@ static int gralloc_free(alloc_device_t* dev,
 
     delete cb;
 
-    D("%s: exit", __FUNCTION__);
+    ALOGE("%s: exit", __FUNCTION__);
     return 0;
 }
 
@@ -1002,7 +1022,8 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
 {
     DEFINE_AND_VALIDATE_HOST_CONNECTION;
 
-    D("%s: start", __FUNCTION__);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
+    ALOGE("%s: start", __FUNCTION__);
     pthread_once(&sFallbackOnce, fallback_init);
     if (sFallback != NULL) {
         return sFallback->registerBuffer(sFallback, handle);
@@ -1019,11 +1040,12 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
         return -EINVAL;
     }
 
-    D("gralloc_register_buffer(%p) w %d h %d format 0x%x",
+    ALOGE("gralloc_register_buffer(%p) w %d h %d format 0x%x",
         handle, cb->width, cb->height, cb->format);
 
     if (cb->hostHandle != 0 && !cb->hasRefcountPipe()) {
-        D("Opening host ColorBuffer 0x%x\n", cb->hostHandle);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
+        ALOGE("Opening host ColorBuffer 0x%x\n", cb->hostHandle);
         hostCon->lock();
         rcEnc->rcOpenColorBuffer2(rcEnc, cb->hostHandle);
         hostCon->unlock();
@@ -1034,6 +1056,7 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
     // process map it now.
     //
     if (cb->bufferSize > 0 && cb->mappedPid != getpid()) {
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
         void *vaddr;
         int err = map_buffer(cb, &vaddr);
         if (err) {
@@ -1043,12 +1066,14 @@ static int gralloc_register_buffer(gralloc_module_t const* module,
         cb->mappedPid = getpid();
 
         if (isHidlGralloc) {
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
             int32_t* openCountPtr = getOpenCountPtr(cb);
             if (!*openCountPtr) *openCountPtr = 1;
         }
     }
 
     if (cb->bufferSize > 0) {
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
         get_ashmem_region(rcEnc, cb);
     }
 
@@ -1075,9 +1100,10 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
         return -EINVAL;
     }
 
+    ALOGE("hubo, calling %s %d %p", __func__, __LINE__, cb);
 
     if (cb->hostHandle && !cb->hasRefcountPipe()) {
-        D("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
+        ALOGE("Closing host ColorBuffer 0x%x\n", cb->hostHandle);
         hostCon->lock();
         rcEnc->rcCloseColorBuffer(rcEnc, cb->hostHandle);
 
@@ -1087,7 +1113,7 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
             if (cb->bufferSize > 0 && cb->mappedPid == getpid()) {
                 int32_t* openCountPtr = getOpenCountPtr(cb);
                 if (*openCountPtr == -1) {
-                    D("%s: revenge of the rcCloseColorBuffer!", __func__);
+                    ALOGE("%s: revenge of the rcCloseColorBuffer!", __func__);
                     rcEnc->rcCloseColorBuffer(rcEnc, cb->hostHandle);
                     *openCountPtr = -2;
                 }
@@ -1102,6 +1128,7 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
     //
     if (cb->bufferSize > 0 && cb->mappedPid == getpid()) {
         const bool should_unmap = put_ashmem_region(rcEnc, cb);
+    ALOGE("hubo, calling %s %d", __func__, __LINE__);
         if (!should_unmap) goto done;
 
         int err = munmap(cb->getBufferPtr(), cb->bufferSize);
@@ -1111,11 +1138,11 @@ static int gralloc_unregister_buffer(gralloc_module_t const* module,
         }
         cb->bufferSize = 0;
         cb->mappedPid = 0;
-        D("%s: Unregister buffer previous mapped to pid %d", __FUNCTION__, getpid());
+        ALOGE("%s: Unregister buffer previous mapped to pid %d", __FUNCTION__, getpid());
     }
 
 done:
-    D("gralloc_unregister_buffer(%p) done\n", cb);
+    ALOGE("gralloc_unregister_buffer(%p) done\n", cb);
     return 0;
 }
 
@@ -1139,6 +1166,7 @@ static int gralloc_lock(gralloc_module_t const* module,
         return -EINVAL;
     }
 
+    ALOGE("calling gralloc_lock %p", cb);
     // Validate usage,
     //   1. cannot be locked for hw access
     //   2. lock for either sw read or write.
@@ -1222,8 +1250,8 @@ static int gralloc_lock(gralloc_module_t const* module,
         // camera delivers bits to the buffer directly and does not require
         // an explicit read.
         if (sw_read & !(usage & GRALLOC_USAGE_HW_CAMERA_MASK)) {
-            D("gralloc_lock read back color buffer %d %d ashmem base %p sz %d\n",
-              cb->width, cb->height, cb->ashmemBase, cb->ashmemSize);
+            ALOGE("gralloc_lock read back color buffer %d %d ashmem base  sz %d\n",
+              cb->width, cb->height,  cb->bufferSize);
             void* rgb_addr = cpu_addr;
             char* tmpBuf = 0;
             if (cb->format == HAL_PIXEL_FORMAT_YV12 ||
@@ -1237,7 +1265,7 @@ static int gralloc_lock(gralloc_module_t const* module,
                        get_yuv420p_offsets(cb->width, cb->height, NULL, NULL,
                                            &buffer_size);
                     }
-                    D("read YUV copy from host");
+                    ALOGE("read YUV copy from host");
                     rcEnc->rcReadColorBufferYUV(rcEnc, cb->hostHandle,
                                             0, 0, cb->width, cb->height,
                                             rgb_addr, buffer_size);
@@ -1247,10 +1275,10 @@ static int gralloc_lock(gralloc_module_t const* module,
                     rcEnc->rcReadColorBuffer(rcEnc, cb->hostHandle,
                                               0, 0, cb->width, cb->height, cb->glFormat, cb->glType, tmpBuf);
                     if (cb->format == HAL_PIXEL_FORMAT_YV12) {
-                        D("convert rgb888 to yv12 here");
+                        ALOGE("convert rgb888 to yv12 here");
                         rgb888_to_yv12((char*)cpu_addr, tmpBuf, cb->width, cb->height, l, t, l+w-1, t+h-1);
                     } else if (cb->format == HAL_PIXEL_FORMAT_YCbCr_420_888) {
-                        D("convert rgb888 to yuv420p here");
+                        ALOGE("convert rgb888 to yuv420p here");
                         rgb888_to_yuv420p((char*)cpu_addr, tmpBuf, cb->width, cb->height, l, t, l+w-1, t+h-1);
                     }
                     delete [] tmpBuf;
@@ -1284,8 +1312,8 @@ static int gralloc_lock(gralloc_module_t const* module,
         cb->lockedHeight = h;
     }
 
-    DD("gralloc_lock success. vaddr: %p, *vaddr: %p, usage: %x, cpu_addr: %p, base: %p",
-            vaddr, vaddr ? *vaddr : 0, usage, cpu_addr, cb->ashmemBase);
+    ALOGE("gralloc_lock success. vaddr: %p, *vaddr: %p, usage: %x, cpu_addr: %p",
+            vaddr, vaddr ? *vaddr : 0, usage, cpu_addr);
 
     return 0;
 }
@@ -1308,6 +1336,7 @@ static int gralloc_unlock(gralloc_module_t const* module,
         return -EINVAL;
     }
 
+    ALOGE("calling gralloc_unlock %p", cb);
     //
     // if buffer was locked for s/w write, we need to update the host with
     // the updated data
@@ -1328,7 +1357,7 @@ static int gralloc_unlock(gralloc_module_t const* module,
         }
 
         hostCon->unlock();
-        DD("gralloc_unlock success. cpu_addr: %p", cpu_addr);
+        ALOGE("gralloc_unlock success. cpu_addr: %p", cpu_addr);
     }
 
     cb->lockedWidth = cb->lockedHeight = 0;
@@ -1435,10 +1464,10 @@ static int gralloc_lock_ycbcr(gralloc_module_t const* module,
     // Zero out reserved fields
     memset(ycbcr->reserved, 0, sizeof(ycbcr->reserved));
 
-    DD("gralloc_lock_ycbcr success. usage: %x, ycbcr.y: %p, .cb: %p, .cr: %p, "
-           ".ystride: %d , .cstride: %d, .chroma_step: %d, base: %p", usage,
+    ALOGE("gralloc_lock_ycbcr success. usage: %x, ycbcr.y: %p, .cb: %p, .cr: %p, "
+           ".ystride: %d , .cstride: %d, .chroma_step: %d, base: ", usage,
            ycbcr->y, ycbcr->cb, ycbcr->cr, ycbcr->ystride, ycbcr->cstride,
-           ycbcr->chroma_step, cb->ashmemBase);
+           ycbcr->chroma_step);
 
     return 0;
 }
@@ -1450,7 +1479,7 @@ static int gralloc_device_open(const hw_module_t* module,
 {
     int status = -EINVAL;
 
-    D("gralloc_device_open %s\n", name);
+    ALOGE("gralloc_device_open %s\n", name);
 
     pthread_once( &sFallbackOnce, fallback_init );
     if (sFallback != NULL) {
