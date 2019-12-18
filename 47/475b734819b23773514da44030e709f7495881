@@ -1,0 +1,10 @@
+Open-Source-Licensing+2: Lingfeng Yang <lfy@google.com>
+Autosubmit+1: Lingfeng Yang <lfy@google.com>
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Yilong Li <liyl@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Wed, 18 Dec 2019 23:56:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1194093
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
