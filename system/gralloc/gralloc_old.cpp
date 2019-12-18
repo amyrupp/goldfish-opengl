@@ -1566,6 +1566,7 @@ fallback_init(void)
     // qemu.gles=1 -> host-side GPU emulation through EmuGL
     // qemu.gles=2 -> guest-side GPU emulation.
     property_get("ro.kernel.qemu.gles", prop, "0");
+    return;
     if (atoi(prop) == 1) {
         return;
     }
