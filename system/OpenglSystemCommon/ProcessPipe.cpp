@@ -153,9 +153,6 @@ static void sQemuPipeInit() {
 }
 
 static void processPipeInitOnce() {
-#if defined(HOST_BUILD) || !defined(GOLDFISH_VULKAN)
-    sQemuPipeInit();
-#else // HOST_BUILD
     switch (sConnType) {
         // TODO: Move those over too
         case HOST_CONNECTION_QEMU_PIPE:
@@ -165,19 +162,21 @@ static void processPipeInitOnce() {
             sQemuPipeInit();
             break;
         case HOST_CONNECTION_VIRTIO_GPU_PIPE: {
+                                                  ALOGD("%s: virtio-gpu process pipe\n", __func__);
             sVirtioGpuPipeStream = new VirtioGpuPipeStream(4096);
             sProcUID = sVirtioGpuPipeStream->initProcessPipe();
+                                                  ALOGD("%s: virtio-gpu process pipe done\n", __func__);
             break;
         }
     }
-#endif // !HOST_BUILD
 }
 #endif // !__Fuchsia__
 
 bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc) {
     sConnType = connType;
     pthread_once(&sProcPipeOnce, processPipeInitOnce);
-    if (!sProcPipe) return false;
+    if (!sProcPipe && !sVirtioGpuPipeStream) return false;
+    ALOGD("%s: set proc uid to %llu\n", __func__, (unsigned long long)sProcUID);
     rcEnc->rcSetPuid(rcEnc, sProcUID);
     return true;
 }

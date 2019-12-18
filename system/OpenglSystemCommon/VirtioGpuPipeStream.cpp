@@ -154,11 +154,13 @@ int VirtioGpuPipeStream::connect(const char* serviceName)
 }
 
 uint64_t VirtioGpuPipeStream::initProcessPipe() {
+    ALOGD("%s: begin\n", __func__);
     connect("pipe:GLProcessPipe");
     int32_t confirmInt = 100;
     writeFully(&confirmInt, sizeof(confirmInt));
     uint64_t res;
     readFully(&res, sizeof(res));
+    ALOGD("%s: res: %llu\n", __func__, (unsigned long long)res);
     return res;
 }
 

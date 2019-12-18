@@ -89,6 +89,7 @@ static HostConnectionType getConnectionTypeFromProperty() {
 #ifdef __Fuchsia__
     return HOST_CONNECTION_ADDRESS_SPACE;
 #else
+    return HOST_CONNECTION_VIRTIO_GPU_PIPE;
     char transportValue[PROPERTY_VALUE_MAX] = "";
     property_get("ro.kernel.qemu.gltransport", transportValue, "");
 
