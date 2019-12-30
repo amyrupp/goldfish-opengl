@@ -85,7 +85,7 @@ using goldfish_vk::VkEncoder;
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468
 
-static HostConnectionType getConnectionTypeFromProperty() {
+HostConnectionType getDefaultConnectionType() {
 #ifdef __Fuchsia__
     return HOST_CONNECTION_ADDRESS_SPACE;
 #else
@@ -137,9 +137,9 @@ public:
 class GoldfishProcessPipe : public ProcessPipe
 {
 public:
-    bool processPipeInit(renderControl_encoder_context_t *rcEnc)
+    bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc)
     {
-        return ::processPipeInit(rcEnc);
+        return ::processPipeInit(connType, rcEnc);
     }
 };
 
@@ -174,7 +174,7 @@ HostConnection::~HostConnection()
 HostConnection* HostConnection::connect(HostConnection* con) {
     if (!con) return con;
 
-    const enum HostConnectionType connType = getConnectionTypeFromProperty();
+    const enum HostConnectionType connType = getDefaultConnectionType();
     // const enum HostConnectionType connType = HOST_CONNECTION_VIRTIO_GPU;
 
     switch (connType) {
@@ -390,7 +390,7 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetYUVCache(m_rcEnc);
         queryAndSetAsyncUnmapBuffer(m_rcEnc);
         if (m_processPipe) {
-            m_processPipe->processPipeInit(m_rcEnc);
+            m_processPipe->processPipeInit(m_connectionType, m_rcEnc);
         }
     }
     return m_rcEnc;
