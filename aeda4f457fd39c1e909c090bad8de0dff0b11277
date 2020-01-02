@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4db6c0_6daa110c",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-01-02T21:14:27Z",
+      "side": 1,
+      "message": "Do we need \"+ kOneRefreshNs\" here?",
+      "range": {
+        "startLine": 1423,
+        "startChar": 27,
+        "endLine": 1423,
+        "endChar": 52
+      },
+      "revId": "aeda4f457fd39c1e909c090bad8de0dff0b11277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a005b6_5dfaa08b",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-01-02T21:14:27Z",
+      "side": 1,
+      "message": "Does this round time to the next kOneRefreshNs?\n\nphasedWaitNs \u003d (currentNs + kOneRefreshNs) / kOneRefreshNs * kOneRefreshNs;\n\n?",
+      "range": {
+        "startLine": 1425,
+        "startChar": 12,
+        "endLine": 1427,
+        "endChar": 27
+      },
+      "revId": "aeda4f457fd39c1e909c090bad8de0dff0b11277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bda83b3_02f0fda0",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-01-02T21:14:27Z",
+      "side": 1,
+      "message": "Is this phasedWaitNs?",
+      "range": {
+        "startLine": 1438,
+        "startChar": 21,
+        "endLine": 1439,
+        "endChar": 47
+      },
+      "revId": "aeda4f457fd39c1e909c090bad8de0dff0b11277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
