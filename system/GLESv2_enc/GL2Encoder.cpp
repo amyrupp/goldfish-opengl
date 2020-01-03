@@ -617,12 +617,9 @@ void GL2Encoder::s_glDeleteBuffers(void * self, GLsizei n, const GLuint * buffer
     }
 }
 
-static bool isValidVertexAttribIndex(void *self, GLuint indx)
+static inline __attribute__((always_inline)) bool isValidVertexAttribIndex(void *self, GLuint indx)
 {
-    GL2Encoder *ctx = (GL2Encoder *)self;
-    GLint maxIndex;
-    ctx->glGetIntegerv(self, GL_MAX_VERTEX_ATTRIBS, &maxIndex);
-    return indx < maxIndex;
+    return indx < CODEC_MAX_VERTEX_ATTRIBUTES;
 }
 
 #define VALIDATE_VERTEX_ATTRIB_INDEX(index) \
@@ -642,25 +639,10 @@ void GL2Encoder::s_glVertexAttribPointer(void *self, GLuint indx, GLint size, GL
                   type == GL_UNSIGNED_INT_2_10_10_10_REV) &&
                  size != 4,
                  GL_INVALID_OPERATION);
-    ctx->m_state->setVertexAttribBinding(indx, indx);
-    ctx->m_state->setVertexAttribFormat(indx, size, type, normalized, 0, false);
 
-    GLsizei effectiveStride = stride;
-    if (stride == 0) {
-        effectiveStride = glSizeof(type) * size;
-        switch (type) {
-            case GL_INT_2_10_10_10_REV:
-            case GL_UNSIGNED_INT_2_10_10_10_REV:
-                effectiveStride /= 4;
-                break;
-            default:
-                break;
-        }
-    }
+    bool encode = ctx->m_state->prepareVertexAttribPointer(indx, size, type, normalized, stride, ptr);
 
-    ctx->m_state->bindIndexedBuffer(0, indx, ctx->m_state->currentArrayVbo(), (uintptr_t)ptr, 0, stride, effectiveStride);
-
-    if (ctx->m_state->currentArrayVbo() != 0) {
+    if (encode) {
         ctx->glVertexAttribPointerOffset(ctx, indx, size, type, normalized, stride, (uintptr_t)ptr);
     } else {
         SET_ERROR_IF(ctx->m_state->currentVertexArrayObject() != 0 && ptr, GL_INVALID_OPERATION);

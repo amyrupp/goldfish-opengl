@@ -181,12 +181,43 @@ void GLClientState::setVertexAttribBinding(int attribindex, int bindingindex) {
     m_noClientArraysCache = 0;
 }
 
+static inline __attribute__((always_inline)) size_t
+vertexAttribSizeof(GLenum type) {
+    switch (type) {
+        case GL_FLOAT:
+            return 4;
+        case GL_HALF_FLOAT:
+            return 2;
+        case GL_BYTE:
+        case GL_UNSIGNED_BYTE:
+            return 1;
+        case GL_SHORT:
+        case GL_UNSIGNED_SHORT:
+            return 2;
+        case GL_INT_2_10_10_10_REV:
+        case GL_UNSIGNED_INT_2_10_10_10_REV:
+        case GL_UNSIGNED_INT_10F_11F_11F_REV:
+            return 4;
+        case GL_INT:
+        case GL_UNSIGNED_INT:
+        case GL_FIXED:
+            return 4;
+#ifdef GL_DOUBLE
+        case GL_DOUBLE:
+            return 8;
+#endif
+    }
+    return 4;
+}
+
 void GLClientState::setVertexAttribFormat(int location, int size, GLenum type, GLboolean normalized, GLuint reloffset, bool isInt) {
     m_currVaoState[location].size = size;
     m_currVaoState[location].type = type;
     m_currVaoState[location].normalized = normalized;
     m_currVaoState[location].reloffset = reloffset;
-    m_currVaoState[location].elementSize = size ? (glSizeof(type) * size) : 0;
+    m_currVaoState[location].isInt = isInt;
+    m_currVaoState[location].elementSize =
+        size ? (vertexAttribSizeof(type) * size) : 0;
     switch (type) {
         case GL_INT_2_10_10_10_REV:
         case GL_UNSIGNED_INT_2_10_10_10_REV:
@@ -196,7 +227,6 @@ void GLClientState::setVertexAttribFormat(int location, int size, GLenum type, G
         default:
             break;
     }
-    m_currVaoState[location].isInt = isInt;
 }
 
 void GLClientState::addVertexArrayObjects(GLsizei n, GLuint* arrays) {
@@ -293,6 +323,26 @@ void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
         return;
     }
 
+#if defined(__i386__) || defined(__x86_64__)
+    uint16_t current = m_attribEnableCache;
+    while (current != 0) {
+        uint16_t leastSig = current & -current;
+        int index = __builtin_ctzl(current);
+        if (!((1 << index) & m_vaoAttribBindingCacheInvalid)) {
+            if ((1 << index) & m_vaoAttribBindingHasClientArrayCache) {
+                *hasClientArrays = true;
+            }
+            if ((1 << index) & m_vaoAttribBindingHasVboCache) {
+                *hasVBOs = true;
+            }
+            if (*hasClientArrays && *hasVBOs) return;
+        } else {
+            todo[todo_count] = index;
+            ++todo_count;
+        }
+        current ^= leastSig;
+    }
+#else
     for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; i++) {
         if ((1 << i) & (m_attribEnableCache)) {
             if (!((1 << i) & m_vaoAttribBindingCacheInvalid)) {
@@ -309,6 +359,7 @@ void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
             }
         }
     }
+#endif
 
     if (todo_count == 0 &&
         !(*hasClientArrays) &&
@@ -419,6 +470,30 @@ static void sClearIndexedBufferBinding(GLuint id, std::vector<GLClientState::Buf
             bindings[i].buffer = 0;
         }
     }
+}
+
+bool GLClientState::prepareVertexAttribPointer(
+    GLuint indx, GLint size, GLenum type,
+    GLboolean normalized, GLsizei stride, const GLvoid * ptr) {
+    setVertexAttribBinding(indx, indx);
+    setVertexAttribFormat(indx, size, type, normalized, 0, false);
+
+    GLsizei effectiveStride = stride;
+    if (stride == 0) {
+        effectiveStride = vertexAttribSizeof(type) * size;
+        switch (type) {
+            case GL_INT_2_10_10_10_REV:
+            case GL_UNSIGNED_INT_2_10_10_10_REV:
+                effectiveStride /= 4;
+                break;
+            default:
+                break;
+        }
+    }
+
+    bindIndexedBuffer(0, indx, currentArrayVbo(), (uintptr_t)ptr, 0, stride, effectiveStride);
+
+    return currentArrayVbo() != 0;
 }
 
 void GLClientState::addBuffer(GLuint id) {

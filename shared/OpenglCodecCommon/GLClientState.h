@@ -234,6 +234,7 @@ public:
         m_maxVertexAttribs = val;
         m_maxVertexAttribsDirty = false;
     }
+    bool prepareVertexAttribPointer(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const GLvoid * ptr);
 
     void addBuffer(GLuint id);
     void removeBuffer(GLuint id);
