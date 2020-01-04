@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "1fc3faa9_96066e20",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2020-01-04T01:38:44Z",
+      "side": 1,
+      "message": "nit: I usually see a phasedWaitNs % kOneSecondNs here, which allows for a single CPU instruction for both div and mod",
+      "range": {
+        "startLine": 1431,
+        "startChar": 28,
+        "endLine": 1431,
+        "endChar": 75
+      },
+      "revId": "aeda4f457fd39c1e909c090bad8de0dff0b11277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bda83b3_02f0fda0",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 1
