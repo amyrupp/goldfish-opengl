@@ -68,5 +68,7 @@ private:
     size_t m_read;
     size_t m_readLeft;
 
+    size_t m_writtenPos;
+
     VirtioGpuPipeStream(int sock, size_t bufSize);
 };
