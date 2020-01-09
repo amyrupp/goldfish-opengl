@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "304a4380_09930743",
+        "filename": "system/OpenglSystemCommon/VirtioGpuPipeStream.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-01-09T18:00:17Z",
+      "side": 1,
+      "message": "Is this the protocol promise? Does DRM_IOCTL_VIRTGPU_WAIT return anything, so we could use it for the new value for m_writtenPos?",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 21
+      },
+      "revId": "a51a2fa91df8bde5cbcbc8cf96e21458508bf8e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
