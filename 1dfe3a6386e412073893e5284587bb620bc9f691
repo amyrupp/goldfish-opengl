@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "153a889b_344faf93",
+        "filename": "system/gralloc/gralloc_old.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1060801
+      },
+      "writtenOn": "2020-01-10T18:41:19Z",
+      "side": 1,
+      "message": "This looks like a no-op as the switch case below will overwrite this value.",
+      "range": {
+        "startLine": 1573,
+        "startChar": 8,
+        "endLine": 1573,
+        "endChar": 28
+      },
+      "revId": "1dfe3a6386e412073893e5284587bb620bc9f691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
