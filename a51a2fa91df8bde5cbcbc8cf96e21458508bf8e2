@@ -22,6 +22,30 @@
       "revId": "a51a2fa91df8bde5cbcbc8cf96e21458508bf8e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49228340_6f06928c",
+        "filename": "system/OpenglSystemCommon/VirtioGpuPipeStream.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-10T04:02:57Z",
+      "side": 1,
+      "message": "yeah this is the protocol promise; DRM_IOCTL_VIRTGPU_WAIT basically means to wait until the host ran through all your other DRM_IOCTL*\u0027s that you\u0027ve sent so far",
+      "parentUuid": "304a4380_09930743",
+      "range": {
+        "startLine": 333,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 21
+      },
+      "revId": "a51a2fa91df8bde5cbcbc8cf96e21458508bf8e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
