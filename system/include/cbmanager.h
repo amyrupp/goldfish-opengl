@@ -17,9 +17,10 @@
 #ifndef ANDROID_GOLDFISH_OPENGL_SYSTEM_CBMANAGER_CBMANAGER_H
 #define ANDROID_GOLDFISH_OPENGL_SYSTEM_CBMANAGER_CBMANAGER_H
 
+#include <cutils/native_handle.h>
+
 #include <memory>
 #include <android/hardware/graphics/common/1.0/types.h>
-#include "gralloc_cb.h"
 
 namespace android {
 
@@ -34,18 +35,18 @@ public:
     class CbManagerImpl {
     public:
         virtual ~CbManagerImpl() {}
-        virtual cb_handle_t* allocateBuffer(int width,
-                                            int height,
-                                            PixelFormat format,
-                                            BufferUsageBits usage) = 0;
-        virtual void freeBuffer(const cb_handle_t* h) = 0;
+        virtual native_handle_t* allocateBuffer(int width,
+                                                int height,
+                                                PixelFormat format,
+                                                BufferUsageBits usage) = 0;
+        virtual void freeBuffer(const native_handle_t* h) = 0;
     };
 
-    cb_handle_t* allocateBuffer(int width, int height, PixelFormat format, BufferUsageBits usage) {
+    native_handle_t* allocateBuffer(int width, int height, PixelFormat format, BufferUsageBits usage) {
         return mImpl->allocateBuffer(width, height, format, usage);
     }
 
-    void freeBuffer(const cb_handle_t* h) {
+    void freeBuffer(const native_handle_t* h) {
         mImpl->freeBuffer(h);
     }
 
