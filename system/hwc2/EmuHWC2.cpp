@@ -15,8 +15,8 @@
  */
 
 #include "EmuHWC2.h"
-//#define LOG_NDEBUG 0
-//#define LOG_NNDEBUG 0
+#define LOG_NDEBUG 0
+#define LOG_NNDEBUG 0
 #undef LOG_TAG
 #define LOG_TAG "EmuHWC2"
 
@@ -754,9 +754,11 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         mReleaseFences.clear();
 
         if (numLayer == 0) {
-            ALOGVV("No layers, exit");
-            post(hostCon, rcEnc, mClientTarget.getBuffer());
-            *outRetireFence = mClientTarget.getFence();
+            ALOGI("No layers, exit, buffer %p", mClientTarget.getBuffer());
+            if (mClientTarget.getBuffer()) {
+                post(hostCon, rcEnc, mClientTarget.getBuffer());
+                *outRetireFence = mClientTarget.getFence();
+            }
             return Error::None;
         }
 
