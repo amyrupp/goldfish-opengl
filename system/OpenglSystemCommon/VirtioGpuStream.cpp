@@ -52,6 +52,13 @@ struct VirtioGpuCmd {
     unsigned char buf[0];
 } __attribute__((packed));
 
+uint32_t CrosGralloc::createColorBuffer(
+    ExtendedRCEncoderContext*,
+    int, int, uint32_t) {
+    // TODO
+    return 0;
+}
+
 uint32_t CrosGralloc::getHostHandle(native_handle_t const* handle_)
 {
     uint32_t id = 0;

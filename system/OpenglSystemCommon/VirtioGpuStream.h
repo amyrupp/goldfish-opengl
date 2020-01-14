@@ -32,6 +32,8 @@ class CrosGralloc : public Gralloc
     friend class VirtioGpuStream;
 
 public:
+    virtual uint32_t createColorBuffer(
+        ExtendedRCEncoderContext* rcEnc, int width, int height, uint32_t glformat);
     virtual uint32_t getHostHandle(native_handle_t const* handle);
     virtual int getFormat(native_handle_t const* handle);
 

@@ -40,8 +40,9 @@ public:
                         sp<IAllocator2ns::IAllocator> allocator)
       : mMapper(mapper), mAllocator(allocator) {}
 
-    cb_handle_t* allocateBuffer(int width, int height,
+    void* allocateBuffer(int width, int height,
                                 PixelFormat format, BufferUsageBits usage) {
+        ALOGD("%s: begin\n", __func__);
         using IMapper2ns::Error;
         using IMapper2ns::BufferDescriptor;
 
@@ -61,6 +62,7 @@ public:
             descriptor = _descriptor;
         });
         if (hidl_err != Error::NONE) {
+            ALOGD("%s: could not create descriptor\n", __func__);
             RETURN_ERROR(nullptr);
         }
 
@@ -74,26 +76,29 @@ public:
             raw_handle = _buffers[0];
         });
         if (hidl_err != Error::NONE) {
+            ALOGD("%s: could not allocate buffer\n", __func__);
             RETURN_ERROR(nullptr);
         }
 
-        cb_handle_t *buf = nullptr;
+        void *buf = nullptr;
         mMapper->importBuffer(raw_handle, [&](const Error &_error,
                                               void *_buf) {
             hidl_err = _error;
-            buf = cb_handle_t::from(_buf);
+            buf = _buf;
         });
         if (hidl_err != Error::NONE) {
+            ALOGD("%s: could not import buffer\n", __func__);
             RETURN_ERROR(nullptr);
         }
 
+        ALOGD("%s: success\n", __func__);
         RETURN(buf);
     }
 
-    void freeBuffer(const cb_handle_t* _h) {
+    void freeBuffer(const void* _h) {
         using IMapper2ns::Error;
 
-        cb_handle_t* h = const_cast<cb_handle_t*>(_h);
+        native_handle_t* h = const_cast<native_handle_t*>(_h);
 
         mMapper->freeBuffer(h);
         native_handle_close(h);

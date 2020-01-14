@@ -70,8 +70,14 @@ using goldfish_vk::VkEncoder;
 #include "gralloc_cb.h"
 
 #ifdef VIRTIO_GPU
+
 #include "VirtioGpuStream.h"
 #include "VirtioGpuPipeStream.h"
+
+#include <cros_gralloc_handle.h>
+#include <drm/virtgpu_drm.h>
+#include <xf86drm.h>
+
 #endif
 
 #undef LOG_TAG
@@ -125,19 +131,127 @@ static uint32_t getDrawCallFlushIntervalFromProperty() {
     return (uint32_t)interval;
 }
 
+static GrallocType getGrallocTypeFromProperty() {
+    char prop[PROPERTY_VALUE_MAX] = "";
+    property_get("ro.boot.hardware.gralloc", prop, "");
+
+    bool isValid = prop[0] != '\0';
+
+    if (!isValid) return GRALLOC_TYPE_RANCHU;
+
+    if (!strcmp("ranchu", prop)) return GRALLOC_TYPE_RANCHU;
+    if (!strcmp("minigbm", prop)) return GRALLOC_TYPE_DYN_ALLOC_MINIGBM;
+    return GRALLOC_TYPE_RANCHU;
+}
 
 class GoldfishGralloc : public Gralloc
 {
 public:
-    uint32_t getHostHandle(native_handle_t const* handle)
+    virtual uint32_t createColorBuffer(
+        ExtendedRCEncoderContext* rcEnc,
+        int width, int height, uint32_t glformat) {
+        return rcEnc->rcCreateColorBuffer(
+            rcEnc, width, height, glformat);
+    }
+
+    virtual uint32_t getHostHandle(native_handle_t const* handle)
     {
         return cb_handle_t::from(handle)->hostHandle;
     }
 
-    int getFormat(native_handle_t const* handle)
+    virtual int getFormat(native_handle_t const* handle)
     {
         return cb_handle_t::from(handle)->format;
     }
+};
+
+static inline uint32_t align_up(uint32_t n, uint32_t a) {
+    return ((n + a - 1) / a) * a;
+}
+
+class MinigbmGralloc : public Gralloc
+{
+public:
+    uint32_t createColorBuffer(
+        ExtendedRCEncoderContext*,
+        int width, int height, uint32_t glformat) {
+
+        // Translate gl format to virgl format,
+        // which then goes back to gl on the host :/
+        //
+        // TODO: See whether we can pass through the gl format directly
+        // without translating to virgl format
+
+        const uint32_t kGlRGBA = 0x1908;
+        const uint32_t kVirglFormatRGBA = 67; // VIRGL_FORMAT_R8G8B8A8_UNORM;
+        uint32_t virtgpu_format = 0;
+        uint32_t bpp = 0;
+        switch (glformat) {
+            case kGlRGBA:
+                virtgpu_format = kVirglFormatRGBA;
+                bpp = 4;
+                break;
+            default:
+                ALOGE("%s: error, unsupported format: 0x%x\n", __func__,
+                      glformat);
+                abort();
+        }
+        const uint32_t kPipeTexture2D = 2; // PIPE_TEXTURE_2D
+        const uint32_t kBindRenderTarget = 1 << 1; // VIRGL_BIND_RENDER_TARGET
+        struct drm_virtgpu_resource_create res_create;
+        memset(&res_create, 0, sizeof(res_create));
+        res_create.target = kPipeTexture2D;
+        res_create.format = virtgpu_format;
+        res_create.bind = kBindRenderTarget;
+        res_create.width = width;
+        res_create.height = height;
+        res_create.depth = 1;
+        res_create.array_size = 1;
+        res_create.last_level = 0;
+        res_create.nr_samples = 0;
+        res_create.stride = bpp * width;
+        res_create.size = align_up(bpp * width * height, PAGE_SIZE);
+
+		int ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_CREATE, &res_create);
+        if (ret) {
+            ALOGE("%s: DRM_IOCTL_VIRTGPU_RESOURCE_CREATE failed with %s (%d)\n", __func__,
+                  strerror(errno), errno);
+            abort();
+        }
+
+        ALOGD("%s: success. handle: %u res handle: %u\n", __func__, res_create.bo_handle, res_create.res_handle);
+        return res_create.res_handle;
+    }
+
+    uint32_t getHostHandle(native_handle_t const* handle) {
+#ifdef VIRTIO_GPU
+        uint32_t id = 0;
+        if (m_fd >= 0) {
+            cros_gralloc_handle const* cros_handle =
+                reinterpret_cast<cros_gralloc_handle const*>(handle);
+            ALOGD("%s: has fd: %d handle fds[0]: %d res handle: %u\n", __func__, m_fd, cros_handle->fds[0], cros_handle->res_handle);
+            id = cros_handle->res_handle;
+        }
+        return id;
+#else
+        ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
+        return 0;
+#endif
+    }
+
+    int getFormat(native_handle_t const* handle) {
+#ifdef VIRTIO_GPU
+        return ((cros_gralloc_handle *)handle)->droid_format;
+#else
+        ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
+        return 0;
+#endif
+    }
+
+    void setFd(int fd) { m_fd = fd; }
+
+private:
+    int m_fd = -1;
 };
 
 class GoldfishProcessPipe : public ProcessPipe
@@ -170,6 +284,9 @@ HostConnection::~HostConnection()
     if (m_rcEnc) {
         (void) m_rcEnc->rcGetRendererVersion(m_rcEnc);
     }
+    if (m_grallocType == GRALLOC_TYPE_DYN_ALLOC_MINIGBM) {
+        delete m_grallocHelper;
+    }
     delete m_stream;
     delete m_glEnc;
     delete m_gl2Enc;
@@ -192,6 +309,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 return NULL;
             }
             con->m_connectionType = HOST_CONNECTION_ADDRESS_SPACE;
+            con->m_grallocType = GRALLOC_TYPE_RANCHU;
             con->m_stream = stream;
             con->m_grallocHelper = &m_goldfishGralloc;
             con->m_processPipe = &m_goldfishProcessPipe;
@@ -211,6 +329,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 return NULL;
             }
             con->m_connectionType = HOST_CONNECTION_QEMU_PIPE;
+            con->m_grallocType = GRALLOC_TYPE_RANCHU;
             con->m_stream = stream;
             con->m_grallocHelper = &m_goldfishGralloc;
             con->m_processPipe = &m_goldfishProcessPipe;
@@ -237,6 +356,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 return NULL;
             }
             con->m_connectionType = HOST_CONNECTION_TCP;
+            con->m_grallocType = GRALLOC_TYPE_RANCHU;
             con->m_stream = stream;
             con->m_grallocHelper = &m_goldfishGralloc;
             con->m_processPipe = &m_goldfishProcessPipe;
@@ -258,6 +378,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 return NULL;
             }
             con->m_connectionType = HOST_CONNECTION_VIRTIO_GPU;
+            con->m_grallocType = GRALLOC_TYPE_MINIGBM;
             con->m_stream = stream;
             con->m_grallocHelper = stream->getGralloc();
             con->m_processPipe = stream->getProcessPipe();
@@ -277,8 +398,24 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 return NULL;
             }
             con->m_connectionType = HOST_CONNECTION_VIRTIO_GPU_PIPE;
+            con->m_grallocType = getGrallocTypeFromProperty();
             con->m_stream = stream;
-            con->m_grallocHelper = &m_goldfishGralloc;
+            switch (con->m_grallocType) {
+                case GRALLOC_TYPE_RANCHU:
+                    con->m_grallocHelper = &m_goldfishGralloc;
+                    break;
+                case GRALLOC_TYPE_MINIGBM:
+                    ALOGE("%s: GRALLOC_TYPE_MINIGBM is not compatible with VirtioGpuPipeStream; "
+                          "needs GRALLOC_TYPE_DYN_ALLOC_MINIGBM", __func__);
+                    abort();
+                case GRALLOC_TYPE_DYN_ALLOC_MINIGBM: {
+                    ALOGD("%s: is dyn alloc minigbm type\n", __func__);
+                    MinigbmGralloc* m = new MinigbmGralloc;
+                    m->setFd(stream->getRendernodeFd());
+                    con->m_grallocHelper = m;
+                    break;
+                }
+            }
             con->m_processPipe = &m_goldfishProcessPipe;
             break;
         }

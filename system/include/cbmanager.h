@@ -19,7 +19,6 @@
 
 #include <memory>
 #include <android/hardware/graphics/common/1.0/types.h>
-#include "gralloc_cb.h"
 
 namespace android {
 
@@ -34,18 +33,18 @@ public:
     class CbManagerImpl {
     public:
         virtual ~CbManagerImpl() {}
-        virtual cb_handle_t* allocateBuffer(int width,
+        virtual void* allocateBuffer(int width,
                                             int height,
                                             PixelFormat format,
                                             BufferUsageBits usage) = 0;
-        virtual void freeBuffer(const cb_handle_t* h) = 0;
+        virtual void freeBuffer(const void* h) = 0;
     };
 
-    cb_handle_t* allocateBuffer(int width, int height, PixelFormat format, BufferUsageBits usage) {
+    void* allocateBuffer(int width, int height, PixelFormat format, BufferUsageBits usage) {
         return mImpl->allocateBuffer(width, height, format, usage);
     }
 
-    void freeBuffer(const cb_handle_t* h) {
+    void freeBuffer(const void* h) {
         mImpl->freeBuffer(h);
     }
 
