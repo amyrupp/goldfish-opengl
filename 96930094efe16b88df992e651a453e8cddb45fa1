@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ee62319f_9963f9c5",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-15T18:55:06Z",
+      "side": 1,
+      "message": "this was to address that the gfxstream egl frontend, on pbuffer creation, wants some way to create a resource (that would be analogous to I guess, dri2 egl drawable) directly: https://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/system/egl/egl.cpp#678\n\nso rather than call rcCreateColorBuffer, it\u0027d call MinigbmGralloc::createColorBuffer\n\nPerhaps there is a better API from minigbm to use directly (will look)",
+      "parentUuid": "3c4a8ea3_888984f1",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 39
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c63804a_10d53b42",
         "filename": "system/OpenglSystemCommon/HostConnection.cpp",
         "patchSetId": 5
@@ -82,6 +106,30 @@
       "writtenOn": "2020-01-15T18:48:31Z",
       "side": 1,
       "message": "fseek the fd?",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050e968c_026c486e",
+        "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-15T18:55:06Z",
+      "side": 1,
+      "message": "ah, we\u0027re not using the CrosGralloc class atm, perhaps I should replace it with MinigbmGralloc",
+      "parentUuid": "9d2ed969_be0355c6",
       "range": {
         "startLine": 80,
         "startChar": 7,
