@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb04573_252f1e58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2020-01-15T18:48:31Z",
+      "side": 1,
+      "message": "Yeah, YUV support with virtio-gpu was only added recently.",
+      "range": {
+        "startLine": 13,
+        "startChar": 37,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4a8ea3_888984f1",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2020-01-15T18:48:31Z",
+      "side": 1,
+      "message": "How does this work - this intercepts minigbm request or makes it\u0027s own?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 39
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c63804a_10d53b42",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2020-01-15T18:48:31Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2ed969_be0355c6",
+        "filename": "system/OpenglSystemCommon/VirtioGpuStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2020-01-15T18:48:31Z",
+      "side": 1,
+      "message": "fseek the fd?",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121bf284_0f3e0146",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2020-01-15T18:48:31Z",
+      "side": 1,
+      "message": "I see, VK interop already working. very nice.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 36
+      },
+      "revId": "96930094efe16b88df992e651a453e8cddb45fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
