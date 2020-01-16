@@ -105,20 +105,22 @@ status_t GoldfishAVCDec::resetDecoder() {
     // The resolution may have changed, so our safest bet is to just destroy the
     // current context and recreate another one, with the new width and height.
     mContext->destroyH264Context();
+    mContext.reset(nullptr);
+    /*
     mContext->initH264Context(mWidth,
                               mHeight,
                               outputBufferWidth(),
                               outputBufferHeight(),
                               MediaH264Decoder::PixelFormat::YUV420P);
+    */
 
     return OK;
 }
 
 status_t GoldfishAVCDec::setFlushMode() {
     /* Set the decoder in Flush mode, subsequent decode() calls will flush */
-    mContext->flush();
-
     mIsInFlush = true;
+    mContext->flush();
     return OK;
 }
 
@@ -224,6 +226,7 @@ bool GoldfishAVCDec::setDecodeArgs(
         mConsumedBytes = 0;
         mInPBuffer = nullptr;
     }
+    ALOGE("got input timestamp %lld", (long long)(mTimeStamps[mCurrentTs]));
 
     if (outHeader) {
         if (outHeader->nAllocLen < sizeY + (sizeUV * 2)) {
@@ -355,7 +358,8 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
             if (inHeader != nullptr) {
                 ALOGE("Decoding frame(sz=%lu)", (unsigned long)(inHeader->nFilledLen - mInputOffset));
                 h264Res = mContext->decodeFrame(mInPBuffer,
-                                                inHeader->nFilledLen - mInputOffset);
+                                                inHeader->nFilledLen - mInputOffset,
+                                                inHeader->nTimeStamp);
                 mConsumedBytes = h264Res.bytesProcessed;
                 if (h264Res.ret == (int)MediaH264Decoder::Err::DecoderRestarted) {
                     // The host will always restart when given a new set of SPS
@@ -375,10 +379,11 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
             /* Compute time taken for decode() */
             timeTaken = mTimeEnd - mTimeStart;
 
-            ALOGV("timeTaken=%6lldus delay=%6lldus numBytes=Nan",
-                    (long long) (timeTaken / 1000LL), (long long) (timeDelay / 1000LL));
 
-            if ((inHeader != NULL) && (img.data == nullptr)) {
+            if (inHeader) {
+            ALOGE("input time stamp %lld flag %d", inHeader->nTimeStamp, (int)(inHeader->nFlags));
+            }
+            if ((inHeader != NULL) && (inHeader->nFlags == OMX_BUFFERFLAG_CODECCONFIG)) {
                 /* If the input did not contain picture data, then ignore
                  * the associated timestamp */
                 mTimeStampsValid[timeStampIx] = false;
@@ -413,8 +418,9 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
             if (img.data != nullptr) {
                 outHeader->nFilledLen = img.ret;
                 memcpy(outHeader->pBuffer, img.data, img.ret);
-                outHeader->nTimeStamp = mTimeStamps[mCurrentTs];
-                mTimeStampsValid[mCurrentTs] = false;
+                outHeader->nTimeStamp = img.pts;
+                ALOGE("got output timestamp %lld", (long long)(img.pts));
+                //mTimeStampsValid[mCurrentTs] = false;
 
                 outInfo->mOwnedByUs = false;
                 outQueue.erase(outQueue.begin());

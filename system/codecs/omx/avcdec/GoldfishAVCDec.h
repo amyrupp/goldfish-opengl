@@ -21,6 +21,7 @@
 #include "GoldfishVideoDecoderOMXComponent.h"
 #include "MediaH264Decoder.h"
 #include <sys/time.h>
+#include <list>
 
 namespace android {
 
@@ -70,6 +71,8 @@ private:
     // Timestamp array - Since codec does not take 64 bit timestamps,
     // they are maintained in the plugin
     OMX_S64 mTimeStamps[MAX_TIME_STAMPS];
+
+    std::list<OMX_S64> myStamps;
 
 #ifdef FILE_DUMP_ENABLE
     char mInFile[200];
