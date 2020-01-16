@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb89b51c_4908ae8a",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-16T23:36:35Z",
+      "side": 1,
+      "message": "yeah, sounds good as a future refactoring",
+      "parentUuid": "c3c1625f_49d4dab1",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f5da0d7_38a58b4b",
         "filename": "system/OpenglSystemCommon/HostConnection.cpp",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c8bda59e_7984fd86",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-16T23:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5da0d7_38a58b4b",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "926bb49a_1ea4ce50",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 13
@@ -68,6 +116,30 @@
       "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce651ade_3991a54c",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-01-16T23:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "926bb49a_1ea4ce50",
+      "range": {
+        "startLine": 923,
+        "startChar": 0,
+        "endLine": 925,
+        "endChar": 95
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
