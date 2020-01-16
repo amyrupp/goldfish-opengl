@@ -21,6 +21,7 @@
 #include "GoldfishVideoDecoderOMXComponent.h"
 #include "MediaH264Decoder.h"
 #include <sys/time.h>
+#include <list>
 
 namespace android {
 
@@ -71,6 +72,8 @@ private:
     // they are maintained in the plugin
     OMX_S64 mTimeStamps[MAX_TIME_STAMPS];
 
+    std::list<OMX_S64> myStamps;
+
 #ifdef FILE_DUMP_ENABLE
     char mInFile[200];
 #endif /* FILE_DUMP_ENABLE */
@@ -101,7 +104,7 @@ private:
             OMX_BUFFERHEADERTYPE *outHeader,
             size_t timeStampIx);
 
-    bool getVUIParams();
+    bool getVUIParams(h264_image_t& img);
 
     std::unique_ptr<MediaH264Decoder> mContext;
     uint64_t mCurrentTs = 0;
