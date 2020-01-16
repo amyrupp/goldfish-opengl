@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3c1625f_49d4dab1",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2020-01-16T22:41:17Z",
+      "side": 1,
+      "message": "should we consider splitting VIRTIO_GPU and other implementations into different files? (maybe in a future refactoring CL?)",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5da0d7_38a58b4b",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2020-01-16T22:41:17Z",
+      "side": 1,
+      "message": "nit: change tabs to spaces?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926bb49a_1ea4ce50",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2020-01-16T22:41:17Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 923,
+        "startChar": 0,
+        "endLine": 925,
+        "endChar": 95
+      },
+      "revId": "699eec0003db31e91c25dbb0982aa1ca2c33796d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
