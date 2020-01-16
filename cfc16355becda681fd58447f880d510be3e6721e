@@ -22,6 +22,30 @@
       "revId": "cfc16355becda681fd58447f880d510be3e6721e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20cb0927_5df4a93e",
+        "filename": "system/codecs/omx/avcdec/GoldfishAVCDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-01-16T22:45:19Z",
+      "side": 0,
+      "message": "the softavc impl. does not pass around 64bit values so it stored the stamp in the array\nand only passes around the index (4bytes at most).\n\nthe pts serves as the connection between the input frame and output frame.\nit might be used by client to synchronize with audio.\nthe input order is often different from output frame order, if pts is wrong, frame could be\nplayed in wrong order.",
+      "parentUuid": "8674466f_ce4fa0cb",
+      "range": {
+        "startLine": 416,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 64
+      },
+      "revId": "cfc16355becda681fd58447f880d510be3e6721e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
