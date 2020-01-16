@@ -26,6 +26,7 @@ struct h264_image_t {
     const uint8_t* data;
     uint32_t width;
     uint32_t height;
+    uint64_t pts; // presentation time stamp
     // on success, |ret| will indicate the size of |data|.
     // If failed, |ret| will contain some negative error code.
     int ret;
@@ -48,6 +49,7 @@ public:
         InitContextFailed = -2,
         DecoderRestarted = -3,
         NALUIgnored = -4,
+        InputChanged = -5,
     };
 
     void initH264Context(unsigned int width,
@@ -56,7 +58,7 @@ public:
                          unsigned int outHeight,
                          PixelFormat pixFmt);
     void destroyH264Context();
-    h264_result_t decodeFrame(uint8_t* img, size_t szBytes);
+    h264_result_t decodeFrame(uint8_t* img, size_t szBytes, uint64_t pts);
     void flush();
     h264_image_t getImage();
 };
