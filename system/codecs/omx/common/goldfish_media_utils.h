@@ -31,7 +31,8 @@ enum class MediaOperation : __u8 {
     DecodeImage = 2,
     GetImage = 3,
     Flush = 4,
-    Max = 5,
+    Reset = 5,
+    Max = 6,
 };
 
 // This class will abstract away the knowledge required to send media codec data
@@ -54,25 +55,29 @@ public:
     // 64-bits. |val| is the value of the parameter, and |num| is the parameter
     // number, starting from 0. If |val| is an address, wrap it around
     // offsetOf(), e.g., writeParam(offsetOf((uint64_t)ptr), 2);
-    virtual void writeParam(__u64 val, unsigned int num) = 0;
+    virtual void writeParam(__u64 val, unsigned int num, unsigned int offSetToStartAddrMB = 0) = 0;
     // Send the operation to perform to the host. At the time of this call, any
     // parameters that the host needs should have already been passed using
     // writeParam().
-    virtual bool sendOperation(MediaCodecType codec, MediaOperation op) = 0;
+    virtual bool sendOperation(MediaCodecType codec, MediaOperation op, unsigned int offSetToStartAddrMB = 0) = 0;
     // Get the address for input. This is usually given the the codec context to
     // write data into for the host to process.
-    virtual uint8_t* getInputAddr() const = 0;
+    virtual uint8_t* getInputAddr(unsigned int offSet = 0) const = 0;
+    virtual uint8_t* getBaseAddr() const = 0;
     // Get the address for output. This is usually given to the codec context to
     // read data written there by the host.
     virtual uint8_t* getOutputAddr() const = 0;
     // Get the address for return data from the host. The guest codec
     // implementation will have knowledge of how the return data is laid out.
-    virtual uint8_t* getReturnAddr() const = 0;
+    virtual uint8_t* getReturnAddr(unsigned int offSet = 0) const = 0;
     // Get the offset of an address relative to the starting address of the
     // allocated memory region. Use this for passing pointers from the guest to
     // the host, as the guest address will be translated, thus the offset is the
     // only value of significance.
     virtual __u64 offsetOf(uint64_t addr) const = 0;
+
+    virtual void returnMemorySlot(int lot) = 0;
+    virtual int getMemorySlot() = 0;
 
     static GoldfishMediaTransport* getInstance();
 };
