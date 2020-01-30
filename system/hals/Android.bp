@@ -1,0 +1,62 @@
+cc_library_shared {
+    name: "goldfish-android.hardware.graphics.allocator@3.0-impl",
+    defaults: ["hidl_defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["allocator3.cpp"],
+    shared_libs: [
+        "android.hardware.graphics.allocator@3.0",
+        "android.hardware.graphics.mapper@3.0",
+        "libOpenglSystemCommon",
+        "libbase",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [
+        "gralloc_cb_header",
+        "goldfish_opengl_system_headers",
+    ],
+    cflags: ["-DLOG_TAG=\"AllocatorHal\""],
+}
+
+cc_binary {
+    name: "goldfish-android.hardware.graphics.allocator@3.0-service",
+    defaults: ["hidl_defaults"],
+    proprietary: true,
+    relative_install_path: "hw",
+    srcs: ["allocator3-service.cpp"],
+    init_rc: ["goldfish-android.hardware.graphics.allocator@3.0-service.rc"],
+    vintf_fragments: ["goldfish-android.hardware.graphics@3.0.xml"],
+    shared_libs: [
+        "android.hardware.graphics.allocator@3.0",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    cflags: ["-DLOG_TAG=\"AllocatorHalService\""],
+}
+
+cc_library_shared {
+    name: "goldfish-android.hardware.graphics.mapper@3.0-impl",
+    defaults: ["hidl_defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["mapper3.cpp"],
+    shared_libs: [
+        "android.hardware.graphics.mapper@3.0",
+        "libbase",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [
+        "gralloc_cb_header",
+    ],
+    cflags: ["-DLOG_TAG=\"MapperHal\""],
+}
+
