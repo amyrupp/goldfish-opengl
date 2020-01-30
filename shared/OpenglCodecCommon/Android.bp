@@ -3,3 +3,9 @@ cc_library_headers {
     vendor_available: true,
     export_include_dirs: ["."],
 }
+
+cc_library_headers {
+    name: "gralloc_cb_header",
+    vendor_available: true,
+    export_include_dirs: ["."],
+}
