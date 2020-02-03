@@ -17,6 +17,7 @@
 #include <vulkan/vulkan.h>
 
 #ifdef __cplusplus
+#include <algorithm>
 extern "C" {
 #endif
 
@@ -544,11 +545,9 @@ typedef struct VkSemaphoreGetZirconHandleInfoFUCHSIA {
 #ifdef __cplusplus
 
 template<class T, typename F>
-bool arrayany(T* arr, uint32_t begin, uint32_t end, F func) {
-    for (uint32_t i = begin; i < end; ++i) {
-        if (func(arr[i])) return true;
-    }
-    return false;
+bool arrayany(const T* arr, uint32_t begin, uint32_t end, const F& func) {
+    const T* e = arr + end;
+    return std::find_if(arr + begin, e, func) != e;
 }
 
 #endif
