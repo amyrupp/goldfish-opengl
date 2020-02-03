@@ -22,6 +22,30 @@
       "revId": "74e67c057b8c047f0a5da9ce3bd0ecaf01b50cda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6087424d_21f3a8c6",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-03T22:50:34Z",
+      "side": 1,
+      "message": "I renamed lockImpl2 to lockHostImpl.",
+      "parentUuid": "820903ca_ebc9dc9b",
+      "range": {
+        "startLine": 271,
+        "startChar": 28,
+        "endLine": 271,
+        "endChar": 38
+      },
+      "revId": "74e67c057b8c047f0a5da9ce3bd0ecaf01b50cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
