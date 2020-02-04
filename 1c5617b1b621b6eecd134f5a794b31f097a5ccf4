@@ -22,6 +22,30 @@
       "revId": "1c5617b1b621b6eecd134f5a794b31f097a5ccf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc924a24_c1c0667c",
+        "filename": "system/hals/android.hardware.graphics.allocator@3.0-service.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-02-04T16:55:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c948eefa_9c9633bb",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 73
+      },
+      "revId": "1c5617b1b621b6eecd134f5a794b31f097a5ccf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
