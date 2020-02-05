@@ -37,6 +37,7 @@ struct HostVisibleMemoryVirtualizationInfo {
     bool memoryPropertiesSupported;
     bool directMemSupported;
     bool virtualizationSupported;
+    bool virtioGpuNextSupported;
 
     VkPhysicalDevice physicalDevice;
 
@@ -55,10 +56,12 @@ struct HostVisibleMemoryVirtualizationInfo {
 bool canFitVirtualHostVisibleMemoryInfo(
     const VkPhysicalDeviceMemoryProperties* memoryProperties);
 
+struct EmulatorFeatureInfo;
+
 void initHostVisibleMemoryVirtualizationInfo(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceMemoryProperties* memoryProperties,
-    bool directMemSupported,
+    const EmulatorFeatureInfo* featureInfo,
     HostVisibleMemoryVirtualizationInfo* info_out);
 
 bool isHostVisibleMemoryTypeIndexForGuest(
