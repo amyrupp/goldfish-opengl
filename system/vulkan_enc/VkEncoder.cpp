@@ -22595,6 +22595,106 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
     return vkMapMemoryIntoAddressSpaceGOOGLE_VkResult_return;
 }
 
+VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(
+    VkDevice device,
+    VkDeviceMemory memory,
+    uint64_t* pAddress,
+    uint64_t* pSize)
+{
+    AutoLock encoderLock(mImpl->lock);
+    AEMU_SCOPED_TRACE("vkGetMemoryHostAddressInfoGOOGLE encode");
+    mImpl->log("start vkGetMemoryHostAddressInfoGOOGLE");
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    stream->setHandleMapping(resources->unwrapMapping());
+    VkDevice local_device;
+    VkDeviceMemory local_memory;
+    local_device = device;
+    local_memory = memory;
+    mImpl->resources()->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
+    countingStream->rewind();
+    {
+        uint64_t cgen_var_1484;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1484, 1);
+        countingStream->write((uint64_t*)&cgen_var_1484, 1 * 8);
+        uint64_t cgen_var_1485;
+        countingStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1485, 1);
+        countingStream->write((uint64_t*)&cgen_var_1485, 1 * 8);
+        // WARNING PTR CHECK
+        uint64_t cgen_var_1486 = (uint64_t)(uintptr_t)pAddress;
+        countingStream->putBe64(cgen_var_1486);
+        if (pAddress)
+        {
+            countingStream->write((uint64_t*)pAddress, sizeof(uint64_t));
+        }
+        // WARNING PTR CHECK
+        uint64_t cgen_var_1487 = (uint64_t)(uintptr_t)pSize;
+        countingStream->putBe64(cgen_var_1487);
+        if (pSize)
+        {
+            countingStream->write((uint64_t*)pSize, sizeof(uint64_t));
+        }
+    }
+    uint32_t packetSize_vkGetMemoryHostAddressInfoGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkGetMemoryHostAddressInfoGOOGLE = OP_vkGetMemoryHostAddressInfoGOOGLE;
+    stream->write(&opcode_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
+    stream->write(&packetSize_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
+    uint64_t cgen_var_1488;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1488, 1);
+    stream->write((uint64_t*)&cgen_var_1488, 1 * 8);
+    uint64_t cgen_var_1489;
+    stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1489, 1);
+    stream->write((uint64_t*)&cgen_var_1489, 1 * 8);
+    // WARNING PTR CHECK
+    uint64_t cgen_var_1490 = (uint64_t)(uintptr_t)pAddress;
+    stream->putBe64(cgen_var_1490);
+    if (pAddress)
+    {
+        stream->write((uint64_t*)pAddress, sizeof(uint64_t));
+    }
+    // WARNING PTR CHECK
+    uint64_t cgen_var_1491 = (uint64_t)(uintptr_t)pSize;
+    stream->putBe64(cgen_var_1491);
+    if (pSize)
+    {
+        stream->write((uint64_t*)pSize, sizeof(uint64_t));
+    }
+    AEMU_SCOPED_TRACE("vkGetMemoryHostAddressInfoGOOGLE readParams");
+    // WARNING PTR CHECK
+    uint64_t* check_pAddress;
+    check_pAddress = (uint64_t*)(uintptr_t)stream->getBe64();
+    if (pAddress)
+    {
+        if (!(check_pAddress))
+        {
+            fprintf(stderr, "fatal: pAddress inconsistent between guest and host\n");
+        }
+        stream->read((uint64_t*)pAddress, sizeof(uint64_t));
+    }
+    // WARNING PTR CHECK
+    uint64_t* check_pSize;
+    check_pSize = (uint64_t*)(uintptr_t)stream->getBe64();
+    if (pSize)
+    {
+        if (!(check_pSize))
+        {
+            fprintf(stderr, "fatal: pSize inconsistent between guest and host\n");
+        }
+        stream->read((uint64_t*)pSize, sizeof(uint64_t));
+    }
+    AEMU_SCOPED_TRACE("vkGetMemoryHostAddressInfoGOOGLE returnUnmarshal");
+    VkResult vkGetMemoryHostAddressInfoGOOGLE_VkResult_return = (VkResult)0;
+    stream->read(&vkGetMemoryHostAddressInfoGOOGLE_VkResult_return, sizeof(VkResult));
+    countingStream->clearPool();
+    stream->clearPool();
+    pool->freeAll();
+    mImpl->log("finish vkGetMemoryHostAddressInfoGOOGLE");;
+    return vkGetMemoryHostAddressInfoGOOGLE_VkResult_return;
+}
+
 #endif
 #ifdef VK_GOOGLE_color_buffer
 VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
@@ -22618,12 +22718,12 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
     local_colorBuffer = colorBuffer;
     countingStream->rewind();
     {
-        uint64_t cgen_var_1484;
-        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1484, 1);
-        countingStream->write((uint64_t*)&cgen_var_1484, 1 * 8);
-        uint64_t cgen_var_1485;
-        countingStream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1485, 1);
-        countingStream->write((uint64_t*)&cgen_var_1485, 1 * 8);
+        uint64_t cgen_var_1494;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1494, 1);
+        countingStream->write((uint64_t*)&cgen_var_1494, 1 * 8);
+        uint64_t cgen_var_1495;
+        countingStream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1495, 1);
+        countingStream->write((uint64_t*)&cgen_var_1495, 1 * 8);
         countingStream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
     }
     uint32_t packetSize_vkRegisterImageColorBufferGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -22631,12 +22731,12 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
     uint32_t opcode_vkRegisterImageColorBufferGOOGLE = OP_vkRegisterImageColorBufferGOOGLE;
     stream->write(&opcode_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1486;
-    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1486, 1);
-    stream->write((uint64_t*)&cgen_var_1486, 1 * 8);
-    uint64_t cgen_var_1487;
-    stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1487, 1);
-    stream->write((uint64_t*)&cgen_var_1487, 1 * 8);
+    uint64_t cgen_var_1496;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1496, 1);
+    stream->write((uint64_t*)&cgen_var_1496, 1 * 8);
+    uint64_t cgen_var_1497;
+    stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1497, 1);
+    stream->write((uint64_t*)&cgen_var_1497, 1 * 8);
     stream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkRegisterImageColorBufferGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkRegisterImageColorBufferGOOGLE returnUnmarshal");
@@ -22670,12 +22770,12 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(
     local_colorBuffer = colorBuffer;
     countingStream->rewind();
     {
-        uint64_t cgen_var_1488;
-        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1488, 1);
-        countingStream->write((uint64_t*)&cgen_var_1488, 1 * 8);
-        uint64_t cgen_var_1489;
-        countingStream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1489, 1);
-        countingStream->write((uint64_t*)&cgen_var_1489, 1 * 8);
+        uint64_t cgen_var_1498;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1498, 1);
+        countingStream->write((uint64_t*)&cgen_var_1498, 1 * 8);
+        uint64_t cgen_var_1499;
+        countingStream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1499, 1);
+        countingStream->write((uint64_t*)&cgen_var_1499, 1 * 8);
         countingStream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
     }
     uint32_t packetSize_vkRegisterBufferColorBufferGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -22683,12 +22783,12 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(
     uint32_t opcode_vkRegisterBufferColorBufferGOOGLE = OP_vkRegisterBufferColorBufferGOOGLE;
     stream->write(&opcode_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1490;
-    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1490, 1);
-    stream->write((uint64_t*)&cgen_var_1490, 1 * 8);
-    uint64_t cgen_var_1491;
-    stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1491, 1);
-    stream->write((uint64_t*)&cgen_var_1491, 1 * 8);
+    uint64_t cgen_var_1500;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1500, 1);
+    stream->write((uint64_t*)&cgen_var_1500, 1 * 8);
+    uint64_t cgen_var_1501;
+    stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1501, 1);
+    stream->write((uint64_t*)&cgen_var_1501, 1 * 8);
     stream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkRegisterBufferColorBufferGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkRegisterBufferColorBufferGOOGLE returnUnmarshal");
@@ -22797,42 +22897,42 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     }
     countingStream->rewind();
     {
-        uint64_t cgen_var_1492;
-        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1492, 1);
-        countingStream->write((uint64_t*)&cgen_var_1492, 1 * 8);
-        uint64_t cgen_var_1493;
-        countingStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_1493, 1);
-        countingStream->write((uint64_t*)&cgen_var_1493, 1 * 8);
-        uint64_t cgen_var_1494;
-        countingStream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_1494, 1);
-        countingStream->write((uint64_t*)&cgen_var_1494, 1 * 8);
+        uint64_t cgen_var_1502;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1502, 1);
+        countingStream->write((uint64_t*)&cgen_var_1502, 1 * 8);
+        uint64_t cgen_var_1503;
+        countingStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_1503, 1);
+        countingStream->write((uint64_t*)&cgen_var_1503, 1 * 8);
+        uint64_t cgen_var_1504;
+        countingStream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_1504, 1);
+        countingStream->write((uint64_t*)&cgen_var_1504, 1 * 8);
         countingStream->write((uint32_t*)&local_imageInfoCount, sizeof(uint32_t));
         countingStream->write((uint32_t*)&local_bufferInfoCount, sizeof(uint32_t));
         countingStream->write((uint32_t*)&local_bufferViewCount, sizeof(uint32_t));
         // WARNING PTR CHECK
-        uint64_t cgen_var_1495 = (uint64_t)(uintptr_t)local_pImageInfoEntryIndices;
-        countingStream->putBe64(cgen_var_1495);
+        uint64_t cgen_var_1505 = (uint64_t)(uintptr_t)local_pImageInfoEntryIndices;
+        countingStream->putBe64(cgen_var_1505);
         if (local_pImageInfoEntryIndices)
         {
             countingStream->write((uint32_t*)local_pImageInfoEntryIndices, ((imageInfoCount)) * sizeof(uint32_t));
         }
         // WARNING PTR CHECK
-        uint64_t cgen_var_1496 = (uint64_t)(uintptr_t)local_pBufferInfoEntryIndices;
-        countingStream->putBe64(cgen_var_1496);
+        uint64_t cgen_var_1506 = (uint64_t)(uintptr_t)local_pBufferInfoEntryIndices;
+        countingStream->putBe64(cgen_var_1506);
         if (local_pBufferInfoEntryIndices)
         {
             countingStream->write((uint32_t*)local_pBufferInfoEntryIndices, ((bufferInfoCount)) * sizeof(uint32_t));
         }
         // WARNING PTR CHECK
-        uint64_t cgen_var_1497 = (uint64_t)(uintptr_t)local_pBufferViewEntryIndices;
-        countingStream->putBe64(cgen_var_1497);
+        uint64_t cgen_var_1507 = (uint64_t)(uintptr_t)local_pBufferViewEntryIndices;
+        countingStream->putBe64(cgen_var_1507);
         if (local_pBufferViewEntryIndices)
         {
             countingStream->write((uint32_t*)local_pBufferViewEntryIndices, ((bufferViewCount)) * sizeof(uint32_t));
         }
         // WARNING PTR CHECK
-        uint64_t cgen_var_1498 = (uint64_t)(uintptr_t)local_pImageInfos;
-        countingStream->putBe64(cgen_var_1498);
+        uint64_t cgen_var_1508 = (uint64_t)(uintptr_t)local_pImageInfos;
+        countingStream->putBe64(cgen_var_1508);
         if (local_pImageInfos)
         {
             for (uint32_t i = 0; i < (uint32_t)((imageInfoCount)); ++i)
@@ -22841,8 +22941,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             }
         }
         // WARNING PTR CHECK
-        uint64_t cgen_var_1499 = (uint64_t)(uintptr_t)local_pBufferInfos;
-        countingStream->putBe64(cgen_var_1499);
+        uint64_t cgen_var_1509 = (uint64_t)(uintptr_t)local_pBufferInfos;
+        countingStream->putBe64(cgen_var_1509);
         if (local_pBufferInfos)
         {
             for (uint32_t i = 0; i < (uint32_t)((bufferInfoCount)); ++i)
@@ -22851,16 +22951,16 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             }
         }
         // WARNING PTR CHECK
-        uint64_t cgen_var_1500 = (uint64_t)(uintptr_t)local_pBufferViews;
-        countingStream->putBe64(cgen_var_1500);
+        uint64_t cgen_var_1510 = (uint64_t)(uintptr_t)local_pBufferViews;
+        countingStream->putBe64(cgen_var_1510);
         if (local_pBufferViews)
         {
             if (((bufferViewCount)))
             {
-                uint64_t* cgen_var_1501;
-                countingStream->alloc((void**)&cgen_var_1501, ((bufferViewCount)) * 8);
-                countingStream->handleMapping()->mapHandles_VkBufferView_u64(local_pBufferViews, cgen_var_1501, ((bufferViewCount)));
-                countingStream->write((uint64_t*)cgen_var_1501, ((bufferViewCount)) * 8);
+                uint64_t* cgen_var_1511;
+                countingStream->alloc((void**)&cgen_var_1511, ((bufferViewCount)) * 8);
+                countingStream->handleMapping()->mapHandles_VkBufferView_u64(local_pBufferViews, cgen_var_1511, ((bufferViewCount)));
+                countingStream->write((uint64_t*)cgen_var_1511, ((bufferViewCount)) * 8);
             }
         }
     }
@@ -22869,42 +22969,42 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = OP_vkUpdateDescriptorSetWithTemplateSizedGOOGLE;
     stream->write(&opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1502;
-    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1502, 1);
-    stream->write((uint64_t*)&cgen_var_1502, 1 * 8);
-    uint64_t cgen_var_1503;
-    stream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_1503, 1);
-    stream->write((uint64_t*)&cgen_var_1503, 1 * 8);
-    uint64_t cgen_var_1504;
-    stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_1504, 1);
-    stream->write((uint64_t*)&cgen_var_1504, 1 * 8);
+    uint64_t cgen_var_1512;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1512, 1);
+    stream->write((uint64_t*)&cgen_var_1512, 1 * 8);
+    uint64_t cgen_var_1513;
+    stream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_1513, 1);
+    stream->write((uint64_t*)&cgen_var_1513, 1 * 8);
+    uint64_t cgen_var_1514;
+    stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_1514, 1);
+    stream->write((uint64_t*)&cgen_var_1514, 1 * 8);
     stream->write((uint32_t*)&local_imageInfoCount, sizeof(uint32_t));
     stream->write((uint32_t*)&local_bufferInfoCount, sizeof(uint32_t));
     stream->write((uint32_t*)&local_bufferViewCount, sizeof(uint32_t));
     // WARNING PTR CHECK
-    uint64_t cgen_var_1505 = (uint64_t)(uintptr_t)local_pImageInfoEntryIndices;
-    stream->putBe64(cgen_var_1505);
+    uint64_t cgen_var_1515 = (uint64_t)(uintptr_t)local_pImageInfoEntryIndices;
+    stream->putBe64(cgen_var_1515);
     if (local_pImageInfoEntryIndices)
     {
         stream->write((uint32_t*)local_pImageInfoEntryIndices, ((imageInfoCount)) * sizeof(uint32_t));
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_1506 = (uint64_t)(uintptr_t)local_pBufferInfoEntryIndices;
-    stream->putBe64(cgen_var_1506);
+    uint64_t cgen_var_1516 = (uint64_t)(uintptr_t)local_pBufferInfoEntryIndices;
+    stream->putBe64(cgen_var_1516);
     if (local_pBufferInfoEntryIndices)
     {
         stream->write((uint32_t*)local_pBufferInfoEntryIndices, ((bufferInfoCount)) * sizeof(uint32_t));
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_1507 = (uint64_t)(uintptr_t)local_pBufferViewEntryIndices;
-    stream->putBe64(cgen_var_1507);
+    uint64_t cgen_var_1517 = (uint64_t)(uintptr_t)local_pBufferViewEntryIndices;
+    stream->putBe64(cgen_var_1517);
     if (local_pBufferViewEntryIndices)
     {
         stream->write((uint32_t*)local_pBufferViewEntryIndices, ((bufferViewCount)) * sizeof(uint32_t));
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_1508 = (uint64_t)(uintptr_t)local_pImageInfos;
-    stream->putBe64(cgen_var_1508);
+    uint64_t cgen_var_1518 = (uint64_t)(uintptr_t)local_pImageInfos;
+    stream->putBe64(cgen_var_1518);
     if (local_pImageInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((imageInfoCount)); ++i)
@@ -22913,8 +23013,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_1509 = (uint64_t)(uintptr_t)local_pBufferInfos;
-    stream->putBe64(cgen_var_1509);
+    uint64_t cgen_var_1519 = (uint64_t)(uintptr_t)local_pBufferInfos;
+    stream->putBe64(cgen_var_1519);
     if (local_pBufferInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bufferInfoCount)); ++i)
@@ -22923,16 +23023,16 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_1510 = (uint64_t)(uintptr_t)local_pBufferViews;
-    stream->putBe64(cgen_var_1510);
+    uint64_t cgen_var_1520 = (uint64_t)(uintptr_t)local_pBufferViews;
+    stream->putBe64(cgen_var_1520);
     if (local_pBufferViews)
     {
         if (((bufferViewCount)))
         {
-            uint64_t* cgen_var_1511;
-            stream->alloc((void**)&cgen_var_1511, ((bufferViewCount)) * 8);
-            stream->handleMapping()->mapHandles_VkBufferView_u64(local_pBufferViews, cgen_var_1511, ((bufferViewCount)));
-            stream->write((uint64_t*)cgen_var_1511, ((bufferViewCount)) * 8);
+            uint64_t* cgen_var_1521;
+            stream->alloc((void**)&cgen_var_1521, ((bufferViewCount)) * 8);
+            stream->handleMapping()->mapHandles_VkBufferView_u64(local_pBufferViews, cgen_var_1521, ((bufferViewCount)));
+            stream->write((uint64_t*)cgen_var_1521, ((bufferViewCount)) * 8);
         }
     }
     AEMU_SCOPED_TRACE("vkUpdateDescriptorSetWithTemplateSizedGOOGLE readParams");
@@ -22969,9 +23069,9 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     }
     countingStream->rewind();
     {
-        uint64_t cgen_var_1512;
-        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1512, 1);
-        countingStream->write((uint64_t*)&cgen_var_1512, 1 * 8);
+        uint64_t cgen_var_1522;
+        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1522, 1);
+        countingStream->write((uint64_t*)&cgen_var_1522, 1 * 8);
         marshal_VkCommandBufferBeginInfo(countingStream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
     uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -22979,9 +23079,9 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     uint32_t opcode_vkBeginCommandBufferAsyncGOOGLE = OP_vkBeginCommandBufferAsyncGOOGLE;
     stream->write(&opcode_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1513;
-    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1513, 1);
-    stream->write((uint64_t*)&cgen_var_1513, 1 * 8);
+    uint64_t cgen_var_1523;
+    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1523, 1);
+    stream->write((uint64_t*)&cgen_var_1523, 1 * 8);
     marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkBeginCommandBufferAsyncGOOGLE returnUnmarshal");
@@ -23003,18 +23103,18 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
     local_commandBuffer = commandBuffer;
     countingStream->rewind();
     {
-        uint64_t cgen_var_1514;
-        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1514, 1);
-        countingStream->write((uint64_t*)&cgen_var_1514, 1 * 8);
+        uint64_t cgen_var_1524;
+        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1524, 1);
+        countingStream->write((uint64_t*)&cgen_var_1524, 1 * 8);
     }
     uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
     countingStream->rewind();
     uint32_t opcode_vkEndCommandBufferAsyncGOOGLE = OP_vkEndCommandBufferAsyncGOOGLE;
     stream->write(&opcode_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1515;
-    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1515, 1);
-    stream->write((uint64_t*)&cgen_var_1515, 1 * 8);
+    uint64_t cgen_var_1525;
+    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1525, 1);
+    stream->write((uint64_t*)&cgen_var_1525, 1 * 8);
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkEndCommandBufferAsyncGOOGLE returnUnmarshal");
     mImpl->log("finish vkEndCommandBufferAsyncGOOGLE");;
@@ -23038,9 +23138,9 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     local_flags = flags;
     countingStream->rewind();
     {
-        uint64_t cgen_var_1516;
-        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1516, 1);
-        countingStream->write((uint64_t*)&cgen_var_1516, 1 * 8);
+        uint64_t cgen_var_1526;
+        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1526, 1);
+        countingStream->write((uint64_t*)&cgen_var_1526, 1 * 8);
         countingStream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
     }
     uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -23048,9 +23148,9 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     uint32_t opcode_vkResetCommandBufferAsyncGOOGLE = OP_vkResetCommandBufferAsyncGOOGLE;
     stream->write(&opcode_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1517;
-    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1517, 1);
-    stream->write((uint64_t*)&cgen_var_1517, 1 * 8);
+    uint64_t cgen_var_1527;
+    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1527, 1);
+    stream->write((uint64_t*)&cgen_var_1527, 1 * 8);
     stream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE readParams");
     AEMU_SCOPED_TRACE("vkResetCommandBufferAsyncGOOGLE returnUnmarshal");
@@ -23078,9 +23178,9 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
     local_sequenceNumber = sequenceNumber;
     countingStream->rewind();
     {
-        uint64_t cgen_var_1518;
-        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1518, 1);
-        countingStream->write((uint64_t*)&cgen_var_1518, 1 * 8);
+        uint64_t cgen_var_1528;
+        countingStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1528, 1);
+        countingStream->write((uint64_t*)&cgen_var_1528, 1 * 8);
         countingStream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
         countingStream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     }
@@ -23089,9 +23189,9 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
     uint32_t opcode_vkCommandBufferHostSyncGOOGLE = OP_vkCommandBufferHostSyncGOOGLE;
     stream->write(&opcode_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1519;
-    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1519, 1);
-    stream->write((uint64_t*)&cgen_var_1519, 1 * 8);
+    uint64_t cgen_var_1529;
+    stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1529, 1);
+    stream->write((uint64_t*)&cgen_var_1529, 1 * 8);
     stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
     stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
     AEMU_SCOPED_TRACE("vkCommandBufferHostSyncGOOGLE readParams");
@@ -23144,20 +23244,20 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     }
     countingStream->rewind();
     {
-        uint64_t cgen_var_1520;
-        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1520, 1);
-        countingStream->write((uint64_t*)&cgen_var_1520, 1 * 8);
+        uint64_t cgen_var_1530;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1530, 1);
+        countingStream->write((uint64_t*)&cgen_var_1530, 1 * 8);
         marshal_VkImageCreateInfo(countingStream, (VkImageCreateInfo*)(local_pCreateInfo));
         // WARNING PTR CHECK
-        uint64_t cgen_var_1521 = (uint64_t)(uintptr_t)local_pAllocator;
-        countingStream->putBe64(cgen_var_1521);
+        uint64_t cgen_var_1531 = (uint64_t)(uintptr_t)local_pAllocator;
+        countingStream->putBe64(cgen_var_1531);
         if (local_pAllocator)
         {
             marshal_VkAllocationCallbacks(countingStream, (VkAllocationCallbacks*)(local_pAllocator));
         }
-        uint64_t cgen_var_1522;
-        countingStream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_1522, 1);
-        countingStream->write((uint64_t*)&cgen_var_1522, 8);
+        uint64_t cgen_var_1532;
+        countingStream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_1532, 1);
+        countingStream->write((uint64_t*)&cgen_var_1532, 8);
         marshal_VkMemoryRequirements(countingStream, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     uint32_t packetSize_vkCreateImageWithRequirementsGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -23165,28 +23265,28 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     uint32_t opcode_vkCreateImageWithRequirementsGOOGLE = OP_vkCreateImageWithRequirementsGOOGLE;
     stream->write(&opcode_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1523;
-    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1523, 1);
-    stream->write((uint64_t*)&cgen_var_1523, 1 * 8);
+    uint64_t cgen_var_1533;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1533, 1);
+    stream->write((uint64_t*)&cgen_var_1533, 1 * 8);
     marshal_VkImageCreateInfo(stream, (VkImageCreateInfo*)(local_pCreateInfo));
     // WARNING PTR CHECK
-    uint64_t cgen_var_1524 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1524);
+    uint64_t cgen_var_1534 = (uint64_t)(uintptr_t)local_pAllocator;
+    stream->putBe64(cgen_var_1534);
     if (local_pAllocator)
     {
         marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
-    uint64_t cgen_var_1525;
-    stream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_1525, 1);
-    stream->write((uint64_t*)&cgen_var_1525, 8);
+    uint64_t cgen_var_1535;
+    stream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_1535, 1);
+    stream->write((uint64_t*)&cgen_var_1535, 8);
     stream->setHandleMapping(resources->unwrapMapping());
     marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     AEMU_SCOPED_TRACE("vkCreateImageWithRequirementsGOOGLE readParams");
     stream->setHandleMapping(resources->createMapping());
-    uint64_t cgen_var_1526;
-    stream->read((uint64_t*)&cgen_var_1526, 8);
-    stream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_1526, (VkImage*)pImage, 1);
+    uint64_t cgen_var_1536;
+    stream->read((uint64_t*)&cgen_var_1536, 8);
+    stream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_1536, (VkImage*)pImage, 1);
     stream->unsetHandleMapping();
     unmarshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
@@ -23245,20 +23345,20 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     }
     countingStream->rewind();
     {
-        uint64_t cgen_var_1527;
-        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1527, 1);
-        countingStream->write((uint64_t*)&cgen_var_1527, 1 * 8);
+        uint64_t cgen_var_1537;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1537, 1);
+        countingStream->write((uint64_t*)&cgen_var_1537, 1 * 8);
         marshal_VkBufferCreateInfo(countingStream, (VkBufferCreateInfo*)(local_pCreateInfo));
         // WARNING PTR CHECK
-        uint64_t cgen_var_1528 = (uint64_t)(uintptr_t)local_pAllocator;
-        countingStream->putBe64(cgen_var_1528);
+        uint64_t cgen_var_1538 = (uint64_t)(uintptr_t)local_pAllocator;
+        countingStream->putBe64(cgen_var_1538);
         if (local_pAllocator)
         {
             marshal_VkAllocationCallbacks(countingStream, (VkAllocationCallbacks*)(local_pAllocator));
         }
-        uint64_t cgen_var_1529;
-        countingStream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_1529, 1);
-        countingStream->write((uint64_t*)&cgen_var_1529, 8);
+        uint64_t cgen_var_1539;
+        countingStream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_1539, 1);
+        countingStream->write((uint64_t*)&cgen_var_1539, 8);
         marshal_VkMemoryRequirements(countingStream, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     uint32_t packetSize_vkCreateBufferWithRequirementsGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
@@ -23266,28 +23366,28 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     uint32_t opcode_vkCreateBufferWithRequirementsGOOGLE = OP_vkCreateBufferWithRequirementsGOOGLE;
     stream->write(&opcode_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
     stream->write(&packetSize_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
-    uint64_t cgen_var_1530;
-    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1530, 1);
-    stream->write((uint64_t*)&cgen_var_1530, 1 * 8);
+    uint64_t cgen_var_1540;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1540, 1);
+    stream->write((uint64_t*)&cgen_var_1540, 1 * 8);
     marshal_VkBufferCreateInfo(stream, (VkBufferCreateInfo*)(local_pCreateInfo));
     // WARNING PTR CHECK
-    uint64_t cgen_var_1531 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1531);
+    uint64_t cgen_var_1541 = (uint64_t)(uintptr_t)local_pAllocator;
+    stream->putBe64(cgen_var_1541);
     if (local_pAllocator)
     {
         marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
-    uint64_t cgen_var_1532;
-    stream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_1532, 1);
-    stream->write((uint64_t*)&cgen_var_1532, 8);
+    uint64_t cgen_var_1542;
+    stream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_1542, 1);
+    stream->write((uint64_t*)&cgen_var_1542, 8);
     stream->setHandleMapping(resources->unwrapMapping());
     marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     AEMU_SCOPED_TRACE("vkCreateBufferWithRequirementsGOOGLE readParams");
     stream->setHandleMapping(resources->createMapping());
-    uint64_t cgen_var_1533;
-    stream->read((uint64_t*)&cgen_var_1533, 8);
-    stream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_1533, (VkBuffer*)pBuffer, 1);
+    uint64_t cgen_var_1543;
+    stream->read((uint64_t*)&cgen_var_1543, 8);
+    stream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_1543, (VkBuffer*)pBuffer, 1);
     stream->unsetHandleMapping();
     unmarshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
