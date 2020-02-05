@@ -16,7 +16,13 @@
 
 #include <vulkan/vulkan.h>
 
+#ifndef HOST_BUILD
+#include "drm.h"
+#endif
+
 #define VIRTUAL_HOST_VISIBLE_HEAP_SIZE 512ULL * (1048576ULL)
+
+struct EmulatorFeatureInfo;
 
 namespace android {
 namespace base {
@@ -37,6 +43,7 @@ struct HostVisibleMemoryVirtualizationInfo {
     bool memoryPropertiesSupported;
     bool directMemSupported;
     bool virtualizationSupported;
+    bool virtioGpuNextSupported;
 
     VkPhysicalDevice physicalDevice;
 
@@ -58,7 +65,7 @@ bool canFitVirtualHostVisibleMemoryInfo(
 void initHostVisibleMemoryVirtualizationInfo(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceMemoryProperties* memoryProperties,
-    bool directMemSupported,
+    const EmulatorFeatureInfo* featureInfo,
     HostVisibleMemoryVirtualizationInfo* info_out);
 
 bool isHostVisibleMemoryTypeIndexForGuest(
