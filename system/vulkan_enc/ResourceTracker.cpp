@@ -33,6 +33,9 @@ void zx_event_create(int, zx_handle_t*) { }
 
 #include "AndroidHardwareBuffer.h"
 
+#include <drm/virtgpu_drm.h>
+#include <xf86drm.h>
+
 #endif // VK_USE_PLATFORM_ANDROID_KHR
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
@@ -238,6 +241,11 @@ public:
         std::set<std::string> enabledExtensions;
     };
 
+    struct VirtioGpuHostmemResourceInfo {
+        uint32_t resourceId = 0;
+        int primeFd = -1;
+    };
+
     struct VkDeviceMemory_Info {
         VkDeviceSize allocationSize = 0;
         VkDeviceSize mappedSize = 0;
@@ -247,6 +255,7 @@ public:
         bool directMapped = false;
         GoldfishAddressSpaceBlock*
             goldfishAddressSpaceBlock = nullptr;
+        VirtioGpuHostmemResourceInfo resInfo;
         SubAlloc subAlloc;
         AHardwareBuffer* ahw = nullptr;
         zx_handle_t vmoHandle = ZX_HANDLE_INVALID;
@@ -482,7 +491,7 @@ public:
         info.memProps = memProps;
         initHostVisibleMemoryVirtualizationInfo(
             physdev, &memProps,
-            mFeatureInfo->hasDirectMem,
+            mFeatureInfo,
             &mHostVisibleMemoryVirtInfo);
         info.apiVersion = props.apiVersion;
 
@@ -617,6 +626,12 @@ public:
         if (mFeatureInfo->hasVulkanIgnoredHandles) {
             mStreamFeatureBits |= VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT;
         }
+
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+        if (mFeatureInfo->hasVirtioGpuNext) {
+            mRendernodeFd = drmOpenRender(128 /* RENDERNODE_MINOR */);
+        }
+#endif
     }
 
     void setThreadingCallbacks(const ResourceTracker::ThreadingCallbacks& callbacks) {
@@ -1140,7 +1155,7 @@ public:
         initHostVisibleMemoryVirtualizationInfo(
             physdev,
             out,
-            mFeatureInfo->hasDirectMem,
+            mFeatureInfo,
             &mHostVisibleMemoryVirtInfo);
 
         if (mHostVisibleMemoryVirtInfo.virtualizationSupported) {
@@ -1156,7 +1171,7 @@ public:
         initHostVisibleMemoryVirtualizationInfo(
             physdev,
             &out->memoryProperties,
-            mFeatureInfo->hasDirectMem,
+            mFeatureInfo,
             &mHostVisibleMemoryVirtInfo);
 
         if (mHostVisibleMemoryVirtInfo.virtualizationSupported) {
@@ -1627,6 +1642,14 @@ public:
             uint64_t directMappedAddr = 0;
 
             mLock.unlock();
+
+            // in virtio-gpu:
+            // on the host, we know the hva already
+            // - call new api to get hva and size
+            // enc->vkGetMemoryHvaAndSize(device, hostMemAlloc.memory, &hva, &hvaSize);
+            // - res create v2
+            // - virtgpu map
+ 
             VkResult directMapResult =
                 enc->vkMapMemoryIntoAddressSpaceGOOGLE(
                     device, hostMemAlloc.memory, &directMappedAddr);
@@ -3987,6 +4010,7 @@ private:
     std::vector<VkExtensionProperties> mHostDeviceExtensions;
 
     int mSyncDeviceFd = -1;
+    int mRendernodeFd = -1;
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
     fuchsia::hardware::goldfish::ControlDeviceSyncPtr mControlDevice;
