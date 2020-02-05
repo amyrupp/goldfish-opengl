@@ -1753,6 +1753,12 @@ public:
     VkDevice device,
         VkDeviceMemory memory,
         uint64_t* pAddress);
+    VkResult vkGetMemoryHostAddressInfoGOOGLE(
+    VkDevice device,
+        VkDeviceMemory memory,
+        uint64_t* pAddress,
+        uint64_t* pSize,
+        uint64_t* pHostmemId);
 #endif
 #ifdef VK_GOOGLE_color_buffer
     VkResult vkRegisterImageColorBufferGOOGLE(
