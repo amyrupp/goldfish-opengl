@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4027529d_fe9ef1a8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-06T15:52:09Z",
+      "side": 1,
+      "message": "watch out for this one",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6a38ee_b1e1214c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-06T15:52:09Z",
+      "side": 1,
+      "message": "may miss a case here",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fa32a1_8dde7a3c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-06T15:52:09Z",
+      "side": 1,
+      "message": "this may work better being called from \n\ntransformImageMemoryRequirementsForGuestLocked and\ntransformImageMemoryRequirements2ForGuest\n\nas they cover all (or should) the cases where we might want to do the transformation of a image\u0027s VkMemoryRequirements",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
