@@ -268,6 +268,9 @@ public:
         VkDeviceSize currentBackingSize = 0;
         bool baseRequirementsKnown = false;
         VkMemoryRequirements baseRequirements;
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        bool isSysmemBackedMemory = false;
+#endif
     };
 
     struct VkBuffer_Info {
@@ -2334,6 +2337,7 @@ public:
 #ifdef VK_USE_PLATFORM_FUCHSIA
         const VkBufferCollectionImageCreateInfoFUCHSIA* extBufferCollectionPtr =
             vk_find_struct<VkBufferCollectionImageCreateInfoFUCHSIA>(pCreateInfo);
+        bool isSysmemBackedMemory = false;
         if (extBufferCollectionPtr) {
             auto collection = reinterpret_cast<fuchsia::sysmem::BufferCollectionSyncPtr*>(
                 extBufferCollectionPtr->collection);
@@ -2363,6 +2367,7 @@ public:
                     ALOGE("CreateColorBuffer failed: %d:%d", status, status2);
                 }
             }
+            isSysmemBackedMemory = true;
         }
 #endif
 
@@ -2402,6 +2407,11 @@ public:
             info.baseRequirements = memReqs;
         }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        if (isSysmemBackedMemory) {
+            info.isSysmemBackedMemory = true;
+        }
+#endif
         return res;
     }
 
@@ -2896,6 +2906,20 @@ public:
         enc->vkDestroyImage(device, image, pAllocator);
     }
 
+    void setMemoryRequirementsForSysmemBackedImage(
+        VkImage image, VkMemoryRequirements *pMemoryRequirements) {
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        auto it = info_VkImage.find(image);
+        if (it == info_VkImage.end()) return;
+        auto& info = it->second;
+        if (info.isSysmemBackedMemory) {
+            auto width = info.createInfo.extent.width;
+            auto height = info.createInfo.extent.height;
+            pMemoryRequirements->size = width * height * 4;
+        }
+#endif
+    }
+
     void on_vkGetImageMemoryRequirements(
         void *context, VkDevice device, VkImage image,
         VkMemoryRequirements *pMemoryRequirements) {
@@ -2923,6 +2947,9 @@ public:
 
         transformImageMemoryRequirementsForGuestLocked(
             image, pMemoryRequirements);
+
+        setMemoryRequirementsForSysmemBackedImage(image, pMemoryRequirements);
+
         info.baseRequirementsKnown = true;
         info.baseRequirements = *pMemoryRequirements;
     }
@@ -2935,6 +2962,12 @@ public:
             device, pInfo, pMemoryRequirements);
         transformImageMemoryRequirements2ForGuest(
             pInfo->image, pMemoryRequirements);
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        AutoLock lock(mLock);
+        setMemoryRequirementsForSysmemBackedImage(
+            pInfo->image, &(pMemoryRequirements->memoryRequirements));
+#endif
     }
 
     void on_vkGetImageMemoryRequirements2KHR(
@@ -2945,6 +2978,12 @@ public:
             device, pInfo, pMemoryRequirements);
         transformImageMemoryRequirements2ForGuest(
             pInfo->image, pMemoryRequirements);
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        AutoLock lock(mLock);
+        setMemoryRequirementsForSysmemBackedImage(
+            pInfo->image, &(pMemoryRequirements->memoryRequirements));
+#endif
     }
 
     VkResult on_vkBindImageMemory(
