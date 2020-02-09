@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b78d52e1_c577b5d7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-02-09T02:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4027529d_fe9ef1a8",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a6a38ee_b1e1214c",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9a3b0f73_1abf69b9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-02-09T02:47:27Z",
+      "side": 1,
+      "message": "If there was an image created with some pre-defined requirements but it also uses sysmem-backed memory (though in Fuchsia there was no such use cases yet), I am not very sure whether we should still keep this vkMemoryRequirements; \n\nIt sounds more correct to replace the pre-defined memory requirements with sysmem-memory size. WDYT?",
+      "parentUuid": "0a6a38ee_b1e1214c",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fa32a1_8dde7a3c",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608cdd73_4aacd891",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-02-09T02:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17fa32a1_8dde7a3c",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
