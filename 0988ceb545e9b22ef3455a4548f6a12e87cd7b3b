@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9f57b824_ca649855",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-10T15:58:55Z",
+      "side": 1,
+      "message": "ah, sorry, this api is not for images w/ predefined reqs, it\u0027s only to makethe protocol ahve fewer round trips; the guest would call vkCreateImage only, but the ICD also queries reqs in the same call to save some chatter. So we\u0027d want to transform it here too (which I see is happening through the folding of the sysmem size override into this call)",
+      "parentUuid": "9a3b0f73_1abf69b9",
+      "revId": "0988ceb545e9b22ef3455a4548f6a12e87cd7b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fa32a1_8dde7a3c",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
