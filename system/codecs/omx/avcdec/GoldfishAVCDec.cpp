@@ -265,13 +265,15 @@ void GoldfishAVCDec::copyImageData( OMX_BUFFERHEADERTYPE *outHeader, h264_image_
     }
 }
 
-int GoldfishAVCDec::getHostColorBufferId(void* header) {
+int GoldfishAVCDec::getHostColorBufferId(void* header, uint64_t* pDisplayWidth, uint64_t* pDisplayHeight) {
   if (mNWBuffers.find(header) == mNWBuffers.end()) {
       ALOGD("cannot find color buffer for header %p", header);
     return -1;
   }
   sp<ANativeWindowBuffer> nBuf = mNWBuffers[header];
   cb_handle_t *handle = (cb_handle_t*)nBuf->handle;
+  *pDisplayWidth = handle->width;
+  *pDisplayHeight = handle->height;
   ALOGD("found color buffer for header %p --> %d", header, handle->hostHandle);
   return handle->hostHandle;
 }
@@ -393,9 +395,11 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
             if (mRenderMode == RenderMode::RENDER_BY_GUEST_CPU) {
               img = mContext->getImage();
             } else {
-                int hostColorBufferId = getHostColorBufferId(outHeader);
+                uint64_t displayWidth{}, displayHeight{};
+                int hostColorBufferId = getHostColorBufferId(outHeader, &displayWidth, &displayHeight);
                 if (hostColorBufferId >= 0) {
-                    img = mContext->renderOnHostAndReturnImageMetadata(getHostColorBufferId(outHeader));
+                    img = mContext->renderOnHostAndReturnImageMetadata(hostColorBufferId,
+                            displayWidth, displayHeight);
                     readBackPixels = false;
                 } else {
                     img = mContext->getImage();

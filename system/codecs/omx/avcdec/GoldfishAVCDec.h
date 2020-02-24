@@ -81,7 +81,7 @@ private:
     bool mEnableAndroidNativeBuffers = false;
     std::map<void*, sp<ANativeWindowBuffer>> mNWBuffers;
 
-    int getHostColorBufferId(void* header);
+    int getHostColorBufferId(void* header, uint64_t* pDisplayWidth, uint64_t* pDisplayHeight);
 
     size_t mNumCores;            // Number of cores to be uesd by the codec
 

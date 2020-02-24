@@ -22,7 +22,7 @@
 
 MediaH264Decoder::MediaH264Decoder(RenderMode renderMode) :mRenderMode(renderMode) {
   if (renderMode == RenderMode::RENDER_BY_HOST_GPU) {
-      mVersion = 200;
+      mVersion = 210;
   } else if (renderMode == RenderMode::RENDER_BY_GUEST_CPU) {
       mVersion = 100;
   }
@@ -163,7 +163,8 @@ h264_image_t MediaH264Decoder::getImage() {
 }
 
 
-h264_image_t MediaH264Decoder::renderOnHostAndReturnImageMetadata(int hostColorBufferId) {
+h264_image_t MediaH264Decoder::renderOnHostAndReturnImageMetadata(int hostColorBufferId,
+        uint64_t displayWidth, uint64_t displayHeight) {
     ALOGD("%s: use handle to host %lld", __func__, mHostHandle);
     h264_image_t res { };
     if (hostColorBufferId < 0) {
@@ -180,6 +181,8 @@ h264_image_t MediaH264Decoder::renderOnHostAndReturnImageMetadata(int hostColorB
     transport->writeParam((uint64_t)mHostHandle, 0, mAddressOffSet);
     transport->writeParam(transport->offsetOf((uint64_t)(dst)) - mAddressOffSet, 1, mAddressOffSet);
     transport->writeParam((uint64_t)hostColorBufferId, 2, mAddressOffSet);
+    transport->writeParam((uint64_t)displayWidth, 3, mAddressOffSet);
+    transport->writeParam((uint64_t)displayHeight, 4, mAddressOffSet);
     transport->sendOperation(MediaCodecType::H264Codec,
                              MediaOperation::GetImage, mAddressOffSet);
     auto* retptr = transport->getReturnAddr(mAddressOffSet);

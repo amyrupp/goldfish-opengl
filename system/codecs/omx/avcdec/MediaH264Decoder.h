@@ -91,6 +91,7 @@ public:
     h264_image_t getImage();
     // ask host to render to hostColorBufferId, return only image metadata back to
     // guest
-    h264_image_t renderOnHostAndReturnImageMetadata(int hostColorBufferId);
+    h264_image_t renderOnHostAndReturnImageMetadata(int hostColorBufferId, uint64_t displayWidth,
+            uint64_t displayHeight);
 };
 #endif
