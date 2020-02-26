@@ -1,0 +1,10 @@
+Code-Review+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Jason Macnak <natsu@google.com>
+Code-Review+2: Huihong Luo <huisinro@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Wed, 26 Feb 2020 15:42:04 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1242958
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
