@@ -1,0 +1,10 @@
+Autosubmit+1: Huan Song <huans@google.com>
+Code-Review+2: Huan Song <huans@google.com>
+Code-Review+1: Lingfeng Yang <lfy@google.com>
+Verified+1: Huan Song <huans@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 29 Feb 2020 02:36:25 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1245982
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
