@@ -406,11 +406,7 @@ long ring_buffer_view_read(
 }
 
 void ring_buffer_yield() {
-#ifdef _WIN32
     ring_buffer_pause();
-#else
-    sched_yield();
-#endif
 }
 
 static void ring_buffer_sleep() {
