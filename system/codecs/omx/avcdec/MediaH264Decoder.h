@@ -84,7 +84,7 @@ public:
                          unsigned int outHeight,
                          PixelFormat pixFmt);
     void destroyH264Context();
-    h264_result_t decodeFrame(uint8_t* img, size_t szBytes, uint64_t pts);
+    h264_result_t decodeFrame(uint8_t* img, size_t szBytes, uint64_t pts, int hostColorBufferId = -1);
     void flush();
     // ask host to copy image data back to guest, with image metadata
     // to guest as well

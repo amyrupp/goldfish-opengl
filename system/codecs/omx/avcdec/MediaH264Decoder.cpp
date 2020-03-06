@@ -91,7 +91,7 @@ void MediaH264Decoder::destroyH264Context() {
     mHasAddressSpaceMemory = false;
 }
 
-h264_result_t MediaH264Decoder::decodeFrame(uint8_t* img, size_t szBytes, uint64_t pts) {
+h264_result_t MediaH264Decoder::decodeFrame(uint8_t* img, size_t szBytes, uint64_t pts, int hostColorBufferId) {
     ALOGD("decode frame: use handle to host %lld", mHostHandle);
     h264_result_t res = {0, 0};
     if (!mHasAddressSpaceMemory) {
@@ -107,6 +107,7 @@ h264_result_t MediaH264Decoder::decodeFrame(uint8_t* img, size_t szBytes, uint64
     transport->writeParam(transport->offsetOf((uint64_t)(hostSrc)) - mAddressOffSet, 1, mAddressOffSet);
     transport->writeParam((uint64_t)szBytes, 2, mAddressOffSet);
     transport->writeParam((uint64_t)pts, 3, mAddressOffSet);
+    transport->writeParam((uint64_t)hostColorBufferId, 4, mAddressOffSet);
     transport->sendOperation(MediaCodecType::H264Codec,
                              MediaOperation::DecodeImage, mAddressOffSet);
 

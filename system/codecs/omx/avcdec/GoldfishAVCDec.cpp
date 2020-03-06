@@ -377,9 +377,10 @@ void GoldfishAVCDec::onQueueFilled(OMX_U32 portIndex) {
                     }
                 }
                 ALOGD("Decoding frame(sz=%lu)", (unsigned long)(inHeader->nFilledLen - mInputOffset));
+                int hostColorBufferId = getHostColorBufferId(outHeader);
                 h264Res = mContext->decodeFrame(mInPBuffer,
                                                 inHeader->nFilledLen - mInputOffset,
-                                                inHeader->nTimeStamp);
+                                                inHeader->nTimeStamp, hostColorBufferId);
                 mConsumedBytes = h264Res.bytesProcessed;
                 if (h264Res.ret == (int)MediaH264Decoder::Err::DecoderRestarted) {
                     mChangingResolution = true;
