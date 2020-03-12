@@ -48,12 +48,15 @@ enum GoldfishAddressSpaceSubdeviceType {
     Graphics = 0,
     Media = 1,
     HostMemoryAllocator = 5,
+    SharedSlotsHostMemoryAllocator = 6,
 };
 
 class GoldfishAddressSpaceBlockProvider {
 public:
     GoldfishAddressSpaceBlockProvider(GoldfishAddressSpaceSubdeviceType subdevice);
     ~GoldfishAddressSpaceBlockProvider();
+
+    bool open(GoldfishAddressSpaceSubdeviceType subdevice);
 
 private:
     GoldfishAddressSpaceBlockProvider(const GoldfishAddressSpaceBlockProvider &rhs);
@@ -74,6 +77,8 @@ private:
     friend class GoldfishAddressSpaceBlock;
     friend class GoldfishAddressSpaceHostMemoryAllocator;
 };
+
+class GoldfishAddressSpaceHostMemoryAllocator;
 
 class GoldfishAddressSpaceBlock {
 public:
@@ -104,6 +109,8 @@ private:
     address_space_handle_t m_handle;
 #endif // !__Fuchsia__
 
+    friend GoldfishAddressSpaceHostMemoryAllocator;
+
     void     *m_mmaped_ptr;
     uint64_t  m_phys_addr;
     uint64_t  m_host_addr;
@@ -114,7 +121,7 @@ private:
 
 class GoldfishAddressSpaceHostMemoryAllocator {
 public:
-    GoldfishAddressSpaceHostMemoryAllocator();
+    GoldfishAddressSpaceHostMemoryAllocator(bool trySharedSlots);
 
     long hostMalloc(GoldfishAddressSpaceBlock *block, size_t size);
     void hostFree(GoldfishAddressSpaceBlock *block);
