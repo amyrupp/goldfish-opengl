@@ -817,3 +817,10 @@ void HostConnection::queryAndSetVirtioGpuNext(ExtendedRCEncoderContext* rcEnc) {
         rcEnc->featureInfo()->hasVirtioGpuNext = true;
     }
 }
+
+void HostConnection::queryHasSharedSlotsHostMemoryAllocator(ExtendedRCEncoderContext *rcEnc) {
+    const std::string& glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kHasSharedSlotsHostMemoryAllocator) != std::string::npos) {
+        rcEnc->featureInfo()->hasSharedSlotsHostMemoryAllocator = true;
+    }
+}
