@@ -58,6 +58,7 @@ const char GOLDFISH_ADDRESS_SPACE_DEVICE_NAME[] = "/dev/goldfish_address_space";
 
 const int HOST_MEMORY_ALLOCATOR_COMMAND_ALLOCATE_ID = 1;
 const int HOST_MEMORY_ALLOCATOR_COMMAND_UNALLOCATE_ID = 2;
+const int HOST_MEMORY_ALLOCATOR_COMMAND_CHECK_IF_SHARED_SLOTS_SUPPORTED_ID = 3;
 
 int create_address_space_fd()
 {
@@ -86,7 +87,14 @@ long set_address_space_subdevice_type(int fd, uint64_t type)
     request.version = sizeof(request);
     request.metadata = type;
 
-    return ioctl_ping(fd, &request);
+    long ret = ioctl_ping(fd, &request);
+    if (ret) {
+        ALOGE("rkir555 %s:%d", __func__, __LINE__);
+        return ret;
+    }
+
+    ALOGE("rkir555 %s:%d metadata=%lu", __func__, __LINE__, (long unsigned) request.metadata);
+    return request.metadata;
 }
 
 long ioctl_claim_shared(int fd, struct goldfish_address_space_claim_shared *request)
@@ -102,16 +110,10 @@ long ioctl_unclaim_shared(int fd, uint64_t offset)
 }  // namespace
 
 GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider(GoldfishAddressSpaceSubdeviceType subdevice)
-  : m_handle(create_address_space_fd())
 {
-    if ((subdevice != GoldfishAddressSpaceSubdeviceType::NoSubdevice) && is_opened()) {
-        const long ret = set_address_space_subdevice_type(m_handle, subdevice);
-        if (ret) {
-            ALOGE("%s: set_address_space_subdevice_type failed for device_type=%lu, ret=%ld",
-                  __func__, static_cast<unsigned long>(subdevice), ret);
-            close();
-        }
-    }
+    ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+    bool r = open(subdevice);
+    ALOGE("rkir555 %s:%d subdevice=%d r=%d", __func__, __LINE__, subdevice, r);
 }
 
 GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
@@ -124,6 +126,32 @@ GoldfishAddressSpaceBlockProvider::~GoldfishAddressSpaceBlockProvider()
 bool GoldfishAddressSpaceBlockProvider::is_opened() const
 {
     return m_handle >= 0;
+}
+
+bool GoldfishAddressSpaceBlockProvider::open(GoldfishAddressSpaceSubdeviceType subdevice)
+{
+    close();
+
+    ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+
+    m_handle = create_address_space_fd();
+    if ((subdevice != GoldfishAddressSpaceSubdeviceType::NoSubdevice) && is_opened()) {
+        ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+
+        const long ret = set_address_space_subdevice_type(m_handle, subdevice);
+        if (ret) {
+            ALOGE("%s: set_address_space_subdevice_type failed for device_type=%lu, ret=%ld",
+                  __func__, static_cast<unsigned long>(subdevice), ret);
+            close();
+            ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+            return false;
+        }
+
+        ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+    }
+
+    ALOGE("rkir555 %s:%d subdevice=%d", __func__, __LINE__, subdevice);
+    return true;
 }
 
 void GoldfishAddressSpaceBlockProvider::close()
@@ -152,10 +180,13 @@ GoldfishAddressSpaceBlock::GoldfishAddressSpaceBlock()
     , m_phys_addr(0)
     , m_host_addr(0)
     , m_offset(0)
-    , m_size(0) {}
+    , m_size(0) {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+}
 
 GoldfishAddressSpaceBlock::~GoldfishAddressSpaceBlock()
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
     destroy();
 }
 
@@ -173,6 +204,8 @@ GoldfishAddressSpaceBlock &GoldfishAddressSpaceBlock::operator=(const GoldfishAd
 
 bool GoldfishAddressSpaceBlock::allocate(GoldfishAddressSpaceBlockProvider *provider, size_t size)
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     ALOGD("%s: Ask for block of size 0x%llx\n", __func__,
          (unsigned long long)size);
 
@@ -245,6 +278,8 @@ uint64_t GoldfishAddressSpaceBlock::hostAddr() const
 
 void *GoldfishAddressSpaceBlock::mmap(uint64_t host_addr)
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     if (m_size == 0) {
         ALOGE("%s: called with zero size\n", __func__);
         return NULL;
@@ -277,6 +312,8 @@ void *GoldfishAddressSpaceBlock::guestPtr() const
 
 void GoldfishAddressSpaceBlock::destroy()
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     if (m_mmaped_ptr && m_size) {
         memoryUnmap(m_mmaped_ptr, m_size);
         m_mmaped_ptr = NULL;
@@ -310,6 +347,8 @@ void GoldfishAddressSpaceBlock::destroy()
 
 void GoldfishAddressSpaceBlock::release()
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     m_handle = -1;
     m_mmaped_ptr = NULL;
     m_phys_addr = 0;
@@ -323,6 +362,8 @@ int GoldfishAddressSpaceBlock::memoryMap(void *addr,
                                          address_space_handle_t fd,
                                          uint64_t off,
                                          void** dst) {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     void* ptr = ::mmap64(addr, len, PROT_WRITE, MAP_SHARED, fd, off);
     if (MAP_FAILED == ptr) {
         return errno;
@@ -334,16 +375,28 @@ int GoldfishAddressSpaceBlock::memoryMap(void *addr,
 
 void GoldfishAddressSpaceBlock::memoryUnmap(void *ptr, size_t size)
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
     ::munmap(ptr, size);
 }
 
-GoldfishAddressSpaceHostMemoryAllocator::GoldfishAddressSpaceHostMemoryAllocator()
-  : m_provider(GoldfishAddressSpaceSubdeviceType::HostMemoryAllocator) {}
+GoldfishAddressSpaceHostMemoryAllocator::GoldfishAddressSpaceHostMemoryAllocator(bool trySharedSlots)
+  : m_provider(trySharedSlots ? GoldfishAddressSpaceSubdeviceType::SharedSlotsHostMemoryAllocator
+                              : GoldfishAddressSpaceSubdeviceType::HostMemoryAllocator) {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
+    if (trySharedSlots && !m_provider.is_opened()) {
+        m_provider.open(GoldfishAddressSpaceSubdeviceType::HostMemoryAllocator);
+    }
+
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+}
 
 bool GoldfishAddressSpaceHostMemoryAllocator::is_opened() const { return m_provider.is_opened(); }
 
 long GoldfishAddressSpaceHostMemoryAllocator::hostMalloc(GoldfishAddressSpaceBlock *block, size_t size)
 {
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
+
     if (size == 0) {
         return -EINVAL;
     }
@@ -353,27 +406,59 @@ long GoldfishAddressSpaceHostMemoryAllocator::hostMalloc(GoldfishAddressSpaceBlo
     if (!m_provider.is_opened()) {
         return -ENODEV;
     }
-    if (!block->allocate(&m_provider, size)) {
-        return -ENOMEM;
-    }
 
     struct goldfish_address_space_ping request;
     ::memset(&request, 0, sizeof(request));
-    request.version = sizeof(request);
-    request.offset = block->offset();
-    request.size = block->size();
-    request.metadata = HOST_MEMORY_ALLOCATOR_COMMAND_ALLOCATE_ID;
-
+    request.metadata = HOST_MEMORY_ALLOCATOR_COMMAND_CHECK_IF_SHARED_SLOTS_SUPPORTED_ID;
     long ret = ioctl_ping(m_provider.m_handle, &request);
     if (ret) {
-        return ret;
-    }
-    ret = static_cast<long>(request.metadata);
-    if (ret) {
+        ALOGE("rkir555 %s:%d", __func__, __LINE__);
         return ret;
     }
 
+    if (request.metadata) {
+        ALOGE("rkir555 %s:%d", __func__, __LINE__);
+        if (!block->allocate(&m_provider, size)) {
+            return -ENOMEM;
+        }
+
+        ::memset(&request, 0, sizeof(request));
+        request.version = sizeof(request);
+        request.offset = block->offset();
+        request.size = block->size();
+        request.metadata = HOST_MEMORY_ALLOCATOR_COMMAND_ALLOCATE_ID;
+
+        long ret = ioctl_ping(m_provider.m_handle, &request);
+        if (ret) {
+            return ret;
+        }
+        ret = static_cast<long>(request.metadata);
+        if (ret) {
+            return ret;
+        }
+    } else {
+        ALOGE("rkir555 %s:%d", __func__, __LINE__);
+        ::memset(&request, 0, sizeof(request));
+        request.version = sizeof(request);
+        request.size = size;
+        request.metadata = HOST_MEMORY_ALLOCATOR_COMMAND_ALLOCATE_ID;
+
+        long ret = ioctl_ping(m_provider.m_handle, &request);
+        if (ret) {
+            return ret;
+        }
+        ret = static_cast<long>(request.metadata);
+        if (ret) {
+            return ret;
+        }
+
+        block->m_offset = request.offset;
+        block->m_size = request.size;
+    }
+
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
     block->mmap(0);
+    ALOGE("rkir555 %s:%d", __func__, __LINE__);
     return 0;
 }
 
@@ -388,8 +473,8 @@ void GoldfishAddressSpaceHostMemoryAllocator::hostFree(GoldfishAddressSpaceBlock
         ::abort();
     }
 
+    struct goldfish_address_space_ping request;
     if (block->guestPtr()) {
-        struct goldfish_address_space_ping request;
         ::memset(&request, 0, sizeof(request));
         request.version = sizeof(request);
         request.offset = block->offset();
@@ -402,7 +487,19 @@ void GoldfishAddressSpaceHostMemoryAllocator::hostFree(GoldfishAddressSpaceBlock
         }
     }
 
-    block->replace(NULL);
+    ::memset(&request, 0, sizeof(request));
+    request.metadata = HOST_MEMORY_ALLOCATOR_COMMAND_CHECK_IF_SHARED_SLOTS_SUPPORTED_ID;
+    long ret = ioctl_ping(m_provider.m_handle, &request);
+    if (ret) {
+        ALOGE("%s: ioctl_ping failed, ret=%ld", __func__, ret);
+        ::abort();
+    }
+
+    if (request.metadata) {
+        block->replace(NULL);
+    } else {
+        block->release();  // managed by the subdevice
+    }
 }
 
 address_space_handle_t goldfish_address_space_open() {
