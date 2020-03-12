@@ -1,0 +1,9 @@
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Presubmit-Ready+1: Theodore Dubois <tbodt@google.com>
+Autosubmit+1: Theodore Dubois <tbodt@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Thu, 12 Mar 2020 23:49:30 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1257132
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
