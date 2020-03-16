@@ -193,7 +193,7 @@ private:
         case PixelFormat::YCBCR_420_888:
             yuv_format = true;
             // We are going to use RGB888 on the host
-            glFormat = GL_RGB;
+            glFormat = GL_RGBA;
             glType = GL_UNSIGNED_BYTE;
             emulatorFrameworkFormat = EmulatorFrameworkFormat::YUV_420_888;
             break;
