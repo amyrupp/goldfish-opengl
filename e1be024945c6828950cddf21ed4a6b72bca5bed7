@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001985417",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1260279?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "4cf18200_6a2c691b",
+          "description": "Change to \"system/codecs/omx/avcdec/GoldfishAVCDec.cpp\"",
+          "replacements": [
+            {
+              "path": "system/codecs/omx/avcdec/GoldfishAVCDec.cpp",
+              "range": {
+                "startLine": 494,
+                "startChar": 27,
+                "endLine": 494,
+                "endChar": 34
+              },
+              "replacement": "received"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "40080bee_a3448b17",
+        "filename": "system/codecs/omx/avcdec/GoldfishAVCDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-16T17:24:51Z",
+      "side": 1,
+      "message": "Common typo found: \"recived\" -- should it be \"received\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 494,
+        "startChar": 27,
+        "endLine": 494,
+        "endChar": 34
+      },
+      "revId": "e1be024945c6828950cddf21ed4a6b72bca5bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
