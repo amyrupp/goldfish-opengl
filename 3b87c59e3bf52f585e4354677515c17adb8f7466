@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05294bd_287c2eff",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-03-18T21:59:36Z",
+      "side": 1,
+      "message": "standard way is to not re-query (which introduced a lot more gl traffic) and query here instead",
+      "revId": "3b87c59e3bf52f585e4354677515c17adb8f7466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
