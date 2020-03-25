@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37a554ed_f61c3529",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-03-25T21:07:20Z",
+      "side": 1,
+      "message": "Does this require ordering?",
+      "range": {
+        "startLine": 331,
+        "startChar": 13,
+        "endLine": 331,
+        "endChar": 16
+      },
+      "revId": "ba740a2fe89c8c2ee68b2ce236e238f483419967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
