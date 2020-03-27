@@ -762,6 +762,14 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
             return Error::None;
         }
 
+          
+        // Send a retire fence and use it as the release fence for all layers,
+        // since media expects it
+
+        int retire_fd = -1;
+        goldfish_sync_queue_work(mSyncDeviceFd,
+                0x0, GOLDFISH_SYNC_VULKAN_SEMAPHORE_SYNC, &retire_fd);
+      
         if (hostCompositionV1) {
             if (mComposeMsg == nullptr || mComposeMsg->getLayerCnt() < numLayer) {
                 mComposeMsg.reset(new ComposeMsg(numLayer));
@@ -848,7 +856,8 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
             p2->targetHandle = hostCon->grallocHelper()->getHostHandle(mTargetCb);
             p2->numLayers = numLayer;
         }
-
+  
+      
         hostCon->lock();
         if (hostCompositionV1) {
             rcEnc->rcCompose(rcEnc,
@@ -862,31 +871,12 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
 
         hostCon->unlock();
 
-        // Send a retire fence and use it as the release fence for all layers,
-        // since media expects it
-        EGLint attribs[] = { EGL_SYNC_NATIVE_FENCE_ANDROID, EGL_NO_NATIVE_FENCE_FD_ANDROID };
-
-        uint64_t sync_handle, thread_handle;
-        int retire_fd;
-
-        hostCon->lock();
-        rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID,
-                attribs, 2 * sizeof(EGLint), true /* destroy when signaled */,
-                &sync_handle, &thread_handle);
-        hostCon->unlock();
-
-        goldfish_sync_queue_work(mSyncDeviceFd,
-                sync_handle, thread_handle, &retire_fd);
-
         for (size_t i = 0; i < mReleaseLayerIds.size(); ++i) {
             mReleaseFences.push_back(dup(retire_fd));
         }
 
         *outRetireFence = dup(retire_fd);
         close(retire_fd);
-        hostCon->lock();
-        rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
-        hostCon->unlock();
     } else {
         // we set all layers Composition::Client, so do nothing.
         post(hostCon, rcEnc, mClientTarget.getBuffer());
