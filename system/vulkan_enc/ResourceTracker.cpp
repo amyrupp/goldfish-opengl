@@ -635,7 +635,7 @@ public:
     }
 
     static constexpr uint32_t kMaxApiVersion = VK_MAKE_VERSION(1, 1, 0);
-    static constexpr uint32_t kMinApiVersion = VK_MAKE_VERSION(1, 0, 0);
+    static constexpr uint32_t kMinApiVersion = VK_MAKE_VERSION(1, 1, 0);
 
     void setInstanceInfo(VkInstance instance,
                          uint32_t enabledExtensionCount,
@@ -967,6 +967,7 @@ public:
                 }
             }
             typeBits[i] = bits;
+            ALOGD("%s: final type bits: %u\n", __func__, typeBits[i]);
         }
     }
 
@@ -1372,6 +1373,8 @@ public:
         uint32_t apiVersion;
         VkResult enumInstanceVersionRes =
             enc->vkEnumerateInstanceVersion(&apiVersion);
+
+        ALOGD("%s: set instance info: api version: %u\n", __func__, apiVersion);
 
         setInstanceInfo(
             *pInstance,
@@ -4383,10 +4386,14 @@ public:
         uint32_t api = kMinApiVersion;
 
         auto it = info_VkInstance.find(instance);
-        if (it == info_VkInstance.end()) return api;
+        if (it == info_VkInstance.end()) {
+            ALOGD("%s: return min, device\n", __func__);
+            return api;
+        }
 
         api = it->second.highestApiVersion;
 
+        ALOGD("%s: return %u\n", __func__, api);
         return api;
     }
 
@@ -4396,10 +4403,14 @@ public:
         uint32_t api = kMinApiVersion;
 
         auto it = info_VkDevice.find(device);
-        if (it == info_VkDevice.end()) return api;
+        if (it == info_VkDevice.end()) {
+            ALOGD("%s: return min, device\n", __func__);
+            return api;
+        }
 
         api = it->second.apiVersion;
 
+        ALOGD("%s: return %u\n", __func__, api);
         return api;
     }
 
