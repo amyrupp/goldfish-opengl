@@ -72,7 +72,7 @@ bool isDeviceLocalMemoryTypeIndexForGuest(
     const HostVisibleMemoryVirtualizationInfo* info,
     uint32_t index);
 
-bool isNoFlagsMemoryTypeIndexForGuest(
+bool shouldSuppressTypeIndex(
     const HostVisibleMemoryVirtualizationInfo* info,
     uint32_t index);
 
