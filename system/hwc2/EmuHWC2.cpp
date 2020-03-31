@@ -673,6 +673,12 @@ Error EmuHWC2::Display::getReleaseFences(uint32_t* outNumElements,
     return Error::None;
 }
 
+void EmuHWC2::Display::signalAllRetireFences() {
+    for (auto fd : mReleaseFences) {
+        goldfish_sync_signal(fd);
+    }
+}
+
 Error EmuHWC2::Display::getRequests(int32_t* outDisplayRequests,
         uint32_t* outNumElements, hwc2_layer_t* outLayers,
         int32_t* outLayerRequests) {
@@ -849,6 +855,19 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
             p2->numLayers = numLayer;
         }
 
+        int retire_fd;
+        goldfish_sync_queue_work(mSyncDeviceFd,
+                0, GOLDFISH_SYNC_USER_SIGNALED, &retire_fd);
+
+        for (size_t i = 0; i < mReleaseLayerIds.size(); ++i) {
+            mReleaseFences.push_back(dup(retire_fd));
+        }
+
+        // Send a retire fence and use it as the release fence for all layers,
+        // since media expects it
+        *outRetireFence = dup(retire_fd);
+        close(retire_fd);
+
         hostCon->lock();
         if (hostCompositionV1) {
             rcEnc->rcCompose(rcEnc,
@@ -862,31 +881,6 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
 
         hostCon->unlock();
 
-        // Send a retire fence and use it as the release fence for all layers,
-        // since media expects it
-        EGLint attribs[] = { EGL_SYNC_NATIVE_FENCE_ANDROID, EGL_NO_NATIVE_FENCE_FD_ANDROID };
-
-        uint64_t sync_handle, thread_handle;
-        int retire_fd;
-
-        hostCon->lock();
-        rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID,
-                attribs, 2 * sizeof(EGLint), true /* destroy when signaled */,
-                &sync_handle, &thread_handle);
-        hostCon->unlock();
-
-        goldfish_sync_queue_work(mSyncDeviceFd,
-                sync_handle, thread_handle, &retire_fd);
-
-        for (size_t i = 0; i < mReleaseLayerIds.size(); ++i) {
-            mReleaseFences.push_back(dup(retire_fd));
-        }
-
-        *outRetireFence = dup(retire_fd);
-        close(retire_fd);
-        hostCon->lock();
-        rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
-        hostCon->unlock();
     } else {
         // we set all layers Composition::Client, so do nothing.
         post(hostCon, rcEnc, mClientTarget.getBuffer());
@@ -1462,6 +1456,11 @@ bool EmuHWC2::Display::VsyncThread::threadLoop() {
             lastLogged = rt.tv_sec;
             lastSent = sent;
         }
+
+        lock.lock();
+        mDisplay.signalAllRetireFences();
+        lock.unlock();
+
         ++sent;
     }
     return false;

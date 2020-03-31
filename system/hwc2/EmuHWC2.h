@@ -260,6 +260,8 @@ private:
         HWC2::Error populateSecondaryConfigs(uint32_t width, uint32_t height,
                  uint32_t dpi);
 
+        void signalAllRetireFences();
+
     private:
         void post(HostConnection *hostCon, ExtendedRCEncoderContext *rcEnc,
                   buffer_handle_t h);
@@ -361,6 +363,7 @@ private:
         std::multiset<std::shared_ptr<Layer>, SortLayersByZ> mLayers;
         std::vector<hwc2_display_t> mReleaseLayerIds;
         std::vector<int32_t> mReleaseFences;
+        std::vector<int32_t> mRetireFences;
         std::vector<std::shared_ptr<Config>> mConfigs;
         std::shared_ptr<const Config> mActiveConfig;
         std::set<android_color_mode_t> mColorModes;
