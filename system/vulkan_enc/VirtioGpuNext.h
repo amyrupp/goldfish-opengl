@@ -18,43 +18,35 @@
 #include "drm.h"
 #endif
 
-#define DRM_VIRTGPU_RESOURCE_CREATE_V2 0x0a
+#define DRM_VIRTGPU_RESOURCE_CREATE_BLOB 0x0a
 
-struct drm_virtgpu_resource_create_v2 {
-#define VIRTGPU_RESOURCE_TYPE_MASK       0x0000f
-#define VIRTGPU_RESOURCE_TYPE_DEFAULT_V1 0x00001
-#define VIRTGPU_RESOURCE_TYPE_DEFAULT_V2 0x00002
-#define VIRTGPU_RESOURCE_TYPE_HOST       0x00003
-#define VIRTGPU_RESOURCE_TYPE_GUEST      0x00004
-/*
- * Error cases:
- * HOST_VISIBLE_BIT without VIRTGPU_RESOURCE_TYPE_HOST
- */
-#define VIRTGPU_RESOURCE_HOST_MASK            0x000f0
-#define VIRTGPU_RESOURCE_HOST_VISIBLE_BIT     0x00010
+#define VIRTGPU_PARAM_RESOURCE_BLOB 3 /* DRM_VIRTGPU_RESOURCE_CREATE_BLOB */
+#define VIRTGPU_PARAM_HOST_VISIBLE 4
 
-#define VIRTGPU_RESOURCE_GUEST_MASK                  0x00f00
-#define VIRTGPU_RESOURCE_GUEST_SHARED_BIT            0x00100
-#define VIRTGPU_RESOURCE_GUEST_EMULATED_COHERENT_BIT 0x00200
+struct drm_virtgpu_resource_create_blob {
+#define VIRTGPU_RES_BLOB_GUEST_MASK   0x000f
+#define VIRTGPU_RES_BLOB_GUEST_NONE   0x0000
+#define VIRTGPU_RES_BLOB_GUEST_SYSTEM 0x0001
 
-#define VIRTGPU_RESOURCE_CACHE_MASK      0x0f000
-#define VIRTGPU_RESOURCE_CACHE_CACHED    0x01000
-#define VIRTGPU_RESOURCE_CACHE_UNCACHED  0x02000
-#define VIRTGPU_RESOURCE_CACHE_WC        0x03000
-/*
- * VIRTGPU_RESOURCE_EXPORTABLE_BIT - host resource *can* be exported as an fd.
- */
-#define VIRTGPU_RESOURCE_EXPORT_MASK    0xf0000
-#define VIRTGPU_RESOURCE_EXPORTABLE_BIT 0x10000
-	uint32_t flags;
-	uint32_t args_size;
-	uint64_t size;
-	uint32_t bo_handle;
-	uint32_t res_handle;
-	uint64_t args;
+#define VIRTGPU_RES_BLOB_HOST_MASK 0x00f0
+#define VIRTGPU_RES_BLOB_HOST_NONE 0x0000
+#define VIRTGPU_RES_BLOB_HOST      0x0010
+
+#define VIRTGPU_RES_BLOB_USE_MASK         0x0f00
+#define VIRTGPU_RES_BLOB_USE_NONE         0x0000
+#define VIRTGPU_RES_BLOB_USE_MAPPABLE     0x0100
+#define VIRTGPU_RES_BLOB_USE_SHAREABLE    0x0200
+#define VIRTGPU_RES_BLOB_USE_CROSS_DEVICE 0x0400
+    uint32_t flags;
+    uint32_t bo_handle;
+    uint32_t res_handle;
+    uint32_t cmd_size;
+    uint64_t cmd;
+    uint64_t size;
+    uint64_t memory_id;
 };
 
-#define DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_V2				\
-	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_CREATE_V2,	\
-		struct drm_virtgpu_resource_create_v2)
 
+#define DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_BLOB              \
+        DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_CREATE_BLOB,   \
+                        struct drm_virtgpu_resource_create_blob)
