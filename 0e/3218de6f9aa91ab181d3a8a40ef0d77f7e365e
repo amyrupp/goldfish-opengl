@@ -1,0 +1,10 @@
+Verified+1: Bo Hu <bohu@google.com>
+Code-Review+1: Bo Hu <bohu@google.com>
+Code-Review+2: Joshua Duong <joshuaduong@google.com>
+Autosubmit+1: Bo Hu <bohu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 14 Apr 2020 21:26:42 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1267748
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
