@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff60e246_167f84a2",
+        "filename": "system/codecs/omx/vpxdec/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2020-04-14T16:44:47Z",
+      "side": 1,
+      "message": "nit: remove tabs",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "f1d0e00448fb8e274ea9851d3d7b41af05592660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e26d2c_03c77b16",
+        "filename": "system/codecs/omx/vpxdec/goldfish_vpx_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2020-04-14T16:44:47Z",
+      "side": 1,
+      "message": "Consider using atomic here. So:\n\nstatic std::atomic\u003cuint64_t\u003e s_CtxId{0};",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "f1d0e00448fb8e274ea9851d3d7b41af05592660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a052437_3414cd7a",
+        "filename": "system/codecs/omx/vpxdec/goldfish_vpx_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2020-04-14T16:44:47Z",
+      "side": 1,
+      "message": "If using atomic you can simply \"return ++s_CtxId;\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "f1d0e00448fb8e274ea9851d3d7b41af05592660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
