@@ -257,7 +257,7 @@ void destroyHostMemAlloc(
     if (toDestroy->initResult != VK_SUCCESS) return;
     if (!toDestroy->initialized) return;
 
-    enc->vkFreeMemory(device, toDestroy->memory, nullptr);
+    enc->vkFreeMemorySyncGOOGLE(device, toDestroy->memory, nullptr);
     delete toDestroy->subAlloc;
 }
 
