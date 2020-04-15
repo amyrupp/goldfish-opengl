@@ -24,7 +24,7 @@
 #include <android/hardware/graphics/common/1.0/types.h>
 #include <android/hardware/graphics/mapper/2.0/IMapper.h>
 
-#include "gralloc_cb.h"
+#include <gralloc_cb.h>
 
 namespace android {
 

@@ -36,6 +36,10 @@ LOCAL_SRC_FILES := $(commonSources)
 LOCAL_CFLAGS += -DLOG_TAG=\"eglCodecCommon\"
 LOCAL_CFLAGS += -Wno-unused-private-field
 
+LOCAL_STATIC_LIBRARIES := libqemupipe.ranchu
+
+#    libgralloc_cb.ranchu
+
 $(call emugl-export,SHARED_LIBRARIES,libcutils libutils liblog)
 
 ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))

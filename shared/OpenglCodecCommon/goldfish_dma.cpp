@@ -13,7 +13,7 @@
  */
 
 #include "goldfish_dma.h"
-#include "qemu_pipe.h"
+#include <qemu_pipe.h>
 
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 /* There is an ioctl associated with goldfish dma driver.
  * Make it conflict with ioctls that are not likely to be used

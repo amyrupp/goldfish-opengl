@@ -9,6 +9,10 @@ LOCAL_SRC_FILES := \
     QemuPipeStream.cpp \
     ProcessPipe.cpp    \
 
+LOCAL_STATIC_LIBRARIES += \
+    libqemupipe.ranchu \
+    libgralloc_cb.ranchu
+
 ifeq (true,$(BUILD_EMULATOR_VULKAN))
 $(call emugl-import,libvulkan_enc)
 

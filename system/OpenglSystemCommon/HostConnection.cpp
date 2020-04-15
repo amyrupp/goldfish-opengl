@@ -67,7 +67,7 @@ using goldfish_vk::VkEncoder;
 #include "TcpStream.h"
 #include "ThreadInfo.h"
 
-#include "gralloc_cb.h"
+#include <gralloc_cb.h>
 
 #ifdef VIRTIO_GPU
 
