@@ -1,0 +1,9 @@
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Huan Song <huans@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 17 Apr 2020 21:55:24 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1289058
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
