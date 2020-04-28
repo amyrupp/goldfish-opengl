@@ -36,6 +36,10 @@ LOCAL_SHARED_LIBRARIES += \
     android.hardware.graphics.allocator@2.0 \
     android.hardware.graphics.allocator@3.0 \
 
+LOCAL_STATIC_LIBRARIES := \
+    libqemupipe.ranchu \
+    libgralloc_cb.ranchu
+
 LOCAL_CFLAGS += \
     -DPLATFORM_SDK_VERSION=$(PLATFORM_SDK_VERSION) \
 

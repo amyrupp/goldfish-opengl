@@ -40,6 +40,8 @@ LOCAL_HEADER_LIBRARIES += libui_headers \
                           libarect_headers \
                           libarect_headers_for_ndk
 
+LOCAL_STATIC_LIBRARIES := libgralloc_cb.ranchu
+
 LOCAL_SHARED_LIBRARIES :=       \
         libbinder               \
         libutils                \

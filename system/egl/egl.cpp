@@ -33,7 +33,7 @@
 #include "ClientAPIExts.h"
 #include "EGLImage.h"
 #include "ProcessPipe.h"
-#include "qemu_pipe.h"
+#include <qemu_pipe.h>
 
 #include "GLEncoder.h"
 #ifdef WITH_GLES2
