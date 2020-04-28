@@ -16,6 +16,24 @@
       "revId": "579d26b9d8b2f45b8daab206eb765e823115d5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6496e608_578fdf6a",
+        "filename": "system/OpenglSystemCommon/QemuPipeStream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-04-28T21:18:42Z",
+      "side": 0,
+      "message": "Don\u0027t we have qemu_pipe_write_fully on host? Is it expected to work differently?",
+      "parentUuid": "970fabf5_c3abfdab",
+      "revId": "579d26b9d8b2f45b8daab206eb765e823115d5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
