@@ -1454,29 +1454,40 @@ public:
         const VkMemoryGetAndroidHardwareBufferInfoANDROID *pInfo,
         struct AHardwareBuffer** pBuffer) {
 
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
         if (!pInfo) return VK_ERROR_INITIALIZATION_FAILED;
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
         if (!pInfo->memory) return VK_ERROR_INITIALIZATION_FAILED;
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
 
         AutoLock lock(mLock);
 
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
         auto deviceIt = info_VkDevice.find(device);
 
         if (deviceIt == info_VkDevice.end()) {
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
             return VK_ERROR_INITIALIZATION_FAILED;
         }
 
         auto memoryIt = info_VkDeviceMemory.find(pInfo->memory);
 
         if (memoryIt == info_VkDeviceMemory.end()) {
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
             return VK_ERROR_INITIALIZATION_FAILED;
         }
 
         auto& info = memoryIt->second;
 
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
         VkResult queryRes =
             getMemoryAndroidHardwareBufferANDROID(&info.ahw);
 
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
+
         if (queryRes != VK_SUCCESS) return queryRes;
+
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
 
         *pBuffer = info.ahw;
 
@@ -1759,11 +1770,156 @@ public:
         const VkDevice_Info& deviceInfo) {
 
         HostMemBlockIndex res = 0;
+
+        // External case; we only expect dedicated or importCb
+        const VkMemoryDedicatedAllocateInfo* dedicatedAllocInfoPtr =
+            vk_find_struct<VkMemoryDedicatedAllocateInfo>(pAllocateInfo);
+
+        const VkImportColorBufferGOOGLE* importCbPtr =
+            vk_find_struct<VkImportColorBufferGOOGLE>(pAllocateInfo);
+
+        if (dedicatedAllocInfoPtr || importCbPtr) {
+            ALOGD("Host-visible dedicated block for dedicated memory or cb import\n");
+
+            blocks.push_back({});
+
+            res = blocks.size() - 1;
+            ALOGD("proposed block index: %zu\n", res);
+
+            auto& hostMemAlloc = blocks.back();
+
+            VkMemoryAllocateInfo allocInfoForHost = *pAllocateInfo;
+
+            mLock.unlock();
+            VkResult host_res =
+                enc->vkAllocateMemory(
+                    device,
+                    &allocInfoForHost,
+                    nullptr,
+                    &hostMemAlloc.memory);
+            mLock.lock();
+
+            if (host_res != VK_SUCCESS) {
+                ALOGE("Could not allocate backing for virtual host visible memory: %d",
+                      host_res);
+                hostMemAlloc.initialized = true;
+                hostMemAlloc.initResult = host_res;
+                return INVALID_HOST_MEM_BLOCK;
+            }
+
+            auto& hostMemInfo = info_VkDeviceMemory[hostMemAlloc.memory];
+            hostMemInfo.allocationSize = allocInfoForHost.allocationSize;
+            VkDeviceSize nonCoherentAtomSize =
+                deviceInfo.props.limits.nonCoherentAtomSize;
+            hostMemInfo.mappedSize = hostMemInfo.allocationSize;
+            hostMemInfo.memoryTypeIndex =
+                pAllocateInfo->memoryTypeIndex;
+            hostMemAlloc.nonCoherentAtomSize = nonCoherentAtomSize;
+            hostMemAlloc.dedicated = true;
+
+            uint64_t directMappedAddr = 0;
+
+            VkResult directMapResult = VK_SUCCESS;
+            if (mFeatureInfo->hasDirectMem) {
+                mLock.unlock();
+                directMapResult =
+                    enc->vkMapMemoryIntoAddressSpaceGOOGLE(
+                            device, hostMemAlloc.memory, &directMappedAddr);
+                mLock.lock();
+            } else if (mFeatureInfo->hasVirtioGpuNext) {
+#if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
+                uint64_t hvaSizeId[3];
+
+                mLock.unlock();
+                enc->vkGetMemoryHostAddressInfoGOOGLE(
+                        device, hostMemAlloc.memory,
+                        &hvaSizeId[0], &hvaSizeId[1], &hvaSizeId[2]);
+                ALOGD("%s: hvaOff, size: 0x%llx 0x%llx id: 0x%llx\n", __func__,
+                        (unsigned long long)hvaSizeId[0],
+                        (unsigned long long)hvaSizeId[1],
+                        (unsigned long long)hvaSizeId[2]);
+                mLock.lock();
+
+                struct drm_virtgpu_resource_create_v2 drm_rc_v2 = { 0 };
+                drm_rc_v2.args = (uint64_t)&hvaSizeId[2];
+                drm_rc_v2.args_size = sizeof(uint64_t);
+                drm_rc_v2.size = hvaSizeId[1];
+                drm_rc_v2.flags = VIRTGPU_RESOURCE_TYPE_HOST;
+
+                int res = drmIoctl(
+                    mRendernodeFd, DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_V2, &drm_rc_v2);
+
+                if (res) {
+                    ALOGE("%s: Failed to resource create v2: sterror: %s errno: %d\n", __func__,
+                            strerror(errno), errno);
+                    abort();
+                }
+
+                struct drm_virtgpu_map map_info = {
+                    .handle = drm_rc_v2.bo_handle,
+                };
+
+                res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_MAP, &map_info);
+                if (res) {
+                    ALOGE("%s: Failed to virtgpu map: sterror: %s errno: %d\n", __func__,
+                            strerror(errno), errno);
+                    abort();
+                }
+
+                directMappedAddr = (uint64_t)(uintptr_t)
+                    mmap64(0, hvaSizeId[1], PROT_WRITE, MAP_SHARED, mRendernodeFd, map_info.offset);
+
+                if (!directMappedAddr) {
+                    ALOGE("%s: mmap of virtio gpu resource failed\n", __func__);
+                    abort();
+                }
+
+                // add the host's page offset
+                directMappedAddr += (uint64_t)(uintptr_t)(hvaSizeId[0]) & (PAGE_SIZE - 1);
+				directMapResult = VK_SUCCESS;
+#endif // VK_USE_PLATFORM_ANDROID_KHR
+            }
+
+            if (directMapResult != VK_SUCCESS) {
+                ALOGD("%s: map result fail.\n", __func__);
+                hostMemAlloc.initialized = true;
+                hostMemAlloc.initResult = directMapResult;
+                mLock.unlock();
+                enc->vkFreeMemory(device, hostMemAlloc.memory, nullptr);
+                mLock.lock();
+                return INVALID_HOST_MEM_BLOCK;
+            }
+
+            hostMemInfo.mappedPtr =
+                (uint8_t*)(uintptr_t)directMappedAddr;
+            hostMemInfo.virtualHostVisibleBacking = true;
+                ALOGD("%s: map result succeed. mapped addr: %p\n", __func__, hostMemInfo.mappedPtr);
+
+            VkResult hostMemAllocRes =
+                finishHostMemAllocInit(
+                    enc,
+                    device,
+                    pAllocateInfo->memoryTypeIndex,
+                    nonCoherentAtomSize,
+                    hostMemInfo.allocationSize,
+                    hostMemInfo.mappedSize,
+                    hostMemInfo.mappedPtr,
+                    &hostMemAlloc);
+
+            if (hostMemAllocRes != VK_SUCCESS) {
+                return INVALID_HOST_MEM_BLOCK;
+            }
+            return res;
+        }
+
+        // Non-external case
+ 
         bool found = false;
 
         while (!found) {
             for (HostMemBlockIndex i = 0; i < blocks.size(); ++i) {
                 if (blocks[i].initialized &&
+                    !blocks[i].dedicated &&
                     blocks[i].initResult == VK_SUCCESS &&
                     canSubAlloc(
                         blocks[i].subAlloc,
@@ -1964,10 +2120,7 @@ public:
             !exportAllocateInfoPtr &&
             !importAhbInfoPtr &&
             !importBufferCollectionInfoPtr &&
-            !importVmoInfoPtr &&
-            !isHostVisibleMemoryTypeIndexForGuest(
-                &mHostVisibleMemoryVirtInfo,
-                pAllocateInfo->memoryTypeIndex);
+            !importVmoInfoPtr;
 
         if (!exportAllocateInfoPtr &&
             (importAhbInfoPtr || importBufferCollectionInfoPtr || importVmoInfoPtr) &&
@@ -1976,8 +2129,8 @@ public:
                 &mHostVisibleMemoryVirtInfo,
                 pAllocateInfo->memoryTypeIndex)) {
             ALOGE("FATAL: It is not yet supported to import-allocate "
-                  "external memory that is both host visible and dedicated.");
-            abort();
+                  "external memory that is both host visible and dedicated.\n");
+            ALOGE("...trying anyway\n");
         }
 
         if (shouldPassThroughDedicatedAllocInfo &&
@@ -2249,14 +2402,16 @@ public:
             ALOGE("%s: Host visible export/import allocation "
                   "of Android hardware buffers is not supported.",
                   __func__);
-            abort();
+            ALOGE("%s: trying anyway.........\n", __func__);
+            // abort();
         }
 
         if (vmo_handle != ZX_HANDLE_INVALID) {
             ALOGE("%s: Host visible export/import allocation "
                   "of VMO is not supported yet.",
                   __func__);
-            abort();
+            ALOGE("%s: trying anyway.........\n", __func__);
+            // abort();
         }
 
         // Host visible memory, non external
@@ -2312,8 +2467,11 @@ public:
                 deviceInfo);
 
         if (blockIndex == (HostMemBlockIndex) INVALID_HOST_MEM_BLOCK) {
+            ALOGD("%s: invalid host mem block!!!!!!!\n", __func__);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
+
+        ALOGD("%s: block index: %zu\n", __func__, blockIndex);
 
         VkDeviceMemory_Info virtualMemInfo;
 
@@ -2327,9 +2485,11 @@ public:
         virtualMemInfo.mappedPtr = virtualMemInfo.subAlloc.mappedPtr;
         virtualMemInfo.memoryTypeIndex = finalAllocInfo.memoryTypeIndex;
         virtualMemInfo.directMapped = true;
+        virtualMemInfo.ahw = ahw;
+        virtualMemInfo.vmoHandle = vmo_handle;
 
-        D("host visible alloc (direct, suballoc): "
-          "size 0x%llx ptr %p mapped size 0x%llx",
+        ALOGD("host visible alloc (direct, suballoc): "
+          "size 0x%llx ptr %p mapped size 0x%llx\n",
           (unsigned long long)virtualMemInfo.allocationSize, virtualMemInfo.mappedPtr,
           (unsigned long long)virtualMemInfo.mappedSize);
 
@@ -2416,9 +2576,7 @@ public:
         uint32_t normalBits) {
         uint32_t res = 0;
         for (uint32_t i = 0; i < VK_MAX_MEMORY_TYPES; ++i) {
-            if (normalBits & (1 << i) &&
-                !isHostVisibleMemoryTypeIndexForGuest(
-                    &mHostVisibleMemoryVirtInfo, i)) {
+            if (normalBits & (1 << i)) {
                 res |= (1 << i);
             }
         }

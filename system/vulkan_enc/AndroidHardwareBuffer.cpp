@@ -149,7 +149,9 @@ VkResult getMemoryAndroidHardwareBufferANDROID(struct AHardwareBuffer **pBuffer)
     * memory was created."
     */
 
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
     if (!pBuffer) return VK_ERROR_OUT_OF_HOST_MEMORY;
+        ALOGD("%s:%d arrive\n", __func__, __LINE__);
     if (!(*pBuffer)) return VK_ERROR_OUT_OF_HOST_MEMORY;
 
     AHardwareBuffer_acquire(*pBuffer);
@@ -230,9 +232,11 @@ VkResult createAndroidHardwareBuffer(
     };
 
     if (AHardwareBuffer_allocate(&desc, &ahw) != 0) {
+        ALOGD("%s: failed to AHardwareBuffer_allocate\n", __func__);
         return VK_ERROR_OUT_OF_HOST_MEMORY;
     }
 
+    ALOGD("%s: Success allocate AHB\n", __func__);
     *out = ahw;
 
     return VK_SUCCESS;

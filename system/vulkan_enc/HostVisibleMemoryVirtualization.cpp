@@ -278,7 +278,7 @@ void subAllocHostMemory(
              alloc->nonCoherentAtomSize - 1) /
             alloc->nonCoherentAtomSize);
 
-    ALOGV("%s: alloc size %u mapped size %u ncaSize %u\n", __func__,
+    ALOGD("%s: alloc size %u mapped size %u ncaSize %u\n", __func__,
             (unsigned int)pAllocateInfo->allocationSize,
             (unsigned int)mappedSize,
             (unsigned int)alloc->nonCoherentAtomSize);
