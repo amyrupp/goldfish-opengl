@@ -2710,8 +2710,10 @@ void marshal_VkGraphicsPipelineCreateInfo(
         marshal_VkPipelineDynamicStateCreateInfo(vkStream, (const VkPipelineDynamicStateCreateInfo*)(forMarshaling->pDynamicState));
     }
     uint64_t cgen_var_81;
+    fprintf(stderr, "%s: marshal pipeline layout %p\n", __func__, (void*)(forMarshaling->layout));
     vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->layout, &cgen_var_81, 1);
     vkStream->write((uint64_t*)&cgen_var_81, 1 * 8);
+    fprintf(stderr, "%s: wrote: 0x%llx\n", __func__, (unsigned long long)cgen_var_81);
     uint64_t cgen_var_82;
     vkStream->handleMapping()->mapHandles_VkRenderPass_u64(&forMarshaling->renderPass, &cgen_var_82, 1);
     vkStream->write((uint64_t*)&cgen_var_82, 1 * 8);

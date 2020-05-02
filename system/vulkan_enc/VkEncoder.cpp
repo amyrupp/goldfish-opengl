@@ -4909,6 +4909,10 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     const VkAllocationCallbacks* pAllocator,
     VkPipeline* pPipelines)
 {
+
+    for (uint32_t i = 0;i < createInfoCount; ++i) {
+        fprintf(stderr, "%s: call. pLayout: %p\n", __func__, (void*)(pCreateInfos[i].layout));
+    }
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkCreateGraphicsPipelines encode");
     mImpl->log("start vkCreateGraphicsPipelines");
@@ -5020,6 +5024,11 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         stream->alloc((void**)&cgen_var_352, ((createInfoCount)) * 8);
         stream->read((uint64_t*)cgen_var_352, ((createInfoCount)) * 8);
         stream->handleMapping()->mapHandles_u64_VkPipeline(cgen_var_352, (VkPipeline*)pPipelines, ((createInfoCount)));
+        for (uint32_t i = 0; i < createInfoCount; ++i) {
+        fprintf(stderr, "%s: host pipeline 0x%llx -> guest pipeline %p\n", __func__,
+                (unsigned long long)(cgen_var_352[i]),
+                pPipelines[i]);
+        }
     }
     stream->unsetHandleMapping();
     AEMU_SCOPED_TRACE("vkCreateGraphicsPipelines returnUnmarshal");
@@ -5029,6 +5038,9 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     stream->clearPool();
     pool->freeAll();
     mImpl->log("finish vkCreateGraphicsPipelines");;
+    for (uint32_t i = 0; i < createInfoCount; ++i) {
+        fprintf(stderr, "%s: create gfx pipeline %p\n", __func__, pPipelines[i]);
+    }
     return vkCreateGraphicsPipelines_VkResult_return;
 }
 
@@ -5322,6 +5334,7 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     stream->clearPool();
     pool->freeAll();
     mImpl->log("finish vkCreatePipelineLayout");;
+    fprintf(stderr, "%s: call. layout: %p\n", __func__, (void*)(*pPipelineLayout));
     return vkCreatePipelineLayout_VkResult_return;
 }
 
@@ -5330,6 +5343,7 @@ void VkEncoder::vkDestroyPipelineLayout(
     VkPipelineLayout pipelineLayout,
     const VkAllocationCallbacks* pAllocator)
 {
+    fprintf(stderr, "%s: call. layout: %p\n", __func__, pipelineLayout);
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkDestroyPipelineLayout encode");
     mImpl->log("start vkDestroyPipelineLayout");
@@ -7079,6 +7093,7 @@ void VkEncoder::vkCmdBindPipeline(
     VkPipelineBindPoint pipelineBindPoint,
     VkPipeline pipeline)
 {
+    fprintf(stderr, "%s: vkcmdbindpipeline: %p\n", __func__, pipeline);
     AutoLock encoderLock(mImpl->lock);
     AEMU_SCOPED_TRACE("vkCmdBindPipeline encode");
     mImpl->log("start vkCmdBindPipeline");
@@ -7114,6 +7129,8 @@ void VkEncoder::vkCmdBindPipeline(
     stream->write((VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
     uint64_t cgen_var_508;
     stream->handleMapping()->mapHandles_VkPipeline_u64(&local_pipeline, &cgen_var_508, 1);
+    fprintf(stderr, "%s: guest pipeline handle %p %p -> host 0x%llx\n", __func__,
+            (void*)local_pipeline, (void*)pipeline, (unsigned long long)cgen_var_508);
     stream->write((uint64_t*)&cgen_var_508, 1 * 8);
     AEMU_SCOPED_TRACE("vkCmdBindPipeline readParams");
     AEMU_SCOPED_TRACE("vkCmdBindPipeline returnUnmarshal");
