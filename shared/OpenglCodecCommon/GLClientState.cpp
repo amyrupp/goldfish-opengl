@@ -15,7 +15,7 @@
 */
 #include "GLClientState.h"
 #include "GLESTextureUtils.h"
-#include "ErrorLog.h"
+#include <ErrorLog.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -1,0 +1,21 @@
+cc_library_shared {
+    name: "libGLESv1_CM_emulation",
+    vendor: true,
+    relative_install_path: "egl",
+    srcs: [
+        "gl.cpp",
+    ],
+    shared_libs: [
+        "libOpenglSystemCommon",
+        "lib_renderControl_enc",
+        "libGLESv1_enc",
+    ],
+    static_libs: [
+        "libHostConnection.ranchu",
+        "libThreadInfo.ranchu",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"GLES_emulation\"",
+        "-DGL_GLEXT_PROTOTYPES",
+    ],
+}

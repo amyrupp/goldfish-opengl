@@ -1,3 +1,6 @@
+#TODO
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 ifneq (false,$(BUILD_EMULATOR_OPENGL_DRIVER))
 
 LOCAL_PATH := $(call my-dir)
@@ -31,3 +34,5 @@ $(eval $(call gralloc_recipe,$(TARGET_BOARD_PLATFORM)))
 endif  # defined(BRILLO)
 
 endif # BUILD_EMULATOR_OPENGL_DRIVER != false
+
+endif

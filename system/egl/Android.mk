@@ -1,3 +1,5 @@
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 ifneq (false,$(BUILD_EMULATOR_OPENGL_DRIVER))
 
 LOCAL_PATH := $(call my-dir)
@@ -57,3 +59,5 @@ include $(BUILD_PREBUILT)
 endif # TARGET_PRODUCT in 'full full_x86 full_mips sdk sdk_x86 sdk_mips google_sdk google_sdk_x86 google_sdk_mips')
 
 endif # BUILD_EMULATOR_OPENGL_DRIVER != false
+
+endif

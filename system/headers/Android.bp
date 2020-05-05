@@ -1,0 +1,95 @@
+cc_library_headers {
+    name: "KHR_headers.ranchu",
+    vendor: true,
+    export_include_dirs: [
+        "KHR.include",
+    ],
+}
+
+cc_library_headers {
+    name: "GL_base_types_headers.ranchu",
+    vendor: true,
+    header_libs: [
+        "KHR_headers.ranchu",
+    ],
+    export_header_lib_headers: [
+        "KHR_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "GLBaseTypes.include",
+    ],
+}
+
+cc_library_headers {
+    name: "EGL_headers.ranchu",
+    vendor: true,
+    header_libs: [
+        "KHR_headers.ranchu",
+    ],
+    export_header_lib_headers: [
+        "KHR_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "EGL.include",
+    ],
+}
+
+cc_library_headers {
+    name: "ETC1_headers.ranchu",
+    vendor: true,
+    export_include_dirs: [
+        "ETC1.include",
+    ],
+}
+
+cc_library_headers {
+    name: "GLES_headers.ranchu",
+    vendor: true,
+    export_include_dirs: [
+        "GLES.include",
+    ],
+}
+
+cc_library_headers {
+    name: "GLES2_headers.ranchu",
+    vendor: true,
+    header_libs: [
+        "KHR_headers.ranchu",
+    ],
+    export_header_lib_headers: [
+        "KHR_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "GLES2.include",
+    ],
+}
+
+cc_library_headers {
+    name: "GLES3_headers.ranchu",
+    vendor: true,
+    export_include_dirs: [
+        "GLES3.include",
+    ],
+}
+
+cc_library_headers {
+    name: "ErrorLog_headers.ranchu",
+    vendor: true,
+    shared_libs: [
+        "liblog",
+    ],
+    export_shared_lib_headers: [
+        "liblog",
+    ],
+    export_include_dirs: [
+        "ErrorLog.include",
+    ],
+}
+
+cc_library_headers {
+    name: "KeyedVectorUtils.ranchu",
+    vendor: true,
+    export_include_dirs: [
+        "KeyedVectorUtils.include",
+    ],
+}

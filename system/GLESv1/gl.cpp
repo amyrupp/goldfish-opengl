@@ -14,12 +14,12 @@
 * limitations under the License.
 */
 
+#include <ErrorLog.h>
+#include <GLES/gl.h>
+#include <GLES/glext.h>
+#include <HostConnection.h>
 #include "EGLClientIface.h"
-#include "HostConnection.h"
 #include "GLEncoder.h"
-#include "GLES/gl.h"
-#include "GLES/glext.h"
-#include "ErrorLog.h"
 #include "ThreadInfo.h"
 #include "EGLImage.h"
 
@@ -27,7 +27,7 @@
 //XXX: fix this macro to get the context from fast tls path
 #define GET_CONTEXT GLEncoder * ctx = getEGLThreadInfo()->hostConn->glEncoder();
 
-#include "gl_entry.cpp"
+//#include "gl_entry.cpp"
 
 //The functions table
 #include "gl_ftable.h"

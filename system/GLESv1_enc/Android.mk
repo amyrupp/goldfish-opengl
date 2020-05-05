@@ -1,3 +1,5 @@
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 LOCAL_PATH := $(call my-dir)
 
 ### GLESv1_enc Encoder ###########################################
@@ -17,3 +19,5 @@ $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-export,C_INCLUDES,$(intermediates))
 
 $(call emugl-end-module)
+
+endif

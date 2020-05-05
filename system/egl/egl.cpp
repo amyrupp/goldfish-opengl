@@ -20,11 +20,7 @@
 #include "eglDisplay.h"
 #include "eglSync.h"
 #include "egl_ftable.h"
-#if PLATFORM_SDK_VERSION < 26
-#include <cutils/log.h>
-#else
 #include <log/log.h>
-#endif
 #include <cutils/properties.h>
 #include "goldfish_sync.h"
 #include "GLClientState.h"
@@ -34,8 +30,7 @@
 #include "EGLImage.h"
 #include "ProcessPipe.h"
 
-#define ALLOW_DEPRECATED_QEMU_PIPE_HEADERS
-#include <qemu_pipe.h>
+#include <qemu_pipe_bp.h>
 
 #include "GLEncoder.h"
 #ifdef WITH_GLES2
@@ -44,21 +39,7 @@
 
 #include <GLES3/gl31.h>
 
-#if PLATFORM_SDK_VERSION < 18
-#define override
-#endif
-
-#if PLATFORM_SDK_VERSION >= 16
 #include <system/window.h>
-#else // PLATFORM_SDK_VERSION >= 16
-#include <private/ui/android_natives_priv.h>
-#endif // PLATFORM_SDK_VERSION >= 16
-
-#if PLATFORM_SDK_VERSION <= 16
-#define queueBuffer_DEPRECATED queueBuffer
-#define dequeueBuffer_DEPRECATED dequeueBuffer
-#define cancelBuffer_DEPRECATED cancelBuffer
-#endif // PLATFORM_SDK_VERSION <= 16
 
 #define DEBUG_EGL 0
 
@@ -539,12 +520,6 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
 
-#if PLATFORM_SDK_VERSION <= 16
-    rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
-    // equivalent to glFinish if no native sync
-    eglWaitClient();
-    nativeWindow->queueBuffer(nativeWindow, buffer);
-#else
     if (rcEnc->hasNativeSync()) {
         rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
         createGoldfishOpenGLNativeSync(&presentFenceFd);
@@ -556,16 +531,7 @@ EGLBoolean egl_window_surface_t::swapBuffers()
 
     DPRINT("queueBuffer with fence %d", presentFenceFd);
     nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
-#endif
 
-    DPRINT("calling dequeueBuffer...");
-
-#if PLATFORM_SDK_VERSION <= 16
-    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer)) {
-        buffer = NULL;
-        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
-    }
-#else
     int acquireFenceFd = -1;
     if (nativeWindow->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
         buffer = NULL;
@@ -577,7 +543,6 @@ EGLBoolean egl_window_surface_t::swapBuffers()
     if (acquireFenceFd > 0) {
         close(acquireFenceFd);
     }
-#endif
 
     rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
             grallocHelper->getHostHandle(buffer->handle));
@@ -971,29 +936,12 @@ EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig 
         attribs_size++; //for the terminating EGL_NONE
     }
 
-    // API 19 passes EGL_SWAP_BEHAVIOR_PRESERVED_BIT to surface type,
-    // while the host never supports it.
-    // We remove the bit here.
-    EGLint* local_attrib_list = NULL;
-    if (PLATFORM_SDK_VERSION <= 19) {
-        local_attrib_list = new EGLint[attribs_size];
-        memcpy(local_attrib_list, attrib_list, attribs_size * sizeof(EGLint));
-        EGLint* local_attrib_p = local_attrib_list;
-        while (local_attrib_p[0] != EGL_NONE) {
-            if (local_attrib_p[0] == EGL_SURFACE_TYPE) {
-                local_attrib_p[1] &= ~(EGLint)EGL_SWAP_BEHAVIOR_PRESERVED_BIT;
-            }
-            local_attrib_p += 2;
-        }
-    }
-
     uint32_t* tempConfigs[config_size];
     DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
     *num_config = rcEnc->rcChooseConfig(rcEnc,
-            local_attrib_list ? local_attrib_list:(EGLint*)attrib_list,
+            (EGLint*)attrib_list,
             attribs_size * sizeof(EGLint), (uint32_t*)tempConfigs, config_size);
 
-    if (local_attrib_list) delete [] local_attrib_list;
     if (*num_config <= 0) {
         EGLint err = -(*num_config);
         *num_config = 0;

@@ -19,7 +19,7 @@
 #include "Resources.h"
 #include "VkEncoder.h"
 
-#include "../OpenglSystemCommon/EmulatorFeatureInfo.h"
+#include <EmulatorFeatureInfo.h>
 
 #include <log/log.h>
 

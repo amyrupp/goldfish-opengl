@@ -1,0 +1,55 @@
+cc_library_shared {
+    name: "libOpenglSystemCommon",
+    vendor: true,
+    srcs: [
+        "FormatConversions.cpp",
+        "QemuPipeStream.cpp",
+        "ProcessPipe.cpp",
+        "AddressSpaceStream.cpp",
+        "VirtioGpuStream.cpp",
+        "VirtioGpuPipeStream.cpp",
+    ],
+    shared_libs: [
+        "libOpenglCodecCommon",
+        "libGLESv1_enc",
+        "libGLESv2_enc",
+//        "libvulkan_enc",
+        "lib_renderControl_enc",
+        "libandroidemu",
+        "libcutils",
+        "libdrm",
+        "libminigbm",
+        "liblog",
+    ],
+    static_libs: [
+        "libqemupipe.ranchu",
+        "libStream.ranchu",
+    ],
+    header_libs: [
+        "libEmulatorFeatureInfo.ranchu",
+        "libnativebase_headers",
+        "libhardware_headers",
+        "vulkan_headers",
+        "libgralloc_cb.ranchu",
+        "bionic_libc_platform_headers",
+    ],
+    export_shared_lib_headers: [
+        "libOpenglCodecCommon",
+        "libGLESv2_enc",
+        "lib_renderControl_enc",
+    ],
+    export_header_lib_headers: [
+        "libnativebase_headers",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"libOpenglSystemCommon\"",
+        "-DVIRTIO_GPU",
+        "-DGOLDFISH_VULKAN",
+        "-Wno-unused-private-field",
+        "-Wno-unused-variable",
+        "-Wno-unused-parameter",
+    ],
+}

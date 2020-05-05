@@ -1,0 +1,26 @@
+cc_library_static {
+    name: "libThreadInfo.ranchu",
+    vendor: true,
+    srcs: [
+        "ThreadInfo.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+    ],
+    static_libs: [
+        "libHostConnection.ranchu",
+    ],
+    whole_static_libs: [
+        "libHostConnection.ranchu",
+    ],
+    header_libs: [
+        "EGL_headers.ranchu",
+        "bionic_libc_platform_headers",
+    ],
+    export_header_lib_headers: [
+        "EGL_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+}

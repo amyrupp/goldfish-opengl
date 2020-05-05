@@ -1,3 +1,5 @@
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 LOCAL_PATH := $(call my-dir)
 
 ### GLESv1 implementation ###########################################
@@ -14,3 +16,5 @@ else
 endif
 
 $(call emugl-end-module)
+
+endif
