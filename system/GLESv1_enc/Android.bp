@@ -1,0 +1,36 @@
+cc_library_shared {
+    name: "libGLESv1_enc",
+    vendor: true,
+    srcs: [
+        "GLEncoder.cpp",
+        "GLEncoderUtils.cpp",
+        "gl_client_context.cpp",
+        "gl_enc.cpp",
+        "gl_entry.cpp",
+    ],
+    shared_libs: [
+        "libOpenglCodecCommon",
+        "libGLESv2_enc",
+        "liblog",
+    ],
+    static_libs: [
+        "libChecksumCalculator.ranchu",
+        "libGlUtils.ranchu",
+    ],
+    header_libs: [
+        "GL_base_types_headers.ranchu",
+    ],
+    export_static_lib_headers: [
+        "libChecksumCalculator.ranchu",
+        "libGlUtils.ranchu",
+    ],
+    export_header_lib_headers: [
+        "GL_base_types_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"emuglGLESv1_enc\"",
+    ],
+}

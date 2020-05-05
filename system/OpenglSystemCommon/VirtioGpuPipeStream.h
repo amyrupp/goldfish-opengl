@@ -15,11 +15,8 @@
  */
 
 #pragma once
-
-#include "HostConnection.h"
-#include "IOStream.h"
-
 #include <stdlib.h>
+#include <IOStream.h>
 
 /* This file implements an IOStream that uses VIRTGPU TRANSFER* ioctls on a
  * virtio-gpu DRM rendernode device to communicate with a goldfish-pipe

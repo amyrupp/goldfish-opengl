@@ -29,8 +29,8 @@
 #include "services/service_connector.h"
 #endif
 
-#include "HostConnection.h"
-#include "ResourceTracker.h"
+#include <HostConnection.h>
+#include <ResourceTracker.h>
 #include "VkEncoder.h"
 
 #include "func_table.h"

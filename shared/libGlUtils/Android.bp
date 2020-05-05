@@ -1,0 +1,20 @@
+cc_library_static {
+    name: "libGlUtils.ranchu",
+    vendor: true,
+    srcs: [
+        "glUtils.cpp",
+    ],
+    header_libs: [
+        "GLES_headers.ranchu",
+        "GLES2_headers.ranchu",
+        "GLES3_headers.ranchu",
+        "ErrorLog_headers.ranchu",
+    ],
+    export_header_lib_headers: [
+        "GLES_headers.ranchu",
+        "GLES2_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+}

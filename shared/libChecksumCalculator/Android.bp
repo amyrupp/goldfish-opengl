@@ -1,0 +1,10 @@
+cc_library_static {
+    name: "libChecksumCalculator.ranchu",
+    vendor: true,
+    srcs: [
+        "ChecksumCalculator.cpp",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+}

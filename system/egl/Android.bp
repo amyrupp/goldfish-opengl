@@ -1,0 +1,38 @@
+cc_library_shared {
+    name: "libEGL_emulation",
+    vendor: true,
+    relative_install_path: "egl",
+    srcs: [
+        "eglDisplay.cpp",
+        "egl.cpp",
+        "ClientAPIExts.cpp",
+    ],
+    shared_libs: [
+        "libGLESv1_enc",
+        "libOpenglSystemCommon",
+        "libdl",
+        "libnativewindow",
+    ],
+    static_libs: [
+        "libqemupipe.ranchu",
+        "libHostConnection.ranchu",
+        "libThreadInfo.ranchu",
+        "libarect",
+    ],
+    header_libs: [
+        "GLES3_headers.ranchu",
+        "libui_headers",
+        "libhardware_headers",
+        "libnativebase_headers",
+        "KeyedVectorUtils.ranchu",
+    ],
+    export_shared_lib_headers: [
+        "libOpenglSystemCommon",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"EGL_emulation\"",
+        "-DEGL_EGLEXT_PROTOTYPES",
+        "-DWITH_GLES2",
+        "-Wno-gnu-designator",
+    ],
+}

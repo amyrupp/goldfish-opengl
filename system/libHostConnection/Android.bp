@@ -1,0 +1,42 @@
+cc_library_headers {
+    name: "libHostConnection.ProcessPipe.ranchu",
+    vendor: true,
+    shared_libs: [
+        "lib_renderControl_enc",
+    ],
+    header_libs: [
+        "libEmulatorFeatureInfo.ranchu",
+    ],
+    export_shared_lib_headers: [
+        "lib_renderControl_enc",
+    ],
+    export_header_lib_headers: [
+        "libEmulatorFeatureInfo.ranchu",
+    ],
+    export_include_dirs: [
+        "ProcessPipe.include",
+    ],
+}
+
+cc_library_static {
+    name: "libHostConnection.ranchu",
+    vendor: true,
+    shared_libs: [
+        "libOpenglCodecCommon",
+        "libGLESv2_enc",
+    ],
+    header_libs: [
+        "libEmulatorFeatureInfo.ranchu",
+        "libHostConnection.ProcessPipe.ranchu",
+    ],
+    export_shared_lib_headers: [
+        "libGLESv2_enc",
+    ],
+    export_header_lib_headers: [
+        "libEmulatorFeatureInfo.ranchu",
+        "libHostConnection.ProcessPipe.ranchu",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+}

@@ -14,7 +14,7 @@
 // limitations under the License.
 #include "AndroidHardwareBuffer.h"
 
-#include "../OpenglSystemCommon/HostConnection.h"
+#include <HostConnection.h>
 
 #include "vk_format_info.h"
 #include "vk_util.h"

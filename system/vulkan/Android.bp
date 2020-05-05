@@ -1,0 +1,32 @@
+cc_library_shared {
+    name: "vulkan.ranchu",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: [
+        "func_table.cpp",
+        "goldfish_vulkan.cpp",
+    ],
+    shared_libs: [
+        "libOpenglSystemCommon",
+        "libvulkan_enc",
+        "lib_renderControl_enc",
+        "libandroidemu",
+    ],
+    static_libs: [
+        "libHostConnection.ranchu",
+    ],
+    header_libs: [
+        "hwvulkan_headers",
+        "vulkan_headers",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"goldfish_vulkan\"",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+        "-DVK_NO_PROTOTYPES",
+        "-fvisibility=hidden",
+        "-fstrict-aliasing",
+        "-Wno-missing-field-initializers",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+    ],
+}

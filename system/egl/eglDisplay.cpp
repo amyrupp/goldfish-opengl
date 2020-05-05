@@ -14,8 +14,8 @@
 * limitations under the License.
 */
 #include "eglDisplay.h"
-#include "HostConnection.h"
-#include "KeyedVectorUtils.h"
+#include <HostConnection.h>
+#include <KeyedVectorUtils.h>
 
 #ifdef HOST_BUILD
 #include "android/base/files/PathUtils.cpp"

@@ -1,3 +1,5 @@
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 LOCAL_PATH := $(call my-dir)
 
 $(call emugl-begin-shared-library,libOpenglSystemCommon)
@@ -64,3 +66,4 @@ $(call emugl-export,SHARED_LIBRARIES,android-emu-shared)
 endif
 
 $(call emugl-end-module)
+endif

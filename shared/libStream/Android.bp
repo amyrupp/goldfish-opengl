@@ -1,0 +1,18 @@
+cc_library_static {
+    name: "libStream.ranchu",
+    vendor: true,
+    srcs: [
+        "SocketStream.cpp",
+        "TcpStream.cpp",
+    ],
+    shared_libs: [
+        "libGLESv2_enc",
+        "libcutils",
+    ],
+    export_shared_lib_headers: [
+        "libGLESv2_enc",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+}
