@@ -1,3 +1,5 @@
+##mkbp: TODO
+
 LOCAL_PATH := $(call my-dir)
 
 ### GLESv2_enc Encoder ###########################################

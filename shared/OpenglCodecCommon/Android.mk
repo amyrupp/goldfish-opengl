@@ -1,3 +1,5 @@
+##mkbp: host+guest
+
 # This build script corresponds to a library containing many definitions
 # common to both the guest and the host. They relate to
 #
