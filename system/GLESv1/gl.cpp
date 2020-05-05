@@ -14,12 +14,12 @@
 * limitations under the License.
 */
 
+#include <ErrorLog.h>
 #include "EGLClientIface.h"
 #include "HostConnection.h"
 #include "GLEncoder.h"
 #include "GLES/gl.h"
 #include "GLES/glext.h"
-#include "ErrorLog.h"
 #include "ThreadInfo.h"
 #include "EGLImage.h"
 

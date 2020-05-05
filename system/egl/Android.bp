@@ -1,0 +1,31 @@
+cc_library {
+    name: "libEGL_emulation",
+    vendor: true,
+    relative_install_path: "egl",
+    srcs: [
+        "eglDisplay.cpp",
+        "egl.cpp",
+        "ClientAPIExts.cpp",
+    ],
+    shared_libs: [
+        "libOpenglSystemCommon",
+        "libdl",
+        "libnativewindow",
+    ],
+    static_libs: [
+        "libarect",
+    ],
+    header_libs: [
+        "libui_headers",
+        "libnativebase_headers",
+    ],
+    export_shared_lib_headers: [
+        "libOpenglSystemCommon",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"EGL_emulation\"",
+        "-DEGL_EGLEXT_PROTOTYPES",
+        "-DWITH_GLES2",
+        "-Wno-gnu-designator",
+    ],
+}

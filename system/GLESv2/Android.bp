@@ -1,0 +1,17 @@
+cc_library {
+    name: "libGLESv2_emulation",
+    vendor: true,
+    relative_install_path: "egl",
+    srcs: [
+        "gl2.cpp",
+    ],
+    shared_libs: [
+        "libOpenglSystemCommon",
+        "libGLESv2_enc",
+        "lib_renderControl_enc",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"GLESv2_emulation\"",
+        "-DGL_GLEXT_PROTOTYPES",
+    ],
+}

@@ -14,17 +14,19 @@
 // limitations under the License.
 
 #include "ResourceTracker.h"
+#include <errno.h>
+#include <unistd.h>
 
 #include "android/base/threads/AndroidWorkPool.h"
 
 #include "goldfish_vk_private_defs.h"
 
-#include "../OpenglSystemCommon/EmulatorFeatureInfo.h"
-#include "../OpenglSystemCommon/HostConnection.h"
+//#include "../OpenglSystemCommon/EmulatorFeatureInfo.h"
+//#include "../OpenglSystemCommon/HostConnection.h"
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
 
-#include "../egl/goldfish_sync.h"
+//#include "../egl/goldfish_sync.h"
 
 typedef uint32_t zx_handle_t;
 #define ZX_HANDLE_INVALID         ((zx_handle_t)0)

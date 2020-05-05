@@ -15,10 +15,9 @@
 */
 #include "glUtils.h"
 #include <string.h>
-#include "ErrorLog.h"
-#include <IOStream.h>
-
 #include <GLES3/gl31.h>
+#include <ErrorLog.h>
+//#include <IOStream.h>
 
 size_t glSizeof(GLenum type)
 {
@@ -450,6 +449,7 @@ void glUtilsPackPointerData(unsigned char *dst, unsigned char *src,
     }
 }
 
+#if 0
 void glUtilsWritePackPointerData(void* _stream, unsigned char *src,
                                  int size, GLenum type, unsigned int stride,
                                  unsigned int datalen)
@@ -468,6 +468,7 @@ void glUtilsWritePackPointerData(void* _stream, unsigned char *src,
         }
     }
 }
+#endif
 
 #ifndef GL_RGBA16F
 #define GL_RGBA16F                        0x881A

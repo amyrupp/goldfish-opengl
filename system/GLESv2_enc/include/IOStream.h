@@ -18,8 +18,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-
-#include "ErrorLog.h"
+#include <ErrorLog.h>
 
 class IOStream {
 public:

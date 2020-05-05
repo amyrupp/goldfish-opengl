@@ -1,3 +1,5 @@
+ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+
 # This build script corresponds to a library containing many definitions
 # common to both the guest and the host. They relate to
 #
@@ -44,3 +46,5 @@ endif
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-end-module)
+
+endif

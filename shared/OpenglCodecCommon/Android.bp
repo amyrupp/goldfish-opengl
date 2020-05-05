@@ -1,5 +1,39 @@
-cc_library_headers {
-    name: "goldfish_pipe_headers",
-    vendor_available: true,
-    export_include_dirs: ["."],
+cc_library_shared {
+    name: "libOpenglCodecCommon",
+    vendor: true,
+    srcs: [
+        "GLClientState.cpp",
+        "GLESTextureUtils.cpp",
+        "GLSharedGroup.cpp",
+        "IndexRangeCache.cpp",
+        "auto_goldfish_dma_context.cpp",
+        "goldfish_address_space.cpp",
+        "goldfish_dma.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+    ],
+    static_libs: [
+        "libGlUtils.ranchu",
+        "libqemupipe.ranchu",
+    ],
+    header_libs: [
+        "GLES_headers.ranchu",
+        "GLES2_headers.ranchu",
+        "GLES3_headers.ranchu",
+        "KHR_headers.ranchu",
+        "ErrorLog_headers.ranchu",
+    ],
+    export_shared_lib_headers: [
+        "libutils",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"eglCodecCommon\"",
+        "-Wno-unused-private-field",
+    ],
 }

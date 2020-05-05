@@ -17,7 +17,7 @@
 #define __SOCKET_STREAM_H
 
 #include <stdlib.h>
-#include "IOStream.h"
+#include <IOStream.h>
 
 class SocketStream : public IOStream {
 public:

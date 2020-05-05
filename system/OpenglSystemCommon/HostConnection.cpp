@@ -66,15 +66,14 @@ using goldfish_vk::VkEncoder;
 #include "QemuPipeStream.h"
 #include "TcpStream.h"
 #include "ThreadInfo.h"
-#define ALLOW_DEPRECATED_QEMU_PIPE_HEADERS
-#include "gralloc_cb.h"
+#include <gralloc_cb_bp.h>
 
 #ifdef VIRTIO_GPU
 
 #include "VirtioGpuStream.h"
 #include "VirtioGpuPipeStream.h"
 
-#include <cros_gralloc_handle.h>
+#include <cros_gralloc/cros_gralloc_handle.h>
 #include <drm/virtgpu_drm.h>
 #include <xf86drm.h>
 
@@ -82,11 +81,7 @@ using goldfish_vk::VkEncoder;
 
 #undef LOG_TAG
 #define LOG_TAG "HostConnection"
-#if PLATFORM_SDK_VERSION < 26
-#include <cutils/log.h>
-#else
 #include <log/log.h>
-#endif
 
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468

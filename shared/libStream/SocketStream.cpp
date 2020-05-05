@@ -13,6 +13,7 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+
 #include "SocketStream.h"
 #include <cutils/sockets.h>
 #include <errno.h>

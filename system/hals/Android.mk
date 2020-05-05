@@ -1,3 +1,5 @@
+##mkbp: guest
+
 #
 # Copyright 2015 The Android Open-Source Project
 #
@@ -34,7 +36,10 @@ LOCAL_SHARED_LIBRARIES += \
     liblog \
     libutils
 
-LOCAL_STATIC_LIBRARIES += libqemupipe.ranchu
+LOCAL_STATIC_LIBRARIES += \
+    libqemupipe.ranchu \
+    libGlUtils.ranchu
+
 LOCAL_HEADER_LIBRARIES += libgralloc_cb.ranchu
 
 LOCAL_C_INCLUDES += \

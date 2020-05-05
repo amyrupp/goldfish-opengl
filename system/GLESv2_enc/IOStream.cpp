@@ -1,11 +1,7 @@
-#include "IOStream.h"
-
-#include "GL2Encoder.h"
-
+#include <IOStream.h>
 #include <GLES3/gl31.h>
-
+#include <GL2Encoder.h>
 #include <vector>
-
 #include <assert.h>
 
 void IOStream::readbackPixels(void* context, int width, int height, unsigned int format, unsigned int type, void* pixels) {

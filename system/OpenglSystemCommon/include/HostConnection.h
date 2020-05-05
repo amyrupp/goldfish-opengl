@@ -38,7 +38,7 @@ class GL2Encoder;
 struct gl2_client_context_t;
 
 namespace goldfish_vk {
-class VkEncoder;
+struct VkEncoder;
 }
 
 // ExtendedRCEncoderContext is an extended version of renderControl_encoder_context_t

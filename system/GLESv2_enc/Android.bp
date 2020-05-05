@@ -1,0 +1,37 @@
+cc_library_shared {
+    name: "libGLESv2_enc",
+    vendor: true,
+    srcs: [
+        "GL2EncoderUtils.cpp",
+        "GL2Encoder.cpp",
+        "GLESv2Validation.cpp",
+        "gl2_client_context.cpp",
+        "gl2_enc.cpp",
+        "gl2_entry.cpp",
+        "IOStream.cpp",
+    ],
+    shared_libs: [
+        "libOpenglCodecCommon",
+        "liblog",
+    ],
+    static_libs: [
+        "libChecksumCalculator.ranchu",
+        "libGlUtils.ranchu",
+    ],
+    header_libs: [
+        "GLES2_headers.ranchu",
+        "GLES3_headers.ranchu",
+        "GL_base_types_headers.ranchu",
+        "ErrorLog_headers.ranchu",
+    ],
+    export_header_lib_headers: [
+        "ErrorLog_headers.ranchu",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"emuglGLESv2_enc\"",
+        "-Wno-unused-private-field",
+    ],
+}
