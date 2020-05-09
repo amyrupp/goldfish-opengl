@@ -22,6 +22,30 @@
       "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c5534b_a0bd80f4",
+        "filename": "shared/OpenglCodecCommon/FixedBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-05-09T00:49:13Z",
+      "side": 0,
+      "message": "http://www.cplusplus.com/reference/vector/vector/resize/\n\nIf n is also greater than the current container capacity, an automatic reallocation of the allocated storage space takes place.\n\nstd::vector behaves exactly as we want.",
+      "parentUuid": "6aa1fd16_11969f7a",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
