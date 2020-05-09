@@ -94,6 +94,30 @@
       "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c3393b_3db0f719",
+        "filename": "shared/OpenglCodecCommon/FixedBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-05-09T00:58:23Z",
+      "side": 0,
+      "message": "ok, I think I get it now---resize to a lower size won\u0027t reallocate.",
+      "parentUuid": "5f129526_56bc4e33",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
