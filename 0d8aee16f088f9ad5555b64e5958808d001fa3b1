@@ -46,6 +46,30 @@
       "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06eb714_a9853af5",
+        "filename": "shared/OpenglCodecCommon/FixedBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-05-09T00:50:34Z",
+      "side": 0,
+      "message": "We also have\n\n\"If n is smaller than the current container size, the content is reduced to its first n elements, removing those beyond (and destroying them).\"\n\nvector may incur additional free()\u0027s or other ops, which would be slower than the no-op here",
+      "parentUuid": "84c5534b_a0bd80f4",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
