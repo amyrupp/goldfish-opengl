@@ -1,0 +1,9 @@
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Presubmit-Ready+1: Roman Kiryanov <rkir@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 09 May 2020 01:48:26 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1306118
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
