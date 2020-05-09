@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa1fd16_11969f7a",
+        "filename": "shared/OpenglCodecCommon/FixedBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-05-09T00:46:41Z",
+      "side": 0,
+      "message": "we should keep the optimization where it does not realloc on resize if there is enough space",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "0d8aee16f088f9ad5555b64e5958808d001fa3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
