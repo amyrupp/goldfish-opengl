@@ -18,6 +18,7 @@ LOCAL_CFLAGS += -Wno-unused-private-field
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-import,libOpenglCodecCommon$(GOLDFISH_OPENGL_LIB_SUFFIX))
+$(call emugl-export,SHARED_LIBRARIES,libandroidemu)
 
 $(call emugl-end-module)
 

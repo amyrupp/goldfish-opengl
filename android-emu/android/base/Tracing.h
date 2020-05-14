@@ -35,6 +35,25 @@ private:
     const char* const name_;
 };
 
+#define AEMU_SCOPED_PROPERTY_GUARDED_TRACE_PROPERTY_NAME "ro.boot.hardware.gfxstreamtrace"
+
+class ScopedPropertyGuardedTrace {
+public:
+    ScopedPropertyGuardedTrace(
+        const char* name) : name_(name) {
+        beginTraceImpl(name_);
+    }
+
+    ~ScopedPropertyGuardedTrace() {
+        endTraceImpl(name_);
+    }
+private:
+    void beginTraceImpl(const char* name);
+    void endTraceImpl(const char* name);
+
+    const char* const name_;
+};
+
 } // namespace base
 } // namespace android
 
@@ -43,3 +62,4 @@ private:
 #define AEMU_GENSYM(x) __AEMU_GENSYM1(x,__COUNTER__)
 
 #define AEMU_SCOPED_TRACE(tag) __attribute__ ((unused)) android::base::ScopedTrace AEMU_GENSYM(aemuScopedTrace_)(tag)
+#define AEMU_SCOPED_PROPERTY_GUARDED_TRACE(tag) __attribute__ ((unused)) android::base::ScopedPropertyGuardedTrace AEMU_GENSYM(aemuScopedPropertyGuardedTrace_)(tag)

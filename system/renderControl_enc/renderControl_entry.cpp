@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "renderControl_client_context.h"
+#include "../../android-emu/android/base/Tracing.h"
 
 extern "C" {
 	GLint rcGetRendererVersion();
@@ -65,294 +66,343 @@ void renderControl_client_context_t::setContextAccessor(CONTEXT_ACCESSOR_TYPE *f
 GLint rcGetRendererVersion()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetRendererVersion (guest)");
 	return ctx->rcGetRendererVersion(ctx);
 }
 
 EGLint rcGetEGLVersion(EGLint* major, EGLint* minor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetEGLVersion (guest)");
 	return ctx->rcGetEGLVersion(ctx, major, minor);
 }
 
 EGLint rcQueryEGLString(EGLenum name, void* buffer, EGLint bufferSize)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcQueryEGLString (guest)");
 	return ctx->rcQueryEGLString(ctx, name, buffer, bufferSize);
 }
 
 EGLint rcGetGLString(EGLenum name, void* buffer, EGLint bufferSize)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetGLString (guest)");
 	return ctx->rcGetGLString(ctx, name, buffer, bufferSize);
 }
 
 EGLint rcGetNumConfigs(uint32_t* numAttribs)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetNumConfigs (guest)");
 	return ctx->rcGetNumConfigs(ctx, numAttribs);
 }
 
 EGLint rcGetConfigs(uint32_t bufSize, GLuint* buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetConfigs (guest)");
 	return ctx->rcGetConfigs(ctx, bufSize, buffer);
 }
 
 EGLint rcChooseConfig(EGLint* attribs, uint32_t attribs_size, uint32_t* configs, uint32_t configs_size)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcChooseConfig (guest)");
 	return ctx->rcChooseConfig(ctx, attribs, attribs_size, configs, configs_size);
 }
 
 EGLint rcGetFBParam(EGLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetFBParam (guest)");
 	return ctx->rcGetFBParam(ctx, param);
 }
 
 uint32_t rcCreateContext(uint32_t config, uint32_t share, uint32_t glVersion)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateContext (guest)");
 	return ctx->rcCreateContext(ctx, config, share, glVersion);
 }
 
 void rcDestroyContext(uint32_t context)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcDestroyContext (guest)");
 	ctx->rcDestroyContext(ctx, context);
 }
 
 uint32_t rcCreateWindowSurface(uint32_t config, uint32_t width, uint32_t height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateWindowSurface (guest)");
 	return ctx->rcCreateWindowSurface(ctx, config, width, height);
 }
 
 void rcDestroyWindowSurface(uint32_t windowSurface)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcDestroyWindowSurface (guest)");
 	ctx->rcDestroyWindowSurface(ctx, windowSurface);
 }
 
 uint32_t rcCreateColorBuffer(uint32_t width, uint32_t height, GLenum internalFormat)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateColorBuffer (guest)");
 	return ctx->rcCreateColorBuffer(ctx, width, height, internalFormat);
 }
 
 void rcOpenColorBuffer(uint32_t colorbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcOpenColorBuffer (guest)");
 	ctx->rcOpenColorBuffer(ctx, colorbuffer);
 }
 
 void rcCloseColorBuffer(uint32_t colorbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCloseColorBuffer (guest)");
 	ctx->rcCloseColorBuffer(ctx, colorbuffer);
 }
 
 void rcSetWindowColorBuffer(uint32_t windowSurface, uint32_t colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSetWindowColorBuffer (guest)");
 	ctx->rcSetWindowColorBuffer(ctx, windowSurface, colorBuffer);
 }
 
 int rcFlushWindowColorBuffer(uint32_t windowSurface)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcFlushWindowColorBuffer (guest)");
 	return ctx->rcFlushWindowColorBuffer(ctx, windowSurface);
 }
 
 EGLint rcMakeCurrent(uint32_t context, uint32_t drawSurf, uint32_t readSurf)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcMakeCurrent (guest)");
 	return ctx->rcMakeCurrent(ctx, context, drawSurf, readSurf);
 }
 
 void rcFBPost(uint32_t colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcFBPost (guest)");
 	ctx->rcFBPost(ctx, colorBuffer);
 }
 
 void rcFBSetSwapInterval(EGLint interval)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcFBSetSwapInterval (guest)");
 	ctx->rcFBSetSwapInterval(ctx, interval);
 }
 
 void rcBindTexture(uint32_t colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcBindTexture (guest)");
 	ctx->rcBindTexture(ctx, colorBuffer);
 }
 
 void rcBindRenderbuffer(uint32_t colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcBindRenderbuffer (guest)");
 	ctx->rcBindRenderbuffer(ctx, colorBuffer);
 }
 
 EGLint rcColorBufferCacheFlush(uint32_t colorbuffer, EGLint postCount, int forRead)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcColorBufferCacheFlush (guest)");
 	return ctx->rcColorBufferCacheFlush(ctx, colorbuffer, postCount, forRead);
 }
 
 void rcReadColorBuffer(uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, GLenum format, GLenum type, void* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcReadColorBuffer (guest)");
 	ctx->rcReadColorBuffer(ctx, colorbuffer, x, y, width, height, format, type, pixels);
 }
 
 int rcUpdateColorBuffer(uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, GLenum format, GLenum type, void* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcUpdateColorBuffer (guest)");
 	return ctx->rcUpdateColorBuffer(ctx, colorbuffer, x, y, width, height, format, type, pixels);
 }
 
 int rcOpenColorBuffer2(uint32_t colorbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcOpenColorBuffer2 (guest)");
 	return ctx->rcOpenColorBuffer2(ctx, colorbuffer);
 }
 
 uint32_t rcCreateClientImage(uint32_t context, EGLenum target, GLuint buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateClientImage (guest)");
 	return ctx->rcCreateClientImage(ctx, context, target, buffer);
 }
 
 int rcDestroyClientImage(uint32_t image)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcDestroyClientImage (guest)");
 	return ctx->rcDestroyClientImage(ctx, image);
 }
 
 void rcSelectChecksumHelper(uint32_t newProtocol, uint32_t reserved)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSelectChecksumHelper (guest)");
 	ctx->rcSelectChecksumHelper(ctx, newProtocol, reserved);
 }
 
 void rcCreateSyncKHR(EGLenum type, EGLint* attribs, uint32_t num_attribs, int destroy_when_signaled, uint64_t* glsync_out, uint64_t* syncthread_out)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateSyncKHR (guest)");
 	ctx->rcCreateSyncKHR(ctx, type, attribs, num_attribs, destroy_when_signaled, glsync_out, syncthread_out);
 }
 
 EGLint rcClientWaitSyncKHR(uint64_t sync, EGLint flags, uint64_t timeout)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcClientWaitSyncKHR (guest)");
 	return ctx->rcClientWaitSyncKHR(ctx, sync, flags, timeout);
 }
 
 void rcFlushWindowColorBufferAsync(uint32_t windowSurface)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcFlushWindowColorBufferAsync (guest)");
 	ctx->rcFlushWindowColorBufferAsync(ctx, windowSurface);
 }
 
 int rcDestroySyncKHR(uint64_t sync)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcDestroySyncKHR (guest)");
 	return ctx->rcDestroySyncKHR(ctx, sync);
 }
 
 void rcSetPuid(uint64_t puid)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSetPuid (guest)");
 	ctx->rcSetPuid(ctx, puid);
 }
 
 int rcUpdateColorBufferDMA(uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, GLenum format, GLenum type, void* pixels, uint32_t pixels_size)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcUpdateColorBufferDMA (guest)");
 	return ctx->rcUpdateColorBufferDMA(ctx, colorbuffer, x, y, width, height, format, type, pixels, pixels_size);
 }
 
 uint32_t rcCreateColorBufferDMA(uint32_t width, uint32_t height, GLenum internalFormat, int frameworkFormat)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateColorBufferDMA (guest)");
 	return ctx->rcCreateColorBufferDMA(ctx, width, height, internalFormat, frameworkFormat);
 }
 
 void rcWaitSyncKHR(uint64_t sync, EGLint flags)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcWaitSyncKHR (guest)");
 	ctx->rcWaitSyncKHR(ctx, sync, flags);
 }
 
 GLint rcCompose(uint32_t bufferSize, void* buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCompose (guest)");
 	return ctx->rcCompose(ctx, bufferSize, buffer);
 }
 
 int rcCreateDisplay(uint32_t* displayId)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateDisplay (guest)");
 	return ctx->rcCreateDisplay(ctx, displayId);
 }
 
 int rcDestroyDisplay(uint32_t displayId)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcDestroyDisplay (guest)");
 	return ctx->rcDestroyDisplay(ctx, displayId);
 }
 
 int rcSetDisplayColorBuffer(uint32_t displayId, uint32_t colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSetDisplayColorBuffer (guest)");
 	return ctx->rcSetDisplayColorBuffer(ctx, displayId, colorBuffer);
 }
 
 int rcGetDisplayColorBuffer(uint32_t displayId, uint32_t* colorBuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetDisplayColorBuffer (guest)");
 	return ctx->rcGetDisplayColorBuffer(ctx, displayId, colorBuffer);
 }
 
 int rcGetColorBufferDisplay(uint32_t colorBuffer, uint32_t* displayId)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetColorBufferDisplay (guest)");
 	return ctx->rcGetColorBufferDisplay(ctx, colorBuffer, displayId);
 }
 
 int rcGetDisplayPose(uint32_t displayId, GLint* x, GLint* y, uint32_t* w, uint32_t* h)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcGetDisplayPose (guest)");
 	return ctx->rcGetDisplayPose(ctx, displayId, x, y, w, h);
 }
 
 int rcSetDisplayPose(uint32_t displayId, GLint x, GLint y, uint32_t w, uint32_t h)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSetDisplayPose (guest)");
 	return ctx->rcSetDisplayPose(ctx, displayId, x, y, w, h);
 }
 
 GLint rcSetColorBufferVulkanMode(uint32_t colorBuffer, uint32_t mode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcSetColorBufferVulkanMode (guest)");
 	return ctx->rcSetColorBufferVulkanMode(ctx, colorBuffer, mode);
 }
 
 void rcReadColorBufferYUV(uint32_t colorbuffer, GLint x, GLint y, GLint width, GLint height, void* pixels, uint32_t pixels_size)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcReadColorBufferYUV (guest)");
 	ctx->rcReadColorBufferYUV(ctx, colorbuffer, x, y, width, height, pixels, pixels_size);
 }
 
 int rcIsSyncSignaled(uint64_t sync)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcIsSyncSignaled (guest)");
 	return ctx->rcIsSyncSignaled(ctx, sync);
 }
 
 void rcCreateColorBufferWithHandle(uint32_t width, uint32_t height, GLenum internalFormat, uint32_t handle)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("rcCreateColorBufferWithHandle (guest)");
 	ctx->rcCreateColorBufferWithHandle(ctx, width, height, internalFormat, handle);
 }
 

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "gl2_client_context.h"
+#include "../../android-emu/android/base/Tracing.h"
 
 extern "C" {
 	void glActiveTexture(GLenum texture);
@@ -442,132 +443,154 @@ void gl2_client_context_t::setContextAccessor(CONTEXT_ACCESSOR_TYPE *f) { getCur
 void glActiveTexture(GLenum texture)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glActiveTexture (guest)");
 	ctx->glActiveTexture(ctx, texture);
 }
 
 void glAttachShader(GLuint program, GLuint shader)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glAttachShader (guest)");
 	ctx->glAttachShader(ctx, program, shader);
 }
 
 void glBindAttribLocation(GLuint program, GLuint index, const GLchar* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindAttribLocation (guest)");
 	ctx->glBindAttribLocation(ctx, program, index, name);
 }
 
 void glBindBuffer(GLenum target, GLuint buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindBuffer (guest)");
 	ctx->glBindBuffer(ctx, target, buffer);
 }
 
 void glBindFramebuffer(GLenum target, GLuint framebuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindFramebuffer (guest)");
 	ctx->glBindFramebuffer(ctx, target, framebuffer);
 }
 
 void glBindRenderbuffer(GLenum target, GLuint renderbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindRenderbuffer (guest)");
 	ctx->glBindRenderbuffer(ctx, target, renderbuffer);
 }
 
 void glBindTexture(GLenum target, GLuint texture)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindTexture (guest)");
 	ctx->glBindTexture(ctx, target, texture);
 }
 
 void glBlendColor(GLclampf red, GLclampf green, GLclampf blue, GLclampf alpha)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlendColor (guest)");
 	ctx->glBlendColor(ctx, red, green, blue, alpha);
 }
 
 void glBlendEquation(GLenum mode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlendEquation (guest)");
 	ctx->glBlendEquation(ctx, mode);
 }
 
 void glBlendEquationSeparate(GLenum modeRGB, GLenum modeAlpha)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlendEquationSeparate (guest)");
 	ctx->glBlendEquationSeparate(ctx, modeRGB, modeAlpha);
 }
 
 void glBlendFunc(GLenum sfactor, GLenum dfactor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlendFunc (guest)");
 	ctx->glBlendFunc(ctx, sfactor, dfactor);
 }
 
 void glBlendFuncSeparate(GLenum srcRGB, GLenum dstRGB, GLenum srcAlpha, GLenum dstAlpha)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlendFuncSeparate (guest)");
 	ctx->glBlendFuncSeparate(ctx, srcRGB, dstRGB, srcAlpha, dstAlpha);
 }
 
 void glBufferData(GLenum target, GLsizeiptr size, const GLvoid* data, GLenum usage)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBufferData (guest)");
 	ctx->glBufferData(ctx, target, size, data, usage);
 }
 
 void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBufferSubData (guest)");
 	ctx->glBufferSubData(ctx, target, offset, size, data);
 }
 
 GLenum glCheckFramebufferStatus(GLenum target)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCheckFramebufferStatus (guest)");
 	return ctx->glCheckFramebufferStatus(ctx, target);
 }
 
 void glClear(GLbitfield mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClear (guest)");
 	ctx->glClear(ctx, mask);
 }
 
 void glClearColor(GLclampf red, GLclampf green, GLclampf blue, GLclampf alpha)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearColor (guest)");
 	ctx->glClearColor(ctx, red, green, blue, alpha);
 }
 
 void glClearDepthf(GLclampf depth)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearDepthf (guest)");
 	ctx->glClearDepthf(ctx, depth);
 }
 
 void glClearStencil(GLint s)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearStencil (guest)");
 	ctx->glClearStencil(ctx, s);
 }
 
 void glColorMask(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glColorMask (guest)");
 	ctx->glColorMask(ctx, red, green, blue, alpha);
 }
 
 void glCompileShader(GLuint shader)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompileShader (guest)");
 	ctx->glCompileShader(ctx, shader);
 }
 
 void glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexImage2D (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexImage2D(ctx, target, level, internalformat, width, height, border, imageSize, data);
 }
@@ -575,6 +598,7 @@ void glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, G
 void glCompressedTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexSubImage2D (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexSubImage2D(ctx, target, level, xoffset, yoffset, width, height, format, imageSize, data);
 }
@@ -582,36 +606,42 @@ void glCompressedTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint 
 void glCopyTexImage2D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLsizei height, GLint border)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCopyTexImage2D (guest)");
 	ctx->glCopyTexImage2D(ctx, target, level, internalformat, x, y, width, height, border);
 }
 
 void glCopyTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCopyTexSubImage2D (guest)");
 	ctx->glCopyTexSubImage2D(ctx, target, level, xoffset, yoffset, x, y, width, height);
 }
 
 GLuint glCreateProgram()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCreateProgram (guest)");
 	return ctx->glCreateProgram(ctx);
 }
 
 GLuint glCreateShader(GLenum type)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCreateShader (guest)");
 	return ctx->glCreateShader(ctx, type);
 }
 
 void glCullFace(GLenum mode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCullFace (guest)");
 	ctx->glCullFace(ctx, mode);
 }
 
 void glDeleteBuffers(GLsizei n, const GLuint* buffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteBuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteBuffers(ctx, n, buffers);
 }
@@ -619,6 +649,7 @@ void glDeleteBuffers(GLsizei n, const GLuint* buffers)
 void glDeleteFramebuffers(GLsizei n, const GLuint* framebuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteFramebuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteFramebuffers(ctx, n, framebuffers);
 }
@@ -626,12 +657,14 @@ void glDeleteFramebuffers(GLsizei n, const GLuint* framebuffers)
 void glDeleteProgram(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteProgram (guest)");
 	ctx->glDeleteProgram(ctx, program);
 }
 
 void glDeleteRenderbuffers(GLsizei n, const GLuint* renderbuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteRenderbuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteRenderbuffers(ctx, n, renderbuffers);
 }
@@ -639,12 +672,14 @@ void glDeleteRenderbuffers(GLsizei n, const GLuint* renderbuffers)
 void glDeleteShader(GLuint shader)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteShader (guest)");
 	ctx->glDeleteShader(ctx, shader);
 }
 
 void glDeleteTextures(GLsizei n, const GLuint* textures)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteTextures (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteTextures(ctx, n, textures);
 }
@@ -652,96 +687,112 @@ void glDeleteTextures(GLsizei n, const GLuint* textures)
 void glDepthFunc(GLenum func)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDepthFunc (guest)");
 	ctx->glDepthFunc(ctx, func);
 }
 
 void glDepthMask(GLboolean flag)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDepthMask (guest)");
 	ctx->glDepthMask(ctx, flag);
 }
 
 void glDepthRangef(GLclampf zNear, GLclampf zFar)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDepthRangef (guest)");
 	ctx->glDepthRangef(ctx, zNear, zFar);
 }
 
 void glDetachShader(GLuint program, GLuint shader)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDetachShader (guest)");
 	ctx->glDetachShader(ctx, program, shader);
 }
 
 void glDisable(GLenum cap)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDisable (guest)");
 	ctx->glDisable(ctx, cap);
 }
 
 void glDisableVertexAttribArray(GLuint index)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDisableVertexAttribArray (guest)");
 	ctx->glDisableVertexAttribArray(ctx, index);
 }
 
 void glDrawArrays(GLenum mode, GLint first, GLsizei count)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArrays (guest)");
 	ctx->glDrawArrays(ctx, mode, first, count);
 }
 
 void glDrawElements(GLenum mode, GLsizei count, GLenum type, const GLvoid* indices)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElements (guest)");
 	ctx->glDrawElements(ctx, mode, count, type, indices);
 }
 
 void glEnable(GLenum cap)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEnable (guest)");
 	ctx->glEnable(ctx, cap);
 }
 
 void glEnableVertexAttribArray(GLuint index)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEnableVertexAttribArray (guest)");
 	ctx->glEnableVertexAttribArray(ctx, index);
 }
 
 void glFinish()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFinish (guest)");
 	ctx->glFinish(ctx);
 }
 
 void glFlush()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFlush (guest)");
 	ctx->glFlush(ctx);
 }
 
 void glFramebufferRenderbuffer(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferRenderbuffer (guest)");
 	ctx->glFramebufferRenderbuffer(ctx, target, attachment, renderbuffertarget, renderbuffer);
 }
 
 void glFramebufferTexture2D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferTexture2D (guest)");
 	ctx->glFramebufferTexture2D(ctx, target, attachment, textarget, texture, level);
 }
 
 void glFrontFace(GLenum mode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFrontFace (guest)");
 	ctx->glFrontFace(ctx, mode);
 }
 
 void glGenBuffers(GLsizei n, GLuint* buffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenBuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenBuffers(ctx, n, buffers);
 }
@@ -749,12 +800,14 @@ void glGenBuffers(GLsizei n, GLuint* buffers)
 void glGenerateMipmap(GLenum target)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenerateMipmap (guest)");
 	ctx->glGenerateMipmap(ctx, target);
 }
 
 void glGenFramebuffers(GLsizei n, GLuint* framebuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenFramebuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenFramebuffers(ctx, n, framebuffers);
 }
@@ -762,6 +815,7 @@ void glGenFramebuffers(GLsizei n, GLuint* framebuffers)
 void glGenRenderbuffers(GLsizei n, GLuint* renderbuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenRenderbuffers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenRenderbuffers(ctx, n, renderbuffers);
 }
@@ -769,6 +823,7 @@ void glGenRenderbuffers(GLsizei n, GLuint* renderbuffers)
 void glGenTextures(GLsizei n, GLuint* textures)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenTextures (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenTextures(ctx, n, textures);
 }
@@ -776,6 +831,7 @@ void glGenTextures(GLsizei n, GLuint* textures)
 void glGetActiveAttrib(GLuint program, GLuint index, GLsizei bufsize, GLsizei* length, GLint* size, GLenum* type, GLchar* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetActiveAttrib (guest)");
 	 if(bufsize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetActiveAttrib(ctx, program, index, bufsize, length, size, type, name);
 }
@@ -783,6 +839,7 @@ void glGetActiveAttrib(GLuint program, GLuint index, GLsizei bufsize, GLsizei* l
 void glGetActiveUniform(GLuint program, GLuint index, GLsizei bufsize, GLsizei* length, GLint* size, GLenum* type, GLchar* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetActiveUniform (guest)");
 	 if(bufsize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetActiveUniform(ctx, program, index, bufsize, length, size, type, name);
 }
@@ -790,60 +847,70 @@ void glGetActiveUniform(GLuint program, GLuint index, GLsizei bufsize, GLsizei* 
 void glGetAttachedShaders(GLuint program, GLsizei maxcount, GLsizei* count, GLuint* shaders)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetAttachedShaders (guest)");
 	ctx->glGetAttachedShaders(ctx, program, maxcount, count, shaders);
 }
 
 int glGetAttribLocation(GLuint program, const GLchar* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetAttribLocation (guest)");
 	return ctx->glGetAttribLocation(ctx, program, name);
 }
 
 void glGetBooleanv(GLenum pname, GLboolean* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetBooleanv (guest)");
 	ctx->glGetBooleanv(ctx, pname, params);
 }
 
 void glGetBufferParameteriv(GLenum target, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetBufferParameteriv (guest)");
 	ctx->glGetBufferParameteriv(ctx, target, pname, params);
 }
 
 GLenum glGetError()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetError (guest)");
 	return ctx->glGetError(ctx);
 }
 
 void glGetFloatv(GLenum pname, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetFloatv (guest)");
 	ctx->glGetFloatv(ctx, pname, params);
 }
 
 void glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetFramebufferAttachmentParameteriv (guest)");
 	ctx->glGetFramebufferAttachmentParameteriv(ctx, target, attachment, pname, params);
 }
 
 void glGetIntegerv(GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetIntegerv (guest)");
 	ctx->glGetIntegerv(ctx, pname, params);
 }
 
 void glGetProgramiv(GLuint program, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramiv (guest)");
 	ctx->glGetProgramiv(ctx, program, pname, params);
 }
 
 void glGetProgramInfoLog(GLuint program, GLsizei bufsize, GLsizei* length, GLchar* infolog)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramInfoLog (guest)");
 	 if(bufsize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetProgramInfoLog(ctx, program, bufsize, length, infolog);
 }
@@ -851,18 +918,21 @@ void glGetProgramInfoLog(GLuint program, GLsizei bufsize, GLsizei* length, GLcha
 void glGetRenderbufferParameteriv(GLenum target, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetRenderbufferParameteriv (guest)");
 	ctx->glGetRenderbufferParameteriv(ctx, target, pname, params);
 }
 
 void glGetShaderiv(GLuint shader, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetShaderiv (guest)");
 	ctx->glGetShaderiv(ctx, shader, pname, params);
 }
 
 void glGetShaderInfoLog(GLuint shader, GLsizei bufsize, GLsizei* length, GLchar* infolog)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetShaderInfoLog (guest)");
 	 if(bufsize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetShaderInfoLog(ctx, shader, bufsize, length, infolog);
 }
@@ -870,12 +940,14 @@ void glGetShaderInfoLog(GLuint shader, GLsizei bufsize, GLsizei* length, GLchar*
 void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint* range, GLint* precision)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetShaderPrecisionFormat (guest)");
 	ctx->glGetShaderPrecisionFormat(ctx, shadertype, precisiontype, range, precision);
 }
 
 void glGetShaderSource(GLuint shader, GLsizei bufsize, GLsizei* length, GLchar* source)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetShaderSource (guest)");
 	 if(bufsize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetShaderSource(ctx, shader, bufsize, length, source);
 }
@@ -883,486 +955,567 @@ void glGetShaderSource(GLuint shader, GLsizei bufsize, GLsizei* length, GLchar* 
 const GLubyte* glGetString(GLenum name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetString (guest)");
 	return ctx->glGetString(ctx, name);
 }
 
 void glGetTexParameterfv(GLenum target, GLenum pname, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetTexParameterfv (guest)");
 	ctx->glGetTexParameterfv(ctx, target, pname, params);
 }
 
 void glGetTexParameteriv(GLenum target, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetTexParameteriv (guest)");
 	ctx->glGetTexParameteriv(ctx, target, pname, params);
 }
 
 void glGetUniformfv(GLuint program, GLint location, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformfv (guest)");
 	ctx->glGetUniformfv(ctx, program, location, params);
 }
 
 void glGetUniformiv(GLuint program, GLint location, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformiv (guest)");
 	ctx->glGetUniformiv(ctx, program, location, params);
 }
 
 int glGetUniformLocation(GLuint program, const GLchar* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformLocation (guest)");
 	return ctx->glGetUniformLocation(ctx, program, name);
 }
 
 void glGetVertexAttribfv(GLuint index, GLenum pname, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetVertexAttribfv (guest)");
 	ctx->glGetVertexAttribfv(ctx, index, pname, params);
 }
 
 void glGetVertexAttribiv(GLuint index, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetVertexAttribiv (guest)");
 	ctx->glGetVertexAttribiv(ctx, index, pname, params);
 }
 
 void glGetVertexAttribPointerv(GLuint index, GLenum pname, GLvoid** pointer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetVertexAttribPointerv (guest)");
 	ctx->glGetVertexAttribPointerv(ctx, index, pname, pointer);
 }
 
 void glHint(GLenum target, GLenum mode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glHint (guest)");
 	ctx->glHint(ctx, target, mode);
 }
 
 GLboolean glIsBuffer(GLuint buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsBuffer (guest)");
 	return ctx->glIsBuffer(ctx, buffer);
 }
 
 GLboolean glIsEnabled(GLenum cap)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsEnabled (guest)");
 	return ctx->glIsEnabled(ctx, cap);
 }
 
 GLboolean glIsFramebuffer(GLuint framebuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsFramebuffer (guest)");
 	return ctx->glIsFramebuffer(ctx, framebuffer);
 }
 
 GLboolean glIsProgram(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsProgram (guest)");
 	return ctx->glIsProgram(ctx, program);
 }
 
 GLboolean glIsRenderbuffer(GLuint renderbuffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsRenderbuffer (guest)");
 	return ctx->glIsRenderbuffer(ctx, renderbuffer);
 }
 
 GLboolean glIsShader(GLuint shader)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsShader (guest)");
 	return ctx->glIsShader(ctx, shader);
 }
 
 GLboolean glIsTexture(GLuint texture)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsTexture (guest)");
 	return ctx->glIsTexture(ctx, texture);
 }
 
 void glLineWidth(GLfloat width)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glLineWidth (guest)");
 	ctx->glLineWidth(ctx, width);
 }
 
 void glLinkProgram(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glLinkProgram (guest)");
 	ctx->glLinkProgram(ctx, program);
 }
 
 void glPixelStorei(GLenum pname, GLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glPixelStorei (guest)");
 	ctx->glPixelStorei(ctx, pname, param);
 }
 
 void glPolygonOffset(GLfloat factor, GLfloat units)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glPolygonOffset (guest)");
 	ctx->glPolygonOffset(ctx, factor, units);
 }
 
 void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glReadPixels (guest)");
 	ctx->glReadPixels(ctx, x, y, width, height, format, type, pixels);
 }
 
 void glReleaseShaderCompiler()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glReleaseShaderCompiler (guest)");
 	ctx->glReleaseShaderCompiler(ctx);
 }
 
 void glRenderbufferStorage(GLenum target, GLenum internalformat, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glRenderbufferStorage (guest)");
 	ctx->glRenderbufferStorage(ctx, target, internalformat, width, height);
 }
 
 void glSampleCoverage(GLclampf value, GLboolean invert)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSampleCoverage (guest)");
 	ctx->glSampleCoverage(ctx, value, invert);
 }
 
 void glScissor(GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glScissor (guest)");
 	ctx->glScissor(ctx, x, y, width, height);
 }
 
 void glShaderBinary(GLsizei n, const GLuint* shaders, GLenum binaryformat, const GLvoid* binary, GLsizei length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glShaderBinary (guest)");
 	ctx->glShaderBinary(ctx, n, shaders, binaryformat, binary, length);
 }
 
 void glShaderSource(GLuint shader, GLsizei count, const GLchar* const* string, const GLint* length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glShaderSource (guest)");
 	ctx->glShaderSource(ctx, shader, count, string, length);
 }
 
 void glStencilFunc(GLenum func, GLint ref, GLuint mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilFunc (guest)");
 	ctx->glStencilFunc(ctx, func, ref, mask);
 }
 
 void glStencilFuncSeparate(GLenum face, GLenum func, GLint ref, GLuint mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilFuncSeparate (guest)");
 	ctx->glStencilFuncSeparate(ctx, face, func, ref, mask);
 }
 
 void glStencilMask(GLuint mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilMask (guest)");
 	ctx->glStencilMask(ctx, mask);
 }
 
 void glStencilMaskSeparate(GLenum face, GLuint mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilMaskSeparate (guest)");
 	ctx->glStencilMaskSeparate(ctx, face, mask);
 }
 
 void glStencilOp(GLenum fail, GLenum zfail, GLenum zpass)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilOp (guest)");
 	ctx->glStencilOp(ctx, fail, zfail, zpass);
 }
 
 void glStencilOpSeparate(GLenum face, GLenum fail, GLenum zfail, GLenum zpass)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStencilOpSeparate (guest)");
 	ctx->glStencilOpSeparate(ctx, face, fail, zfail, zpass);
 }
 
 void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const GLvoid* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexImage2D (guest)");
 	ctx->glTexImage2D(ctx, target, level, internalformat, width, height, border, format, type, pixels);
 }
 
 void glTexParameterf(GLenum target, GLenum pname, GLfloat param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexParameterf (guest)");
 	ctx->glTexParameterf(ctx, target, pname, param);
 }
 
 void glTexParameterfv(GLenum target, GLenum pname, const GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexParameterfv (guest)");
 	ctx->glTexParameterfv(ctx, target, pname, params);
 }
 
 void glTexParameteri(GLenum target, GLenum pname, GLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexParameteri (guest)");
 	ctx->glTexParameteri(ctx, target, pname, param);
 }
 
 void glTexParameteriv(GLenum target, GLenum pname, const GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexParameteriv (guest)");
 	ctx->glTexParameteriv(ctx, target, pname, params);
 }
 
 void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const GLvoid* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexSubImage2D (guest)");
 	ctx->glTexSubImage2D(ctx, target, level, xoffset, yoffset, width, height, format, type, pixels);
 }
 
 void glUniform1f(GLint location, GLfloat x)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1f (guest)");
 	ctx->glUniform1f(ctx, location, x);
 }
 
 void glUniform1fv(GLint location, GLsizei count, const GLfloat* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1fv (guest)");
 	ctx->glUniform1fv(ctx, location, count, v);
 }
 
 void glUniform1i(GLint location, GLint x)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1i (guest)");
 	ctx->glUniform1i(ctx, location, x);
 }
 
 void glUniform1iv(GLint location, GLsizei count, const GLint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1iv (guest)");
 	ctx->glUniform1iv(ctx, location, count, v);
 }
 
 void glUniform2f(GLint location, GLfloat x, GLfloat y)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2f (guest)");
 	ctx->glUniform2f(ctx, location, x, y);
 }
 
 void glUniform2fv(GLint location, GLsizei count, const GLfloat* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2fv (guest)");
 	ctx->glUniform2fv(ctx, location, count, v);
 }
 
 void glUniform2i(GLint location, GLint x, GLint y)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2i (guest)");
 	ctx->glUniform2i(ctx, location, x, y);
 }
 
 void glUniform2iv(GLint location, GLsizei count, const GLint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2iv (guest)");
 	ctx->glUniform2iv(ctx, location, count, v);
 }
 
 void glUniform3f(GLint location, GLfloat x, GLfloat y, GLfloat z)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3f (guest)");
 	ctx->glUniform3f(ctx, location, x, y, z);
 }
 
 void glUniform3fv(GLint location, GLsizei count, const GLfloat* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3fv (guest)");
 	ctx->glUniform3fv(ctx, location, count, v);
 }
 
 void glUniform3i(GLint location, GLint x, GLint y, GLint z)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3i (guest)");
 	ctx->glUniform3i(ctx, location, x, y, z);
 }
 
 void glUniform3iv(GLint location, GLsizei count, const GLint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3iv (guest)");
 	ctx->glUniform3iv(ctx, location, count, v);
 }
 
 void glUniform4f(GLint location, GLfloat x, GLfloat y, GLfloat z, GLfloat w)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4f (guest)");
 	ctx->glUniform4f(ctx, location, x, y, z, w);
 }
 
 void glUniform4fv(GLint location, GLsizei count, const GLfloat* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4fv (guest)");
 	ctx->glUniform4fv(ctx, location, count, v);
 }
 
 void glUniform4i(GLint location, GLint x, GLint y, GLint z, GLint w)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4i (guest)");
 	ctx->glUniform4i(ctx, location, x, y, z, w);
 }
 
 void glUniform4iv(GLint location, GLsizei count, const GLint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4iv (guest)");
 	ctx->glUniform4iv(ctx, location, count, v);
 }
 
 void glUniformMatrix2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix2fv (guest)");
 	ctx->glUniformMatrix2fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix3fv (guest)");
 	ctx->glUniformMatrix3fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix4fv (guest)");
 	ctx->glUniformMatrix4fv(ctx, location, count, transpose, value);
 }
 
 void glUseProgram(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUseProgram (guest)");
 	ctx->glUseProgram(ctx, program);
 }
 
 void glValidateProgram(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glValidateProgram (guest)");
 	ctx->glValidateProgram(ctx, program);
 }
 
 void glVertexAttrib1f(GLuint indx, GLfloat x)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib1f (guest)");
 	ctx->glVertexAttrib1f(ctx, indx, x);
 }
 
 void glVertexAttrib1fv(GLuint indx, const GLfloat* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib1fv (guest)");
 	ctx->glVertexAttrib1fv(ctx, indx, values);
 }
 
 void glVertexAttrib2f(GLuint indx, GLfloat x, GLfloat y)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib2f (guest)");
 	ctx->glVertexAttrib2f(ctx, indx, x, y);
 }
 
 void glVertexAttrib2fv(GLuint indx, const GLfloat* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib2fv (guest)");
 	ctx->glVertexAttrib2fv(ctx, indx, values);
 }
 
 void glVertexAttrib3f(GLuint indx, GLfloat x, GLfloat y, GLfloat z)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib3f (guest)");
 	ctx->glVertexAttrib3f(ctx, indx, x, y, z);
 }
 
 void glVertexAttrib3fv(GLuint indx, const GLfloat* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib3fv (guest)");
 	ctx->glVertexAttrib3fv(ctx, indx, values);
 }
 
 void glVertexAttrib4f(GLuint indx, GLfloat x, GLfloat y, GLfloat z, GLfloat w)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib4f (guest)");
 	ctx->glVertexAttrib4f(ctx, indx, x, y, z, w);
 }
 
 void glVertexAttrib4fv(GLuint indx, const GLfloat* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttrib4fv (guest)");
 	ctx->glVertexAttrib4fv(ctx, indx, values);
 }
 
 void glVertexAttribPointer(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const GLvoid* ptr)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribPointer (guest)");
 	ctx->glVertexAttribPointer(ctx, indx, size, type, normalized, stride, ptr);
 }
 
 void glViewport(GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glViewport (guest)");
 	ctx->glViewport(ctx, x, y, width, height);
 }
 
 void glEGLImageTargetTexture2DOES(GLenum target, GLeglImageOES image)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEGLImageTargetTexture2DOES (guest)");
 	ctx->glEGLImageTargetTexture2DOES(ctx, target, image);
 }
 
 void glEGLImageTargetRenderbufferStorageOES(GLenum target, GLeglImageOES image)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEGLImageTargetRenderbufferStorageOES (guest)");
 	ctx->glEGLImageTargetRenderbufferStorageOES(ctx, target, image);
 }
 
 void glGetProgramBinaryOES(GLuint program, GLsizei bufSize, GLsizei* length, GLenum* binaryFormat, GLvoid* binary)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramBinaryOES (guest)");
 	ctx->glGetProgramBinaryOES(ctx, program, bufSize, length, binaryFormat, binary);
 }
 
 void glProgramBinaryOES(GLuint program, GLenum binaryFormat, const GLvoid* binary, GLint length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramBinaryOES (guest)");
 	ctx->glProgramBinaryOES(ctx, program, binaryFormat, binary, length);
 }
 
 void* glMapBufferOES(GLenum target, GLenum access)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMapBufferOES (guest)");
 	return ctx->glMapBufferOES(ctx, target, access);
 }
 
 GLboolean glUnmapBufferOES(GLenum target)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBufferOES (guest)");
 	return ctx->glUnmapBufferOES(ctx, target);
 }
 
 void glTexImage3DOES(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const GLvoid* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexImage3DOES (guest)");
 	ctx->glTexImage3DOES(ctx, target, level, internalformat, width, height, depth, border, format, type, pixels);
 }
 
 void glTexSubImage3DOES(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const GLvoid* pixels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexSubImage3DOES (guest)");
 	ctx->glTexSubImage3DOES(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
 }
 
 void glCopyTexSubImage3DOES(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCopyTexSubImage3DOES (guest)");
 	ctx->glCopyTexSubImage3DOES(ctx, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 }
 
 void glCompressedTexImage3DOES(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexImage3DOES (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexImage3DOES(ctx, target, level, internalformat, width, height, depth, border, imageSize, data);
 }
@@ -1370,6 +1523,7 @@ void glCompressedTexImage3DOES(GLenum target, GLint level, GLenum internalformat
 void glCompressedTexSubImage3DOES(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexSubImage3DOES (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexSubImage3DOES(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
 }
@@ -1377,18 +1531,21 @@ void glCompressedTexSubImage3DOES(GLenum target, GLint level, GLint xoffset, GLi
 void glFramebufferTexture3DOES(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level, GLint zoffset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferTexture3DOES (guest)");
 	ctx->glFramebufferTexture3DOES(ctx, target, attachment, textarget, texture, level, zoffset);
 }
 
 void glBindVertexArrayOES(GLuint array)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindVertexArrayOES (guest)");
 	ctx->glBindVertexArrayOES(ctx, array);
 }
 
 void glDeleteVertexArraysOES(GLsizei n, const GLuint* arrays)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteVertexArraysOES (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteVertexArraysOES(ctx, n, arrays);
 }
@@ -1396,6 +1553,7 @@ void glDeleteVertexArraysOES(GLsizei n, const GLuint* arrays)
 void glGenVertexArraysOES(GLsizei n, GLuint* arrays)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenVertexArraysOES (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenVertexArraysOES(ctx, n, arrays);
 }
@@ -1403,312 +1561,364 @@ void glGenVertexArraysOES(GLsizei n, GLuint* arrays)
 GLboolean glIsVertexArrayOES(GLuint array)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsVertexArrayOES (guest)");
 	return ctx->glIsVertexArrayOES(ctx, array);
 }
 
 void glDiscardFramebufferEXT(GLenum target, GLsizei numAttachments, const GLenum* attachments)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDiscardFramebufferEXT (guest)");
 	ctx->glDiscardFramebufferEXT(ctx, target, numAttachments, attachments);
 }
 
 void glMultiDrawArraysEXT(GLenum mode, const GLint* first, const GLsizei* count, GLsizei primcount)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMultiDrawArraysEXT (guest)");
 	ctx->glMultiDrawArraysEXT(ctx, mode, first, count, primcount);
 }
 
 void glMultiDrawElementsEXT(GLenum mode, const GLsizei* count, GLenum type, const GLvoid* const* indices, GLsizei primcount)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMultiDrawElementsEXT (guest)");
 	ctx->glMultiDrawElementsEXT(ctx, mode, count, type, indices, primcount);
 }
 
 void glGetPerfMonitorGroupsAMD(GLint* numGroups, GLsizei groupsSize, GLuint* groups)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorGroupsAMD (guest)");
 	ctx->glGetPerfMonitorGroupsAMD(ctx, numGroups, groupsSize, groups);
 }
 
 void glGetPerfMonitorCountersAMD(GLuint group, GLint* numCounters, GLint* maxActiveCounters, GLsizei counterSize, GLuint* counters)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorCountersAMD (guest)");
 	ctx->glGetPerfMonitorCountersAMD(ctx, group, numCounters, maxActiveCounters, counterSize, counters);
 }
 
 void glGetPerfMonitorGroupStringAMD(GLuint group, GLsizei bufSize, GLsizei* length, GLchar* groupString)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorGroupStringAMD (guest)");
 	ctx->glGetPerfMonitorGroupStringAMD(ctx, group, bufSize, length, groupString);
 }
 
 void glGetPerfMonitorCounterStringAMD(GLuint group, GLuint counter, GLsizei bufSize, GLsizei* length, GLchar* counterString)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorCounterStringAMD (guest)");
 	ctx->glGetPerfMonitorCounterStringAMD(ctx, group, counter, bufSize, length, counterString);
 }
 
 void glGetPerfMonitorCounterInfoAMD(GLuint group, GLuint counter, GLenum pname, GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorCounterInfoAMD (guest)");
 	ctx->glGetPerfMonitorCounterInfoAMD(ctx, group, counter, pname, data);
 }
 
 void glGenPerfMonitorsAMD(GLsizei n, GLuint* monitors)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenPerfMonitorsAMD (guest)");
 	ctx->glGenPerfMonitorsAMD(ctx, n, monitors);
 }
 
 void glDeletePerfMonitorsAMD(GLsizei n, GLuint* monitors)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeletePerfMonitorsAMD (guest)");
 	ctx->glDeletePerfMonitorsAMD(ctx, n, monitors);
 }
 
 void glSelectPerfMonitorCountersAMD(GLuint monitor, GLboolean enable, GLuint group, GLint numCounters, GLuint* countersList)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSelectPerfMonitorCountersAMD (guest)");
 	ctx->glSelectPerfMonitorCountersAMD(ctx, monitor, enable, group, numCounters, countersList);
 }
 
 void glBeginPerfMonitorAMD(GLuint monitor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBeginPerfMonitorAMD (guest)");
 	ctx->glBeginPerfMonitorAMD(ctx, monitor);
 }
 
 void glEndPerfMonitorAMD(GLuint monitor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEndPerfMonitorAMD (guest)");
 	ctx->glEndPerfMonitorAMD(ctx, monitor);
 }
 
 void glGetPerfMonitorCounterDataAMD(GLuint monitor, GLenum pname, GLsizei dataSize, GLuint* data, GLint* bytesWritten)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetPerfMonitorCounterDataAMD (guest)");
 	ctx->glGetPerfMonitorCounterDataAMD(ctx, monitor, pname, dataSize, data, bytesWritten);
 }
 
 void glRenderbufferStorageMultisampleIMG(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glRenderbufferStorageMultisampleIMG (guest)");
 	ctx->glRenderbufferStorageMultisampleIMG(ctx, target, samples, internalformat, width, height);
 }
 
 void glFramebufferTexture2DMultisampleIMG(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level, GLsizei samples)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferTexture2DMultisampleIMG (guest)");
 	ctx->glFramebufferTexture2DMultisampleIMG(ctx, target, attachment, textarget, texture, level, samples);
 }
 
 void glDeleteFencesNV(GLsizei n, const GLuint* fences)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteFencesNV (guest)");
 	ctx->glDeleteFencesNV(ctx, n, fences);
 }
 
 void glGenFencesNV(GLsizei n, GLuint* fences)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenFencesNV (guest)");
 	ctx->glGenFencesNV(ctx, n, fences);
 }
 
 GLboolean glIsFenceNV(GLuint fence)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsFenceNV (guest)");
 	return ctx->glIsFenceNV(ctx, fence);
 }
 
 GLboolean glTestFenceNV(GLuint fence)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTestFenceNV (guest)");
 	return ctx->glTestFenceNV(ctx, fence);
 }
 
 void glGetFenceivNV(GLuint fence, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetFenceivNV (guest)");
 	ctx->glGetFenceivNV(ctx, fence, pname, params);
 }
 
 void glFinishFenceNV(GLuint fence)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFinishFenceNV (guest)");
 	ctx->glFinishFenceNV(ctx, fence);
 }
 
 void glSetFenceNV(GLuint fence, GLenum condition)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSetFenceNV (guest)");
 	ctx->glSetFenceNV(ctx, fence, condition);
 }
 
 void glCoverageMaskNV(GLboolean mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCoverageMaskNV (guest)");
 	ctx->glCoverageMaskNV(ctx, mask);
 }
 
 void glCoverageOperationNV(GLenum operation)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCoverageOperationNV (guest)");
 	ctx->glCoverageOperationNV(ctx, operation);
 }
 
 void glGetDriverControlsQCOM(GLint* num, GLsizei size, GLuint* driverControls)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetDriverControlsQCOM (guest)");
 	ctx->glGetDriverControlsQCOM(ctx, num, size, driverControls);
 }
 
 void glGetDriverControlStringQCOM(GLuint driverControl, GLsizei bufSize, GLsizei* length, GLchar* driverControlString)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetDriverControlStringQCOM (guest)");
 	ctx->glGetDriverControlStringQCOM(ctx, driverControl, bufSize, length, driverControlString);
 }
 
 void glEnableDriverControlQCOM(GLuint driverControl)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEnableDriverControlQCOM (guest)");
 	ctx->glEnableDriverControlQCOM(ctx, driverControl);
 }
 
 void glDisableDriverControlQCOM(GLuint driverControl)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDisableDriverControlQCOM (guest)");
 	ctx->glDisableDriverControlQCOM(ctx, driverControl);
 }
 
 void glExtGetTexturesQCOM(GLuint* textures, GLint maxTextures, GLint* numTextures)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetTexturesQCOM (guest)");
 	ctx->glExtGetTexturesQCOM(ctx, textures, maxTextures, numTextures);
 }
 
 void glExtGetBuffersQCOM(GLuint* buffers, GLint maxBuffers, GLint* numBuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetBuffersQCOM (guest)");
 	ctx->glExtGetBuffersQCOM(ctx, buffers, maxBuffers, numBuffers);
 }
 
 void glExtGetRenderbuffersQCOM(GLuint* renderbuffers, GLint maxRenderbuffers, GLint* numRenderbuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetRenderbuffersQCOM (guest)");
 	ctx->glExtGetRenderbuffersQCOM(ctx, renderbuffers, maxRenderbuffers, numRenderbuffers);
 }
 
 void glExtGetFramebuffersQCOM(GLuint* framebuffers, GLint maxFramebuffers, GLint* numFramebuffers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetFramebuffersQCOM (guest)");
 	ctx->glExtGetFramebuffersQCOM(ctx, framebuffers, maxFramebuffers, numFramebuffers);
 }
 
 void glExtGetTexLevelParameterivQCOM(GLuint texture, GLenum face, GLint level, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetTexLevelParameterivQCOM (guest)");
 	ctx->glExtGetTexLevelParameterivQCOM(ctx, texture, face, level, pname, params);
 }
 
 void glExtTexObjectStateOverrideiQCOM(GLenum target, GLenum pname, GLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtTexObjectStateOverrideiQCOM (guest)");
 	ctx->glExtTexObjectStateOverrideiQCOM(ctx, target, pname, param);
 }
 
 void glExtGetTexSubImageQCOM(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLvoid* texels)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetTexSubImageQCOM (guest)");
 	ctx->glExtGetTexSubImageQCOM(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, texels);
 }
 
 void glExtGetBufferPointervQCOM(GLenum target, GLvoidptr* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetBufferPointervQCOM (guest)");
 	ctx->glExtGetBufferPointervQCOM(ctx, target, params);
 }
 
 void glExtGetShadersQCOM(GLuint* shaders, GLint maxShaders, GLint* numShaders)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetShadersQCOM (guest)");
 	ctx->glExtGetShadersQCOM(ctx, shaders, maxShaders, numShaders);
 }
 
 void glExtGetProgramsQCOM(GLuint* programs, GLint maxPrograms, GLint* numPrograms)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetProgramsQCOM (guest)");
 	ctx->glExtGetProgramsQCOM(ctx, programs, maxPrograms, numPrograms);
 }
 
 GLboolean glExtIsProgramBinaryQCOM(GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtIsProgramBinaryQCOM (guest)");
 	return ctx->glExtIsProgramBinaryQCOM(ctx, program);
 }
 
 void glExtGetProgramBinarySourceQCOM(GLuint program, GLenum shadertype, GLchar* source, GLint* length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glExtGetProgramBinarySourceQCOM (guest)");
 	ctx->glExtGetProgramBinarySourceQCOM(ctx, program, shadertype, source, length);
 }
 
 void glStartTilingQCOM(GLuint x, GLuint y, GLuint width, GLuint height, GLbitfield preserveMask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glStartTilingQCOM (guest)");
 	ctx->glStartTilingQCOM(ctx, x, y, width, height, preserveMask);
 }
 
 void glEndTilingQCOM(GLbitfield preserveMask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEndTilingQCOM (guest)");
 	ctx->glEndTilingQCOM(ctx, preserveMask);
 }
 
 void glVertexAttribPointerData(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void* data, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribPointerData (guest)");
 	ctx->glVertexAttribPointerData(ctx, indx, size, type, normalized, stride, data, datalen);
 }
 
 void glVertexAttribPointerOffset(GLuint indx, GLint size, GLenum type, GLboolean normalized, GLsizei stride, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribPointerOffset (guest)");
 	ctx->glVertexAttribPointerOffset(ctx, indx, size, type, normalized, stride, offset);
 }
 
 void glDrawElementsOffset(GLenum mode, GLsizei count, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsOffset (guest)");
 	ctx->glDrawElementsOffset(ctx, mode, count, type, offset);
 }
 
 void glDrawElementsData(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsData (guest)");
 	ctx->glDrawElementsData(ctx, mode, count, type, data, datalen);
 }
 
 void glGetCompressedTextureFormats(int count, GLint* formats)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetCompressedTextureFormats (guest)");
 	ctx->glGetCompressedTextureFormats(ctx, count, formats);
 }
 
 void glShaderString(GLuint shader, const GLchar* string, GLsizei len)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glShaderString (guest)");
 	ctx->glShaderString(ctx, shader, string, len);
 }
 
 int glFinishRoundTrip()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFinishRoundTrip (guest)");
 	return ctx->glFinishRoundTrip(ctx);
 }
 
 void glGenVertexArrays(GLsizei n, GLuint* arrays)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenVertexArrays (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenVertexArrays(ctx, n, arrays);
 }
@@ -1716,12 +1926,14 @@ void glGenVertexArrays(GLsizei n, GLuint* arrays)
 void glBindVertexArray(GLuint array)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindVertexArray (guest)");
 	ctx->glBindVertexArray(ctx, array);
 }
 
 void glDeleteVertexArrays(GLsizei n, const GLuint* arrays)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteVertexArrays (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteVertexArrays(ctx, n, arrays);
 }
@@ -1729,162 +1941,189 @@ void glDeleteVertexArrays(GLsizei n, const GLuint* arrays)
 GLboolean glIsVertexArray(GLuint array)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsVertexArray (guest)");
 	return ctx->glIsVertexArray(ctx, array);
 }
 
 void* glMapBufferRange(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMapBufferRange (guest)");
 	return ctx->glMapBufferRange(ctx, target, offset, length, access);
 }
 
 GLboolean glUnmapBuffer(GLenum target)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBuffer (guest)");
 	return ctx->glUnmapBuffer(ctx, target);
 }
 
 void glFlushMappedBufferRange(GLenum target, GLintptr offset, GLsizeiptr length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFlushMappedBufferRange (guest)");
 	ctx->glFlushMappedBufferRange(ctx, target, offset, length);
 }
 
 void glMapBufferRangeAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* mapped)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMapBufferRangeAEMU (guest)");
 	ctx->glMapBufferRangeAEMU(ctx, target, offset, length, access, mapped);
 }
 
 void glUnmapBufferAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer, GLboolean* out_res)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBufferAEMU (guest)");
 	ctx->glUnmapBufferAEMU(ctx, target, offset, length, access, guest_buffer, out_res);
 }
 
 void glFlushMappedBufferRangeAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFlushMappedBufferRangeAEMU (guest)");
 	ctx->glFlushMappedBufferRangeAEMU(ctx, target, offset, length, access, guest_buffer);
 }
 
 void glReadPixelsOffsetAEMU(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glReadPixelsOffsetAEMU (guest)");
 	ctx->glReadPixelsOffsetAEMU(ctx, x, y, width, height, format, type, offset);
 }
 
 void glCompressedTexImage2DOffsetAEMU(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexImage2DOffsetAEMU (guest)");
 	ctx->glCompressedTexImage2DOffsetAEMU(ctx, target, level, internalformat, width, height, border, imageSize, offset);
 }
 
 void glCompressedTexSubImage2DOffsetAEMU(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexSubImage2DOffsetAEMU (guest)");
 	ctx->glCompressedTexSubImage2DOffsetAEMU(ctx, target, level, xoffset, yoffset, width, height, format, imageSize, offset);
 }
 
 void glTexImage2DOffsetAEMU(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexImage2DOffsetAEMU (guest)");
 	ctx->glTexImage2DOffsetAEMU(ctx, target, level, internalformat, width, height, border, format, type, offset);
 }
 
 void glTexSubImage2DOffsetAEMU(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexSubImage2DOffsetAEMU (guest)");
 	ctx->glTexSubImage2DOffsetAEMU(ctx, target, level, xoffset, yoffset, width, height, format, type, offset);
 }
 
 void glBindBufferRange(GLenum target, GLuint index, GLuint buffer, GLintptr offset, GLsizeiptr size)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindBufferRange (guest)");
 	ctx->glBindBufferRange(ctx, target, index, buffer, offset, size);
 }
 
 void glBindBufferBase(GLenum target, GLuint index, GLuint buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindBufferBase (guest)");
 	ctx->glBindBufferBase(ctx, target, index, buffer);
 }
 
 void glCopyBufferSubData(GLenum readtarget, GLenum writetarget, GLintptr readoffset, GLintptr writeoffset, GLsizeiptr size)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCopyBufferSubData (guest)");
 	ctx->glCopyBufferSubData(ctx, readtarget, writetarget, readoffset, writeoffset, size);
 }
 
 void glClearBufferiv(GLenum buffer, GLint drawBuffer, const GLint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearBufferiv (guest)");
 	ctx->glClearBufferiv(ctx, buffer, drawBuffer, value);
 }
 
 void glClearBufferuiv(GLenum buffer, GLint drawBuffer, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearBufferuiv (guest)");
 	ctx->glClearBufferuiv(ctx, buffer, drawBuffer, value);
 }
 
 void glClearBufferfv(GLenum buffer, GLint drawBuffer, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearBufferfv (guest)");
 	ctx->glClearBufferfv(ctx, buffer, drawBuffer, value);
 }
 
 void glClearBufferfi(GLenum buffer, GLint drawBuffer, GLfloat depth, GLint stencil)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClearBufferfi (guest)");
 	ctx->glClearBufferfi(ctx, buffer, drawBuffer, depth, stencil);
 }
 
 void glGetBufferParameteri64v(GLenum target, GLenum value, GLint64* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetBufferParameteri64v (guest)");
 	ctx->glGetBufferParameteri64v(ctx, target, value, data);
 }
 
 void glGetBufferPointerv(GLenum target, GLenum pname, GLvoid** params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetBufferPointerv (guest)");
 	ctx->glGetBufferPointerv(ctx, target, pname, params);
 }
 
 void glUniformBlockBinding(GLuint program, GLuint uniformBlockIndex, GLuint uniformBlockBinding)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformBlockBinding (guest)");
 	ctx->glUniformBlockBinding(ctx, program, uniformBlockIndex, uniformBlockBinding);
 }
 
 GLuint glGetUniformBlockIndex(GLuint program, const GLchar* uniformBlockName)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformBlockIndex (guest)");
 	return ctx->glGetUniformBlockIndex(ctx, program, uniformBlockName);
 }
 
 void glGetUniformIndices(GLuint program, GLsizei uniformCount, const GLchar** uniformNames, GLuint* uniformIndices)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformIndices (guest)");
 	ctx->glGetUniformIndices(ctx, program, uniformCount, uniformNames, uniformIndices);
 }
 
 void glGetUniformIndicesAEMU(GLuint program, GLsizei uniformCount, const GLchar* packedUniformNames, GLsizei packedLen, GLuint* uniformIndices)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformIndicesAEMU (guest)");
 	ctx->glGetUniformIndicesAEMU(ctx, program, uniformCount, packedUniformNames, packedLen, uniformIndices);
 }
 
 void glGetActiveUniformBlockiv(GLuint program, GLuint uniformBlockIndex, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetActiveUniformBlockiv (guest)");
 	ctx->glGetActiveUniformBlockiv(ctx, program, uniformBlockIndex, pname, params);
 }
 
 void glGetActiveUniformBlockName(GLuint program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei* length, GLchar* uniformBlockName)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetActiveUniformBlockName (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetActiveUniformBlockName(ctx, program, uniformBlockIndex, bufSize, length, uniformBlockName);
 }
@@ -1892,270 +2131,315 @@ void glGetActiveUniformBlockName(GLuint program, GLuint uniformBlockIndex, GLsiz
 void glUniform1ui(GLint location, GLuint v0)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1ui (guest)");
 	ctx->glUniform1ui(ctx, location, v0);
 }
 
 void glUniform2ui(GLint location, GLuint v0, GLuint v1)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2ui (guest)");
 	ctx->glUniform2ui(ctx, location, v0, v1);
 }
 
 void glUniform3ui(GLint location, GLuint v0, GLuint v1, GLuint v2)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3ui (guest)");
 	ctx->glUniform3ui(ctx, location, v0, v1, v2);
 }
 
 void glUniform4ui(GLint location, GLint v0, GLuint v1, GLuint v2, GLuint v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4ui (guest)");
 	ctx->glUniform4ui(ctx, location, v0, v1, v2, v3);
 }
 
 void glUniform1uiv(GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform1uiv (guest)");
 	ctx->glUniform1uiv(ctx, location, count, value);
 }
 
 void glUniform2uiv(GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform2uiv (guest)");
 	ctx->glUniform2uiv(ctx, location, count, value);
 }
 
 void glUniform3uiv(GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform3uiv (guest)");
 	ctx->glUniform3uiv(ctx, location, count, value);
 }
 
 void glUniform4uiv(GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniform4uiv (guest)");
 	ctx->glUniform4uiv(ctx, location, count, value);
 }
 
 void glUniformMatrix2x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix2x3fv (guest)");
 	ctx->glUniformMatrix2x3fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix3x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix3x2fv (guest)");
 	ctx->glUniformMatrix3x2fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix2x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix2x4fv (guest)");
 	ctx->glUniformMatrix2x4fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix4x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix4x2fv (guest)");
 	ctx->glUniformMatrix4x2fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix3x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix3x4fv (guest)");
 	ctx->glUniformMatrix3x4fv(ctx, location, count, transpose, value);
 }
 
 void glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUniformMatrix4x3fv (guest)");
 	ctx->glUniformMatrix4x3fv(ctx, location, count, transpose, value);
 }
 
 void glGetUniformuiv(GLuint program, GLint location, GLuint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetUniformuiv (guest)");
 	ctx->glGetUniformuiv(ctx, program, location, params);
 }
 
 void glGetActiveUniformsiv(GLuint program, GLsizei uniformCount, const GLuint* uniformIndices, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetActiveUniformsiv (guest)");
 	ctx->glGetActiveUniformsiv(ctx, program, uniformCount, uniformIndices, pname, params);
 }
 
 void glVertexAttribI4i(GLuint index, GLint v0, GLint v1, GLint v2, GLint v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribI4i (guest)");
 	ctx->glVertexAttribI4i(ctx, index, v0, v1, v2, v3);
 }
 
 void glVertexAttribI4ui(GLuint index, GLuint v0, GLuint v1, GLuint v2, GLuint v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribI4ui (guest)");
 	ctx->glVertexAttribI4ui(ctx, index, v0, v1, v2, v3);
 }
 
 void glVertexAttribI4iv(GLuint index, const GLint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribI4iv (guest)");
 	ctx->glVertexAttribI4iv(ctx, index, v);
 }
 
 void glVertexAttribI4uiv(GLuint index, const GLuint* v)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribI4uiv (guest)");
 	ctx->glVertexAttribI4uiv(ctx, index, v);
 }
 
 void glVertexAttribIPointer(GLuint index, GLint size, GLenum type, GLsizei stride, const GLvoid* pointer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribIPointer (guest)");
 	ctx->glVertexAttribIPointer(ctx, index, size, type, stride, pointer);
 }
 
 void glVertexAttribIPointerOffsetAEMU(GLuint index, GLint size, GLenum type, GLsizei stride, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribIPointerOffsetAEMU (guest)");
 	ctx->glVertexAttribIPointerOffsetAEMU(ctx, index, size, type, stride, offset);
 }
 
 void glVertexAttribIPointerDataAEMU(GLuint index, GLint size, GLenum type, GLsizei stride, void* data, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribIPointerDataAEMU (guest)");
 	ctx->glVertexAttribIPointerDataAEMU(ctx, index, size, type, stride, data, datalen);
 }
 
 void glGetVertexAttribIiv(GLuint index, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetVertexAttribIiv (guest)");
 	ctx->glGetVertexAttribIiv(ctx, index, pname, params);
 }
 
 void glGetVertexAttribIuiv(GLuint index, GLenum pname, GLuint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetVertexAttribIuiv (guest)");
 	ctx->glGetVertexAttribIuiv(ctx, index, pname, params);
 }
 
 void glVertexAttribDivisor(GLuint index, GLuint divisor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribDivisor (guest)");
 	ctx->glVertexAttribDivisor(ctx, index, divisor);
 }
 
 void glDrawArraysInstanced(GLenum mode, GLint first, GLsizei count, GLsizei primcount)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArraysInstanced (guest)");
 	ctx->glDrawArraysInstanced(ctx, mode, first, count, primcount);
 }
 
 void glDrawElementsInstanced(GLenum mode, GLsizei count, GLenum type, const void* indices, GLsizei primcount)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsInstanced (guest)");
 	ctx->glDrawElementsInstanced(ctx, mode, count, type, indices, primcount);
 }
 
 void glDrawElementsInstancedDataAEMU(GLenum mode, GLsizei count, GLenum type, const void* indices, GLsizei primcount, GLsizei datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsInstancedDataAEMU (guest)");
 	ctx->glDrawElementsInstancedDataAEMU(ctx, mode, count, type, indices, primcount, datalen);
 }
 
 void glDrawElementsInstancedOffsetAEMU(GLenum mode, GLsizei count, GLenum type, GLuint offset, GLsizei primcount)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsInstancedOffsetAEMU (guest)");
 	ctx->glDrawElementsInstancedOffsetAEMU(ctx, mode, count, type, offset, primcount);
 }
 
 void glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const GLvoid* indices)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawRangeElements (guest)");
 	ctx->glDrawRangeElements(ctx, mode, start, end, count, type, indices);
 }
 
 void glDrawRangeElementsDataAEMU(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const GLvoid* indices, GLsizei datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawRangeElementsDataAEMU (guest)");
 	ctx->glDrawRangeElementsDataAEMU(ctx, mode, start, end, count, type, indices, datalen);
 }
 
 void glDrawRangeElementsOffsetAEMU(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawRangeElementsOffsetAEMU (guest)");
 	ctx->glDrawRangeElementsOffsetAEMU(ctx, mode, start, end, count, type, offset);
 }
 
 GLsync glFenceSync(GLenum condition, GLbitfield flags)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFenceSync (guest)");
 	return ctx->glFenceSync(ctx, condition, flags);
 }
 
 GLenum glClientWaitSync(GLsync wait_on, GLbitfield flags, GLuint64 timeout)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClientWaitSync (guest)");
 	return ctx->glClientWaitSync(ctx, wait_on, flags, timeout);
 }
 
 void glWaitSync(GLsync wait_on, GLbitfield flags, GLuint64 timeout)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glWaitSync (guest)");
 	ctx->glWaitSync(ctx, wait_on, flags, timeout);
 }
 
 void glDeleteSync(GLsync to_delete)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteSync (guest)");
 	ctx->glDeleteSync(ctx, to_delete);
 }
 
 GLboolean glIsSync(GLsync sync)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsSync (guest)");
 	return ctx->glIsSync(ctx, sync);
 }
 
 void glGetSynciv(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei* length, GLint* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetSynciv (guest)");
 	ctx->glGetSynciv(ctx, sync, pname, bufSize, length, values);
 }
 
 uint64_t glFenceSyncAEMU(GLenum condition, GLbitfield flags)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFenceSyncAEMU (guest)");
 	return ctx->glFenceSyncAEMU(ctx, condition, flags);
 }
 
 GLenum glClientWaitSyncAEMU(uint64_t wait_on, GLbitfield flags, GLuint64 timeout)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glClientWaitSyncAEMU (guest)");
 	return ctx->glClientWaitSyncAEMU(ctx, wait_on, flags, timeout);
 }
 
 void glWaitSyncAEMU(uint64_t wait_on, GLbitfield flags, GLuint64 timeout)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glWaitSyncAEMU (guest)");
 	ctx->glWaitSyncAEMU(ctx, wait_on, flags, timeout);
 }
 
 void glDeleteSyncAEMU(uint64_t to_delete)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteSyncAEMU (guest)");
 	ctx->glDeleteSyncAEMU(ctx, to_delete);
 }
 
 GLboolean glIsSyncAEMU(uint64_t sync)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsSyncAEMU (guest)");
 	return ctx->glIsSyncAEMU(ctx, sync);
 }
 
 void glGetSyncivAEMU(uint64_t sync, GLenum pname, GLsizei bufSize, GLsizei* length, GLint* values)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetSyncivAEMU (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetSyncivAEMU(ctx, sync, pname, bufSize, length, values);
 }
@@ -2163,72 +2447,84 @@ void glGetSyncivAEMU(uint64_t sync, GLenum pname, GLsizei bufSize, GLsizei* leng
 void glDrawBuffers(GLsizei n, const GLenum* bufs)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawBuffers (guest)");
 	ctx->glDrawBuffers(ctx, n, bufs);
 }
 
 void glReadBuffer(GLenum src)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glReadBuffer (guest)");
 	ctx->glReadBuffer(ctx, src);
 }
 
 void glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBlitFramebuffer (guest)");
 	ctx->glBlitFramebuffer(ctx, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter);
 }
 
 void glInvalidateFramebuffer(GLenum target, GLsizei numAttachments, const GLenum* attachments)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glInvalidateFramebuffer (guest)");
 	ctx->glInvalidateFramebuffer(ctx, target, numAttachments, attachments);
 }
 
 void glInvalidateSubFramebuffer(GLenum target, GLsizei numAttachments, const GLenum* attachments, GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glInvalidateSubFramebuffer (guest)");
 	ctx->glInvalidateSubFramebuffer(ctx, target, numAttachments, attachments, x, y, width, height);
 }
 
 void glFramebufferTextureLayer(GLenum target, GLenum attachment, GLuint texture, GLint level, GLint layer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferTextureLayer (guest)");
 	ctx->glFramebufferTextureLayer(ctx, target, attachment, texture, level, layer);
 }
 
 void glRenderbufferStorageMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glRenderbufferStorageMultisample (guest)");
 	ctx->glRenderbufferStorageMultisample(ctx, target, samples, internalformat, width, height);
 }
 
 void glTexStorage2D(GLenum target, GLsizei levels, GLenum internalformat, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexStorage2D (guest)");
 	ctx->glTexStorage2D(ctx, target, levels, internalformat, width, height);
 }
 
 void glGetInternalformativ(GLenum target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetInternalformativ (guest)");
 	ctx->glGetInternalformativ(ctx, target, internalformat, pname, bufSize, params);
 }
 
 void glBeginTransformFeedback(GLenum primitiveMode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBeginTransformFeedback (guest)");
 	ctx->glBeginTransformFeedback(ctx, primitiveMode);
 }
 
 void glEndTransformFeedback()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEndTransformFeedback (guest)");
 	ctx->glEndTransformFeedback(ctx);
 }
 
 void glGenTransformFeedbacks(GLsizei n, GLuint* ids)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenTransformFeedbacks (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenTransformFeedbacks(ctx, n, ids);
 }
@@ -2236,6 +2532,7 @@ void glGenTransformFeedbacks(GLsizei n, GLuint* ids)
 void glDeleteTransformFeedbacks(GLsizei n, const GLuint* ids)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteTransformFeedbacks (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteTransformFeedbacks(ctx, n, ids);
 }
@@ -2243,42 +2540,49 @@ void glDeleteTransformFeedbacks(GLsizei n, const GLuint* ids)
 void glBindTransformFeedback(GLenum target, GLuint id)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindTransformFeedback (guest)");
 	ctx->glBindTransformFeedback(ctx, target, id);
 }
 
 void glPauseTransformFeedback()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glPauseTransformFeedback (guest)");
 	ctx->glPauseTransformFeedback(ctx);
 }
 
 void glResumeTransformFeedback()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glResumeTransformFeedback (guest)");
 	ctx->glResumeTransformFeedback(ctx);
 }
 
 GLboolean glIsTransformFeedback(GLuint id)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsTransformFeedback (guest)");
 	return ctx->glIsTransformFeedback(ctx, id);
 }
 
 void glTransformFeedbackVaryings(GLuint program, GLsizei count, const char** varyings, GLenum bufferMode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTransformFeedbackVaryings (guest)");
 	ctx->glTransformFeedbackVaryings(ctx, program, count, varyings, bufferMode);
 }
 
 void glTransformFeedbackVaryingsAEMU(GLuint program, GLsizei count, const char* packedVaryings, GLuint packedVaryingsLen, GLenum bufferMode)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTransformFeedbackVaryingsAEMU (guest)");
 	ctx->glTransformFeedbackVaryingsAEMU(ctx, program, count, packedVaryings, packedVaryingsLen, bufferMode);
 }
 
 void glGetTransformFeedbackVarying(GLuint program, GLuint index, GLsizei bufSize, GLsizei* length, GLsizei* size, GLenum* type, char* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetTransformFeedbackVarying (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetTransformFeedbackVarying(ctx, program, index, bufSize, length, size, type, name);
 }
@@ -2286,6 +2590,7 @@ void glGetTransformFeedbackVarying(GLuint program, GLuint index, GLsizei bufSize
 void glGenSamplers(GLsizei n, GLuint* samplers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenSamplers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenSamplers(ctx, n, samplers);
 }
@@ -2293,6 +2598,7 @@ void glGenSamplers(GLsizei n, GLuint* samplers)
 void glDeleteSamplers(GLsizei n, const GLuint* samplers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteSamplers (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteSamplers(ctx, n, samplers);
 }
@@ -2300,54 +2606,63 @@ void glDeleteSamplers(GLsizei n, const GLuint* samplers)
 void glBindSampler(GLuint unit, GLuint sampler)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindSampler (guest)");
 	ctx->glBindSampler(ctx, unit, sampler);
 }
 
 void glSamplerParameterf(GLuint sampler, GLenum pname, GLfloat param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSamplerParameterf (guest)");
 	ctx->glSamplerParameterf(ctx, sampler, pname, param);
 }
 
 void glSamplerParameteri(GLuint sampler, GLenum pname, GLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSamplerParameteri (guest)");
 	ctx->glSamplerParameteri(ctx, sampler, pname, param);
 }
 
 void glSamplerParameterfv(GLuint sampler, GLenum pname, const GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSamplerParameterfv (guest)");
 	ctx->glSamplerParameterfv(ctx, sampler, pname, params);
 }
 
 void glSamplerParameteriv(GLuint sampler, GLenum pname, const GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSamplerParameteriv (guest)");
 	ctx->glSamplerParameteriv(ctx, sampler, pname, params);
 }
 
 void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetSamplerParameterfv (guest)");
 	ctx->glGetSamplerParameterfv(ctx, sampler, pname, params);
 }
 
 void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetSamplerParameteriv (guest)");
 	ctx->glGetSamplerParameteriv(ctx, sampler, pname, params);
 }
 
 GLboolean glIsSampler(GLuint sampler)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsSampler (guest)");
 	return ctx->glIsSampler(ctx, sampler);
 }
 
 void glGenQueries(GLsizei n, GLuint* queries)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenQueries (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGenQueries(ctx, n, queries);
 }
@@ -2355,6 +2670,7 @@ void glGenQueries(GLsizei n, GLuint* queries)
 void glDeleteQueries(GLsizei n, const GLuint* queries)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteQueries (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteQueries(ctx, n, queries);
 }
@@ -2362,48 +2678,56 @@ void glDeleteQueries(GLsizei n, const GLuint* queries)
 void glBeginQuery(GLenum target, GLuint query)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBeginQuery (guest)");
 	ctx->glBeginQuery(ctx, target, query);
 }
 
 void glEndQuery(GLenum target)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glEndQuery (guest)");
 	ctx->glEndQuery(ctx, target);
 }
 
 void glGetQueryiv(GLenum target, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetQueryiv (guest)");
 	ctx->glGetQueryiv(ctx, target, pname, params);
 }
 
 void glGetQueryObjectuiv(GLuint query, GLenum pname, GLuint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetQueryObjectuiv (guest)");
 	ctx->glGetQueryObjectuiv(ctx, query, pname, params);
 }
 
 GLboolean glIsQuery(GLuint query)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsQuery (guest)");
 	return ctx->glIsQuery(ctx, query);
 }
 
 void glProgramParameteri(GLuint program, GLenum pname, GLint value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramParameteri (guest)");
 	ctx->glProgramParameteri(ctx, program, pname, value);
 }
 
 void glProgramBinary(GLuint program, GLenum binaryFormat, const void* binary, GLsizei length)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramBinary (guest)");
 	ctx->glProgramBinary(ctx, program, binaryFormat, binary, length);
 }
 
 void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei* length, GLenum* binaryFormat, void* binary)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramBinary (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetProgramBinary(ctx, program, bufSize, length, binaryFormat, binary);
 }
@@ -2411,60 +2735,70 @@ void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei* length, GLenum
 GLint glGetFragDataLocation(GLuint program, const char* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetFragDataLocation (guest)");
 	return ctx->glGetFragDataLocation(ctx, program, name);
 }
 
 void glGetInteger64v(GLenum pname, GLint64* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetInteger64v (guest)");
 	ctx->glGetInteger64v(ctx, pname, data);
 }
 
 void glGetIntegeri_v(GLenum target, GLuint index, GLint* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetIntegeri_v (guest)");
 	ctx->glGetIntegeri_v(ctx, target, index, data);
 }
 
 void glGetInteger64i_v(GLenum target, GLuint index, GLint64* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetInteger64i_v (guest)");
 	ctx->glGetInteger64i_v(ctx, target, index, data);
 }
 
 void glTexImage3D(GLenum target, GLint level, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexImage3D (guest)");
 	ctx->glTexImage3D(ctx, target, level, internalFormat, width, height, depth, border, format, type, data);
 }
 
 void glTexImage3DOffsetAEMU(GLenum target, GLint level, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexImage3DOffsetAEMU (guest)");
 	ctx->glTexImage3DOffsetAEMU(ctx, target, level, internalFormat, width, height, depth, border, format, type, offset);
 }
 
 void glTexStorage3D(GLenum target, GLsizei levels, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexStorage3D (guest)");
 	ctx->glTexStorage3D(ctx, target, levels, internalformat, width, height, depth);
 }
 
 void glTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexSubImage3D (guest)");
 	ctx->glTexSubImage3D(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, data);
 }
 
 void glTexSubImage3DOffsetAEMU(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexSubImage3DOffsetAEMU (guest)");
 	ctx->glTexSubImage3DOffsetAEMU(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, offset);
 }
 
 void glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexImage3D (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexImage3D(ctx, target, level, internalformat, width, height, depth, border, imageSize, data);
 }
@@ -2472,12 +2806,14 @@ void glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, G
 void glCompressedTexImage3DOffsetAEMU(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexImage3DOffsetAEMU (guest)");
 	ctx->glCompressedTexImage3DOffsetAEMU(ctx, target, level, internalformat, width, height, depth, border, imageSize, offset);
 }
 
 void glCompressedTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexSubImage3D (guest)");
 	 if(imageSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glCompressedTexSubImage3D(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
 }
@@ -2485,48 +2821,56 @@ void glCompressedTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint 
 void glCompressedTexSubImage3DOffsetAEMU(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, GLuint data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCompressedTexSubImage3DOffsetAEMU (guest)");
 	ctx->glCompressedTexSubImage3DOffsetAEMU(ctx, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, data);
 }
 
 void glCopyTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCopyTexSubImage3D (guest)");
 	ctx->glCopyTexSubImage3D(ctx, target, level, xoffset, yoffset, zoffset, x, y, width, height);
 }
 
 const GLubyte* glGetStringi(GLenum name, GLuint index)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetStringi (guest)");
 	return ctx->glGetStringi(ctx, name, index);
 }
 
 void glGetBooleani_v(GLenum target, GLuint index, GLboolean* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetBooleani_v (guest)");
 	ctx->glGetBooleani_v(ctx, target, index, data);
 }
 
 void glMemoryBarrier(GLbitfield barriers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMemoryBarrier (guest)");
 	ctx->glMemoryBarrier(ctx, barriers);
 }
 
 void glMemoryBarrierByRegion(GLbitfield barriers)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMemoryBarrierByRegion (guest)");
 	ctx->glMemoryBarrierByRegion(ctx, barriers);
 }
 
 void glGenProgramPipelines(GLsizei n, GLuint* pipelines)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGenProgramPipelines (guest)");
 	ctx->glGenProgramPipelines(ctx, n, pipelines);
 }
 
 void glDeleteProgramPipelines(GLsizei n, const GLuint* pipelines)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDeleteProgramPipelines (guest)");
 	 if(n<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glDeleteProgramPipelines(ctx, n, pipelines);
 }
@@ -2534,18 +2878,21 @@ void glDeleteProgramPipelines(GLsizei n, const GLuint* pipelines)
 void glBindProgramPipeline(GLuint pipeline)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindProgramPipeline (guest)");
 	ctx->glBindProgramPipeline(ctx, pipeline);
 }
 
 void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramPipelineiv (guest)");
 	ctx->glGetProgramPipelineiv(ctx, pipeline, pname, params);
 }
 
 void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei* length, GLchar* infoLog)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramPipelineInfoLog (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetProgramPipelineInfoLog(ctx, pipeline, bufSize, length, infoLog);
 }
@@ -2553,246 +2900,287 @@ void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei* leng
 void glValidateProgramPipeline(GLuint pipeline)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glValidateProgramPipeline (guest)");
 	ctx->glValidateProgramPipeline(ctx, pipeline);
 }
 
 GLboolean glIsProgramPipeline(GLuint pipeline)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glIsProgramPipeline (guest)");
 	return ctx->glIsProgramPipeline(ctx, pipeline);
 }
 
 void glUseProgramStages(GLuint pipeline, GLbitfield stages, GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUseProgramStages (guest)");
 	ctx->glUseProgramStages(ctx, pipeline, stages, program);
 }
 
 void glActiveShaderProgram(GLuint pipeline, GLuint program)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glActiveShaderProgram (guest)");
 	ctx->glActiveShaderProgram(ctx, pipeline, program);
 }
 
 GLuint glCreateShaderProgramv(GLenum type, GLsizei count, const char** strings)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCreateShaderProgramv (guest)");
 	return ctx->glCreateShaderProgramv(ctx, type, count, strings);
 }
 
 GLuint glCreateShaderProgramvAEMU(GLenum type, GLsizei count, const char* packedStrings, GLuint packedLen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glCreateShaderProgramvAEMU (guest)");
 	return ctx->glCreateShaderProgramvAEMU(ctx, type, count, packedStrings, packedLen);
 }
 
 void glProgramUniform1f(GLuint program, GLint location, GLfloat v0)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1f (guest)");
 	ctx->glProgramUniform1f(ctx, program, location, v0);
 }
 
 void glProgramUniform2f(GLuint program, GLint location, GLfloat v0, GLfloat v1)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2f (guest)");
 	ctx->glProgramUniform2f(ctx, program, location, v0, v1);
 }
 
 void glProgramUniform3f(GLuint program, GLint location, GLfloat v0, GLfloat v1, GLfloat v2)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3f (guest)");
 	ctx->glProgramUniform3f(ctx, program, location, v0, v1, v2);
 }
 
 void glProgramUniform4f(GLuint program, GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4f (guest)");
 	ctx->glProgramUniform4f(ctx, program, location, v0, v1, v2, v3);
 }
 
 void glProgramUniform1i(GLuint program, GLint location, GLint v0)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1i (guest)");
 	ctx->glProgramUniform1i(ctx, program, location, v0);
 }
 
 void glProgramUniform2i(GLuint program, GLint location, GLint v0, GLint v1)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2i (guest)");
 	ctx->glProgramUniform2i(ctx, program, location, v0, v1);
 }
 
 void glProgramUniform3i(GLuint program, GLint location, GLint v0, GLint v1, GLint v2)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3i (guest)");
 	ctx->glProgramUniform3i(ctx, program, location, v0, v1, v2);
 }
 
 void glProgramUniform4i(GLuint program, GLint location, GLint v0, GLint v1, GLint v2, GLint v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4i (guest)");
 	ctx->glProgramUniform4i(ctx, program, location, v0, v1, v2, v3);
 }
 
 void glProgramUniform1ui(GLuint program, GLint location, GLuint v0)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1ui (guest)");
 	ctx->glProgramUniform1ui(ctx, program, location, v0);
 }
 
 void glProgramUniform2ui(GLuint program, GLint location, GLint v0, GLuint v1)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2ui (guest)");
 	ctx->glProgramUniform2ui(ctx, program, location, v0, v1);
 }
 
 void glProgramUniform3ui(GLuint program, GLint location, GLint v0, GLint v1, GLuint v2)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3ui (guest)");
 	ctx->glProgramUniform3ui(ctx, program, location, v0, v1, v2);
 }
 
 void glProgramUniform4ui(GLuint program, GLint location, GLint v0, GLint v1, GLint v2, GLuint v3)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4ui (guest)");
 	ctx->glProgramUniform4ui(ctx, program, location, v0, v1, v2, v3);
 }
 
 void glProgramUniform1fv(GLuint program, GLint location, GLsizei count, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1fv (guest)");
 	ctx->glProgramUniform1fv(ctx, program, location, count, value);
 }
 
 void glProgramUniform2fv(GLuint program, GLint location, GLsizei count, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2fv (guest)");
 	ctx->glProgramUniform2fv(ctx, program, location, count, value);
 }
 
 void glProgramUniform3fv(GLuint program, GLint location, GLsizei count, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3fv (guest)");
 	ctx->glProgramUniform3fv(ctx, program, location, count, value);
 }
 
 void glProgramUniform4fv(GLuint program, GLint location, GLsizei count, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4fv (guest)");
 	ctx->glProgramUniform4fv(ctx, program, location, count, value);
 }
 
 void glProgramUniform1iv(GLuint program, GLint location, GLsizei count, const GLint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1iv (guest)");
 	ctx->glProgramUniform1iv(ctx, program, location, count, value);
 }
 
 void glProgramUniform2iv(GLuint program, GLint location, GLsizei count, const GLint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2iv (guest)");
 	ctx->glProgramUniform2iv(ctx, program, location, count, value);
 }
 
 void glProgramUniform3iv(GLuint program, GLint location, GLsizei count, const GLint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3iv (guest)");
 	ctx->glProgramUniform3iv(ctx, program, location, count, value);
 }
 
 void glProgramUniform4iv(GLuint program, GLint location, GLsizei count, const GLint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4iv (guest)");
 	ctx->glProgramUniform4iv(ctx, program, location, count, value);
 }
 
 void glProgramUniform1uiv(GLuint program, GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform1uiv (guest)");
 	ctx->glProgramUniform1uiv(ctx, program, location, count, value);
 }
 
 void glProgramUniform2uiv(GLuint program, GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform2uiv (guest)");
 	ctx->glProgramUniform2uiv(ctx, program, location, count, value);
 }
 
 void glProgramUniform3uiv(GLuint program, GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform3uiv (guest)");
 	ctx->glProgramUniform3uiv(ctx, program, location, count, value);
 }
 
 void glProgramUniform4uiv(GLuint program, GLint location, GLsizei count, const GLuint* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniform4uiv (guest)");
 	ctx->glProgramUniform4uiv(ctx, program, location, count, value);
 }
 
 void glProgramUniformMatrix2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix2fv (guest)");
 	ctx->glProgramUniformMatrix2fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix3fv (guest)");
 	ctx->glProgramUniformMatrix3fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix4fv (guest)");
 	ctx->glProgramUniformMatrix4fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix2x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix2x3fv (guest)");
 	ctx->glProgramUniformMatrix2x3fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix3x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix3x2fv (guest)");
 	ctx->glProgramUniformMatrix3x2fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix2x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix2x4fv (guest)");
 	ctx->glProgramUniformMatrix2x4fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix4x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix4x2fv (guest)");
 	ctx->glProgramUniformMatrix4x2fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix3x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix3x4fv (guest)");
 	ctx->glProgramUniformMatrix3x4fv(ctx, program, location, count, transpose, value);
 }
 
 void glProgramUniformMatrix4x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat* value)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glProgramUniformMatrix4x3fv (guest)");
 	ctx->glProgramUniformMatrix4x3fv(ctx, program, location, count, transpose, value);
 }
 
 void glGetProgramInterfaceiv(GLuint program, GLenum programInterface, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramInterfaceiv (guest)");
 	ctx->glGetProgramInterfaceiv(ctx, program, programInterface, pname, params);
 }
 
 void glGetProgramResourceiv(GLuint program, GLenum programInterface, GLuint index, GLsizei propCount, const GLenum* props, GLsizei bufSize, GLsizei* length, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramResourceiv (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetProgramResourceiv(ctx, program, programInterface, index, propCount, props, bufSize, length, params);
 }
@@ -2800,18 +3188,21 @@ void glGetProgramResourceiv(GLuint program, GLenum programInterface, GLuint inde
 GLuint glGetProgramResourceIndex(GLuint program, GLenum programInterface, const char* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramResourceIndex (guest)");
 	return ctx->glGetProgramResourceIndex(ctx, program, programInterface, name);
 }
 
 GLint glGetProgramResourceLocation(GLuint program, GLenum programInterface, const char* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramResourceLocation (guest)");
 	return ctx->glGetProgramResourceLocation(ctx, program, programInterface, name);
 }
 
 void glGetProgramResourceName(GLuint program, GLenum programInterface, GLuint index, GLsizei bufSize, GLsizei* length, char* name)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetProgramResourceName (guest)");
 	 if(bufSize<0){ ctx->setError(GL_INVALID_VALUE); return; }
 	ctx->glGetProgramResourceName(ctx, program, programInterface, index, bufSize, length, name);
 }
@@ -2819,216 +3210,252 @@ void glGetProgramResourceName(GLuint program, GLenum programInterface, GLuint in
 void glBindImageTexture(GLuint unit, GLuint texture, GLint level, GLboolean layered, GLint layer, GLenum access, GLenum format)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindImageTexture (guest)");
 	ctx->glBindImageTexture(ctx, unit, texture, level, layered, layer, access, format);
 }
 
 void glDispatchCompute(GLuint num_groups_x, GLuint num_groups_y, GLuint num_groups_z)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDispatchCompute (guest)");
 	ctx->glDispatchCompute(ctx, num_groups_x, num_groups_y, num_groups_z);
 }
 
 void glDispatchComputeIndirect(GLintptr indirect)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDispatchComputeIndirect (guest)");
 	ctx->glDispatchComputeIndirect(ctx, indirect);
 }
 
 void glBindVertexBuffer(GLuint bindingindex, GLuint buffer, GLintptr offset, GLintptr stride)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glBindVertexBuffer (guest)");
 	ctx->glBindVertexBuffer(ctx, bindingindex, buffer, offset, stride);
 }
 
 void glVertexAttribBinding(GLuint attribindex, GLuint bindingindex)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribBinding (guest)");
 	ctx->glVertexAttribBinding(ctx, attribindex, bindingindex);
 }
 
 void glVertexAttribFormat(GLuint attribindex, GLint size, GLenum type, GLboolean normalized, GLuint relativeoffset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribFormat (guest)");
 	ctx->glVertexAttribFormat(ctx, attribindex, size, type, normalized, relativeoffset);
 }
 
 void glVertexAttribIFormat(GLuint attribindex, GLint size, GLenum type, GLuint relativeoffset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexAttribIFormat (guest)");
 	ctx->glVertexAttribIFormat(ctx, attribindex, size, type, relativeoffset);
 }
 
 void glVertexBindingDivisor(GLuint bindingindex, GLuint divisor)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glVertexBindingDivisor (guest)");
 	ctx->glVertexBindingDivisor(ctx, bindingindex, divisor);
 }
 
 void glDrawArraysIndirect(GLenum mode, const void* indirect)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArraysIndirect (guest)");
 	ctx->glDrawArraysIndirect(ctx, mode, indirect);
 }
 
 void glDrawArraysIndirectDataAEMU(GLenum mode, const void* indirect, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArraysIndirectDataAEMU (guest)");
 	ctx->glDrawArraysIndirectDataAEMU(ctx, mode, indirect, datalen);
 }
 
 void glDrawArraysIndirectOffsetAEMU(GLenum mode, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArraysIndirectOffsetAEMU (guest)");
 	ctx->glDrawArraysIndirectOffsetAEMU(ctx, mode, offset);
 }
 
 void glDrawElementsIndirect(GLenum mode, GLenum type, const void* indirect)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsIndirect (guest)");
 	ctx->glDrawElementsIndirect(ctx, mode, type, indirect);
 }
 
 void glDrawElementsIndirectDataAEMU(GLenum mode, GLenum type, const void* indirect, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsIndirectDataAEMU (guest)");
 	ctx->glDrawElementsIndirectDataAEMU(ctx, mode, type, indirect, datalen);
 }
 
 void glDrawElementsIndirectOffsetAEMU(GLenum mode, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsIndirectOffsetAEMU (guest)");
 	ctx->glDrawElementsIndirectOffsetAEMU(ctx, mode, type, offset);
 }
 
 void glTexStorage2DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glTexStorage2DMultisample (guest)");
 	ctx->glTexStorage2DMultisample(ctx, target, samples, internalformat, width, height, fixedsamplelocations);
 }
 
 void glSampleMaski(GLuint maskNumber, GLbitfield mask)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glSampleMaski (guest)");
 	ctx->glSampleMaski(ctx, maskNumber, mask);
 }
 
 void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat* val)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetMultisamplefv (guest)");
 	ctx->glGetMultisamplefv(ctx, pname, index, val);
 }
 
 void glFramebufferParameteri(GLenum target, GLenum pname, GLint param)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFramebufferParameteri (guest)");
 	ctx->glFramebufferParameteri(ctx, target, pname, param);
 }
 
 void glGetFramebufferParameteriv(GLenum target, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetFramebufferParameteriv (guest)");
 	ctx->glGetFramebufferParameteriv(ctx, target, pname, params);
 }
 
 void glGetTexLevelParameterfv(GLenum target, GLint level, GLenum pname, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetTexLevelParameterfv (guest)");
 	ctx->glGetTexLevelParameterfv(ctx, target, level, pname, params);
 }
 
 void glGetTexLevelParameteriv(GLenum target, GLint level, GLenum pname, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetTexLevelParameteriv (guest)");
 	ctx->glGetTexLevelParameteriv(ctx, target, level, pname, params);
 }
 
 void glMapBufferRangeDMA(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, uint64_t paddr)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMapBufferRangeDMA (guest)");
 	ctx->glMapBufferRangeDMA(ctx, target, offset, length, access, paddr);
 }
 
 void glUnmapBufferDMA(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, uint64_t paddr, GLboolean* out_res)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBufferDMA (guest)");
 	ctx->glUnmapBufferDMA(ctx, target, offset, length, access, paddr, out_res);
 }
 
 uint64_t glMapBufferRangeDirect(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, uint64_t paddr)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glMapBufferRangeDirect (guest)");
 	return ctx->glMapBufferRangeDirect(ctx, target, offset, length, access, paddr);
 }
 
 void glUnmapBufferDirect(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, uint64_t paddr, uint64_t guest_ptr, GLboolean* out_res)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBufferDirect (guest)");
 	ctx->glUnmapBufferDirect(ctx, target, offset, length, access, paddr, guest_ptr, out_res);
 }
 
 void glFlushMappedBufferRangeDirect(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFlushMappedBufferRangeDirect (guest)");
 	ctx->glFlushMappedBufferRangeDirect(ctx, target, offset, length, access);
 }
 
 GLenum glGetGraphicsResetStatusEXT()
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetGraphicsResetStatusEXT (guest)");
 	return ctx->glGetGraphicsResetStatusEXT(ctx);
 }
 
 void glReadnPixelsEXT(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, GLvoid* data)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glReadnPixelsEXT (guest)");
 	ctx->glReadnPixelsEXT(ctx, x, y, width, height, format, type, bufSize, data);
 }
 
 void glGetnUniformfvEXT(GLuint program, GLint location, GLsizei bufSize, GLfloat* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetnUniformfvEXT (guest)");
 	ctx->glGetnUniformfvEXT(ctx, program, location, bufSize, params);
 }
 
 void glGetnUniformivEXT(GLuint program, GLint location, GLsizei bufSize, GLint* params)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glGetnUniformivEXT (guest)");
 	ctx->glGetnUniformivEXT(ctx, program, location, bufSize, params);
 }
 
 void glDrawArraysNullAEMU(GLenum mode, GLint first, GLsizei count)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawArraysNullAEMU (guest)");
 	ctx->glDrawArraysNullAEMU(ctx, mode, first, count);
 }
 
 void glDrawElementsNullAEMU(GLenum mode, GLsizei count, GLenum type, const GLvoid* indices)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsNullAEMU (guest)");
 	ctx->glDrawElementsNullAEMU(ctx, mode, count, type, indices);
 }
 
 void glDrawElementsOffsetNullAEMU(GLenum mode, GLsizei count, GLenum type, GLuint offset)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsOffsetNullAEMU (guest)");
 	ctx->glDrawElementsOffsetNullAEMU(ctx, mode, count, type, offset);
 }
 
 void glDrawElementsDataNullAEMU(GLenum mode, GLsizei count, GLenum type, void* data, GLuint datalen)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glDrawElementsDataNullAEMU (guest)");
 	ctx->glDrawElementsDataNullAEMU(ctx, mode, count, type, data, datalen);
 }
 
 void glUnmapBufferAsyncAEMU(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer, GLboolean* out_res)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glUnmapBufferAsyncAEMU (guest)");
 	ctx->glUnmapBufferAsyncAEMU(ctx, target, offset, length, access, guest_buffer, out_res);
 }
 
 void glFlushMappedBufferRangeAEMU2(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access, void* guest_buffer)
 {
 	GET_CONTEXT;
+AEMU_SCOPED_PROPERTY_GUARDED_TRACE("glFlushMappedBufferRangeAEMU2 (guest)");
 	ctx->glFlushMappedBufferRangeAEMU2(ctx, target, offset, length, access, guest_buffer);
 }
 

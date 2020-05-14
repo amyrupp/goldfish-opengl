@@ -12,4 +12,5 @@ LOCAL_SRC_FILES := \
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-import,libOpenglCodecCommon$(GOLDFISH_OPENGL_LIB_SUFFIX))
+$(call emugl-export,SHARED_LIBRARIES,libandroidemu)
 $(call emugl-end-module)
