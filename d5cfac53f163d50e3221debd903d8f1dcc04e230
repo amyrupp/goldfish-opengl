@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003049933",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315474?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dda1ffb3_3a680742",
+        "filename": "shared/gralloc_cb/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-20T01:07:50Z",
+      "side": 1,
+      "message": "Android.​mk files are being deprecated, please use blueprint files (go/soong) to define the modules",
+      "revId": "d5cfac53f163d50e3221debd903d8f1dcc04e230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003049933",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315474?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37f5a63c_25c4fd59",
+        "filename": "shared/qemupipe/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-20T01:07:50Z",
+      "side": 1,
+      "message": "Android.​mk files are being deprecated, please use blueprint files (go/soong) to define the modules",
+      "revId": "d5cfac53f163d50e3221debd903d8f1dcc04e230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
