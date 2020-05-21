@@ -49,7 +49,23 @@ VirtioGpuPipeStream::VirtioGpuPipeStream(size_t bufSize) :
     m_buf(nullptr),
     m_read(0),
     m_readLeft(0),
-    m_writtenPos(0) { }
+    m_writtenPos(0),
+    m_hasVirtioGpuNext(false),
+    m_hasVirtioGpuPartialRead(false) { }
+
+VirtioGpuPipeStream::VirtioGpuPipeStream(size_t bufSize, bool hasVirtioGpuNext, bool hasPartialRead) :
+    IOStream(bufSize),
+    m_fd(-1),
+    m_virtio_rh(~0U),
+    m_virtio_bo(0),
+    m_virtio_mapped(nullptr),
+    m_bufsize(bufSize),
+    m_buf(nullptr),
+    m_read(0),
+    m_readLeft(0),
+    m_writtenPos(0),
+    m_hasVirtioGpuNext(hasVirtioGpuNext),
+    m_hasVirtioGpuPartialRead(hasPartialRead) { }
 
 VirtioGpuPipeStream::~VirtioGpuPipeStream()
 {
@@ -232,6 +248,7 @@ int VirtioGpuPipeStream::writeFully(const void *buf, size_t len)
 
 const unsigned char *VirtioGpuPipeStream::readFully(void *buf, size_t len)
 {
+    // ALOGD("%s: call\n", __func__);
     flush();
 
     if (!valid()) return NULL;
@@ -377,44 +394,111 @@ ssize_t VirtioGpuPipeStream::transferToHost(const void* buffer, size_t len) {
 }
 
 ssize_t VirtioGpuPipeStream::transferFromHost(void* buffer, size_t len) {
-    size_t todo = len;
-    size_t done = 0;
-    int ret = EAGAIN;
-    struct drm_virtgpu_3d_transfer_from_host xfer;
+    if (m_hasVirtioGpuPartialRead) {
+        // ALOGD("%s: partial read\n", __func__);
 
-    const unsigned char* virtioPtr = m_virtio_mapped;
-    unsigned char* readPtr = reinterpret_cast<unsigned char*>(buffer);
+        size_t todo = len;
+        size_t done = 0;
+        int ret = EAGAIN;
+        struct drm_virtgpu_3d_transfer_from_host xfer;
 
-    if (m_writtenPos) {
-        wait();
-    }
+        unsigned char* virtioPtr = m_virtio_mapped;
+        unsigned char* readPtr = reinterpret_cast<unsigned char*>(buffer);
+        // in partial read mode, the virtioPtr has the following layout:
+        // |uint32_t wantedBytes | uint32_t hostProcessedBytes | <actual data begin|
+        struct PartialReadView {
+            uint32_t wantedBytes;
+            uint32_t hostProcessedBytes;
+            unsigned char data[];
+        };
 
-    while (done < len) {
-        size_t toXfer = todo > kTransferBufferSize ? kTransferBufferSize : todo;
+        PartialReadView* partialReadView =
+            reinterpret_cast<PartialReadView*>(virtioPtr);
 
-        memset(&xfer, 0, sizeof(xfer));
-        xfer.bo_handle = m_virtio_bo;
-        xfer.box.x = 0;
-        xfer.box.y = 0;
-        xfer.box.w = toXfer;
-        xfer.box.h = 1;
-        xfer.box.d = 1;
-
-        ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_TRANSFER_FROM_HOST, &xfer);
-
-        if (ret) {
-            ERR("VirtioGpuPipeStream: failed with errno %d (%s)\n", errno, strerror(errno));
-            return (ssize_t)ret;
+        if (m_writtenPos) {
+            wait();
         }
 
-        wait();
+        while (done < len) {
+            size_t toXfer = todo > (kTransferBufferSize - 2 * sizeof(uint32_t)) ? (kTransferBufferSize - 2 * sizeof(uint32_t)) : todo;
 
-        memcpy(readPtr, virtioPtr, toXfer);
+            // ALOGD("%s: partial read: want to xfer %zu bytes\n", __func__, toXfer);
+            partialReadView->wantedBytes = toXfer;
+            partialReadView->hostProcessedBytes = 0;
 
-        done += toXfer;
-        readPtr += toXfer;
-	    todo -= toXfer;
+            memset(&xfer, 0, sizeof(xfer));
+            xfer.bo_handle = m_virtio_bo;
+            xfer.box.x = 0;
+            xfer.box.y = 0;
+            xfer.box.w = toXfer + 2 * sizeof(uint32_t);
+            xfer.box.h = 1;
+            xfer.box.d = 1;
+
+            ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_TRANSFER_FROM_HOST, &xfer);
+
+            if (ret) {
+                ERR("VirtioGpuPipeStream: failed with errno %d (%s)\n", errno, strerror(errno));
+                return (ssize_t)ret;
+            }
+
+            wait();
+
+            // ALOGD("%s: partial read: host xfer %zu bytes\n", __func__,
+            //       partialReadView->hostProcessedBytes);
+
+            memcpy(readPtr, partialReadView->data,
+                   partialReadView->hostProcessedBytes);
+
+            done += partialReadView->hostProcessedBytes;
+            readPtr += partialReadView->hostProcessedBytes;
+            todo -= partialReadView->hostProcessedBytes;
+
+            if (todo > 0) {
+                usleep(5);
+            }
+        }
+
+        return len;
+    } else {
+        size_t todo = len;
+        size_t done = 0;
+        int ret = EAGAIN;
+        struct drm_virtgpu_3d_transfer_from_host xfer;
+
+        const unsigned char* virtioPtr = m_virtio_mapped;
+        unsigned char* readPtr = reinterpret_cast<unsigned char*>(buffer);
+
+        if (m_writtenPos) {
+            wait();
+        }
+
+        while (done < len) {
+            size_t toXfer = todo > kTransferBufferSize ? kTransferBufferSize : todo;
+
+            memset(&xfer, 0, sizeof(xfer));
+            xfer.bo_handle = m_virtio_bo;
+            xfer.box.x = 0;
+            xfer.box.y = 0;
+            xfer.box.w = toXfer;
+            xfer.box.h = 1;
+            xfer.box.d = 1;
+
+            ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_TRANSFER_FROM_HOST, &xfer);
+
+            if (ret) {
+                ERR("VirtioGpuPipeStream: failed with errno %d (%s)\n", errno, strerror(errno));
+                return (ssize_t)ret;
+            }
+
+            wait();
+
+            memcpy(readPtr, virtioPtr, toXfer);
+
+            done += toXfer;
+            readPtr += toXfer;
+            todo -= toXfer;
+        }
+
+        return len;
     }
-
-    return len;
 }
