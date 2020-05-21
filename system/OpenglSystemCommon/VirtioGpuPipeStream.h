@@ -31,6 +31,7 @@ public:
     typedef enum { ERR_INVALID_SOCKET = -1000 } QemuPipeStreamError;
 
     explicit VirtioGpuPipeStream(size_t bufsize = 10000);
+    explicit VirtioGpuPipeStream(size_t bufsize, bool hasVirtioGpuNext, bool hasPartialRead);
     ~VirtioGpuPipeStream();
     int connect(const char* serviceName = 0);
     uint64_t initProcessPipe();
@@ -70,6 +71,8 @@ private:
     size_t m_readLeft;
 
     size_t m_writtenPos;
+    bool m_hasVirtioGpuNext;
+    bool m_hasVirtioGpuPartialRead;
 
     VirtioGpuPipeStream(int sock, size_t bufSize);
 };
