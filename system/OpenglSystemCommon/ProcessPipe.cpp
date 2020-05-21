@@ -167,11 +167,17 @@ static void processPipeInitOnce() {
         case HOST_CONNECTION_VIRTIO_GPU:
             sQemuPipeInit();
             break;
-        case HOST_CONNECTION_VIRTIO_GPU_PIPE: {
+        case HOST_CONNECTION_VIRTIO_GPU_PIPE:
             sVirtioGpuPipeStream = new VirtioGpuPipeStream(4096);
             sProcUID = sVirtioGpuPipeStream->initProcessPipe();
             break;
-        }
+        case HOST_CONNECTION_VIRTIO_GPU_PIPE_2:
+            sVirtioGpuPipeStream = new VirtioGpuPipeStream(
+                4096,
+                true /* has virtio gpu next */,
+                true /* has partial read */);
+            sProcUID = sVirtioGpuPipeStream->initProcessPipe();
+            break;
     }
 #endif // !HOST_BUILD
 }

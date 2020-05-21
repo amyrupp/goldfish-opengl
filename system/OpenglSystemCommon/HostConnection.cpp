@@ -111,7 +111,8 @@ static HostConnectionType getConnectionTypeFromProperty() {
     if (!strcmp("pipe", transportValue)) return HOST_CONNECTION_QEMU_PIPE;
     if (!strcmp("virtio-gpu", transportValue)) return HOST_CONNECTION_VIRTIO_GPU;
     if (!strcmp("asg", transportValue)) return HOST_CONNECTION_ADDRESS_SPACE;
-    if (!strcmp("virtio-gpu-pipe", transportValue)) return HOST_CONNECTION_VIRTIO_GPU_PIPE;
+    if (!strcmp("virtio-gpu-pipe", transportValue)) return HOST_CONNECTION_VIRTIO_GPU_PIPE_2;
+    if (!strcmp("virtio-gpu-pipe-2", transportValue)) return HOST_CONNECTION_VIRTIO_GPU_PIPE_2;
 
     return HOST_CONNECTION_QEMU_PIPE;
 #endif
@@ -466,8 +467,20 @@ HostConnection* HostConnection::connect(HostConnection* con) {
             con->m_processPipe = stream->getProcessPipe();
             break;
         }
-        case HOST_CONNECTION_VIRTIO_GPU_PIPE: {
-            VirtioGpuPipeStream *stream = new VirtioGpuPipeStream(STREAM_BUFFER_SIZE);
+        case HOST_CONNECTION_VIRTIO_GPU_PIPE:
+        case HOST_CONNECTION_VIRTIO_GPU_PIPE_2: {
+
+            VirtioGpuPipeStream *stream;
+            if (HOST_CONNECTION_VIRTIO_GPU_PIPE == connType) {
+                stream = new VirtioGpuPipeStream(STREAM_BUFFER_SIZE);
+            } else {
+                ALOGD("%s: create virtio-gpu-pipe-2\n", __func__);
+                // virtio-gpu-pipe-2
+                stream = new VirtioGpuPipeStream(
+                    STREAM_BUFFER_SIZE, true /* has virtio-gpu-next */,
+                    true /* has partial read */);
+            }
+
             if (!stream) {
                 ALOGE("Failed to create VirtioGpu for host connection!!!\n");
                 delete con;
@@ -479,7 +492,7 @@ HostConnection* HostConnection::connect(HostConnection* con) {
                 delete con;
                 return NULL;
             }
-            con->m_connectionType = HOST_CONNECTION_VIRTIO_GPU_PIPE;
+            con->m_connectionType = connType;
             con->m_grallocType = getGrallocTypeFromProperty();
             con->m_stream = stream;
             switch (con->m_grallocType) {
