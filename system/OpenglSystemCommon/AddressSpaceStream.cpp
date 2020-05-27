@@ -42,7 +42,7 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
         return nullptr;
     }
 
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_GET_RING;
     if (!goldfish_address_space_ping(child_device_handle, &request)) {
         ALOGE("AddressSpaceStream::create failed (get ring)\n");
@@ -417,7 +417,7 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
     goldfish_address_space_ping(m_handle, &request);
     ++m_notifs;
