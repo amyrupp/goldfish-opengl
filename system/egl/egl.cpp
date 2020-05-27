@@ -529,7 +529,7 @@ static uint64_t createNativeSync_virtioGpu(
         (EGLint*)(num_actual_attribs == 0 ? NULL : attrib_list);
 
     // Create a normal sync obj
-    rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_FENCE_KHR,
+    rcEnc->rcCreateSyncKHR(rcEnc, type,
                            actual_attribs,
                            num_actual_attribs * sizeof(EGLint),
                            destroy_when_signaled,
