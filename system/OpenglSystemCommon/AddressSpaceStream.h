@@ -24,6 +24,7 @@
 class AddressSpaceStream;
 
 AddressSpaceStream* createAddressSpaceStream(size_t bufSize);
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t bufSize);
 
 class AddressSpaceStream : public IOStream {
 public:
@@ -32,7 +33,8 @@ public:
         uint32_t version,
         struct asg_context context,
         uint64_t ringOffset,
-        uint64_t writeBufferOffset);
+        uint64_t writeBufferOffset,
+        struct address_space_ops ops);
     ~AddressSpaceStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -53,6 +55,8 @@ private:
     void ensureType1Finished();
     void ensureType3Finished();
     int type1Write(uint32_t offset, size_t size);
+
+    struct address_space_ops m_ops;
 
     unsigned char* m_tmpBuf;
     size_t m_tmpBufSize;

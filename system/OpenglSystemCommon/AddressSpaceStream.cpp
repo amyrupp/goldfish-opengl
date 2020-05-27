@@ -42,7 +42,7 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
         return nullptr;
     }
 
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_GET_RING;
     if (!goldfish_address_space_ping(child_device_handle, &request)) {
         ALOGE("AddressSpaceStream::create failed (get ring)\n");
@@ -123,10 +123,137 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
     context.ring_config->host_consumed_pos = 0;
     context.ring_config->guest_write_pos = 0;
 
+    struct address_space_ops ops = {
+        .open = goldfish_address_space_open,
+        .close = goldfish_address_space_close,
+        .claim_shared = goldfish_address_space_claim_shared,
+        .unclaim_shared = goldfish_address_space_unclaim_shared,
+        .map = goldfish_address_space_map,
+        .unmap = goldfish_address_space_unmap,
+        .set_subdevice_type = goldfish_address_space_set_subdevice_type,
+        .ping = goldfish_address_space_ping,
+    };
+
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset);
+            ringOffset, bufferOffset, ops);
+
+    return res;
+}
+
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
+    // Ignore incoming ignored_bufSize
+    (void)ignored_bufSize;
+
+    auto handle = virtgpu_address_space_open();
+    address_space_handle_t child_device_handle;
+
+    if (!virtgpu_address_space_set_subdevice_type(handle, GoldfishAddressSpaceSubdeviceType::VirtioGpuGraphics, &child_device_handle)) {
+        ALOGE("AddressSpaceStream::create failed (initial device create)\n");
+        virtgpu_address_space_close(handle);
+        return nullptr;
+    }
+
+    // Create our response page
+    // resp bo, resp rh
+
+    struct address_space_ping request;
+    request.metadata = ASG_GET_RING;
+    if (!virtgpu_address_space_ping(child_device_handle, &request)) {
+        ALOGE("AddressSpaceStream::create failed (get ring)\n");
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    uint64_t ringOffset = request.metadata;
+
+    request.metadata = ASG_GET_BUFFER;
+    if (!virtgpu_address_space_ping(child_device_handle, &request)) {
+        ALOGE("AddressSpaceStream::create failed (get buffer)\n");
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    uint64_t bufferOffset = request.metadata;
+    uint64_t bufferSize = request.size;
+
+    if (!virtgpu_address_space_claim_shared(
+        child_device_handle, ringOffset, sizeof(asg_ring_storage))) {
+        ALOGE("AddressSpaceStream::create failed (claim ring storage)\n");
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    if (!virtgpu_address_space_claim_shared(
+        child_device_handle, bufferOffset, bufferSize)) {
+        ALOGE("AddressSpaceStream::create failed (claim buffer storage)\n");
+        virtgpu_address_space_unclaim_shared(child_device_handle, ringOffset);
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    char* ringPtr = (char*)virtgpu_address_space_map(
+        child_device_handle, ringOffset, sizeof(struct asg_ring_storage));
+
+    if (!ringPtr) {
+        ALOGE("AddressSpaceStream::create failed (map ring storage)\n");
+        virtgpu_address_space_unclaim_shared(child_device_handle, bufferOffset);
+        virtgpu_address_space_unclaim_shared(child_device_handle, ringOffset);
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    char* bufferPtr = (char*)virtgpu_address_space_map(
+        child_device_handle, bufferOffset, bufferSize);
+
+    if (!bufferPtr) {
+        ALOGE("AddressSpaceStream::create failed (map buffer storage)\n");
+        virtgpu_address_space_unmap(ringPtr, sizeof(struct asg_ring_storage));
+        virtgpu_address_space_unclaim_shared(child_device_handle, bufferOffset);
+        virtgpu_address_space_unclaim_shared(child_device_handle, ringOffset);
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    struct asg_context context =
+        asg_context_create(
+            ringPtr, bufferPtr, bufferSize);
+
+    request.metadata = ASG_SET_VERSION;
+    request.size = 1; // version 1
+
+    if (!virtgpu_address_space_ping(child_device_handle, &request)) {
+        ALOGE("AddressSpaceStream::create failed (get buffer)\n");
+        virtgpu_address_space_unmap(bufferPtr, bufferSize);
+        virtgpu_address_space_unmap(ringPtr, sizeof(struct asg_ring_storage));
+        virtgpu_address_space_unclaim_shared(child_device_handle, bufferOffset);
+        virtgpu_address_space_unclaim_shared(child_device_handle, ringOffset);
+        virtgpu_address_space_close(child_device_handle);
+        return nullptr;
+    }
+
+    uint32_t version = request.size;
+
+    context.ring_config->transfer_mode = 1;
+    context.ring_config->host_consumed_pos = 0;
+    context.ring_config->guest_write_pos = 0;
+
+    struct address_space_ops ops = {
+        .open = virtgpu_address_space_open,
+        .close = virtgpu_address_space_close,
+        .claim_shared = virtgpu_address_space_claim_shared,
+        .unclaim_shared = virtgpu_address_space_unclaim_shared,
+        .map = virtgpu_address_space_map,
+        .unmap = virtgpu_address_space_unmap,
+        .set_subdevice_type = virtgpu_address_space_set_subdevice_type,
+        .ping = virtgpu_address_space_ping,
+    };
+
+    AddressSpaceStream* res =
+        new AddressSpaceStream(
+            child_device_handle, version, context,
+            ringOffset, bufferOffset, ops);
 
     return res;
 }
@@ -136,8 +263,10 @@ AddressSpaceStream::AddressSpaceStream(
     uint32_t version,
     struct asg_context context,
     uint64_t ringOffset,
-    uint64_t writeBufferOffset) :
+    uint64_t writeBufferOffset,
+    struct address_space_ops ops) :
     IOStream(context.ring_config->flush_interval),
+    m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
     m_tmpBufXferSize(0),
@@ -163,11 +292,11 @@ AddressSpaceStream::AddressSpaceStream(
 }
 
 AddressSpaceStream::~AddressSpaceStream() {
-    goldfish_address_space_unmap(m_context.to_host, sizeof(struct asg_ring_storage));
-    goldfish_address_space_unmap(m_context.buffer, m_writeBufferSize);
-    goldfish_address_space_unclaim_shared(m_handle, m_ringOffset);
-    goldfish_address_space_unclaim_shared(m_handle, m_writeBufferOffset);
-    goldfish_address_space_close(m_handle);
+    m_ops.unmap(m_context.to_host, sizeof(struct asg_ring_storage));
+    m_ops.unmap(m_context.buffer, m_writeBufferSize);
+    m_ops.unclaim_shared(m_handle, m_ringOffset);
+    m_ops.unclaim_shared(m_handle, m_writeBufferOffset);
+    m_ops.close(m_handle);
     if (m_readBuf) free(m_readBuf);
     if (m_tmpBuf) free(m_tmpBuf);
 }
@@ -417,9 +546,9 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
-    goldfish_address_space_ping(m_handle, &request);
+    m_ops.ping(m_handle, &request);
     ++m_notifs;
 }
 
