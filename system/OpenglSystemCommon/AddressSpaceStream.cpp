@@ -42,7 +42,7 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
         return nullptr;
     }
 
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_GET_RING;
     if (!goldfish_address_space_ping(child_device_handle, &request)) {
         ALOGE("AddressSpaceStream::create failed (get ring)\n");
@@ -123,10 +123,121 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
     context.ring_config->host_consumed_pos = 0;
     context.ring_config->guest_write_pos = 0;
 
+    struct address_space_ops ops = {
+        .open = goldfish_address_space_open,
+        .close = goldfish_address_space_close,
+        .claim_shared = goldfish_address_space_claim_shared,
+        .unclaim_shared = goldfish_address_space_unclaim_shared,
+        .map = goldfish_address_space_map,
+        .unmap = goldfish_address_space_unmap,
+        .set_subdevice_type = goldfish_address_space_set_subdevice_type,
+        .ping = goldfish_address_space_ping,
+    };
+
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset);
+            ringOffset, bufferOffset, false /* not virtio */, ops);
+
+    return res;
+}
+
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    // Ignore incoming ignored_bufSize
+    (void)ignored_bufSize;
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    auto handle = virtgpu_address_space_open();
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+
+    // Create our response page
+    // resp bo, resp rh
+    uint32_t resp_bo;
+    uint32_t resp_resid;
+    void* resp_ptr;
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    if (!virtgpu_address_space_allocate_response_page(
+            handle, &resp_bo, &resp_resid, &resp_ptr)) {
+        ALOGE("AddressSpaceStream::create failed (alloc response page)\n");
+        virtgpu_address_space_close(handle);
+        return nullptr;
+    }
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+
+    uint64_t hostmem_id;
+    uint32_t hostmem_bo;
+    void* hostmem_mapped_ptr;
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    if (!virtgpu_address_space_allocate_hostmem(
+            handle,
+            sizeof(struct asg_ring_storage) + 262144,
+            resp_bo,
+            resp_resid,
+            resp_ptr,
+            &hostmem_id,
+            &hostmem_bo,
+            &hostmem_mapped_ptr)) {
+        ALOGE("AddressSpaceStream::create failed (alloc response page)\n");
+        virtgpu_address_space_close(handle);
+        return nullptr;
+    }
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    if (!virtgpu_address_space_create_context_with_subdevice_and_hostmem_id(
+            handle, GoldfishAddressSpaceSubdeviceType::VirtioGpuGraphics, hostmem_id)) {
+        ALOGE("AddressSpaceStream::create failed (create subdevice)\n");
+        virtgpu_address_space_close(handle);
+        return nullptr;
+    }
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+
+    char* ringPtr = (char*)hostmem_mapped_ptr;
+    char* bufferPtr = ((char*)hostmem_mapped_ptr)+ sizeof(struct asg_ring_storage);
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    struct asg_context context =
+        asg_context_create(
+            (char*)ringPtr, (char*)bufferPtr, 262144);
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+
+    struct address_space_ping request;
+    request.metadata = ASG_SET_VERSION;
+    request.size = 1; // version 1
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    if (!virtgpu_address_space_ping(handle, &request)) {
+        ALOGE("AddressSpaceStream::create failed (set version)\n");
+        virtgpu_address_space_close(handle);
+        return nullptr;
+    }
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    usleep(10000);
+
+    uint32_t version = request.size;
+
+    context.ring_config->transfer_mode = 1;
+    context.ring_config->host_consumed_pos = 0;
+    context.ring_config->guest_write_pos = 0;
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    struct address_space_ops ops = {
+        .open = virtgpu_address_space_open,
+        .close = virtgpu_address_space_close,
+        .ping = virtgpu_address_space_ping,
+        .allocate_response_page = virtgpu_address_space_allocate_response_page,
+        .allocate_hostmem = virtgpu_address_space_allocate_hostmem,
+        .create_context_with_subdevice_and_hostmem_id = virtgpu_address_space_create_context_with_subdevice_and_hostmem_id,
+    };
+
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
+    AddressSpaceStream* res =
+        new AddressSpaceStream(
+            handle, version, context,
+            0, 0, true /* is virtio */, ops);
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
 
     return res;
 }
@@ -136,8 +247,12 @@ AddressSpaceStream::AddressSpaceStream(
     uint32_t version,
     struct asg_context context,
     uint64_t ringOffset,
-    uint64_t writeBufferOffset) :
+    uint64_t writeBufferOffset,
+    bool virtioMode,
+    struct address_space_ops ops) :
     IOStream(context.ring_config->flush_interval),
+    m_virtioMode(virtioMode),
+    m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
     m_tmpBufXferSize(0),
@@ -160,14 +275,20 @@ AddressSpaceStream::AddressSpaceStream(
     // We'll use this in the future, but at the moment,
     // it's a potential compile Werror.
     (void)m_version;
+
+    ALOGD("%s: flush interval %u bufsize %u\n", __func__,
+            (uint32_t)(context.ring_config->flush_interval),
+            (uint32_t)(context.ring_config->buffer_size));
 }
 
 AddressSpaceStream::~AddressSpaceStream() {
-    goldfish_address_space_unmap(m_context.to_host, sizeof(struct asg_ring_storage));
-    goldfish_address_space_unmap(m_context.buffer, m_writeBufferSize);
-    goldfish_address_space_unclaim_shared(m_handle, m_ringOffset);
-    goldfish_address_space_unclaim_shared(m_handle, m_writeBufferOffset);
-    goldfish_address_space_close(m_handle);
+    if (!m_virtioMode) {
+        m_ops.unmap(m_context.to_host, sizeof(struct asg_ring_storage));
+        m_ops.unmap(m_context.buffer, m_writeBufferSize);
+        m_ops.unclaim_shared(m_handle, m_ringOffset);
+        m_ops.unclaim_shared(m_handle, m_writeBufferOffset);
+    }
+    m_ops.close(m_handle);
     if (m_readBuf) free(m_readBuf);
     if (m_tmpBuf) free(m_tmpBuf);
 }
@@ -321,9 +442,11 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
+    ALOGD("%s: call\n", __func__);
     ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
+    ALOGD("%s: call (ensured)\n", __func__);
 
     m_context.ring_config->transfer_size = size;
     m_context.ring_config->transfer_mode = 3;
@@ -383,10 +506,12 @@ bool AddressSpaceStream::isInError() const {
 }
 
 ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t trySize) {
+        ALOGD("%s: ensuring......\n", __func__);
     ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
 
+        ALOGD("%s: ensuring......done\n", __func__);
     size_t actuallyRead = 0;
     while (!actuallyRead) {
         uint32_t readAvail =
@@ -417,9 +542,9 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
-    struct goldfish_address_space_ping request;
+    struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
-    goldfish_address_space_ping(m_handle, &request);
+    m_ops.ping(m_handle, &request);
     ++m_notifs;
 }
 
@@ -489,6 +614,7 @@ void AddressSpaceStream::ensureType3Finished() {
 }
 
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+    ALOGD("%s: call\n", __func__);
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
 
@@ -508,6 +634,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
 
     while (ringAvailReadNow >= maxOutstanding) {
+        ALOGD("%s: sending\n", __func__);
         ensureConsumerFinishing();
         ring_buffer_yield();
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
