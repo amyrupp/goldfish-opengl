@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003164377",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1318677?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "98244db0_56f07e36",
+          "description": "Change to \"system/OpenglSystemCommon/HostConnection.h\"",
+          "replacements": [
+            {
+              "path": "system/OpenglSystemCommon/HostConnection.h",
+              "range": {
+                "startLine": 158,
+                "startChar": 18,
+                "endLine": 158,
+                "endChar": 25
+              },
+              "replacement": "attempts"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d1fe0634_95a19b70",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-28T14:43:01Z",
+      "side": 1,
+      "message": "Common typo found: \"attemps\" -- should it be \"attempts\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 158,
+        "startChar": 18,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "1bb5859be731a13c2ce7495cabd708fa398ade49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
