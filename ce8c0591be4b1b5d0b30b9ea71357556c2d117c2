@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1affca_38067fc3",
+        "filename": "system/OpenglSystemCommon/AddressSpaceStream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-05-30T04:51:11Z",
+      "side": 1,
+      "message": "just tested calling 1e7 times of __atomic_load locally on my workstation -- it took about 45ms.  is waiting time of ~45ms enough or too much?",
+      "revId": "ce8c0591be4b1b5d0b30b9ea71357556c2d117c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
