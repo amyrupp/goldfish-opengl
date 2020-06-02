@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b44415d8_b39e8288",
+        "filename": "system/egl/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-06-02T18:44:49Z",
+      "side": 1,
+      "message": "Just curious, why would virtio-gpu and libdrm be Vulkan specifc?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2b18224_ce468921",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-06-02T18:44:49Z",
+      "side": 1,
+      "message": "I am wondering when the importedFd \u003c 0 whether we should add an error log or a debug log.",
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8b358c_b1474a6c",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-06-02T18:44:49Z",
+      "side": 1,
+      "message": "Is it beneficial if we also check the return value of the close and log if it fails?",
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73f7c00_92575b01",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-06-02T18:44:49Z",
+      "side": 1,
+      "message": "This conversion seems to be unnecessary. It seems that gcc -Wall won\u0027t complain without this conversion.",
+      "range": {
+        "startLine": 559,
+        "startChar": 33,
+        "endLine": 559,
+        "endChar": 44
+      },
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
