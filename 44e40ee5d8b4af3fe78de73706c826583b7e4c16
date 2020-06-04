@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a9fa593_5b9af06d",
+        "filename": "system/egl/Android.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-06-04T17:02:05Z",
+      "side": 1,
+      "message": "This merges back to older API levels where we might not have the right kernel or other support to virtio-gpu, so using the vulkan variable ensures its new enough.",
+      "parentUuid": "b44415d8_b39e8288",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b18224_ce468921",
         "filename": "system/egl/egl.cpp",
         "patchSetId": 7
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "824d57f2_15ad1d2f",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-06-04T17:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b18224_ce468921",
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd8b358c_b1474a6c",
         "filename": "system/egl/egl.cpp",
         "patchSetId": 7
@@ -56,6 +98,24 @@
       "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d728bc5_3894025c",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-06-04T17:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8b358c_b1474a6c",
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60793212_c39c8f66",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-06-04T17:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73f7c00_92575b01",
+      "range": {
+        "startLine": 559,
+        "startChar": 33,
+        "endLine": 559,
+        "endChar": 44
+      },
+      "revId": "44e40ee5d8b4af3fe78de73706c826583b7e4c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
