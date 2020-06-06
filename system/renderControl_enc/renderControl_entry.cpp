@@ -65,6 +65,7 @@ extern "C" {
 	EGLint rcClientWaitSyncKHR2(uint64_t syncid, EGLint flags, uint64_t timeout);
 	void rcWaitSyncKHR2(uint64_t syncid, EGLint flags);
 	int rcIsSyncSignaled2(uint64_t syncid);
+	void rcMakeCurrentAsync(uint32_t context, uint32_t drawSurf, uint32_t readSurf);
 };
 
 #ifndef GET_CONTEXT
@@ -431,5 +432,11 @@ int rcIsSyncSignaled2(uint64_t syncid)
 {
 	GET_CONTEXT;
 	return ctx->rcIsSyncSignaled2(ctx, syncid);
+}
+
+void rcMakeCurrentAsync(uint32_t context, uint32_t drawSurf, uint32_t readSurf)
+{
+	GET_CONTEXT;
+	ctx->rcMakeCurrentAsync(ctx, context, drawSurf, readSurf);
 }
 

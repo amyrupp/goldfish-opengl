@@ -63,7 +63,8 @@
 #define OP_rcClientWaitSyncKHR2 					10057
 #define OP_rcWaitSyncKHR2 					10058
 #define OP_rcIsSyncSignaled2 					10059
-#define OP_last 					10060
+#define OP_rcMakeCurrentAsync 					10060
+#define OP_last 					10061
 
 
 #endif
