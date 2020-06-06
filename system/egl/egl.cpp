@@ -917,6 +917,10 @@ static const char *getGLString(int glEnum)
         return NULL;
     }
 
+    if (*strPtr) {
+        return *strPtr;
+    }
+
     char* hostStr = NULL;
 
     if (glEnum == GL_EXTENSIONS) {
@@ -1817,10 +1821,11 @@ EGLBoolean eglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLC
     }
 
     DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
-    if (rcEnc->rcMakeCurrent(rcEnc, ctxHandle, drawHandle, readHandle) == EGL_FALSE) {
-        ALOGE("rcMakeCurrent returned EGL_FALSE");
-        setErrorReturn(EGL_BAD_CONTEXT, EGL_FALSE);
-    }
+    rcEnc->rcMakeCurrentAsync(rcEnc, ctxHandle, drawHandle, readHandle);
+    // if (rcEnc->rcMakeCurrent(rcEnc, ctxHandle, drawHandle, readHandle) == EGL_FALSE) {
+    //     ALOGE("rcMakeCurrent returned EGL_FALSE");
+    //     setErrorReturn(EGL_BAD_CONTEXT, EGL_FALSE);
+    // }
 
     //Now make the local bind
     if (context) {
