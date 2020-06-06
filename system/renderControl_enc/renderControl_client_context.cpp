@@ -70,6 +70,7 @@ int renderControl_client_context_t::initDispatchByName(void *(*getProc)(const ch
 	rcClientWaitSyncKHR2 = (rcClientWaitSyncKHR2_client_proc_t) getProc("rcClientWaitSyncKHR2", userData);
 	rcWaitSyncKHR2 = (rcWaitSyncKHR2_client_proc_t) getProc("rcWaitSyncKHR2", userData);
 	rcIsSyncSignaled2 = (rcIsSyncSignaled2_client_proc_t) getProc("rcIsSyncSignaled2", userData);
+	rcMakeCurrentAsync = (rcMakeCurrentAsync_client_proc_t) getProc("rcMakeCurrentAsync", userData);
 	return 0;
 }
 

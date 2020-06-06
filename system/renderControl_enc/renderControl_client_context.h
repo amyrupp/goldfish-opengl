@@ -70,6 +70,7 @@ struct renderControl_client_context_t {
 	rcClientWaitSyncKHR2_client_proc_t rcClientWaitSyncKHR2;
 	rcWaitSyncKHR2_client_proc_t rcWaitSyncKHR2;
 	rcIsSyncSignaled2_client_proc_t rcIsSyncSignaled2;
+	rcMakeCurrentAsync_client_proc_t rcMakeCurrentAsync;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
