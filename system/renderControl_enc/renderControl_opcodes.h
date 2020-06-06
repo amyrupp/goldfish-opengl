@@ -52,7 +52,8 @@
 #define OP_rcReadColorBufferYUV 					10046
 #define OP_rcIsSyncSignaled 					10047
 #define OP_rcCreateColorBufferWithHandle 					10048
-#define OP_last 					10049
+#define OP_rcMakeCurrentAsync 					10049
+#define OP_last 					10050
 
 
 #endif

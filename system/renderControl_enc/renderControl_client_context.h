@@ -59,6 +59,7 @@ struct renderControl_client_context_t {
 	rcReadColorBufferYUV_client_proc_t rcReadColorBufferYUV;
 	rcIsSyncSignaled_client_proc_t rcIsSyncSignaled;
 	rcCreateColorBufferWithHandle_client_proc_t rcCreateColorBufferWithHandle;
+	rcMakeCurrentAsync_client_proc_t rcMakeCurrentAsync;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
