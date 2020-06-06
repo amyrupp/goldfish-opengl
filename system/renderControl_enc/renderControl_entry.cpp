@@ -62,6 +62,7 @@ extern "C" {
 	int rcMapGpaToBufferHandle2(uint32_t bufferHandle, uint64_t gpa, uint64_t size);
 	void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32_t frameNumber);
 	void rcSetTracingForPuid(uint64_t puid, uint32_t enable, uint64_t guestTime);
+	void rcMakeCurrentAsync(uint32_t context, uint32_t drawSurf, uint32_t readSurf);
 };
 
 #ifndef GET_CONTEXT
@@ -410,5 +411,11 @@ void rcSetTracingForPuid(uint64_t puid, uint32_t enable, uint64_t guestTime)
 {
 	GET_CONTEXT;
 	ctx->rcSetTracingForPuid(ctx, puid, enable, guestTime);
+}
+
+void rcMakeCurrentAsync(uint32_t context, uint32_t drawSurf, uint32_t readSurf)
+{
+	GET_CONTEXT;
+	ctx->rcMakeCurrentAsync(ctx, context, drawSurf, readSurf);
 }
 
