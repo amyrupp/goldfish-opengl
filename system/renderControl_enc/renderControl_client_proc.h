@@ -72,6 +72,7 @@ typedef void (renderControl_APIENTRY *rcDestroySyncKHR2_client_proc_t) (void * c
 typedef EGLint (renderControl_APIENTRY *rcClientWaitSyncKHR2_client_proc_t) (void * ctx, uint64_t, EGLint, uint64_t);
 typedef void (renderControl_APIENTRY *rcWaitSyncKHR2_client_proc_t) (void * ctx, uint64_t, EGLint);
 typedef int (renderControl_APIENTRY *rcIsSyncSignaled2_client_proc_t) (void * ctx, uint64_t);
+typedef void (renderControl_APIENTRY *rcMakeCurrentAsync_client_proc_t) (void * ctx, uint32_t, uint32_t, uint32_t);
 
 
 #endif
