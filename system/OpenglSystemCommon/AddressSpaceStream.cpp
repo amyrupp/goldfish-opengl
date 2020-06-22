@@ -262,6 +262,18 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
 #endif
 
 
+#if ASG_GUEST_BENCH
+static uint64_t currBenchTimeUs() {
+    struct timeval tv;
+    gettimeofday(&tv, 0);
+    return (uint64_t)(tv.tv_usec + tv.tv_sec * 1000000ULL);
+}
+#else
+static uint64_t currBenchTimeUs() {
+    return 0;
+}
+#endif
+
 AddressSpaceStream::AddressSpaceStream(
     address_space_handle_t handle,
     uint32_t version,
@@ -298,7 +310,63 @@ AddressSpaceStream::AddressSpaceStream(
     ALOGD("%s: step %u size %u\n", __func__, m_writeStep, m_writeBufferSize);
     // m_writeStep = 8192;
     // m_writeBufferSize = 262144;
+
+    m_timeBench = currBenchTimeUs();
+    m_timeEnsuring = 0;
+    m_timeDelivering = 0;
+    m_timeNotifying = 0;
 }
+
+void AddressSpaceStream::beginEnsure() {
+    m_ensureBegin = currBenchTimeUs();
+}
+void AddressSpaceStream::endEnsure() {
+    m_ensureEnd = currBenchTimeUs();
+    m_timeEnsuring += m_ensureEnd - m_ensureBegin;
+}
+
+void AddressSpaceStream::beginDeliver() {
+    m_deliverBegin = currBenchTimeUs();
+}
+void AddressSpaceStream::endDeliver() {
+    m_deliverEnd = currBenchTimeUs();
+    m_timeDelivering += m_deliverEnd - m_deliverBegin;
+}
+
+void AddressSpaceStream::beginNotify() {
+    m_notifyBegin = currBenchTimeUs();
+}
+void AddressSpaceStream::endNotify() {
+    m_notifyEnd = currBenchTimeUs();
+    m_timeNotifying += m_notifyEnd - m_notifyBegin;
+}
+
+void AddressSpaceStream::printStats() {
+    uint64_t currTime = currBenchTimeUs();
+    float elapsedTotal = (currTime - m_timeBench) / 1000.0f;
+    float ensureTotal = (m_timeEnsuring) / 1000.0f;
+    float deliverTotal = (m_timeDelivering) / 1000.0f;
+    float notifyTotal = (m_timeNotifying) / 1000.0f;
+
+    float ensureProportion = ensureTotal / elapsedTotal;
+    float deliverProportion = deliverTotal / elapsedTotal;
+    float notifyProportion = deliverTotal / elapsedTotal;
+
+#if ASG_GUEST_BENCH
+    ALOGD("%s: benchmark: elapsed %f ms ensure %f ms (%f %%) deliver %f ms (%f %%) notify %f ms (%f %%)\n",
+            __func__,
+            elapsedTotal,
+            ensureTotal, ensureProportion * 100.0f,
+            deliverTotal, deliverProportion * 100.0f,
+            notifyTotal, notifyProportion * 100.0f);
+#endif
+
+    m_timeBench = currBenchTimeUs();
+    m_timeEnsuring = 0;
+    m_timeDelivering = 0;
+    m_timeNotifying = 0;
+}
+
 
 AddressSpaceStream::~AddressSpaceStream() {
     if (!m_virtioMode) {
@@ -573,10 +641,12 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
+    // beginNotify();
     struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
     m_ops.ping(m_handle, &request);
     ++m_notifs;
+    // endNotify();
 }
 
 uint32_t AddressSpaceStream::getRelativeBufferPos(uint32_t pos) {
@@ -645,6 +715,8 @@ void AddressSpaceStream::ensureType3Finished() {
 }
 
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+    beginEnsure();
+
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
 
@@ -659,7 +731,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     uint32_t maxSteps = m_context.ring_config->buffer_size /
             m_context.ring_config->flush_interval;
 
-    if (maxSteps > 1) maxOutstanding = maxSteps >> 1;
+    if (maxSteps > 1) maxOutstanding = maxSteps - 1;
 
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
 
@@ -669,6 +741,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
+
+    beginDeliver();
     while (sent < sizeForRing) {
 
         long sentChunks = ring_buffer_write(
@@ -687,11 +761,15 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         sent += sentChunks * (sizeForRing - sent);
 
         if (isInError()) {
+            endDeliver();
             return -1;
         }
     }
+    endDeliver();
 
     ensureConsumerFinishing();
+    endEnsure();
+
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
@@ -700,6 +778,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
               mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
         m_notifs = 0;
         m_written = 0;
+        printStats();
     }
 
     return 0;

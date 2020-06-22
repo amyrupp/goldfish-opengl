@@ -89,6 +89,32 @@ private:
 
     uint32_t m_notifs;
     uint32_t m_written;
+
+#define ASG_GUEST_BENCH 1
+
+    // Benchmark stats
+    uint64_t m_timeBench;
+    uint64_t m_timeEnsuring;
+    uint64_t m_timeDelivering;
+    uint64_t m_timeNotifying;
+
+    uint64_t m_ensureBegin;
+    uint64_t m_ensureEnd;
+
+    uint64_t m_deliverBegin;
+    uint64_t m_deliverEnd;
+
+    uint64_t m_notifyBegin;
+    uint64_t m_notifyEnd;
+
+    void beginEnsure();
+    void endEnsure();
+    void beginDeliver();
+    void endDeliver();
+    void beginNotify();
+    void endNotify();
+    void printStats();
+
 };
 
 #endif
