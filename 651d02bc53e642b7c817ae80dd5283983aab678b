@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "133e8808_e1efacc5",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2020-06-24T01:36:46Z",
+      "side": 1,
+      "message": "why do we need this? Can displayId change inside rcCreateDisplay?",
+      "range": {
+        "startLine": 1360,
+        "startChar": 8,
+        "endLine": 1360,
+        "endChar": 45
+      },
+      "revId": "651d02bc53e642b7c817ae80dd5283983aab678b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877b6182_bd8cfb97",
+        "filename": "system/hwc2/EmuHWC2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1010465
+      },
+      "writtenOn": "2020-06-24T01:36:46Z",
+      "side": 1,
+      "message": "rename to kHostDisplayIdStart",
+      "range": {
+        "startLine": 349,
+        "startChar": 30,
+        "endLine": 349,
+        "endChar": 48
+      },
+      "revId": "651d02bc53e642b7c817ae80dd5283983aab678b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
