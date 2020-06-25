@@ -1,0 +1,9 @@
+Autosubmit+1: Yilong Li <liyl@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: David Reveman <reveman@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 25 Jun 2020 16:16:17 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1349673
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
