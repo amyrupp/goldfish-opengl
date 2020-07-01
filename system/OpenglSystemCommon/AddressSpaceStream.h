@@ -46,8 +46,8 @@ public:
     virtual int writeFully(const void *buf, size_t len);
     virtual const unsigned char *commitBufferAndReadFully(size_t size, void *buf, size_t len);
 
-    int getRendernodeFd() const {
-        if (!m_virtioMode) return -1;
+    address_space_handle_t getRendernodeFd() const {
+        if (!m_virtioMode) return reinterpret_cast<address_space_handle_t>(-1);
         return m_handle;
     }
 
