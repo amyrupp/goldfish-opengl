@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775f4be0_cb27e221",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3592,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-02T19:11:34Z",
+      "side": 1,
+      "message": "are we using localCreateInfo/localExtBufCi below or do we just need the size?",
+      "range": {
+        "startLine": 3541,
+        "startChar": 0,
+        "endLine": 3592,
+        "endChar": 34
+      },
+      "revId": "99cb9994accc1059b9270b4db7d4a7a6127ecd19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
