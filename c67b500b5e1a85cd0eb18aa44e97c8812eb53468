@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003727957",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1354762?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "5a9177f6_021a42b7",
+          "description": "Change to \"system/vulkan_enc/goldfish_vk_marshaling_guest.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan_enc/goldfish_vk_marshaling_guest.cpp",
+              "range": {
+                "startLine": 11053,
+                "startChar": 41,
+                "endLine": 11053,
+                "endChar": 47
+              },
+              "replacement": "unknown"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "11b573b2_c41894b3",
+        "filename": "system/vulkan_enc/goldfish_vk_marshaling_guest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 11053,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-02T20:33:13Z",
+      "side": 1,
+      "message": "Common typo found: \"unkown\" -- should it be \"unknown\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 11053,
+        "startChar": 41,
+        "endLine": 11053,
+        "endChar": 47
+      },
+      "revId": "c67b500b5e1a85cd0eb18aa44e97c8812eb53468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
