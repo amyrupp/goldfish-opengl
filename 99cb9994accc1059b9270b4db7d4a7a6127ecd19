@@ -22,6 +22,30 @@
       "revId": "99cb9994accc1059b9270b4db7d4a7a6127ecd19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9101e48_64ff80dc",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3592,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-06T16:50:40Z",
+      "side": 1,
+      "message": "Done. Looks like we do not need to keep the extBufCi in info yet, so we don\u0027t need to make a copy of pCreateInfo.",
+      "parentUuid": "775f4be0_cb27e221",
+      "range": {
+        "startLine": 3541,
+        "startChar": 0,
+        "endLine": 3592,
+        "endChar": 34
+      },
+      "revId": "99cb9994accc1059b9270b4db7d4a7a6127ecd19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
