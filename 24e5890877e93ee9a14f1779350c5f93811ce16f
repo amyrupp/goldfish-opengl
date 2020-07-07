@@ -22,6 +22,30 @@
       "revId": "24e5890877e93ee9a14f1779350c5f93811ce16f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930da7ca_8eef85e5",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-07T17:08:27Z",
+      "side": 1,
+      "message": "thanks for the catch! like this?",
+      "parentUuid": "f46cf430_4e59e9ed",
+      "range": {
+        "startLine": 565,
+        "startChar": 63,
+        "endLine": 578,
+        "endChar": 0
+      },
+      "revId": "24e5890877e93ee9a14f1779350c5f93811ce16f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
