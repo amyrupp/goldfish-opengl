@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28ce0aa1_7270f712",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "this should be set differently for the buffer case",
+      "range": {
+        "startLine": 1687,
+        "startChar": 8,
+        "endLine": 1690,
+        "endChar": 71
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cab88d8_57f48a6e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "should it be an error if both hasDedicatedImage and hasDedicatedBuffer are set?",
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc925f9_f8a9d524",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "how about we make this a pointer instead?\n\n\"const VkImageCreateInfo* pImageCreateInfo \u003d nullptr;\"\n\nthat way we can avoid a hasDedicatedImage check twice.",
+      "range": {
+        "startLine": 2209,
+        "startChar": 12,
+        "endLine": 2209,
+        "endChar": 51
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4aea93_a3bba0ac",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "nit: \"const VkBufferCreateInfo* pBufferCreateInfo \u003d nullptr\" for consistency",
+      "range": {
+        "startLine": 2210,
+        "startChar": 12,
+        "endLine": 2210,
+        "endChar": 36
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299d0d44_6955931d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "and this would become:\n\npImageCreateInfo \u003d \u0026imageInfo.createInfo;",
+      "range": {
+        "startLine": 2219,
+        "startChar": 16,
+        "endLine": 2219,
+        "endChar": 55
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d553a32e_2a63b13e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "nit: \"bufferInfo\" for consistency. or change above to \"info\" too",
+      "range": {
+        "startLine": 2228,
+        "startChar": 28,
+        "endLine": 2228,
+        "endChar": 32
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d522820_094be724",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "\"pBufferCreateInfo \u003d \u0026bufferInfo.createInfo\" if following suggestions above",
+      "range": {
+        "startLine": 2230,
+        "startChar": 16,
+        "endLine": 2230,
+        "endChar": 50
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf303f81_6ea8389e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "why max? should we instead verify that they are the same and fail if not?",
+      "range": {
+        "startLine": 2231,
+        "startChar": 16,
+        "endLine": 2232,
+        "endChar": 72
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bde4ca_e090c5df",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "can we set hasDedicatedImage to false above if this is not the case instead? or maybe we don\u0027t even need this check? I think it\u0027s unlikely that we\u0027d use dedicated images unless they need to be exported.",
+      "range": {
+        "startLine": 2237,
+        "startChar": 16,
+        "endLine": 2240,
+        "endChar": 70
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0770b2_98abb933",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "\"if (hasDedicatedImage || hasDedicatedBuffer)\" if above changes are made",
+      "range": {
+        "startLine": 2243,
+        "startChar": 12,
+        "endLine": 2243,
+        "endChar": 62
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742e45dd_64c2ab39",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-10T12:08:02Z",
+      "side": 1,
+      "message": "can we pass pBufferCreateInfo instead and have setBufferCollectionConstraints compute the size based on which info pointer is non-null?",
+      "range": {
+        "startLine": 2264,
+        "startChar": 20,
+        "endLine": 2264,
+        "endChar": 49
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
