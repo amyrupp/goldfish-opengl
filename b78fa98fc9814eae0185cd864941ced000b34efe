@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7ffe54b_343b0de9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done; I am going to land https://fuchsia-review.googlesource.com/c/fuchsia/+/406258 to add VkBuffer usages to sysmem.",
+      "parentUuid": "28ce0aa1_7270f712",
+      "range": {
+        "startLine": 1687,
+        "startChar": 8,
+        "endLine": 1690,
+        "endChar": 71
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cab88d8_57f48a6e",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76339d15_adedc2cf",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cab88d8_57f48a6e",
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "08862d0f_a981a0e1",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc925f9_f8a9d524",
+      "range": {
+        "startLine": 2209,
+        "startChar": 12,
+        "endLine": 2209,
+        "endChar": 51
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c4aea93_a3bba0ac",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af250ac_5b8e1e6a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4aea93_a3bba0ac",
+      "range": {
+        "startLine": 2210,
+        "startChar": 12,
+        "endLine": 2210,
+        "endChar": 36
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "94203d29_368dfbcf",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299d0d44_6955931d",
+      "range": {
+        "startLine": 2219,
+        "startChar": 16,
+        "endLine": 2219,
+        "endChar": 55
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d553a32e_2a63b13e",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -131,6 +245,30 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2a4fd5_7486d215",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d553a32e_2a63b13e",
+      "range": {
+        "startLine": 2228,
+        "startChar": 28,
+        "endLine": 2228,
+        "endChar": 32
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "abc915c4_ba39bcbe",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d522820_094be724",
+      "range": {
+        "startLine": 2230,
+        "startChar": 16,
+        "endLine": 2230,
+        "endChar": 50
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf303f81_6ea8389e",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "f7758b51_a45d584e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Removed this check and just ignored the params in VkMemoryAllocationInfo, and only uses dedicated image/buffer creation info instead -- which is what we are currently doing for dedicated images.",
+      "parentUuid": "bf303f81_6ea8389e",
+      "range": {
+        "startLine": 2231,
+        "startChar": 16,
+        "endLine": 2232,
+        "endChar": 72
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18bde4ca_e090c5df",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -191,6 +377,30 @@
       "writtenOn": "2020-07-10T12:08:02Z",
       "side": 1,
       "message": "can we set hasDedicatedImage to false above if this is not the case instead? or maybe we don\u0027t even need this check? I think it\u0027s unlikely that we\u0027d use dedicated images unless they need to be exported.",
+      "range": {
+        "startLine": 2237,
+        "startChar": 16,
+        "endLine": 2240,
+        "endChar": 70
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90dd08e_77c7094d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "I think the check is still needed, since it is to ensure that the usage is supported by host color buffer / buffer. I would keep this check and set hasDedicatedImage instead. Does this look good?",
+      "parentUuid": "18bde4ca_e090c5df",
       "range": {
         "startLine": 2237,
         "startChar": 16,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "08cecf6a_cd9c0889",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0770b2_98abb933",
+      "range": {
+        "startLine": 2243,
+        "startChar": 12,
+        "endLine": 2243,
+        "endChar": 62
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "742e45dd_64c2ab39",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -246,6 +480,30 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07d2954_f6b53e38",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T22:34:44Z",
+      "side": 1,
+      "message": "Done. Another TODO is to add a new \"vkSetBufferCollectionConstraints2(device, pImageCreateInfo, pBufferCreateInfo)\" to allow passing in image or buffer properties.",
+      "parentUuid": "742e45dd_64c2ab39",
+      "range": {
+        "startLine": 2264,
+        "startChar": 20,
+        "endLine": 2264,
+        "endChar": 49
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
