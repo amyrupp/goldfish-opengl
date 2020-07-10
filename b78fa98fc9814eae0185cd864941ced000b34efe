@@ -504,6 +504,30 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b8fdacf_16d9f732",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-10T23:00:28Z",
+      "side": 1,
+      "message": "Just noticed that actually we have \"vkSetBufferCollectionBufferConstraintsFUCHSIA\"; we should just implement this in goldfish-opengl instead.",
+      "parentUuid": "f07d2954_f6b53e38",
+      "range": {
+        "startLine": 2264,
+        "startChar": 20,
+        "endLine": 2264,
+        "endChar": 49
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
