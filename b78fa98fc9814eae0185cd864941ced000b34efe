@@ -528,6 +528,30 @@
       "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "912eb3d6_0752629e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-11T01:00:29Z",
+      "side": 1,
+      "message": "Moved this part to change aosp/1361099; now setBufferCollectionConstraints accepts both VkImageCreateInfo and VkBufferConstraintsInfoFUCHSIA structs.",
+      "parentUuid": "1b8fdacf_16d9f732",
+      "range": {
+        "startLine": 2264,
+        "startChar": 20,
+        "endLine": 2264,
+        "endChar": 49
+      },
+      "revId": "b78fa98fc9814eae0185cd864941ced000b34efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
