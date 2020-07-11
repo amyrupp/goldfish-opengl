@@ -78,7 +78,7 @@ int waitHidlFence(const hidl_handle& hidlHandle, const char* logname) {
 
 class GoldfishMapper : public IMapper3 {
 public:
-    GoldfishMapper() : m_hostConn(HostConnection::createUnique()) {
+    GoldfishMapper() : m_hostConn(std::move(HostConnection::createUnique())) {
         GoldfishAddressSpaceHostMemoryAllocator host_memory_allocator(false);
         CRASH_IF(!host_memory_allocator.is_opened(),
                  "GoldfishAddressSpaceHostMemoryAllocator failed to open");

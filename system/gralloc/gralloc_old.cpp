@@ -442,13 +442,13 @@ static int map_buffer(cb_handle_old_t *cb, void **vaddr)
     return 0;
 }
 
-static HostConnection* sHostCon = NULL;
+static std::unique_ptr<HostConnection> sHostCon = NULL;
 
 static HostConnection* createOrGetHostConnection() {
     if (!sHostCon) {
-        sHostCon = HostConnection::createUnique();
+        sHostCon = std::move(HostConnection::createUnique());
     }
-    return sHostCon;
+    return sHostCon.get();
 }
 
 #define DEFINE_HOST_CONNECTION \
