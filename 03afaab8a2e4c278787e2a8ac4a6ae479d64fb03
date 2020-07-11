@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "48f827f8_9f06fa5c",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T19:59:00Z",
+      "side": 1,
+      "message": "std::make_unique\u003cHostConnection\u003e()",
+      "range": {
+        "startLine": 383,
+        "startChar": 15,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5de0ffc8_ed8333ed",
         "filename": "system/gralloc/gralloc_30.cpp",
         "patchSetId": 1
@@ -76,6 +99,29 @@
         "startChar": 0,
         "endLine": 451,
         "endChar": 26
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f525355_900e824f",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T19:59:00Z",
+      "side": 1,
+      "message": "Do you need std::move here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 31
       },
       "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
