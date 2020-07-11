@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04d7390_af320f35",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T20:19:22Z",
+      "side": 1,
+      "message": "std::unique_ptr\u003cHostConnection\u003e con",
+      "range": {
+        "startLine": 379,
+        "startChar": 40,
+        "endLine": 379,
+        "endChar": 59
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
