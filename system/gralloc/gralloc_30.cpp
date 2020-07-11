@@ -149,7 +149,9 @@ std::unique_ptr<buffer_manager_t> create_buffer_manager(goldfish_gralloc30_modul
 
 class goldfish_gralloc30_module_t {
 public:
-    goldfish_gralloc30_module_t(): m_hostConn(HostConnection::createUnique()) {
+    // TODO(b/142677230): Use unique pointers instead.
+    goldfish_gralloc30_module_t()
+        : m_hostConn(HostConnection::createUnique().release()) {
         CRASH_IF(!m_hostConn, "m_hostConn cannot be nullptr");
         m_bufferManager = create_buffer_manager(this);
         CRASH_IF(!m_bufferManager, "m_bufferManager cannot be nullptr");
@@ -430,7 +432,7 @@ private:
         handle.lockedHeight = 0;
     }
 
-    //std::unique_ptr<HostConnection> m_hostConn;  // b/142677230
+    // std::unique_ptr<HostConnection> m_hostConn;  // b/142677230
     HostConnection* m_hostConn;
     std::unique_ptr<buffer_manager_t> m_bufferManager;
 };
