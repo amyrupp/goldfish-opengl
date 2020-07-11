@@ -1680,19 +1680,57 @@ public:
         delete sysmem_collection;
     }
 
-    VkResult setBufferCollectionConstraints(fuchsia::sysmem::BufferCollectionSyncPtr* collection,
-                                            const VkImageCreateInfo* pImageInfo,
-                                            size_t min_size_bytes) {
+    VkResult setBufferCollectionConstraints(
+        fuchsia::sysmem::BufferCollectionSyncPtr* collection,
+        const VkImageCreateInfo* pImageInfo,
+        const VkBufferConstraintsInfoFUCHSIA* pBufferConstraintsInfo) {
+        if (pImageInfo == nullptr && pBufferConstraintsInfo == nullptr) {
+            ALOGE("pImageInfo and pBufferConstraintsInfo cannot be both null.");
+            return VK_ERROR_OUT_OF_HOST_MEMORY;
+        }
+        if (pImageInfo && pBufferConstraintsInfo) {
+            ALOGE(
+                "pImageInfo and pBufferConstraintsInfo cannot be both "
+                "non-null.");
+            return VK_ERROR_OUT_OF_HOST_MEMORY;
+        }
+
         fuchsia::sysmem::BufferCollectionConstraints constraints = {};
-        constraints.usage.vulkan = fuchsia::sysmem::vulkanUsageColorAttachment |
-                                   fuchsia::sysmem::vulkanUsageTransferSrc |
-                                   fuchsia::sysmem::vulkanUsageTransferDst |
-                                   fuchsia::sysmem::vulkanUsageSampled;
-        constraints.min_buffer_count = 1;
+
+        if (pImageInfo) {
+            constraints.usage.vulkan =
+                fuchsia::sysmem::VULKAN_IMAGE_USAGE_COLOR_ATTACHMENT |
+                fuchsia::sysmem::VULKAN_IMAGE_USAGE_TRANSFER_SRC |
+                fuchsia::sysmem::VULKAN_IMAGE_USAGE_TRANSFER_DST |
+                fuchsia::sysmem::VULKAN_IMAGE_USAGE_SAMPLED;
+            constraints.min_buffer_count = 1;
+        } else if (pBufferConstraintsInfo) {
+            constraints.usage.vulkan =
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_TRANSFER_SRC |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_TRANSFER_DST |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_UNIFORM_TEXEL_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_STORAGE_TEXEL_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_UNIFORM_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_STORAGE_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_INDEX_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_VERTEX_BUFFER |
+                fuchsia::sysmem::VULKAN_BUFFER_USAGE_INDIRECT_BUFFER;
+            constraints.min_buffer_count = pBufferConstraintsInfo->minCount;
+        }
         constraints.has_buffer_memory_constraints = true;
         fuchsia::sysmem::BufferMemoryConstraints& buffer_constraints =
             constraints.buffer_memory_constraints;
-        buffer_constraints.min_size_bytes = min_size_bytes;
+
+        if (pImageInfo) {
+            // TODO(liyl): Currently this only works for RGBA8 and BGRA8 images.
+            // We should set the size based on its actual format.
+            buffer_constraints.min_size_bytes =
+                pImageInfo->extent.width * pImageInfo->extent.height * 4;
+        } else if (pBufferConstraintsInfo) {
+            buffer_constraints.min_size_bytes =
+                pBufferConstraintsInfo->pBufferCreateInfo->size;
+        }
+
         buffer_constraints.max_size_bytes = 0xffffffff;
         buffer_constraints.physically_contiguous_required = false;
         buffer_constraints.secure_required = false;
@@ -1774,11 +1812,23 @@ public:
         const VkImageCreateInfo* pImageInfo) {
         auto sysmem_collection =
             reinterpret_cast<fuchsia::sysmem::BufferCollectionSyncPtr*>(collection);
-        size_t minSizeBytes = pImageInfo ? pImageInfo->extent.width *
-                                                   pImageInfo->extent.height * 4
-                                         : 0u;
-        return setBufferCollectionConstraints(sysmem_collection, pImageInfo,
-                                              minSizeBytes);
+        return setBufferCollectionConstraints(
+            sysmem_collection, pImageInfo,
+            /* pBufferConstraintsInfo */ nullptr);
+    }
+
+    VkResult on_vkSetBufferCollectionBufferConstraintsFUCHSIA(
+        void*,
+        VkResult,
+        VkDevice,
+        VkBufferCollectionFUCHSIA collection,
+        const VkBufferConstraintsInfoFUCHSIA* pBufferConstraintsInfo) {
+        auto sysmem_collection =
+            reinterpret_cast<fuchsia::sysmem::BufferCollectionSyncPtr*>(
+                collection);
+        return setBufferCollectionConstraints(sysmem_collection,
+                                              /* pImageInfo */ nullptr,
+                                              pBufferConstraintsInfo);
     }
 
     VkResult on_vkGetBufferCollectionPropertiesFUCHSIA(
@@ -2234,9 +2284,10 @@ public:
                     ALOGE("BindSharedCollection failed: %d", status);
                     abort();
                 }
-                VkResult res = setBufferCollectionConstraints(&collection,
-                                                              &imageCreateInfo,
-                                                              finalAllocInfo.allocationSize);
+
+                VkResult res = setBufferCollectionConstraints(
+                    &collection, &imageCreateInfo,
+                    /* pBufferConstraintsInfo */ nullptr);
                 if (res != VK_SUCCESS) {
                     ALOGE("setBufferCollectionConstraints failed: %d", res);
                     abort();
@@ -5086,6 +5137,15 @@ VkResult ResourceTracker::on_vkSetBufferCollectionConstraintsFUCHSIA(
         const VkImageCreateInfo* pImageInfo) {
     return mImpl->on_vkSetBufferCollectionConstraintsFUCHSIA(
         context, input_result, device, collection, pImageInfo);
+}
+
+VkResult ResourceTracker::on_vkSetBufferCollectionBufferConstraintsFUCHSIA(
+        void* context, VkResult input_result,
+        VkDevice device,
+        VkBufferCollectionFUCHSIA collection,
+        const VkBufferConstraintsInfoFUCHSIA* pBufferDConstraintsInfo) {
+    return mImpl->on_vkSetBufferCollectionBufferConstraintsFUCHSIA(
+        context, input_result, device, collection, pBufferDConstraintsInfo);
 }
 
 VkResult ResourceTracker::on_vkGetBufferCollectionPropertiesFUCHSIA(
