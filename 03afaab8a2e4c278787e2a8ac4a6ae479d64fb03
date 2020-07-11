@@ -34,6 +34,52 @@
       "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5de0ffc8_ed8333ed",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T19:56:12Z",
+      "side": 1,
+      "message": "The only place it is used is in unit test which will crash with this change. We want to migrate them to IAllocator3 and IMapper3 and retire gralloc (it is deprecated).",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b74848_45727d2f",
+        "filename": "system/gralloc/gralloc_old.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T19:56:12Z",
+      "side": 1,
+      "message": "Probably gralloc_old is not used, we should consider deleting it.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 26
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
