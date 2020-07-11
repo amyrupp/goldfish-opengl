@@ -16,6 +16,24 @@
       "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d3e7d7_f33c2ad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-11T19:53:23Z",
+      "side": 1,
+      "message": "It appears in the host side unit test. Try building emulator with your change cherry-picked.",
+      "parentUuid": "759b9758_396ecbb5",
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
