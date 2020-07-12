@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e11af24_adc42aa0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-12T11:56:29Z",
+      "side": 1,
+      "message": "is this the correct return value? what does the spec say about trying to use both at the same time?",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a7dffe_1edb7231",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-12T11:56:29Z",
+      "side": 1,
+      "message": "what happens if we remove these usage checks? it seems cleaner to just have all dedicated allocations always go through system independent of the usage.",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb6d136_170699e9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-12T11:56:29Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9652c066_3b9e313a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-12T11:56:29Z",
+      "side": 1,
+      "message": "nit: remove the else as both should never be set. maybe assert both here and before CreatColorBuffer that vmo_copy is valid.",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
