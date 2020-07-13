@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5ce932e_0406dd65",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-13T13:43:57Z",
+      "side": 1,
+      "message": "nit: maybe abort here instead?",
+      "range": {
+        "startLine": 1753,
+        "startChar": 8,
+        "endLine": 1756,
+        "endChar": 9
+      },
+      "revId": "2f315505d9cfd1a59da5ce00f7a2271dd04f2396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb89c7f1_dcd04470",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-13T13:43:57Z",
+      "side": 1,
+      "message": "nit: maybe just abort here instead?",
+      "range": {
+        "startLine": 1837,
+        "startChar": 8,
+        "endLine": 1842,
+        "endChar": 9
+      },
+      "revId": "2f315505d9cfd1a59da5ce00f7a2271dd04f2396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
