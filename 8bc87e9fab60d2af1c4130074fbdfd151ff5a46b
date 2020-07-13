@@ -92,6 +92,30 @@
       "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5686ec_96e91f23",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-13T17:04:51Z",
+      "side": 1,
+      "message": "i think it has to do with using a unique ptr member that is forward declared",
+      "parentUuid": "86735d40_2de81667",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
