@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffb8c850_421e0e94",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-13T23:08:38Z",
+      "side": 1,
+      "message": "I think we can make it to look like before\n\nif (!m_rcEnc) {\n}\n\nreturn m_rcEnc.get();",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 5
+      },
+      "revId": "9ad8cb8934f4050c5dafe3423114b7708c0eafea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
