@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8af8133a_1715fc3d",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:44:38Z",
+      "side": 1,
+      "message": "Done. Also fixed a few other places where we should follow copy elision.",
+      "parentUuid": "48f827f8_9f06fa5c",
+      "range": {
+        "startLine": 383,
+        "startChar": 15,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5de0ffc8_ed8333ed",
         "filename": "system/gralloc/gralloc_30.cpp",
         "patchSetId": 1
@@ -80,6 +104,30 @@
       "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95dc9b11_ed50c2f7",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:44:38Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll keep using raw ptrs in this test.",
+      "parentUuid": "5de0ffc8_ed8333ed",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "41118938_49842429",
+        "filename": "system/gralloc/gralloc_old.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:44:38Z",
+      "side": 1,
+      "message": "Ack. Going to use raw ptrs for this test.",
+      "parentUuid": "18b74848_45727d2f",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 26
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f525355_900e824f",
         "filename": "system/hals/allocator3.cpp",
         "patchSetId": 1
@@ -126,6 +198,30 @@
       "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "facc3803_990538b2",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f525355_900e824f",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "03afaab8a2e4c278787e2a8ac4a6ae479d64fb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
