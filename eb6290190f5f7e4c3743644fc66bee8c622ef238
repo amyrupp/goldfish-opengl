@@ -22,6 +22,30 @@
       "revId": "eb6290190f5f7e4c3743644fc66bee8c622ef238",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb7580a_6ec6a049",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-13T16:36:14Z",
+      "side": 0,
+      "message": "correct, the callback is to be used in a different context, though it accomplishes the same thing (of getting the host connection)",
+      "parentUuid": "3da4fde7_70145d67",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 7
+      },
+      "revId": "eb6290190f5f7e4c3743644fc66bee8c622ef238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
