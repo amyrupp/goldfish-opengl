@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2313f31c_7b835bf0",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T17:22:11Z",
+      "side": 1,
+      "message": "Sorry for the previous reply. \n\n\"std::make_unique\" doesn\u0027t work here because the constructor HostConnection() is private and thus inaccessible to std::make_unique (http://go/totw/134). Added comment above to explain the choice.",
+      "parentUuid": "41a6b15a_0af876c2",
+      "range": {
+        "startLine": 383,
+        "startChar": 15,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "e639c3151e5586f84ad03f51f663e9a2a7a3821e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a57f72f_d3396b37",
         "filename": "system/hwc2/EmuHWC2.cpp",
         "patchSetId": 2
