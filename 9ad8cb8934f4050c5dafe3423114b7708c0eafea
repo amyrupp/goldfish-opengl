@@ -22,6 +22,30 @@
       "revId": "9ad8cb8934f4050c5dafe3423114b7708c0eafea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ba2e35_63378675",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T23:11:37Z",
+      "side": 1,
+      "message": "Sounds good. overhead of std::unique_ptr should be tiny.",
+      "parentUuid": "ffb8c850_421e0e94",
+      "range": {
+        "startLine": 664,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 5
+      },
+      "revId": "9ad8cb8934f4050c5dafe3423114b7708c0eafea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
