@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4d6f1d00_b46c15eb",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T17:09:19Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "f5fa47b0_7b4f2a58",
+      "range": {
+        "startLine": 665,
+        "startChar": 11,
+        "endLine": 665,
+        "endChar": 24
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86735d40_2de81667",
         "filename": "system/vulkan_enc/VkEncoder.cpp",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "i think it has to do with using a unique ptr member that is forward declared",
       "parentUuid": "86735d40_2de81667",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8e3777_28a297f1",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T17:09:19Z",
+      "side": 1,
+      "message": "Exactly. The default destructor needs to be defined in the cpp file so that it can know how to destruct mImpl which is forward declared.",
+      "parentUuid": "3e5686ec_96e91f23",
       "range": {
         "startLine": 124,
         "startChar": 0,
