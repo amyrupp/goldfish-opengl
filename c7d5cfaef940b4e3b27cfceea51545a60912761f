@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9bea012e_6c1372a8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-13T13:35:48Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "0059a9a7_d6abef96",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfb6d136_170699e9",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "a10e7f3f_9476b0a9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-13T13:35:48Z",
+      "side": 1,
+      "message": "yep",
+      "parentUuid": "128e0a4d_9d8aaae3",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9652c066_3b9e313a",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Done. \n\n\u003e maybe assert both here and before CreatColorBuffer that vmo_copy is valid.\n\nAt line 2365 we already asserted vmo clone succeeds. Is this sufficient to assume that vmo_copy is valid?",
       "parentUuid": "9652c066_3b9e313a",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8971ba88_f10fefd0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-13T13:35:48Z",
+      "side": 1,
+      "message": "Likely sufficient. But I was thinking more in terms of checking that the logic that verify only one \"info\" is set works correctly. If both are set, then the second vmo_copy check will fail...",
+      "parentUuid": "ab21360f_67f53d80",
       "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
