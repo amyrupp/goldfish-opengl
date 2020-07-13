@@ -16,6 +16,23 @@
       "revId": "5887af557336975b1d15cfbb5403c8188d2b7b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adc44276_89a7677e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-13T22:22:10Z",
+      "side": 1,
+      "message": "regression on Android:\n\n07-13 18:36:06.778   346   346 E EGL_emulation: egl: Failed to get renderControl encoder context\n07-13 18:36:06.778   346   346 E EGL_emulation: egl: Failed to get renderControl encoder context\n07-13 18:36:06.778   346   346 W RenderEngine: no suitable EGLConfig found, trying a simpler query\n07-13 18:36:06.778   346   346 E EGL_emulation: egl: Failed to get renderControl encoder context\n07-13 18:36:06.778   346   346 F RenderEngine: no suitable EGLConfig found, giving up\n--------- beginning of crash\n",
+      "revId": "5887af557336975b1d15cfbb5403c8188d2b7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
