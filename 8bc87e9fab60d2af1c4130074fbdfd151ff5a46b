@@ -22,6 +22,30 @@
       "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abd038b_381500dd",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:37:52Z",
+      "side": 1,
+      "message": "I am going to make this change in aosp/1361108 which will be landed after this change, since currently using unique_ptr on HostConnection is going to break some tests.",
+      "parentUuid": "b04d7390_af320f35",
+      "range": {
+        "startLine": 379,
+        "startChar": 40,
+        "endLine": 379,
+        "endChar": 59
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
