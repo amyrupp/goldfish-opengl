@@ -46,6 +46,52 @@
       "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5fa47b0_7b4f2a58",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-13T17:01:31Z",
+      "side": 1,
+      "message": "rcEnc",
+      "range": {
+        "startLine": 665,
+        "startChar": 11,
+        "endLine": 665,
+        "endChar": 24
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86735d40_2de81667",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-13T17:01:31Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "8bc87e9fab60d2af1c4130074fbdfd151ff5a46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
