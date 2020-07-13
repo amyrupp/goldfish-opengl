@@ -377,6 +377,7 @@ HostConnection::~HostConnection()
     delete m_stream;
     delete m_glEnc;
     delete m_gl2Enc;
+    delete m_vkEnc;
     delete m_rcEnc;
 
     if (m_rendernodeFdOwned) {
