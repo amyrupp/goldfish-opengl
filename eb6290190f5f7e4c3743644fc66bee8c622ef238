@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3da4fde7_70145d67",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2020-07-13T16:33:24Z",
+      "side": 0,
+      "message": "So this call doesn\u0027t have anything to do with the callback?",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 7
+      },
+      "revId": "eb6290190f5f7e4c3743644fc66bee8c622ef238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
