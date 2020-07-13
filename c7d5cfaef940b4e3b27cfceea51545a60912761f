@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0770aef_ac0f86e7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:32:52Z",
+      "side": 1,
+      "message": "The spec (https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/VkMemoryDedicatedAllocateInfo.html#VUID-VkMemoryDedicatedAllocateInfo-image-01432) only said that \"at least one of these values should be null\".\n\n----\n\nWithin all the allowed return values of vkAllocateMemory (https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/VkResult.html#fundamentals-errorcodes), \"VK_ERROR_OUT_OF_DEVICE_MEMORY\" means \"A device memory allocation has failed\", which seems to make more sense here. Changed to VK_ERROR_OUT_OF_DEVICE_MEMORY instead.",
+      "parentUuid": "3e11af24_adc42aa0",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a7dffe_1edb7231",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-12T11:56:29Z",
       "side": 1,
       "message": "what happens if we remove these usage checks? it seems cleaner to just have all dedicated allocations always go through system independent of the usage.",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0059a9a7_d6abef96",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:32:52Z",
+      "side": 1,
+      "message": "One of the exceptions I can think of is depth stencil images which have different formats and they are not supported as ColorBuffers on host. In that case we might want to do a non-exportable allocate (which is what we are currently doing for images), or just return an allocation error.",
+      "parentUuid": "91a7dffe_1edb7231",
       "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "128e0a4d_9d8aaae3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:32:52Z",
+      "side": 1,
+      "message": "Though the usages of VkBuffer could be less restrictive, I am considering keeping this, to ensure that clients didn\u0027t create a VkBuffer with some usages host render control Buffer is not supporting (like the usages provided by extensions). Does this sound good?",
+      "parentUuid": "bfb6d136_170699e9",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9652c066_3b9e313a",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab21360f_67f53d80",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-13T08:32:52Z",
+      "side": 1,
+      "message": "Done. \n\n\u003e maybe assert both here and before CreatColorBuffer that vmo_copy is valid.\n\nAt line 2365 we already asserted vmo clone succeeds. Is this sufficient to assume that vmo_copy is valid?",
+      "parentUuid": "9652c066_3b9e313a",
+      "revId": "c7d5cfaef940b4e3b27cfceea51545a60912761f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
