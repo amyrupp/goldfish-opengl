@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0b65eb_ab06b0f8",
+        "filename": "system/gralloc/gralloc_30.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-07-13T17:03:25Z",
+      "side": 1,
+      "message": "Could you please remove this space, so the line will go away from your diff.",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 7
+      },
+      "revId": "1a6f32c11d7d808263bd94ebab908238afe12bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
