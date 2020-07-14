@@ -42,6 +42,8 @@ public:
     ~VkEncoder();
 
     void flush();
+    void lock();
+    void unlock();
 
     using CleanupCallback = std::function<void()>;
     void registerCleanupCallback(void* handle, CleanupCallback cb);
