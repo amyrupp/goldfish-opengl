@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c571c3e_fe581695",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-07-15T22:53:48Z",
+      "side": 1,
+      "message": "here too",
+      "revId": "6b471d5d2d17a8bafee37f2bb197edda67781b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
