@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1a211fb_1eec44d8",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "nit:\n\nauto result \u003d m_device-\u003eOpenChildDriver(\n    static_cast\u003cAddressSpaceChildDriverType\u003e(0 /* graphics */),\n    std::move(child_driver_server));\nif (!result.ok()) { ... }",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65dd5a54_06f681c7",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "nit: \"!!m_device\" is more common in this codebase I think",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2735cd1_be38e69e",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "move this outside the if-statement to make it easier to read",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 50
+      },
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add2109f_ba33ed2d",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02638bd4_e43571b7",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f0af6e_46870b39",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e20543_4ee265f6",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e2da04_9fd192cd",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4501004e_b779740f",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d7d829_2ba8949b",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc872f64_847853aa",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-07-20T16:33:54Z",
+      "side": 1,
+      "message": "same comments for if-statements in this file. they are easier to read when we\u0027re not doing too much in the statement",
+      "revId": "5276d3deeb5f911e250f53ff9f7a4cdf446a8758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
