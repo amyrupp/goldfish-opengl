@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72b20485_f89868a5",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_fuchsia.impl",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-21T18:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67100bbc_8d5a2440",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "a5d9dc9baaa99425cbd56a935eb9a74f2214c387",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75c1c812_8abb363b",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a5d9dc9baaa99425cbd56a935eb9a74f2214c387",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47e9694_07e2c402",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-07-21T18:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c1c812_8abb363b",
+      "range": {
+        "startLine": 2501,
+        "startChar": 20,
+        "endLine": 2501,
+        "endChar": 21
+      },
+      "revId": "a5d9dc9baaa99425cbd56a935eb9a74f2214c387",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
