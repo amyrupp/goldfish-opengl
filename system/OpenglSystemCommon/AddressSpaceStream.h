@@ -55,6 +55,10 @@ public:
 #endif
     }
 
+    void setVirtgpuInfo(const struct address_space_virtgpu_info& info) {
+        m_virtgpu_info = info;
+    }
+
 private:
     bool isInError() const;
     ssize_t speculativeRead(unsigned char* readBuffer, size_t trySize);
@@ -68,6 +72,7 @@ private:
 
     bool m_virtioMode;
     struct address_space_ops m_ops;
+    struct address_space_virtgpu_info m_virtgpu_info;
 
     unsigned char* m_tmpBuf;
     size_t m_tmpBufSize;

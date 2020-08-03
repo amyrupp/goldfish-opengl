@@ -257,6 +257,8 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
             handle, version, context,
             0, 0, true /* is virtio */, ops);
 
+    res->setVirtgpuInfo(virtgpu_info);
+
     return res;
 }
 #endif
@@ -572,7 +574,12 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 void AddressSpaceStream::notifyAvailable() {
     struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
-    m_ops.ping(m_handle, &request);
+    if (m_virtioMode) {
+        m_ops.ping(m_handle, &request);
+    } else {
+        // _with_response might perform better
+        m_ops.ping_with_response(&m_virtgpu_info, &request);
+    }
     ++m_notifs;
 }
 
