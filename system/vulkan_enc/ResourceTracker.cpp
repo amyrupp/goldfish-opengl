@@ -3815,8 +3815,10 @@ public:
         const VkAllocationCallbacks *pAllocator,
         VkBuffer *pBuffer) {
         VkEncoder* enc = (VkEncoder*)context;
+        ALOGD("%s: enc: %p\n", __func__, enc);
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
+#error "fuchsia"
         Optional<zx::vmo> vmo;
         bool isSysmemBackedMemory = false;
 
@@ -3867,7 +3869,9 @@ public:
         VkResult res;
         VkMemoryRequirements memReqs;
 
+            ALOGD("%s: enc: %p\n", __func__, enc);
         if (supportsCreateResourcesWithRequirements()) {
+            ALOGD("%s: enc: %p\n", __func__, enc);
             res = enc->vkCreateBufferWithRequirementsGOOGLE(device, pCreateInfo, pAllocator, pBuffer, &memReqs);
         } else {
             res = enc->vkCreateBuffer(device, pCreateInfo, pAllocator, pBuffer);

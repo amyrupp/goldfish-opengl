@@ -36,6 +36,7 @@ $(call emugl-export,STATIC_LIBRARIES,libqemupipe.ranchu)
 endif
 
 LOCAL_SRC_FILES := $(commonSources)
+LOCAL_SANITIZE := address
 
 LOCAL_CFLAGS += -DLOG_TAG=\"eglCodecCommon\"
 LOCAL_CFLAGS += -Wno-unused-private-field

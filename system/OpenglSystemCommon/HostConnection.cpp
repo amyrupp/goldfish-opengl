@@ -547,10 +547,13 @@ std::unique_ptr<HostConnection> HostConnection::connect() {
 }
 
 HostConnection *HostConnection::get() {
-    return getWithThreadInfo(getEGLThreadInfo());
+    HostConnection* res = getWithThreadInfo(getEGLThreadInfo());
+    ALOGD("%s: host conn: %p\n", __func__, res);
+    return res;
 }
 
 HostConnection *HostConnection::getWithThreadInfo(EGLThreadInfo* tinfo) {
+    ALOGD("%s: tinfo: %p\n", __func__, tinfo);
     // Get thread info
     if (!tinfo) {
         return NULL;
@@ -689,7 +692,7 @@ gl2_client_context_t *HostConnection::s_getGL2Context()
     return NULL;
 }
 
-const std::string& HostConnection::queryGLExtensions(ExtendedRCEncoderContext *rcEnc) {
+const std::string HostConnection::queryGLExtensions(ExtendedRCEncoderContext *rcEnc) {
     if (!m_glExtensions.empty()) {
         return m_glExtensions;
     }

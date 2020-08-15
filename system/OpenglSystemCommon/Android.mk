@@ -1,6 +1,7 @@
 LOCAL_PATH := $(call my-dir)
 
 $(call emugl-begin-shared-library,libOpenglSystemCommon)
+LOCAL_SANITIZE := address
 $(call emugl-import,libGLESv1_enc libGLESv2_enc lib_renderControl_enc)
 ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 $(call emugl-import,libGoldfishAddressSpace$(GOLDFISH_OPENGL_LIB_SUFFIX))
@@ -12,6 +13,8 @@ $(call emugl-export,STATIC_LIBRARIES,libqemupipe.ranchu)
 $(call emugl-export,HEADER_LIBRARIES,libgralloc_cb.ranchu)
 endif
 
+LOCAL_SANITIZE := address
+
 LOCAL_SRC_FILES := \
     FormatConversions.cpp \
     HostConnection.cpp \
@@ -22,6 +25,7 @@ ifeq (true,$(BUILD_EMULATOR_VULKAN))
 $(call emugl-import,libvulkan_enc)
 
 LOCAL_SRC_FILES += AddressSpaceStream.cpp
+LOCAL_SANITIZE := address
 
 endif
 
@@ -45,6 +49,7 @@ LOCAL_SRC_FILES += \
 
 LOCAL_C_INCLUDES += external/libdrm external/minigbm/cros_gralloc
 LOCAL_SHARED_LIBRARIES += libdrm
+LOCAL_SANITIZE := address
 
 endif
 
@@ -53,8 +58,10 @@ LOCAL_SRC_FILES += \
 
 endif
 
+LOCAL_SANITIZE := address
 ifdef IS_AT_LEAST_OPD1
 LOCAL_HEADER_LIBRARIES += libnativebase_headers
+LOCAL_SANITIZE := address
 
 $(call emugl-export,HEADER_LIBRARIES,libnativebase_headers)
 endif
@@ -64,6 +71,7 @@ LOCAL_HEADER_LIBRARIES += libhardware_headers
 $(call emugl-export,HEADER_LIBRARIES,libhardware_headers)
 endif
 
+LOCAL_SANITIZE := address
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH)/bionic-include)
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH) bionic/libc/private)
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH) bionic/libc/platform)
@@ -72,4 +80,5 @@ ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 $(call emugl-export,SHARED_LIBRARIES,android-emu-shared)
 endif
 
+LOCAL_SANITIZE := address
 $(call emugl-end-module)

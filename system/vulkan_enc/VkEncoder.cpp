@@ -62,14 +62,16 @@ using android::base::Pool;
 class VkEncoder::Impl {
 public:
     Impl(IOStream* stream) : m_stream(stream), m_logEncodes(false) {
+        ALOGD("%s: new impl. %p\n", __func__, this);
         const char* emuVkLogEncodesPropName = "qemu.vk.log";
         char encodeProp[PROPERTY_VALUE_MAX];
         if (property_get(emuVkLogEncodesPropName, encodeProp, nullptr) > 0) {
             m_logEncodes = atoi(encodeProp) > 0;
         }
+        m_logEncodes = true;
     }
 
-    ~Impl() { }
+    ~Impl() { ALOGD("%s: destroy %p\n", __func__, this); }
 
     VulkanCountingStream* countingStream() { return &m_countingStream; }
     VulkanStreamGuest* stream() { return &m_stream; }
@@ -90,16 +92,19 @@ public:
 
     // can be recursive
     void lock() {
+        ALOGD("%s: this: %p saetl %p\n", __func__, this, sAcquiredEncoderThreadLocal);
         if (this == sAcquiredEncoderThreadLocal) {
             ++sAcquiredEncoderThreadLockLevels;
             return; // recursive
         }
         while (mLock.test_and_set(std::memory_order_acquire));
+        ALOGD("%s: set saetl to %p\n", __func__, sAcquiredEncoderThreadLocal);
         sAcquiredEncoderThreadLocal = this;
         sAcquiredEncoderThreadLockLevels = 1;
     }
 
     void unlock() {
+        ALOGD("%s: this: %p\n", __func__, this);
         if (this != sAcquiredEncoderThreadLocal) {
             // error, trying to unlock without having locked first
             return;
@@ -136,6 +141,7 @@ thread_local uint32_t VkEncoder::Impl::sAcquiredEncoderThreadLockLevels = 0;
 
 struct EncoderAutoLock {
     EncoderAutoLock(VkEncoder* enc) : mEnc(enc) {
+            ALOGD("%s: enc: %p\n", __func__, enc);
         mEnc->lock();
     }
     ~EncoderAutoLock() {
@@ -152,6 +158,7 @@ void VkEncoder::flush() {
 }
 
 void VkEncoder::lock() {
+            ALOGD("%s: encimp: %p\n", __func__, mImpl.get());
     mImpl->lock();
 }
 
@@ -10881,9 +10888,11 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceProperties2* pProperties)
 {
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     EncoderAutoLock encoderLock(this);
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2 encode");
     mImpl->log("start vkGetPhysicalDeviceProperties2");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     auto stream = mImpl->stream();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
@@ -10908,17 +10917,22 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(
     stream->write((uint64_t*)&cgen_var_696, 1 * 8);
     marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2 readParams");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     unmarshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     if (pProperties)
     {
         transform_fromhost_VkPhysicalDeviceProperties2(mImpl->resources(), (VkPhysicalDeviceProperties2*)(pProperties));
     }
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2 returnUnmarshal");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     mImpl->resources()->on_vkGetPhysicalDeviceProperties2(this, physicalDevice, pProperties);
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     pool->freeAll();
     countingStream->clearPool();
     stream->clearPool();
     mImpl->log("finish vkGetPhysicalDeviceProperties2");;
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
 }
 
 void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
@@ -14810,9 +14824,13 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     VkPhysicalDevice physicalDevice,
     VkPhysicalDeviceProperties2* pProperties)
 {
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     EncoderAutoLock encoderLock(this);
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2KHR encode");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     mImpl->log("start vkGetPhysicalDeviceProperties2KHR");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     auto stream = mImpl->stream();
     auto countingStream = mImpl->countingStream();
     auto resources = mImpl->resources();
@@ -14837,17 +14855,22 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     stream->write((uint64_t*)&cgen_var_980, 1 * 8);
     marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2KHR readParams");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     unmarshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     if (pProperties)
     {
         transform_fromhost_VkPhysicalDeviceProperties2(mImpl->resources(), (VkPhysicalDeviceProperties2*)(pProperties));
     }
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceProperties2KHR returnUnmarshal");
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     mImpl->resources()->on_vkGetPhysicalDeviceProperties2KHR(this, physicalDevice, pProperties);
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
     pool->freeAll();
     countingStream->clearPool();
     stream->clearPool();
     mImpl->log("finish vkGetPhysicalDeviceProperties2KHR");;
+    ALOGD("%s:%d arrive\n", __func__, __LINE__);
 }
 
 void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(

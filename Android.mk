@@ -10,6 +10,7 @@
 # Top-level for all modules
 GOLDFISH_OPENGL_PATH := $(call my-dir)
 
+LOCAL_SANITIZE := address
 # There are two kinds of builds for goldfish-opengl:
 # 1. The standard guest build, denoted by BUILD_EMULATOR_OPENGL
 # 2. The host-side build, denoted by GOLDFISH_OPENGL_BUILD_FOR_HOST

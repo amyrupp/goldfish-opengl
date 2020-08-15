@@ -342,6 +342,7 @@ static void entry_vkGetDeviceMemoryCommitment(
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkGetDeviceMemoryCommitment(device, memory, pCommittedMemoryInBytes);
 }
+
 static VkResult entry_vkBindBufferMemory(
     VkDevice device,
     VkBuffer buffer,
@@ -350,9 +351,12 @@ static VkResult entry_vkBindBufferMemory(
 {
     AEMU_SCOPED_TRACE("vkBindBufferMemory");
     auto vkEnc = HostConnection::get()->vkEncoder();
+    ALOGD("%s: enc: %p hostConn %p\n", __func__, vkEnc, HostConnection::get());
     VkResult vkBindBufferMemory_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
+    ALOGD("%s: enc: %p\n", __func__, vkEnc);
     vkBindBufferMemory_VkResult_return = resources->on_vkBindBufferMemory(vkEnc, VK_SUCCESS, device, buffer, memory, memoryOffset);
+    ALOGD("%s: enc: %p\n", __func__, vkEnc);
     return vkBindBufferMemory_VkResult_return;
 }
 static VkResult entry_vkBindImageMemory(
@@ -604,6 +608,7 @@ static VkResult entry_vkCreateBuffer(
     auto vkEnc = HostConnection::get()->vkEncoder();
     VkResult vkCreateBuffer_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
+    ALOGD("%s: enc: %p hostConn %p\n", __func__, vkEnc, HostConnection::get());
     vkCreateBuffer_VkResult_return = resources->on_vkCreateBuffer(vkEnc, VK_SUCCESS, device, pCreateInfo, pAllocator, pBuffer);
     return vkCreateBuffer_VkResult_return;
 }

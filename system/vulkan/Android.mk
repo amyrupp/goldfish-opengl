@@ -13,6 +13,7 @@ LOCAL_C_INCLUDES += $(HOST_EMUGL_PATH)/host/include
 
 endif
 
+LOCAL_SANITIZE := address
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 
 # Only import androidemu if not building for host.

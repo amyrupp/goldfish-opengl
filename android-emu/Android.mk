@@ -11,6 +11,7 @@ LOCAL_CFLAGS += \
     -fvisibility=default \
     -fstrict-aliasing \
 
+LOCAL_SANITIZE := address
 LOCAL_SRC_FILES := \
     android/base/AlignedBuf.cpp \
     android/base/files/MemStream.cpp \

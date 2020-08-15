@@ -19,6 +19,7 @@ LOCAL_C_INCLUDES += \
     $(HOST_EMUGL_PATH)/host/include/vulkan
 endif
 
+LOCAL_SANITIZE := address
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
