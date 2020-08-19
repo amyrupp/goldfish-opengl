@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9011b005_cb1137d4",
+        "filename": "android-emu/android/base/containers/EntityManager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T19:57:10Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "537dedb6b027ecabd861224dc9d048a630188301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd3fbe0_95202d84",
+        "filename": "shared/OpenglCodecCommon/StateTrackingSupport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T19:57:10Z",
+      "side": 1,
+      "message": "kNone",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "537dedb6b027ecabd861224dc9d048a630188301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d619c9db_839f0573",
+        "filename": "shared/OpenglCodecCommon/StateTrackingSupport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T19:57:10Z",
+      "side": 1,
+      "message": "Could you please add a constant for 64?",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "537dedb6b027ecabd861224dc9d048a630188301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
