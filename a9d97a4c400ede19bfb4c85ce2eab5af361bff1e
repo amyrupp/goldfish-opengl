@@ -16,6 +16,23 @@
       "revId": "a9d97a4c400ede19bfb4c85ce2eab5af361bff1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74003f5f_e8eeca43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395785
+      },
+      "writtenOn": "2020-08-19T18:25:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. It looks like the build error might have been an anomaly. Check my comment on the tracking bug",
+      "revId": "a9d97a4c400ede19bfb4c85ce2eab5af361bff1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
