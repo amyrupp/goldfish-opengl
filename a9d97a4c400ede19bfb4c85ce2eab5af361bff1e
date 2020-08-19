@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d81767_e4b20108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-08-19T18:17:58Z",
+      "side": 1,
+      "message": "Let\u0027s revert it first to see if build recovers... though I don\u0027t expect the code I added builds on buildbot.",
+      "revId": "a9d97a4c400ede19bfb4c85ce2eab5af361bff1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
