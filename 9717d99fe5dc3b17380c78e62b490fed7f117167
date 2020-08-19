@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a898ac_86301ff0",
+        "filename": "android-emu/android/base/containers/EntityManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T17:35:04Z",
+      "side": 1,
+      "message": "Maybe \"typeBits \u003d 64 - indexBits - generationBits\"?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "9717d99fe5dc3b17380c78e62b490fed7f117167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77666d65_a9c6cbcb",
+        "filename": "android-emu/android/base/containers/EntityManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T17:35:04Z",
+      "side": 1,
+      "message": "Should we check that index, generation and type fit into bits allocated?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "9717d99fe5dc3b17380c78e62b490fed7f117167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecb6cf1_8f209eae",
+        "filename": "android-emu/android/base/containers/Lookup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T17:35:04Z",
+      "side": 1,
+      "message": "Should be just U.",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 41
+      },
+      "revId": "9717d99fe5dc3b17380c78e62b490fed7f117167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3332b43f_1b1e454f",
+        "filename": "android-emu/android/base/containers/Lookup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2020-08-19T17:35:04Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this, since you return a copy anyway.",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "9717d99fe5dc3b17380c78e62b490fed7f117167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
