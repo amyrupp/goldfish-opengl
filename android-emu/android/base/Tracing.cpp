@@ -23,6 +23,10 @@
 namespace android {
 namespace base {
 
+bool isTracingEnabled() {
+    return atrace_is_tag_enabled(ATRACE_TAG_GRAPHICS);
+}
+
 void ScopedTrace::beginTraceImpl(const char* name) {
     atrace_begin(VK_TRACE_TAG, name);
 }
@@ -44,6 +48,11 @@ void ScopedTrace::endTraceImpl(const char*) {
 
 namespace android {
 namespace base {
+
+bool isTracingEnabled() {
+    // TODO: Fuchsia
+    return false;
+}
 
 void ScopedTrace::beginTraceImpl(const char* name) {
 #ifndef FUCHSIA_NO_TRACE
