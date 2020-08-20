@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f846ffad_82410da7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-08-20T18:02:07Z",
+      "side": 1,
+      "message": "this should work today w/ on-device tracing perfetto/systrace, gives only guest-side right now but might be useful anyway, then maybe adding thread local edge triggered detector bit to enable host side tracing if atrace gfx tag enabled",
+      "revId": "dc593b7de59f05bb847ebef27df7e9e0583ce06c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
