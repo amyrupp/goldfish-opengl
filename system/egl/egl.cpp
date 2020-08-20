@@ -14,6 +14,10 @@
 * limitations under the License.
 */
 
+#ifdef GFXSTREAM
+#include <atomic>
+#endif
+
 #include <assert.h>
 #include "HostConnection.h"
 #include "ThreadInfo.h"
@@ -48,6 +52,10 @@
 #include <xf86drm.h>
 #include <poll.h>
 #endif // VIRTIO_GPU
+
+#ifdef GFXSTREAM
+#include "android/base/Tracing.h"
+#endif
 
 #if PLATFORM_SDK_VERSION < 18
 #define override
@@ -611,6 +619,35 @@ static void createGoldfishOpenGLNativeSync(int* fd_out) {
                      fd_out);
 }
 
+#ifdef GFXSTREAM
+struct FrameTracingState {
+    uint32_t frameNumber = 0;
+    bool tracingEnabled = false;
+    void onSwapBuffersSuccesful(ExtendedRCEncoderContext* rcEnc) {
+        bool current = android::base::isTracingEnabled();
+        // edge trigger
+        if (android::base::isTracingEnabled() && !tracingEnabled) {
+            ALOGD("%s: frameNumber: %u host's id for pid; 0x%llx SHOULD TURN ON HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
+            if (rcEnc->hasHostSideTracing()) {
+                ALOGD("%s: start host side tracing\n", __func__);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1); // send trace config, strings, etc?
+            }
+        }
+        if (!android::base::isTracingEnabled() && tracingEnabled) {
+            if (rcEnc->hasHostSideTracing()) {
+                ALOGD("%s: end host side tracing\n", __func__);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0);
+            }
+            ALOGD("%s: frameNumber: %u host's id for pid: 0x%llx SHOULD TURN OFF HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
+        }
+        ++frameNumber;
+        tracingEnabled = android::base::isTracingEnabled();
+    }
+};
+
+static FrameTracingState sFrameTracingState;
+#endif
+
 EGLBoolean egl_window_surface_t::swapBuffers()
 {
 
@@ -694,6 +731,7 @@ EGLBoolean egl_window_surface_t::swapBuffers()
     setWidth(buffer->width);
     setHeight(buffer->height);
 
+    sFrameTracingState.onSwapBuffersSuccesful(rcEnc);
     return EGL_TRUE;
 }
 
