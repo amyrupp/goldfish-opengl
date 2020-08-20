@@ -58,6 +58,8 @@ extern "C" {
 	void rcCloseBuffer(uint32_t buffer);
 	GLint rcSetColorBufferVulkanMode2(uint32_t colorBuffer, uint32_t mode, uint32_t memoryProperty);
 	int rcMapGpaToBufferHandle(uint32_t bufferHandle, uint64_t gpa);
+	void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32_t frameNumber);
+	void rcSetTracingForPuid(uint64_t puid, uint32_t enable);
 };
 
 #ifndef GET_CONTEXT
@@ -382,5 +384,17 @@ int rcMapGpaToBufferHandle(uint32_t bufferHandle, uint64_t gpa)
 {
 	GET_CONTEXT;
 	return ctx->rcMapGpaToBufferHandle(ctx, bufferHandle, gpa);
+}
+
+void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32_t frameNumber)
+{
+	GET_CONTEXT;
+	ctx->rcFlushWindowColorBufferAsyncWithFrameNumber(ctx, windowSurface, frameNumber);
+}
+
+void rcSetTracingForPuid(uint64_t puid, uint32_t enable)
+{
+	GET_CONTEXT;
+	ctx->rcSetTracingForPuid(ctx, puid, enable);
 }
 

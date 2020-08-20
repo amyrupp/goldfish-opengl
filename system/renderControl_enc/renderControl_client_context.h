@@ -63,6 +63,8 @@ struct renderControl_client_context_t {
 	rcCloseBuffer_client_proc_t rcCloseBuffer;
 	rcSetColorBufferVulkanMode2_client_proc_t rcSetColorBufferVulkanMode2;
 	rcMapGpaToBufferHandle_client_proc_t rcMapGpaToBufferHandle;
+	rcFlushWindowColorBufferAsyncWithFrameNumber_client_proc_t rcFlushWindowColorBufferAsyncWithFrameNumber;
+	rcSetTracingForPuid_client_proc_t rcSetTracingForPuid;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
