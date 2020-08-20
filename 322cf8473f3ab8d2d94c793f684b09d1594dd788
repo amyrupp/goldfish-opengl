@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d31904b7_6df62951",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-08-20T20:30:12Z",
+      "side": 1,
+      "message": "This would be the quick and dirty channel to trigger tracing on the host / send config related info.",
+      "revId": "322cf8473f3ab8d2d94c793f684b09d1594dd788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
