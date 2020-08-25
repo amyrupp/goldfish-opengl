@@ -1021,9 +1021,9 @@ public:
         std::vector<const char*> allowedExtensionNames = {
             "VK_KHR_get_physical_device_properties2",
             "VK_KHR_sampler_ycbcr_conversion",
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
             "VK_KHR_external_semaphore_capabilities",
             "VK_KHR_external_memory_capabilities",
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
             "VK_KHR_external_fence_capabilities",
 #endif
             // TODO:
