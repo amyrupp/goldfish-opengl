@@ -33,6 +33,7 @@
 #include "../egl/goldfish_sync.h"
 
 #include "ThreadInfo.h"
+#include "ProcessPipe.h"
 
 #if defined(LOG_NNDEBUG) && LOG_NNDEBUG == 0
 #define ALOGVV ALOGV
@@ -882,9 +883,17 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         int retire_fd;
 
         hostCon->lock();
-        rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID,
-                attribs, 2 * sizeof(EGLint), true /* destroy when signaled */,
-                &sync_handle, &thread_handle);
+        if (rcEnc->hasGuestSyncHandles()) {
+            sync_handle = genUidFromPuid();
+            thread_handle = genUidFromPuid();
+            rcEnc->rcCreateSyncKHR2(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID,
+                    attribs, 2 * sizeof(EGLint), true /* destroy when signaled */,
+                    sync_handle, thread_handle);
+        } else {
+            rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID,
+                    attribs, 2 * sizeof(EGLint), true /* destroy when signaled */,
+                    &sync_handle, &thread_handle);
+        }
         hostCon->unlock();
 
         goldfish_sync_queue_work(mSyncDeviceFd,
@@ -897,7 +906,13 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         *outRetireFence = dup(retire_fd);
         close(retire_fd);
         hostCon->lock();
-        rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
+
+        if (rcEnc->hasGuestSyncHandles()) {
+            rcEnc->rcDestroySyncKHR2(rcEnc, sync_handle);
+        } else {
+            rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
+        }
+
         hostCon->unlock();
     } else {
         // we set all layers Composition::Client, so do nothing.
