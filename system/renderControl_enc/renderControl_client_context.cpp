@@ -65,6 +65,11 @@ int renderControl_client_context_t::initDispatchByName(void *(*getProc)(const ch
 	rcMapGpaToBufferHandle = (rcMapGpaToBufferHandle_client_proc_t) getProc("rcMapGpaToBufferHandle", userData);
 	rcFlushWindowColorBufferAsyncWithFrameNumber = (rcFlushWindowColorBufferAsyncWithFrameNumber_client_proc_t) getProc("rcFlushWindowColorBufferAsyncWithFrameNumber", userData);
 	rcSetTracingForPuid = (rcSetTracingForPuid_client_proc_t) getProc("rcSetTracingForPuid", userData);
+	rcCreateSyncKHR2 = (rcCreateSyncKHR2_client_proc_t) getProc("rcCreateSyncKHR2", userData);
+	rcDestroySyncKHR2 = (rcDestroySyncKHR2_client_proc_t) getProc("rcDestroySyncKHR2", userData);
+	rcClientWaitSyncKHR2 = (rcClientWaitSyncKHR2_client_proc_t) getProc("rcClientWaitSyncKHR2", userData);
+	rcWaitSyncKHR2 = (rcWaitSyncKHR2_client_proc_t) getProc("rcWaitSyncKHR2", userData);
+	rcIsSyncSignaled2 = (rcIsSyncSignaled2_client_proc_t) getProc("rcIsSyncSignaled2", userData);
 	return 0;
 }
 
