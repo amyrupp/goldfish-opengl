@@ -63,6 +63,11 @@ static const struct _renderControl_funcs_by_name {
 	{"rcMapGpaToBufferHandle", (void*)rcMapGpaToBufferHandle},
 	{"rcFlushWindowColorBufferAsyncWithFrameNumber", (void*)rcFlushWindowColorBufferAsyncWithFrameNumber},
 	{"rcSetTracingForPuid", (void*)rcSetTracingForPuid},
+	{"rcCreateSyncKHR2", (void*)rcCreateSyncKHR2},
+	{"rcDestroySyncKHR2", (void*)rcDestroySyncKHR2},
+	{"rcClientWaitSyncKHR2", (void*)rcClientWaitSyncKHR2},
+	{"rcWaitSyncKHR2", (void*)rcWaitSyncKHR2},
+	{"rcIsSyncSignaled2", (void*)rcIsSyncSignaled2},
 };
 static const int renderControl_num_funcs = sizeof(renderControl_funcs_by_name) / sizeof(struct _renderControl_funcs_by_name);
 

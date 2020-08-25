@@ -65,6 +65,11 @@ struct renderControl_client_context_t {
 	rcMapGpaToBufferHandle_client_proc_t rcMapGpaToBufferHandle;
 	rcFlushWindowColorBufferAsyncWithFrameNumber_client_proc_t rcFlushWindowColorBufferAsyncWithFrameNumber;
 	rcSetTracingForPuid_client_proc_t rcSetTracingForPuid;
+	rcCreateSyncKHR2_client_proc_t rcCreateSyncKHR2;
+	rcDestroySyncKHR2_client_proc_t rcDestroySyncKHR2;
+	rcClientWaitSyncKHR2_client_proc_t rcClientWaitSyncKHR2;
+	rcWaitSyncKHR2_client_proc_t rcWaitSyncKHR2;
+	rcIsSyncSignaled2_client_proc_t rcIsSyncSignaled2;
 	virtual ~renderControl_client_context_t() {}
 
 	typedef renderControl_client_context_t *CONTEXT_ACCESSOR_TYPE(void);
