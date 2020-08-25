@@ -484,12 +484,23 @@ static uint64_t createNativeSync(EGLenum type,
     EGLint* actual_attribs =
         (EGLint*)(num_actual_attribs == 0 ? NULL : attrib_list);
 
-    rcEnc->rcCreateSyncKHR(rcEnc, type,
-                           actual_attribs,
-                           num_actual_attribs * sizeof(EGLint),
-                           destroy_when_signaled,
-                           &sync_handle,
-                           &thread_handle);
+    if (rcEnc->hasGuestSyncHandles()) {
+        sync_handle = genUidFromPuid();
+        thread_handle = genUidFromPuid();
+        rcEnc->rcCreateSyncKHR2(rcEnc, type,
+                               actual_attribs,
+                               num_actual_attribs * sizeof(EGLint),
+                               destroy_when_signaled,
+                               sync_handle,
+                               thread_handle);
+    } else {
+        rcEnc->rcCreateSyncKHR(rcEnc, type,
+                               actual_attribs,
+                               num_actual_attribs * sizeof(EGLint),
+                               destroy_when_signaled,
+                               &sync_handle,
+                               &thread_handle);
+    }
 
     if (type == EGL_SYNC_NATIVE_FENCE_ANDROID && fd_in < 0) {
         int queue_work_err =
@@ -537,12 +548,23 @@ static uint64_t createNativeSync_virtioGpu(
         (EGLint*)(num_actual_attribs == 0 ? NULL : attrib_list);
 
     // Create a normal sync obj
-    rcEnc->rcCreateSyncKHR(rcEnc, type,
-                           actual_attribs,
-                           num_actual_attribs * sizeof(EGLint),
-                           destroy_when_signaled,
-                           &sync_handle,
-                           &thread_handle);
+    if (rcEnc->hasGuestSyncHandles()) {
+        sync_handle = genUidFromPuid();
+        thread_handle = genUidFromPuid();
+        rcEnc->rcCreateSyncKHR2(rcEnc, type,
+                                actual_attribs,
+                                num_actual_attribs * sizeof(EGLint),
+                                destroy_when_signaled,
+                                sync_handle,
+                                thread_handle);
+    } else {
+        rcEnc->rcCreateSyncKHR(rcEnc, type,
+                               actual_attribs,
+                               num_actual_attribs * sizeof(EGLint),
+                               destroy_when_signaled,
+                               &sync_handle,
+                               &thread_handle);
+    }
 
     // Import fence fd; dup and close
     if (type == EGL_SYNC_NATIVE_FENCE_ANDROID && fd_in >= 0) {
@@ -2377,7 +2399,10 @@ EGLBoolean eglDestroySyncKHR(EGLDisplay dpy, EGLSyncKHR eglsync)
     if (sync) {
         DEFINE_HOST_CONNECTION;
         if (rcEnc->hasVirtioGpuNativeSync() || rcEnc->hasNativeSync()) {
-            rcEnc->rcDestroySyncKHR(rcEnc, sync->handle);
+            if (rcEnc->hasGuestSyncHandles()) {
+            } else {
+                rcEnc->rcDestroySyncKHR(rcEnc, sync->handle);
+            }
         }
         delete sync;
     }
@@ -2404,8 +2429,13 @@ EGLint eglClientWaitSyncKHR(EGLDisplay dpy, EGLSyncKHR eglsync, EGLint flags,
 
     EGLint retval;
     if (rcEnc->hasVirtioGpuNativeSync() || rcEnc->hasNativeSync()) {
-        retval = rcEnc->rcClientWaitSyncKHR
-            (rcEnc, sync->handle, flags, timeout);
+        if (rcEnc->hasGuestSyncHandles()) {
+            retval = rcEnc->rcClientWaitSyncKHR2
+                (rcEnc, sync->handle, flags, timeout);
+        } else {
+            retval = rcEnc->rcClientWaitSyncKHR
+                (rcEnc, sync->handle, flags, timeout);
+        }
     } else {
         retval = EGL_CONDITION_SATISFIED_KHR;
     }
@@ -2443,8 +2473,14 @@ EGLBoolean eglGetSyncAttribKHR(EGLDisplay dpy, EGLSyncKHR eglsync,
             // ask the host again
             DEFINE_HOST_CONNECTION;
             if (rcEnc->hasVirtioGpuNativeSync() || rcEnc->hasNativeSyncV4()) {
-                if (rcEnc->rcIsSyncSignaled(rcEnc, sync->handle)) {
-                    sync->status = EGL_SIGNALED_KHR;
+                if (rcEnc->hasGuestSyncHandles()) {
+                    if (rcEnc->rcIsSyncSignaled2(rcEnc, sync->handle)) {
+                        sync->status = EGL_SIGNALED_KHR;
+                    }
+                } else {
+                    if (rcEnc->rcIsSyncSignaled(rcEnc, sync->handle)) {
+                        sync->status = EGL_SIGNALED_KHR;
+                    }
                 }
             }
             *value = sync->status;
@@ -2489,7 +2525,11 @@ EGLint eglWaitSyncKHR(EGLDisplay dpy, EGLSyncKHR eglsync, EGLint flags) {
     DEFINE_HOST_CONNECTION;
     if (rcEnc->hasVirtioGpuNativeSync() || rcEnc->hasNativeSyncV3()) {
         EGLSync_t* sync = (EGLSync_t*)eglsync;
-        rcEnc->rcWaitSyncKHR(rcEnc, sync->handle, flags);
+        if (rcEnc->hasGuestSyncHandles()) {
+            rcEnc->rcWaitSyncKHR2(rcEnc, sync->handle, flags);
+        } else {
+            rcEnc->rcWaitSyncKHR(rcEnc, sync->handle, flags);
+        }
     }
 
     return EGL_TRUE;
