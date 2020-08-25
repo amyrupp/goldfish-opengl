@@ -641,6 +641,7 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanShaderFloat16Int8Support(rcEnc);
         queryAndSetVulkanAsyncQueueSubmitSupport(rcEnc);
         queryAndSetHostSideTracingSupport(rcEnc);
+        queryAndSetGuestSyncHandleSupport(rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_connectionType, rcEnc);
         }
@@ -908,5 +909,12 @@ void HostConnection::queryAndSetHostSideTracingSupport(ExtendedRCEncoderContext*
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kHostSideTracing) != std::string::npos) {
         rcEnc->featureInfo()->hasHostSideTracing = true;
+    }
+}
+
+void HostConnection::queryAndSetGuestSyncHandleSupport(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kGuestSyncHandles) != std::string::npos) {
+        rcEnc->featureInfo()->hasGuestSyncHandles = true;
     }
 }
