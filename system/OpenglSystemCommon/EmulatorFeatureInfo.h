@@ -117,6 +117,9 @@ static const char kVulkanAsyncQueueSubmit[] = "ANDROID_EMU_vulkan_async_queue_su
 // Host side tracing
 static const char kHostSideTracing[] = "ANDROID_EMU_host_side_tracing";
 
+// Guest sync handles
+static const char kGuestSyncHandles[] = "ANDROID_EMU_guest_sync_handles";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -139,7 +142,8 @@ struct EmulatorFeatureInfo {
         hasVirtioGpuNativeSync(false),
         hasVulkanShaderFloat16Int8(false),
         hasVulkanAsyncQueueSubmit(false),
-        hasHostSideTracing(false)
+        hasHostSideTracing(false),
+        hasGuestSyncHandles(false)
     { }
 
     SyncImpl syncImpl;
@@ -161,6 +165,7 @@ struct EmulatorFeatureInfo {
     bool hasVulkanShaderFloat16Int8;
     bool hasVulkanAsyncQueueSubmit;
     bool hasHostSideTracing;
+    bool hasGuestSyncHandles;
 };
 
 enum HostConnectionType {

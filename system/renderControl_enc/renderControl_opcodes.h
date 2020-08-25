@@ -58,7 +58,12 @@
 #define OP_rcMapGpaToBufferHandle 					10052
 #define OP_rcFlushWindowColorBufferAsyncWithFrameNumber 					10053
 #define OP_rcSetTracingForPuid 					10054
-#define OP_last 					10055
+#define OP_rcCreateSyncKHR2 					10055
+#define OP_rcDestroySyncKHR2 					10056
+#define OP_rcClientWaitSyncKHR2 					10057
+#define OP_rcWaitSyncKHR2 					10058
+#define OP_rcIsSyncSignaled2 					10059
+#define OP_last 					10060
 
 
 #endif

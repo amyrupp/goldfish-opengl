@@ -60,6 +60,11 @@ extern "C" {
 	int rcMapGpaToBufferHandle(uint32_t bufferHandle, uint64_t gpa);
 	void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32_t frameNumber);
 	void rcSetTracingForPuid(uint64_t puid, uint32_t enable);
+	void rcCreateSyncKHR2(EGLenum type, EGLint* attribs, uint32_t num_attribs, int destroy_when_signaled, uint64_t syncid, uint64_t threadid);
+	void rcDestroySyncKHR2(uint64_t syncid);
+	EGLint rcClientWaitSyncKHR2(uint64_t syncid, EGLint flags, uint64_t timeout);
+	void rcWaitSyncKHR2(uint64_t syncid, EGLint flags);
+	int rcIsSyncSignaled2(uint64_t syncid);
 };
 
 #ifndef GET_CONTEXT
@@ -396,5 +401,35 @@ void rcSetTracingForPuid(uint64_t puid, uint32_t enable)
 {
 	GET_CONTEXT;
 	ctx->rcSetTracingForPuid(ctx, puid, enable);
+}
+
+void rcCreateSyncKHR2(EGLenum type, EGLint* attribs, uint32_t num_attribs, int destroy_when_signaled, uint64_t syncid, uint64_t threadid)
+{
+	GET_CONTEXT;
+	ctx->rcCreateSyncKHR2(ctx, type, attribs, num_attribs, destroy_when_signaled, syncid, threadid);
+}
+
+void rcDestroySyncKHR2(uint64_t syncid)
+{
+	GET_CONTEXT;
+	ctx->rcDestroySyncKHR2(ctx, syncid);
+}
+
+EGLint rcClientWaitSyncKHR2(uint64_t syncid, EGLint flags, uint64_t timeout)
+{
+	GET_CONTEXT;
+	return ctx->rcClientWaitSyncKHR2(ctx, syncid, flags, timeout);
+}
+
+void rcWaitSyncKHR2(uint64_t syncid, EGLint flags)
+{
+	GET_CONTEXT;
+	ctx->rcWaitSyncKHR2(ctx, syncid, flags);
+}
+
+int rcIsSyncSignaled2(uint64_t syncid)
+{
+	GET_CONTEXT;
+	return ctx->rcIsSyncSignaled2(ctx, syncid);
 }
 

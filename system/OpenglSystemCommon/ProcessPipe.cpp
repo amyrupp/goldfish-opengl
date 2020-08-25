@@ -212,3 +212,11 @@ bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_
 uint64_t getPuid() {
     return sProcUID;
 }
+
+static uint32_t sCurrentId = 0;
+
+uint64_t genUidFromPuid() {
+    uint32_t next = __atomic_add_fetch(&sCurrentId, 1, __ATOMIC_SEQ_CST);
+    uint64_t shifted = ((uint64_t)next) << 32;
+    return shifted | sProcUID;
+}
