@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492f64d6_9bf04ea4",
+        "filename": "android-emu/android/base/synchronization/AndroidViewablePtr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-08-27T16:13:52Z",
+      "side": 1,
+      "message": "should these be normal members of this class? Also, what if we move the refcount into the VkEncoder itself? Worried about possibly greater working set / cache misses from having pointer members.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "5e503ad14f8e6a67d8cbef4fd38d2ee3b81e0878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
