@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bbed7cf_c54c57df",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4723,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-08-27T15:42:24Z",
+      "side": 1,
+      "message": "Should we also include rgba8, rgb565, r8, rg8, r16, rgb10a2, etc. ?",
+      "range": {
+        "startLine": 4723,
+        "startChar": 0,
+        "endLine": 4723,
+        "endChar": 39
+      },
+      "revId": "b2925ccebda2ef0a4c0551f9e71791705befff45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
