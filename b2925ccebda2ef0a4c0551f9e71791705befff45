@@ -22,6 +22,30 @@
       "revId": "b2925ccebda2ef0a4c0551f9e71791705befff45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7230b3f_682ac237",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4723,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-08-27T16:40:52Z",
+      "side": 1,
+      "message": "Not yet for this change, but I agree this should be a task for later. These formats are not supported by sysmem yet so we need to add format supports to sysmem first.",
+      "parentUuid": "3bbed7cf_c54c57df",
+      "range": {
+        "startLine": 4723,
+        "startChar": 0,
+        "endLine": 4723,
+        "endChar": 39
+      },
+      "revId": "b2925ccebda2ef0a4c0551f9e71791705befff45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
