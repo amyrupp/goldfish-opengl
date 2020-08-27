@@ -49,6 +49,7 @@ public:
 namespace goldfish_vk {
 struct VkEncoder {
     VkEncoder(IOStream*) { }
+    void decRef() { }
     int placeholder;
 };
 } // namespace goldfish_vk
@@ -346,6 +347,7 @@ public:
     {
         return ::processPipeInit(connType, rcEnc);
     }
+    
 };
 
 static GoldfishGralloc m_goldfishGralloc;
@@ -372,6 +374,10 @@ HostConnection::~HostConnection()
 
     if (m_rendernodeFdOwned) {
         close(m_rendernodeFd);
+    }
+
+    if (m_vkEnc) {
+        m_vkEnc->decRef();
     }
 }
 
@@ -608,9 +614,9 @@ GL2Encoder *HostConnection::gl2Encoder()
 VkEncoder *HostConnection::vkEncoder()
 {
     if (!m_vkEnc) {
-        m_vkEnc = std::make_unique<VkEncoder>(m_stream.get());
+        m_vkEnc = new VkEncoder(m_stream.get());
     }
-    return m_vkEnc.get();
+    return m_vkEnc;
 }
 
 ExtendedRCEncoderContext *HostConnection::rcEncoder()
