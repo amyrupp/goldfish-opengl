@@ -16,11 +16,12 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
+#include "ChecksumCalculator.h"
 #include "EmulatorFeatureInfo.h"
 #include "IOStream.h"
-#include "renderControl_enc.h"
-#include "ChecksumCalculator.h"
+#include "android/base/synchronization/AndroidViewablePtr.h"
 #include "goldfish_dma.h"
+#include "renderControl_enc.h"
 
 #include <cutils/native_handle.h>
 
@@ -153,6 +154,7 @@ public:
     GLEncoder *glEncoder();
     GL2Encoder *gl2Encoder();
     goldfish_vk::VkEncoder *vkEncoder();
+    android::base::guest::PtrView<goldfish_vk::VkEncoder> vkEncoderView();
     ExtendedRCEncoderContext *rcEncoder();
 
     // Returns rendernode fd, in case the stream is virtio-gpu based.
@@ -225,7 +227,7 @@ private:
     std::unique_ptr<IOStream> m_stream;
     std::unique_ptr<GLEncoder> m_glEnc;
     std::unique_ptr<GL2Encoder> m_gl2Enc;
-    std::unique_ptr<goldfish_vk::VkEncoder> m_vkEnc;
+    android::base::guest::ViewablePtr<goldfish_vk::VkEncoder> m_vkEnc;
     std::unique_ptr<ExtendedRCEncoderContext> m_rcEnc;
 
     ChecksumCalculator m_checksumHelper;

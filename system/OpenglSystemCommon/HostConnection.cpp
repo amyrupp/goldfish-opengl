@@ -607,10 +607,18 @@ GL2Encoder *HostConnection::gl2Encoder()
 
 VkEncoder *HostConnection::vkEncoder()
 {
-    if (!m_vkEnc) {
-        m_vkEnc = std::make_unique<VkEncoder>(m_stream.get());
+    VkEncoder* ptr = m_vkEnc.get();
+    if (!ptr) {
+        m_vkEnc.set(new VkEncoder(m_stream.get()));
+        ptr = m_vkEnc.get();
     }
-    return m_vkEnc.get();
+    return ptr;
+}
+
+android::base::guest::PtrView<goldfish_vk::VkEncoder>
+HostConnection::vkEncoderView() {
+    vkEncoder();
+    return m_vkEnc.newView();
 }
 
 ExtendedRCEncoderContext *HostConnection::rcEncoder()

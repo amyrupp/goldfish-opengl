@@ -23,6 +23,7 @@
 #include <functional>
 #include <memory>
 
+#include "android/base/synchronization/AndroidViewablePtr.h"
 #include "goldfish_vk_transform_guest.h"
 
 struct EmulatorFeatureInfo;
@@ -487,7 +488,9 @@ public:
     void onEncoderDeleted(const VkEncoder* encoder);
 
     uint32_t syncEncodersForCommandBuffer(VkCommandBuffer commandBuffer, VkEncoder* current);
-    uint32_t syncEncodersForQueue(VkQueue queue, VkEncoder* current);
+    uint32_t syncEncodersForQueue(
+            VkQueue queue,
+            const android::base::guest::PtrView<VkEncoder>& current);
 
     VkResult on_vkBeginCommandBuffer(
         void* context, VkResult input_result,

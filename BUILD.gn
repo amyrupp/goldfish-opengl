@@ -4,6 +4,7 @@ shared_library("libvulkan_goldfish") {
     "android-emu/android/base/AlignedBuf.h",
     "android-emu/android/base/AndroidSubAllocator.cpp",
     "android-emu/android/base/AndroidSubAllocator.h",
+    "android/emu/android/base/AndroidViewablePtr.h",
     "android-emu/android/base/Pool.cpp",
     "android-emu/android/base/Pool.h",
     "android-emu/android/base/Tracing.cpp",

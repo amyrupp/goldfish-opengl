@@ -125,6 +125,7 @@ private:
 };
 
 VkEncoder::~VkEncoder() {
+    fprintf(stderr, "***** VkEncoder::~VkEncoder, this = %p\n", this);
     auto rt = ResourceTracker::get();
     if (!rt) return;
     rt->onEncoderDeleted(this);
@@ -23570,6 +23571,8 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
     uint32_t needHostSync,
     uint32_t sequenceNumber)
 {
+    fprintf(stderr, "VkEncoder::vkCommandBufferHostSyncGOOGLE, this = %p\n",
+            this);
     EncoderAutoLock encoderLock(this);
     AEMU_SCOPED_TRACE("vkCommandBufferHostSyncGOOGLE encode");
     mImpl->log("start vkCommandBufferHostSyncGOOGLE");

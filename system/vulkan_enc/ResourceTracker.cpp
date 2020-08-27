@@ -17,6 +17,7 @@
 #include <zircon/errors.h>
 
 #include "android/base/Optional.h"
+#include "android/base/synchronization/AndroidViewablePtr.h"
 #include "android/base/threads/AndroidWorkPool.h"
 
 #include "goldfish_vk_private_defs.h"
@@ -280,7 +281,7 @@ public:
     };
 
     struct VkQueue_Info {
-        VkEncoder** lastUsedEncoderPtr = nullptr;
+        android::base::guest::PtrView<VkEncoder> lastUsedEncoderPtr;
         uint32_t sequenceNumber = 0;
     };
 
@@ -416,14 +417,6 @@ public:
         auto it = info_VkQueue.find(queue);
         if (it == info_VkQueue.end()) return;
         auto& info = it->second;
-        auto lastUsedEncoder =
-            info.lastUsedEncoderPtr ?
-            *(info.lastUsedEncoderPtr) : nullptr;
-
-        if (lastUsedEncoder) {
-            delete info.lastUsedEncoderPtr;
-            info.lastUsedEncoderPtr = nullptr;
-        }
 
         info_VkQueue.erase(queue);
     }
@@ -4872,7 +4865,9 @@ public:
         return 1;
     }
 
-    uint32_t syncEncodersForQueue(VkQueue queue, VkEncoder* currentEncoder) {
+    uint32_t syncEncodersForQueue(
+            VkQueue queue,
+            const android::base::guest::PtrView<VkEncoder>& currentEncoder) {
         if (!supportsAsyncQueueSubmit()) {
             return 0;
         }
@@ -4884,22 +4879,23 @@ public:
 
         auto& info = it->second;
 
-        if (!info.lastUsedEncoderPtr) {
-            info.lastUsedEncoderPtr = new VkEncoder*;
-            *(info.lastUsedEncoderPtr) = currentEncoder;
+        if (!info.lastUsedEncoderPtr.get()) {
+            info.lastUsedEncoderPtr = currentEncoder.newView();
         }
 
-        auto lastUsedEncoderPtr = info.lastUsedEncoderPtr;
-
-        auto lastEncoder = *(lastUsedEncoderPtr);
+        auto lastEncoder = info.lastUsedEncoderPtr.get();
+        fprintf(stderr, "lastEncoder = %p\n", lastEncoder);
 
         // We always make lastUsedEncoderPtr track
         // the current encoder, even if the last encoder
         // is null.
-        *(lastUsedEncoderPtr) = currentEncoder;
+        info.lastUsedEncoderPtr = currentEncoder.newView();
+
+        auto currentEncoderPtr = currentEncoder.get();
 
         if (!lastEncoder) return 0;
-        if (lastEncoder == currentEncoder) return 0;
+        if (lastEncoder == currentEncoderPtr)
+            return 0;
 
         auto oldSeq = info.sequenceNumber;
 
@@ -4911,23 +4907,27 @@ public:
 
         lastEncoder->vkQueueHostSyncGOOGLE(queue, false, oldSeq + 1);
         lastEncoder->flush();
-        currentEncoder->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2);
+        currentEncoderPtr->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2);
 
         unregisterEncoderCleanupCallback(lastEncoder, queue);
 
-        registerEncoderCleanupCallback(currentEncoder, queue, [this, currentEncoder, queue]() {
-            AutoLock lock(mLock);
-            auto it = info_VkQueue.find(queue);
-            if (it == info_VkQueue.end()) return;
+        registerEncoderCleanupCallback(
+                currentEncoderPtr, queue, [this, currentEncoderPtr, queue]() {
+                    AutoLock lock(mLock);
+                    auto it = info_VkQueue.find(queue);
+                    if (it == info_VkQueue.end())
+                        return;
 
-            auto& info = it->second;
-            if (!info.lastUsedEncoderPtr) return;
-            if (!*(info.lastUsedEncoderPtr)) return;
+                    auto& info = it->second;
+                    auto lastUsedEncoderPtr = info.lastUsedEncoderPtr.get();
+                    if (!lastUsedEncoderPtr)
+                        return;
 
-            if (currentEncoder == *(info.lastUsedEncoderPtr)) {
-                *(info.lastUsedEncoderPtr) = nullptr;
-            }
-        });
+                    if (currentEncoderPtr == lastUsedEncoderPtr) {
+                        info.lastUsedEncoderPtr =
+                                android::base::guest::PtrView<VkEncoder>();
+                    }
+                });
 
         return 1;
     }
@@ -5881,10 +5881,11 @@ uint32_t ResourceTracker::syncEncodersForCommandBuffer(VkCommandBuffer commandBu
     return mImpl->syncEncodersForCommandBuffer(commandBuffer, current);
 }
 
-uint32_t ResourceTracker::syncEncodersForQueue(VkQueue queue, VkEncoder* current) {
+uint32_t ResourceTracker::syncEncodersForQueue(
+        VkQueue queue,
+        const android::base::guest::PtrView<VkEncoder>& current) {
     return mImpl->syncEncodersForQueue(queue, current);
 }
-
 
 VkResult ResourceTracker::on_vkBeginCommandBuffer(
     void* context, VkResult input_result,
