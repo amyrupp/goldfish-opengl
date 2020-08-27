@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6601e5be_ed17fb0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-08-27T21:13:05Z",
+      "side": 1,
+      "message": "verified no crash on angle_end2end_tests on Fuchsia.",
+      "revId": "577dd0f3949733c3c54deee03c78ae20449eeec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d764d5cd_0a035cb3",
+        "filename": "host/include/libOpenglRender/IOStream.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-08-27T21:13:05Z",
+      "side": 1,
+      "message": "add #include \u003cstdint.h\u003e for Fuchsia build",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "577dd0f3949733c3c54deee03c78ae20449eeec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69a3237_99e52e92",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-08-27T21:13:05Z",
+      "side": 1,
+      "message": "typo: VirtioGpuStream",
+      "range": {
+        "startLine": 452,
+        "startChar": 30,
+        "endLine": 452,
+        "endChar": 49
+      },
+      "revId": "577dd0f3949733c3c54deee03c78ae20449eeec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
