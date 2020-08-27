@@ -1839,9 +1839,22 @@ public:
         VkFence fence);
 #endif
 
+    void incRef() {
+        __atomic_add_fetch(&mRefcount, 1, __ATOMIC_SEQ_CST);
+    }
+
+    bool decRef() {
+        if (0 == __atomic_sub_fetch(&mRefcount, 1, __ATOMIC_SEQ_CST)) {
+            delete this;
+            return true;
+        }
+        return false;
+    }
+
 private:
     class Impl;
     std::unique_ptr<Impl> mImpl;
+    uint32_t mRefcount = 1;
 };
 
 } // namespace goldfish_vk
