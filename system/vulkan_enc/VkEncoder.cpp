@@ -124,11 +124,7 @@ private:
     static thread_local uint32_t sAcquiredEncoderThreadLockLevels;
 };
 
-VkEncoder::~VkEncoder() {
-    auto rt = ResourceTracker::get();
-    if (!rt) return;
-    rt->onEncoderDeleted(this);
-}
+VkEncoder::~VkEncoder() { }
 
 // static
 thread_local VkEncoder::Impl* VkEncoder::Impl::sAcquiredEncoderThreadLocal = nullptr;
