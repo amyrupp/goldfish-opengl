@@ -66,7 +66,7 @@ typedef void (renderControl_APIENTRY *rcCloseBuffer_client_proc_t) (void * ctx, 
 typedef GLint (renderControl_APIENTRY *rcSetColorBufferVulkanMode2_client_proc_t) (void * ctx, uint32_t, uint32_t, uint32_t);
 typedef int (renderControl_APIENTRY *rcMapGpaToBufferHandle_client_proc_t) (void * ctx, uint32_t, uint64_t);
 typedef void (renderControl_APIENTRY *rcFlushWindowColorBufferAsyncWithFrameNumber_client_proc_t) (void * ctx, uint32_t, uint32_t);
-typedef void (renderControl_APIENTRY *rcSetTracingForPuid_client_proc_t) (void * ctx, uint64_t, uint32_t);
+typedef void (renderControl_APIENTRY *rcSetTracingForPuid_client_proc_t) (void * ctx, uint64_t, uint32_t, uint64_t);
 typedef void (renderControl_APIENTRY *rcCreateSyncKHR2_client_proc_t) (void * ctx, EGLenum, EGLint*, uint32_t, int, uint64_t, uint64_t);
 typedef void (renderControl_APIENTRY *rcDestroySyncKHR2_client_proc_t) (void * ctx, uint64_t);
 typedef EGLint (renderControl_APIENTRY *rcClientWaitSyncKHR2_client_proc_t) (void * ctx, uint64_t, EGLint, uint64_t);
