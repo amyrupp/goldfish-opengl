@@ -2130,7 +2130,7 @@ void rcFlushWindowColorBufferAsyncWithFrameNumber_enc(void *self , uint32_t wind
 
 }
 
-void rcSetTracingForPuid_enc(void *self , uint64_t puid, uint32_t enable)
+void rcSetTracingForPuid_enc(void *self , uint64_t puid, uint32_t enable, uint64_t guest_time)
 {
 	AEMU_SCOPED_TRACE("rcSetTracingForPuid encode");
 
@@ -2141,7 +2141,7 @@ void rcSetTracingForPuid_enc(void *self , uint64_t puid, uint32_t enable)
 
 	 unsigned char *ptr;
 	 unsigned char *buf;
-	 const size_t sizeWithoutChecksum = 8 + 8 + 4;
+	 const size_t sizeWithoutChecksum = 8 + 8 + 4 + 8;
 	 const size_t checksumSize = checksumCalculator->checksumByteSize();
 	 const size_t totalSize = sizeWithoutChecksum + checksumSize;
 	buf = stream->alloc(totalSize);
@@ -2151,6 +2151,7 @@ void rcSetTracingForPuid_enc(void *self , uint64_t puid, uint32_t enable)
 
 		memcpy(ptr, &puid, 8); ptr += 8;
 		memcpy(ptr, &enable, 4); ptr += 4;
+		memcpy(ptr, &guest_time, 8); ptr += 8;
 
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
 	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;

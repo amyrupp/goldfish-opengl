@@ -16,6 +16,7 @@
 
 #ifdef GFXSTREAM
 #include <atomic>
+#include <time.h>
 #endif
 
 #include <assert.h>
@@ -652,13 +653,17 @@ struct FrameTracingState {
             ALOGD("%s: frameNumber: %u host's id for pid; 0x%llx SHOULD TURN ON HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
             if (rcEnc->hasHostSideTracing()) {
                 ALOGD("%s: start host side tracing\n", __func__);
-                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1); // send trace config, strings, etc?
+                struct timespec ts;
+                clock_gettime(CLOCK_BOOTTIME, &ts);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1, ts.tv_sec * 1000000000ULL + ts.tv_nsec);
             }
         }
         if (!android::base::isTracingEnabled() && tracingEnabled) {
             if (rcEnc->hasHostSideTracing()) {
                 ALOGD("%s: end host side tracing\n", __func__);
-                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0);
+                struct timespec ts;
+                clock_gettime(CLOCK_BOOTTIME, &ts);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0, ts.tv_sec * 1000000000ULL + ts.tv_nsec);
             }
             ALOGD("%s: frameNumber: %u host's id for pid: 0x%llx SHOULD TURN OFF HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
         }
