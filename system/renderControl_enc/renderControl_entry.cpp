@@ -59,7 +59,7 @@ extern "C" {
 	GLint rcSetColorBufferVulkanMode2(uint32_t colorBuffer, uint32_t mode, uint32_t memoryProperty);
 	int rcMapGpaToBufferHandle(uint32_t bufferHandle, uint64_t gpa);
 	void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32_t frameNumber);
-	void rcSetTracingForPuid(uint64_t puid, uint32_t enable);
+	void rcSetTracingForPuid(uint64_t puid, uint32_t enable, uint64_t guest_time);
 	void rcCreateSyncKHR2(EGLenum type, EGLint* attribs, uint32_t num_attribs, int destroy_when_signaled, uint64_t syncid, uint64_t threadid);
 	void rcDestroySyncKHR2(uint64_t syncid);
 	EGLint rcClientWaitSyncKHR2(uint64_t syncid, EGLint flags, uint64_t timeout);
@@ -398,10 +398,10 @@ void rcFlushWindowColorBufferAsyncWithFrameNumber(uint32_t windowSurface, uint32
 	ctx->rcFlushWindowColorBufferAsyncWithFrameNumber(ctx, windowSurface, frameNumber);
 }
 
-void rcSetTracingForPuid(uint64_t puid, uint32_t enable)
+void rcSetTracingForPuid(uint64_t puid, uint32_t enable, uint64_t guest_time)
 {
 	GET_CONTEXT;
-	ctx->rcSetTracingForPuid(ctx, puid, enable);
+	ctx->rcSetTracingForPuid(ctx, puid, enable, guest_time);
 }
 
 void rcCreateSyncKHR2(EGLenum type, EGLint* attribs, uint32_t num_attribs, int destroy_when_signaled, uint64_t syncid, uint64_t threadid)
