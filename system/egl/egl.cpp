@@ -57,6 +57,7 @@
 #ifdef GFXSTREAM
 #include "android/base/Tracing.h"
 #endif
+#include <cutils/trace.h>
 
 #if PLATFORM_SDK_VERSION < 18
 #define override
@@ -642,38 +643,97 @@ static void createGoldfishOpenGLNativeSync(int* fd_out) {
                      fd_out);
 }
 
-#ifdef GFXSTREAM
+uint64_t currGuestTimeNs() {
+    struct timespec ts;
+#ifdef __APPLE__
+    clock_gettime(CLOCK_REALTIME, &ts);
+#else
+    clock_gettime(CLOCK_BOOTTIME, &ts);
+#endif
+    uint64_t res = (uint64_t)(ts.tv_sec * 1000000000ULL + ts.tv_nsec);
+    return res;
+}
+
 struct FrameTracingState {
     uint32_t frameNumber = 0;
     bool tracingEnabled = false;
     void onSwapBuffersSuccesful(ExtendedRCEncoderContext* rcEnc) {
+#ifdef GFXSTREAM
         bool current = android::base::isTracingEnabled();
         // edge trigger
         if (android::base::isTracingEnabled() && !tracingEnabled) {
-            ALOGD("%s: frameNumber: %u host's id for pid; 0x%llx SHOULD TURN ON HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
             if (rcEnc->hasHostSideTracing()) {
-                ALOGD("%s: start host side tracing\n", __func__);
-                struct timespec ts;
-                clock_gettime(CLOCK_BOOTTIME, &ts);
-                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1, ts.tv_sec * 1000000000ULL + ts.tv_nsec);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1, currGuestTimeNs());
             }
         }
         if (!android::base::isTracingEnabled() && tracingEnabled) {
             if (rcEnc->hasHostSideTracing()) {
-                ALOGD("%s: end host side tracing\n", __func__);
-                struct timespec ts;
-                clock_gettime(CLOCK_BOOTTIME, &ts);
-                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0, ts.tv_sec * 1000000000ULL + ts.tv_nsec);
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0, currGuestTimeNs());
             }
-            ALOGD("%s: frameNumber: %u host's id for pid: 0x%llx SHOULD TURN OFF HOST-SIDE TRACING NOW...................................................\n", __func__, frameNumber, (unsigned long long)getPuid());
         }
-        ++frameNumber;
         tracingEnabled = android::base::isTracingEnabled();
+#endif
+        ++frameNumber;
     }
 };
 
 static FrameTracingState sFrameTracingState;
-#endif
+
+static void sFlushBufferAndCreateFence(
+    HostConnection* hostCon, ExtendedRCEncoderContext* rcEnc, uint32_t rcSurface, uint32_t frameNumber, int* presentFenceFd) {
+    atrace_int(ATRACE_TAG_GRAPHICS, "gfxstreamFrameNumber", (int32_t)frameNumber);
+    if (rcEnc->hasVirtioGpuNativeSync()) {
+        if (rcEnc->hasGuestSyncHandles()) {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcFlushWindowColorBufferAsyncWithFrameNumber(rcEnc, rcSurface, frameNumber);
+            } else {
+                rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
+            }
+            createNativeSync_virtioGpu(EGL_SYNC_NATIVE_FENCE_ANDROID,
+                         NULL /* empty attrib list */,
+                         0 /* 0 attrib count */,
+                         true /* destroy when signaled. this is host-only
+                                 and there will only be one waiter */,
+                         -1 /* we want a new fd */,
+                         presentFenceFd);
+            hostCon->flush();
+        } else {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcFlushWindowColorBufferAsyncWithFrameNumber(rcEnc, rcSurface, frameNumber);
+            } else {
+                rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
+            }
+            createNativeSync_virtioGpu(EGL_SYNC_NATIVE_FENCE_ANDROID,
+                         NULL /* empty attrib list */,
+                         0 /* 0 attrib count */,
+                         true /* destroy when signaled. this is host-only
+                                 and there will only be one waiter */,
+                         -1 /* we want a new fd */,
+                         presentFenceFd);
+        }
+    } else if (rcEnc->hasNativeSync()) {
+        if (rcEnc->hasGuestSyncHandles()) {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcFlushWindowColorBufferAsyncWithFrameNumber(rcEnc, rcSurface, frameNumber);
+            } else {
+                rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
+            }
+            createGoldfishOpenGLNativeSync(presentFenceFd);
+            hostCon->flush();
+        } else {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcFlushWindowColorBufferAsyncWithFrameNumber(rcEnc, rcSurface, frameNumber);
+            } else {
+                rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
+            }
+            createGoldfishOpenGLNativeSync(presentFenceFd);
+        }
+    } else {
+        rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
+        // equivalent to glFinish if no native sync
+        eglWaitClient();
+    }
+}
 
 EGLBoolean egl_window_surface_t::swapBuffers()
 {
@@ -709,41 +769,9 @@ EGLBoolean egl_window_surface_t::swapBuffers()
     eglWaitClient();
     nativeWindow->queueBuffer(nativeWindow, buffer);
 #else
-    if (rcEnc->hasVirtioGpuNativeSync()) {
-        if (rcEnc->hasGuestSyncHandles()) {
-            rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
-            createNativeSync_virtioGpu(EGL_SYNC_NATIVE_FENCE_ANDROID,
-                         NULL /* empty attrib list */,
-                         0 /* 0 attrib count */,
-                         true /* destroy when signaled. this is host-only
-                                 and there will only be one waiter */,
-                         -1 /* we want a new fd */,
-                         &presentFenceFd);
-            hostCon->flush();
-        } else {
-            rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
-            createNativeSync_virtioGpu(EGL_SYNC_NATIVE_FENCE_ANDROID,
-                         NULL /* empty attrib list */,
-                         0 /* 0 attrib count */,
-                         true /* destroy when signaled. this is host-only
-                                 and there will only be one waiter */,
-                         -1 /* we want a new fd */,
-                         &presentFenceFd);
-        }
-    } else if (rcEnc->hasNativeSync()) {
-        if (rcEnc->hasGuestSyncHandles()) {
-            rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
-            createGoldfishOpenGLNativeSync(&presentFenceFd);
-            hostCon->flush();
-        } else {
-            rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
-            createGoldfishOpenGLNativeSync(&presentFenceFd);
-        }
-    } else {
-        rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
-        // equivalent to glFinish if no native sync
-        eglWaitClient();
-    }
+    sFlushBufferAndCreateFence(
+        hostCon, rcEnc, rcSurface,
+        sFrameTracingState.frameNumber, &presentFenceFd);
 
     DPRINT("queueBuffer with fence %d", presentFenceFd);
     nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
