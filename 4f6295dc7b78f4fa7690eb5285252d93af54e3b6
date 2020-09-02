@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0b5b125_4f4a4965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2020-09-02T20:53:41Z",
+      "side": 1,
+      "message": "I tested this CL along with its topic\u0027d cousin, but I see a lot of black flickering. I\u0027ll double check I built everything right",
+      "revId": "4f6295dc7b78f4fa7690eb5285252d93af54e3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
