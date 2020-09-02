@@ -16,6 +16,23 @@
       "revId": "4f6295dc7b78f4fa7690eb5285252d93af54e3b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f47c72a_d8b32a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2020-09-02T21:23:12Z",
+      "side": 1,
+      "message": "Forgot to paste these logs:\n\nwaitForGpu: err: fence sync 0x23f100000009 not found\nwaitForGpu: err: fence sync 0xe96300000001 not found\nwaitForGpu: err: fence sync 0x23f300000009 not found\nwaitForGpu: err: fence sync 0xe96900000001 not found\n\nover and over",
+      "revId": "4f6295dc7b78f4fa7690eb5285252d93af54e3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
