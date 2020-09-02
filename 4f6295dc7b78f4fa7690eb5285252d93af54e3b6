@@ -33,6 +33,24 @@
       "revId": "4f6295dc7b78f4fa7690eb5285252d93af54e3b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12a096b6_1c547966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-02T21:39:27Z",
+      "side": 1,
+      "message": "Oops could be a bug in the virtio-gpu sync case",
+      "parentUuid": "3f47c72a_d8b32a67",
+      "revId": "4f6295dc7b78f4fa7690eb5285252d93af54e3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
