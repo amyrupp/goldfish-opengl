@@ -811,6 +811,51 @@ void GLClientState::setLastEncodedBufferBind(GLenum target, GLuint id)
     }
 }
 
+bool GLClientState::isTexture(GLuint tex_name) const {
+    return getTextureRec(tex_name);
+}
+
+bool GLClientState::isTextureWithStorage(GLuint tex_name) const {
+    TextureRec* rec = getTextureRec(tex_name);
+    if (!rec) return false;
+    return rec->hasStorage;
+}
+
+bool GLClientState::isTextureCubeMap(GLuint tex_name) const {
+    TextureRec* texrec = getTextureRec(tex_name);
+    if (!texrec) return false;
+    switch (texrec->target) {
+        case GL_TEXTURE_CUBE_MAP:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_X:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_X:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_Y:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_Y:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_Z:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_Z:
+            return true;
+        default:
+            return false;
+    }
+}
+
+bool GLClientState::isRenderbuffer(GLuint name) const {
+    for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+        if (mRboState.rboData[i].name == name) {
+            return !mRboState.rboData[i].deleted;
+        }
+    }
+    return false;
+}
+
+bool GLClientState::isRenderbufferThatWasBound(GLuint name) const {
+    for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+        if (mRboState.rboData[i].name == name) {
+            return !mRboState.rboData[i].deleted && mRboState.rboData[i].previouslyBound;
+        }
+    }
+    return false;
+}
+
 void GLClientState::getClientStatePointer(GLenum pname, GLvoid** params)
 {
     GLenum which_state = -1;
@@ -1213,6 +1258,7 @@ TextureRec* GLClientState::addTextureRec(GLuint id, GLenum target)
     tex->multisamples = 0;
     tex->immutable = false;
     tex->boundEGLImage = false;
+    tex->hasStorage = false;
     tex->dims = new TextureDims;
 
     (*(m_tex.textureRecs))[id] = tex;
@@ -1255,6 +1301,8 @@ void GLClientState::setBoundTextureDims(GLenum target, GLsizei level, GLsizei wi
     if (!texrec) {
         return;
     }
+
+    texrec->hasStorage = true;
 
     if (level == -1) {
         GLsizei curr_width = width;
@@ -1323,6 +1371,19 @@ GLuint GLClientState::getBoundTexture(GLenum target) const
         return m_tex.activeUnit->texture[TEXTURE_3D];
     case GL_TEXTURE_2D_MULTISAMPLE:
         return m_tex.activeUnit->texture[TEXTURE_2D_MULTISAMPLE];
+    default:
+        return 0;
+    }
+}
+
+GLuint GLClientState::getBoundFramebuffer(GLenum target) const
+{
+    switch (target) {
+    case GL_FRAMEBUFFER:
+    case GL_DRAW_FRAMEBUFFER:
+        return mFboState.boundDrawFramebuffer;
+    case GL_READ_FRAMEBUFFER:
+        return mFboState.boundReadFramebuffer;
     default:
         return 0;
     }
@@ -1435,6 +1496,7 @@ void GLClientState::addFreshRenderbuffer(GLuint name) {
     props.format = GL_NONE;
     props.multisamples = 0;
     props.previouslyBound = false;
+    props.deleted = false;
 
     if (usedRenderbufferName(name)) {
         mRboState.rboData[getRboIndex(name)] = props;
@@ -1469,8 +1531,8 @@ void GLClientState::removeRenderbuffers(GLsizei n, const GLuint* renderbuffers) 
     }
 
     for (size_t i = 0; i < to_remove.size(); i++) {
-        mRboState.rboData[to_remove[i]] = mRboState.rboData.back();
-        mRboState.rboData.pop_back();
+        mRboState.rboData[to_remove[i]].deleted = true;
+        mRboState.rboData[to_remove[i]].previouslyBound = false;
     }
 
     // If we just deleted the currently bound rb,
@@ -1510,7 +1572,21 @@ void GLClientState::bindRenderbuffer(GLenum target, GLuint name) {
     // If unused, add it.
     if (!usedRenderbufferName(name)) {
         addFreshRenderbuffer(name);
+    } else {
+        for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+            if (mRboState.rboData[i].name == name &&
+                mRboState.rboData[i].deleted) {
+                mRboState.rboData[i].target = GL_RENDERBUFFER;
+                mRboState.rboData[i].name = name;
+                mRboState.rboData[i].format = GL_NONE;
+                mRboState.rboData[i].multisamples = 0;
+                mRboState.rboData[i].previouslyBound = false;
+                mRboState.rboData[i].deleted = false;
+                break;
+            }
+        }
     }
+
     mRboState.boundRenderbuffer = name;
     setBoundRenderbufferIndex();
     boundRboProps().target = target;
