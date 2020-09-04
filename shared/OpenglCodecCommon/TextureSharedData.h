@@ -35,6 +35,7 @@ struct TextureRec {
     TextureDims* dims;
     bool immutable;
     bool boundEGLImage;
+    bool hasStorage;
 };
 
 typedef std::map<GLuint, TextureRec*> SharedTextureDataMap;
