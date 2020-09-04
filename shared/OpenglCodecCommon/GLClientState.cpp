@@ -32,6 +32,7 @@
 #endif
 
 // Don't include these in the .h file, or we get weird compile errors.
+#include <GLES2/gl2ext.h>
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 
@@ -78,7 +79,8 @@ void GLClientState::init() {
     m_drawIndirectBuffer = 0;
     m_shaderStorageBuffer = 0;
 
-    m_transformFeedbackActiveUnpaused = false;
+    m_transformFeedbackActive = false;
+    m_transformFeedbackUnpaused = false;
 
     // to be modified later when these are queried from host.
     m_max_transform_feedback_separate_attribs = 0;
@@ -116,6 +118,21 @@ void GLClientState::init() {
     mFboState.readFboCheckStatus = GL_NONE;
 
     m_maxVertexAttribsDirty = true;
+
+#ifdef GFXSTREAM
+    // The default transform feedback buffer object
+    // The default sampler object
+    GLuint defaultId = 0;
+    setExistence(ObjectType::TransformFeedback, true, 1, &defaultId);
+    setExistence(ObjectType::Sampler, true, 1, &defaultId);
+
+    mBoundTransformFeedbackValidity.id = 0;
+    mBoundTransformFeedbackValidity.valid = true;
+
+    // query must take id that was created via glGenQueries
+    mBoundQueryValidity_AnySamplesPassed.valid = false;
+    mBoundQueryValidity_AnySamplesPassedConservative.valid = false;
+#endif
 }
 
 GLClientState::GLClientState()
@@ -446,6 +463,124 @@ bool GLClientState::isBufferHostMapDirty(GLuint id) const {
     return mHostMappedBufferDirty.get(id);
 }
 
+void GLClientState::setExistence(ObjectType type, bool exists, GLsizei count, const GLuint* ids) {
+    ExistenceMap* existenceMap = &mBufferIds;
+
+    switch (type) {
+        case ObjectType::Buffer:
+            existenceMap = &mBufferIds;
+            break;
+        case ObjectType::TransformFeedback:
+            existenceMap = &mTransformFeedbackIds;
+            break;
+        case ObjectType::Sampler:
+            existenceMap = &mSamplerIds;
+            break;
+        case ObjectType::Query:
+            existenceMap = &mQueryIds;
+            break;
+    }
+
+    if (exists) {
+        for (GLsizei i = 0; i < count; ++i) {
+            existenceMap->add(ids[i]);
+            existenceMap->set(ids[i], true);
+        }
+    } else {
+        for (GLsizei i = 0; i < count; ++i) {
+            existenceMap->remove(ids[i]);
+        }
+    }
+}
+
+bool GLClientState::queryExistence(ObjectType type, GLuint id) const {
+    switch (type) {
+        case ObjectType::Buffer:
+            return mBufferIds.get(id);
+        case ObjectType::TransformFeedback:
+            return mTransformFeedbackIds.get(id);
+        case ObjectType::Sampler:
+            return mSamplerIds.get(id);
+        case ObjectType::Query:
+            return mQueryIds.get(id);
+        default:
+            ALOGD("%s: unknown object type: 0x%x\n", __func__, type);
+            abort();
+    }
+}
+
+bool GLClientState::tryBind(GLenum target, GLuint id) {
+    if (0 == id) { // unbind operation
+        switch (target) {
+            case GL_TRANSFORM_FEEDBACK:
+                mBoundTransformFeedbackValidity.id = 0;
+                mBoundTransformFeedbackValidity.valid = true;
+                break;
+            case GL_ANY_SAMPLES_PASSED:
+                mBoundQueryValidity_AnySamplesPassed.id = 0;
+                mBoundQueryValidity_AnySamplesPassed.valid = false;
+                break;
+            case GL_ANY_SAMPLES_PASSED_CONSERVATIVE:
+                mBoundQueryValidity_AnySamplesPassedConservative.id = 0;
+                mBoundQueryValidity_AnySamplesPassedConservative.valid = false;
+                break;
+            default:
+                ALOGE("%s: target 0x%x not yet supported in new state tracking model\n", __func__, target);
+                abort();
+        }
+        return true;
+    }
+
+    switch (target) {
+        case GL_TRANSFORM_FEEDBACK:
+            if (!queryExistence(ObjectType::TransformFeedback, id)) return false;
+            break;
+        case GL_ANY_SAMPLES_PASSED:
+        case GL_ANY_SAMPLES_PASSED_CONSERVATIVE:
+            if (!queryExistence(ObjectType::Query, id)) {
+                return false;
+            }
+            break;
+        default:
+            ALOGE("%s: target 0x%x not yet supported in new state tracking model\n", __func__, target);
+            abort();
+    }
+
+    // valid bind
+    switch (target) {
+    case GL_TRANSFORM_FEEDBACK:
+        mBoundTransformFeedbackValidity.id = id;
+        mBoundTransformFeedbackValidity.valid = true;
+        break;
+    case GL_ANY_SAMPLES_PASSED:
+        mBoundQueryValidity_AnySamplesPassed.id = id;
+        mBoundQueryValidity_AnySamplesPassed.valid = true;
+        break;
+    case GL_ANY_SAMPLES_PASSED_CONSERVATIVE:
+        mBoundQueryValidity_AnySamplesPassedConservative.id = id;
+        mBoundQueryValidity_AnySamplesPassedConservative.valid = true;
+        break;
+    default:
+        ALOGE("%s: target 0x%x not yet supported in new state tracking model\n", __func__, target);
+        abort();
+    }
+    return true;
+}
+
+bool GLClientState::isBoundTargetValid(GLenum target) {
+    switch (target) {
+    case GL_TRANSFORM_FEEDBACK:
+        return mBoundTransformFeedbackValidity.valid;
+    case GL_ANY_SAMPLES_PASSED:
+        return mBoundQueryValidity_AnySamplesPassed.valid;
+    case GL_ANY_SAMPLES_PASSED_CONSERVATIVE:
+        return mBoundQueryValidity_AnySamplesPassedConservative.valid;
+    default:
+        ALOGE("%s: target 0x%x not yet supported in new state tracking model\n", __func__, target);
+        abort();
+    }
+}
+
 #else // GFXSTREAM
 
 void GLClientState::addBuffer(GLuint id) {
@@ -460,14 +595,18 @@ bool GLClientState::bufferIdExists(GLuint id) const {
     return mBufferIds.find(id) != mBufferIds.end();
 }
 
-void setBufferHostMapDirty(GLuint id, bool dirty) {
+void GLClientState::setBufferHostMapDirty(GLuint id, bool dirty) {
     (void)id;
     (void)dirty;
 }
 
-bool isBufferHostMapDirty(GLuint id) const {
+bool GLClientState::isBufferHostMapDirty(GLuint id) const {
     (void)id;
     return true;
+}
+
+void GLClientState::setExistence(ObjectType, bool, GLsizei, const GLuint*) {
+    // no-op in non-gfxstream
 }
 
 #endif // !GFXSTREAM
@@ -811,6 +950,51 @@ void GLClientState::setLastEncodedBufferBind(GLenum target, GLuint id)
     }
 }
 
+bool GLClientState::isTexture(GLuint tex_name) const {
+    return getTextureRec(tex_name);
+}
+
+bool GLClientState::isTextureWithStorage(GLuint tex_name) const {
+    TextureRec* rec = getTextureRec(tex_name);
+    if (!rec) return false;
+    return rec->hasStorage;
+}
+
+bool GLClientState::isTextureCubeMap(GLuint tex_name) const {
+    TextureRec* texrec = getTextureRec(tex_name);
+    if (!texrec) return false;
+    switch (texrec->target) {
+        case GL_TEXTURE_CUBE_MAP:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_X:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_X:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_Y:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_Y:
+        case GL_TEXTURE_CUBE_MAP_NEGATIVE_Z:
+        case GL_TEXTURE_CUBE_MAP_POSITIVE_Z:
+            return true;
+        default:
+            return false;
+    }
+}
+
+bool GLClientState::isRenderbuffer(GLuint name) const {
+    for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+        if (mRboState.rboData[i].name == name) {
+            return !mRboState.rboData[i].deleted;
+        }
+    }
+    return false;
+}
+
+bool GLClientState::isRenderbufferThatWasBound(GLuint name) const {
+    for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+        if (mRboState.rboData[i].name == name) {
+            return !mRboState.rboData[i].deleted && mRboState.rboData[i].previouslyBound;
+        }
+    }
+    return false;
+}
+
 void GLClientState::getClientStatePointer(GLenum pname, GLvoid** params)
 {
     GLenum which_state = -1;
@@ -1113,8 +1297,12 @@ void GLClientState::disableTextureTarget(GLenum target)
     }
 }
 
-void GLClientState::bindSampler(GLuint unit, GLuint sampler) {
+bool GLClientState::bindSampler(GLuint unit, GLuint sampler) {
+    if (!mSamplerIds.get(sampler)) {
+        return false;
+    }
     m_tex.unit[unit].boundSampler = sampler;
+    return true;
 }
 
 bool GLClientState::isSamplerBindNoOp(GLuint unit, GLuint sampler) {
@@ -1213,6 +1401,7 @@ TextureRec* GLClientState::addTextureRec(GLuint id, GLenum target)
     tex->multisamples = 0;
     tex->immutable = false;
     tex->boundEGLImage = false;
+    tex->hasStorage = false;
     tex->dims = new TextureDims;
 
     (*(m_tex.textureRecs))[id] = tex;
@@ -1255,6 +1444,8 @@ void GLClientState::setBoundTextureDims(GLenum target, GLsizei level, GLsizei wi
     if (!texrec) {
         return;
     }
+
+    texrec->hasStorage = true;
 
     if (level == -1) {
         GLsizei curr_width = width;
@@ -1323,6 +1514,19 @@ GLuint GLClientState::getBoundTexture(GLenum target) const
         return m_tex.activeUnit->texture[TEXTURE_3D];
     case GL_TEXTURE_2D_MULTISAMPLE:
         return m_tex.activeUnit->texture[TEXTURE_2D_MULTISAMPLE];
+    default:
+        return 0;
+    }
+}
+
+GLuint GLClientState::getBoundFramebuffer(GLenum target) const
+{
+    switch (target) {
+    case GL_FRAMEBUFFER:
+    case GL_DRAW_FRAMEBUFFER:
+        return mFboState.boundDrawFramebuffer;
+    case GL_READ_FRAMEBUFFER:
+        return mFboState.boundReadFramebuffer;
     default:
         return 0;
     }
@@ -1435,6 +1639,7 @@ void GLClientState::addFreshRenderbuffer(GLuint name) {
     props.format = GL_NONE;
     props.multisamples = 0;
     props.previouslyBound = false;
+    props.deleted = false;
 
     if (usedRenderbufferName(name)) {
         mRboState.rboData[getRboIndex(name)] = props;
@@ -1469,8 +1674,8 @@ void GLClientState::removeRenderbuffers(GLsizei n, const GLuint* renderbuffers) 
     }
 
     for (size_t i = 0; i < to_remove.size(); i++) {
-        mRboState.rboData[to_remove[i]] = mRboState.rboData.back();
-        mRboState.rboData.pop_back();
+        mRboState.rboData[to_remove[i]].deleted = true;
+        mRboState.rboData[to_remove[i]].previouslyBound = false;
     }
 
     // If we just deleted the currently bound rb,
@@ -1510,7 +1715,21 @@ void GLClientState::bindRenderbuffer(GLenum target, GLuint name) {
     // If unused, add it.
     if (!usedRenderbufferName(name)) {
         addFreshRenderbuffer(name);
+    } else {
+        for (size_t i = 0; i < mRboState.rboData.size(); i++) {
+            if (mRboState.rboData[i].name == name &&
+                mRboState.rboData[i].deleted) {
+                mRboState.rboData[i].target = GL_RENDERBUFFER;
+                mRboState.rboData[i].name = name;
+                mRboState.rboData[i].format = GL_NONE;
+                mRboState.rboData[i].multisamples = 0;
+                mRboState.rboData[i].previouslyBound = false;
+                mRboState.rboData[i].deleted = false;
+                break;
+            }
+        }
     }
+
     mRboState.boundRenderbuffer = name;
     setBoundRenderbufferIndex();
     boundRboProps().target = target;
@@ -2089,12 +2308,24 @@ GLuint GLClientState::objectOfAttachment(GLenum target, GLenum attachment) const
     return 0;
 }
 
-void GLClientState::setTransformFeedbackActiveUnpaused(bool activeUnpaused) {
-    m_transformFeedbackActiveUnpaused = activeUnpaused;
+void GLClientState::setTransformFeedbackActive(bool active) {
+    m_transformFeedbackActive = active;
+}
+
+void GLClientState::setTransformFeedbackUnpaused(bool unpaused) {
+    m_transformFeedbackUnpaused = unpaused;
+}
+
+bool GLClientState::getTransformFeedbackActive() const {
+    return m_transformFeedbackActive;
+}
+
+bool GLClientState::getTransformFeedbackUnpaused() const {
+    return m_transformFeedbackUnpaused;
 }
 
 bool GLClientState::getTransformFeedbackActiveUnpaused() const {
-    return m_transformFeedbackActiveUnpaused;
+    return m_transformFeedbackActive && m_transformFeedbackUnpaused;
 }
 
 void GLClientState::setTextureData(SharedTextureDataMap* sharedTexData) {
