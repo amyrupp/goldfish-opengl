@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b12b92_d57e03e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-07T09:45:40Z",
+      "side": 1,
+      "message": "give this a try with IgnoreHostOpenGLErrors flag, it is just about all the way there (just need to move a few more api validation over to the guest)",
+      "revId": "001b4304da09cfcf5c003c2565416c2090ad2efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
