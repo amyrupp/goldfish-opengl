@@ -305,6 +305,7 @@ public:
     bool tryBind(GLenum target, GLuint id);
     bool isBoundTargetValid(GLenum target);
     bool isQueryBound(GLenum target);
+    bool isQueryObjectActive(GLuint id);
     void setLastQueryTarget(GLenum target, GLuint id);
     GLenum getLastQueryTarget(GLuint id);
 

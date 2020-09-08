@@ -882,6 +882,7 @@ private:
     static void s_glGetQueryObjectuiv(void *self , GLuint query, GLenum pname, GLuint* params);
     static GLboolean s_glIsEnabled(void *self , GLenum cap);
     static void s_glHint(void *self , GLenum target, GLenum mode);
+    static GLint s_glGetFragDataLocation (void *self , GLuint program, const char* name);
 
 #define LIST_REMAINING_FUNCTIONS_FOR_VALIDATION(f) \
     f(glBindAttribLocation) \
@@ -925,6 +926,7 @@ private:
     f(glGetQueryObjectuiv) \
     f(glIsEnabled) \
     f(glHint) \
+    f(glGetFragDataLocation) \
 
 #define DECLARE_CLIENT_ENCODER_PROC(n) \
     n##_client_proc_t m_##n##_enc;
