@@ -106,6 +106,12 @@ bool allowedGetActiveUniformBlock(GLenum pname) ;
 
 bool allowedGetVertexAttrib(GLenum pname) ;
 
+bool allowedGetRenderbufferParameter(GLenum pname);
+
+bool allowedQueryTarget(GLenum target);
+bool allowedQueryParam(GLenum pname);
+bool allowedQueryObjectParam(GLenum pname);
+
 } // namespace GLESv2Validation
 
 #endif

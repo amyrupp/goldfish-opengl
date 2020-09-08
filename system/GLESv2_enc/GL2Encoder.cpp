@@ -454,6 +454,8 @@ GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
     OVERRIDE(glGetQueryObjectuiv);
     OVERRIDE(glIsEnabled);
     OVERRIDE(glHint);
+
+    OVERRIDE(glGetFragDataLocation);
 }
 
 GL2Encoder::~GL2Encoder()
@@ -3044,6 +3046,11 @@ void GL2Encoder::s_glGetFramebufferAttachmentParameteriv(void* self,
                   FBO_ATTACHMENT_TEXTURE),
                  !state->attachmentHasObject(target, attachment) ?
                  GL_INVALID_OPERATION : GL_INVALID_ENUM);
+    SET_ERROR_IF(
+        (attachment == GL_FRONT ||
+         attachment == GL_BACK) &&
+        (pname == GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME),
+        GL_INVALID_ENUM);
     SET_ERROR_IF(attachment == GL_DEPTH_STENCIL_ATTACHMENT &&
                  pname == GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME &&
                  (state->objectOfAttachment(target, GL_DEPTH_ATTACHMENT) !=
@@ -5448,6 +5455,7 @@ void GL2Encoder::s_glGetSynciv(void* self, GLsync sync, GLenum pname, GLsizei bu
     GL2Encoder *ctx = (GL2Encoder *)self;
 
     SET_ERROR_IF(bufSize < 0, GL_INVALID_VALUE);
+    SET_ERROR_IF(!GLClientState::fenceExists(sync), GL_INVALID_VALUE);
 
     return ctx->glGetSyncivAEMU(ctx, (uint64_t)(uintptr_t)sync, pname, bufSize, length, values);
 }
@@ -6272,11 +6280,7 @@ void GL2Encoder::s_glBindTransformFeedback(void* self, GLenum target, GLuint id)
 
 void GL2Encoder::s_glBeginQuery(void* self, GLenum target, GLuint query) {
     GL2Encoder *ctx = (GL2Encoder*)self;
-    SET_ERROR_IF(
-        (GL_ANY_SAMPLES_PASSED != target) &&
-        (GL_ANY_SAMPLES_PASSED_CONSERVATIVE != target) &&
-        (GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN != target),
-        GL_INVALID_ENUM);
+    SET_ERROR_IF(!GLESv2Validation::allowedQueryTarget(target), GL_INVALID_ENUM);
 
     if (target != GL_ANY_SAMPLES_PASSED_CONSERVATIVE &&
         target != GL_ANY_SAMPLES_PASSED) {
@@ -6300,11 +6304,7 @@ void GL2Encoder::s_glBeginQuery(void* self, GLenum target, GLuint query) {
 
 void GL2Encoder::s_glEndQuery(void* self, GLenum target) {
     GL2Encoder *ctx = (GL2Encoder*)self;
-    SET_ERROR_IF(
-        (GL_ANY_SAMPLES_PASSED != target) &&
-        (GL_ANY_SAMPLES_PASSED_CONSERVATIVE != target) &&
-        (GL_TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN != target),
-        GL_INVALID_ENUM);
+    SET_ERROR_IF(!GLESv2Validation::allowedQueryTarget(target), GL_INVALID_ENUM);
     SET_ERROR_IF(!ctx->m_state->isBoundTargetValid(target), GL_INVALID_OPERATION);
     SET_ERROR_IF(!ctx->m_state->tryBind(target, 0), GL_INVALID_OPERATION);
     ctx->m_glEndQuery_enc(ctx, target);
@@ -6780,18 +6780,23 @@ void GL2Encoder::s_glGetActiveAttrib(void *self , GLuint program, GLuint index, 
 void GL2Encoder::s_glGetRenderbufferParameteriv(void *self , GLenum target, GLenum pname, GLint* params) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
+    SET_ERROR_IF(target != GL_RENDERBUFFER);
+    SET_ERROR_IF(!GLESv2Validation::allowedGetRenderbufferParameter(pname), GL_INVALID_ENUM);
     ctx->m_glGetRenderbufferParameteriv_enc(ctx, target, pname, params);
 }
 
 void GL2Encoder::s_glGetQueryiv(void *self , GLenum target, GLenum pname, GLint* params) {
     GL2Encoder* ctx = (GL2Encoder*)self;
-    GLClientState* state = ctx->m_state;
+    SET_ERROR_IF(!GLESv2Validation::allowedQueryTarget(target), GL_INVALID_ENUM);
+    SET_ERROR_IF(!GLESv2Validation::allowedQueryParam(pname), GL_INVALID_ENUM);
     ctx->m_glGetQueryiv_enc(ctx, target, pname, params);
 }
 
 void GL2Encoder::s_glGetQueryObjectuiv(void *self , GLuint query, GLenum pname, GLuint* params) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
+    SET_ERROR_IF(!GLESv2Validation::allowedQueryObjectParam(pname), GL_INVALID_ENUM);
+    SET_ERROR_IF(!state->queryExistence(GLClientState::ObjectType::Query, query), GL_INVALID_OPERATION);
     ctx->m_glGetQueryObjectuiv_enc(ctx, query, pname, params);
 }
 
@@ -6803,6 +6808,12 @@ GLboolean GL2Encoder::s_glIsEnabled(void *self , GLenum cap) {
 
 void GL2Encoder::s_glHint(void *self , GLenum target, GLenum mode) {
     GL2Encoder* ctx = (GL2Encoder*)self;
-    GLClientState* state = ctx->m_state;
     ctx->m_glHint_enc(ctx, target, mode);
 }
+
+static GLint s_glGetFragDataLocation (void *self , GLuint program, const char* name) {
+    GL2Encoder* ctx = (GL2Encoder*)self;
+    VALIDATE_PROGRAM_NAME_RET(program, -1);
+    return ctx->m_glGetFragDataLocation_enc(ctx, program, name);
+}
+
