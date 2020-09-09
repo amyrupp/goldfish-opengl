@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e2d71a1_1bff97b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-09-09T04:53:07Z",
+      "side": 1,
+      "message": "Tested the patch 59 over chrome remote desktop. Asphalt 9 doesn\u0027t have OpenGL errors in the logcat.",
+      "revId": "b91dd970cb8f3c797194274b418ccd4fe398835d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
