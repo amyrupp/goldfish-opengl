@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "977cbb00_fe4bba6f",
+        "filename": "shared/OpenglCodecCommon/Android.mk",
+        "patchSetId": 54
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795c062b_4073e56e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abe84c1f_68be1fea",
         "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
         "patchSetId": 54
@@ -45,6 +69,30 @@
       "revId": "b604adb099878516b99073d6364b097bc738ff76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88fff3bf_a1a72e42",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abe84c1f_68be1fea",
+      "range": {
+        "startLine": 1420,
+        "startChar": 8,
+        "endLine": 1420,
+        "endChar": 140
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bd1cfd1_052246c6",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946723a0_8129263a",
+      "range": {
+        "startLine": 1509,
+        "startChar": 4,
+        "endLine": 1509,
+        "endChar": 116
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "048de087_ea7f0b80",
         "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
         "patchSetId": 54
@@ -91,6 +163,30 @@
       "revId": "b604adb099878516b99073d6364b097bc738ff76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a92afbd_49e10249",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048de087_ea7f0b80",
+      "range": {
+        "startLine": 1827,
+        "startChar": 67,
+        "endLine": 1827,
+        "endChar": 68
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9612148d_4978a8ac",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e28f364_8b48662b",
+      "range": {
+        "startLine": 1830,
+        "startChar": 20,
+        "endLine": 1830,
+        "endChar": 135
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930a5315_c6e1d677",
         "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
         "patchSetId": 54
@@ -137,6 +257,30 @@
       "revId": "b604adb099878516b99073d6364b097bc738ff76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf17ee2_681184c7",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930a5315_c6e1d677",
+      "range": {
+        "startLine": 1849,
+        "startChar": 20,
+        "endLine": 1849,
+        "endChar": 336
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "9e9f7bf0_cf49df42",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d00569_203f31bd",
+      "range": {
+        "startLine": 1867,
+        "startChar": 26,
+        "endLine": 1867,
+        "endChar": 65
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d56986f4_5f092aee",
         "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
         "patchSetId": 54
@@ -183,6 +351,30 @@
       "revId": "b604adb099878516b99073d6364b097bc738ff76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9371f1e4_4b3870c6",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56986f4_5f092aee",
+      "range": {
+        "startLine": 1876,
+        "startChar": 25,
+        "endLine": 1876,
+        "endChar": 66
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "c6a2f60a_316d871f",
+        "filename": "shared/OpenglCodecCommon/GLClientState.cpp",
+        "patchSetId": 54
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065f0973_d4c8d7b9",
+      "range": {
+        "startLine": 1880,
+        "startChar": 25,
+        "endLine": 1880,
+        "endChar": 71
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86bb71be_c1bfb719",
         "filename": "shared/OpenglCodecCommon/etc.h",
         "patchSetId": 54
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "944437de_dbd2dc7b",
+        "filename": "shared/OpenglCodecCommon/etc.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bb71be_c1bfb719",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ced9614c_07f04ec1",
         "filename": "shared/OpenglCodecCommon/etc.h",
         "patchSetId": 54
@@ -252,6 +492,30 @@
       "revId": "b604adb099878516b99073d6364b097bc738ff76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b90306_88281b05",
+        "filename": "shared/OpenglCodecCommon/etc.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-09-10T14:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced9614c_07f04ec1",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "b604adb099878516b99073d6364b097bc738ff76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
