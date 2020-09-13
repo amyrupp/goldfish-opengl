@@ -51,6 +51,7 @@ void zx_event_create(int, zx_handle_t*) { }
 #include <lib/zx/channel.h>
 #include <lib/zx/vmo.h>
 #include <zircon/process.h>
+#include <zircon/rights.h>
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/object.h>
 
@@ -1739,9 +1740,18 @@ public:
         delete sysmem_collection;
     }
 
-    inline llcpp::fuchsia::sysmem::BufferCollectionConstraints
-    defaultBufferCollectionConstraints(size_t min_size_bytes,
-                                       size_t buffer_count) {
+    inline llcpp::fuchsia::sysmem::BufferCollectionConstraints defaultBufferCollectionConstraints(
+        size_t min_size_bytes,
+        size_t buffer_count,
+        bool force_device_local = false,
+        bool force_host_visible = false) {
+        if (force_device_local && force_host_visible) {
+            ALOGE(
+                "%s: Cannot set both force_device_local and "
+                "force_host_visible to true at the same time!");
+            abort();
+        }
+
         llcpp::fuchsia::sysmem::BufferCollectionConstraints constraints = {};
         constraints.min_buffer_count = buffer_count;
         constraints.has_buffer_memory_constraints = true;
@@ -1752,12 +1762,37 @@ public:
         buffer_constraints.max_size_bytes = 0xffffffff;
         buffer_constraints.physically_contiguous_required = false;
         buffer_constraints.secure_required = false;
-        buffer_constraints.ram_domain_supported = false;
-        buffer_constraints.cpu_domain_supported = false;
-        buffer_constraints.inaccessible_domain_supported = true;
-        buffer_constraints.heap_permitted_count = 1;
-        buffer_constraints.heap_permitted[0] =
-            llcpp::fuchsia::sysmem::HeapType::GOLDFISH_DEVICE_LOCAL;
+
+        // Coherency domains supported for the buffer collection.
+        if (force_device_local) {
+            // If we force the buffer to use device local heap, only
+            // INACCESSIBLE domain and GOLDFISH_DEVICE_LOCAL Heap is supported.
+            buffer_constraints.ram_domain_supported = false;
+            buffer_constraints.cpu_domain_supported = false;
+            buffer_constraints.inaccessible_domain_supported = true;
+            buffer_constraints.heap_permitted_count = 1;
+            buffer_constraints.heap_permitted[0] =
+                llcpp::fuchsia::sysmem::HeapType::GOLDFISH_DEVICE_LOCAL;
+        } else if (force_host_visible) {
+            // If we force the buffer to use device local heap, only
+            // CPU/RAM domain and GOLDFISH_HOST_VISIBLE Heap is supported.
+            buffer_constraints.ram_domain_supported = true;
+            buffer_constraints.cpu_domain_supported = true;
+            buffer_constraints.inaccessible_domain_supported = false;
+            buffer_constraints.heap_permitted_count = 1;
+            buffer_constraints.heap_permitted[0] =
+                llcpp::fuchsia::sysmem::HeapType::GOLDFISH_HOST_VISIBLE;
+        } else {
+            // No restrictions on coherency domain or Heaps.
+            buffer_constraints.ram_domain_supported = true;
+            buffer_constraints.cpu_domain_supported = true;
+            buffer_constraints.inaccessible_domain_supported = true;
+            buffer_constraints.heap_permitted_count = 2;
+            buffer_constraints.heap_permitted[0] =
+                llcpp::fuchsia::sysmem::HeapType::GOLDFISH_DEVICE_LOCAL;
+            buffer_constraints.heap_permitted[1] =
+                llcpp::fuchsia::sysmem::HeapType::GOLDFISH_HOST_VISIBLE;
+        }
 
         return constraints;
     }
@@ -1814,13 +1849,19 @@ public:
             return VK_ERROR_OUT_OF_DEVICE_MEMORY;
         }
 
+        // We use the following method to determine the buffer memory type:
+        // If the tiling is optimal then we force it to be device local;
+        // Otherwise using device-local or host-visible is determined by other
+        // sysmem clients.
+        //
         // TODO(liyl): Currently the size only works for RGBA8 and BGRA8 images.
         // We should set the size based on its actual format.
         llcpp::fuchsia::sysmem::BufferCollectionConstraints constraints =
             defaultBufferCollectionConstraints(
-                /* min_size_bytes */ pImageInfo->extent.width *
-                    pImageInfo->extent.height * 4,
-                /* buffer_count */ 1u);
+                /* min_size_bytes */ pImageInfo->extent.width * pImageInfo->extent.height * 4,
+                /* buffer_count */ 1u,
+                /* force_device_local*/ pImageInfo->tiling == VK_IMAGE_TILING_OPTIMAL,
+                /* force_host_visible*/ false);
 
         constraints.usage.vulkan =
             getBufferCollectionConstraintsVulkanImageUsage(pImageInfo);
@@ -1908,9 +1949,10 @@ public:
 
         llcpp::fuchsia::sysmem::BufferCollectionConstraints constraints =
             defaultBufferCollectionConstraints(
-                /* min_size_bytes */ pBufferConstraintsInfo->pBufferCreateInfo
-                    ->size,
-                /* buffer_count */ pBufferConstraintsInfo->minCount);
+                /* min_size_bytes */ pBufferConstraintsInfo->pBufferCreateInfo->size,
+                /* buffer_count */ pBufferConstraintsInfo->minCount,
+                /* force_device_local */ false,
+                /* force_host_visible */ false);
         constraints.usage.vulkan =
             getBufferCollectionConstraintsVulkanBufferUsage(
                 pBufferConstraintsInfo);
@@ -1962,9 +2004,11 @@ public:
         llcpp::fuchsia::sysmem::BufferCollectionInfo_2 info =
             std::move(result.Unwrap()->buffer_collection_info);
 
-        if (!info.settings.has_image_format_constraints) {
-            return VK_ERROR_INITIALIZATION_FAILED;
-        }
+        bool is_host_visible = info.settings.buffer_settings.coherency_domain ==
+                               llcpp::fuchsia::sysmem::CoherencyDomain::CPU;
+        bool is_device_local = info.settings.buffer_settings.coherency_domain ==
+                               llcpp::fuchsia::sysmem::CoherencyDomain::INACCESSIBLE;
+
         pProperties->count = info.buffer_count;
 
         AutoLock lock(mLock);
@@ -1980,8 +2024,10 @@ public:
         // Device local memory type supported.
         pProperties->memoryTypeBits = 0;
         for (uint32_t i = 0; i < deviceInfo.memProps.memoryTypeCount; ++i) {
-            if (deviceInfo.memProps.memoryTypes[i].propertyFlags &
-                VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) {
+            if ((is_device_local && (deviceInfo.memProps.memoryTypes[i].propertyFlags &
+                                     VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)) ||
+                (is_host_visible && (deviceInfo.memProps.memoryTypes[i].propertyFlags &
+                                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT))) {
                 pProperties->memoryTypeBits |= 1ull << i;
             }
         }
@@ -2641,12 +2687,52 @@ public:
             abort();
         }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
         if (vmo_handle != ZX_HANDLE_INVALID) {
-            ALOGE("%s: Host visible export/import allocation "
-                  "of VMO is not supported yet.",
-                  __func__);
-            abort();
+            input_result = enc->vkAllocateMemory(device, &finalAllocInfo, pAllocator, pMemory);
+
+            uint64_t vmo_size;
+            zx_status_t status = zx_vmo_get_size(vmo_handle, &vmo_size);
+            if (status != ZX_OK) {
+                ALOGE("%s: cannot get vmo size: vmo = %u status: %d.", __func__, vmo_handle,
+                      status);
+                return VK_ERROR_OUT_OF_HOST_MEMORY;
+            }
+
+            // Get VMO handle rights, and only use allowed rights to map the
+            // host memory.
+            zx_info_handle_basic handle_info;
+            status = zx_object_get_info(vmo_handle, ZX_INFO_HANDLE_BASIC, &handle_info,
+                                        sizeof(handle_info), nullptr, nullptr);
+            if (status != ZX_OK) {
+                ALOGE("%s: cannot get vmo object info: vmo = %u status: %d.", __func__, vmo_handle,
+                      status);
+                return VK_ERROR_OUT_OF_HOST_MEMORY;
+            }
+
+            bool can_write = handle_info.rights & ZX_RIGHT_WRITE;
+            zx_vm_option_t vm_permission = 0u;
+            vm_permission |= (handle_info.rights & ZX_RIGHT_READ) ? ZX_VM_PERM_READ : 0;
+            vm_permission |= (handle_info.rights & ZX_RIGHT_WRITE) ? ZX_VM_PERM_WRITE : 0;
+
+            zx_paddr_t addr;
+            status =
+                zx_vmar_map(zx_vmar_root_self(), vm_permission, 0, vmo_handle, 0, vmo_size, &addr);
+            if (status != ZX_OK) {
+                ALOGE("%s: cannot map vmar: status %d.", __func__, status);
+                return VK_ERROR_OUT_OF_HOST_MEMORY;
+            }
+
+            D("host visible alloc (external): "
+              "size 0x%llx host ptr %p mapped size 0x%llx",
+              (unsigned long long)finalAllocInfo.allocationSize, mappedPtr,
+              (unsigned long long)mappedSize);
+            setDeviceMemoryInfo(device, *pMemory, finalAllocInfo.allocationSize, vmo_size,
+                                reinterpret_cast<uint8_t*>(addr), finalAllocInfo.memoryTypeIndex,
+                                /*ahw=*/nullptr, vmo_handle);
+            return VK_SUCCESS;
         }
+#endif
 
         // Host visible memory, non external
         bool directMappingSupported = usingDirectMapping();
@@ -2741,6 +2827,17 @@ public:
         auto it = info_VkDeviceMemory.find(memory);
         if (it == info_VkDeviceMemory.end()) return;
         auto& info = it->second;
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        if (info.vmoHandle && info.mappedPtr) {
+            zx_status_t status = zx_vmar_unmap(
+                zx_vmar_root_self(), reinterpret_cast<zx_paddr_t>(info.mappedPtr), info.mappedSize);
+            if (status != ZX_OK) {
+                ALOGE("%s: Cannot unmap mappedPtr: status %d", status);
+            }
+            info.mappedPtr = nullptr;
+        }
+#endif
 
         if (!info.directMapped) {
             lock.unlock();
@@ -3008,31 +3105,62 @@ public:
             }
 
             if (vmo.is_valid()) {
-              auto format = info.settings.image_format_constraints.pixel_format.type ==
-                                    llcpp::fuchsia::sysmem::PixelFormatType::R8G8B8A8
-                                ? llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::RGBA
-                                : llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::BGRA;
+                zx::vmo vmo_dup;
+                if (zx_status_t status = vmo.duplicate(ZX_RIGHT_SAME_RIGHTS, &vmo_dup);
+                    status != ZX_OK) {
+                    ALOGE("%s: zx_vmo_duplicate failed: %d", __func__, status);
+                    abort();
+                }
 
-              auto createParams =
-                  llcpp::fuchsia::hardware::goldfish::CreateColorBuffer2Params::Builder(
-                      std::make_unique<
-                          llcpp::fuchsia::hardware::goldfish::CreateColorBuffer2Params::Frame>())
-                      .set_width(std::make_unique<uint32_t>(
-                          info.settings.image_format_constraints.min_coded_width))
-                      .set_height(std::make_unique<uint32_t>(
-                          info.settings.image_format_constraints.min_coded_height))
-                      .set_format(
-                          std::make_unique<
-                              llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType>(format))
-                      .set_memory_property(std::make_unique<uint32_t>(
-                          llcpp::fuchsia::hardware::goldfish::MEMORY_PROPERTY_DEVICE_LOCAL))
-                      .build();
+                auto buffer_handle_result = mControlDevice->GetBufferHandle(std::move(vmo_dup));
+                if (!buffer_handle_result.ok()) {
+                    ALOGE("%s: GetBufferHandle FIDL error: %d", __func__,
+                          buffer_handle_result.status());
+                    abort();
+                }
+                if (buffer_handle_result.value().res == ZX_OK) {
+                    // Buffer handle already exists.
+                    // If it is a ColorBuffer, no-op; Otherwise return error.
+                    if (buffer_handle_result.value().type !=
+                        llcpp::fuchsia::hardware::goldfish::BufferHandleType::COLOR_BUFFER) {
+                        ALOGE("%s: BufferHandle %u is not a ColorBuffer", __func__,
+                              buffer_handle_result.value().id);
+                        return VK_ERROR_OUT_OF_HOST_MEMORY;
+                    }
+                } else if (buffer_handle_result.value().res == ZX_ERR_NOT_FOUND) {
+                    // Buffer handle not found. Create ColorBuffer based on buffer settings.
+                    auto format =
+                        info.settings.image_format_constraints.pixel_format.type ==
+                                llcpp::fuchsia::sysmem::PixelFormatType::R8G8B8A8
+                            ? llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::RGBA
+                            : llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::BGRA;
 
-              auto result =
-                  mControlDevice->CreateColorBuffer2(std::move(vmo), std::move(createParams));
-              if (!result.ok() || result.Unwrap()->res != ZX_OK) {
-                ALOGE("CreateColorBuffer failed: %d:%d", result.status(),
-                      GET_STATUS_SAFE(result, res));
+                    uint32_t memory_property =
+                        info.settings.buffer_settings.coherency_domain ==
+                                llcpp::fuchsia::sysmem::CoherencyDomain::INACCESSIBLE
+                            ? llcpp::fuchsia::hardware::goldfish::MEMORY_PROPERTY_DEVICE_LOCAL
+                            : llcpp::fuchsia::hardware::goldfish::MEMORY_PROPERTY_HOST_VISIBLE;
+
+                    auto createParams =
+                        llcpp::fuchsia::hardware::goldfish::CreateColorBuffer2Params::Builder(
+                            std::make_unique<llcpp::fuchsia::hardware::goldfish::
+                                                 CreateColorBuffer2Params::Frame>())
+                            .set_width(std::make_unique<uint32_t>(
+                                info.settings.image_format_constraints.min_coded_width))
+                            .set_height(std::make_unique<uint32_t>(
+                                info.settings.image_format_constraints.min_coded_height))
+                            .set_format(std::make_unique<
+                                        llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType>(
+                                format))
+                            .set_memory_property(std::make_unique<uint32_t>(memory_property))
+                            .build();
+
+                    auto result =
+                        mControlDevice->CreateColorBuffer2(std::move(vmo), std::move(createParams));
+                    if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+                        ALOGE("CreateColorBuffer failed: %d:%d", result.status(),
+                              GET_STATUS_SAFE(result, res));
+                    }
                 }
             }
             isSysmemBackedMemory = true;
