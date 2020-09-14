@@ -1,0 +1,8 @@
+Code-Review+2: Yahan Zhou <yahan@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Yilong Li <liyl@google.com>
+Submitted-at: Mon, 14 Sep 2020 20:27:13 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1425159
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
