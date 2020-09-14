@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9aa19a51_d77b069f",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2020-09-14T16:17:21Z",
+      "side": 1,
+      "message": "I\u0027m working on https://docs.google.com/document/d/1SeHcUDCRiNMYdFUbVetozwq7fbCElB_OTGWE5S2y8Fw/edit, which will allow applications to specify whether they need host-visible memory or not.",
+      "parentUuid": "ab69c296_4c98087f",
+      "range": {
+        "startLine": 1853,
+        "startChar": 8,
+        "endLine": 1856,
+        "endChar": 26
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2ec87c0_5c34bc41",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
