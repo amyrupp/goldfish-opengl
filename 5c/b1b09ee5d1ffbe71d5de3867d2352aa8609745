@@ -1,0 +1,8 @@
+Autosubmit+1: Shai Barack <shayba@google.com>
+Code-Review+2: Yilong Li <liyl@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 14 Sep 2020 06:11:35 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1425163
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
