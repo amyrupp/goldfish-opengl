@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22712e19_830dba0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-14T20:32:50Z",
+      "side": 1,
+      "message": "-Autosubmit -- the Fuchsia side change hasn\u0027t landed yet...",
+      "revId": "135898957679c001a5b301d29e0aa71f46db516d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
