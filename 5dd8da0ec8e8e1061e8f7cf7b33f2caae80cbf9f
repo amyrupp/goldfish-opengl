@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d9d3540_73a0500a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-14T08:30:13Z",
+      "side": 1,
+      "message": "The constraints just means it \"doesn\u0027t care the domains, but sysmem can only use the two GOLDFISH heaps\". When sysmem chooses the heap to use (logical_buffer_collection.cc:1524, \"GetHeap()\"), it loops over each Heap and see if the Heap\u0027s supported domain are well supported by all the constraints.\n\nSo by setting all of the fields to \"true\" here it simply means \"the ICD can accept any Heap, and which Heap to choose is determined by other sysmem clients\".",
+      "parentUuid": "3749b697_e726818a",
+      "range": {
+        "startLine": 1786,
+        "startChar": 9,
+        "endLine": 1796,
+        "endChar": 9
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a0319cc_5d6b41b3",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-13T18:10:48Z",
       "side": 1,
       "message": "I think for now this needs to be:\n\ntiling-optimal: device local heap\nlinear-tiling: host visible heap\n\nas there\u0027s no way for other clients to be able to determine the heap.\n\nI think this is demonstrating a flaw in sysmem. Ideally we\u0027d be able to specify multiple constraints, some for device-local heap, some for host-visible heap. device local constraints would not provide any cpu usage but host-visible constraints would. Fixing this is a much larger task though and making some assumptions based on linear or optimal tiling is probably fine for now.",
+      "range": {
+        "startLine": 1853,
+        "startChar": 8,
+        "endLine": 1856,
+        "endChar": 26
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab69c296_4c98087f",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-14T08:30:13Z",
+      "side": 1,
+      "message": "Actually this logic is broken on ImagePipe2, because ImagePipe2 always calls vkSetBufferCollectionConstraints() using a VkImageCreateInfo with Optimal tiling (image_pipe2.cc:49). So we have to always allow both heaps here.\n\nI am putting up a doc (go/host-image-in-imagepipe2) about how we could solve this issue.",
+      "parentUuid": "1a0319cc_5d6b41b3",
       "range": {
         "startLine": 1853,
         "startChar": 8,
@@ -82,6 +130,30 @@
       "writtenOn": "2020-09-13T18:10:48Z",
       "side": 1,
       "message": "this needs to be improved for the host-visible case. we can\u0027t pretend that it\u0027s \"width * 4\" anymore. we need to determine what the actual stride will be for this image and I\u0027m afraid the only way to do that is creating a temporary image and using vkGetImageSubresourceLayout. we\u0027ll need that temporary image for min_size_bytes above anyhow.",
+      "range": {
+        "startLine": 1917,
+        "startChar": 16,
+        "endLine": 1918,
+        "endChar": 53
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7764bbe_2e8c5279",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-14T08:30:13Z",
+      "side": 1,
+      "message": "Sounds good. Will update this CL.",
+      "parentUuid": "fe4fec70_bd94362c",
       "range": {
         "startLine": 1917,
         "startChar": 16,
