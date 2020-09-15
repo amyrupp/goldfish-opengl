@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004958542",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/819855?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "290ea3a0_10579311",
+        "filename": "system/vulkan_enc/CContainer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-15T23:31:10Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "517ae05f081cb340a482de2a9e08a0048d70d565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004958542",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/819855?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5541cdf9_7b822688",
+        "filename": "system/vulkan_enc/CContainer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-15T23:31:10Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 4
+      },
+      "revId": "517ae05f081cb340a482de2a9e08a0048d70d565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004958542",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/819855?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b73dffe4_d7c5b74a",
+        "filename": "system/vulkan_enc/CContainer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-15T23:31:10Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 4
+      },
+      "revId": "517ae05f081cb340a482de2a9e08a0048d70d565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
