@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "55dde69d_747106e7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-15T23:11:58Z",
+      "side": 1,
+      "message": "Ack; so now we still support both heaps in the constraints, but clients need to specify their preference if they want the image to be host-visible or device-local. Otherwise the method will fallback to DEVICE_LOCAL heap by default.",
+      "parentUuid": "9aa19a51_d77b069f",
+      "range": {
+        "startLine": 1853,
+        "startChar": 8,
+        "endLine": 1856,
+        "endChar": 26
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2ec87c0_5c34bc41",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 3
@@ -140,6 +164,30 @@
       "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54314571_d04ad3bf",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-15T23:11:58Z",
+      "side": 1,
+      "message": "Done; we still keep the minimum row size to be width * height * 4, but we add a new requirement specifying the row stride alignment requirement. \n\nThe row stride is got from host GPU directly. See aosp/1427582 and aosp/1426693 for details.",
+      "parentUuid": "a2ec87c0_5c34bc41",
+      "range": {
+        "startLine": 1862,
+        "startChar": 16,
+        "endLine": 1862,
+        "endChar": 93
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +235,30 @@
       "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb6d2ca_b66d1f8b",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-15T23:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7764bbe_2e8c5279",
+      "range": {
+        "startLine": 1917,
+        "startChar": 16,
+        "endLine": 1918,
+        "endChar": 53
+      },
+      "revId": "5dd8da0ec8e8e1061e8f7cf7b33f2caae80cbf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
