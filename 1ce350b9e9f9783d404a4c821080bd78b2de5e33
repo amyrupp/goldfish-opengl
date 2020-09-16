@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7999e24_3cd7b5ad",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T19:39:05Z",
+      "side": 1,
+      "message": "I assume this will only log in debug builds? please adjust, if not limited to debug builds.",
+      "range": {
+        "startLine": 2699,
+        "startChar": 12,
+        "endLine": 2702,
+        "endChar": 46
+      },
+      "revId": "1ce350b9e9f9783d404a4c821080bd78b2de5e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
