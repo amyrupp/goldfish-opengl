@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f5cd1f_34541824",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T12:56:21Z",
+      "side": 1,
+      "message": "are these parameters used? failing to see it. please remove if unused",
+      "range": {
+        "startLine": 1848,
+        "startChar": 43,
+        "endLine": 1850,
+        "endChar": 37
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c48e71_3c21ad72",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T12:56:21Z",
+      "side": 1,
+      "message": "does this comment need to be updated? I don\u0027t see a tiling check below",
+      "range": {
+        "startLine": 1856,
+        "startChar": 8,
+        "endLine": 1860,
+        "endChar": 10
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12160eb3_8e19202c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T12:56:21Z",
+      "side": 1,
+      "message": "can we pass 0 here instead of this size that doesn\u0027t take tiling and row pitch into account?",
+      "range": {
+        "startLine": 1865,
+        "startChar": 37,
+        "endLine": 1865,
+        "endChar": 93
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd79937_27564fbc",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T12:56:21Z",
+      "side": 1,
+      "message": "do we have to set this? if we do, can we adjust it using rowPitchAlignment?",
+      "range": {
+        "startLine": 1926,
+        "startChar": 16,
+        "endLine": 1927,
+        "endChar": 53
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
