@@ -22,6 +22,30 @@
       "revId": "1ce350b9e9f9783d404a4c821080bd78b2de5e33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d877e7be_6908f319",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-16T19:41:22Z",
+      "side": 1,
+      "message": "Even on debug builds, D() is enabled only if we define \"RESOURCE_TRACKER_DEBUG\". Otherwise it\u0027s no-op. (see L158)",
+      "parentUuid": "a7999e24_3cd7b5ad",
+      "range": {
+        "startLine": 2699,
+        "startChar": 12,
+        "endLine": 2702,
+        "endChar": 46
+      },
+      "revId": "1ce350b9e9f9783d404a4c821080bd78b2de5e33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
