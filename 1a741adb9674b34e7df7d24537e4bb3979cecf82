@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5b542a71_6edcd11e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2020-09-16T16:02:05Z",
+      "side": 1,
+      "message": "Yeah, sysmem should be calculating the minimum size itself. In particular with ImagePipe2, scenic will always pass 1s because it doesn\u0027t know the size of the images until the client does AddImage.",
+      "parentUuid": "12160eb3_8e19202c",
+      "range": {
+        "startLine": 1865,
+        "startChar": 37,
+        "endLine": 1865,
+        "endChar": 93
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdd79937_27564fbc",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 6
@@ -88,6 +112,64 @@
         "endLine": 1927,
         "endChar": 53
       },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634413f4_c385adff",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2020-09-16T16:02:05Z",
+      "side": 1,
+      "message": "Sysmem should be able to calculate the actual bytes per row based on bytes_per_row_divisor, the image format, and the image width, so this value can be set to 0.",
+      "parentUuid": "bdd79937_27564fbc",
+      "range": {
+        "startLine": 1926,
+        "startChar": 16,
+        "endLine": 1927,
+        "endChar": 53
+      },
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92f69d7_4bceeffb",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2718,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2020-09-16T16:02:05Z",
+      "side": 1,
+      "message": "I think you should be able to use finalAllocInfo.allocationSize rather than querying the size from the VMO.",
+      "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ee4c04_f6ca74d0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2020-09-16T16:02:05Z",
+      "side": 1,
+      "message": "This variable seems to be unused.",
       "revId": "1a741adb9674b34e7df7d24537e4bb3979cecf82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
