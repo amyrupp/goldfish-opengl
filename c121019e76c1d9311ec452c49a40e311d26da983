@@ -22,6 +22,30 @@
       "revId": "c121019e76c1d9311ec452c49a40e311d26da983",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8721afed_18aff549",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-16T19:35:28Z",
+      "side": 1,
+      "message": "Let\u0027s remove the logic for now (we may introduce it when supporting dedicated allocation, but not now).",
+      "parentUuid": "aa359216_41e81a8a",
+      "range": {
+        "startLine": 1746,
+        "startChar": 27,
+        "endLine": 1748,
+        "endChar": 39
+      },
+      "revId": "c121019e76c1d9311ec452c49a40e311d26da983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
