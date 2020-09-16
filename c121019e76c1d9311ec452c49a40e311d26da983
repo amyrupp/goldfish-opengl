@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa359216_41e81a8a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-16T19:33:06Z",
+      "side": 1,
+      "message": "can we remove these too? when are the true? if they are still needed then I think an enum would be better than two bools with a combination that is invalid.",
+      "range": {
+        "startLine": 1746,
+        "startChar": 27,
+        "endLine": 1748,
+        "endChar": 39
+      },
+      "revId": "c121019e76c1d9311ec452c49a40e311d26da983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
