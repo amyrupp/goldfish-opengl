@@ -41,7 +41,6 @@ public:
     ~VkEncoder();
 
 #include "VkEncoder.h.inl"
-
 #ifdef VK_VERSION_1_0
     VkResult vkCreateInstance(
     const VkInstanceCreateInfo* pCreateInfo,
