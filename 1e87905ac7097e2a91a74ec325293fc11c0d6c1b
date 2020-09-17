@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004988446",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1429071?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "2c3ad8da_a2812261",
+          "description": "Change to \"system/GLESv2_enc/GL2Encoder.cpp\"",
+          "replacements": [
+            {
+              "path": "system/GLESv2_enc/GL2Encoder.cpp",
+              "range": {
+                "startLine": 1268,
+                "startChar": 42,
+                "endLine": 1268,
+                "endChar": 48
+              },
+              "replacement": " don\u0027t "
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "25129c06_92b459dc",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-17T01:15:59Z",
+      "side": 1,
+      "message": "Common typo found: \" dont \" -- should it be \" don\u0027t \"?\nCheck whether the apostrophe needs to be escaped.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 42,
+        "endLine": 1268,
+        "endChar": 48
+      },
+      "revId": "1e87905ac7097e2a91a74ec325293fc11c0d6c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004988447",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1429071?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "415223c2_667f42c5",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-17T01:15:59Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 1385,
+        "startChar": 46,
+        "endLine": 1385,
+        "endChar": 47
+      },
+      "revId": "1e87905ac7097e2a91a74ec325293fc11c0d6c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
