@@ -49,6 +49,8 @@
 #include <GLES2/gl2ext.h>
 
 #ifdef __cplusplus
+#include <string>
+#include <sstream>
 extern "C" {
 #endif
 
@@ -94,11 +96,14 @@ namespace GLUtils {
         *min = -1;
         *max = -1;
         const T *ptr = indices;
+        std::stringstream ss;
         for (int i = 0; i < count; i++) {
+            ss << (T)(*ptr) << " ";
             if (*min == -1 || *ptr < *min) *min = *ptr;
             if (*max == -1 || *ptr > *max) *max = *ptr;
             ptr++;
         }
+        ALOGD("%s: indices: %s\n", __func__, ss.str().c_str());
     }
 
     template <class T> void minmaxExcept
@@ -110,13 +115,17 @@ namespace GLUtils {
         *min = -1;
         *max = -1;
         const T *ptr = indices;
+        std::stringstream ss;
         for (int i = 0; i < count; i++) {
+            ss << (T)(*ptr) << " ";
             if (*ptr != whatExclude) {
                 if (*min == -1 || *ptr < *min) *min = *ptr;
                 if (*max == -1 || *ptr > *max) *max = *ptr;
             }
             ptr++;
         }
+        ALOGD("%s: indices: %s\n", __func__, ss.str().c_str());
+
     }
 
     template <class T> void shiftIndices(T *indices, int count,  int offset) {

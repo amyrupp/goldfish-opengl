@@ -663,6 +663,7 @@ void GL2Encoder::s_glBufferData(void * self, GLenum target, GLsizeiptr size, con
     SET_ERROR_IF(!GLESv2Validation::bufferUsage(ctx, usage), GL_INVALID_ENUM);
 
     ctx->m_shared->updateBufferData(bufferId, size, data);
+    ALOGD("%s: set buffer %u data size to %lu\n", __func__, bufferId, (unsigned long)size);
     ctx->m_shared->setBufferUsage(bufferId, usage);
     ctx->m_glBufferData_enc(self, target, size, data, usage);
 }
@@ -722,6 +723,7 @@ void GL2Encoder::s_glVertexAttribPointer(void *self, GLuint indx, GLint size, GL
     ctx->m_state->setVertexAttribBinding(indx, indx);
     ctx->m_state->setVertexAttribFormat(indx, size, type, normalized, 0, false);
 
+    ALOGD("%s: indx %d size %d type 0x%x normalized %d stride %d ptr %p currentArrayVbo %u\n", __func__, indx, size, type, normalized, stride, ptr, ctx->m_state->currentArrayVbo());
     GLsizei effectiveStride = stride;
     if (stride == 0) {
         effectiveStride = glSizeof(type) * size;
@@ -1117,6 +1119,7 @@ void GL2Encoder::s_glEnableVertexAttribArray(void *self, GLuint index)
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
     ctx->m_glEnableVertexAttribArray_enc(ctx, index);
     ctx->m_state->enable(index, 1);
+    ALOGD("%s: enable index %d\n", __func__, index);
 }
 
 void GL2Encoder::s_glDisableVertexAttribArray(void *self, GLuint index)
@@ -1126,6 +1129,7 @@ void GL2Encoder::s_glDisableVertexAttribArray(void *self, GLuint index)
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
     ctx->m_glDisableVertexAttribArray_enc(ctx, index);
     ctx->m_state->enable(index, 0);
+    ALOGD("%s: disable index %d\n", __func__, index);
 }
 
 
@@ -1170,6 +1174,7 @@ void GL2Encoder::calcIndexRange(const void* indices,
     switch(type) {
     case GL_BYTE:
     case GL_UNSIGNED_BYTE:
+        ALOGD("%s: minmaxExcept(byte. signed %d)\n", __func__, type == GL_BYTE);
         GLUtils::minmaxExcept(
                 (unsigned char *)indices, count,
                 minIndex_out, maxIndex_out,
@@ -1177,6 +1182,7 @@ void GL2Encoder::calcIndexRange(const void* indices,
         break;
     case GL_SHORT:
     case GL_UNSIGNED_SHORT:
+        ALOGD("%s: minmaxExcept(short. signed %d)\n", __func__, type == GL_SHORT);
         GLUtils::minmaxExcept(
                 (unsigned short *)indices, count,
                 minIndex_out, maxIndex_out,
@@ -1184,6 +1190,7 @@ void GL2Encoder::calcIndexRange(const void* indices,
         break;
     case GL_INT:
     case GL_UNSIGNED_INT:
+        ALOGD("%s: minmaxExcept(int. signed %d)\n", __func__, type == GL_INT);
         GLUtils::minmaxExcept(
                 (unsigned int *)indices, count,
                 minIndex_out, maxIndex_out,
@@ -1253,10 +1260,19 @@ void GL2Encoder::getBufferIndexRange(BufferData* buf,
                 m_primitiveRestartEnabled,
                 minIndex_out,
                 maxIndex_out)) {
+        ALOGD("%s: cached values for index range: %d %d (restat enabled? %d %d)\n", __func__, *minIndex_out, *maxIndex_out, m_primitiveRestartEnabled, m_primitiveRestartIndex);
+        int min_try2, max_try2;
+    calcIndexRange(dataWithOffset, type, count, &min_try2, &max_try2);
+    ALOGD("%s: trying again, we get min max %d %d\n", __func__, min_try2, max_try2);
+    if (min_try2 != *minIndex_out || max_try2 != *maxIndex_out) {
+        ALOGD("%s: GOOFED: min max indices dont match cache: cached %d %d actual %d %d\n", __func__,
+                *minIndex_out, *maxIndex_out, min_try2, max_try2);
+    }
         return;
     }
 
     calcIndexRange(dataWithOffset, type, count, minIndex_out, maxIndex_out);
+    ALOGD("%s: non-cached values for index range: %d %d restart enabled? %d %d\n", __func__, *minIndex_out, *maxIndex_out, m_primitiveRestartEnabled, m_primitiveRestartIndex);
 
     buf->m_indexRangeCache.addRange(
             type, offset, count, m_primitiveRestartEnabled,
@@ -1273,7 +1289,7 @@ void GL2Encoder::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) const {
     m_state->getVBOUsage(hasClientArrays, hasVBOs);
 }
 
-void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClientArrays, GLsizei primcount)
+void GL2Encoder::sendVertexAttributes(const char* tag, GLint first, GLsizei count, bool hasClientArrays, GLsizei primcount)
 {
     assert(m_state);
 
@@ -1282,6 +1298,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
     GLuint lastBoundVbo = m_state->currentArrayVbo();
     const GLClientState::VAOState& vaoState = m_state->currentVaoState();
 
+    bool bad = false;
     for (int k = 0; k < vaoState.numAttributesNeedingUpdateForDraw; k++) {
         int i = vaoState.attributesNeedingUpdateForDraw[k];
 
@@ -1319,14 +1336,16 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
                 }
                 if (state.elementSize == 0) {
                     // The vertex attribute array is uninitialized. Abandon it.
-                    ALOGE("a vertex attribute array is uninitialized. Skipping corresponding vertex attribute.");
+                    ALOGE("%s:%s a vertex attribute array (%d) is uninitialized. Skipping corresponding vertex attribute.\n", __func__, tag, i);
+                    // bad = true;
                     this->m_glDisableVertexAttribArray_enc(this, i);
+                    // m_glEnableVertexAttribArray_enc(this, i);
                     continue;
                 }
                 m_glEnableVertexAttribArray_enc(this, i);
 
                 if (datalen && (!offset || !((unsigned char*)offset + firstIndex))) {
-                    ALOGD("%s: bad offset / len!!!!!", __FUNCTION__);
+                    ALOGD("%s:%s bad offset / len!!!!!", __FUNCTION__, tag);
                     continue;
                 }
                 if (state.isInt) {
@@ -1347,26 +1366,127 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
                 if (buf && firstIndex >= 0 && firstIndex + bufLen <= buf->m_size) {
                     if (hasClientArrays) {
                         m_glEnableVertexAttribArray_enc(this, i);
-                        if (state.isInt) {
-                            this->glVertexAttribIPointerOffsetAEMU(this, i, state.size, state.type, stride, offset + firstIndex);
-                        } else {
-                            this->glVertexAttribPointerOffset(this, i, state.size, state.type, state.normalized, stride, offset + firstIndex);
+                        if (firstIndex) {
+                            ALOGD("%s: begin emuled offset--------\n", __func__);
+                            if (state.isInt) {
+                                this->glVertexAttribIPointerOffsetAEMU(this, i, state.size, state.type, stride, offset + firstIndex);
+                            } else {
+                                this->glVertexAttribPointerOffset(this, i, state.size, state.type, state.normalized, stride, offset + firstIndex);
+                            }
+                            ALOGD("%s: end emuled offset--------\n", __func__);
                         }
                     }
                 } else {
-                    ALOGE("a vertex attribute index out of boundary is detected. Skipping corresponding vertex attribute. buf=%p", buf);
+                    bad = true;
+                    ALOGE("%s:%s a vertex attribute index (%d) out of boundary is detected. Skipping corresponding vertex attribute. buf=%p bindingOffset 0x%llx", __func__, tag, i, buf, (unsigned long long)offset);
                     if (buf) {
-                        ALOGE("Out of bounds vertex attribute info: "
-                                "clientArray? %d attribute %d vbo %u allocedBufferSize %u bufferDataSpecified? %d wantedStart %u wantedEnd %u",
-                                hasClientArrays, i, bufferObject, (unsigned int)buf->m_size, buf != NULL, firstIndex, firstIndex + bufLen);
+                        ALOGE("%s:%s Out of bounds vertex attribute info: "
+                                "clientArray? %d attribute %d vbo %u allocedBufferSize %u bufferDataSpecified? %d wantedStart %u wantedEnd %u stride %u type 0x%x, effstride %u count %u c-1 %u eltSize %u\n",
+                                __func__, tag, 
+                                hasClientArrays, i, bufferObject, (unsigned int)buf->m_size, buf != NULL, firstIndex, firstIndex + bufLen, stride, state.type, effectiveStride, count, count - 1, state.elementSize);
                     }
-                    m_glDisableVertexAttribArray_enc(this, i);
+                    if (hasClientArrays) {
+                        m_glEnableVertexAttribArray_enc(this, i);
+                        if (firstIndex) {
+                            ALOGD("%s: begin emuled offset--------\n", __func__);
+                            if (state.isInt) {
+                                this->glVertexAttribIPointerOffsetAEMU(this, i, state.size, state.type, stride, offset + firstIndex);
+                            } else {
+                                this->glVertexAttribPointerOffset(this, i, state.size, state.type, state.normalized, stride, offset + firstIndex);
+                            }
+                            ALOGD("%s: end emuled offset--------\n", __func__);
+                        }
+                    }
+                    // m_glDisableVertexAttribArray_enc(this, i);
                 }
             }
         } else {
             if (hasClientArrays) {
                 this->m_glDisableVertexAttribArray_enc(this, i);
             }
+        }
+    }
+    if (false) {
+        ALOGD("%s:%s Vertex attributes debug:\n", __func__, tag);
+        for (int k = 0; k < vaoState.numAttributesNeedingUpdateForDraw; k++) {
+            int i = vaoState.attributesNeedingUpdateForDraw[k];
+            const GLClientState::VertexAttribState& state = vaoState.attribState[i];
+            ALOGD("%s:%s Vertex attributes debug for attribute %d {\n", __func__, tag, i);
+            ALOGD("    %s:%s attribute %d: enabled: %d\n", __func__, tag, i, state.enabled);
+            if (state.enabled) {
+                const GLClientState::BufferBinding& curr_binding = m_state->getCurrAttributeBindingInfo(i);
+                GLuint bufferObject = curr_binding.buffer;
+                int divisor = curr_binding.divisor;
+                int stride = curr_binding.stride;
+                int effectiveStride = curr_binding.effectiveStride;
+                uintptr_t offset = curr_binding.offset;
+
+                int firstIndex = effectiveStride * first;
+                ALOGD("    %s:%s     buffer object: %u divisor: %d stride %d effectiveStride %d offset 0x%llx primcount %u firstIndex %d\n", __func__, tag, bufferObject,
+                        divisor, stride, effectiveStride, (unsigned long long)offset, primcount, firstIndex);
+                if (firstIndex && divisor && !primcount) {
+                    // If firstIndex != 0 according to effectiveStride * first,
+                    // it needs to be adjusted if a divisor has been specified,
+                    // even if we are not in glDraw***Instanced.
+                    firstIndex = 0;
+                }
+
+                if (bufferObject == 0) {
+                    unsigned int datalen = state.elementSize * count;
+                    ALOGD("    %s:%s buffer object 0. element size: %u. count: %u. datalen: %u\n", __func__, tag, state.elementSize, count, datalen);
+                    if (divisor) {
+                        ALOGD("    %s:%s divisor for att %d: %d, w/ stride %d (effective stride %d) size %d type 0x%x) datalen %u",
+                                __FUNCTION__, tag, i, divisor, state.stride, effectiveStride, state.elementSize, state.type, datalen);
+                        int actual_count = std::max(1, (int)((primcount + divisor - 1) / divisor));
+                        datalen = state.elementSize * actual_count;
+                        ALOGD("    %s:%s actual datalen %u", __FUNCTION__, tag, datalen);
+                    }
+                    bool thisbad = false;
+                    if (state.elementSize == 0) {
+                        thisbad = true;
+                        // The vertex attribute array is uninitialized. Abandon it.
+                        ALOGE("    a vertex attribute array (%d) is uninitialized. Skipping corresponding vertex attribute.", i);
+                    }
+                    if (datalen && (!offset || !((unsigned char*)offset + firstIndex))) {
+                        thisbad = true;
+                        ALOGD("    %s:%s bad offset / len!!!!!", __FUNCTION__, tag);
+                    }
+                    if (!thisbad) {
+                        ALOGD("    %s:%s client array checks out\n", __func__, tag);
+                    }
+                } else {
+                    const BufferData* buf = m_shared->getBufferData(bufferObject);
+                    // The following expression actually means bufLen = stride*count;
+                    // But the last element doesn't have to fill up the whole stride.
+                    // So it becomes the current form.
+                    unsigned int bufLen = effectiveStride * (count ? (count - 1) : 0) + state.elementSize;
+                    ALOGD("    %s:%s has buffer object. effectiveStride %u count %u elementsize %u means buflen %u\n", __func__, tag,
+                            effectiveStride, count, state.elementSize, bufLen);
+                    if (divisor) {
+                        int actual_count = std::max(1, (int)((primcount + divisor - 1) / divisor));
+                        bufLen = effectiveStride * (actual_count ? (actual_count - 1) : 0) + state.elementSize;
+                        ALOGD("    %s:%s has divisor. actual count %d buflen %u\n", __func__, tag, actual_count, bufLen);
+                    }
+                    if (buf && firstIndex >= 0 && firstIndex + bufLen <= buf->m_size) {
+                        ALOGD("    %s:%s good, in bounds\n", __func__, tag);
+                    } else {
+                        ALOGE("    %s:%s a vertex attribute index out of boundary is detected. Skipping corresponding vertex attribute. buf=%p", __func__, tag, buf);
+                        if (buf) {
+                            ALOGE("    %s:%s Out of bounds vertex attribute info: "
+                                    "clientArray? %d attribute %d vbo %u allocedBufferSize %u bufferDataSpecified? %d wantedStart %u wantedEnd %u stride %u type 0x%x",
+                                    __func__, tag,
+                                    hasClientArrays, i, bufferObject, (unsigned int)buf->m_size, buf != NULL, firstIndex, firstIndex + bufLen, stride, state.type);
+                        }
+                    }
+                }
+            } else {
+                ALOGD("    %s:%s not an enabled array.\n", __func__, tag);
+                if (hasClientArrays) {
+                    ALOGD(    "%s:%s not an enabled array and is a client array, disable\n", __func__, tag);
+                }
+            }
+
+            ALOGD("%s:%s } END Vertex attributes debug for attribute %d\n", __func__, tag, i);
         }
     }
 
@@ -1414,7 +1534,7 @@ void GL2Encoder::s_glDrawArrays(void *self, GLenum mode, GLint first, GLsizei co
     if (has_client_vertex_arrays ||
         (!has_client_vertex_arrays &&
          !has_indirect_arrays)) {
-        ctx->sendVertexAttributes(first, count, true);
+        ctx->sendVertexAttributes("glDrawArrays", first, count, true);
         ctx->m_glDrawArrays_enc(ctx, mode, 0, count);
     } else {
         ctx->m_glDrawArrays_enc(ctx, mode, first, count);
@@ -1427,6 +1547,7 @@ void GL2Encoder::s_glDrawArrays(void *self, GLenum mode, GLint first, GLsizei co
 void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum type, const void *indices)
 {
 
+    ALOGD("%s: mode 0x%x count %d type 0x%x indices %p\n", __func__, mode, count, type, indices);
     GL2Encoder *ctx = (GL2Encoder *)self;
     assert(ctx->m_state != NULL);
     SET_ERROR_IF(!isValidDrawMode(mode), GL_INVALID_ENUM);
@@ -1457,6 +1578,7 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
     // can more quickly get min/max vertex index by
     // caching previous results.
     if (ctx->m_state->currentIndexVbo() != 0) {
+        ALOGD("%s: get index range for buffer %u\n", __func__, ctx->m_state->currentIndexVbo());
         buf = ctx->m_shared->getBufferData(ctx->m_state->currentIndexVbo());
         offset = (GLintptr)indices;
         indices = &buf->m_fixedBuffer[offset];
@@ -1492,6 +1614,7 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
         }
     }
     if (adjustIndices) {
+        ALOGD("%s: SHIFTING INDICES\n", __func__);
         void *adjustedIndices =
             ctx->recenterIndices(indices,
                                  type,
@@ -1499,7 +1622,8 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
                                  minIndex);
 
         if (has_indirect_arrays || 1) {
-            ctx->sendVertexAttributes(minIndex, maxIndex - minIndex + 1, true);
+            ALOGD("%s: send with min max %d %d\n", __func__, minIndex, maxIndex - minIndex + 1);
+            ctx->sendVertexAttributes("glDrawElements", minIndex, maxIndex - minIndex + 1, true);
             ctx->glDrawElementsData(ctx, mode, count, type, adjustedIndices,
                                     count * glSizeof(type));
             // XXX - OPTIMIZATION (see the other else branch) should be implemented
@@ -1511,6 +1635,8 @@ void GL2Encoder::s_glDrawElements(void *self, GLenum mode, GLsizei count, GLenum
             // rebuild the arrays and the index array;
             ALOGE("glDrawElements: direct index & direct buffer data - will be implemented in later versions;\n");
         }
+    } else {
+        ALOGD("%s: NOT SHIFTING INDICES\n", __func__);
     }
 
     ctx->m_state->postDraw();
@@ -1532,7 +1658,7 @@ void GL2Encoder::s_glDrawArraysNullAEMU(void *self, GLenum mode, GLint first, GL
     if (has_client_vertex_arrays ||
         (!has_client_vertex_arrays &&
          !has_indirect_arrays)) {
-        ctx->sendVertexAttributes(first, count, true);
+        ctx->sendVertexAttributes("glDrawArraysNullAEMU", first, count, true);
         ctx->m_glDrawArraysNullAEMU_enc(ctx, mode, 0, count);
     } else {
         ctx->m_glDrawArraysNullAEMU_enc(ctx, mode, first, count);
@@ -1620,7 +1746,7 @@ void GL2Encoder::s_glDrawElementsNullAEMU(void *self, GLenum mode, GLsizei count
                                  minIndex);
 
         if (has_indirect_arrays || 1) {
-            ctx->sendVertexAttributes(minIndex, maxIndex - minIndex + 1, true);
+            ctx->sendVertexAttributes("glDrawElementsDataNullAEMU", minIndex, maxIndex - minIndex + 1, true);
             ctx->glDrawElementsDataNullAEMU(ctx, mode, count, type, adjustedIndices,
                                     count * glSizeof(type));
             // XXX - OPTIMIZATION (see the other else branch) should be implemented
@@ -3093,7 +3219,7 @@ void GL2Encoder::s_glDeleteVertexArrays(void* self, GLsizei n, const GLuint* arr
 }
 
 void GL2Encoder::s_glBindVertexArray(void* self, GLuint array) {
-    ALOGV("%s: call. array=%u\n", __FUNCTION__, array);
+    ALOGD("%s: call. array=%u\n", __FUNCTION__, array);
     GL2Encoder* ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
     SET_ERROR_IF(!state->isVertexArrayObject(array), GL_INVALID_OPERATION);
@@ -3157,6 +3283,8 @@ void* GL2Encoder::s_glMapBufferRange(void* self, GLenum target, GLintptr offset,
     GLuint boundBuffer = ctx->m_state->getBuffer(target);
 
     RET_AND_SET_ERROR_IF(boundBuffer == 0, GL_INVALID_OPERATION, NULL);
+
+    ALOGD("%s: map buffer %u for bits 0x%x\n", __func__, boundBuffer, access);
 
     BufferData* buf = ctx->m_shared->getBufferData(boundBuffer);
     RET_AND_SET_ERROR_IF(!buf, GL_INVALID_VALUE, NULL);
@@ -4509,10 +4637,10 @@ void GL2Encoder::s_glDrawArraysInstanced(void* self, GLenum mode, GLint first, G
     if (has_client_vertex_arrays ||
         (!has_client_vertex_arrays &&
          !has_indirect_arrays)) {
-        ctx->sendVertexAttributes(first, count, true, primcount);
+        ctx->sendVertexAttributes("glDrawArraysInstanced", first, count, true, primcount);
         ctx->m_glDrawArraysInstanced_enc(ctx, mode, 0, count, primcount);
     } else {
-        ctx->sendVertexAttributes(0, count, false, primcount);
+        ctx->sendVertexAttributes("glDrawArraysInstanced", 0, count, false, primcount);
         ctx->m_glDrawArraysInstanced_enc(ctx, mode, first, count, primcount);
     }
     ctx->m_stream->flush();
@@ -4579,7 +4707,7 @@ void GL2Encoder::s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei coun
     bool adjustIndices = true;
     if (ctx->m_state->currentIndexVbo() != 0) {
         if (!has_client_vertex_arrays) {
-            ctx->sendVertexAttributes(0, maxIndex + 1, false, primcount);
+            ctx->sendVertexAttributes("glDrawElementsInstanced", 0, maxIndex + 1, false, primcount);
             ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
             ctx->glDrawElementsInstancedOffsetAEMU(ctx, mode, count, type, offset, primcount);
             ctx->flushDrawCall();
@@ -4596,7 +4724,7 @@ void GL2Encoder::s_glDrawElementsInstanced(void* self, GLenum mode, GLsizei coun
                                  minIndex);
 
         if (has_indirect_arrays || 1) {
-            ctx->sendVertexAttributes(minIndex, maxIndex - minIndex + 1, true, primcount);
+            ctx->sendVertexAttributes("glDrawElementsInstanced", minIndex, maxIndex - minIndex + 1, true, primcount);
             ctx->glDrawElementsInstancedDataAEMU(ctx, mode, count, type, adjustedIndices, primcount, count * glSizeof(type));
             ctx->m_stream->flush();
             // XXX - OPTIMIZATION (see the other else branch) should be implemented
@@ -4678,7 +4806,7 @@ void GL2Encoder::s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GL
     bool adjustIndices = true;
     if (ctx->m_state->currentIndexVbo() != 0) {
         if (!has_client_vertex_arrays) {
-            ctx->sendVertexAttributes(0, maxIndex + 1, false);
+            ctx->sendVertexAttributes("glDrawRangeElements", 0, maxIndex + 1, false);
             ctx->doBindBufferEncodeCached(GL_ELEMENT_ARRAY_BUFFER, ctx->m_state->currentIndexVbo());
             ctx->glDrawElementsOffset(ctx, mode, count, type, offset);
             ctx->flushDrawCall();
@@ -4695,7 +4823,7 @@ void GL2Encoder::s_glDrawRangeElements(void* self, GLenum mode, GLuint start, GL
                                  minIndex);
 
         if (has_indirect_arrays || 1) {
-            ctx->sendVertexAttributes(minIndex, maxIndex - minIndex + 1, true);
+            ctx->sendVertexAttributes("glDrawRangeElements", minIndex, maxIndex - minIndex + 1, true);
             ctx->glDrawElementsData(ctx, mode, count, type, adjustedIndices, count * glSizeof(type));
             ctx->m_stream->flush();
             // XXX - OPTIMIZATION (see the other else branch) should be implemented
@@ -5741,6 +5869,7 @@ void GL2Encoder::s_glVertexAttribFormat(void* self, GLuint attribindex, GLint si
     VALIDATE_VERTEX_ATTRIB_INDEX(attribindex);
     SET_ERROR_IF(!state->currentVertexArrayObject(), GL_INVALID_OPERATION);
 
+    if (!size) { ALOGD("%s: GOOFED, size zero\n", __func__); }
     state->setVertexAttribFormat(attribindex, size, type, normalized, relativeoffset, false);
     ctx->m_glVertexAttribFormat_enc(ctx, attribindex, size, type, normalized, relativeoffset);
 }
@@ -5752,6 +5881,7 @@ void GL2Encoder::s_glVertexAttribIFormat(void* self, GLuint attribindex, GLint s
     VALIDATE_VERTEX_ATTRIB_INDEX(attribindex);
     SET_ERROR_IF(!state->currentVertexArrayObject(), GL_INVALID_OPERATION);
 
+    if (!size) { ALOGD("%s: GOOFED, size zero\n", __func__); }
     state->setVertexAttribFormat(attribindex, size, type, GL_FALSE, relativeoffset, true);
     ctx->m_glVertexAttribIFormat_enc(ctx, attribindex, size, type, relativeoffset);
 }
@@ -6365,72 +6495,84 @@ void GL2Encoder::s_glLineWidth(void *self , GLfloat width) {
 void GL2Encoder::s_glVertexAttrib1f(void *self , GLuint indx, GLfloat x) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib1f_enc(ctx, indx, x);
 }
 
 void GL2Encoder::s_glVertexAttrib2f(void *self , GLuint indx, GLfloat x, GLfloat y) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib2f_enc(ctx, indx, x, y);
 }
 
 void GL2Encoder::s_glVertexAttrib3f(void *self , GLuint indx, GLfloat x, GLfloat y, GLfloat z) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib3f_enc(ctx, indx, x, y, z);
 }
 
 void GL2Encoder::s_glVertexAttrib4f(void *self , GLuint indx, GLfloat x, GLfloat y, GLfloat z, GLfloat w) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib4f_enc(ctx, indx, x, y, z, w);
 }
 
 void GL2Encoder::s_glVertexAttrib1fv(void *self , GLuint indx, const GLfloat* values) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib1fv_enc(ctx, indx, values);
 }
 
 void GL2Encoder::s_glVertexAttrib2fv(void *self , GLuint indx, const GLfloat* values) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib2fv_enc(ctx, indx, values);
 }
 
 void GL2Encoder::s_glVertexAttrib3fv(void *self , GLuint indx, const GLfloat* values) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib3fv_enc(ctx, indx, values);
 }
 
 void GL2Encoder::s_glVertexAttrib4fv(void *self , GLuint indx, const GLfloat* values) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(indx);
+    ALOGD("%s: index %u\n", __func__, indx);
     ctx->m_glVertexAttrib4fv_enc(ctx, indx, values);
 }
 
 void GL2Encoder::s_glVertexAttribI4i(void *self , GLuint index, GLint v0, GLint v1, GLint v2, GLint v3) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
+    ALOGD("%s: index %u\n", __func__, index);
     ctx->m_glVertexAttribI4i_enc(ctx, index, v0, v1, v2, v3);
 }
 
 void GL2Encoder::s_glVertexAttribI4ui(void *self , GLuint index, GLuint v0, GLuint v1, GLuint v2, GLuint v3) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
+    ALOGD("%s: index %u\n", __func__, index);
     ctx->m_glVertexAttribI4ui_enc(ctx, index, v0, v1, v2, v3);
 }
 
 void GL2Encoder::s_glVertexAttribI4iv(void *self , GLuint index, const GLint* v) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
+    ALOGD("%s: index %u\n", __func__, index);
     ctx->m_glVertexAttribI4iv_enc(ctx, index, v);
 }
 
 void GL2Encoder::s_glVertexAttribI4uiv(void *self , GLuint index, const GLuint* v) {
     GL2Encoder* ctx = (GL2Encoder*)self;
     VALIDATE_VERTEX_ATTRIB_INDEX(index);
+    ALOGD("%s: index %u\n", __func__, index);
     ctx->m_glVertexAttribI4uiv_enc(ctx, index, v);
 }
 

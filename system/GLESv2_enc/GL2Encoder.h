@@ -165,7 +165,7 @@ private:
                              GLenum type, size_t count, size_t offset,
                              int* minIndex_out, int* maxIndex_out);
     void getVBOUsage(bool* hasClientArrays, bool* hasVBOs) const;
-    void sendVertexAttributes(GLint first, GLsizei count, bool hasClientArrays, GLsizei primcount = 0);
+    void sendVertexAttributes(const char* tag, GLint first, GLsizei count, bool hasClientArrays, GLsizei primcount = 0);
     void flushDrawCall();
 
     bool updateHostTexture2DBinding(GLenum texUnit, GLenum newTarget);

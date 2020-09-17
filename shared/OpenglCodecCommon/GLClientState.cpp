@@ -196,6 +196,14 @@ void GLClientState::setVertexAttribFormat(int location, int size, GLenum type, G
     m_currVaoState[location].normalized = normalized;
     m_currVaoState[location].reloffset = reloffset;
     m_currVaoState[location].elementSize = size ? (glSizeof(type) * size) : 0;
+    if (!m_currVaoState[location].elementSize) {
+        ALOGD("%s: GOOFED, element size 0. loc %d size input: %d type 0x%x\n", __func__,
+                location, size, type);
+    }
+    if (type == GL_UNSIGNED_SHORT) {
+        ALOGD("%s: resulting element size of short: loc %d baseSize %d glsizeoftpye %d result %lu\n", __func__,
+                location, size, glSizeof(type), m_currVaoState[location].elementSize);
+    }
     switch (type) {
         case GL_INT_2_10_10_10_REV:
         case GL_UNSIGNED_INT_2_10_10_10_REV:
@@ -204,6 +212,10 @@ void GLClientState::setVertexAttribFormat(int location, int size, GLenum type, G
             break;
         default:
             break;
+    }
+    if (!m_currVaoState[location].elementSize) {
+        ALOGD("%s: GOOFED, element size 0. loc %d size input: %d type 0x%x\n", __func__,
+                location, size, type);
     }
     m_currVaoState[location].isInt = isInt;
 }

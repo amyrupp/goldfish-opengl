@@ -368,6 +368,7 @@ void GLEncoder::s_glBufferData(void * self, GLenum target, GLsizeiptr size, cons
     SET_ERROR_IF(bufferId==0, GL_INVALID_OPERATION);
     SET_ERROR_IF(size<0, GL_INVALID_VALUE);
 
+    ALOGD("%s: set buffer data of %u to size %d\n", __func__, bufferId, size);
     ctx->m_shared->updateBufferData(bufferId, size, (void*)data);
     ctx->m_glBufferData_enc(self, target, size, data, usage);
 }
