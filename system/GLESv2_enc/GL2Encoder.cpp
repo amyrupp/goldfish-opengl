@@ -1287,7 +1287,7 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
 
         const GLClientState::VertexAttribState& state = vaoState.attribState[i];
 
-        if (state.enabled) {
+        if (state.enabled && m_state->isAttribIndexUsedByProgram(i)) {
             const GLClientState::BufferBinding& curr_binding = m_state->getCurrAttributeBindingInfo(i);
             GLuint bufferObject = curr_binding.buffer;
             if (hasClientArrays && lastBoundVbo != bufferObject) {
