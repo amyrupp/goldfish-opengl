@@ -316,6 +316,8 @@ public:
     int getMaxTextureSizeCubeMap() const;
     int getLog2MaxTextureSize() const;
 
+    int getMaxVertexAttribBindings() const;
+
     void postDraw();
     void postReadPixels();
     void postDispatchCompute();

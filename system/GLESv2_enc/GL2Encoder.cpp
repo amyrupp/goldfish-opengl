@@ -453,6 +453,8 @@ GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
     OVERRIDE(glHint);
 
     OVERRIDE(glGetFragDataLocation);
+
+    OVERRIDE(glReadnPixels);
 }
 
 GL2Encoder::~GL2Encoder()
@@ -5305,7 +5307,6 @@ void GL2Encoder::s_glGetBooleani_v(void* self, GLenum param, GLuint index, GLboo
 
 void GL2Encoder::s_glGetShaderiv(void* self, GLuint shader, GLenum pname, GLint* params) {
     GL2Encoder *ctx = (GL2Encoder *)self;
-    ctx->m_glGetShaderiv_enc(self, shader, pname, params);
 
     SET_ERROR_IF(!GLESv2Validation::allowedGetShader(pname), GL_INVALID_ENUM);
     VALIDATE_SHADER_NAME(shader);
@@ -5319,8 +5320,12 @@ void GL2Encoder::s_glGetShaderiv(void* self, GLuint shader, GLenum pname, GLint*
             }
             if (totalLen != 0) {
                 *params = totalLen + 1; // account for null terminator
+            } else {
+                *params = 0;
             }
         }
+    } else {
+        ctx->m_glGetShaderiv_enc(self, shader, pname, params);
     }
 }
 
@@ -5802,6 +5807,7 @@ void GL2Encoder::s_glVertexAttribBinding(void* self, GLuint attribindex, GLuint 
     GL2Encoder *ctx = (GL2Encoder*)self;
     GLClientState* state = ctx->m_state;
     VALIDATE_VERTEX_ATTRIB_INDEX(attribindex);
+    SET_ERROR_IF(bindingindex >= ctx->m_state->getMaxVertexAttribBindings(), GL_INVALID_VALUE);
     SET_ERROR_IF(!state->currentVertexArrayObject(), GL_INVALID_OPERATION);
 
     state->setVertexAttribBinding(attribindex, bindingindex);
@@ -5819,6 +5825,7 @@ void GL2Encoder::s_glBindVertexBuffer(void* self, GLuint bindingindex, GLuint bu
     SET_ERROR_IF(stride < 0 || stride > maxStride, GL_INVALID_VALUE);
 
     SET_ERROR_IF(!state->currentVertexArrayObject(), GL_INVALID_OPERATION);
+    SET_ERROR_IF(!state->bufferIdExists(buffer), GL_INVALID_OPERATION);
 
     state->bindIndexedBuffer(0, bindingindex, buffer, offset, 0, stride, stride);
     ctx->m_glBindVertexBuffer_enc(ctx, bindingindex, buffer, offset, stride);
@@ -6560,4 +6567,12 @@ GLint GL2Encoder::s_glGetFragDataLocation (void *self , GLuint program, const ch
     VALIDATE_PROGRAM_NAME_RET(program, -1);
     RET_AND_SET_ERROR_IF(!ctx->m_shared->getProgramLinkStatus(program), GL_INVALID_OPERATION, -1);
     return ctx->m_glGetFragDataLocation_enc(ctx, program, name);
+}
+
+void GL2Encoder::s_glReadnPixels(void *self , GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, GLvoid* data) {
+    GL2Encoder* ctx = (GL2Encoder*)self;
+    SET_ERROR_IF(bufSize < glesv2_enc::pixelDataSize(self, width, height, format,
+        type, 1), GL_INVALID_OPERATION);
+    s_glReadPixels(self, x, y, width, height, format, type, data);
+    ctx->m_state->postReadPixels();
 }

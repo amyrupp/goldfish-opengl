@@ -887,6 +887,8 @@ private:
     static void s_glHint(void *self , GLenum target, GLenum mode);
     static GLint s_glGetFragDataLocation (void *self , GLuint program, const char* name);
 
+    static void s_glReadnPixels(void *self , GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, GLvoid* data);
+
 #define LIST_REMAINING_FUNCTIONS_FOR_VALIDATION(f) \
     f(glBindAttribLocation) \
     f(glUniformBlockBinding) \
@@ -930,6 +932,7 @@ private:
     f(glIsEnabled) \
     f(glHint) \
     f(glGetFragDataLocation) \
+    f(glReadnPixels) \
 
 #define DECLARE_CLIENT_ENCODER_PROC(n) \
     n##_client_proc_t m_##n##_enc;

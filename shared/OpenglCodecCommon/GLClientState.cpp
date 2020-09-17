@@ -924,6 +924,10 @@ int GLClientState::getLog2MaxTextureSize() const {
     return m_log2MaxTextureSize;
 }
 
+int GLClientState::getMaxVertexAttribBindings() const {
+    return m_hostDriverCaps.max_vertex_attrib_bindings;
+}
+
 void GLClientState::postDraw() {
     setBoundTransformFeedbackBuffersDirtyForHostMap();
     setBoundShaderStorageBuffersDirtyForHostMap();

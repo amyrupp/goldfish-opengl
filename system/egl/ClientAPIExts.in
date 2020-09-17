@@ -223,3 +223,7 @@ API_ENTRY(glMapBufferOES,
 API_ENTRY(glUnmapBufferOES,
           (GLenum target),
           (target))
+
+API_ENTRY(glReadnPixelsEXT,
+          (GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, GLvoid* data),
+          (x, y, width, height, format, type, bufSize, data))
