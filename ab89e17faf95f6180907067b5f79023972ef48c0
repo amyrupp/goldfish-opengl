@@ -16,6 +16,24 @@
       "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65226543_a60572b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-18T21:35:56Z",
+      "side": 1,
+      "message": "On chromium, The format is B8G8R8A8_UNORM, with \"Sampled|ColorAttachment\" usage. It is possible that linear images cannot be created as color attachments -- we\u0027ve saw this on host GPU in the past.\n (https://source.chromium.org/chromium/chromium/src/+/master:ui/ozone/platform/scenic/sysmem_buffer_collection.cc;drc\u003d90ad2675d02b42dcd9636038133a57fb4994af26;l\u003d473)",
+      "parentUuid": "ffd92975_8ac92990",
+      "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
