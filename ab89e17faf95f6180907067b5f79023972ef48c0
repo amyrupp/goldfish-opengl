@@ -52,6 +52,24 @@
       "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b46d1ca8_898176b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-09-18T22:24:34Z",
+      "side": 1,
+      "message": "Yes, it tries to create pixmaps with buffer format \"gfx::BufferFormat::BGRA_8888\", which corresponds to B8G8R8A8_UNORM (see https://source.chromium.org/chromium/chromium/src/+/master:ui/ozone/platform/scenic/sysmem_buffer_collection.cc;l\u003d84;drc\u003d90ad2675d02b42dcd9636038133a57fb4994af26;bpv\u003d0;bpt\u003d1)\n\nSee the logs in https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d60131.",
+      "parentUuid": "5221997c_ce5aa69c",
+      "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
