@@ -34,6 +34,24 @@
       "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5221997c_ce5aa69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-09-18T22:01:41Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s B8G8R8A8_UNORM? We really want that to be R8G8B8A8_UNORM for AFBC to be working on real devices.",
+      "parentUuid": "65226543_a60572b3",
+      "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
