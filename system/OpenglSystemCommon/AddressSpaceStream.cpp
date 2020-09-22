@@ -692,7 +692,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
-    if (mb > 100.0f) {
+    if (mb > 20.0f) {
         ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
               mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
         m_notifs = 0;

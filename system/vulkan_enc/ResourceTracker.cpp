@@ -4901,44 +4901,47 @@ public:
     }
 
     uint32_t syncEncodersForCommandBuffer(VkCommandBuffer commandBuffer, VkEncoder* currentEncoder) {
-        AutoLock lock(mLock);
+        (void)commandBuffer;
+        (void)currentEncoder;
 
-        auto it = info_VkCommandBuffer.find(commandBuffer);
-        if (it == info_VkCommandBuffer.end()) return 0;
+        // AutoLock lock(mLock);
 
-        auto& info = it->second;
+        // auto it = info_VkCommandBuffer.find(commandBuffer);
+        // if (it == info_VkCommandBuffer.end()) return 0;
 
-        currentEncoder->incRef();
+        // auto& info = it->second;
 
-        auto lastEncoder = info.lastUsedEncoder;
-        info.lastUsedEncoder = currentEncoder;
-        if (!lastEncoder) return 0;
-        auto oldSeq = info.sequenceNumber;
-        bool lookupAgain = false;
+        // currentEncoder->incRef();
 
-        if (lastEncoder != currentEncoder) {
-            info.sequenceNumber += 2;
-            lookupAgain = true;
-            lock.unlock();
+        // auto lastEncoder = info.lastUsedEncoder;
+        // info.lastUsedEncoder = currentEncoder;
+        // if (!lastEncoder) return 0;
+        // auto oldSeq = info.sequenceNumber;
+        // bool lookupAgain = false;
 
-            lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1);
-            lastEncoder->flush();
+        // if (lastEncoder != currentEncoder) {
+        //     info.sequenceNumber += 2;
+        //     lookupAgain = true;
+        //     lock.unlock();
 
-            currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2);
+        //     lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1);
+        //     lastEncoder->flush();
 
-            lock.lock();
-        }
+        //     currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2);
 
-        if (lastEncoder->decRef()) {
-            if (lookupAgain) {
-                auto it2 = info_VkCommandBuffer.find(commandBuffer);
-                if (it2 == info_VkCommandBuffer.end()) return 0;
-                auto& info2 = it2->second;
-                info2.lastUsedEncoder = nullptr;
-            } else {
-                info.lastUsedEncoder = nullptr;
-            }
-        }
+        //     lock.lock();
+        // }
+
+        // if (lastEncoder->decRef()) {
+        //     if (lookupAgain) {
+        //         auto it2 = info_VkCommandBuffer.find(commandBuffer);
+        //         if (it2 == info_VkCommandBuffer.end()) return 0;
+        //         auto& info2 = it2->second;
+        //         info2.lastUsedEncoder = nullptr;
+        //     } else {
+        //         info.lastUsedEncoder = nullptr;
+        //     }
+        // }
 
         return 0;
     }
