@@ -12,6 +12,8 @@
 
 #include <stdio.h>
 
+#include <unistd.h>
+
 #include "android/base/Tracing.h"
 namespace {
 
@@ -1458,6 +1460,7 @@ GLint rcCompose_enc(void *self , uint32_t bufferSize, void* buffer)
 	if (useChecksum) checksumCalculator->addBuffer(buf, ptr-buf);
 	if (useChecksum) checksumCalculator->writeChecksum(ptr, checksumSize); ptr += checksumSize;
 
+    usleep(5000);
 
 	GLint retval;
 	stream->readback(&retval, 4);

@@ -30,6 +30,8 @@
 #include <ui/GraphicBuffer.h>
 #include <ui/GraphicBufferAllocator.h>
 
+#include <sys/time.h>
+
 #include "../egl/goldfish_sync.h"
 
 #include "ThreadInfo.h"
@@ -39,6 +41,12 @@
 #else
 #define ALOGVV(...) ((void)0)
 #endif
+
+uint64_t curr_time_us() {
+    struct timeval tv;
+    gettimeofday(&tv, 0);
+    return (uint64_t)(tv.tv_usec + 1000000ULL * tv.tv_sec);
+}
 
 template <typename PFN, typename T>
 static hwc2_function_pointer_t asFP(T function)
@@ -862,6 +870,7 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         }
 
         hostCon->lock();
+        auto start = curr_time_us();
         if (hostCompositionV1) {
             rcEnc->rcCompose(rcEnc,
                              sizeof(ComposeDevice) + numLayer * sizeof(ComposeLayer),
@@ -871,7 +880,10 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
                              sizeof(ComposeDevice_v2) + numLayer * sizeof(ComposeLayer),
                              (void *)p2);
         }
-
+        auto end = curr_time_us();
+        static uint32_t count = 0;
+        ALOGD("%s: compose took %u us count %u\n", __func__, (uint32_t)(end - start), count);
+        ++count;
         hostCon->unlock();
 
         // Send a retire fence and use it as the release fence for all layers,
