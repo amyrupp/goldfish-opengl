@@ -5365,6 +5365,33 @@ static void dynCheck_entry_vkGetLinearImageLayoutGOOGLE(
     vkEnc->vkGetLinearImageLayoutGOOGLE(device, format, pOffset, pRowPitchAlignment);
 }
 #endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+static VkResult entry_vkSignalSemaphoreGOOGLE(
+    VkDevice device,
+    const VkSemaphoreSignalInfoGOOGLE* pSignalInfo)
+{
+    AEMU_SCOPED_TRACE("vkSignalSemaphoreGOOGLE");
+    auto vkEnc = HostConnection::get()->vkEncoder();
+    VkResult vkSignalSemaphoreGOOGLE_VkResult_return = (VkResult)0;
+    vkSignalSemaphoreGOOGLE_VkResult_return = vkEnc->vkSignalSemaphoreGOOGLE(device, pSignalInfo);
+    return vkSignalSemaphoreGOOGLE_VkResult_return;
+}
+static VkResult dynCheck_entry_vkSignalSemaphoreGOOGLE(
+    VkDevice device,
+    const VkSemaphoreSignalInfoGOOGLE* pSignalInfo)
+{
+    auto resources = ResourceTracker::get();
+    if (!resources->hasDeviceExtension(device, "VK_GOOGLE_host_semaphore_ops"))
+    {
+        sOnInvalidDynamicallyCheckedCall("vkSignalSemaphoreGOOGLE", "VK_GOOGLE_host_semaphore_ops");
+    }
+    AEMU_SCOPED_TRACE("vkSignalSemaphoreGOOGLE");
+    auto vkEnc = HostConnection::get()->vkEncoder();
+    VkResult vkSignalSemaphoreGOOGLE_VkResult_return = (VkResult)0;
+    vkSignalSemaphoreGOOGLE_VkResult_return = vkEnc->vkSignalSemaphoreGOOGLE(device, pSignalInfo);
+    return vkSignalSemaphoreGOOGLE_VkResult_return;
+}
+#endif
 void* goldfish_vulkan_get_proc_address(const char* name){
 #ifdef VK_VERSION_1_0
     if (!strcmp(name, "vkCreateInstance"))
@@ -6842,6 +6869,12 @@ void* goldfish_vulkan_get_proc_address(const char* name){
 #endif
 #ifdef VK_GOOGLE_linear_image_layout
     if (!strcmp(name, "vkGetLinearImageLayoutGOOGLE"))
+    {
+        return nullptr;
+    }
+#endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+    if (!strcmp(name, "vkSignalSemaphoreGOOGLE"))
     {
         return nullptr;
     }
@@ -8426,6 +8459,12 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     if (!strcmp(name, "vkGetLinearImageLayoutGOOGLE"))
     {
         return (void*)dynCheck_entry_vkGetLinearImageLayoutGOOGLE;
+    }
+#endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+    if (!strcmp(name, "vkSignalSemaphoreGOOGLE"))
+    {
+        return (void*)dynCheck_entry_vkSignalSemaphoreGOOGLE;
     }
 #endif
     return nullptr;
@@ -10080,6 +10119,13 @@ void* goldfish_vulkan_get_device_proc_address(VkDevice device, const char* name)
     {
         bool hasExt = resources->hasDeviceExtension(device, "VK_GOOGLE_linear_image_layout");
         return hasExt ? (void*)entry_vkGetLinearImageLayoutGOOGLE : nullptr;
+    }
+#endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+    if (!strcmp(name, "vkSignalSemaphoreGOOGLE"))
+    {
+        bool hasExt = resources->hasDeviceExtension(device, "VK_GOOGLE_host_semaphore_ops");
+        return hasExt ? (void*)entry_vkSignalSemaphoreGOOGLE : nullptr;
     }
 #endif
     return nullptr;

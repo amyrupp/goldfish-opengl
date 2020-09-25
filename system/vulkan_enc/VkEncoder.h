@@ -1843,6 +1843,11 @@ public:
         VkDeviceSize* pOffset,
         VkDeviceSize* pRowPitchAlignment);
 #endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+    VkResult vkSignalSemaphoreGOOGLE(
+    VkDevice device,
+        const VkSemaphoreSignalInfoGOOGLE* pSignalInfo);
+#endif
 
 private:
     class Impl;

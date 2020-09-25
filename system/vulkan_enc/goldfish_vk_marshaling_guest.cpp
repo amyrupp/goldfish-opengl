@@ -10372,6 +10372,30 @@ void unmarshal_VkImportPhysicalAddressGOOGLE(
 #endif
 #ifdef VK_GOOGLE_linear_image_layout
 #endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+void marshal_VkSemaphoreSignalInfoGOOGLE(
+    VulkanStreamGuest* vkStream,
+    const VkSemaphoreSignalInfoGOOGLE* forMarshaling)
+{
+    vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
+    marshal_extension_struct(vkStream, forMarshaling->pNext);
+    uint64_t cgen_var_372;
+    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_372, 1);
+    vkStream->write((uint64_t*)&cgen_var_372, 1 * 8);
+}
+
+void unmarshal_VkSemaphoreSignalInfoGOOGLE(
+    VulkanStreamGuest* vkStream,
+    VkSemaphoreSignalInfoGOOGLE* forUnmarshaling)
+{
+    vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
+    unmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext));
+    uint64_t cgen_var_373;
+    vkStream->read((uint64_t*)&cgen_var_373, 1 * 8);
+    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_373, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
+}
+
+#endif
 void marshal_extension_struct(
     VulkanStreamGuest* vkStream,
     const void* structExtension)
@@ -13247,6 +13271,12 @@ const char* api_opcode_to_string(
         case OP_vkGetLinearImageLayoutGOOGLE:
         {
             return "OP_vkGetLinearImageLayoutGOOGLE";
+        }
+#endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+        case OP_vkSignalSemaphoreGOOGLE:
+        {
+            return "OP_vkSignalSemaphoreGOOGLE";
         }
 #endif
         default:

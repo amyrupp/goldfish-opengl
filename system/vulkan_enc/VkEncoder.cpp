@@ -23207,5 +23207,56 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(
 }
 
 #endif
+#ifdef VK_GOOGLE_host_semaphore_ops
+VkResult VkEncoder::vkSignalSemaphoreGOOGLE(
+    VkDevice device,
+    const VkSemaphoreSignalInfoGOOGLE* pSignalInfo)
+{
+    EncoderAutoLock encoderLock(this);
+    mImpl->log("start vkSignalSemaphoreGOOGLE");
+    auto stream = mImpl->stream();
+    auto countingStream = mImpl->countingStream();
+    auto resources = mImpl->resources();
+    auto pool = mImpl->pool();
+    stream->setHandleMapping(resources->unwrapMapping());
+    VkDevice local_device;
+    VkSemaphoreSignalInfoGOOGLE* local_pSignalInfo;
+    local_device = device;
+    local_pSignalInfo = nullptr;
+    if (pSignalInfo)
+    {
+        local_pSignalInfo = (VkSemaphoreSignalInfoGOOGLE*)pool->alloc(sizeof(const VkSemaphoreSignalInfoGOOGLE));
+        deepcopy_VkSemaphoreSignalInfoGOOGLE(pool, pSignalInfo, (VkSemaphoreSignalInfoGOOGLE*)(local_pSignalInfo));
+    }
+    if (local_pSignalInfo)
+    {
+        transform_tohost_VkSemaphoreSignalInfoGOOGLE(mImpl->resources(), (VkSemaphoreSignalInfoGOOGLE*)(local_pSignalInfo));
+    }
+    countingStream->rewind();
+    {
+        uint64_t cgen_var_1567;
+        countingStream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1567, 1);
+        countingStream->write((uint64_t*)&cgen_var_1567, 1 * 8);
+        marshal_VkSemaphoreSignalInfoGOOGLE(countingStream, (VkSemaphoreSignalInfoGOOGLE*)(local_pSignalInfo));
+    }
+    uint32_t packetSize_vkSignalSemaphoreGOOGLE = 4 + 4 + (uint32_t)countingStream->bytesWritten();
+    countingStream->rewind();
+    uint32_t opcode_vkSignalSemaphoreGOOGLE = OP_vkSignalSemaphoreGOOGLE;
+    stream->write(&opcode_vkSignalSemaphoreGOOGLE, sizeof(uint32_t));
+    stream->write(&packetSize_vkSignalSemaphoreGOOGLE, sizeof(uint32_t));
+    uint64_t cgen_var_1568;
+    stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1568, 1);
+    stream->write((uint64_t*)&cgen_var_1568, 1 * 8);
+    marshal_VkSemaphoreSignalInfoGOOGLE(stream, (VkSemaphoreSignalInfoGOOGLE*)(local_pSignalInfo));
+    VkResult vkSignalSemaphoreGOOGLE_VkResult_return = (VkResult)0;
+    stream->read(&vkSignalSemaphoreGOOGLE_VkResult_return, sizeof(VkResult));
+    pool->freeAll();
+    countingStream->clearPool();
+    stream->clearPool();
+    mImpl->log("finish vkSignalSemaphoreGOOGLE");;
+    return vkSignalSemaphoreGOOGLE_VkResult_return;
+}
+
+#endif
 
 } // namespace goldfish_vk
