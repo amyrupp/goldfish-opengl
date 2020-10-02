@@ -94,6 +94,30 @@
       "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3deead11_87ca7a30",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-10-02T21:07:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "face43c5_ee4c5cc3",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
