@@ -16,22 +16,70 @@
 
 #include <errno.h>
 #include <log/log.h>
+#include <sys/socket.h>
 #include <sys/types.h>
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <linux/vm_sockets.h>
 #include <qemu_pipe_bp.h>
 
 namespace {
-int open_verbose(const char* name, int flags) {
+int open_verbose_path(const char* name, int flags) {
     const int fd = QEMU_PIPE_RETRY(open(name, flags));
     if (fd < 0) {
         ALOGE("%s:%d: Could not open '%s': %s",
               __func__, __LINE__, name, strerror(errno));
     }
     return fd;
+}
+
+int open_verbose_vsock(unsigned int port, int flags) {
+    const int fd = QEMU_PIPE_RETRY(socket(AF_VSOCK, SOCK_STREAM, 0));
+    if (fd < 0) {
+        ALOGE("rkir555 %s:%d socket failed with '%s' (%d)",
+              __func__, __LINE__, strerror(errno), errno);
+        return -1;
+    }
+
+    int r;
+
+    if (flags != 0) {
+        r = QEMU_PIPE_RETRY(fcntl(fd, F_SETFL, flags));
+        if (r < 0) {
+            ALOGE("rkir555 %s:%d fcntl failed with '%s' (%d)",
+                  __func__, __LINE__, strerror(errno), errno);
+            close(fd);
+            return -1;
+        }
+    }
+
+    struct sockaddr_vm sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.svm_family = AF_VSOCK;
+    sa.svm_port = port;
+    sa.svm_cid = VMADDR_CID_HOST;
+
+    r = QEMU_PIPE_RETRY(connect(fd, (struct sockaddr*)&sa, sizeof(sa)));
+    if (r < 0) {
+        ALOGE("rkir555 %s:%d connect failed with '%s' (%d)",
+              __func__, __LINE__, strerror(errno), errno);
+        close(fd);
+        return -1;
+    }
+
+    return fd;
+}
+
+int open_verbose(int flags) {
+    const int fd = open_verbose_vsock(5555, flags);
+    if (fd >= 0) {
+        return fd;
+    } else {
+        return open_verbose_path("/dev/goldfish_pipe", flags);
+    }
 }
 
 }  // namespace
@@ -44,7 +92,7 @@ int qemu_pipe_open_ns(const char* ns, const char* pipeName, int flags) {
         return -1;
     }
 
-    const int fd = open_verbose("/dev/goldfish_pipe", flags);
+    const int fd = open_verbose(flags);
     if (fd < 0) {
         return fd;
     }
