@@ -46,6 +46,30 @@
       "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7dca4e9_e4198855",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-10-02T21:05:17Z",
+      "side": 1,
+      "message": "To delete a VK_NULL_HANDLE seems to be against specs:\n\n\u003e VUID-vkFreeCommandBuffers-commandPool-parameter\n\u003e commandPool must be a valid VkCommandPool handle (https://www.khronos.org/registry/vulkan/specs/1.2-extensions/man/html/vkFreeCommandBuffers.html)\n\nmaybe we should handle these cases in on_vkFreeCommandBuffers in VkEncoder / ResourceTracker directly and skip everything including sending the commands back to host?",
+      "parentUuid": "1fd14175_ce61d0a2",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
