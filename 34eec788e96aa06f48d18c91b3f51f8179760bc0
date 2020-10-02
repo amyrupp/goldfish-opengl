@@ -70,6 +70,30 @@
       "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "face43c5_ee4c5cc3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-02T21:06:49Z",
+      "side": 1,
+      "message": "Spec language is around the command pool itself; individual command buffers are allowed to be null:\n\n\u003e VUID-vkFreeCommandBuffers-pCommandBuffers-00048\npCommandBuffers must be a valid pointer to an array of commandBufferCount VkCommandBuffer handles, each element of which must either be a valid handle or NULL",
+      "parentUuid": "e7dca4e9_e4198855",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 24
+      },
+      "revId": "34eec788e96aa06f48d18c91b3f51f8179760bc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
