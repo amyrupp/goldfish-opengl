@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "659b04b5_6361b36c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-05T18:10:55Z",
+      "side": 1,
+      "message": "does this mean 4K video is broken in that case? can you explain in more detail? would we still expect high resolution video to work at all?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "27ac976e64b22b47e8c324f130152c31932b342e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2407d73b_8e4da5be",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
