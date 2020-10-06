@@ -1,0 +1,27 @@
+cc_library_shared {
+    name: "libcodec2_goldfish_vp9dec",
+    vendor: true,
+    defaults: [
+        "libcodec2_goldfish-defaults",
+    ],
+
+    srcs: ["C2GoldfishVpxDec.cpp"],
+
+    shared_libs: ["libvpx"],
+
+    cflags: [
+        "-DVP9",
+    ],
+}
+
+cc_library_shared {
+    name: "libcodec2_goldfish_vp8dec",
+    vendor: true,
+    defaults: [
+        "libcodec2_goldfish-defaults",
+    ],
+
+    srcs: ["C2GoldfishVpxDec.cpp"],
+
+    shared_libs: ["libvpx"],
+}
