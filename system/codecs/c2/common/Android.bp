@@ -1,0 +1,28 @@
+cc_library {
+    name: "libgoldfish_codec2_common",
+    vendor: true,
+
+    defaults: [
+        "libcodec2-impl-defaults",
+    ],
+
+    srcs: [
+        "GoldfishComponentCommon.cpp",
+    ],
+
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libui",
+        "libutils",
+    ],
+
+    cflags: [
+      "-Werror",
+      "-Wall",
+    ],
+}
