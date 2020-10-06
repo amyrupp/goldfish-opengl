@@ -375,6 +375,9 @@ private:
             }
         }
 
+
+        ALOGW("allocatore handle %d", hostHandle);
+
         std::unique_ptr<cb_handle_30_t> handle =
             std::make_unique<cb_handle_30_t>(
                 host_memory_allocator.release(),
