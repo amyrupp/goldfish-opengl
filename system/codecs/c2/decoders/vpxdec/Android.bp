@@ -1,0 +1,27 @@
+cc_library_shared {
+    name: "libcodec2_goldfish_vp9dec",
+    defaults: [
+        "libcodec2_soft-defaults",
+        "libcodec2_soft_sanitize_all-defaults",
+    ],
+
+    srcs: ["C2GoldfishVpxDec.cpp"],
+
+    shared_libs: ["libvpx"],
+
+    cflags: [
+        "-DVP9",
+    ],
+}
+
+cc_library_shared {
+    name: "libcodec2_goldfish_vp8dec",
+    defaults: [
+        "libcodec2_soft-defaults",
+        "libcodec2_soft_sanitize_all-defaults",
+    ],
+
+    srcs: ["C2GoldfishVpxDec.cpp"],
+
+    shared_libs: ["libvpx"],
+}
