@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f7e1d7_cdebbb22",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1579844
+      },
+      "writtenOn": "2020-10-07T16:24:04Z",
+      "side": 1,
+      "message": "nit: should we log each time it is busy?",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 64
+      },
+      "revId": "e87d0ae2c1a02b0a2bc80182d0a8ff41dd53dd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
