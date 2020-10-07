@@ -22,6 +22,30 @@
       },
       "revId": "e87d0ae2c1a02b0a2bc80182d0a8ff41dd53dd08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbad767_7757fe6e",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-07T17:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f7e1d7_cdebbb22",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 64
+      },
+      "revId": "e87d0ae2c1a02b0a2bc80182d0a8ff41dd53dd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
