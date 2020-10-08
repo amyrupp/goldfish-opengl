@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005426253",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1405676?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "b29805a3_0f4a29f1",
+          "description": "Change to \"system/egl/egl.cpp\"",
+          "replacements": [
+            {
+              "path": "system/egl/egl.cpp",
+              "range": {
+                "startLine": 638,
+                "startChar": 22,
+                "endLine": 638,
+                "endChar": 31
+              },
+              "replacement": "Successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1e85473e_6a8b4add",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-08T19:43:57Z",
+      "side": 1,
+      "message": "Common typo found: \"Succesful\" -- should it be \"Successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 638,
+        "startChar": 22,
+        "endLine": 638,
+        "endChar": 31
+      },
+      "revId": "f3552b3e7f7739aab3a321af88a9f815a9265dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005426253",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1405676?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "f669419a_e6539143",
+          "description": "Change to \"system/egl/egl.cpp\"",
+          "replacements": [
+            {
+              "path": "system/egl/egl.cpp",
+              "range": {
+                "startLine": 755,
+                "startChar": 36,
+                "endLine": 755,
+                "endChar": 45
+              },
+              "replacement": "Successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f79a0193_5e973e32",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-08T19:43:57Z",
+      "side": 1,
+      "message": "Common typo found: \"Succesful\" -- should it be \"Successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 755,
+        "startChar": 36,
+        "endLine": 755,
+        "endChar": 45
+      },
+      "revId": "f3552b3e7f7739aab3a321af88a9f815a9265dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
