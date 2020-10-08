@@ -653,16 +653,16 @@ bool virtgpu_address_space_create_context_with_subdevice(
         subdevice_type,
     };
 
-    drm_virtgpu_execbuffer execbuffer = {
+
+
+
+    exbuf_no_notify execbuffer = {
         .flags = 0,
         .size = sizeof(words),
         .command = (uint64_t)(uintptr_t)(words),
-        .bo_handles = 0,
-        .num_bo_handles = 0,
-        .fence_fd = -1,
     };
 
-    int queue_work_err = drmIoctl(fd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
+    int queue_work_err = drmIoctl(fd, DRM_IOCTL_VIRTGPU_EXECBUFFER_NO_NOTIFY, &execbuffer);
 
     if (queue_work_err) {
         ALOGE("%s: failed with %d executing command buffer (%s)\n",  __func__,
