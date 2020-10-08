@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c283b72a_041d4bfb",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3402,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-08T18:31:11Z",
+      "side": 0,
+      "message": "this still needs to run on other VMM configs that need goldfish sync. Can we guard the old and new parts with !mFeatureInfo-\u003ehasVirtioGpuNativeSync and mFeatureInfo-\u003ehasVirtioGpuNativeSync?",
+      "revId": "ab89e17faf95f6180907067b5f79023972ef48c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
