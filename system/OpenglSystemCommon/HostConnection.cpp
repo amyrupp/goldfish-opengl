@@ -17,9 +17,7 @@
 
 #include "cutils/properties.h"
 
-#ifdef HOST_BUILD
 #include "android/base/Tracing.h"
-#endif
 
 #ifdef GOLDFISH_NO_GL
 struct gl_client_context_t {
@@ -364,9 +362,7 @@ HostConnection::HostConnection() :
     m_noHostError(true),
     m_rendernodeFd(-1),
     m_rendernodeFdOwned(false) {
-#ifdef HOST_BUILD
     android::base::initializeTracing();
-#endif
 }
 
 HostConnection::~HostConnection()

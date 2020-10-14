@@ -20,28 +20,7 @@
 namespace android {
 namespace base {
 
-#ifdef HOST_BUILD
 void initializeTracing();
-void enableTracing();
-void disableTracing();
-// Some platform tracing libraries such as Perfetto can be enabled/disabled at
-// runtime. Allow the user to query if they are disabled or not, and take
-// further action based on it. The use case is to enable/disable tracing on the
-// host alongside.
-bool isTracingEnabled();
-
-class ScopedTrace {
-public:
-    ScopedTrace(const char* name);
-    ~ScopedTrace();
-};
-
-class ScopedTraceDerived : public ScopedTrace {
-public:
-    void* member = nullptr;
-};
-#endif
-
 bool isTracingEnabled();
 
 class ScopedTraceGuest {
@@ -67,8 +46,4 @@ private:
 #define __AEMU_GENSYM1(x,y) __AEMU_GENSYM2(x,y)
 #define AEMU_GENSYM(x) __AEMU_GENSYM1(x,__COUNTER__)
 
-#ifdef HOST_BUILD
-#define AEMU_SCOPED_TRACE(tag) __attribute__ ((unused)) android::base::ScopedTrace AEMU_GENSYM(aemuScopedTrace_)(tag)
-#else
 #define AEMU_SCOPED_TRACE(tag) __attribute__ ((unused)) android::base::ScopedTraceGuest AEMU_GENSYM(aemuScopedTrace_)(tag)
-#endif

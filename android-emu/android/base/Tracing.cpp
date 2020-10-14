@@ -25,6 +25,9 @@
 namespace android {
 namespace base {
 
+void initializeTracing() {
+}
+
 bool isTracingEnabled() {
     return atrace_is_tag_enabled(ATRACE_TAG_GRAPHICS);
 }
