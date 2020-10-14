@@ -22,8 +22,18 @@
 
 #define VK_TRACE_TAG ATRACE_TAG_GRAPHICS
 
+#ifdef HOST_BUILD
+#include "vperfetto.h"
+#endif
+
 namespace android {
 namespace base {
+
+void initializeTracing() {
+#ifdef HOST_BUILD
+    vperfetto::initialize();
+#endif
+}
 
 bool isTracingEnabled() {
     return atrace_is_tag_enabled(ATRACE_TAG_GRAPHICS);

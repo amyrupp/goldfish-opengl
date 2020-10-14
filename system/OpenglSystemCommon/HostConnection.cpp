@@ -364,9 +364,7 @@ HostConnection::HostConnection() :
     m_noHostError(true),
     m_rendernodeFd(-1),
     m_rendernodeFdOwned(false) {
-#ifdef HOST_BUILD
     android::base::initializeTracing();
-#endif
 }
 
 HostConnection::~HostConnection()
