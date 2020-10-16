@@ -15,6 +15,7 @@
 */
 #include "QemuPipeStream.h"
 #include <qemu_pipe_bp.h>
+#include <algorithm>
 
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
@@ -186,7 +187,7 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
             continue;
         }
 
-        actual = qemu_pipe_read(m_sock, m_buf, kReadSize);
+        actual = qemu_pipe_read(m_sock, m_buf, std::min(kReadSize, remaining));
 
         if (actual == 0) {
             ALOGD("%s: Failed reading from pipe: %d", __FUNCTION__,  errno);
@@ -201,6 +202,8 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t writeSize, 
         if (!qemu_pipe_try_again(actual)) {
             ALOGD("%s: Error reading from pipe: %d", __FUNCTION__, errno);
             return NULL;
+        } else {
+            usleep(500);
         }
     }
 
@@ -242,6 +245,10 @@ int QemuPipeStream::recv(void *buf, size_t len)
         }
         if (res == 0) { /* EOF */
              break;
+        }
+        if (res < 0) {
+            ALOGE("rkir555 %s:%d errno=%d", __func__, __LINE__, errno);
+            return -1;
         }
         if (qemu_pipe_try_again(res)) {
             continue;
