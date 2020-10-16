@@ -26,6 +26,8 @@
 #include <unistd.h>
 #include <string.h>
 
+#include "android/base/Tracing.h"
+
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
@@ -119,7 +121,7 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
 
     uint32_t version = request.size;
 
-    context.ring_config->transfer_mode = 1;
+    context.ring_config->transfer_mode = 4;
     context.ring_config->host_consumed_pos = 0;
     context.ring_config->guest_write_pos = 0;
 
@@ -240,7 +242,7 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
         asg_context_create(
             (char*)ringPtr, (char*)bufferPtr, bufferSize);
 
-    context.ring_config->transfer_mode = 1;
+    context.ring_config->transfer_mode = 4;
     context.ring_config->host_consumed_pos = 0;
     context.ring_config->guest_write_pos = 0;
 
@@ -364,7 +366,8 @@ int AddressSpaceStream::commitBuffer(size_t size)
         m_usingTmpBuf = false;
         return 0;
     } else {
-        int res = type1Write(m_writeStart - m_buf, size);
+        AEMU_SCOPED_TRACE("type4");
+        int res = type4Write(m_writeStart - m_buf, size);
         advanceWrite();
         return res;
     }
@@ -373,6 +376,7 @@ int AddressSpaceStream::commitBuffer(size_t size)
 const unsigned char *AddressSpaceStream::readFully(void *ptr, size_t totalReadSize)
 {
 
+        AEMU_SCOPED_TRACE("readFully");
     unsigned char* userReadBuf = static_cast<unsigned char*>(ptr);
 
     if (!userReadBuf) {
@@ -499,7 +503,7 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
     }
 
     ensureType3Finished();
-    m_context.ring_config->transfer_mode = 1;
+    m_context.ring_config->transfer_mode = 4;
     m_written += size;
     return 0;
 }
@@ -695,11 +699,89 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
-    if (mb > 100.0f) {
+    if (mb > 20.0f) {
         ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
               mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
         m_notifs = 0;
         m_written = 0;
+    }
+
+    return 0;
+}
+
+int AddressSpaceStream::type4Write(uint32_t bufferOffset, size_t size) {
+    size_t sent = 0;
+    size_t sizeForRing = sizeof(struct asg_type1_xfer);
+
+    // Check the transfer id twice. Once at the beginning...
+    uint32_t currTransferId = __atomic_load_n(&m_context.ring_config->transfer_id, __ATOMIC_ACQUIRE);
+    m_context.ring_config->guest_write_pos += sizeForRing;
+    uint32_t hostConsumedBefore = m_context.ring_config->host_consumed_pos;
+
+    // host races to sleep
+
+    if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME) {
+        notifyAvailable();
+    }
+
+    // host races to sleep
+
+    // fprintf(stderr, "%s: guest write pos %u host write pos %u\n", __func__, m_context.ring_config->guest_write_pos, m_context.ring_config->host_consumed_pos);
+
+    struct asg_type1_xfer xfer = {
+        bufferOffset,
+        (uint32_t)size,
+    };
+
+    uint8_t* writeBufferBytes = (uint8_t*)(&xfer);
+
+    uint32_t maxOutstanding = 1;
+    uint32_t maxSteps = m_context.ring_config->buffer_size /
+            m_context.ring_config->flush_interval;
+
+    if (maxSteps > 1) maxOutstanding = maxSteps >> 1;
+
+    uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
+
+    while (ringAvailReadNow >= maxOutstanding) {
+        ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
+    }
+
+    while (sent < sizeForRing) {
+
+        long sentChunks = ring_buffer_write(
+            m_context.to_host,
+            writeBufferBytes + sent,
+            sizeForRing - sent, 1);
+
+        sent += sentChunks * (sizeForRing - sent);
+
+        if (isInError()) {
+            return -1;
+        }
+    }
+
+    m_written += size;
+
+    float mb = (float)m_written / 1048576.0f;
+    if (mb > 20.0f) {
+        ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
+              mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
+        m_notifs = 0;
+        m_written = 0;
+    }
+
+    // ... and again afterward with an increment.
+    if (m_context.ring_config->guest_write_pos != m_context.ring_config->host_consumed_pos) {
+        if (!__atomic_compare_exchange_n(
+                    &m_context.ring_config->transfer_id,
+                    &currTransferId,
+                    currTransferId + 1,
+                    false /* strong */,
+                    __ATOMIC_ACQ_REL,
+                    __ATOMIC_RELAXED)) {
+            notifyAvailable();
+        }
     }
 
     return 0;
