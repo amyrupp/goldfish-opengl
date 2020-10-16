@@ -25,6 +25,32 @@
       },
       "revId": "d6a5c97e6e42942ee67abb560075060a22fee9c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005581287",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1464604?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e2bb89aa_221fff18",
+        "filename": "system/OpenglSystemCommon/AddressSpaceStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-16T18:02:20Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 714,
+        "startChar": 23,
+        "endLine": 714,
+        "endChar": 24
+      },
+      "revId": "d6a5c97e6e42942ee67abb560075060a22fee9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
