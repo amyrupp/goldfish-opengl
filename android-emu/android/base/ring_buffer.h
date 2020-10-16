@@ -29,9 +29,9 @@ ANDROID_BEGIN_HEADER
 struct ring_buffer {
     uint32_t host_version;
     uint32_t guest_version;
-    uint32_t write_pos; // Atomically updated for the consumer
+    volatile uint32_t write_pos; // Atomically updated for the consumer
     uint32_t unused0[13]; // Separate cache line
-    uint32_t read_pos; // Atomically updated for the producer
+    volatile uint32_t read_pos; // Atomically updated for the producer
     uint32_t read_live_count;
     uint32_t read_yield_count;
     uint32_t read_sleep_us_count;

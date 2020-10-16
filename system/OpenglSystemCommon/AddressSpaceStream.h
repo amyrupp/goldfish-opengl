@@ -65,6 +65,7 @@ private:
     void ensureType1Finished();
     void ensureType3Finished();
     int type1Write(uint32_t offset, size_t size);
+    int type4Write(uint32_t offset, size_t size);
 
     bool m_virtioMode;
     struct address_space_ops m_ops;
