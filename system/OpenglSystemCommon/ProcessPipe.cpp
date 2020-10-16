@@ -145,11 +145,8 @@ static void sQemuPipeInit() {
     // Send a confirmation int to the host
     int32_t confirmInt = 100;
     ssize_t stat = 0;
-    do {
-        stat =
-            qemu_pipe_write(sProcPipe, (const char*)&confirmInt,
-                sizeof(confirmInt));
-    } while (stat < 0 && errno == EINTR);
+    stat = QEMU_PIPE_RETRY(
+        qemu_pipe_write(sProcPipe, &confirmInt, sizeof(confirmInt)));
 
     if (stat != sizeof(confirmInt)) { // failed
         qemu_pipe_close(sProcPipe);
@@ -159,12 +156,8 @@ static void sQemuPipeInit() {
     }
 
     // Ask the host for per-process unique ID
-    do {
-        stat =
-            qemu_pipe_read(sProcPipe, (char*)&sProcUID,
-                sizeof(sProcUID));
-    } while (stat < 0 && (errno == EINTR || errno == EAGAIN));
-
+    stat = QEMU_PIPE_RETRY(
+        qemu_pipe_read(sProcPipe, &sProcUID, sizeof(sProcUID)));
     if (stat != sizeof(sProcUID)) {
         qemu_pipe_close(sProcPipe);
         sProcPipe = 0;
