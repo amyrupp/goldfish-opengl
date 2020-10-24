@@ -2062,7 +2062,9 @@ public:
 
             VkMemoryAllocateInfo allocInfoForHost = *pAllocateInfo;
 
-            allocInfoForHost.allocationSize = blockSizeNeeded;
+            static constexpr VkDeviceSize kPadding = 4096;
+
+            allocInfoForHost.allocationSize = blockSizeNeeded + kPadding;
 
             // TODO: Support dedicated/external host visible allocation
             allocInfoForHost.pNext = nullptr;
@@ -2176,8 +2178,8 @@ public:
                     device,
                     pAllocateInfo->memoryTypeIndex,
                     nonCoherentAtomSize,
-                    hostMemInfo.allocationSize,
-                    hostMemInfo.mappedSize,
+                    hostMemInfo.allocationSize - kPadding,
+                    hostMemInfo.mappedSize - kPadding,
                     hostMemInfo.mappedPtr,
                     &hostMemAlloc);
 
