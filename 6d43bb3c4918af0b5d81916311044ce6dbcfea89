@@ -16,6 +16,46 @@
       "message": "PTAL -- tested working now",
       "revId": "6d43bb3c4918af0b5d81916311044ce6dbcfea89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e87fcdf_73a271da",
+        "filename": "shared/OpenglCodecCommon/GLESTextureUtils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-30T20:06:52Z",
+      "side": 1,
+      "message": "what about bptc?",
+      "revId": "6d43bb3c4918af0b5d81916311044ce6dbcfea89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d50b6eb_b1fb04ab",
+        "filename": "system/GLESv2_enc/GLESv2Validation.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-30T20:06:52Z",
+      "side": 1,
+      "message": "0x%x",
+      "range": {
+        "startLine": 1160,
+        "startChar": 34,
+        "endLine": 1160,
+        "endChar": 36
+      },
+      "revId": "6d43bb3c4918af0b5d81916311044ce6dbcfea89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
