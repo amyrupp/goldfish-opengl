@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1b16c8_9288c944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-10-31T00:58:51Z",
+      "side": 1,
+      "message": "There seems to be an infra outage https://buganizer.corp.google.com/issues/172063886 https://buganizer.corp.google.com/issues/172056243",
+      "revId": "17ccfe8c1f67b27b37469d5f74054cce78b086e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
