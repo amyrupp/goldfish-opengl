@@ -400,16 +400,15 @@ c2_status_t C2GoldfishVpxDec::onFlush_sm() {
     if (mFrameParallelMode) {
         // Flush decoder by passing nullptr data ptr and 0 size.
         // Ideally, this should never fail.
-        if (vpx_codec_decode(mCodecCtx, nullptr, 0, nullptr, 0)) {
+        if (vpx_codec_flush(mCtx)) {
             ALOGE("Failed to flush on2 decoder.");
             return C2_CORRUPTED;
         }
     }
 
     // Drop all the decoded frames in decoder.
-    vpx_codec_iter_t iter = nullptr;
-    while (vpx_codec_get_frame(mCodecCtx, &iter)) {
-    }
+     while ((mImg = vpx_codec_get_frame(mCtx))) {
+     }
 
     mSignalledError = false;
     mSignalledOutputEos = false;
@@ -442,69 +441,32 @@ status_t C2GoldfishVpxDec::initDecoder() {
     mSignalledOutputEos = false;
     mSignalledError = false;
 
-    if (!mCodecCtx) {
-        mCodecCtx = new vpx_codec_ctx_t;
-    }
-    if (!mCodecCtx) {
-        ALOGE("mCodecCtx is null");
-        return NO_MEMORY;
-    }
 
-    vpx_codec_dec_cfg_t cfg;
-    memset(&cfg, 0, sizeof(vpx_codec_dec_cfg_t));
-    cfg.threads = mCoreCount = GetCPUCoreCount();
+    mCtx = new vpx_codec_ctx_t;
+    mCtx->vpversion = mMode == MODE_VP8 ? 8 : 9;
 
-    vpx_codec_flags_t flags;
-    memset(&flags, 0, sizeof(vpx_codec_flags_t));
-    if (mFrameParallelMode)
-        flags |= VPX_CODEC_USE_FRAME_THREADING;
+    mCtx->version = mEnableAndroidNativeBuffers ? 200 : 100;
 
-    vpx_codec_err_t vpx_err;
-    if ((vpx_err =
-             vpx_codec_dec_init(mCodecCtx,
-                                mMode == MODE_VP8 ? &vpx_codec_vp8_dx_algo
-                                                  : &vpx_codec_vp9_dx_algo,
-                                &cfg, flags))) {
-        ALOGE("on2 decoder failed to initialize. (%d)", vpx_err);
+    int vpx_err = 0;
+    if ((vpx_err = vpx_codec_dec_init(mCtx))) {
+        ALOGE("vpx decoder failed to initialize. (%d)", vpx_err);
+        delete mCtx;
+        mCtx = NULL;
         return UNKNOWN_ERROR;
     }
 
-    if (mMode == MODE_VP9) {
-        using namespace std::string_literals;
-        for (int i = 0; i < mCoreCount; ++i) {
-            sp<ConverterThread> thread(new ConverterThread(mQueue));
-            mConverterThreads.push_back(thread);
-            if (thread->run(("vp9conv #"s + std::to_string(i)).c_str(),
-                            ANDROID_PRIORITY_AUDIO) != OK) {
-                return UNKNOWN_ERROR;
-            }
-        }
-    }
-
+    ALOGI("calling init GoldfishVPX ctx %p", mCtx);
     return OK;
+
 }
 
 status_t C2GoldfishVpxDec::destroyDecoder() {
-    if (mCodecCtx) {
-        vpx_codec_destroy(mCodecCtx);
-        delete mCodecCtx;
-        mCodecCtx = nullptr;
+    if (mCtx) {
+        ALOGI("calling destroying GoldfishVPX ctx %p", mCtx);
+        vpx_codec_destroy(mCtx);
+        delete mCtx;
+        mCtx = NULL;
     }
-    bool running = true;
-    for (const sp<ConverterThread> &thread : mConverterThreads) {
-        thread->requestExit();
-    }
-    while (running) {
-        mQueue->lock()->cond.broadcast();
-        running = false;
-        for (const sp<ConverterThread> &thread : mConverterThreads) {
-            if (thread->isRunning()) {
-                running = true;
-                break;
-            }
-        }
-    }
-    mConverterThreads.clear();
 
     return OK;
 }
@@ -623,7 +585,7 @@ void C2GoldfishVpxDec::process(const std::unique_ptr<C2Work> &work,
     if (inSize) {
         uint8_t *bitstream = const_cast<uint8_t *>(rView.data() + inOffset);
         vpx_codec_err_t err = vpx_codec_decode(
-            mCodecCtx, bitstream, inSize, &work->input.ordinal.frameIndex, 0);
+            mCtx, bitstream, inSize, &work->input.ordinal.frameIndex, 0);
         if (err != VPX_CODEC_OK) {
             ALOGE("on2 decoder failed to decode frame. err: %d", err);
             mSignalledError = true;
