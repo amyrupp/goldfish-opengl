@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005883739",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1451696?revision\u003d11",
+      "fixSuggestions": [
+        {
+          "fixId": "8e4cbfd3_3ea74b46",
+          "description": "Change to \"system/codecs/c2/decoders/base/include/goldfish_media_utils.h\"",
+          "replacements": [
+            {
+              "path": "system/codecs/c2/decoders/base/include/goldfish_media_utils.h",
+              "range": {
+                "startLine": 63,
+                "startChar": 56,
+                "endLine": 63,
+                "endChar": 63
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "30af5d00_6cbef187",
+        "filename": "system/codecs/c2/decoders/base/include/goldfish_media_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-02T22:18:13Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 63,
+        "startChar": 56,
+        "endLine": 63,
+        "endChar": 63
+      },
+      "revId": "e9ace7a054be40eccd1d874a6c688bbb2abce3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005883740",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1451696?revision\u003d11",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62d3a2e3_cc1debaa",
+        "filename": "system/codecs/c2/decoders/vpxdec/goldfish_vpx_defs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-02T22:18:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "e9ace7a054be40eccd1d874a6c688bbb2abce3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
