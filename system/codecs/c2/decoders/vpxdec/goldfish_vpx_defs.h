@@ -8,6 +8,7 @@
 #define VPX_IMG_FMT_HIGHBITDEPTH 0x800 /**< Image uses 16bit framebuffer. */
 
 typedef unsigned char uint8_t;
+typedef int vpx_codec_err_t;
 
 enum class RenderMode {
     RENDER_BY_HOST_GPU = 1,
