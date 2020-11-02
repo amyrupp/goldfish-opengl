@@ -17,9 +17,7 @@
 #pragma once
 
 #include <SimpleC2Component.h>
-
-#include "vpx/vp8dx.h"
-#include "vpx/vpx_decoder.h"
+#include "goldfish_vpx_defs.h"
 
 namespace android {
 
@@ -60,16 +58,18 @@ struct C2GoldfishVpxDec : public SimpleC2Component {
         std::shared_ptr<Mutexed<ConversionQueue>> mQueue;
     };
 
+    void setup_ctx_parameters(vpx_codec_ctx_t* ctx, int hostColorBufferId = -1);
+
     std::shared_ptr<IntfImpl> mIntf;
-    vpx_codec_ctx_t *mCodecCtx;
+    vpx_codec_ctx_t *mCtx;
     bool mFrameParallelMode; // Frame parallel is only supported by VP9 decoder.
+    vpx_image_t *mImg;
 
     uint32_t mWidth;
     uint32_t mHeight;
     bool mSignalledOutputEos;
     bool mSignalledError;
 
-    int mCoreCount;
     struct ConversionQueue {
         std::list<std::function<void()>> entries;
         Condition cond;
