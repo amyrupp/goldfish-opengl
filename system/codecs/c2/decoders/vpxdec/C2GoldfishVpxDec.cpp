@@ -367,7 +367,7 @@ C2GoldfishVpxDec::C2GoldfishVpxDec(const char *name, c2_node_id_t id,
                                    const std::shared_ptr<IntfImpl> &intfImpl)
     : SimpleC2Component(
           std::make_shared<SimpleInterface<IntfImpl>>(name, id, intfImpl)),
-      mIntf(intfImpl), mCodecCtx(nullptr), mCoreCount(1),
+      mIntf(intfImpl), mCtx(nullptr),
       mQueue(new Mutexed<ConversionQueue>) {}
 
 C2GoldfishVpxDec::~C2GoldfishVpxDec() { onRelease(); }
@@ -400,34 +400,22 @@ c2_status_t C2GoldfishVpxDec::onFlush_sm() {
     if (mFrameParallelMode) {
         // Flush decoder by passing nullptr data ptr and 0 size.
         // Ideally, this should never fail.
-        if (vpx_codec_decode(mCodecCtx, nullptr, 0, nullptr, 0)) {
+        if (vpx_codec_flush(mCtx)) {
             ALOGE("Failed to flush on2 decoder.");
             return C2_CORRUPTED;
         }
     }
 
     // Drop all the decoded frames in decoder.
-    vpx_codec_iter_t iter = nullptr;
-    while (vpx_codec_get_frame(mCodecCtx, &iter)) {
-    }
+     setup_ctx_parameters(mCtx);
+     while ((mImg = vpx_codec_get_frame(mCtx))) {
+     }
 
     mSignalledError = false;
     mSignalledOutputEos = false;
     return C2_OK;
 }
 
-static int GetCPUCoreCount() {
-    int cpuCoreCount = 1;
-#if defined(_SC_NPROCESSORS_ONLN)
-    cpuCoreCount = sysconf(_SC_NPROCESSORS_ONLN);
-#else
-    // _SC_NPROC_ONLN must be defined...
-    cpuCoreCount = sysconf(_SC_NPROC_ONLN);
-#endif
-    CHECK(cpuCoreCount >= 1);
-    ALOGV("Number of CPU cores: %d", cpuCoreCount);
-    return cpuCoreCount;
-}
 
 status_t C2GoldfishVpxDec::initDecoder() {
 #ifdef VP9
@@ -442,69 +430,34 @@ status_t C2GoldfishVpxDec::initDecoder() {
     mSignalledOutputEos = false;
     mSignalledError = false;
 
-    if (!mCodecCtx) {
-        mCodecCtx = new vpx_codec_ctx_t;
-    }
-    if (!mCodecCtx) {
-        ALOGE("mCodecCtx is null");
-        return NO_MEMORY;
-    }
 
-    vpx_codec_dec_cfg_t cfg;
-    memset(&cfg, 0, sizeof(vpx_codec_dec_cfg_t));
-    cfg.threads = mCoreCount = GetCPUCoreCount();
+    mCtx = new vpx_codec_ctx_t;
+    mCtx->vpversion = mMode == MODE_VP8 ? 8 : 9;
 
-    vpx_codec_flags_t flags;
-    memset(&flags, 0, sizeof(vpx_codec_flags_t));
-    if (mFrameParallelMode)
-        flags |= VPX_CODEC_USE_FRAME_THREADING;
+    const bool mEnableAndroidNativeBuffers = true;
 
-    vpx_codec_err_t vpx_err;
-    if ((vpx_err =
-             vpx_codec_dec_init(mCodecCtx,
-                                mMode == MODE_VP8 ? &vpx_codec_vp8_dx_algo
-                                                  : &vpx_codec_vp9_dx_algo,
-                                &cfg, flags))) {
-        ALOGE("on2 decoder failed to initialize. (%d)", vpx_err);
+    mCtx->version = mEnableAndroidNativeBuffers ? 200 : 100;
+
+    int vpx_err = 0;
+    if ((vpx_err = vpx_codec_dec_init(mCtx))) {
+        ALOGE("vpx decoder failed to initialize. (%d)", vpx_err);
+        delete mCtx;
+        mCtx = NULL;
         return UNKNOWN_ERROR;
     }
 
-    if (mMode == MODE_VP9) {
-        using namespace std::string_literals;
-        for (int i = 0; i < mCoreCount; ++i) {
-            sp<ConverterThread> thread(new ConverterThread(mQueue));
-            mConverterThreads.push_back(thread);
-            if (thread->run(("vp9conv #"s + std::to_string(i)).c_str(),
-                            ANDROID_PRIORITY_AUDIO) != OK) {
-                return UNKNOWN_ERROR;
-            }
-        }
-    }
-
+    ALOGI("calling init GoldfishVPX ctx %p", mCtx);
     return OK;
+
 }
 
 status_t C2GoldfishVpxDec::destroyDecoder() {
-    if (mCodecCtx) {
-        vpx_codec_destroy(mCodecCtx);
-        delete mCodecCtx;
-        mCodecCtx = nullptr;
+    if (mCtx) {
+        ALOGI("calling destroying GoldfishVPX ctx %p", mCtx);
+        vpx_codec_destroy(mCtx);
+        delete mCtx;
+        mCtx = NULL;
     }
-    bool running = true;
-    for (const sp<ConverterThread> &thread : mConverterThreads) {
-        thread->requestExit();
-    }
-    while (running) {
-        mQueue->lock()->cond.broadcast();
-        running = false;
-        for (const sp<ConverterThread> &thread : mConverterThreads) {
-            if (thread->isRunning()) {
-                running = true;
-                break;
-            }
-        }
-    }
-    mConverterThreads.clear();
 
     return OK;
 }
@@ -623,9 +576,9 @@ void C2GoldfishVpxDec::process(const std::unique_ptr<C2Work> &work,
     if (inSize) {
         uint8_t *bitstream = const_cast<uint8_t *>(rView.data() + inOffset);
         vpx_codec_err_t err = vpx_codec_decode(
-            mCodecCtx, bitstream, inSize, &work->input.ordinal.frameIndex, 0);
-        if (err != VPX_CODEC_OK) {
-            ALOGE("on2 decoder failed to decode frame. err: %d", err);
+            mCtx, bitstream, inSize, &work->input.ordinal.frameIndex, 0);
+        if (err != 0) {
+            ALOGE("on2 decoder failed to decode frame. err: ");
             mSignalledError = true;
             work->workletsProcessed = 1u;
             work->result = C2_CORRUPTED;
@@ -681,113 +634,45 @@ void copyOutputBufferToYuvPlanarFrame(
     }
 }
 
-static void convertYUV420Planar16ToY410(uint32_t *dst, const uint16_t *srcY,
-                                        const uint16_t *srcU,
-                                        const uint16_t *srcV, size_t srcYStride,
-                                        size_t srcUStride, size_t srcVStride,
-                                        size_t dstStride, size_t width,
-                                        size_t height) {
-
-    // Converting two lines at a time, slightly faster
-    for (size_t y = 0; y < height; y += 2) {
-        uint32_t *dstTop = (uint32_t *)dst;
-        uint32_t *dstBot = (uint32_t *)(dst + dstStride);
-        uint16_t *ySrcTop = (uint16_t *)srcY;
-        uint16_t *ySrcBot = (uint16_t *)(srcY + srcYStride);
-        uint16_t *uSrc = (uint16_t *)srcU;
-        uint16_t *vSrc = (uint16_t *)srcV;
-
-        uint32_t u01, v01, y01, y23, y45, y67, uv0, uv1;
-        size_t x = 0;
-        for (; x < width - 3; x += 4) {
-
-            u01 = *((uint32_t *)uSrc);
-            uSrc += 2;
-            v01 = *((uint32_t *)vSrc);
-            vSrc += 2;
-
-            y01 = *((uint32_t *)ySrcTop);
-            ySrcTop += 2;
-            y23 = *((uint32_t *)ySrcTop);
-            ySrcTop += 2;
-            y45 = *((uint32_t *)ySrcBot);
-            ySrcBot += 2;
-            y67 = *((uint32_t *)ySrcBot);
-            ySrcBot += 2;
-
-            uv0 = (u01 & 0x3FF) | ((v01 & 0x3FF) << 20);
-            uv1 = (u01 >> 16) | ((v01 >> 16) << 20);
-
-            *dstTop++ = 3 << 30 | ((y01 & 0x3FF) << 10) | uv0;
-            *dstTop++ = 3 << 30 | ((y01 >> 16) << 10) | uv0;
-            *dstTop++ = 3 << 30 | ((y23 & 0x3FF) << 10) | uv1;
-            *dstTop++ = 3 << 30 | ((y23 >> 16) << 10) | uv1;
-
-            *dstBot++ = 3 << 30 | ((y45 & 0x3FF) << 10) | uv0;
-            *dstBot++ = 3 << 30 | ((y45 >> 16) << 10) | uv0;
-            *dstBot++ = 3 << 30 | ((y67 & 0x3FF) << 10) | uv1;
-            *dstBot++ = 3 << 30 | ((y67 >> 16) << 10) | uv1;
-        }
-
-        // There should be at most 2 more pixels to process. Note that we don't
-        // need to consider odd case as the buffer is always aligned to even.
-        if (x < width) {
-            u01 = *uSrc;
-            v01 = *vSrc;
-            y01 = *((uint32_t *)ySrcTop);
-            y45 = *((uint32_t *)ySrcBot);
-            uv0 = (u01 & 0x3FF) | ((v01 & 0x3FF) << 20);
-            *dstTop++ = ((y01 & 0x3FF) << 10) | uv0;
-            *dstTop++ = ((y01 >> 16) << 10) | uv0;
-            *dstBot++ = ((y45 & 0x3FF) << 10) | uv0;
-            *dstBot++ = ((y45 >> 16) << 10) | uv0;
-        }
-
-        srcY += srcYStride * 2;
-        srcU += srcUStride;
-        srcV += srcVStride;
-        dst += dstStride * 2;
-    }
-
-    return;
+void C2GoldfishVpxDec::setup_ctx_parameters(vpx_codec_ctx_t* ctx,
+                                       int hostColorBufferId) {
+    ctx->width = mWidth;
+    ctx->height = mHeight;
+    ctx->hostColorBufferId = hostColorBufferId;
+    ctx->outputBufferWidth = mWidth;
+    ctx->outputBufferHeight = mHeight;
+    int32_t bpp = 1;
+    ctx->bpp =  bpp;
 }
 
-static void convertYUV420Planar16ToYUV420Planar(
-    uint8_t *dstY, uint8_t *dstU, uint8_t *dstV, const uint16_t *srcY,
-    const uint16_t *srcU, const uint16_t *srcV, size_t srcYStride,
-    size_t srcUStride, size_t srcVStride, size_t dstYStride, size_t dstUVStride,
-    size_t width, size_t height) {
-
-    for (size_t y = 0; y < height; ++y) {
-        for (size_t x = 0; x < width; ++x) {
-            dstY[x] = (uint8_t)(srcY[x] >> 2);
-        }
-
-        srcY += srcYStride;
-        dstY += dstYStride;
-    }
-
-    for (size_t y = 0; y < (height + 1) / 2; ++y) {
-        for (size_t x = 0; x < (width + 1) / 2; ++x) {
-            dstU[x] = (uint8_t)(srcU[x] >> 2);
-            dstV[x] = (uint8_t)(srcV[x] >> 2);
-        }
-
-        srcU += srcUStride;
-        srcV += srcVStride;
-        dstU += dstUVStride;
-        dstV += dstUVStride;
-    }
-    return;
-}
 status_t
 C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
                                const std::unique_ptr<C2Work> &work) {
     if (!(work && pool))
         return BAD_VALUE;
 
-    vpx_codec_iter_t iter = nullptr;
-    vpx_image_t *img = vpx_codec_get_frame(mCodecCtx, &iter);
+    // now get the block
+    uint32_t format = HAL_PIXEL_FORMAT_YV12;
+    std::shared_ptr<C2GraphicBlock> block;
+    C2MemoryUsage usage = {C2MemoryUsage::CPU_READ, C2MemoryUsage::CPU_WRITE};
+    c2_status_t err = pool->fetchGraphicBlock(align(mWidth, 16), mHeight,
+                                              format, usage, &block);
+    if (err != C2_OK) {
+        ALOGE("fetchGraphicBlock for Output failed with status %d", err);
+        work->result = err;
+        return UNKNOWN_ERROR;
+    }
+
+    {
+        auto c2Handle = block->handle();
+        native_handle_t *grallocHandle = UnwrapNativeCodec2GrallocHandle(c2Handle);
+        cb_handle_t *cbhandle = (cb_handle_t*)grallocHandle;
+        DDD("found handle %d", cbhandle->hostHandle);
+        int hostColorBufferId = cbhandle->hostHandle;
+        setup_ctx_parameters(mCtx, hostColorBufferId);
+    }
+
+    vpx_image_t *img = vpx_codec_get_frame(mCtx);
 
     if (!img)
         return NOT_ENOUGH_DATA;
@@ -818,8 +703,6 @@ C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
         return false;
     }
 
-    std::shared_ptr<C2GraphicBlock> block;
-    uint32_t format = HAL_PIXEL_FORMAT_YV12;
     if (img->fmt == VPX_IMG_FMT_I42016) {
         IntfImpl::Lock lock = mIntf->lock();
         std::shared_ptr<C2StreamColorAspectsTuning::output>
@@ -831,14 +714,6 @@ C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
             format = HAL_PIXEL_FORMAT_RGBA_1010102;
         }
     }
-    C2MemoryUsage usage = {C2MemoryUsage::CPU_READ, C2MemoryUsage::CPU_WRITE};
-    c2_status_t err = pool->fetchGraphicBlock(align(mWidth, 16), mHeight,
-                                              format, usage, &block);
-    if (err != C2_OK) {
-        ALOGE("fetchGraphicBlock for Output failed with status %d", err);
-        work->result = err;
-        return UNKNOWN_ERROR;
-    }
 
     C2GraphicView wView = block->map().get();
     if (wView.error()) {
@@ -847,77 +722,11 @@ C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
         return UNKNOWN_ERROR;
     }
 
-    {
-        auto c2Handle = block->handle();
-        native_handle_t *grallocHandle = UnwrapNativeCodec2GrallocHandle(c2Handle);
-        cb_handle_t *cbhandle = (cb_handle_t*)grallocHandle;
-        DDD("found handle %d", cbhandle->hostHandle);
-    }
     ALOGV("provided (%dx%d) required (%dx%d), out frameindex %lld",
           block->width(), block->height(), mWidth, mHeight,
           ((c2_cntr64_t *)img->user_priv)->peekll());
 
-    uint8_t *dstY =
-        const_cast<uint8_t *>(wView.data()[C2PlanarLayout::PLANE_Y]);
-    uint8_t *dstU =
-        const_cast<uint8_t *>(wView.data()[C2PlanarLayout::PLANE_U]);
-    uint8_t *dstV =
-        const_cast<uint8_t *>(wView.data()[C2PlanarLayout::PLANE_V]);
 
-    size_t srcYStride = img->stride[VPX_PLANE_Y];
-    size_t srcUStride = img->stride[VPX_PLANE_U];
-    size_t srcVStride = img->stride[VPX_PLANE_V];
-    C2PlanarLayout layout = wView.layout();
-    size_t dstYStride = layout.planes[C2PlanarLayout::PLANE_Y].rowInc;
-    size_t dstUVStride = layout.planes[C2PlanarLayout::PLANE_U].rowInc;
-
-    if (img->fmt == VPX_IMG_FMT_I42016) {
-        const uint16_t *srcY = (const uint16_t *)img->planes[VPX_PLANE_Y];
-        const uint16_t *srcU = (const uint16_t *)img->planes[VPX_PLANE_U];
-        const uint16_t *srcV = (const uint16_t *)img->planes[VPX_PLANE_V];
-
-        if (format == HAL_PIXEL_FORMAT_RGBA_1010102) {
-            Mutexed<ConversionQueue>::Locked queue(*mQueue);
-            size_t i = 0;
-            constexpr size_t kHeight = 64;
-            for (; i < mHeight; i += kHeight) {
-                queue->entries.push_back(
-                    [dstY, srcY, srcU, srcV, srcYStride, srcUStride, srcVStride,
-                     dstYStride, width = mWidth,
-                     height = std::min(mHeight - i, kHeight)] {
-                        convertYUV420Planar16ToY410(
-                            (uint32_t *)dstY, srcY, srcU, srcV, srcYStride / 2,
-                            srcUStride / 2, srcVStride / 2,
-                            dstYStride / sizeof(uint32_t), width, height);
-                    });
-                srcY += srcYStride / 2 * kHeight;
-                srcU += srcUStride / 2 * (kHeight / 2);
-                srcV += srcVStride / 2 * (kHeight / 2);
-                dstY += dstYStride * kHeight;
-            }
-            CHECK_EQ(0u, queue->numPending);
-            queue->numPending = queue->entries.size();
-            while (queue->numPending > 0) {
-                queue->cond.signal();
-                queue.waitForCondition(queue->cond);
-            }
-        } else {
-            convertYUV420Planar16ToYUV420Planar(
-                dstY, dstU, dstV, srcY, srcU, srcV, srcYStride / 2,
-                srcUStride / 2, srcVStride / 2, dstYStride, dstUVStride, mWidth,
-                mHeight);
-        }
-    } else {
-        const uint8_t *srcY = (const uint8_t *)img->planes[VPX_PLANE_Y];
-        const uint8_t *srcU = (const uint8_t *)img->planes[VPX_PLANE_U];
-        const uint8_t *srcV = (const uint8_t *)img->planes[VPX_PLANE_V];
-
-        (void)srcY;
-        (void)srcU;
-        (void)srcV;
-        DDD("hubodebug: %s %d doing work now", __func__, __LINE__);
-        //copyOutputBufferToYuvPlanarFrame( dstY, dstU, dstV, srcY, srcU, srcV, srcYStride, srcUStride, srcVStride, dstYStride, dstUVStride, mWidth, mHeight);
-    }
     finishWork(((c2_cntr64_t *)img->user_priv)->peekull(), work,
                std::move(block));
     return OK;
