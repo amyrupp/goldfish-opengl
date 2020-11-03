@@ -1,0 +1,20 @@
+cc_library_shared {
+    name: "libcodec2_goldfish_avcdec",
+    vendor: true,
+    defaults: [
+        "libcodec2_goldfish-defaults",
+    ],
+
+    srcs: ["C2GoldfishAvcDec.cpp",
+        "MediaH264Decoder.cpp",
+    ],
+
+    shared_libs: ["libvpx",
+	    "android.hardware.graphics.allocator@3.0",
+		"android.hardware.graphics.mapper@3.0",
+    ],
+
+   header_libs: [
+    "libgralloc_cb.ranchu",
+    ],
+}
