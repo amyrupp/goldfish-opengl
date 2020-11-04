@@ -52,7 +52,7 @@ namespace android {
 
 namespace {
 constexpr size_t kMinInputBufferSize = 2 * 1024 * 1024;
-constexpr char COMPONENT_NAME[] = "c2.goldfish.avc.decoder";
+constexpr char COMPONENT_NAME[] = "c2.goldfish.h264.decoder";
 constexpr uint32_t kDefaultOutputDelay = 8;
 /* avc specification allows for a maximum delay of 16 frames.
    As soft avc decoder supports interlaced, this delay would be 32 fields.
@@ -622,6 +622,7 @@ void C2GoldfishAvcDec::process(
         return;
     }
 
+    DDD("process work");
     size_t inOffset = 0u;
     size_t inSize = 0u;
     uint32_t workIndex = work->input.ordinal.frameIndex.peeku() & 0xFFFFFFFF;

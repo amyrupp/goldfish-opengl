@@ -245,6 +245,7 @@ GoldfishComponentStore::GoldfishComponentStore()
 //    emplace("libcodec2_goldfish_avcdec.so");
     emplace("libcodec2_goldfish_vp8dec.so");
     emplace("libcodec2_goldfish_vp9dec.so");
+    emplace("libcodec2_goldfish_avcdec.so");
 }
 
 c2_status_t
