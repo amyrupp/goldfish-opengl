@@ -390,12 +390,12 @@ c2_status_t C2GoldfishAvcDec::onFlush_sm() {
         return C2_NO_MEMORY;
     }
 
+    mContext->flush();
     while (true) {
 
         setDecodeArgs(nullptr, nullptr, 0, 0, 0);
-        //(void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-        // MUST TODO: check if flush is done
-        if (1) {
+        mImg = mContext->getImage();
+        if (mImg.data == nullptr) {
             resetPlugin();
             break;
         }
@@ -469,6 +469,7 @@ bool C2GoldfishAvcDec::getVuiParams() {
 }
 
 status_t C2GoldfishAvcDec::setFlushMode() {
+    mContext->flush();
     return OK;
 }
 
@@ -743,9 +744,9 @@ c2_status_t C2GoldfishAvcDec::drainInternal(
             work->workletsProcessed = 1u;
             return C2_CORRUPTED;
         }
-//        (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-        // MUST TODO: check if done flushing
-        if (1) {
+        // TODO: maybe keep rendering to screen
+        mImg = mContext->getImage();
+        if (mImg.data != nullptr) {
             finishWork(1, work);
         } else {
             fillEmptyWork(work);
