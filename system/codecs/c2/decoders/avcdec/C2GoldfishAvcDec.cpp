@@ -446,6 +446,12 @@ bool C2GoldfishAvcDec::setDecodeArgs(C2ReadView *inBuffer,
         layout = outBuffer->layout();
         displayStride = layout.planes[C2PlanarLayout::PLANE_Y].rowInc;
     }
+
+        //= tsMarker;
+        mInPBuffer = const_cast<uint8_t *>(inBuffer->data() + inOffset);
+        mInPBufferSize = inSize;
+        mInTsMarker = tsMarker;
+
     //uint32_t displayHeight = mHeight;
     //size_t lumaSize = displayStride * displayHeight;
     //size_t chromaSize = lumaSize >> 2;
@@ -666,6 +672,14 @@ void C2GoldfishAvcDec::process(
             GETTIME(&mTimeStart, nullptr);
             TIME_DIFF(mTimeEnd, mTimeStart, delay);
             //(void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
+            h264_result_t h264Res = mContext->decodeFrame(mInPBuffer, mInPBufferSize, mInTsMarker);
+            mConsumedBytes = h264Res.bytesProcessed;
+
+            if (mHeaderDecoded >= 0) {
+                    mImg = mContext->renderOnHostAndReturnImageMetadata(mHostColorBufferId);
+            } else {
+                    mImg = mContext->getImage();
+            }
             uint32_t decodeTime;
             GETTIME(&mTimeEnd, nullptr);
             TIME_DIFF(mTimeStart, mTimeEnd, decodeTime);
@@ -683,10 +697,10 @@ void C2GoldfishAvcDec::process(
 //            (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
         }
         (void)getVuiParams();
-        if (1) {
-            finishWork(1, work);
+        if (mImg.data != nullptr) {
+            finishWork(mImg.pts, work);
         }
-        inPos += 0; // MUST TODO: return the number of bytes consumed
+        inPos += mConsumedBytes;
     }
     if (eos) {
         drainInternal(DRAIN_COMPONENT_WITH_EOS, pool, work);

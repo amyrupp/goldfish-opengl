@@ -96,6 +96,12 @@ private:
 
     int mHostColorBufferId {-1};
 
+     h264_image_t mImg {};
+    uint32_t mConsumedBytes {0};
+    uint8_t*    mInPBuffer {nullptr};
+    uint32_t    mInPBufferSize;
+    uint32_t    mInTsMarker;
+
     //size_t mNumCores;
     //uint32_t mOutputDelay;
     uint32_t mWidth;
