@@ -62,8 +62,7 @@ private:
     status_t createDecoder();
     status_t setParams(size_t stride);
     status_t initDecoder();
-    bool setDecodeArgs(ivd_video_decode_ip_t *ps_decode_ip,
-                       ivd_video_decode_op_t *ps_decode_op,
+    bool setDecodeArgs(
                        C2ReadView *inBuffer,
                        C2GraphicView *outBuffer,
                        size_t inOffset,
@@ -92,14 +91,13 @@ private:
         kPreferContainer,
     };
 
-    iv_obj_t *mDecHandle;
     std::shared_ptr<C2GraphicBlock> mOutBlock;
     uint8_t *mOutBufferFlush;
 
     int mHostColorBufferId {-1};
 
-    size_t mNumCores;
-    uint32_t mOutputDelay;
+    //size_t mNumCores;
+    //uint32_t mOutputDelay;
     uint32_t mWidth;
     uint32_t mHeight;
     uint32_t mStride;

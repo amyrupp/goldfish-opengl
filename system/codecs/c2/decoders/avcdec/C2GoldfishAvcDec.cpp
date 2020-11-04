@@ -17,6 +17,16 @@
 //#define LOG_NDEBUG 0
 #define LOG_TAG "C2GoldfishAvcDec"
 #include <log/log.h>
+#include <media/stagefright/foundation/AUtils.h>
+#include <media/stagefright/foundation/MediaDefs.h>
+
+#include <C2AllocatorGralloc.h>
+#include <C2PlatformSupport.h>
+//#include <android/hardware/graphics/common/1.0/types.h>
+
+#include <android/hardware/graphics/allocator/3.0/IAllocator.h>
+#include <android/hardware/graphics/mapper/3.0/IMapper.h>
+#include <hidl/LegacySupport.h>
 
 #include <media/stagefright/foundation/MediaDefs.h>
 
@@ -24,6 +34,10 @@
 #include <C2PlatformSupport.h>
 #include <Codec2Mapper.h>
 #include <SimpleC2Interface.h>
+#include <C2Debug.h>
+#include <C2PlatformSupport.h>
+#include <SimpleC2Interface.h>
+#include <gralloc_cb_bp.h>
 
 #include "C2GoldfishAvcDec.h"
 
@@ -315,20 +329,9 @@ private:
     std::shared_ptr<C2StreamPixelFormatInfo::output> mPixelFormat;
 };
 
-static size_t getCpuCoreCount() {
-    long cpuCoreCount = 1;
-#if defined(_SC_NPROCESSORS_ONLN)
-    cpuCoreCount = sysconf(_SC_NPROCESSORS_ONLN);
-#else
-    // _SC_NPROC_ONLN must be defined...
-    cpuCoreCount = sysconf(_SC_NPROC_ONLN);
-#endif
-    CHECK(cpuCoreCount >= 1);
-    ALOGV("Number of CPU cores: %ld", cpuCoreCount);
-    return (size_t)cpuCoreCount;
-}
 
-static void *ivd_aligned_malloc(void *ctxt, WORD32 alignment, WORD32 size) {
+
+static void *ivd_aligned_malloc(void *ctxt, uint32_t alignment, uint32_t size) {
     (void) ctxt;
     return memalign(alignment, size);
 }
@@ -344,15 +347,11 @@ C2GoldfishAvcDec::C2GoldfishAvcDec(
         const std::shared_ptr<IntfImpl> &intfImpl)
     : SimpleC2Component(std::make_shared<SimpleInterface<IntfImpl>>(name, id, intfImpl)),
       mIntf(intfImpl),
-      mDecHandle(nullptr),
       mOutBufferFlush(nullptr),
-      mOutputDelay(kDefaultOutputDelay),
       mWidth(320),
       mHeight(240),
       mHeaderDecoded(false),
       mOutIndex(0u) {
-    GENERATE_FILE_NAMES();
-    CREATE_DUMP_FILE(mInFile);
 }
 
 C2GoldfishAvcDec::~C2GoldfishAvcDec() {
@@ -392,12 +391,11 @@ c2_status_t C2GoldfishAvcDec::onFlush_sm() {
     }
 
     while (true) {
-        ivd_video_decode_ip_t s_decode_ip;
-        ivd_video_decode_op_t s_decode_op;
 
-        setDecodeArgs(&s_decode_ip, &s_decode_op, nullptr, nullptr, 0, 0, 0);
-        (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-        if (0 == s_decode_op.u4_output_present) {
+        setDecodeArgs(nullptr, nullptr, 0, 0, 0);
+        //(void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
+        // MUST TODO: check if flush is done
+        if (1) {
             resetPlugin();
             break;
         }
@@ -412,8 +410,8 @@ c2_status_t C2GoldfishAvcDec::onFlush_sm() {
 }
 
 status_t C2GoldfishAvcDec::createDecoder() {
-    const bool mRenderMode = true; //TODO fix this
-    mContext.reset(new MediaH264Decoder(mRenderMode));
+    //const bool mRenderMode = true; //TODO fix this
+    mContext.reset(new MediaH264Decoder(RenderMode::RENDER_BY_HOST_GPU));
     mContext->initH264Context(mWidth,
                               mHeight,
                               mWidth,
@@ -424,7 +422,7 @@ status_t C2GoldfishAvcDec::createDecoder() {
 
 
 status_t C2GoldfishAvcDec::setParams(size_t stride) {
-
+    (void)stride;
     return OK;
 }
 
@@ -437,58 +435,25 @@ status_t C2GoldfishAvcDec::initDecoder() {
     return OK;
 }
 
-bool C2GoldfishAvcDec::setDecodeArgs(ivd_video_decode_ip_t *ps_decode_ip,
-                                 ivd_video_decode_op_t *ps_decode_op,
-                                 C2ReadView *inBuffer,
+bool C2GoldfishAvcDec::setDecodeArgs(C2ReadView *inBuffer,
                                  C2GraphicView *outBuffer,
                                  size_t inOffset,
                                  size_t inSize,
                                  uint32_t tsMarker) {
-    uint32_t displayStride = mStride;
+    uint32_t displayStride = mStride; (void)inBuffer; (void)inOffset; (void)inSize; (void)tsMarker;
     if (outBuffer) {
         C2PlanarLayout layout;
         layout = outBuffer->layout();
         displayStride = layout.planes[C2PlanarLayout::PLANE_Y].rowInc;
     }
-    uint32_t displayHeight = mHeight;
-    size_t lumaSize = displayStride * displayHeight;
-    size_t chromaSize = lumaSize >> 2;
+    //uint32_t displayHeight = mHeight;
+    //size_t lumaSize = displayStride * displayHeight;
+    //size_t chromaSize = lumaSize >> 2;
 
     if (mStride != displayStride) {
         mStride = displayStride;
         if (OK != setParams(mStride)) return false;
     }
-
-    ps_decode_ip->u4_size = sizeof(ivd_video_decode_ip_t);
-    ps_decode_ip->e_cmd = IVD_CMD_VIDEO_DECODE;
-    if (inBuffer) {
-        ps_decode_ip->u4_ts = tsMarker;
-        ps_decode_ip->pv_stream_buffer = const_cast<uint8_t *>(inBuffer->data() + inOffset);
-        ps_decode_ip->u4_num_Bytes = inSize;
-    } else {
-        ps_decode_ip->u4_ts = 0;
-        ps_decode_ip->pv_stream_buffer = nullptr;
-        ps_decode_ip->u4_num_Bytes = 0;
-    }
-    ps_decode_ip->s_out_buffer.u4_min_out_buf_size[0] = lumaSize;
-    ps_decode_ip->s_out_buffer.u4_min_out_buf_size[1] = chromaSize;
-    ps_decode_ip->s_out_buffer.u4_min_out_buf_size[2] = chromaSize;
-    if (outBuffer) {
-        if (outBuffer->height() < displayHeight) {
-            ALOGE("Output buffer too small: provided (%dx%d) required (%ux%u)",
-                  outBuffer->width(), outBuffer->height(), displayStride, displayHeight);
-            return false;
-        }
-        ps_decode_ip->s_out_buffer.pu1_bufs[0] = outBuffer->data()[C2PlanarLayout::PLANE_Y];
-        ps_decode_ip->s_out_buffer.pu1_bufs[1] = outBuffer->data()[C2PlanarLayout::PLANE_U];
-        ps_decode_ip->s_out_buffer.pu1_bufs[2] = outBuffer->data()[C2PlanarLayout::PLANE_V];
-    } else {
-        ps_decode_ip->s_out_buffer.pu1_bufs[0] = mOutBufferFlush;
-        ps_decode_ip->s_out_buffer.pu1_bufs[1] = mOutBufferFlush + lumaSize;
-        ps_decode_ip->s_out_buffer.pu1_bufs[2] = mOutBufferFlush + lumaSize + chromaSize;
-    }
-    ps_decode_ip->s_out_buffer.u4_num_bufs = 3;
-    ps_decode_op->u4_size = sizeof(ivd_video_decode_op_t);
 
     return true;
 }
@@ -605,10 +570,6 @@ void C2GoldfishAvcDec::finishWork(uint64_t index, const std::unique_ptr<C2Work> 
 }
 
 c2_status_t C2GoldfishAvcDec::ensureDecoderState(const std::shared_ptr<C2BlockPool> &pool) {
-    if (!mDecHandle) {
-        ALOGE("not supposed to be here, invalid decoder context");
-        return C2_CORRUPTED;
-    }
     if (mOutBlock &&
             (mOutBlock->width() != ALIGN32(mWidth) || mOutBlock->height() != mHeight)) {
         mOutBlock.reset();
@@ -682,8 +643,6 @@ void C2GoldfishAvcDec::process(
             return;
         }
 
-        ivd_video_decode_ip_t s_decode_ip;
-        ivd_video_decode_op_t s_decode_op;
         {
             C2GraphicView wView = mOutBlock->map().get();
             if (wView.error()) {
@@ -691,8 +650,7 @@ void C2GoldfishAvcDec::process(
                 work->result = wView.error();
                 return;
             }
-            if (!setDecodeArgs(&s_decode_ip, &s_decode_op, &rView, &wView,
-                               inOffset + inPos, inSize - inPos, workIndex)) {
+            if (!setDecodeArgs(&rView, &wView, inOffset + inPos, inSize - inPos, workIndex)) {
                 mSignalledError = true;
                 work->workletsProcessed = 1u;
                 work->result = C2_CORRUPTED;
@@ -704,29 +662,16 @@ void C2GoldfishAvcDec::process(
                 setParams(mStride);
             }
 
-            WORD32 delay;
+            uint32_t delay;
             GETTIME(&mTimeStart, nullptr);
             TIME_DIFF(mTimeEnd, mTimeStart, delay);
-            (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-            WORD32 decodeTime;
+            //(void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
+            uint32_t decodeTime;
             GETTIME(&mTimeEnd, nullptr);
             TIME_DIFF(mTimeStart, mTimeEnd, decodeTime);
-            ALOGV("decodeTime=%6d delay=%6d numBytes=%6d", decodeTime, delay,
-                  s_decode_op.u4_num_bytes_consumed);
         }
-        if (IVD_MEM_ALLOC_FAILED == (s_decode_op.u4_error_code & IVD_ERROR_MASK)) {
-            ALOGE("allocation failure in decoder");
-            mSignalledError = true;
-            work->workletsProcessed = 1u;
-            work->result = C2_CORRUPTED;
-            return;
-        } else if (IVD_STREAM_WIDTH_HEIGHT_NOT_SUPPORTED == (s_decode_op.u4_error_code & IVD_ERROR_MASK)) {
-            ALOGE("unsupported resolution : %dx%d", mWidth, mHeight);
-            mSignalledError = true;
-            work->workletsProcessed = 1u;
-            work->result = C2_CORRUPTED;
-            return;
-        } else if (IVD_RES_CHANGED == (s_decode_op.u4_error_code & IVD_ERROR_MASK)) {
+        //TODO: handle res change
+        if (0) {
             ALOGV("resolution changed");
             drainInternal(DRAIN_COMPONENT_NO_EOS, pool, work);
             resetDecoder();
@@ -735,66 +680,13 @@ void C2GoldfishAvcDec::process(
 
             /* Decode header and get new dimensions */
             setParams(mStride);
-            (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-        } else if (IS_IVD_FATAL_ERROR(s_decode_op.u4_error_code)) {
-            ALOGE("Fatal error in decoder 0x%x", s_decode_op.u4_error_code);
-            mSignalledError = true;
-            work->workletsProcessed = 1u;
-            work->result = C2_CORRUPTED;
-            return;
-        }
-        if (s_decode_op.i4_reorder_depth >= 0 && mOutputDelay != s_decode_op.i4_reorder_depth) {
-            mOutputDelay = s_decode_op.i4_reorder_depth;
-            ALOGV("New Output delay %d ", mOutputDelay);
-
-            C2PortActualDelayTuning::output outputDelay(mOutputDelay);
-            std::vector<std::unique_ptr<C2SettingResult>> failures;
-            c2_status_t err =
-                mIntf->config({&outputDelay}, C2_MAY_BLOCK, &failures);
-            if (err == OK) {
-                work->worklets.front()->output.configUpdate.push_back(
-                    C2Param::Copy(outputDelay));
-            } else {
-                ALOGE("Cannot set output delay");
-                mSignalledError = true;
-                work->workletsProcessed = 1u;
-                work->result = C2_CORRUPTED;
-                return;
-            }
-        }
-        if (0 < s_decode_op.u4_pic_wd && 0 < s_decode_op.u4_pic_ht) {
-            if (mHeaderDecoded == false) {
-                mHeaderDecoded = true;
-                mStride = ALIGN32(s_decode_op.u4_pic_wd);
-                setParams(mStride);
-            }
-            if (s_decode_op.u4_pic_wd != mWidth || s_decode_op.u4_pic_ht != mHeight) {
-                mWidth = s_decode_op.u4_pic_wd;
-                mHeight = s_decode_op.u4_pic_ht;
-                CHECK_EQ(0u, s_decode_op.u4_output_present);
-
-                C2StreamPictureSizeInfo::output size(0u, mWidth, mHeight);
-                std::vector<std::unique_ptr<C2SettingResult>> failures;
-                c2_status_t err = mIntf->config({&size}, C2_MAY_BLOCK, &failures);
-                if (err == OK) {
-                    work->worklets.front()->output.configUpdate.push_back(
-                        C2Param::Copy(size));
-                } else {
-                    ALOGE("Cannot set width and height");
-                    mSignalledError = true;
-                    work->workletsProcessed = 1u;
-                    work->result = C2_CORRUPTED;
-                    return;
-                }
-                continue;
-            }
+//            (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
         }
         (void)getVuiParams();
-        hasPicture |= (1 == s_decode_op.u4_frame_decoded_flag);
-        if (s_decode_op.u4_output_present) {
-            finishWork(s_decode_op.u4_ts, work);
+        if (1) {
+            finishWork(1, work);
         }
-        inPos += s_decode_op.u4_num_bytes_consumed;
+        inPos += 0; // MUST TODO: return the number of bytes consumed
     }
     if (eos) {
         drainInternal(DRAIN_COMPONENT_WITH_EOS, pool, work);
@@ -832,16 +724,15 @@ c2_status_t C2GoldfishAvcDec::drainInternal(
             ALOGE("graphic view map failed %d", wView.error());
             return C2_CORRUPTED;
         }
-        ivd_video_decode_ip_t s_decode_ip;
-        ivd_video_decode_op_t s_decode_op;
-        if (!setDecodeArgs(&s_decode_ip, &s_decode_op, nullptr, &wView, 0, 0, 0)) {
+        if (!setDecodeArgs(nullptr, &wView, 0, 0, 0)) {
             mSignalledError = true;
             work->workletsProcessed = 1u;
             return C2_CORRUPTED;
         }
-        (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
-        if (s_decode_op.u4_output_present) {
-            finishWork(s_decode_op.u4_ts, work);
+//        (void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
+        // MUST TODO: check if done flushing
+        if (1) {
+            finishWork(1, work);
         } else {
             fillEmptyWork(work);
             break;
