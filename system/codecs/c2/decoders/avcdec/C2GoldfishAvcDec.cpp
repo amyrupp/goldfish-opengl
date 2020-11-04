@@ -19,6 +19,7 @@
 #include <log/log.h>
 #include <media/stagefright/foundation/AUtils.h>
 #include <media/stagefright/foundation/MediaDefs.h>
+#include <inttypes.h>
 
 #include <C2AllocatorGralloc.h>
 #include <C2PlatformSupport.h>
@@ -505,7 +506,7 @@ static void fillEmptyWork(const std::unique_ptr<C2Work> &work) {
     uint32_t flags = 0;
     if (work->input.flags & C2FrameData::FLAG_END_OF_STREAM) {
         flags |= C2FrameData::FLAG_END_OF_STREAM;
-        ALOGV("signalling eos");
+        DDD("signalling eos");
     }
     work->worklets.front()->output.flags = (C2FrameData::flags_t)flags;
     work->worklets.front()->output.buffers.clear();
@@ -538,7 +539,7 @@ void C2GoldfishAvcDec::finishWork(uint64_t index, const std::unique_ptr<C2Work> 
             if (mBuffer) {
                 work->worklets.front()->output.buffers.push_back(mBuffer);
             }
-            ALOGV("timestamp = %lld, index = %lld, w/%s buffer",
+            DDD("timestamp = %lld, index = %lld, w/%s buffer",
                   mOrdinal.timestamp.peekll(), mOrdinal.frameIndex.peekll(),
                   mBuffer ? "" : "o");
         }
@@ -597,7 +598,7 @@ c2_status_t C2GoldfishAvcDec::ensureDecoderState(const std::shared_ptr<C2BlockPo
             DDD("found handle %d", cbhandle->hostHandle);
             mHostColorBufferId = cbhandle->hostHandle;
         }
-        ALOGV("provided (%dx%d) required (%dx%d)",
+        DDD("provided (%dx%d) required (%dx%d)",
               mOutBlock->width(), mOutBlock->height(), ALIGN32(mWidth), mHeight);
     }
 
@@ -639,7 +640,7 @@ void C2GoldfishAvcDec::process(
     bool eos = ((work->input.flags & C2FrameData::FLAG_END_OF_STREAM) != 0);
     bool hasPicture = false;
 
-    ALOGV("in buffer attr. size %zu timestamp %d frameindex %d, flags %x",
+    DDD("in buffer attr. size %zu timestamp %d frameindex %d, flags %x",
           inSize, (int)work->input.ordinal.timestamp.peeku(),
           (int)work->input.ordinal.frameIndex.peeku(), work->input.flags);
     size_t inPos = 0;
@@ -674,6 +675,7 @@ void C2GoldfishAvcDec::process(
             GETTIME(&mTimeStart, nullptr);
             TIME_DIFF(mTimeEnd, mTimeStart, delay);
             //(void) ivdec_api_function(mDecHandle, &s_decode_ip, &s_decode_op);
+            DDD("decoding");
             h264_result_t h264Res = mContext->decodeFrame(mInPBuffer, mInPBufferSize, mInTsMarker);
             mConsumedBytes = h264Res.bytesProcessed;
 
@@ -688,7 +690,7 @@ void C2GoldfishAvcDec::process(
         }
         //TODO: handle res change
         if (0) {
-            ALOGV("resolution changed");
+            DDD("resolution changed");
             drainInternal(DRAIN_COMPONENT_NO_EOS, pool, work);
             resetDecoder();
             resetPlugin();
@@ -700,6 +702,8 @@ void C2GoldfishAvcDec::process(
         }
         (void)getVuiParams();
         if (mImg.data != nullptr) {
+            DDD("got data %" PRIu64, mImg.pts);
+            hasPicture = true;
             finishWork(mImg.pts, work);
         }
         inPos += mConsumedBytes;
@@ -802,11 +806,11 @@ private:
 }  // namespace android
 
 extern "C" ::C2ComponentFactory* CreateCodec2Factory() {
-    ALOGV("in %s", __func__);
+    DDD("in %s", __func__);
     return new ::android::C2GoldfishAvcDecFactory();
 }
 
 extern "C" void DestroyCodec2Factory(::C2ComponentFactory* factory) {
-    ALOGV("in %s", __func__);
+    DDD("in %s", __func__);
     delete factory;
 }

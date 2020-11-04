@@ -28,6 +28,13 @@
 #include <C2PlatformSupport.h>
 #include <SimpleC2Component.h>
 
+#define DEBUG  1
+#if DEBUG
+#  define  DDD(...)    ALOGD(__VA_ARGS__)
+#else
+#  define  DDD(...)    ((void)0)
+#endif
+
 namespace android {
 
 std::unique_ptr<C2Work> SimpleC2Component::WorkQueue::pop_front() {
@@ -92,7 +99,7 @@ void SimpleC2Component::WorkHandler::onMessageReceived(
                 (new AMessage(kWhatProcess, this))->post();
             }
         } else {
-            ALOGV("Ignore process message as we're not running");
+            DDD("Ignore process message as we're not running");
         }
         break;
     }
@@ -326,7 +333,7 @@ c2_status_t SimpleC2Component::start() {
 }
 
 c2_status_t SimpleC2Component::stop() {
-    ALOGV("stop");
+    DDD("stop");
     {
         Mutexed<ExecState>::Locked state(mExecState);
         if (state->mState != RUNNING) {
@@ -351,7 +358,7 @@ c2_status_t SimpleC2Component::stop() {
 }
 
 c2_status_t SimpleC2Component::reset() {
-    ALOGV("reset");
+    DDD("reset");
     {
         Mutexed<ExecState>::Locked state(mExecState);
         state->mState = UNINITIALIZED;
@@ -368,7 +375,7 @@ c2_status_t SimpleC2Component::reset() {
 }
 
 c2_status_t SimpleC2Component::release() {
-    ALOGV("release");
+    DDD("release");
     sp<AMessage> reply;
     (new AMessage(WorkHandler::kWhatRelease, mHandler))
         ->postAndAwaitResponse(&reply);
@@ -407,7 +414,7 @@ void SimpleC2Component::finish(
         std::shared_ptr<C2Component::Listener> listener =
             mExecState.lock()->mListener;
         listener->onWorkDone_nb(shared_from_this(), vec(work));
-        ALOGV("returning pending work");
+        DDD("returning pending work");
     }
 }
 
@@ -433,7 +440,7 @@ void SimpleC2Component::cloneAndSend(
         std::shared_ptr<C2Component::Listener> listener =
             mExecState.lock()->mListener;
         listener->onWorkDone_nb(shared_from_this(), vec(work));
-        ALOGV("cloned and sending work");
+        DDD("cloned and sending work");
     }
 }
 
@@ -456,7 +463,7 @@ bool SimpleC2Component::processQueue() {
         hasQueuedWork = !queue->empty();
     }
     if (isFlushPending) {
-        ALOGV("processing pending flush");
+        DDD("processing pending flush");
         c2_status_t err = onFlush_sm();
         if (err != C2_OK) {
             ALOGD("flush err: %d", err);
@@ -537,7 +544,7 @@ bool SimpleC2Component::processQueue() {
         }
     }
 
-    ALOGV("start processing frame #%" PRIu64,
+    DDD("start processing frame #%" PRIu64,
           work->input.ordinal.frameIndex.peeku());
     // If input buffer list is not empty, it means we have some input to process
     // on. However, input could be a null buffer. In such case, clear the buffer
@@ -547,7 +554,7 @@ bool SimpleC2Component::processQueue() {
         work->input.buffers.clear();
     }
     process(work, mOutputBlockPool);
-    ALOGV("processed frame #%" PRIu64, work->input.ordinal.frameIndex.peeku());
+    DDD("processed frame #%" PRIu64, work->input.ordinal.frameIndex.peeku());
     Mutexed<WorkQueue>::Locked queue(mWorkQueue);
     if (queue->generation() != generation) {
         ALOGD("work form old generation: was %" PRIu64 " now %" PRIu64,
@@ -564,16 +571,16 @@ bool SimpleC2Component::processQueue() {
     if (work->workletsProcessed != 0u) {
         queue.unlock();
         Mutexed<ExecState>::Locked state(mExecState);
-        ALOGV("returning this work");
+        DDD("returning this work");
         std::shared_ptr<C2Component::Listener> listener = state->mListener;
         state.unlock();
         listener->onWorkDone_nb(shared_from_this(), vec(work));
     } else {
-        ALOGV("queue pending work");
         work->input.buffers.clear();
         std::unique_ptr<C2Work> unexpected;
 
         uint64_t frameIndex = work->input.ordinal.frameIndex.peeku();
+        DDD("queue pending work %" PRIu64, frameIndex);
         if (queue->pending().count(frameIndex) != 0) {
             unexpected = std::move(queue->pending().at(frameIndex));
             queue->pending().erase(frameIndex);
