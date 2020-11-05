@@ -44,6 +44,8 @@
 #else
 #  define  DDD(...)    ((void)0)
 #endif
+using ::android::hardware::graphics::common::V1_2::PixelFormat;
+using ::android::hardware::graphics::common::V1_0::BufferUsage;
 
 
 namespace android {
@@ -655,6 +657,9 @@ C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
     uint32_t format = HAL_PIXEL_FORMAT_YV12;
     std::shared_ptr<C2GraphicBlock> block;
     C2MemoryUsage usage = {C2MemoryUsage::CPU_READ, C2MemoryUsage::CPU_WRITE};
+    format = 19; //HAL_PIXEL_FORMAT_YV12;
+    usage.expected = (uint64_t)(BufferUsage::GPU_DATA_BUFFER);
+
     c2_status_t err = pool->fetchGraphicBlock(align(mWidth, 16), mHeight,
                                               format, usage, &block);
     if (err != C2_OK) {
