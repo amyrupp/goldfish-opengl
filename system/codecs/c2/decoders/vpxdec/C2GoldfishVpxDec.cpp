@@ -720,12 +720,12 @@ C2GoldfishVpxDec::outputBuffer(const std::shared_ptr<C2BlockPool> &pool,
         }
     }
 
-    C2GraphicView wView = block->map().get();
-    if (wView.error()) {
-        ALOGE("graphic view map failed %d", wView.error());
-        work->result = C2_CORRUPTED;
-        return UNKNOWN_ERROR;
-    }
+//    C2GraphicView wView = block->map().get();
+ //   if (wView.error()) {
+  //      ALOGE("graphic view map failed %d", wView.error());
+   //     work->result = C2_CORRUPTED;
+    //    return UNKNOWN_ERROR;
+    //}
 
     ALOGV("provided (%dx%d) required (%dx%d), out frameindex %lld",
           block->width(), block->height(), mWidth, mHeight,
