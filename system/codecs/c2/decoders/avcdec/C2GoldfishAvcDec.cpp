@@ -352,8 +352,8 @@ C2GoldfishAvcDec::C2GoldfishAvcDec(
     : SimpleC2Component(std::make_shared<SimpleInterface<IntfImpl>>(name, id, intfImpl)),
       mIntf(intfImpl),
       mOutBufferFlush(nullptr),
-      mWidth(320),
-      mHeight(240),
+      mWidth(1920),
+      mHeight(1080),
       mHeaderDecoded(false),
       mOutIndex(0u) {
 }
@@ -659,13 +659,13 @@ void C2GoldfishAvcDec::process(
         }
 
         {
-            C2GraphicView wView = mOutBlock->map().get();
-            if (wView.error()) {
-                ALOGE("graphic view map failed %d", wView.error());
-                work->result = wView.error();
-                return;
-            }
-            if (!setDecodeArgs(&rView, &wView, inOffset + inPos, inSize - inPos, workIndex)) {
+            //C2GraphicView wView;// = mOutBlock->map().get();
+            //if (wView.error()) {
+            //    ALOGE("graphic view map failed %d", wView.error());
+            //    work->result = wView.error();
+            //    return;
+            //}
+            if (!setDecodeArgs(&rView, nullptr, inOffset + inPos, inSize - inPos, workIndex)) {
                 mSignalledError = true;
                 work->workletsProcessed = 1u;
                 work->result = C2_CORRUPTED;
