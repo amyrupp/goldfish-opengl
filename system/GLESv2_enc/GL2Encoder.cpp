@@ -781,6 +781,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_combinedTextureImageUnits != 0) {
             *ptr = ctx->m_max_combinedTextureImageUnits;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_combinedTextureImageUnits = *ptr;
         }
@@ -789,6 +790,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_vertexTextureImageUnits != 0) {
             *ptr = ctx->m_max_vertexTextureImageUnits;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_vertexTextureImageUnits = *ptr;
         }
@@ -797,6 +799,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_array_texture_layers != 0) {
             *ptr = ctx->m_max_array_texture_layers;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_array_texture_layers = *ptr;
         }
@@ -805,6 +808,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_textureImageUnits != 0) {
             *ptr = ctx->m_max_textureImageUnits;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_textureImageUnits = *ptr;
         }
@@ -826,6 +830,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_vertexAttribStride != 0) {
             *ptr = ctx->m_max_vertexAttribStride;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_vertexAttribStride = *ptr;
         }
@@ -834,6 +839,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_cubeMapTextureSize != 0) {
             *ptr = ctx->m_max_cubeMapTextureSize;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_cubeMapTextureSize = *ptr;
         }
@@ -842,6 +848,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_renderBufferSize != 0) {
             *ptr = ctx->m_max_renderBufferSize;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_renderBufferSize = *ptr;
         }
@@ -850,6 +857,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_textureSize != 0) {
             *ptr = ctx->m_max_textureSize;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_textureSize = *ptr;
             if (ctx->m_max_textureSize > 0) {
@@ -865,6 +873,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_3d_textureSize != 0) {
             *ptr = ctx->m_max_3d_textureSize;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_3d_textureSize = *ptr;
         }
@@ -873,6 +882,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_ssbo_offset_align != 0) {
             *ptr = ctx->m_ssbo_offset_align;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_ssbo_offset_align = *ptr;
         }
@@ -881,6 +891,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_ubo_offset_align != 0) {
             *ptr = ctx->m_ubo_offset_align;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_ubo_offset_align = *ptr;
         }
@@ -900,6 +911,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_transformFeedbackSeparateAttribs != 0) {
             *ptr = ctx->m_max_transformFeedbackSeparateAttribs;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_transformFeedbackSeparateAttribs = *ptr;
         }
@@ -909,6 +921,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_uniformBufferBindings != 0) {
             *ptr = ctx->m_max_uniformBufferBindings;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_uniformBufferBindings = *ptr;
         }
@@ -919,6 +932,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_colorAttachments != 0) {
             *ptr = ctx->m_max_colorAttachments;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_colorAttachments = *ptr;
         }
@@ -929,6 +943,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_drawBuffers != 0) {
             *ptr = ctx->m_max_drawBuffers;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_drawBuffers = *ptr;
         }
@@ -941,6 +956,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_atomicCounterBufferBindings != 0) {
             *ptr = ctx->m_max_atomicCounterBufferBindings;
         } else {
+            ALOGD("%s: warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_atomicCounterBufferBindings = *ptr;
         }
@@ -952,6 +968,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_shaderStorageBufferBindings != 0) {
             *ptr = ctx->m_max_shaderStorageBufferBindings;
         } else {
+            ALOGD("%s: warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_shaderStorageBufferBindings = *ptr;
         }
@@ -963,6 +980,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         if (ctx->m_max_vertexAttribBindings != 0) {
             *ptr = ctx->m_max_vertexAttribBindings;
         } else {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
             ctx->m_max_vertexAttribBindings = *ptr;
         }
@@ -974,6 +992,7 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
     default:
         SET_ERROR_IF(!state, GL_INVALID_OPERATION);
         if (!state->getClientStateParameter<GLint>(param, ptr)) {
+            ALOGD("%s:%d warning: slow integer query: 0x%x\n", __func__, __LINE__, param);
             ctx->safe_glGetIntegerv(param, ptr);
         }
         break;
@@ -1038,6 +1057,7 @@ void GL2Encoder::s_glGetFloatv(void *self, GLenum param, GLfloat *ptr)
     default:
         SET_ERROR_IF(!state, GL_INVALID_OPERATION);
         if (!state->getClientStateParameter<GLfloat>(param, ptr)) {
+            ALOGD("%s: warning: unknown client state parameter: 0x%x\n", __func__, param);
             ctx->safe_glGetFloatv(param, ptr);
         }
         break;
@@ -1102,6 +1122,7 @@ void GL2Encoder::s_glGetBooleanv(void *self, GLenum param, GLboolean *ptr)
     default:
         SET_ERROR_IF(!state, GL_INVALID_OPERATION);
         if (!state->getClientStateParameter<GLboolean>(param, ptr)) {
+            ALOGD("%s: warning: unknown client state parameter: 0x%x\n", __func__, param);
             ctx->safe_glGetBooleanv(param, ptr);
         }
         *ptr = (*ptr != 0) ? GL_TRUE : GL_FALSE;
@@ -5241,6 +5262,7 @@ void GL2Encoder::s_glGetIntegeri_v(void* self, GLenum target, GLuint index, GLin
         break;
     }
 
+    ALOGD("%s: warning: unknown client state parameter: 0x%x\n", __func__, target);
     ctx->safe_glGetIntegeri_v(target, index, params);
 }
 
