@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb416370_fa038b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-11-06T22:58:33Z",
+      "side": 1,
+      "message": "check this out; this hurts high perf case somewhat though in webgl aquarium so probably we want to set those parameters differently depending on the host. or better yet, adaptive algorithm?",
+      "revId": "39debf55f129bf0ccdf7514a4105ef099db0a969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
