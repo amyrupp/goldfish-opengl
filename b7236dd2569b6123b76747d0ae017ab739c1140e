@@ -16,6 +16,24 @@
       "message": "I am not sure if we should just do a no-op if the m_state is null. The spec doesn\u0027t say GL_INVALID_OPERATION can be an error of these calls. However, I think it should also be OK to do that, given it\u0027s an error handling that rarely happens.",
       "revId": "b7236dd2569b6123b76747d0ae017ab739c1140e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b02b8c2_9b95aaf0",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6627,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-11-09T19:07:34Z",
+      "side": 1,
+      "message": "Done. Thanks for the catch!",
+      "parentUuid": "277c4c9b_d6135d0e",
+      "revId": "b7236dd2569b6123b76747d0ae017ab739c1140e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
