@@ -34,6 +34,24 @@
       "parentUuid": "277c4c9b_d6135d0e",
       "revId": "b7236dd2569b6123b76747d0ae017ab739c1140e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ad3bf0_55baddeb",
+        "filename": "system/GLESv2_enc/GL2Encoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6627,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-11-09T19:08:25Z",
+      "side": 1,
+      "message": "Also removed other instances of GL_INVALID_OPERATION on null m_state in case no-ops without a current context is a behavior other apps depend on.",
+      "parentUuid": "9b02b8c2_9b95aaf0",
+      "revId": "b7236dd2569b6123b76747d0ae017ab739c1140e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
