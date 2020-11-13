@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bf9143_be5cddfa",
+        "filename": "system/vulkan_enc/HostVisibleMemoryVirtualization.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2020-11-13T01:29:52Z",
+      "side": 1,
+      "message": "We probably need to include another header, otherwise the compiler will complain about not finding close.",
+      "revId": "0826c772bfc87771c6ce10701103fab5e9fdee3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
