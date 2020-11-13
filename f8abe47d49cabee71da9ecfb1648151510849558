@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98ffb56_b6085b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2020-11-13T20:03:08Z",
+      "side": 1,
+      "message": "This looks good. The first time testing this I saw only 10 fps with the default settings, but subsequent runs showed 60+ average on my test device. I suspect my computer was doing something in the background on first run.\nI\u0027m going to make some of these values configurable.",
+      "revId": "f8abe47d49cabee71da9ecfb1648151510849558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
