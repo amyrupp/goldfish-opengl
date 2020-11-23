@@ -105,6 +105,24 @@
       "parentUuid": "a302f083_ee17139c",
       "revId": "69537634c3f5e97e8d5f2b49748974ccfce60b0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309845f4_b0c532cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-11-23T19:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23baa35c_2d3d3436",
+      "revId": "69537634c3f5e97e8d5f2b49748974ccfce60b0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
