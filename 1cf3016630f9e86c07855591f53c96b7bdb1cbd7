@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec5ebda_24494e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-11-26T01:40:03Z",
+      "side": 1,
+      "message": "Thanks! Will roll it after this change lands. ",
+      "revId": "1cf3016630f9e86c07855591f53c96b7bdb1cbd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
