@@ -560,6 +560,7 @@ std::unique_ptr<HostConnection> HostConnection::connect() {
           con.get(), getCurrentThreadId());
 
     // ALOGD("Address space echo latency check done\n");
+
     return con;
 }
 
