@@ -97,6 +97,10 @@ using goldfish_vk::VkEncoder;
 #include <log/log.h>
 #endif
 
+#ifdef __Fuchsia__
+#include "TraceProviderFuchsia.h"
+#endif
+
 #define STREAM_BUFFER_SIZE  (4*1024*1024)
 #define STREAM_PORT_NUM     22468
 
@@ -560,6 +564,13 @@ std::unique_ptr<HostConnection> HostConnection::connect() {
           con.get(), getCurrentThreadId());
 
     // ALOGD("Address space echo latency check done\n");
+
+#ifdef __Fuchsia__
+    if (!TraceProviderFuchsia::get()) {
+        ALOGE("Trace provider failed to initialize, tid %d\n",
+              getCurrentThreadId());
+    }
+#endif  // __Fuchsia__
     return con;
 }
 
