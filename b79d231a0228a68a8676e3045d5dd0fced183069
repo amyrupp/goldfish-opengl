@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "906850c4_dc3e0757",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-01T21:25:24Z",
+      "side": 1,
+      "message": "make_unique\u003c\u003e cannot create unique ptrs of class with private constructors (we would like to keep the constructor private to ensure that it\u0027s only created in get() as a singleton); so we use this instead. Added comments.",
+      "parentUuid": "9928f9ab_7030fdf8",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd06166d_5961b02c",
         "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-01T20:31:47Z",
       "side": 1,
       "message": "why is this needed?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0e2b7d_69926e03",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-01T21:25:24Z",
+      "side": 1,
+      "message": "It\u0027s possible that |s_traceProviderFuchsia| failed to initialize (for example if there is no trace manager exposing the service directory); in that case the constructor early returns and we just leave the initialized TraceProviderFuchsia instance as is (so that we don\u0027t retry).",
+      "parentUuid": "bd06166d_5961b02c",
       "range": {
         "startLine": 33,
         "startChar": 4,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd098f0d_71991877",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-01T21:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4fb2d2_afb6ce58",
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f81d3da_c21c17f3",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-12-01T20:31:47Z",
       "side": 1,
       "message": "do we need this?",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 753,
+        "endChar": 41
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608c30b0_9277c827",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-01T21:25:24Z",
+      "side": 1,
+      "message": "Done. deleted",
+      "parentUuid": "6f81d3da_c21c17f3",
       "range": {
         "startLine": 753,
         "startChar": 4,
