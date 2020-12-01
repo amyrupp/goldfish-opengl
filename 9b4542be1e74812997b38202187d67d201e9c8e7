@@ -33,6 +33,24 @@
       "message": "can this be done on goldfish_vulkan.cpp instead where we initialize logging? ie. add a VulkanDevice::InitTracing function.",
       "revId": "9b4542be1e74812997b38202187d67d201e9c8e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a69023b_55aa8501",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-01T20:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e317fd38_418cc929",
+      "revId": "9b4542be1e74812997b38202187d67d201e9c8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
