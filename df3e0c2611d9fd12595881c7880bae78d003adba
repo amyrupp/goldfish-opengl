@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbda886_aba51692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "sorry I missed this in earlier review",
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91461f8_6cd94343",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "should we be using GetConnectToServiceFunction() used for connecting to the log service here?",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0333221c_6ecf4bc7",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "I would prefer if we kept the singleton logic in the caller. we already have a singleton VulkanDevice it I would prefer if we didn\u0027t create another one here. Can we just have a normal ctor/dtor here instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331b42fd_aafd84e1",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "nit: mLoop",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48736c0_bb41037d",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "nit: mTraceProvider",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8e5e00_b7a1f6ab",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T22:13:15Z",
+      "side": 1,
+      "message": "#ifdef VK_USE_PLATFORM_FUCHSIA\n\n?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
