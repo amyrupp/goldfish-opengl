@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f4fb2d2_afb6ce58",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-01T20:52:45Z",
+      "side": 1,
+      "message": "need #ifdef VK_USE_PLATFORM_FUCHSIA",
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f81d3da_c21c17f3",
         "filename": "system/vulkan/goldfish_vulkan.cpp",
         "patchSetId": 4
