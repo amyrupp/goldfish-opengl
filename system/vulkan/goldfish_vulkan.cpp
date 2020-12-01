@@ -33,6 +33,10 @@
 #include "ResourceTracker.h"
 #include "VkEncoder.h"
 
+#ifdef __Fuchsia__
+#include "TraceProviderFuchsia.h"
+#endif // __Fuchsia__
+
 #include "func_table.h"
 
 // Used when there is no Vulkan support on the host.
@@ -708,6 +712,7 @@ class VulkanDevice {
 public:
     VulkanDevice() : mHostSupportsGoldfish(IsAccessible(QEMU_PIPE_PATH)) {
         InitLogger();
+        InitTraceProvider();
         goldfish_vk::ResourceTracker::get();
     }
 
@@ -745,6 +750,8 @@ public:
     }
 
 private:
+    void InitTraceProvider();
+
     const bool mHostSupportsGoldfish;
 };
 
@@ -772,6 +779,12 @@ void VulkanDevice::InitLogger() {
                                .num_tags = 0};
 
   fx_log_reconfigure(&config);
+}
+
+void VulkanDevice::InitTraceProvider() {
+    if (!TraceProviderFuchsia::get()) {
+        ALOGE("Trace provider failed to initialize");
+    }
 }
 
 extern "C" __attribute__((visibility("default"))) PFN_vkVoidFunction
