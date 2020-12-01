@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9928f9ab_7030fdf8",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T20:31:47Z",
+      "side": 1,
+      "message": "make_unique?",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd06166d_5961b02c",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T20:31:47Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f81d3da_c21c17f3",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T20:31:47Z",
+      "side": 1,
+      "message": "do we need this?",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 753,
+        "endChar": 41
+      },
+      "revId": "b79d231a0228a68a8676e3045d5dd0fced183069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
