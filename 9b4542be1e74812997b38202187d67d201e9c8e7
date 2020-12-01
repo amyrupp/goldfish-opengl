@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1646ded2_2e8f1552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T19:58:06Z",
+      "side": 1,
+      "message": "Does this logic belong in ",
+      "revId": "9b4542be1e74812997b38202187d67d201e9c8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e317fd38_418cc929",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-01T19:58:06Z",
+      "side": 1,
+      "message": "can this be done on goldfish_vulkan.cpp instead where we initialize logging? ie. add a VulkanDevice::InitTracing function.",
+      "revId": "9b4542be1e74812997b38202187d67d201e9c8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
