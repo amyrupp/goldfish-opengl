@@ -43,6 +43,17 @@ bool is_graphics_pipe(const char* name) {
     return false;
 }
 
+bool is_supported_by_vsock(const char* name) {
+//    if (is_graphics_pipe(name)) { return false; }
+//    if (!strcmp(name, "logcat")) { return false; }
+//    if (!strcmp(name, "QemuMiscPipe")) { return false; }
+
+//    if (!strcmp(name, "sensors")) { return true; }
+    if (!strcmp(name, "gps")) { return true; }
+
+    return false;
+}
+
 int open_verbose_path(const char* name, const int flags) {
     const int fd = QEMU_PIPE_RETRY(open(name, flags));
     if (fd < 0) {
@@ -104,9 +115,10 @@ int open_verbose(const char *pipeName, const int flags) {
 
     // We can't use vsock for grapshics for security reasons,
     // virtio-gpu should be used instead.
-    if (!is_graphics_pipe(pipeName)) {
+    if (is_supported_by_vsock(pipeName)) {
         fd = open_verbose_vsock(VsockPort::Data, flags);
         if (fd >= 0) {
+            ALOGE("%s:%d rkir555 pipeName='%s'", __func__, __LINE__, pipeName);
             gVsockAvailable = true;
             return fd;
         }
@@ -114,6 +126,7 @@ int open_verbose(const char *pipeName, const int flags) {
 
     fd = open_verbose_path("/dev/goldfish_pipe", flags);
     if (fd >= 0) {
+        ALOGE("%s:%d rkir555 pipeName='%s'", __func__, __LINE__, pipeName);
         return fd;
     }
 
