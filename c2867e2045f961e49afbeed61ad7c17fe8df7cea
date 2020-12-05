@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e37b2a_f2a640e2",
+        "filename": "fuchsia/include/cutils/threads.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-05T18:26:51Z",
+      "side": 0,
+      "message": "i know --- this CL deletes the last use of these functions, though, so Fuchsia doesn\u0027t need these any more :-)\n\ni\u0027m confident-ish that the rest of this CL doesn\u0027t break Fuchsia because their work-around implementation uses the exact same pthread functions that i\u0027m switching you over to. i\u0027m really just removing one layer of unused [but costly] abstraction. (but if there\u0027s someone from Fuchsia who should review this patch, please add them.)",
+      "parentUuid": "cf660fee_108e9262",
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e039ece3_c17a9601",
         "filename": "fuchsia/port.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-05T16:29:34Z",
       "side": 0,
       "message": "ditto (only used in Fuchsia)",
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9ebd5c_d0dfb2ee",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-05T18:26:51Z",
+      "side": 0,
+      "message": "ditto (no longer needed in Fuchsia :-) )",
+      "parentUuid": "e039ece3_c17a9601",
       "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
