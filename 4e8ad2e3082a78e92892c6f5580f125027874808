@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e2623e_b10c4fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-06T10:49:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t build on Fuchsia because we still need to include \"cutils/threads.h\" for gettid().",
+      "revId": "4e8ad2e3082a78e92892c6f5580f125027874808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

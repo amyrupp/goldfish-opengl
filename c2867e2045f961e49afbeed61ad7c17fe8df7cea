@@ -104,6 +104,29 @@
       "message": "LGTM, thanks 😊",
       "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afce2cde_8a93f8de",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-06T10:49:01Z",
+      "side": 0,
+      "message": "Fuchsia still needs this for gettid()",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
