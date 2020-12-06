@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdcc65bb_71405ee8",
+        "filename": "fuchsia/include/cutils/threads.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-06T02:12:28Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "e2e37b2a_f2a640e2",
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e039ece3_c17a9601",
