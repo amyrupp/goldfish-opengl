@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "533314b3_411fa434",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-07T16:24:53Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "5a67090d_69eecf10",
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afce2cde_8a93f8de",
@@ -119,6 +137,30 @@
       "writtenOn": "2020-12-06T10:49:01Z",
       "side": 0,
       "message": "Fuchsia still needs this for gettid()",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "c2867e2045f961e49afbeed61ad7c17fe8df7cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36b4f6d_c26bf7ab",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2020-12-07T16:24:53Z",
+      "side": 0,
+      "message": "thanks. restored in ps2...",
+      "parentUuid": "afce2cde_8a93f8de",
       "range": {
         "startLine": 18,
         "startChar": 0,
