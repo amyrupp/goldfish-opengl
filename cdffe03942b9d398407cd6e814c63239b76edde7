@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5eb5ddc_9c590c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Sorry for the late response... Please take a look",
+      "revId": "cdffe03942b9d398407cd6e814c63239b76edde7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

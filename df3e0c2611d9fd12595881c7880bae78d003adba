@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f59e5f_077283ff",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91461f8_6cd94343",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0333221c_6ecf4bc7",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-01T22:13:15Z",
       "side": 1,
       "message": "I would prefer if we kept the singleton logic in the caller. we already have a singleton VulkanDevice it I would prefer if we didn\u0027t create another one here. Can we just have a normal ctor/dtor here instead?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3847e196_8849ac3d",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0333221c_6ecf4bc7",
       "range": {
         "startLine": 31,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c33fe3d_172a704b",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331b42fd_aafd84e1",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d48736c0_bb41037d",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4844f540_2acead37",
+        "filename": "system/OpenglSystemCommon/TraceProviderFuchsia.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48736c0_bb41037d",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc8e5e00_b7a1f6ab",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-12-01T22:13:15Z",
       "side": 1,
       "message": "#ifdef VK_USE_PLATFORM_FUCHSIA\n\n?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "df3e0c2611d9fd12595881c7880bae78d003adba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593e3ea9_0c2a5e2a",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-07T21:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8e5e00_b7a1f6ab",
       "range": {
         "startLine": 36,
         "startChar": 0,
