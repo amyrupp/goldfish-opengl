@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b83e077_fe0af306",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4586,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-07T22:35:41Z",
+      "side": 1,
+      "message": "should this be connected to an event+flow in on_vkQueueSubmit?",
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1d440c_c9b354e4",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4599,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-07T22:35:41Z",
+      "side": 1,
+      "message": "Where\u0027s the FLOW_START for this?",
+      "range": {
+        "startLine": 4599,
+        "startChar": 24,
+        "endLine": 4599,
+        "endChar": 38
+      },
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a436590_5bd695f9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-07T22:35:41Z",
+      "side": 1,
+      "message": "should we have an outgoing flow for this? for display driver or other vulkan client to connect to.",
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
