@@ -60,6 +60,10 @@ void zx_event_create(int, zx_handle_t*) { }
 
 #include "services/service_connector.h"
 
+#ifndef FUCHSIA_NO_TRACE
+#include <lib/trace/event.h>
+#endif
+
 #define GET_STATUS_SAFE(result, member) \
     ((result).ok() ? ((result).Unwrap()->member) : ZX_OK)
 
@@ -4579,12 +4583,22 @@ public:
             tasks.push_back([this, queue, externalFenceFdToSignal,
                              post_wait_events /* copy of zx handles */,
                              post_wait_sync_fds /* copy of sync fds */] {
+                AEMU_SCOPED_TRACE("on_vkQueueSubmit: signal semaphores");
                 auto hostConn = mThreadingCallbacks.hostConnectionGetFunc();
                 auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
                 auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue);
 #ifdef VK_USE_PLATFORM_FUCHSIA
                 (void)externalFenceFdToSignal;
                 for (auto& event : post_wait_events) {
+#ifndef FUCHSIA_NO_TRACE
+                    zx_info_handle_basic_t info;
+                    zx_status_t status = zx_object_get_info(event, ZX_INFO_HANDLE_BASIC, &info, sizeof(info), nullptr, nullptr);
+                    if (status != ZX_OK) {
+                        ALOGE("Cannot get object info: %d", status);
+                    } else {
+                        TRACE_FLOW_END("gfx", "semaphore", info.koid);
+                    }
+#endif
                     zx_object_signal(event, 0, ZX_EVENT_SIGNALED);
                 }
 #endif
