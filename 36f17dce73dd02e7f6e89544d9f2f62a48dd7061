@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2c82c3_62c7c410",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4599,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-08T15:05:33Z",
+      "side": 1,
+      "message": "That\u0027s not great and we should probably improve that. It would be more appropriate to only require a trace event around vkQueueSubmit have the flow events be a driver implementation detail.\n\nWe can make this code work both ways for now.",
+      "parentUuid": "5caa3720_6cae7324",
+      "range": {
+        "startLine": 4599,
+        "startChar": 24,
+        "endLine": 4599,
+        "endChar": 38
+      },
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a436590_5bd695f9",
