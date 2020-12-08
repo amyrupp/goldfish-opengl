@@ -60,6 +60,10 @@ void zx_event_create(int, zx_handle_t*) { }
 
 #include "services/service_connector.h"
 
+#ifndef FUCHSIA_NO_TRACE
+#include <lib/trace/event.h>
+#endif
+
 #define GET_STATUS_SAFE(result, member) \
     ((result).ok() ? ((result).Unwrap()->member) : ZX_OK)
 
@@ -4486,6 +4490,17 @@ public:
 #ifdef VK_USE_PLATFORM_FUCHSIA
                     if (semInfo.eventHandle) {
                         post_wait_events.push_back(semInfo.eventHandle);
+#ifndef FUCHSIA_NO_TRACE
+                        zx_info_handle_basic_t info;
+                        zx_status_t status = zx_object_get_info(
+                            semInfo.eventHandle, ZX_INFO_HANDLE_BASIC, &info,
+                            sizeof(info), nullptr, nullptr);
+                        if (status != ZX_OK) {
+                            ALOGE("Cannot get object info: %d", status);
+                        } else {
+                            TRACE_FLOW_END("gfx", "semaphore", info.koid);
+                        }
+#endif
                     }
 #endif
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
@@ -4583,8 +4598,20 @@ public:
                 auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
                 auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue);
 #ifdef VK_USE_PLATFORM_FUCHSIA
+                AEMU_SCOPED_TRACE("on_vkQueueSubmit: signal semaphores");
                 (void)externalFenceFdToSignal;
                 for (auto& event : post_wait_events) {
+#ifndef FUCHSIA_NO_TRACE
+                    zx_info_handle_basic_t info;
+                    zx_status_t status =
+                        zx_object_get_info(event, ZX_INFO_HANDLE_BASIC, &info,
+                                           sizeof(info), nullptr, nullptr);
+                    if (status != ZX_OK) {
+                        ALOGE("Cannot get object info: %d", status);
+                    } else {
+                        TRACE_FLOW_BEGIN("gfx", "event_signal", info.koid);
+                    }
+#endif
                     zx_object_signal(event, 0, ZX_EVENT_SIGNALED);
                 }
 #endif
