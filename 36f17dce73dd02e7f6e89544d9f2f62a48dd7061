@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67956a7_2e6d0ba6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4586,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-08T08:59:33Z",
+      "side": 1,
+      "message": "That sounds good: on_vkQueueSubmit() represents the moment when the command buffer with this semaphore was committed to the GPU, which is where the flow_end events are placed in magma code.",
+      "parentUuid": "2b83e077_fe0af306",
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c1d440c_c9b354e4",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caa3720_6cae7324",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4599,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-08T08:59:33Z",
+      "side": 1,
+      "message": "The FLOW_BEGIN of the semaphores are located in gfx engine: https://osscs.corp.google.com/fuchsia/fuchsia/+/master:src/ui/scenic/lib/gfx/engine/engine.cc;l\u003d243",
+      "parentUuid": "6c1d440c_c9b354e4",
+      "range": {
+        "startLine": 4599,
+        "startChar": 24,
+        "endLine": 4599,
+        "endChar": 38
+      },
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a436590_5bd695f9",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-12-07T22:35:41Z",
       "side": 1,
       "message": "should we have an outgoing flow for this? for display driver or other vulkan client to connect to.",
+      "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5b9ef6_24013349",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-08T08:59:33Z",
+      "side": 1,
+      "message": "Done; now we have two flows for each frame: gfx-\u003eon_vkQueueSubmit (corresponds to gfx_engine-\u003eMagmaSystemContext::ExecuteImmediateCommands\", which commits work to GPU), and on_vkQueueSubmit-\u003edisplay controller (corresponds to magma\u0027s JobCompleted-\u003eDisplay::Fence::OnReady). This will better match the physical device behavior.",
+      "parentUuid": "3a436590_5bd695f9",
       "revId": "36f17dce73dd02e7f6e89544d9f2f62a48dd7061",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
