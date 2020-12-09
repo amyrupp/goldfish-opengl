@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce63e283_005f665a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T04:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838fb294_d7a7999a",
+      "range": {
+        "startLine": 4317,
+        "startChar": 12,
+        "endLine": 4317,
+        "endChar": 25
+      },
+      "revId": "d2c4fc2b7e0c16657ad1adc25b4f347eddeffdf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd63356e_28990fb0",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-09T02:59:24Z",
       "side": 1,
       "message": "nit: make it clear that only FLOW_END should be removed. FLOW_BEGIN still makes sense",
+      "range": {
+        "startLine": 4519,
+        "startChar": 61,
+        "endLine": 4519,
+        "endChar": 73
+      },
+      "revId": "d2c4fc2b7e0c16657ad1adc25b4f347eddeffdf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4564fce9_f3d60fcd",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T04:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd63356e_28990fb0",
       "range": {
         "startLine": 4519,
         "startChar": 61,
