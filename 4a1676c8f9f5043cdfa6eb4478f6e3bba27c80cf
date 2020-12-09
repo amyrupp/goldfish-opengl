@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c53b8f_320107a5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6888cb0b_0024cee2",
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b368dcd3_d472947e",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-08T15:05:33Z",
       "side": 1,
       "message": "can we avoid doing this syscall twice for each submit? ideally we store the koid in semInfo and make the koid query cost part of semaphore creation. and maybe creation can even fail if we can\u0027t get the koid to avoid having to deal with that special condition here.",
+      "range": {
+        "startLine": 4494,
+        "startChar": 24,
+        "endLine": 4498,
+        "endChar": 46
+      },
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af920257_802d735c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b368dcd3_d472947e",
       "range": {
         "startLine": 4494,
         "startChar": 24,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456fecbd_a65e7336",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4501,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a493793a_164e75b4",
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ced77b0_041ca18e",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6c2cf2_bed92459",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4503,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ced77b0_041ca18e",
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f07f951f_aa6c0fb6",
@@ -105,6 +183,30 @@
       "writtenOn": "2020-12-08T15:05:33Z",
       "side": 1,
       "message": "nit: \"on_vkQueueSubmit::SignalSemaphores\" as that\u0027s a more common pattern for naming trace events",
+      "range": {
+        "startLine": 4601,
+        "startChar": 35,
+        "endLine": 4601,
+        "endChar": 70
+      },
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f6c07f_800c2c6e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4601,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07f951f_aa6c0fb6",
       "range": {
         "startLine": 4601,
         "startChar": 35,
@@ -138,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c3c648_fdb1747d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4607,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c66628d_a554a094",
+      "range": {
+        "startLine": 4607,
+        "startChar": 24,
+        "endLine": 4607,
+        "endChar": 42
+      },
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7ef78df_f9fe4ef3",
@@ -151,6 +277,24 @@
       "writtenOn": "2020-12-08T15:05:33Z",
       "side": 1,
       "message": "this needs to be connected to the trace event that scheduled the work for full end-to-end flow to be working correctly. If you add the trace and flow events I suggested above then all we need here prior to this FLOW_BEGIN is this FLOW_END:\n\nTRACE_FLOW_END(\"gfx\", \"goldfish_post_wait_event\", info.koid);",
+      "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade57ce5_db5c8fd1",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2020-12-09T00:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ef78df_f9fe4ef3",
       "revId": "4a1676c8f9f5043cdfa6eb4478f6e3bba27c80cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
