@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfa703a_6c1e37a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-09T02:59:24Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "d2c4fc2b7e0c16657ad1adc25b4f347eddeffdf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838fb294_d7a7999a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-09T02:59:24Z",
+      "side": 1,
+      "message": "nit: info.eventHandle to match the value passed to getEventKoid",
+      "range": {
+        "startLine": 4317,
+        "startChar": 12,
+        "endLine": 4317,
+        "endChar": 25
+      },
+      "revId": "d2c4fc2b7e0c16657ad1adc25b4f347eddeffdf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd63356e_28990fb0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2020-12-09T02:59:24Z",
+      "side": 1,
+      "message": "nit: make it clear that only FLOW_END should be removed. FLOW_BEGIN still makes sense",
+      "range": {
+        "startLine": 4519,
+        "startChar": 61,
+        "endLine": 4519,
+        "endChar": 73
+      },
+      "revId": "d2c4fc2b7e0c16657ad1adc25b4f347eddeffdf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
