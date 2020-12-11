@@ -21,11 +21,16 @@
 
 #ifdef GFXSTREAM
 
-thread_local EGLThreadInfo sEglThreadInfoThreadLocal;
+// thread_local EGLThreadInfo sEglThreadInfoThreadLocal;
+
+static __thread EGLThreadInfo* sEglThreadInfoThreadLocalPtr __attribute__ ((tls_model("local-exec"))) = 0;
 
 EGLThreadInfo *goldfish_get_egl_tls()
 {
-    return &sEglThreadInfoThreadLocal;
+    if (!sEglThreadInfoThreadLocalPtr) {
+        sEglThreadInfoThreadLocalPtr = new EGLThreadInfo;
+    }
+    return sEglThreadInfoThreadLocalPtr;
 }
 
 EGLThreadInfo* getEGLThreadInfo() {
