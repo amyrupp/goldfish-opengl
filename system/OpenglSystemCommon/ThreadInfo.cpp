@@ -23,9 +23,14 @@
 
 thread_local EGLThreadInfo sEglThreadInfoThreadLocal;
 
+static __thread EGLThreadInfo* sEglThreadInfoThreadLocalPtr __attribute__ ((tls_model("initial-exec"))) = 0;
+
 EGLThreadInfo *goldfish_get_egl_tls()
 {
-    return &sEglThreadInfoThreadLocal;
+    if (!sEglThreadInfoThreadLocalPtr) {
+        sEglThreadInfoThreadLocalPtr = &sEglThreadInfoThreadLocal;
+    }
+    return sEglThreadInfoThreadLocalPtr;
 }
 
 EGLThreadInfo* getEGLThreadInfo() {
