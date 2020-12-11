@@ -1,3 +1,6 @@
+// static
+static __thread void* sAcquiredEncoderThreadLocal __attribute__ ((tls_model("local-dynamic"))) = 0;
+static __thread uint32_t sAcquiredEncoderThreadLockLevels __attribute__ ((tls_model("local-dynamic"))) = 0;
 
 class VkEncoder::Impl {
 public:
@@ -33,7 +36,7 @@ public:
 
     // can be recursive
     void lock() {
-        if (this == sAcquiredEncoderThreadLocal) {
+        if (this == (Impl*)sAcquiredEncoderThreadLocal) {
             ++sAcquiredEncoderThreadLockLevels;
             return; // recursive
         }
@@ -43,7 +46,7 @@ public:
     }
 
     void unlock() {
-        if (this != sAcquiredEncoderThreadLocal) {
+        if (this != (Impl*)sAcquiredEncoderThreadLocal) {
             // error, trying to unlock without having locked first
             return;
         }
@@ -74,16 +77,10 @@ private:
     Validation m_validation;
     bool m_logEncodes;
     std::atomic_flag mLock = ATOMIC_FLAG_INIT;
-    static thread_local Impl* sAcquiredEncoderThreadLocal;
-    static thread_local uint32_t sAcquiredEncoderThreadLockLevels;
     uint32_t m_refCount = 1;
 };
 
 VkEncoder::~VkEncoder() { }
-
-// static
-thread_local VkEncoder::Impl* VkEncoder::Impl::sAcquiredEncoderThreadLocal = nullptr;
-thread_local uint32_t VkEncoder::Impl::sAcquiredEncoderThreadLockLevels = 0;
 
 struct EncoderAutoLock {
     EncoderAutoLock(VkEncoder* enc) : mEnc(enc) {

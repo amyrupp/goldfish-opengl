@@ -28,7 +28,7 @@ static __thread EGLThreadInfo* sEglThreadInfoThreadLocalPtr __attribute__ ((tls_
 #define CC_LIKELY( exp )    (__builtin_expect( !!(exp), true ))
 #define CC_UNLIKELY( exp )  (__builtin_expect( !!(exp), false ))
 
-EGLThreadInfo *goldfish_get_egl_tls()
+__attribute__((always_inline)) EGLThreadInfo *goldfish_get_egl_tls()
 {
     if (CC_UNLIKELY(!sEglThreadInfoThreadLocalPtr)) {
         sEglThreadInfoThreadLocalPtr = &sEglThreadInfoThreadLocal;
@@ -36,7 +36,7 @@ EGLThreadInfo *goldfish_get_egl_tls()
     return sEglThreadInfoThreadLocalPtr;
 }
 
-EGLThreadInfo* getEGLThreadInfo() {
+__attribute__((always_inline)) EGLThreadInfo* getEGLThreadInfo() {
     return goldfish_get_egl_tls();
 }
 
