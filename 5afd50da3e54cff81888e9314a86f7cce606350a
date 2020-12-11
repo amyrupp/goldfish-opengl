@@ -16,6 +16,23 @@
       "message": "Verified working on Fuchsia",
       "revId": "5afd50da3e54cff81888e9314a86f7cce606350a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0db11e0_773649d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-11T23:30:51Z",
+      "side": 1,
+      "message": "Looks like this fails in the internal build for x86_64. taking a look",
+      "revId": "5afd50da3e54cff81888e9314a86f7cce606350a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
