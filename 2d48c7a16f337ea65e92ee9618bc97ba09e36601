@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b56e6fa_a2d3130d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-14T18:29:03Z",
+      "side": 1,
+      "message": "according to my glmark2 tests and webgl aquarium tihs is still a bit better than C++11 thread_local",
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
