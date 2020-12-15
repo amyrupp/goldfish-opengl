@@ -34,6 +34,69 @@
       "parentUuid": "7b56e6fa_a2d3130d",
       "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a811b4_b4a7616f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2020-12-15T01:33:27Z",
+      "side": 1,
+      "message": "As long as emutls is turned off, and if a set of TLS variables are static, then the compiler knows it can use local-dynamic to access them (instead of the default and more general method, global-dynamic).\n\nCompared to general-dynamic, local-dynamic is better when there are multiple variables accessed in one function. In goldfish_get_egl_tls, there are 3 variables:\n - (explicit) sEglThreadInfoThreadLocalPtr\n - (explicit) sEglThreadInfoThreadLocal\n - (implicit) a static __tls_guard bool that tracks whether sEglThreadInfoThreadLocal has been initialized\n\nGlobal-dynamic requires a tls_get_addr call per variable, whereas local-dynamic reuses a single tls_get_addr for multiple variables from the same DSO.\n\nIt shouldn\u0027t matter much here, though, because the fast path only accesses sEglThreadInfoThreadLocalPtr, so there would be just a single tls_get_addr call regardless.\n\nStill, I think we can mark both variables static, and then drop the tls_model attribute.\n\ne.g. https://godbolt.org/z/Thjqe6\n\nI think we can further simplify to just \"static thread_local EGLThreadInfo sEglThreadInfoThreadLocal\". Because it\u0027s a C++ thread_local with dynamic initialization, Clang must generate code to initialize it at every access. As long as it\u0027s static, though, Clang will use local-dynamic, with a single tls_get_addr call to locate both __tls_guard and the actual TLS variable. The instructions look similar:\n\nhttps://godbolt.org/z/3odn8n\n",
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea097ce_3559392d",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2020-12-15T01:33:27Z",
+      "side": 1,
+      "message": "I think this variable could be marked static, which would allow the compiler to use the local-dynamic method for accessing it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2e146d_e58c9c1d",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2020-12-15T01:33:27Z",
+      "side": 1,
+      "message": "I think this attribute is redundant with the static keyword.",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 104
+      },
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
