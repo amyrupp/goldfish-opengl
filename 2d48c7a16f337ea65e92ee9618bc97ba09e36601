@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bc3f29_f8bd3170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-15T18:14:15Z",
+      "side": 1,
+      "message": "Awesome, thanks for the advice and the compiler examples!",
+      "parentUuid": "99a811b4_b4a7616f",
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ea097ce_3559392d",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf02056_f0d34e4a",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-15T18:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea097ce_3559392d",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2e146d_e58c9c1d",
@@ -89,6 +131,30 @@
       "writtenOn": "2020-12-15T01:33:27Z",
       "side": 1,
       "message": "I think this attribute is redundant with the static keyword.",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 104
+      },
+      "revId": "2d48c7a16f337ea65e92ee9618bc97ba09e36601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415daeec_fd561b3a",
+        "filename": "system/OpenglSystemCommon/ThreadInfo.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-15T18:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2e146d_e58c9c1d",
       "range": {
         "startLine": 26,
         "startChar": 60,
