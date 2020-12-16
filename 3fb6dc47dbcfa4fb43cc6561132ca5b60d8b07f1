@@ -16,6 +16,24 @@
       "message": "Tested on the emulator, Chrome can work.",
       "revId": "3fb6dc47dbcfa4fb43cc6561132ca5b60d8b07f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9291a834_975e72b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-12-16T18:04:57Z",
+      "side": 1,
+      "message": "Thanks Kaiyi for trying it out!",
+      "parentUuid": "2b0f0c92_53a18a28",
+      "revId": "3fb6dc47dbcfa4fb43cc6561132ca5b60d8b07f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
