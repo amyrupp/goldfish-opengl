@@ -90,6 +90,7 @@ static const size_t kNumComponents =
     sizeof(kComponents) / sizeof(kComponents[0]);
 
 GoldfishOMXPlugin::GoldfishOMXPlugin() {
+#ifndef __LP64__
     for (int i = 0; i < kNumComponents; ++i) {
         if ( !strncmp("OMX.google", kComponents[i].mName, 10) &&
              useGoogleGoldfishComponentInstance(kComponents[i].mLibNameSuffix)) {
@@ -101,6 +102,9 @@ GoldfishOMXPlugin::GoldfishOMXPlugin() {
             kActiveComponents.push_back(kComponents[i]);
         }
     }
+#else
+    ALOGW("Cannot use omx version of hardware decoder in 64bit only guest");
+#endif
 }
 
 OMX_ERRORTYPE GoldfishOMXPlugin::makeComponentInstance(
