@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006993556",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1536135?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f573f165_dafe8320",
+          "description": "Change to \"system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp\"",
+          "replacements": [
+            {
+              "path": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+              "range": {
+                "startLine": 845,
+                "startChar": 19,
+                "endLine": 845,
+                "endChar": 26
+              },
+              "replacement": "because"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cb825f3b_3d8f64a3",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-30T04:58:38Z",
+      "side": 1,
+      "message": "Common typo found: \"becasue\" -- should it be \"because\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 845,
+        "startChar": 19,
+        "endLine": 845,
+        "endChar": 26
+      },
+      "revId": "78c12e82d2425c53ecbf721ff2ce8e1154774d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006993556",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1536135?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d426f665_e05525f7",
+          "description": "Change to \"system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp\"",
+          "replacements": [
+            {
+              "path": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+              "range": {
+                "startLine": 915,
+                "startChar": 23,
+                "endLine": 915,
+                "endChar": 30
+              },
+              "replacement": "because"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "72944033_f29def9c",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-30T04:58:38Z",
+      "side": 1,
+      "message": "Common typo found: \"becasue\" -- should it be \"because\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 915,
+        "startChar": 23,
+        "endLine": 915,
+        "endChar": 30
+      },
+      "revId": "78c12e82d2425c53ecbf721ff2ce8e1154774d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006993556",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1536135?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "94533983_83b0da67",
+          "description": "Change to \"system/codecs/c2/decoders/base/include/goldfish_media_utils.h\"",
+          "replacements": [
+            {
+              "path": "system/codecs/c2/decoders/base/include/goldfish_media_utils.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 56,
+                "endLine": 65,
+                "endChar": 63
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1f1e22eb_77769dda",
+        "filename": "system/codecs/c2/decoders/base/include/goldfish_media_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-30T04:58:38Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 65,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "78c12e82d2425c53ecbf721ff2ce8e1154774d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
