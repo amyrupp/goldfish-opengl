@@ -16,6 +16,24 @@
       "message": "Should we fail compilation instead?",
       "revId": "ac20528c41badaa53e389207dc7831046e8adea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413be65d_7774e13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-01-05T20:03:46Z",
+      "side": 1,
+      "message": "unresolve",
+      "parentUuid": "e94f304e_d14e8d7e",
+      "revId": "ac20528c41badaa53e389207dc7831046e8adea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
