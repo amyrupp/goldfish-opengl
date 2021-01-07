@@ -17815,9 +17815,10 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1199, 1);
     stream->write((uint64_t*)&cgen_var_1199, 1 * 8);
     stream->write((int*)pNativeFenceFd, sizeof(int));
-    stream->read((int*)pNativeFenceFd, sizeof(int));
-    VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
-    stream->read(&vkQueueSignalReleaseImageANDROID_VkResult_return, sizeof(VkResult));
+    // stream->read((int*)pNativeFenceFd, sizeof(int));
+    // VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
+    VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = VK_SUCCESS;
+    // stream->read(&vkQueueSignalReleaseImageANDROID_VkResult_return, sizeof(VkResult));
     stream->flush();
     pool->freeAll();
     countingStream->clearPool();
