@@ -15,6 +15,8 @@
 */
 #include "AddressSpaceStream.h"
 
+#include "android/base/Tracing.h"
+
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
 #else
@@ -321,6 +323,7 @@ size_t AddressSpaceStream::idealAllocSize(size_t len) {
 }
 
 void *AddressSpaceStream::allocBuffer(size_t minSize) {
+    AEMU_SCOPED_TRACE("allocBuffer");
     if (!m_readBuf) {
         m_readBuf = (unsigned char*)malloc(kReadSize);
     }
@@ -359,6 +362,8 @@ void *AddressSpaceStream::allocBuffer(size_t minSize) {
 
 int AddressSpaceStream::commitBuffer(size_t size)
 {
+    AEMU_SCOPED_TRACE("commitBuffer");
+
     if (size == 0) return 0;
 
     if (m_usingTmpBuf) {
@@ -568,6 +573,7 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
+    AEMU_SCOPED_TRACE("PING");
     struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
     m_ops.ping(m_handle, &request);

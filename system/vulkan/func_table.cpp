@@ -28,8 +28,11 @@
 #include "VkEncoder.h"
 #include "HostConnection.h"
 #include "ResourceTracker.h"
+#include "ProcessPipe.h"
 
 #include "goldfish_vk_private_defs.h"
+
+#include "android/base/Tracing.h"
 
 #include <log/log.h>
 
@@ -3746,6 +3749,41 @@ static VkResult dynCheck_entry_vkAcquireImageANDROID(
     vkAcquireImageANDROID_VkResult_return = vkEnc->vkAcquireImageANDROID(device, image, nativeFenceFd, semaphore, fence);
     return vkAcquireImageANDROID_VkResult_return;
 }
+
+uint64_t currGuestTimeNs() {
+    struct timespec ts;
+#ifdef __APPLE__
+    clock_gettime(CLOCK_REALTIME, &ts);
+#else
+    clock_gettime(CLOCK_BOOTTIME, &ts);
+#endif
+    uint64_t res = (uint64_t)(ts.tv_sec * 1000000000ULL + ts.tv_nsec);
+    return res;
+}
+
+struct FrameTracingState {
+    uint32_t frameNumber = 0;
+    bool tracingEnabled = false;
+    void onSwapBuffersSuccesful(ExtendedRCEncoderContext* rcEnc) {
+        bool current = android::base::isTracingEnabled();
+        // edge trigger
+        if (android::base::isTracingEnabled() && !tracingEnabled) {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1, currGuestTimeNs());
+            }
+        }
+        if (!android::base::isTracingEnabled() && tracingEnabled) {
+            if (rcEnc->hasHostSideTracing()) {
+                rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0, currGuestTimeNs());
+            }
+        }
+        tracingEnabled = android::base::isTracingEnabled();
+        ++frameNumber;
+    }
+};
+
+static FrameTracingState sFrameTracingState;
+
 static VkResult entry_vkQueueSignalReleaseImageANDROID(
     VkQueue queue,
     uint32_t waitSemaphoreCount,
@@ -3754,10 +3792,18 @@ static VkResult entry_vkQueueSignalReleaseImageANDROID(
     int* pNativeFenceFd)
 {
     AEMU_SCOPED_TRACE("vkQueueSignalReleaseImageANDROID");
-    auto vkEnc = HostConnection::get()->vkEncoder();
-    ResourceTracker::get()->syncEncodersForQueue(queue, vkEnc);
+    auto hostConn = HostConnection::get();
+    auto vkEnc = hostConn->vkEncoder();
+    auto rcEnc = hostConn->rcEncoder();;
+    {
+        AEMU_SCOPED_TRACE("vkQueueSignalReleaseImageANDROID (queue sync)");
+        ResourceTracker::get()->syncEncodersForQueue(queue, vkEnc);
+    }
     VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
     vkQueueSignalReleaseImageANDROID_VkResult_return = vkEnc->vkQueueSignalReleaseImageANDROID(queue, waitSemaphoreCount, pWaitSemaphores, image, pNativeFenceFd);
+
+    sFrameTracingState.onSwapBuffersSuccesful(rcEnc);
+
     return vkQueueSignalReleaseImageANDROID_VkResult_return;
 }
 #endif

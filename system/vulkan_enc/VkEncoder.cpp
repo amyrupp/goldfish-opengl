@@ -17790,7 +17790,9 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     stream->write(&opcode_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
     stream->write(&packetSize_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
     uint64_t cgen_var_1196;
+    {
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1196, 1);
+    }
     stream->write((uint64_t*)&cgen_var_1196, 1 * 8);
     stream->write((uint32_t*)&local_waitSemaphoreCount, sizeof(uint32_t));
     // WARNING PTR CHECK
@@ -17800,8 +17802,11 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     {
         if (((waitSemaphoreCount)))
         {
+            ALOGD("%s: semaphore count: %u\n", __func__, waitSemaphoreCount);
             uint64_t* cgen_var_1198;
+            {
             stream->alloc((void**)&cgen_var_1198, ((waitSemaphoreCount)) * 8);
+            }
             stream->handleMapping()->mapHandles_VkSemaphore_u64(local_pWaitSemaphores, cgen_var_1198, ((waitSemaphoreCount)));
             stream->write((uint64_t*)cgen_var_1198, ((waitSemaphoreCount)) * 8);
         }
