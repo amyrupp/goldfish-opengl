@@ -121,21 +121,24 @@ VkResult VkEncoder::vkCreateInstance(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateInstance = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateInstance);
     uint32_t opcode_vkCreateInstance = OP_vkCreateInstance;
-    stream->write(&opcode_vkCreateInstance, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateInstance, sizeof(uint32_t));
-    marshal_VkInstanceCreateInfo(stream, (VkInstanceCreateInfo*)(local_pCreateInfo));
+    memcpy(&streamPtr, &opcode_vkCreateInstance, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateInstance, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    marshal_VkInstanceCreateInfo(stream, (VkInstanceCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1);
+    memcpy(streamPtr, &cgen_var_1, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_2;
     stream->handleMapping()->mapHandles_VkInstance_u64(pInstance, &cgen_var_2, 1);
-    stream->write((uint64_t*)&cgen_var_2, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_2, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_3;
@@ -189,18 +192,21 @@ void VkEncoder::vkDestroyInstance(
         }
     }
     uint32_t packetSize_vkDestroyInstance = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyInstance);
     uint32_t opcode_vkDestroyInstance = OP_vkDestroyInstance;
-    stream->write(&opcode_vkDestroyInstance, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyInstance, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyInstance, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyInstance, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_5;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_5, 1);
-    stream->write((uint64_t*)&cgen_var_5, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_5, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_6 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_6);
+    memcpy(streamPtr, &cgen_var_6, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkInstance((VkInstance*)&instance);
     pool->freeAll();
@@ -244,23 +250,28 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
         }
     }
     uint32_t packetSize_vkEnumeratePhysicalDevices = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDevices);
     uint32_t opcode_vkEnumeratePhysicalDevices = OP_vkEnumeratePhysicalDevices;
-    stream->write(&opcode_vkEnumeratePhysicalDevices, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumeratePhysicalDevices, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumeratePhysicalDevices, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumeratePhysicalDevices, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_9;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_9, 1);
-    stream->write((uint64_t*)&cgen_var_9, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_9, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_10 = (uint64_t)(uintptr_t)pPhysicalDeviceCount;
-    stream->putBe64(cgen_var_10);
+    memcpy(streamPtr, &cgen_var_10, 8);
+    streamPtr += 8;
     if (pPhysicalDeviceCount)
     {
-        stream->write((uint32_t*)pPhysicalDeviceCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPhysicalDeviceCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     // WARNING PTR CHECK
     uint64_t cgen_var_11 = (uint64_t)(uintptr_t)pPhysicalDevices;
-    stream->putBe64(cgen_var_11);
+    memcpy(streamPtr, &cgen_var_11, 8);
+    streamPtr += 8;
     if (pPhysicalDevices)
     {
         if ((*(pPhysicalDeviceCount)))
@@ -268,7 +279,8 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
             uint64_t* cgen_var_12;
             stream->alloc((void**)&cgen_var_12, (*(pPhysicalDeviceCount)) * 8);
             stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(pPhysicalDevices, cgen_var_12, (*(pPhysicalDeviceCount)));
-            stream->write((uint64_t*)cgen_var_12, (*(pPhysicalDeviceCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_12, (*(pPhysicalDeviceCount)) * 8);
+            streamPtr += (*(pPhysicalDeviceCount)) * 8;
         }
     }
     stream->setHandleMapping(resources->unwrapMapping());
@@ -331,13 +343,15 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(
         count_VkPhysicalDeviceFeatures(featureBits, (VkPhysicalDeviceFeatures*)(pFeatures), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures);
     uint32_t opcode_vkGetPhysicalDeviceFeatures = OP_vkGetPhysicalDeviceFeatures;
-    stream->write(&opcode_vkGetPhysicalDeviceFeatures, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFeatures, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFeatures, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFeatures, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_17;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_17, 1);
-    stream->write((uint64_t*)&cgen_var_17, 1 * 8);
-    marshal_VkPhysicalDeviceFeatures(stream, (VkPhysicalDeviceFeatures*)(pFeatures));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_17, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceFeatures(stream, (VkPhysicalDeviceFeatures*)(pFeatures), streamPtr);
     unmarshal_VkPhysicalDeviceFeatures(stream, (VkPhysicalDeviceFeatures*)(pFeatures));
     if (pFeatures)
     {
@@ -373,14 +387,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
         count_VkFormatProperties(featureBits, (VkFormatProperties*)(pFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties);
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties = OP_vkGetPhysicalDeviceFormatProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_19;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_19, 1);
-    stream->write((uint64_t*)&cgen_var_19, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    marshal_VkFormatProperties(stream, (VkFormatProperties*)(pFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_19, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    marshal_VkFormatProperties(stream, (VkFormatProperties*)(pFormatProperties), streamPtr);
     unmarshal_VkFormatProperties(stream, (VkFormatProperties*)(pFormatProperties));
     if (pFormatProperties)
     {
@@ -432,18 +449,25 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
         count_VkImageFormatProperties(featureBits, (VkImageFormatProperties*)(pImageFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties);
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties = OP_vkGetPhysicalDeviceImageFormatProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_21;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_21, 1);
-    stream->write((uint64_t*)&cgen_var_21, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    stream->write((VkImageType*)&local_type, sizeof(VkImageType));
-    stream->write((VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
-    stream->write((VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
-    stream->write((VkImageCreateFlags*)&local_flags, sizeof(VkImageCreateFlags));
-    marshal_VkImageFormatProperties(stream, (VkImageFormatProperties*)(pImageFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_21, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    memcpy(streamPtr, (VkImageType*)&local_type, sizeof(VkImageType));
+    streamPtr += sizeof(VkImageType);
+    memcpy(streamPtr, (VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
+    streamPtr += sizeof(VkImageTiling);
+    memcpy(streamPtr, (VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
+    streamPtr += sizeof(VkImageUsageFlags);
+    memcpy(streamPtr, (VkImageCreateFlags*)&local_flags, sizeof(VkImageCreateFlags));
+    streamPtr += sizeof(VkImageCreateFlags);
+    marshal_VkImageFormatProperties(stream, (VkImageFormatProperties*)(pImageFormatProperties), streamPtr);
     unmarshal_VkImageFormatProperties(stream, (VkImageFormatProperties*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
@@ -478,13 +502,15 @@ void VkEncoder::vkGetPhysicalDeviceProperties(
         count_VkPhysicalDeviceProperties(featureBits, (VkPhysicalDeviceProperties*)(pProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties);
     uint32_t opcode_vkGetPhysicalDeviceProperties = OP_vkGetPhysicalDeviceProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_23;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_23, 1);
-    stream->write((uint64_t*)&cgen_var_23, 1 * 8);
-    marshal_VkPhysicalDeviceProperties(stream, (VkPhysicalDeviceProperties*)(pProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_23, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceProperties(stream, (VkPhysicalDeviceProperties*)(pProperties), streamPtr);
     unmarshal_VkPhysicalDeviceProperties(stream, (VkPhysicalDeviceProperties*)(pProperties));
     if (pProperties)
     {
@@ -532,27 +558,32 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties);
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties = OP_vkGetPhysicalDeviceQueueFamilyProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_25;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_25, 1);
-    stream->write((uint64_t*)&cgen_var_25, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_25, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_26 = (uint64_t)(uintptr_t)pQueueFamilyPropertyCount;
-    stream->putBe64(cgen_var_26);
+    memcpy(streamPtr, &cgen_var_26, 8);
+    streamPtr += 8;
     if (pQueueFamilyPropertyCount)
     {
-        stream->write((uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_27 = (uint64_t)(uintptr_t)pQueueFamilyProperties;
-    stream->putBe64(cgen_var_27);
+    memcpy(streamPtr, &cgen_var_27, 8);
+    streamPtr += 8;
     if (pQueueFamilyProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
         {
-            marshal_VkQueueFamilyProperties(stream, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i));
+            marshal_VkQueueFamilyProperties(stream, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -613,13 +644,15 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
         count_VkPhysicalDeviceMemoryProperties(featureBits, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties);
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties = OP_vkGetPhysicalDeviceMemoryProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_31;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_31, 1);
-    stream->write((uint64_t*)&cgen_var_31, 1 * 8);
-    marshal_VkPhysicalDeviceMemoryProperties(stream, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_31, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceMemoryProperties(stream, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties), streamPtr);
     unmarshal_VkPhysicalDeviceMemoryProperties(stream, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties));
     if (pMemoryProperties)
     {
@@ -658,13 +691,21 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
         *countPtr += sizeof(uint32_t) + (local_pName ? strlen(local_pName) : 0);
     }
     uint32_t packetSize_vkGetInstanceProcAddr = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetInstanceProcAddr);
     uint32_t opcode_vkGetInstanceProcAddr = OP_vkGetInstanceProcAddr;
-    stream->write(&opcode_vkGetInstanceProcAddr, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetInstanceProcAddr, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetInstanceProcAddr, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetInstanceProcAddr, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_33;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_33, 1);
-    stream->write((uint64_t*)&cgen_var_33, 1 * 8);
-    stream->putString(local_pName);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_33, 1 * 8);
+    streamPtr += 1 * 8;
+    {
+        uint32_t l = local_pName ? strlen(local_pName): 0;
+        memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
+        memcpy(streamPtr, (char*)local_pName, l);
+        streamPtr += l;
+    }
     PFN_vkVoidFunction vkGetInstanceProcAddr_PFN_vkVoidFunction_return = (PFN_vkVoidFunction)0;
     stream->read(&vkGetInstanceProcAddr_PFN_vkVoidFunction_return, sizeof(PFN_vkVoidFunction));
     pool->freeAll();
@@ -700,13 +741,21 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
         *countPtr += sizeof(uint32_t) + (local_pName ? strlen(local_pName) : 0);
     }
     uint32_t packetSize_vkGetDeviceProcAddr = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceProcAddr);
     uint32_t opcode_vkGetDeviceProcAddr = OP_vkGetDeviceProcAddr;
-    stream->write(&opcode_vkGetDeviceProcAddr, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceProcAddr, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceProcAddr, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceProcAddr, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_35;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_35, 1);
-    stream->write((uint64_t*)&cgen_var_35, 1 * 8);
-    stream->putString(local_pName);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_35, 1 * 8);
+    streamPtr += 1 * 8;
+    {
+        uint32_t l = local_pName ? strlen(local_pName): 0;
+        memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
+        memcpy(streamPtr, (char*)local_pName, l);
+        streamPtr += l;
+    }
     PFN_vkVoidFunction vkGetDeviceProcAddr_PFN_vkVoidFunction_return = (PFN_vkVoidFunction)0;
     stream->read(&vkGetDeviceProcAddr_PFN_vkVoidFunction_return, sizeof(PFN_vkVoidFunction));
     pool->freeAll();
@@ -769,24 +818,28 @@ VkResult VkEncoder::vkCreateDevice(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDevice = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDevice);
     uint32_t opcode_vkCreateDevice = OP_vkCreateDevice;
-    stream->write(&opcode_vkCreateDevice, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDevice, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDevice, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDevice, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_38;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_38, 1);
-    stream->write((uint64_t*)&cgen_var_38, 1 * 8);
-    marshal_VkDeviceCreateInfo(stream, (VkDeviceCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_38, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDeviceCreateInfo(stream, (VkDeviceCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_39 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_39);
+    memcpy(streamPtr, &cgen_var_39, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_40;
     stream->handleMapping()->mapHandles_VkDevice_u64(pDevice, &cgen_var_40, 1);
-    stream->write((uint64_t*)&cgen_var_40, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_40, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_41;
@@ -841,18 +894,21 @@ void VkEncoder::vkDestroyDevice(
         }
     }
     uint32_t packetSize_vkDestroyDevice = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDevice);
     uint32_t opcode_vkDestroyDevice = OP_vkDestroyDevice;
-    stream->write(&opcode_vkDestroyDevice, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDevice, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDevice, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDevice, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_43;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_43, 1);
-    stream->write((uint64_t*)&cgen_var_43, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_43, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_44 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_44);
+    memcpy(streamPtr, &cgen_var_44, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDevice((VkDevice*)&device);
     stream->flush();
@@ -912,38 +968,55 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
         }
     }
     uint32_t packetSize_vkEnumerateInstanceExtensionProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceExtensionProperties);
     uint32_t opcode_vkEnumerateInstanceExtensionProperties = OP_vkEnumerateInstanceExtensionProperties;
-    stream->write(&opcode_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     if (stream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_45 = (uint64_t)(uintptr_t)local_pLayerName;
-        stream->putBe64(cgen_var_45);
+        memcpy(streamPtr, &cgen_var_45, 8);
+        streamPtr += 8;
         if (local_pLayerName)
         {
-            stream->putString(local_pLayerName);
+            {
+                uint32_t l = local_pLayerName ? strlen(local_pLayerName): 0;
+                memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+                streamPtr += sizeof(uint32_t);
+                memcpy(streamPtr, (char*)local_pLayerName, l);
+                streamPtr += l;
+            }
         }
     }
     else
     {
-        stream->putString(local_pLayerName);
+        {
+            uint32_t l = local_pLayerName ? strlen(local_pLayerName): 0;
+            memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+            streamPtr += sizeof(uint32_t);
+            memcpy(streamPtr, (char*)local_pLayerName, l);
+            streamPtr += l;
+        }
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_46 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_46);
+    memcpy(streamPtr, &cgen_var_46, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_47 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_47);
+    memcpy(streamPtr, &cgen_var_47, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkExtensionProperties(stream, (VkExtensionProperties*)(pProperties + i));
+            marshal_VkExtensionProperties(stream, (VkExtensionProperties*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -1042,41 +1115,59 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(
         }
     }
     uint32_t packetSize_vkEnumerateDeviceExtensionProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceExtensionProperties);
     uint32_t opcode_vkEnumerateDeviceExtensionProperties = OP_vkEnumerateDeviceExtensionProperties;
-    stream->write(&opcode_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_51;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_51, 1);
-    stream->write((uint64_t*)&cgen_var_51, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_51, 1 * 8);
+    streamPtr += 1 * 8;
     if (stream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
     {
         // WARNING PTR CHECK
         uint64_t cgen_var_52 = (uint64_t)(uintptr_t)local_pLayerName;
-        stream->putBe64(cgen_var_52);
+        memcpy(streamPtr, &cgen_var_52, 8);
+        streamPtr += 8;
         if (local_pLayerName)
         {
-            stream->putString(local_pLayerName);
+            {
+                uint32_t l = local_pLayerName ? strlen(local_pLayerName): 0;
+                memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+                streamPtr += sizeof(uint32_t);
+                memcpy(streamPtr, (char*)local_pLayerName, l);
+                streamPtr += l;
+            }
         }
     }
     else
     {
-        stream->putString(local_pLayerName);
+        {
+            uint32_t l = local_pLayerName ? strlen(local_pLayerName): 0;
+            memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+            streamPtr += sizeof(uint32_t);
+            memcpy(streamPtr, (char*)local_pLayerName, l);
+            streamPtr += l;
+        }
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_53 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_53);
+    memcpy(streamPtr, &cgen_var_53, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_54 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_54);
+    memcpy(streamPtr, &cgen_var_54, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkExtensionProperties(stream, (VkExtensionProperties*)(pProperties + i));
+            marshal_VkExtensionProperties(stream, (VkExtensionProperties*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -1150,24 +1241,28 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
         }
     }
     uint32_t packetSize_vkEnumerateInstanceLayerProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceLayerProperties);
     uint32_t opcode_vkEnumerateInstanceLayerProperties = OP_vkEnumerateInstanceLayerProperties;
-    stream->write(&opcode_vkEnumerateInstanceLayerProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumerateInstanceLayerProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumerateInstanceLayerProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumerateInstanceLayerProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_57 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_57);
+    memcpy(streamPtr, &cgen_var_57, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_58 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_58);
+    memcpy(streamPtr, &cgen_var_58, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkLayerProperties(stream, (VkLayerProperties*)(pProperties + i));
+            marshal_VkLayerProperties(stream, (VkLayerProperties*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -1246,27 +1341,32 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
         }
     }
     uint32_t packetSize_vkEnumerateDeviceLayerProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceLayerProperties);
     uint32_t opcode_vkEnumerateDeviceLayerProperties = OP_vkEnumerateDeviceLayerProperties;
-    stream->write(&opcode_vkEnumerateDeviceLayerProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumerateDeviceLayerProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumerateDeviceLayerProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumerateDeviceLayerProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_62;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_62, 1);
-    stream->write((uint64_t*)&cgen_var_62, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_62, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_63 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_63);
+    memcpy(streamPtr, &cgen_var_63, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_64 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_64);
+    memcpy(streamPtr, &cgen_var_64, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkLayerProperties(stream, (VkLayerProperties*)(pProperties + i));
+            marshal_VkLayerProperties(stream, (VkLayerProperties*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -1339,18 +1439,23 @@ void VkEncoder::vkGetDeviceQueue(
         *countPtr += 8;
     }
     uint32_t packetSize_vkGetDeviceQueue = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue);
     uint32_t opcode_vkGetDeviceQueue = OP_vkGetDeviceQueue;
-    stream->write(&opcode_vkGetDeviceQueue, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceQueue, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceQueue, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceQueue, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_69;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_69, 1);
-    stream->write((uint64_t*)&cgen_var_69, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_queueIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_69, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_queueIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_70;
     stream->handleMapping()->mapHandles_VkQueue_u64(pQueue, &cgen_var_70, 1);
-    stream->write((uint64_t*)&cgen_var_70, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_70, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_71;
@@ -1412,20 +1517,24 @@ VkResult VkEncoder::vkQueueSubmit(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueSubmit = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmit);
     uint32_t opcode_vkQueueSubmit = OP_vkQueueSubmit;
-    stream->write(&opcode_vkQueueSubmit, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueSubmit, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueSubmit, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueSubmit, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_74;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_74, 1);
-    stream->write((uint64_t*)&cgen_var_74, 1 * 8);
-    stream->write((uint32_t*)&local_submitCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_74, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_submitCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
     {
-        marshal_VkSubmitInfo(stream, (VkSubmitInfo*)(local_pSubmits + i));
+        marshal_VkSubmitInfo(stream, (VkSubmitInfo*)(local_pSubmits + i), streamPtr);
     }
     uint64_t cgen_var_75;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_75, 1);
-    stream->write((uint64_t*)&cgen_var_75, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_75, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkQueueSubmit_VkResult_return = (VkResult)0;
     stream->read(&vkQueueSubmit_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -1453,12 +1562,14 @@ VkResult VkEncoder::vkQueueWaitIdle(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueWaitIdle = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdle);
     uint32_t opcode_vkQueueWaitIdle = OP_vkQueueWaitIdle;
-    stream->write(&opcode_vkQueueWaitIdle, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueWaitIdle, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueWaitIdle, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueWaitIdle, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_77;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_77, 1);
-    stream->write((uint64_t*)&cgen_var_77, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_77, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkQueueWaitIdle_VkResult_return = (VkResult)0;
     stream->read(&vkQueueWaitIdle_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -1486,12 +1597,14 @@ VkResult VkEncoder::vkDeviceWaitIdle(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkDeviceWaitIdle = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDeviceWaitIdle);
     uint32_t opcode_vkDeviceWaitIdle = OP_vkDeviceWaitIdle;
-    stream->write(&opcode_vkDeviceWaitIdle, sizeof(uint32_t));
-    stream->write(&packetSize_vkDeviceWaitIdle, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDeviceWaitIdle, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDeviceWaitIdle, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_79;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_79, 1);
-    stream->write((uint64_t*)&cgen_var_79, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_79, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkDeviceWaitIdle_VkResult_return = (VkResult)0;
     stream->read(&vkDeviceWaitIdle_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -1554,24 +1667,28 @@ VkResult VkEncoder::vkAllocateMemory(
         *countPtr += 8;
     }
     uint32_t packetSize_vkAllocateMemory = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateMemory);
     uint32_t opcode_vkAllocateMemory = OP_vkAllocateMemory;
-    stream->write(&opcode_vkAllocateMemory, sizeof(uint32_t));
-    stream->write(&packetSize_vkAllocateMemory, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAllocateMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAllocateMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_82;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_82, 1);
-    stream->write((uint64_t*)&cgen_var_82, 1 * 8);
-    marshal_VkMemoryAllocateInfo(stream, (VkMemoryAllocateInfo*)(local_pAllocateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_82, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryAllocateInfo(stream, (VkMemoryAllocateInfo*)(local_pAllocateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_83 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_83);
+    memcpy(streamPtr, &cgen_var_83, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_84;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(pMemory, &cgen_var_84, 1);
-    stream->write((uint64_t*)&cgen_var_84, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_84, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_85;
@@ -1626,21 +1743,25 @@ void VkEncoder::vkFreeMemory(
         }
     }
     uint32_t packetSize_vkFreeMemory = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemory);
     uint32_t opcode_vkFreeMemory = OP_vkFreeMemory;
-    stream->write(&opcode_vkFreeMemory, sizeof(uint32_t));
-    stream->write(&packetSize_vkFreeMemory, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkFreeMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkFreeMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_88;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_88, 1);
-    stream->write((uint64_t*)&cgen_var_88, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_88, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_89;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_89, 1);
-    stream->write((uint64_t*)&cgen_var_89, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_89, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_90 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_90);
+    memcpy(streamPtr, &cgen_var_90, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDeviceMemory((VkDeviceMemory*)&memory);
     pool->freeAll();
@@ -1715,16 +1836,19 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
         }
     }
     uint32_t packetSize_vkFlushMappedMemoryRanges = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkFlushMappedMemoryRanges);
     uint32_t opcode_vkFlushMappedMemoryRanges = OP_vkFlushMappedMemoryRanges;
-    stream->write(&opcode_vkFlushMappedMemoryRanges, sizeof(uint32_t));
-    stream->write(&packetSize_vkFlushMappedMemoryRanges, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkFlushMappedMemoryRanges, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkFlushMappedMemoryRanges, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_92;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_92, 1);
-    stream->write((uint64_t*)&cgen_var_92, 1 * 8);
-    stream->write((uint32_t*)&local_memoryRangeCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_92, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_memoryRangeCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
     {
-        marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
+        marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i), streamPtr);
     }
     if (!resources->usingDirectMapping())
     {
@@ -1799,16 +1923,19 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
         }
     }
     uint32_t packetSize_vkInvalidateMappedMemoryRanges = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkInvalidateMappedMemoryRanges);
     uint32_t opcode_vkInvalidateMappedMemoryRanges = OP_vkInvalidateMappedMemoryRanges;
-    stream->write(&opcode_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
-    stream->write(&packetSize_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkInvalidateMappedMemoryRanges, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkInvalidateMappedMemoryRanges, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_94;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_94, 1);
-    stream->write((uint64_t*)&cgen_var_94, 1 * 8);
-    stream->write((uint32_t*)&local_memoryRangeCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_94, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_memoryRangeCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
     {
-        marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
+        marshal_VkMappedMemoryRange(stream, (VkMappedMemoryRange*)(local_pMemoryRanges + i), streamPtr);
     }
     VkResult vkInvalidateMappedMemoryRanges_VkResult_return = (VkResult)0;
     stream->read(&vkInvalidateMappedMemoryRanges_VkResult_return, sizeof(VkResult));
@@ -1864,16 +1991,20 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkGetDeviceMemoryCommitment = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceMemoryCommitment);
     uint32_t opcode_vkGetDeviceMemoryCommitment = OP_vkGetDeviceMemoryCommitment;
-    stream->write(&opcode_vkGetDeviceMemoryCommitment, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceMemoryCommitment, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceMemoryCommitment, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceMemoryCommitment, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_97;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_97, 1);
-    stream->write((uint64_t*)&cgen_var_97, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_97, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_98;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_98, 1);
-    stream->write((uint64_t*)&cgen_var_98, 1 * 8);
-    stream->write((VkDeviceSize*)pCommittedMemoryInBytes, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_98, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)pCommittedMemoryInBytes, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     stream->read((VkDeviceSize*)pCommittedMemoryInBytes, sizeof(VkDeviceSize));
     pool->freeAll();
     stream->clearPool();
@@ -1914,19 +2045,24 @@ VkResult VkEncoder::vkBindBufferMemory(
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkBindBufferMemory = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory);
     uint32_t opcode_vkBindBufferMemory = OP_vkBindBufferMemory;
-    stream->write(&opcode_vkBindBufferMemory, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindBufferMemory, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindBufferMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindBufferMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_102;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_102, 1);
-    stream->write((uint64_t*)&cgen_var_102, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_102, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_103;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_103, 1);
-    stream->write((uint64_t*)&cgen_var_103, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_103, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_104;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_104, 1);
-    stream->write((uint64_t*)&cgen_var_104, 1 * 8);
-    stream->write((VkDeviceSize*)&local_memoryOffset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_104, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_memoryOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     VkResult vkBindBufferMemory_VkResult_return = (VkResult)0;
     stream->read(&vkBindBufferMemory_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -1969,19 +2105,24 @@ VkResult VkEncoder::vkBindImageMemory(
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkBindImageMemory = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory);
     uint32_t opcode_vkBindImageMemory = OP_vkBindImageMemory;
-    stream->write(&opcode_vkBindImageMemory, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindImageMemory, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindImageMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindImageMemory, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_108;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_108, 1);
-    stream->write((uint64_t*)&cgen_var_108, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_108, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_109;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_109, 1);
-    stream->write((uint64_t*)&cgen_var_109, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_109, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_110;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_110, 1);
-    stream->write((uint64_t*)&cgen_var_110, 1 * 8);
-    stream->write((VkDeviceSize*)&local_memoryOffset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_110, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_memoryOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     VkResult vkBindImageMemory_VkResult_return = (VkResult)0;
     stream->read(&vkBindImageMemory_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -2016,16 +2157,19 @@ void VkEncoder::vkGetBufferMemoryRequirements(
         count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements);
     uint32_t opcode_vkGetBufferMemoryRequirements = OP_vkGetBufferMemoryRequirements;
-    stream->write(&opcode_vkGetBufferMemoryRequirements, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetBufferMemoryRequirements, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetBufferMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetBufferMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_113;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_113, 1);
-    stream->write((uint64_t*)&cgen_var_113, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_113, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_114;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_114, 1);
-    stream->write((uint64_t*)&cgen_var_114, 1 * 8);
-    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_114, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -2062,16 +2206,19 @@ void VkEncoder::vkGetImageMemoryRequirements(
         count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetImageMemoryRequirements = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements);
     uint32_t opcode_vkGetImageMemoryRequirements = OP_vkGetImageMemoryRequirements;
-    stream->write(&opcode_vkGetImageMemoryRequirements, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageMemoryRequirements, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_117;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_117, 1);
-    stream->write((uint64_t*)&cgen_var_117, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_117, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_118;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_118, 1);
-    stream->write((uint64_t*)&cgen_var_118, 1 * 8);
-    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_118, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -2123,30 +2270,36 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
         }
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements);
     uint32_t opcode_vkGetImageSparseMemoryRequirements = OP_vkGetImageSparseMemoryRequirements;
-    stream->write(&opcode_vkGetImageSparseMemoryRequirements, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageSparseMemoryRequirements, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageSparseMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageSparseMemoryRequirements, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_121;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_121, 1);
-    stream->write((uint64_t*)&cgen_var_121, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_121, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_122;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_122, 1);
-    stream->write((uint64_t*)&cgen_var_122, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_122, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_123 = (uint64_t)(uintptr_t)pSparseMemoryRequirementCount;
-    stream->putBe64(cgen_var_123);
+    memcpy(streamPtr, &cgen_var_123, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirementCount)
     {
-        stream->write((uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_124 = (uint64_t)(uintptr_t)pSparseMemoryRequirements;
-    stream->putBe64(cgen_var_124);
+    memcpy(streamPtr, &cgen_var_124, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirements)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
         {
-            marshal_VkSparseImageMemoryRequirements(stream, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i));
+            marshal_VkSparseImageMemoryRequirements(stream, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -2242,32 +2395,42 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties);
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties = OP_vkGetPhysicalDeviceSparseImageFormatProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_128;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_128, 1);
-    stream->write((uint64_t*)&cgen_var_128, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    stream->write((VkImageType*)&local_type, sizeof(VkImageType));
-    stream->write((VkSampleCountFlagBits*)&local_samples, sizeof(VkSampleCountFlagBits));
-    stream->write((VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
-    stream->write((VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_128, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    memcpy(streamPtr, (VkImageType*)&local_type, sizeof(VkImageType));
+    streamPtr += sizeof(VkImageType);
+    memcpy(streamPtr, (VkSampleCountFlagBits*)&local_samples, sizeof(VkSampleCountFlagBits));
+    streamPtr += sizeof(VkSampleCountFlagBits);
+    memcpy(streamPtr, (VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
+    streamPtr += sizeof(VkImageUsageFlags);
+    memcpy(streamPtr, (VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
+    streamPtr += sizeof(VkImageTiling);
     // WARNING PTR CHECK
     uint64_t cgen_var_129 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_129);
+    memcpy(streamPtr, &cgen_var_129, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_130 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_130);
+    memcpy(streamPtr, &cgen_var_130, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkSparseImageFormatProperties(stream, (VkSparseImageFormatProperties*)(pProperties + i));
+            marshal_VkSparseImageFormatProperties(stream, (VkSparseImageFormatProperties*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -2357,20 +2520,24 @@ VkResult VkEncoder::vkQueueBindSparse(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueBindSparse = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparse);
     uint32_t opcode_vkQueueBindSparse = OP_vkQueueBindSparse;
-    stream->write(&opcode_vkQueueBindSparse, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueBindSparse, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueBindSparse, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueBindSparse, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_135;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_135, 1);
-    stream->write((uint64_t*)&cgen_var_135, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_135, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindSparseInfo(stream, (VkBindSparseInfo*)(local_pBindInfo + i));
+        marshal_VkBindSparseInfo(stream, (VkBindSparseInfo*)(local_pBindInfo + i), streamPtr);
     }
     uint64_t cgen_var_136;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_136, 1);
-    stream->write((uint64_t*)&cgen_var_136, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_136, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkQueueBindSparse_VkResult_return = (VkResult)0;
     stream->read(&vkQueueBindSparse_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -2433,24 +2600,28 @@ VkResult VkEncoder::vkCreateFence(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateFence = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFence);
     uint32_t opcode_vkCreateFence = OP_vkCreateFence;
-    stream->write(&opcode_vkCreateFence, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateFence, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateFence, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateFence, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_139;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_139, 1);
-    stream->write((uint64_t*)&cgen_var_139, 1 * 8);
-    marshal_VkFenceCreateInfo(stream, (VkFenceCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_139, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkFenceCreateInfo(stream, (VkFenceCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_140 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_140);
+    memcpy(streamPtr, &cgen_var_140, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_141;
     stream->handleMapping()->mapHandles_VkFence_u64(pFence, &cgen_var_141, 1);
-    stream->write((uint64_t*)&cgen_var_141, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_141, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_142;
@@ -2508,21 +2679,25 @@ void VkEncoder::vkDestroyFence(
         }
     }
     uint32_t packetSize_vkDestroyFence = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFence);
     uint32_t opcode_vkDestroyFence = OP_vkDestroyFence;
-    stream->write(&opcode_vkDestroyFence, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyFence, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyFence, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyFence, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_145;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_145, 1);
-    stream->write((uint64_t*)&cgen_var_145, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_145, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_146;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_146, 1);
-    stream->write((uint64_t*)&cgen_var_146, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_146, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_147 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_147);
+    memcpy(streamPtr, &cgen_var_147, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkFence((VkFence*)&fence);
     pool->freeAll();
@@ -2564,19 +2739,23 @@ VkResult VkEncoder::vkResetFences(
         }
     }
     uint32_t packetSize_vkResetFences = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetFences);
     uint32_t opcode_vkResetFences = OP_vkResetFences;
-    stream->write(&opcode_vkResetFences, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetFences, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetFences, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetFences, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_150;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_150, 1);
-    stream->write((uint64_t*)&cgen_var_150, 1 * 8);
-    stream->write((uint32_t*)&local_fenceCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_150, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_fenceCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((fenceCount)))
     {
         uint64_t* cgen_var_151;
         stream->alloc((void**)&cgen_var_151, ((fenceCount)) * 8);
         stream->handleMapping()->mapHandles_VkFence_u64(local_pFences, cgen_var_151, ((fenceCount)));
-        stream->write((uint64_t*)cgen_var_151, ((fenceCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_151, ((fenceCount)) * 8);
+        streamPtr += ((fenceCount)) * 8;
     }
     VkResult vkResetFences_VkResult_return = (VkResult)0;
     stream->read(&vkResetFences_VkResult_return, sizeof(VkResult));
@@ -2610,15 +2789,18 @@ VkResult VkEncoder::vkGetFenceStatus(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkGetFenceStatus = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceStatus);
     uint32_t opcode_vkGetFenceStatus = OP_vkGetFenceStatus;
-    stream->write(&opcode_vkGetFenceStatus, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetFenceStatus, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetFenceStatus, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetFenceStatus, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_154;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_154, 1);
-    stream->write((uint64_t*)&cgen_var_154, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_154, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_155;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_155, 1);
-    stream->write((uint64_t*)&cgen_var_155, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_155, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkGetFenceStatus_VkResult_return = (VkResult)0;
     stream->read(&vkGetFenceStatus_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -2669,22 +2851,28 @@ VkResult VkEncoder::vkWaitForFences(
         *countPtr += sizeof(uint64_t);
     }
     uint32_t packetSize_vkWaitForFences = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkWaitForFences);
     uint32_t opcode_vkWaitForFences = OP_vkWaitForFences;
-    stream->write(&opcode_vkWaitForFences, sizeof(uint32_t));
-    stream->write(&packetSize_vkWaitForFences, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkWaitForFences, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkWaitForFences, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_158;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_158, 1);
-    stream->write((uint64_t*)&cgen_var_158, 1 * 8);
-    stream->write((uint32_t*)&local_fenceCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_158, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_fenceCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((fenceCount)))
     {
         uint64_t* cgen_var_159;
         stream->alloc((void**)&cgen_var_159, ((fenceCount)) * 8);
         stream->handleMapping()->mapHandles_VkFence_u64(local_pFences, cgen_var_159, ((fenceCount)));
-        stream->write((uint64_t*)cgen_var_159, ((fenceCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_159, ((fenceCount)) * 8);
+        streamPtr += ((fenceCount)) * 8;
     }
-    stream->write((VkBool32*)&local_waitAll, sizeof(VkBool32));
-    stream->write((uint64_t*)&local_timeout, sizeof(uint64_t));
+    memcpy(streamPtr, (VkBool32*)&local_waitAll, sizeof(VkBool32));
+    streamPtr += sizeof(VkBool32);
+    memcpy(streamPtr, (uint64_t*)&local_timeout, sizeof(uint64_t));
+    streamPtr += sizeof(uint64_t);
     VkResult vkWaitForFences_VkResult_return = (VkResult)0;
     stream->read(&vkWaitForFences_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -2747,24 +2935,28 @@ VkResult VkEncoder::vkCreateSemaphore(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSemaphore = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSemaphore);
     uint32_t opcode_vkCreateSemaphore = OP_vkCreateSemaphore;
-    stream->write(&opcode_vkCreateSemaphore, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSemaphore, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSemaphore, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSemaphore, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_162;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_162, 1);
-    stream->write((uint64_t*)&cgen_var_162, 1 * 8);
-    marshal_VkSemaphoreCreateInfo(stream, (VkSemaphoreCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_162, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSemaphoreCreateInfo(stream, (VkSemaphoreCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_163 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_163);
+    memcpy(streamPtr, &cgen_var_163, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_164;
     stream->handleMapping()->mapHandles_VkSemaphore_u64(pSemaphore, &cgen_var_164, 1);
-    stream->write((uint64_t*)&cgen_var_164, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_164, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_165;
@@ -2822,21 +3014,25 @@ void VkEncoder::vkDestroySemaphore(
         }
     }
     uint32_t packetSize_vkDestroySemaphore = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySemaphore);
     uint32_t opcode_vkDestroySemaphore = OP_vkDestroySemaphore;
-    stream->write(&opcode_vkDestroySemaphore, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySemaphore, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySemaphore, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySemaphore, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_168;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_168, 1);
-    stream->write((uint64_t*)&cgen_var_168, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_168, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_169;
     stream->handleMapping()->mapHandles_VkSemaphore_u64(&local_semaphore, &cgen_var_169, 1);
-    stream->write((uint64_t*)&cgen_var_169, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_169, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_170 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_170);
+    memcpy(streamPtr, &cgen_var_170, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSemaphore((VkSemaphore*)&semaphore);
     pool->freeAll();
@@ -2898,24 +3094,28 @@ VkResult VkEncoder::vkCreateEvent(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateEvent);
     uint32_t opcode_vkCreateEvent = OP_vkCreateEvent;
-    stream->write(&opcode_vkCreateEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_173;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_173, 1);
-    stream->write((uint64_t*)&cgen_var_173, 1 * 8);
-    marshal_VkEventCreateInfo(stream, (VkEventCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_173, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkEventCreateInfo(stream, (VkEventCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_174 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_174);
+    memcpy(streamPtr, &cgen_var_174, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_175;
     stream->handleMapping()->mapHandles_VkEvent_u64(pEvent, &cgen_var_175, 1);
-    stream->write((uint64_t*)&cgen_var_175, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_175, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_176;
@@ -2973,21 +3173,25 @@ void VkEncoder::vkDestroyEvent(
         }
     }
     uint32_t packetSize_vkDestroyEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyEvent);
     uint32_t opcode_vkDestroyEvent = OP_vkDestroyEvent;
-    stream->write(&opcode_vkDestroyEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_179;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_179, 1);
-    stream->write((uint64_t*)&cgen_var_179, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_179, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_180;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_180, 1);
-    stream->write((uint64_t*)&cgen_var_180, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_180, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_181 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_181);
+    memcpy(streamPtr, &cgen_var_181, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkEvent((VkEvent*)&event);
     pool->freeAll();
@@ -3019,15 +3223,18 @@ VkResult VkEncoder::vkGetEventStatus(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkGetEventStatus = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetEventStatus);
     uint32_t opcode_vkGetEventStatus = OP_vkGetEventStatus;
-    stream->write(&opcode_vkGetEventStatus, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetEventStatus, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetEventStatus, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetEventStatus, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_184;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_184, 1);
-    stream->write((uint64_t*)&cgen_var_184, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_184, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_185;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_185, 1);
-    stream->write((uint64_t*)&cgen_var_185, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_185, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkGetEventStatus_VkResult_return = (VkResult)0;
     stream->read(&vkGetEventStatus_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -3060,15 +3267,18 @@ VkResult VkEncoder::vkSetEvent(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkSetEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSetEvent);
     uint32_t opcode_vkSetEvent = OP_vkSetEvent;
-    stream->write(&opcode_vkSetEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkSetEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_188;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_188, 1);
-    stream->write((uint64_t*)&cgen_var_188, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_188, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_189;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_189, 1);
-    stream->write((uint64_t*)&cgen_var_189, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_189, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkSetEvent_VkResult_return = (VkResult)0;
     stream->read(&vkSetEvent_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -3101,15 +3311,18 @@ VkResult VkEncoder::vkResetEvent(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkResetEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetEvent);
     uint32_t opcode_vkResetEvent = OP_vkResetEvent;
-    stream->write(&opcode_vkResetEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_192;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_192, 1);
-    stream->write((uint64_t*)&cgen_var_192, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_192, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_193;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_193, 1);
-    stream->write((uint64_t*)&cgen_var_193, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_193, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkResetEvent_VkResult_return = (VkResult)0;
     stream->read(&vkResetEvent_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -3172,24 +3385,28 @@ VkResult VkEncoder::vkCreateQueryPool(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateQueryPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateQueryPool);
     uint32_t opcode_vkCreateQueryPool = OP_vkCreateQueryPool;
-    stream->write(&opcode_vkCreateQueryPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateQueryPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_196;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_196, 1);
-    stream->write((uint64_t*)&cgen_var_196, 1 * 8);
-    marshal_VkQueryPoolCreateInfo(stream, (VkQueryPoolCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_196, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkQueryPoolCreateInfo(stream, (VkQueryPoolCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_197 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_197);
+    memcpy(streamPtr, &cgen_var_197, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_198;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(pQueryPool, &cgen_var_198, 1);
-    stream->write((uint64_t*)&cgen_var_198, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_198, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_199;
@@ -3247,21 +3464,25 @@ void VkEncoder::vkDestroyQueryPool(
         }
     }
     uint32_t packetSize_vkDestroyQueryPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyQueryPool);
     uint32_t opcode_vkDestroyQueryPool = OP_vkDestroyQueryPool;
-    stream->write(&opcode_vkDestroyQueryPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyQueryPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_202;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_202, 1);
-    stream->write((uint64_t*)&cgen_var_202, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_202, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_203;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_203, 1);
-    stream->write((uint64_t*)&cgen_var_203, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_203, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_204 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_204);
+    memcpy(streamPtr, &cgen_var_204, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkQueryPool((VkQueryPool*)&queryPool);
     pool->freeAll();
@@ -3315,22 +3536,31 @@ VkResult VkEncoder::vkGetQueryPoolResults(
         *countPtr += sizeof(VkQueryResultFlags);
     }
     uint32_t packetSize_vkGetQueryPoolResults = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueryPoolResults);
     uint32_t opcode_vkGetQueryPoolResults = OP_vkGetQueryPoolResults;
-    stream->write(&opcode_vkGetQueryPoolResults, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetQueryPoolResults, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_207;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_207, 1);
-    stream->write((uint64_t*)&cgen_var_207, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_207, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_208;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_208, 1);
-    stream->write((uint64_t*)&cgen_var_208, 1 * 8);
-    stream->write((uint32_t*)&local_firstQuery, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_queryCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_208, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_209 = (uint64_t)local_dataSize;
-    stream->putBe64(cgen_var_209);
-    stream->write((void*)pData, ((dataSize)) * sizeof(uint8_t));
-    stream->write((VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
-    stream->write((VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
+    memcpy(streamPtr, &cgen_var_209, 8);
+    streamPtr += 8;
+    memcpy(streamPtr, (void*)pData, ((dataSize)) * sizeof(uint8_t));
+    streamPtr += ((dataSize)) * sizeof(uint8_t);
+    memcpy(streamPtr, (VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
+    streamPtr += sizeof(VkQueryResultFlags);
     stream->read((void*)pData, ((dataSize)) * sizeof(uint8_t));
     VkResult vkGetQueryPoolResults_VkResult_return = (VkResult)0;
     stream->read(&vkGetQueryPoolResults_VkResult_return, sizeof(VkResult));
@@ -3394,24 +3624,28 @@ VkResult VkEncoder::vkCreateBuffer(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBuffer);
     uint32_t opcode_vkCreateBuffer = OP_vkCreateBuffer;
-    stream->write(&opcode_vkCreateBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_212;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_212, 1);
-    stream->write((uint64_t*)&cgen_var_212, 1 * 8);
-    marshal_VkBufferCreateInfo(stream, (VkBufferCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_212, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkBufferCreateInfo(stream, (VkBufferCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_213 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_213);
+    memcpy(streamPtr, &cgen_var_213, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_214;
     stream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_214, 1);
-    stream->write((uint64_t*)&cgen_var_214, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_214, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_215;
@@ -3469,21 +3703,25 @@ void VkEncoder::vkDestroyBuffer(
         }
     }
     uint32_t packetSize_vkDestroyBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBuffer);
     uint32_t opcode_vkDestroyBuffer = OP_vkDestroyBuffer;
-    stream->write(&opcode_vkDestroyBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_218;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_218, 1);
-    stream->write((uint64_t*)&cgen_var_218, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_218, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_219;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_219, 1);
-    stream->write((uint64_t*)&cgen_var_219, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_219, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_220 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_220);
+    memcpy(streamPtr, &cgen_var_220, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkBuffer((VkBuffer*)&buffer);
     pool->freeAll();
@@ -3545,24 +3783,28 @@ VkResult VkEncoder::vkCreateBufferView(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateBufferView = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferView);
     uint32_t opcode_vkCreateBufferView = OP_vkCreateBufferView;
-    stream->write(&opcode_vkCreateBufferView, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateBufferView, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateBufferView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateBufferView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_223;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_223, 1);
-    stream->write((uint64_t*)&cgen_var_223, 1 * 8);
-    marshal_VkBufferViewCreateInfo(stream, (VkBufferViewCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_223, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkBufferViewCreateInfo(stream, (VkBufferViewCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_224 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_224);
+    memcpy(streamPtr, &cgen_var_224, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_225;
     stream->handleMapping()->mapHandles_VkBufferView_u64(pView, &cgen_var_225, 1);
-    stream->write((uint64_t*)&cgen_var_225, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_225, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_226;
@@ -3620,21 +3862,25 @@ void VkEncoder::vkDestroyBufferView(
         }
     }
     uint32_t packetSize_vkDestroyBufferView = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBufferView);
     uint32_t opcode_vkDestroyBufferView = OP_vkDestroyBufferView;
-    stream->write(&opcode_vkDestroyBufferView, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyBufferView, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyBufferView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyBufferView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_229;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_229, 1);
-    stream->write((uint64_t*)&cgen_var_229, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_229, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_230;
     stream->handleMapping()->mapHandles_VkBufferView_u64(&local_bufferView, &cgen_var_230, 1);
-    stream->write((uint64_t*)&cgen_var_230, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_230, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_231 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_231);
+    memcpy(streamPtr, &cgen_var_231, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkBufferView((VkBufferView*)&bufferView);
     pool->freeAll();
@@ -3697,24 +3943,28 @@ VkResult VkEncoder::vkCreateImage(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImage);
     uint32_t opcode_vkCreateImage = OP_vkCreateImage;
-    stream->write(&opcode_vkCreateImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_234;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_234, 1);
-    stream->write((uint64_t*)&cgen_var_234, 1 * 8);
-    marshal_VkImageCreateInfo(stream, (VkImageCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_234, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageCreateInfo(stream, (VkImageCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_235 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_235);
+    memcpy(streamPtr, &cgen_var_235, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_236;
     stream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_236, 1);
-    stream->write((uint64_t*)&cgen_var_236, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_236, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_237;
@@ -3772,21 +4022,25 @@ void VkEncoder::vkDestroyImage(
         }
     }
     uint32_t packetSize_vkDestroyImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImage);
     uint32_t opcode_vkDestroyImage = OP_vkDestroyImage;
-    stream->write(&opcode_vkDestroyImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_240;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_240, 1);
-    stream->write((uint64_t*)&cgen_var_240, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_240, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_241;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_241, 1);
-    stream->write((uint64_t*)&cgen_var_241, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_241, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_242 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_242);
+    memcpy(streamPtr, &cgen_var_242, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkImage((VkImage*)&image);
     pool->freeAll();
@@ -3833,17 +4087,20 @@ void VkEncoder::vkGetImageSubresourceLayout(
         count_VkSubresourceLayout(featureBits, (VkSubresourceLayout*)(pLayout), countPtr);
     }
     uint32_t packetSize_vkGetImageSubresourceLayout = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSubresourceLayout);
     uint32_t opcode_vkGetImageSubresourceLayout = OP_vkGetImageSubresourceLayout;
-    stream->write(&opcode_vkGetImageSubresourceLayout, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageSubresourceLayout, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageSubresourceLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageSubresourceLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_245;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_245, 1);
-    stream->write((uint64_t*)&cgen_var_245, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_245, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_246;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_246, 1);
-    stream->write((uint64_t*)&cgen_var_246, 1 * 8);
-    marshal_VkImageSubresource(stream, (VkImageSubresource*)(local_pSubresource));
-    marshal_VkSubresourceLayout(stream, (VkSubresourceLayout*)(pLayout));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_246, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageSubresource(stream, (VkImageSubresource*)(local_pSubresource), streamPtr);
+    marshal_VkSubresourceLayout(stream, (VkSubresourceLayout*)(pLayout), streamPtr);
     unmarshal_VkSubresourceLayout(stream, (VkSubresourceLayout*)(pLayout));
     if (pLayout)
     {
@@ -3908,24 +4165,28 @@ VkResult VkEncoder::vkCreateImageView(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateImageView = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageView);
     uint32_t opcode_vkCreateImageView = OP_vkCreateImageView;
-    stream->write(&opcode_vkCreateImageView, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateImageView, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateImageView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateImageView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_249;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_249, 1);
-    stream->write((uint64_t*)&cgen_var_249, 1 * 8);
-    marshal_VkImageViewCreateInfo(stream, (VkImageViewCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_249, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageViewCreateInfo(stream, (VkImageViewCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_250 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_250);
+    memcpy(streamPtr, &cgen_var_250, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_251;
     stream->handleMapping()->mapHandles_VkImageView_u64(pView, &cgen_var_251, 1);
-    stream->write((uint64_t*)&cgen_var_251, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_251, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_252;
@@ -3983,21 +4244,25 @@ void VkEncoder::vkDestroyImageView(
         }
     }
     uint32_t packetSize_vkDestroyImageView = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImageView);
     uint32_t opcode_vkDestroyImageView = OP_vkDestroyImageView;
-    stream->write(&opcode_vkDestroyImageView, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyImageView, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyImageView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyImageView, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_255;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_255, 1);
-    stream->write((uint64_t*)&cgen_var_255, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_255, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_256;
     stream->handleMapping()->mapHandles_VkImageView_u64(&local_imageView, &cgen_var_256, 1);
-    stream->write((uint64_t*)&cgen_var_256, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_256, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_257 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_257);
+    memcpy(streamPtr, &cgen_var_257, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkImageView((VkImageView*)&imageView);
     pool->freeAll();
@@ -4059,24 +4324,28 @@ VkResult VkEncoder::vkCreateShaderModule(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateShaderModule = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateShaderModule);
     uint32_t opcode_vkCreateShaderModule = OP_vkCreateShaderModule;
-    stream->write(&opcode_vkCreateShaderModule, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateShaderModule, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateShaderModule, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateShaderModule, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_260;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_260, 1);
-    stream->write((uint64_t*)&cgen_var_260, 1 * 8);
-    marshal_VkShaderModuleCreateInfo(stream, (VkShaderModuleCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_260, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkShaderModuleCreateInfo(stream, (VkShaderModuleCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_261 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_261);
+    memcpy(streamPtr, &cgen_var_261, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_262;
     stream->handleMapping()->mapHandles_VkShaderModule_u64(pShaderModule, &cgen_var_262, 1);
-    stream->write((uint64_t*)&cgen_var_262, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_262, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_263;
@@ -4134,21 +4403,25 @@ void VkEncoder::vkDestroyShaderModule(
         }
     }
     uint32_t packetSize_vkDestroyShaderModule = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyShaderModule);
     uint32_t opcode_vkDestroyShaderModule = OP_vkDestroyShaderModule;
-    stream->write(&opcode_vkDestroyShaderModule, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyShaderModule, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyShaderModule, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyShaderModule, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_266;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_266, 1);
-    stream->write((uint64_t*)&cgen_var_266, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_266, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_267;
     stream->handleMapping()->mapHandles_VkShaderModule_u64(&local_shaderModule, &cgen_var_267, 1);
-    stream->write((uint64_t*)&cgen_var_267, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_267, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_268 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_268);
+    memcpy(streamPtr, &cgen_var_268, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkShaderModule((VkShaderModule*)&shaderModule);
     pool->freeAll();
@@ -4210,24 +4483,28 @@ VkResult VkEncoder::vkCreatePipelineCache(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreatePipelineCache = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineCache);
     uint32_t opcode_vkCreatePipelineCache = OP_vkCreatePipelineCache;
-    stream->write(&opcode_vkCreatePipelineCache, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreatePipelineCache, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreatePipelineCache, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreatePipelineCache, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_271;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_271, 1);
-    stream->write((uint64_t*)&cgen_var_271, 1 * 8);
-    marshal_VkPipelineCacheCreateInfo(stream, (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_271, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPipelineCacheCreateInfo(stream, (VkPipelineCacheCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_272 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_272);
+    memcpy(streamPtr, &cgen_var_272, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_273;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(pPipelineCache, &cgen_var_273, 1);
-    stream->write((uint64_t*)&cgen_var_273, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_273, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_274;
@@ -4285,21 +4562,25 @@ void VkEncoder::vkDestroyPipelineCache(
         }
     }
     uint32_t packetSize_vkDestroyPipelineCache = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineCache);
     uint32_t opcode_vkDestroyPipelineCache = OP_vkDestroyPipelineCache;
-    stream->write(&opcode_vkDestroyPipelineCache, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyPipelineCache, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyPipelineCache, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyPipelineCache, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_277;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_277, 1);
-    stream->write((uint64_t*)&cgen_var_277, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_277, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_278;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(&local_pipelineCache, &cgen_var_278, 1);
-    stream->write((uint64_t*)&cgen_var_278, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_278, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_279 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_279);
+    memcpy(streamPtr, &cgen_var_279, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkPipelineCache((VkPipelineCache*)&pipelineCache);
     pool->freeAll();
@@ -4345,29 +4626,36 @@ VkResult VkEncoder::vkGetPipelineCacheData(
         }
     }
     uint32_t packetSize_vkGetPipelineCacheData = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPipelineCacheData);
     uint32_t opcode_vkGetPipelineCacheData = OP_vkGetPipelineCacheData;
-    stream->write(&opcode_vkGetPipelineCacheData, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPipelineCacheData, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPipelineCacheData, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPipelineCacheData, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_282;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_282, 1);
-    stream->write((uint64_t*)&cgen_var_282, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_282, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_283;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(&local_pipelineCache, &cgen_var_283, 1);
-    stream->write((uint64_t*)&cgen_var_283, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_283, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_284 = (uint64_t)(uintptr_t)pDataSize;
-    stream->putBe64(cgen_var_284);
+    memcpy(streamPtr, &cgen_var_284, 8);
+    streamPtr += 8;
     if (pDataSize)
     {
         uint64_t cgen_var_285 = (uint64_t)(*pDataSize);
-        stream->putBe64(cgen_var_285);
+        memcpy(streamPtr, &cgen_var_285, 8);
+        streamPtr += 8;
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_286 = (uint64_t)(uintptr_t)pData;
-    stream->putBe64(cgen_var_286);
+    memcpy(streamPtr, &cgen_var_286, 8);
+    streamPtr += 8;
     if (pData)
     {
-        stream->write((void*)pData, (*(pDataSize)) * sizeof(uint8_t));
+        memcpy(streamPtr, (void*)pData, (*(pDataSize)) * sizeof(uint8_t));
+        streamPtr += (*(pDataSize)) * sizeof(uint8_t);
     }
     // WARNING PTR CHECK
     size_t* check_pDataSize;
@@ -4438,22 +4726,27 @@ VkResult VkEncoder::vkMergePipelineCaches(
         }
     }
     uint32_t packetSize_vkMergePipelineCaches = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkMergePipelineCaches);
     uint32_t opcode_vkMergePipelineCaches = OP_vkMergePipelineCaches;
-    stream->write(&opcode_vkMergePipelineCaches, sizeof(uint32_t));
-    stream->write(&packetSize_vkMergePipelineCaches, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkMergePipelineCaches, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkMergePipelineCaches, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_293;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_293, 1);
-    stream->write((uint64_t*)&cgen_var_293, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_293, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_294;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(&local_dstCache, &cgen_var_294, 1);
-    stream->write((uint64_t*)&cgen_var_294, 1 * 8);
-    stream->write((uint32_t*)&local_srcCacheCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_294, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_srcCacheCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((srcCacheCount)))
     {
         uint64_t* cgen_var_295;
         stream->alloc((void**)&cgen_var_295, ((srcCacheCount)) * 8);
         stream->handleMapping()->mapHandles_VkPipelineCache_u64(local_pSrcCaches, cgen_var_295, ((srcCacheCount)));
-        stream->write((uint64_t*)cgen_var_295, ((srcCacheCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_295, ((srcCacheCount)) * 8);
+        streamPtr += ((srcCacheCount)) * 8;
     }
     VkResult vkMergePipelineCaches_VkResult_return = (VkResult)0;
     stream->read(&vkMergePipelineCaches_VkResult_return, sizeof(VkResult));
@@ -4537,26 +4830,31 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         }
     }
     uint32_t packetSize_vkCreateGraphicsPipelines = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateGraphicsPipelines);
     uint32_t opcode_vkCreateGraphicsPipelines = OP_vkCreateGraphicsPipelines;
-    stream->write(&opcode_vkCreateGraphicsPipelines, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateGraphicsPipelines, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateGraphicsPipelines, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateGraphicsPipelines, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_299;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_299, 1);
-    stream->write((uint64_t*)&cgen_var_299, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_299, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_300;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(&local_pipelineCache, &cgen_var_300, 1);
-    stream->write((uint64_t*)&cgen_var_300, 1 * 8);
-    stream->write((uint32_t*)&local_createInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_300, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_createInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
     {
-        marshal_VkGraphicsPipelineCreateInfo(stream, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i));
+        marshal_VkGraphicsPipelineCreateInfo(stream, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i), streamPtr);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_301 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_301);
+    memcpy(streamPtr, &cgen_var_301, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     if (((createInfoCount)))
@@ -4564,7 +4862,8 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         uint64_t* cgen_var_302;
         stream->alloc((void**)&cgen_var_302, ((createInfoCount)) * 8);
         stream->handleMapping()->mapHandles_VkPipeline_u64(pPipelines, cgen_var_302, ((createInfoCount)));
-        stream->write((uint64_t*)cgen_var_302, ((createInfoCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_302, ((createInfoCount)) * 8);
+        streamPtr += ((createInfoCount)) * 8;
     }
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
@@ -4658,26 +4957,31 @@ VkResult VkEncoder::vkCreateComputePipelines(
         }
     }
     uint32_t packetSize_vkCreateComputePipelines = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateComputePipelines);
     uint32_t opcode_vkCreateComputePipelines = OP_vkCreateComputePipelines;
-    stream->write(&opcode_vkCreateComputePipelines, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateComputePipelines, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateComputePipelines, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateComputePipelines, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_307;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_307, 1);
-    stream->write((uint64_t*)&cgen_var_307, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_307, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_308;
     stream->handleMapping()->mapHandles_VkPipelineCache_u64(&local_pipelineCache, &cgen_var_308, 1);
-    stream->write((uint64_t*)&cgen_var_308, 1 * 8);
-    stream->write((uint32_t*)&local_createInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_308, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_createInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
     {
-        marshal_VkComputePipelineCreateInfo(stream, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i));
+        marshal_VkComputePipelineCreateInfo(stream, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i), streamPtr);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_309 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_309);
+    memcpy(streamPtr, &cgen_var_309, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     if (((createInfoCount)))
@@ -4685,7 +4989,8 @@ VkResult VkEncoder::vkCreateComputePipelines(
         uint64_t* cgen_var_310;
         stream->alloc((void**)&cgen_var_310, ((createInfoCount)) * 8);
         stream->handleMapping()->mapHandles_VkPipeline_u64(pPipelines, cgen_var_310, ((createInfoCount)));
-        stream->write((uint64_t*)cgen_var_310, ((createInfoCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_310, ((createInfoCount)) * 8);
+        streamPtr += ((createInfoCount)) * 8;
     }
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
@@ -4748,21 +5053,25 @@ void VkEncoder::vkDestroyPipeline(
         }
     }
     uint32_t packetSize_vkDestroyPipeline = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipeline);
     uint32_t opcode_vkDestroyPipeline = OP_vkDestroyPipeline;
-    stream->write(&opcode_vkDestroyPipeline, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyPipeline, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_314;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_314, 1);
-    stream->write((uint64_t*)&cgen_var_314, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_314, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_315;
     stream->handleMapping()->mapHandles_VkPipeline_u64(&local_pipeline, &cgen_var_315, 1);
-    stream->write((uint64_t*)&cgen_var_315, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_315, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_316 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_316);
+    memcpy(streamPtr, &cgen_var_316, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkPipeline((VkPipeline*)&pipeline);
     pool->freeAll();
@@ -4824,24 +5133,28 @@ VkResult VkEncoder::vkCreatePipelineLayout(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreatePipelineLayout = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineLayout);
     uint32_t opcode_vkCreatePipelineLayout = OP_vkCreatePipelineLayout;
-    stream->write(&opcode_vkCreatePipelineLayout, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreatePipelineLayout, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreatePipelineLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreatePipelineLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_319;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_319, 1);
-    stream->write((uint64_t*)&cgen_var_319, 1 * 8);
-    marshal_VkPipelineLayoutCreateInfo(stream, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_319, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPipelineLayoutCreateInfo(stream, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_320 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_320);
+    memcpy(streamPtr, &cgen_var_320, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_321;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(pPipelineLayout, &cgen_var_321, 1);
-    stream->write((uint64_t*)&cgen_var_321, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_321, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_322;
@@ -4899,21 +5212,25 @@ void VkEncoder::vkDestroyPipelineLayout(
         }
     }
     uint32_t packetSize_vkDestroyPipelineLayout = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineLayout);
     uint32_t opcode_vkDestroyPipelineLayout = OP_vkDestroyPipelineLayout;
-    stream->write(&opcode_vkDestroyPipelineLayout, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyPipelineLayout, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyPipelineLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyPipelineLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_325;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_325, 1);
-    stream->write((uint64_t*)&cgen_var_325, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_325, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_326;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(&local_pipelineLayout, &cgen_var_326, 1);
-    stream->write((uint64_t*)&cgen_var_326, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_326, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_327 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_327);
+    memcpy(streamPtr, &cgen_var_327, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkPipelineLayout((VkPipelineLayout*)&pipelineLayout);
     pool->freeAll();
@@ -4975,24 +5292,28 @@ VkResult VkEncoder::vkCreateSampler(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSampler = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSampler);
     uint32_t opcode_vkCreateSampler = OP_vkCreateSampler;
-    stream->write(&opcode_vkCreateSampler, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSampler, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSampler, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSampler, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_330;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_330, 1);
-    stream->write((uint64_t*)&cgen_var_330, 1 * 8);
-    marshal_VkSamplerCreateInfo(stream, (VkSamplerCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_330, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSamplerCreateInfo(stream, (VkSamplerCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_331 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_331);
+    memcpy(streamPtr, &cgen_var_331, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_332;
     stream->handleMapping()->mapHandles_VkSampler_u64(pSampler, &cgen_var_332, 1);
-    stream->write((uint64_t*)&cgen_var_332, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_332, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_333;
@@ -5050,21 +5371,25 @@ void VkEncoder::vkDestroySampler(
         }
     }
     uint32_t packetSize_vkDestroySampler = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySampler);
     uint32_t opcode_vkDestroySampler = OP_vkDestroySampler;
-    stream->write(&opcode_vkDestroySampler, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySampler, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySampler, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySampler, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_336;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_336, 1);
-    stream->write((uint64_t*)&cgen_var_336, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_336, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_337;
     stream->handleMapping()->mapHandles_VkSampler_u64(&local_sampler, &cgen_var_337, 1);
-    stream->write((uint64_t*)&cgen_var_337, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_337, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_338 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_338);
+    memcpy(streamPtr, &cgen_var_338, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSampler((VkSampler*)&sampler);
     pool->freeAll();
@@ -5126,24 +5451,28 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDescriptorSetLayout = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorSetLayout);
     uint32_t opcode_vkCreateDescriptorSetLayout = OP_vkCreateDescriptorSetLayout;
-    stream->write(&opcode_vkCreateDescriptorSetLayout, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDescriptorSetLayout, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDescriptorSetLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDescriptorSetLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_341;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_341, 1);
-    stream->write((uint64_t*)&cgen_var_341, 1 * 8);
-    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_341, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_342 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_342);
+    memcpy(streamPtr, &cgen_var_342, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_343;
     stream->handleMapping()->mapHandles_VkDescriptorSetLayout_u64(pSetLayout, &cgen_var_343, 1);
-    stream->write((uint64_t*)&cgen_var_343, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_343, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_344;
@@ -5201,21 +5530,25 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
         }
     }
     uint32_t packetSize_vkDestroyDescriptorSetLayout = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorSetLayout);
     uint32_t opcode_vkDestroyDescriptorSetLayout = OP_vkDestroyDescriptorSetLayout;
-    stream->write(&opcode_vkDestroyDescriptorSetLayout, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDescriptorSetLayout, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDescriptorSetLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDescriptorSetLayout, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_347;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_347, 1);
-    stream->write((uint64_t*)&cgen_var_347, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_347, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_348;
     stream->handleMapping()->mapHandles_VkDescriptorSetLayout_u64(&local_descriptorSetLayout, &cgen_var_348, 1);
-    stream->write((uint64_t*)&cgen_var_348, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_348, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_349 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_349);
+    memcpy(streamPtr, &cgen_var_349, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDescriptorSetLayout((VkDescriptorSetLayout*)&descriptorSetLayout);
     pool->freeAll();
@@ -5277,24 +5610,28 @@ VkResult VkEncoder::vkCreateDescriptorPool(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDescriptorPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorPool);
     uint32_t opcode_vkCreateDescriptorPool = OP_vkCreateDescriptorPool;
-    stream->write(&opcode_vkCreateDescriptorPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDescriptorPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_352;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_352, 1);
-    stream->write((uint64_t*)&cgen_var_352, 1 * 8);
-    marshal_VkDescriptorPoolCreateInfo(stream, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_352, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorPoolCreateInfo(stream, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_353 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_353);
+    memcpy(streamPtr, &cgen_var_353, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_354;
     stream->handleMapping()->mapHandles_VkDescriptorPool_u64(pDescriptorPool, &cgen_var_354, 1);
-    stream->write((uint64_t*)&cgen_var_354, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_354, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_355;
@@ -5352,21 +5689,25 @@ void VkEncoder::vkDestroyDescriptorPool(
         }
     }
     uint32_t packetSize_vkDestroyDescriptorPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorPool);
     uint32_t opcode_vkDestroyDescriptorPool = OP_vkDestroyDescriptorPool;
-    stream->write(&opcode_vkDestroyDescriptorPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDescriptorPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_358;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_358, 1);
-    stream->write((uint64_t*)&cgen_var_358, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_358, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_359;
     stream->handleMapping()->mapHandles_VkDescriptorPool_u64(&local_descriptorPool, &cgen_var_359, 1);
-    stream->write((uint64_t*)&cgen_var_359, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_359, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_360 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_360);
+    memcpy(streamPtr, &cgen_var_360, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDescriptorPool((VkDescriptorPool*)&descriptorPool);
     pool->freeAll();
@@ -5402,16 +5743,20 @@ VkResult VkEncoder::vkResetDescriptorPool(
         *countPtr += sizeof(VkDescriptorPoolResetFlags);
     }
     uint32_t packetSize_vkResetDescriptorPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetDescriptorPool);
     uint32_t opcode_vkResetDescriptorPool = OP_vkResetDescriptorPool;
-    stream->write(&opcode_vkResetDescriptorPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetDescriptorPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetDescriptorPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_363;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_363, 1);
-    stream->write((uint64_t*)&cgen_var_363, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_363, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_364;
     stream->handleMapping()->mapHandles_VkDescriptorPool_u64(&local_descriptorPool, &cgen_var_364, 1);
-    stream->write((uint64_t*)&cgen_var_364, 1 * 8);
-    stream->write((VkDescriptorPoolResetFlags*)&local_flags, sizeof(VkDescriptorPoolResetFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_364, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDescriptorPoolResetFlags*)&local_flags, sizeof(VkDescriptorPoolResetFlags));
+    streamPtr += sizeof(VkDescriptorPoolResetFlags);
     VkResult vkResetDescriptorPool_VkResult_return = (VkResult)0;
     stream->read(&vkResetDescriptorPool_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -5457,20 +5802,23 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
         }
     }
     uint32_t packetSize_vkAllocateDescriptorSets = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateDescriptorSets);
     uint32_t opcode_vkAllocateDescriptorSets = OP_vkAllocateDescriptorSets;
-    stream->write(&opcode_vkAllocateDescriptorSets, sizeof(uint32_t));
-    stream->write(&packetSize_vkAllocateDescriptorSets, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAllocateDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAllocateDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_367;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_367, 1);
-    stream->write((uint64_t*)&cgen_var_367, 1 * 8);
-    marshal_VkDescriptorSetAllocateInfo(stream, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_367, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorSetAllocateInfo(stream, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo), streamPtr);
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     if (pAllocateInfo->descriptorSetCount)
     {
         uint64_t* cgen_var_368;
         stream->alloc((void**)&cgen_var_368, pAllocateInfo->descriptorSetCount * 8);
         stream->handleMapping()->mapHandles_VkDescriptorSet_u64(pDescriptorSets, cgen_var_368, pAllocateInfo->descriptorSetCount);
-        stream->write((uint64_t*)cgen_var_368, pAllocateInfo->descriptorSetCount * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_368, pAllocateInfo->descriptorSetCount * 8);
+        streamPtr += pAllocateInfo->descriptorSetCount * 8;
     }
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
@@ -5534,19 +5882,24 @@ VkResult VkEncoder::vkFreeDescriptorSets(
         }
     }
     uint32_t packetSize_vkFreeDescriptorSets = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkFreeDescriptorSets);
     uint32_t opcode_vkFreeDescriptorSets = OP_vkFreeDescriptorSets;
-    stream->write(&opcode_vkFreeDescriptorSets, sizeof(uint32_t));
-    stream->write(&packetSize_vkFreeDescriptorSets, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkFreeDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkFreeDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_373;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_373, 1);
-    stream->write((uint64_t*)&cgen_var_373, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_373, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_374;
     stream->handleMapping()->mapHandles_VkDescriptorPool_u64(&local_descriptorPool, &cgen_var_374, 1);
-    stream->write((uint64_t*)&cgen_var_374, 1 * 8);
-    stream->write((uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_374, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_375 = (uint64_t)(uintptr_t)local_pDescriptorSets;
-    stream->putBe64(cgen_var_375);
+    memcpy(streamPtr, &cgen_var_375, 8);
+    streamPtr += 8;
     if (local_pDescriptorSets)
     {
         if (((descriptorSetCount)))
@@ -5554,7 +5907,8 @@ VkResult VkEncoder::vkFreeDescriptorSets(
             uint64_t* cgen_var_376;
             stream->alloc((void**)&cgen_var_376, ((descriptorSetCount)) * 8);
             stream->handleMapping()->mapHandles_VkDescriptorSet_u64(local_pDescriptorSets, cgen_var_376, ((descriptorSetCount)));
-            stream->write((uint64_t*)cgen_var_376, ((descriptorSetCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_376, ((descriptorSetCount)) * 8);
+            streamPtr += ((descriptorSetCount)) * 8;
         }
     }
     VkResult vkFreeDescriptorSets_VkResult_return = (VkResult)0;
@@ -5640,21 +5994,25 @@ void VkEncoder::vkUpdateDescriptorSets(
         }
     }
     uint32_t packetSize_vkUpdateDescriptorSets = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSets);
     uint32_t opcode_vkUpdateDescriptorSets = OP_vkUpdateDescriptorSets;
-    stream->write(&opcode_vkUpdateDescriptorSets, sizeof(uint32_t));
-    stream->write(&packetSize_vkUpdateDescriptorSets, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUpdateDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUpdateDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_378;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_378, 1);
-    stream->write((uint64_t*)&cgen_var_378, 1 * 8);
-    stream->write((uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_378, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
     {
-        marshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
+        marshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_descriptorCopyCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_descriptorCopyCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((descriptorCopyCount)); ++i)
     {
-        marshal_VkCopyDescriptorSet(stream, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i));
+        marshal_VkCopyDescriptorSet(stream, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -5715,24 +6073,28 @@ VkResult VkEncoder::vkCreateFramebuffer(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateFramebuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFramebuffer);
     uint32_t opcode_vkCreateFramebuffer = OP_vkCreateFramebuffer;
-    stream->write(&opcode_vkCreateFramebuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateFramebuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateFramebuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateFramebuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_381;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_381, 1);
-    stream->write((uint64_t*)&cgen_var_381, 1 * 8);
-    marshal_VkFramebufferCreateInfo(stream, (VkFramebufferCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_381, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkFramebufferCreateInfo(stream, (VkFramebufferCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_382 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_382);
+    memcpy(streamPtr, &cgen_var_382, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_383;
     stream->handleMapping()->mapHandles_VkFramebuffer_u64(pFramebuffer, &cgen_var_383, 1);
-    stream->write((uint64_t*)&cgen_var_383, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_383, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_384;
@@ -5790,21 +6152,25 @@ void VkEncoder::vkDestroyFramebuffer(
         }
     }
     uint32_t packetSize_vkDestroyFramebuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFramebuffer);
     uint32_t opcode_vkDestroyFramebuffer = OP_vkDestroyFramebuffer;
-    stream->write(&opcode_vkDestroyFramebuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyFramebuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyFramebuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyFramebuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_387;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_387, 1);
-    stream->write((uint64_t*)&cgen_var_387, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_387, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_388;
     stream->handleMapping()->mapHandles_VkFramebuffer_u64(&local_framebuffer, &cgen_var_388, 1);
-    stream->write((uint64_t*)&cgen_var_388, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_388, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_389 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_389);
+    memcpy(streamPtr, &cgen_var_389, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkFramebuffer((VkFramebuffer*)&framebuffer);
     pool->freeAll();
@@ -5866,24 +6232,28 @@ VkResult VkEncoder::vkCreateRenderPass(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateRenderPass = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass);
     uint32_t opcode_vkCreateRenderPass = OP_vkCreateRenderPass;
-    stream->write(&opcode_vkCreateRenderPass, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateRenderPass, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_392;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_392, 1);
-    stream->write((uint64_t*)&cgen_var_392, 1 * 8);
-    marshal_VkRenderPassCreateInfo(stream, (VkRenderPassCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_392, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkRenderPassCreateInfo(stream, (VkRenderPassCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_393 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_393);
+    memcpy(streamPtr, &cgen_var_393, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_394;
     stream->handleMapping()->mapHandles_VkRenderPass_u64(pRenderPass, &cgen_var_394, 1);
-    stream->write((uint64_t*)&cgen_var_394, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_394, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_395;
@@ -5941,21 +6311,25 @@ void VkEncoder::vkDestroyRenderPass(
         }
     }
     uint32_t packetSize_vkDestroyRenderPass = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyRenderPass);
     uint32_t opcode_vkDestroyRenderPass = OP_vkDestroyRenderPass;
-    stream->write(&opcode_vkDestroyRenderPass, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyRenderPass, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_398;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_398, 1);
-    stream->write((uint64_t*)&cgen_var_398, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_398, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_399;
     stream->handleMapping()->mapHandles_VkRenderPass_u64(&local_renderPass, &cgen_var_399, 1);
-    stream->write((uint64_t*)&cgen_var_399, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_399, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_400 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_400);
+    memcpy(streamPtr, &cgen_var_400, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkRenderPass((VkRenderPass*)&renderPass);
     pool->freeAll();
@@ -5989,16 +6363,19 @@ void VkEncoder::vkGetRenderAreaGranularity(
         count_VkExtent2D(featureBits, (VkExtent2D*)(pGranularity), countPtr);
     }
     uint32_t packetSize_vkGetRenderAreaGranularity = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetRenderAreaGranularity);
     uint32_t opcode_vkGetRenderAreaGranularity = OP_vkGetRenderAreaGranularity;
-    stream->write(&opcode_vkGetRenderAreaGranularity, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetRenderAreaGranularity, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetRenderAreaGranularity, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetRenderAreaGranularity, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_403;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_403, 1);
-    stream->write((uint64_t*)&cgen_var_403, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_403, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_404;
     stream->handleMapping()->mapHandles_VkRenderPass_u64(&local_renderPass, &cgen_var_404, 1);
-    stream->write((uint64_t*)&cgen_var_404, 1 * 8);
-    marshal_VkExtent2D(stream, (VkExtent2D*)(pGranularity));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_404, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkExtent2D(stream, (VkExtent2D*)(pGranularity), streamPtr);
     unmarshal_VkExtent2D(stream, (VkExtent2D*)(pGranularity));
     if (pGranularity)
     {
@@ -6063,24 +6440,28 @@ VkResult VkEncoder::vkCreateCommandPool(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateCommandPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateCommandPool);
     uint32_t opcode_vkCreateCommandPool = OP_vkCreateCommandPool;
-    stream->write(&opcode_vkCreateCommandPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateCommandPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_407;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_407, 1);
-    stream->write((uint64_t*)&cgen_var_407, 1 * 8);
-    marshal_VkCommandPoolCreateInfo(stream, (VkCommandPoolCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_407, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCommandPoolCreateInfo(stream, (VkCommandPoolCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_408 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_408);
+    memcpy(streamPtr, &cgen_var_408, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_409;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(pCommandPool, &cgen_var_409, 1);
-    stream->write((uint64_t*)&cgen_var_409, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_409, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_410;
@@ -6138,21 +6519,25 @@ void VkEncoder::vkDestroyCommandPool(
         }
     }
     uint32_t packetSize_vkDestroyCommandPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyCommandPool);
     uint32_t opcode_vkDestroyCommandPool = OP_vkDestroyCommandPool;
-    stream->write(&opcode_vkDestroyCommandPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyCommandPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_413;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_413, 1);
-    stream->write((uint64_t*)&cgen_var_413, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_413, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_414;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(&local_commandPool, &cgen_var_414, 1);
-    stream->write((uint64_t*)&cgen_var_414, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_414, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_415 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_415);
+    memcpy(streamPtr, &cgen_var_415, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkCommandPool((VkCommandPool*)&commandPool);
     pool->freeAll();
@@ -6188,16 +6573,20 @@ VkResult VkEncoder::vkResetCommandPool(
         *countPtr += sizeof(VkCommandPoolResetFlags);
     }
     uint32_t packetSize_vkResetCommandPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandPool);
     uint32_t opcode_vkResetCommandPool = OP_vkResetCommandPool;
-    stream->write(&opcode_vkResetCommandPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetCommandPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_418;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_418, 1);
-    stream->write((uint64_t*)&cgen_var_418, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_418, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_419;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(&local_commandPool, &cgen_var_419, 1);
-    stream->write((uint64_t*)&cgen_var_419, 1 * 8);
-    stream->write((VkCommandPoolResetFlags*)&local_flags, sizeof(VkCommandPoolResetFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_419, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkCommandPoolResetFlags*)&local_flags, sizeof(VkCommandPoolResetFlags));
+    streamPtr += sizeof(VkCommandPoolResetFlags);
     VkResult vkResetCommandPool_VkResult_return = (VkResult)0;
     stream->read(&vkResetCommandPool_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -6243,20 +6632,23 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
         }
     }
     uint32_t packetSize_vkAllocateCommandBuffers = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateCommandBuffers);
     uint32_t opcode_vkAllocateCommandBuffers = OP_vkAllocateCommandBuffers;
-    stream->write(&opcode_vkAllocateCommandBuffers, sizeof(uint32_t));
-    stream->write(&packetSize_vkAllocateCommandBuffers, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAllocateCommandBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAllocateCommandBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_422;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_422, 1);
-    stream->write((uint64_t*)&cgen_var_422, 1 * 8);
-    marshal_VkCommandBufferAllocateInfo(stream, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_422, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCommandBufferAllocateInfo(stream, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo), streamPtr);
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     if (pAllocateInfo->commandBufferCount)
     {
         uint64_t* cgen_var_423;
         stream->alloc((void**)&cgen_var_423, pAllocateInfo->commandBufferCount * 8);
         stream->handleMapping()->mapHandles_VkCommandBuffer_u64(pCommandBuffers, cgen_var_423, pAllocateInfo->commandBufferCount);
-        stream->write((uint64_t*)cgen_var_423, pAllocateInfo->commandBufferCount * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_423, pAllocateInfo->commandBufferCount * 8);
+        streamPtr += pAllocateInfo->commandBufferCount * 8;
     }
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
@@ -6320,19 +6712,24 @@ void VkEncoder::vkFreeCommandBuffers(
         }
     }
     uint32_t packetSize_vkFreeCommandBuffers = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkFreeCommandBuffers);
     uint32_t opcode_vkFreeCommandBuffers = OP_vkFreeCommandBuffers;
-    stream->write(&opcode_vkFreeCommandBuffers, sizeof(uint32_t));
-    stream->write(&packetSize_vkFreeCommandBuffers, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkFreeCommandBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkFreeCommandBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_428;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_428, 1);
-    stream->write((uint64_t*)&cgen_var_428, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_428, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_429;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(&local_commandPool, &cgen_var_429, 1);
-    stream->write((uint64_t*)&cgen_var_429, 1 * 8);
-    stream->write((uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_429, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_430 = (uint64_t)(uintptr_t)local_pCommandBuffers;
-    stream->putBe64(cgen_var_430);
+    memcpy(streamPtr, &cgen_var_430, 8);
+    streamPtr += 8;
     if (local_pCommandBuffers)
     {
         if (((commandBufferCount)))
@@ -6340,7 +6737,8 @@ void VkEncoder::vkFreeCommandBuffers(
             uint64_t* cgen_var_431;
             stream->alloc((void**)&cgen_var_431, ((commandBufferCount)) * 8);
             stream->handleMapping()->mapHandles_VkCommandBuffer_u64(local_pCommandBuffers, cgen_var_431, ((commandBufferCount)));
-            stream->write((uint64_t*)cgen_var_431, ((commandBufferCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_431, ((commandBufferCount)) * 8);
+            streamPtr += ((commandBufferCount)) * 8;
         }
     }
     if (pCommandBuffers)
@@ -6384,13 +6782,15 @@ VkResult VkEncoder::vkBeginCommandBuffer(
         count_VkCommandBufferBeginInfo(featureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
     }
     uint32_t packetSize_vkBeginCommandBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBuffer);
     uint32_t opcode_vkBeginCommandBuffer = OP_vkBeginCommandBuffer;
-    stream->write(&opcode_vkBeginCommandBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkBeginCommandBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBeginCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBeginCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_433;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_433, 1);
-    stream->write((uint64_t*)&cgen_var_433, 1 * 8);
-    marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_433, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtr);
     VkResult vkBeginCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkBeginCommandBuffer_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -6418,12 +6818,14 @@ VkResult VkEncoder::vkEndCommandBuffer(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkEndCommandBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBuffer);
     uint32_t opcode_vkEndCommandBuffer = OP_vkEndCommandBuffer;
-    stream->write(&opcode_vkEndCommandBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkEndCommandBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEndCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEndCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_435;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_435, 1);
-    stream->write((uint64_t*)&cgen_var_435, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_435, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkEndCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkEndCommandBuffer_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -6455,13 +6857,16 @@ VkResult VkEncoder::vkResetCommandBuffer(
         *countPtr += sizeof(VkCommandBufferResetFlags);
     }
     uint32_t packetSize_vkResetCommandBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBuffer);
     uint32_t opcode_vkResetCommandBuffer = OP_vkResetCommandBuffer;
-    stream->write(&opcode_vkResetCommandBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetCommandBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_437;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_437, 1);
-    stream->write((uint64_t*)&cgen_var_437, 1 * 8);
-    stream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_437, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+    streamPtr += sizeof(VkCommandBufferResetFlags);
     VkResult vkResetCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkResetCommandBuffer_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -6498,16 +6903,20 @@ void VkEncoder::vkCmdBindPipeline(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdBindPipeline = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindPipeline);
     uint32_t opcode_vkCmdBindPipeline = OP_vkCmdBindPipeline;
-    stream->write(&opcode_vkCmdBindPipeline, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBindPipeline, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBindPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBindPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_440;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_440, 1);
-    stream->write((uint64_t*)&cgen_var_440, 1 * 8);
-    stream->write((VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_440, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    streamPtr += sizeof(VkPipelineBindPoint);
     uint64_t cgen_var_441;
     stream->handleMapping()->mapHandles_VkPipeline_u64(&local_pipeline, &cgen_var_441, 1);
-    stream->write((uint64_t*)&cgen_var_441, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_441, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBindPipeline");;
@@ -6562,17 +6971,21 @@ void VkEncoder::vkCmdSetViewport(
         }
     }
     uint32_t packetSize_vkCmdSetViewport = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewport);
     uint32_t opcode_vkCmdSetViewport = OP_vkCmdSetViewport;
-    stream->write(&opcode_vkCmdSetViewport, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetViewport, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetViewport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetViewport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_443;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_443, 1);
-    stream->write((uint64_t*)&cgen_var_443, 1 * 8);
-    stream->write((uint32_t*)&local_firstViewport, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_viewportCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_443, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
     {
-        marshal_VkViewport(stream, (VkViewport*)(local_pViewports + i));
+        marshal_VkViewport(stream, (VkViewport*)(local_pViewports + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -6628,17 +7041,21 @@ void VkEncoder::vkCmdSetScissor(
         }
     }
     uint32_t packetSize_vkCmdSetScissor = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetScissor);
     uint32_t opcode_vkCmdSetScissor = OP_vkCmdSetScissor;
-    stream->write(&opcode_vkCmdSetScissor, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetScissor, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetScissor, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetScissor, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_445;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_445, 1);
-    stream->write((uint64_t*)&cgen_var_445, 1 * 8);
-    stream->write((uint32_t*)&local_firstScissor, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_scissorCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_445, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstScissor, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_scissorCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
     {
-        marshal_VkRect2D(stream, (VkRect2D*)(local_pScissors + i));
+        marshal_VkRect2D(stream, (VkRect2D*)(local_pScissors + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -6668,13 +7085,16 @@ void VkEncoder::vkCmdSetLineWidth(
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetLineWidth = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetLineWidth);
     uint32_t opcode_vkCmdSetLineWidth = OP_vkCmdSetLineWidth;
-    stream->write(&opcode_vkCmdSetLineWidth, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetLineWidth, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetLineWidth, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetLineWidth, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_447;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_447, 1);
-    stream->write((uint64_t*)&cgen_var_447, 1 * 8);
-    stream->write((float*)&local_lineWidth, sizeof(float));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_447, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (float*)&local_lineWidth, sizeof(float));
+    streamPtr += sizeof(float);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetLineWidth");;
@@ -6711,15 +7131,20 @@ void VkEncoder::vkCmdSetDepthBias(
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetDepthBias = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBias);
     uint32_t opcode_vkCmdSetDepthBias = OP_vkCmdSetDepthBias;
-    stream->write(&opcode_vkCmdSetDepthBias, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetDepthBias, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetDepthBias, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetDepthBias, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_449;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_449, 1);
-    stream->write((uint64_t*)&cgen_var_449, 1 * 8);
-    stream->write((float*)&local_depthBiasConstantFactor, sizeof(float));
-    stream->write((float*)&local_depthBiasClamp, sizeof(float));
-    stream->write((float*)&local_depthBiasSlopeFactor, sizeof(float));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_449, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (float*)&local_depthBiasConstantFactor, sizeof(float));
+    streamPtr += sizeof(float);
+    memcpy(streamPtr, (float*)&local_depthBiasClamp, sizeof(float));
+    streamPtr += sizeof(float);
+    memcpy(streamPtr, (float*)&local_depthBiasSlopeFactor, sizeof(float));
+    streamPtr += sizeof(float);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetDepthBias");;
@@ -6748,13 +7173,16 @@ void VkEncoder::vkCmdSetBlendConstants(
         *countPtr += 4 * sizeof(float);
     }
     uint32_t packetSize_vkCmdSetBlendConstants = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetBlendConstants);
     uint32_t opcode_vkCmdSetBlendConstants = OP_vkCmdSetBlendConstants;
-    stream->write(&opcode_vkCmdSetBlendConstants, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetBlendConstants, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetBlendConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetBlendConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_451;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_451, 1);
-    stream->write((uint64_t*)&cgen_var_451, 1 * 8);
-    stream->write((float*)local_blendConstants, 4 * sizeof(float));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_451, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (float*)local_blendConstants, 4 * sizeof(float));
+    streamPtr += 4 * sizeof(float);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetBlendConstants");;
@@ -6787,14 +7215,18 @@ void VkEncoder::vkCmdSetDepthBounds(
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetDepthBounds = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBounds);
     uint32_t opcode_vkCmdSetDepthBounds = OP_vkCmdSetDepthBounds;
-    stream->write(&opcode_vkCmdSetDepthBounds, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetDepthBounds, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetDepthBounds, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetDepthBounds, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_453;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_453, 1);
-    stream->write((uint64_t*)&cgen_var_453, 1 * 8);
-    stream->write((float*)&local_minDepthBounds, sizeof(float));
-    stream->write((float*)&local_maxDepthBounds, sizeof(float));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_453, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (float*)&local_minDepthBounds, sizeof(float));
+    streamPtr += sizeof(float);
+    memcpy(streamPtr, (float*)&local_maxDepthBounds, sizeof(float));
+    streamPtr += sizeof(float);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetDepthBounds");;
@@ -6827,14 +7259,18 @@ void VkEncoder::vkCmdSetStencilCompareMask(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilCompareMask = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilCompareMask);
     uint32_t opcode_vkCmdSetStencilCompareMask = OP_vkCmdSetStencilCompareMask;
-    stream->write(&opcode_vkCmdSetStencilCompareMask, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetStencilCompareMask, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetStencilCompareMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetStencilCompareMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_455;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_455, 1);
-    stream->write((uint64_t*)&cgen_var_455, 1 * 8);
-    stream->write((VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    stream->write((uint32_t*)&local_compareMask, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_455, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+    streamPtr += sizeof(VkStencilFaceFlags);
+    memcpy(streamPtr, (uint32_t*)&local_compareMask, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetStencilCompareMask");;
@@ -6867,14 +7303,18 @@ void VkEncoder::vkCmdSetStencilWriteMask(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilWriteMask = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilWriteMask);
     uint32_t opcode_vkCmdSetStencilWriteMask = OP_vkCmdSetStencilWriteMask;
-    stream->write(&opcode_vkCmdSetStencilWriteMask, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetStencilWriteMask, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetStencilWriteMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetStencilWriteMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_457;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_457, 1);
-    stream->write((uint64_t*)&cgen_var_457, 1 * 8);
-    stream->write((VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    stream->write((uint32_t*)&local_writeMask, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_457, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+    streamPtr += sizeof(VkStencilFaceFlags);
+    memcpy(streamPtr, (uint32_t*)&local_writeMask, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetStencilWriteMask");;
@@ -6907,14 +7347,18 @@ void VkEncoder::vkCmdSetStencilReference(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilReference = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilReference);
     uint32_t opcode_vkCmdSetStencilReference = OP_vkCmdSetStencilReference;
-    stream->write(&opcode_vkCmdSetStencilReference, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetStencilReference, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetStencilReference, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetStencilReference, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_459;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_459, 1);
-    stream->write((uint64_t*)&cgen_var_459, 1 * 8);
-    stream->write((VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    stream->write((uint32_t*)&local_reference, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_459, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+    streamPtr += sizeof(VkStencilFaceFlags);
+    memcpy(streamPtr, (uint32_t*)&local_reference, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetStencilReference");;
@@ -6979,27 +7423,36 @@ void VkEncoder::vkCmdBindDescriptorSets(
         *countPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdBindDescriptorSets = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindDescriptorSets);
     uint32_t opcode_vkCmdBindDescriptorSets = OP_vkCmdBindDescriptorSets;
-    stream->write(&opcode_vkCmdBindDescriptorSets, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBindDescriptorSets, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBindDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBindDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_463;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_463, 1);
-    stream->write((uint64_t*)&cgen_var_463, 1 * 8);
-    stream->write((VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_463, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    streamPtr += sizeof(VkPipelineBindPoint);
     uint64_t cgen_var_464;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(&local_layout, &cgen_var_464, 1);
-    stream->write((uint64_t*)&cgen_var_464, 1 * 8);
-    stream->write((uint32_t*)&local_firstSet, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_464, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstSet, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((descriptorSetCount)))
     {
         uint64_t* cgen_var_465;
         stream->alloc((void**)&cgen_var_465, ((descriptorSetCount)) * 8);
         stream->handleMapping()->mapHandles_VkDescriptorSet_u64(local_pDescriptorSets, cgen_var_465, ((descriptorSetCount)));
-        stream->write((uint64_t*)cgen_var_465, ((descriptorSetCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_465, ((descriptorSetCount)) * 8);
+        streamPtr += ((descriptorSetCount)) * 8;
     }
-    stream->write((uint32_t*)&local_dynamicOffsetCount, sizeof(uint32_t));
-    stream->write((uint32_t*)local_pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_dynamicOffsetCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)local_pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(uint32_t));
+    streamPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBindDescriptorSets");;
@@ -7037,17 +7490,22 @@ void VkEncoder::vkCmdBindIndexBuffer(
         *countPtr += sizeof(VkIndexType);
     }
     uint32_t packetSize_vkCmdBindIndexBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindIndexBuffer);
     uint32_t opcode_vkCmdBindIndexBuffer = OP_vkCmdBindIndexBuffer;
-    stream->write(&opcode_vkCmdBindIndexBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBindIndexBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBindIndexBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBindIndexBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_468;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_468, 1);
-    stream->write((uint64_t*)&cgen_var_468, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_468, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_469;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_469, 1);
-    stream->write((uint64_t*)&cgen_var_469, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    stream->write((VkIndexType*)&local_indexType, sizeof(VkIndexType));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_469, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkIndexType*)&local_indexType, sizeof(VkIndexType));
+    streamPtr += sizeof(VkIndexType);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBindIndexBuffer");;
@@ -7099,22 +7557,28 @@ void VkEncoder::vkCmdBindVertexBuffers(
         *countPtr += ((bindingCount)) * sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkCmdBindVertexBuffers = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindVertexBuffers);
     uint32_t opcode_vkCmdBindVertexBuffers = OP_vkCmdBindVertexBuffers;
-    stream->write(&opcode_vkCmdBindVertexBuffers, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBindVertexBuffers, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBindVertexBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBindVertexBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_472;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_472, 1);
-    stream->write((uint64_t*)&cgen_var_472, 1 * 8);
-    stream->write((uint32_t*)&local_firstBinding, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_bindingCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_472, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstBinding, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_bindingCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((bindingCount)))
     {
         uint64_t* cgen_var_473;
         stream->alloc((void**)&cgen_var_473, ((bindingCount)) * 8);
         stream->handleMapping()->mapHandles_VkBuffer_u64(local_pBuffers, cgen_var_473, ((bindingCount)));
-        stream->write((uint64_t*)cgen_var_473, ((bindingCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_473, ((bindingCount)) * 8);
+        streamPtr += ((bindingCount)) * 8;
     }
-    stream->write((VkDeviceSize*)local_pOffsets, ((bindingCount)) * sizeof(VkDeviceSize));
+    memcpy(streamPtr, (VkDeviceSize*)local_pOffsets, ((bindingCount)) * sizeof(VkDeviceSize));
+    streamPtr += ((bindingCount)) * sizeof(VkDeviceSize);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBindVertexBuffers");;
@@ -7155,16 +7619,22 @@ void VkEncoder::vkCmdDraw(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDraw = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDraw);
     uint32_t opcode_vkCmdDraw = OP_vkCmdDraw;
-    stream->write(&opcode_vkCmdDraw, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDraw, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDraw, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDraw, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_475;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_475, 1);
-    stream->write((uint64_t*)&cgen_var_475, 1 * 8);
-    stream->write((uint32_t*)&local_vertexCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_instanceCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_firstVertex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_firstInstance, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_475, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_vertexCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_firstVertex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDraw");;
@@ -7209,17 +7679,24 @@ void VkEncoder::vkCmdDrawIndexed(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexed = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexed);
     uint32_t opcode_vkCmdDrawIndexed = OP_vkCmdDrawIndexed;
-    stream->write(&opcode_vkCmdDrawIndexed, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndexed, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndexed, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndexed, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_477;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_477, 1);
-    stream->write((uint64_t*)&cgen_var_477, 1 * 8);
-    stream->write((uint32_t*)&local_indexCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_instanceCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_firstIndex, sizeof(uint32_t));
-    stream->write((int32_t*)&local_vertexOffset, sizeof(int32_t));
-    stream->write((uint32_t*)&local_firstInstance, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_477, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_indexCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_firstIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (int32_t*)&local_vertexOffset, sizeof(int32_t));
+    streamPtr += sizeof(int32_t);
+    memcpy(streamPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndexed");;
@@ -7261,18 +7738,24 @@ void VkEncoder::vkCmdDrawIndirect(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirect = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirect);
     uint32_t opcode_vkCmdDrawIndirect = OP_vkCmdDrawIndirect;
-    stream->write(&opcode_vkCmdDrawIndirect, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndirect, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_480;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_480, 1);
-    stream->write((uint64_t*)&cgen_var_480, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_480, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_481;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_481, 1);
-    stream->write((uint64_t*)&cgen_var_481, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_drawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_481, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndirect");;
@@ -7314,18 +7797,24 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirect = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirect);
     uint32_t opcode_vkCmdDrawIndexedIndirect = OP_vkCmdDrawIndexedIndirect;
-    stream->write(&opcode_vkCmdDrawIndexedIndirect, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndexedIndirect, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndexedIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndexedIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_484;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_484, 1);
-    stream->write((uint64_t*)&cgen_var_484, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_484, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_485;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_485, 1);
-    stream->write((uint64_t*)&cgen_var_485, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_drawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_485, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndexedIndirect");;
@@ -7362,15 +7851,20 @@ void VkEncoder::vkCmdDispatch(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatch = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatch);
     uint32_t opcode_vkCmdDispatch = OP_vkCmdDispatch;
-    stream->write(&opcode_vkCmdDispatch, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDispatch, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDispatch, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDispatch, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_487;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_487, 1);
-    stream->write((uint64_t*)&cgen_var_487, 1 * 8);
-    stream->write((uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_487, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDispatch");;
@@ -7404,16 +7898,20 @@ void VkEncoder::vkCmdDispatchIndirect(
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkCmdDispatchIndirect = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchIndirect);
     uint32_t opcode_vkCmdDispatchIndirect = OP_vkCmdDispatchIndirect;
-    stream->write(&opcode_vkCmdDispatchIndirect, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDispatchIndirect, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDispatchIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDispatchIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_490;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_490, 1);
-    stream->write((uint64_t*)&cgen_var_490, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_490, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_491;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_491, 1);
-    stream->write((uint64_t*)&cgen_var_491, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_491, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDispatchIndirect");;
@@ -7474,22 +7972,27 @@ void VkEncoder::vkCmdCopyBuffer(
         }
     }
     uint32_t packetSize_vkCmdCopyBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBuffer);
     uint32_t opcode_vkCmdCopyBuffer = OP_vkCmdCopyBuffer;
-    stream->write(&opcode_vkCmdCopyBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdCopyBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdCopyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdCopyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_495;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_495, 1);
-    stream->write((uint64_t*)&cgen_var_495, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_495, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_496;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_srcBuffer, &cgen_var_496, 1);
-    stream->write((uint64_t*)&cgen_var_496, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_496, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_497;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_497, 1);
-    stream->write((uint64_t*)&cgen_var_497, 1 * 8);
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_497, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkBufferCopy(stream, (VkBufferCopy*)(local_pRegions + i));
+        marshal_VkBufferCopy(stream, (VkBufferCopy*)(local_pRegions + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -7559,24 +8062,31 @@ void VkEncoder::vkCmdCopyImage(
         }
     }
     uint32_t packetSize_vkCmdCopyImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImage);
     uint32_t opcode_vkCmdCopyImage = OP_vkCmdCopyImage;
-    stream->write(&opcode_vkCmdCopyImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdCopyImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdCopyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdCopyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_501;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_501, 1);
-    stream->write((uint64_t*)&cgen_var_501, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_501, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_502;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_srcImage, &cgen_var_502, 1);
-    stream->write((uint64_t*)&cgen_var_502, 1 * 8);
-    stream->write((VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_502, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
     uint64_t cgen_var_503;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_dstImage, &cgen_var_503, 1);
-    stream->write((uint64_t*)&cgen_var_503, 1 * 8);
-    stream->write((VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_503, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkImageCopy(stream, (VkImageCopy*)(local_pRegions + i));
+        marshal_VkImageCopy(stream, (VkImageCopy*)(local_pRegions + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -7650,26 +8160,34 @@ void VkEncoder::vkCmdBlitImage(
         *countPtr += sizeof(VkFilter);
     }
     uint32_t packetSize_vkCmdBlitImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBlitImage);
     uint32_t opcode_vkCmdBlitImage = OP_vkCmdBlitImage;
-    stream->write(&opcode_vkCmdBlitImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBlitImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBlitImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBlitImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_507;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_507, 1);
-    stream->write((uint64_t*)&cgen_var_507, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_507, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_508;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_srcImage, &cgen_var_508, 1);
-    stream->write((uint64_t*)&cgen_var_508, 1 * 8);
-    stream->write((VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_508, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
     uint64_t cgen_var_509;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_dstImage, &cgen_var_509, 1);
-    stream->write((uint64_t*)&cgen_var_509, 1 * 8);
-    stream->write((VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_509, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkImageBlit(stream, (VkImageBlit*)(local_pRegions + i));
+        marshal_VkImageBlit(stream, (VkImageBlit*)(local_pRegions + i), streamPtr);
     }
-    stream->write((VkFilter*)&local_filter, sizeof(VkFilter));
+    memcpy(streamPtr, (VkFilter*)&local_filter, sizeof(VkFilter));
+    streamPtr += sizeof(VkFilter);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBlitImage");;
@@ -7734,23 +8252,29 @@ void VkEncoder::vkCmdCopyBufferToImage(
         }
     }
     uint32_t packetSize_vkCmdCopyBufferToImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBufferToImage);
     uint32_t opcode_vkCmdCopyBufferToImage = OP_vkCmdCopyBufferToImage;
-    stream->write(&opcode_vkCmdCopyBufferToImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdCopyBufferToImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdCopyBufferToImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdCopyBufferToImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_513;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_513, 1);
-    stream->write((uint64_t*)&cgen_var_513, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_513, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_514;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_srcBuffer, &cgen_var_514, 1);
-    stream->write((uint64_t*)&cgen_var_514, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_514, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_515;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_dstImage, &cgen_var_515, 1);
-    stream->write((uint64_t*)&cgen_var_515, 1 * 8);
-    stream->write((VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_515, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i));
+        marshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -7816,23 +8340,29 @@ void VkEncoder::vkCmdCopyImageToBuffer(
         }
     }
     uint32_t packetSize_vkCmdCopyImageToBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImageToBuffer);
     uint32_t opcode_vkCmdCopyImageToBuffer = OP_vkCmdCopyImageToBuffer;
-    stream->write(&opcode_vkCmdCopyImageToBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdCopyImageToBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdCopyImageToBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdCopyImageToBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_519;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_519, 1);
-    stream->write((uint64_t*)&cgen_var_519, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_519, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_520;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_srcImage, &cgen_var_520, 1);
-    stream->write((uint64_t*)&cgen_var_520, 1 * 8);
-    stream->write((VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_520, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
     uint64_t cgen_var_521;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_521, 1);
-    stream->write((uint64_t*)&cgen_var_521, 1 * 8);
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_521, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i));
+        marshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -7879,18 +8409,24 @@ void VkEncoder::vkCmdUpdateBuffer(
         *countPtr += ((dataSize)) * sizeof(uint8_t);
     }
     uint32_t packetSize_vkCmdUpdateBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdUpdateBuffer);
     uint32_t opcode_vkCmdUpdateBuffer = OP_vkCmdUpdateBuffer;
-    stream->write(&opcode_vkCmdUpdateBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdUpdateBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdUpdateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdUpdateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_524;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_524, 1);
-    stream->write((uint64_t*)&cgen_var_524, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_524, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_525;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_525, 1);
-    stream->write((uint64_t*)&cgen_var_525, 1 * 8);
-    stream->write((VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    stream->write((VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
-    stream->write((void*)local_pData, ((dataSize)) * sizeof(uint8_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_525, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (void*)local_pData, ((dataSize)) * sizeof(uint8_t));
+    streamPtr += ((dataSize)) * sizeof(uint8_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdUpdateBuffer");;
@@ -7932,18 +8468,24 @@ void VkEncoder::vkCmdFillBuffer(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdFillBuffer = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdFillBuffer);
     uint32_t opcode_vkCmdFillBuffer = OP_vkCmdFillBuffer;
-    stream->write(&opcode_vkCmdFillBuffer, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdFillBuffer, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdFillBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdFillBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_528;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_528, 1);
-    stream->write((uint64_t*)&cgen_var_528, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_528, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_529;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_529, 1);
-    stream->write((uint64_t*)&cgen_var_529, 1 * 8);
-    stream->write((VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    stream->write((VkDeviceSize*)&local_size, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_data, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_529, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkDeviceSize*)&local_size, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_data, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdFillBuffer");;
@@ -8016,21 +8558,26 @@ void VkEncoder::vkCmdClearColorImage(
         }
     }
     uint32_t packetSize_vkCmdClearColorImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearColorImage);
     uint32_t opcode_vkCmdClearColorImage = OP_vkCmdClearColorImage;
-    stream->write(&opcode_vkCmdClearColorImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdClearColorImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdClearColorImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdClearColorImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_532;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_532, 1);
-    stream->write((uint64_t*)&cgen_var_532, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_532, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_533;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_533, 1);
-    stream->write((uint64_t*)&cgen_var_533, 1 * 8);
-    stream->write((VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
-    marshal_VkClearColorValue(stream, (VkClearColorValue*)(local_pColor));
-    stream->write((uint32_t*)&local_rangeCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_533, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    marshal_VkClearColorValue(stream, (VkClearColorValue*)(local_pColor), streamPtr);
+    memcpy(streamPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
     {
-        marshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i));
+        marshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8104,21 +8651,26 @@ void VkEncoder::vkCmdClearDepthStencilImage(
         }
     }
     uint32_t packetSize_vkCmdClearDepthStencilImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearDepthStencilImage);
     uint32_t opcode_vkCmdClearDepthStencilImage = OP_vkCmdClearDepthStencilImage;
-    stream->write(&opcode_vkCmdClearDepthStencilImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdClearDepthStencilImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdClearDepthStencilImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdClearDepthStencilImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_536;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_536, 1);
-    stream->write((uint64_t*)&cgen_var_536, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_536, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_537;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_537, 1);
-    stream->write((uint64_t*)&cgen_var_537, 1 * 8);
-    stream->write((VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
-    marshal_VkClearDepthStencilValue(stream, (VkClearDepthStencilValue*)(local_pDepthStencil));
-    stream->write((uint32_t*)&local_rangeCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_537, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    marshal_VkClearDepthStencilValue(stream, (VkClearDepthStencilValue*)(local_pDepthStencil), streamPtr);
+    memcpy(streamPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
     {
-        marshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i));
+        marshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8196,21 +8748,25 @@ void VkEncoder::vkCmdClearAttachments(
         }
     }
     uint32_t packetSize_vkCmdClearAttachments = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearAttachments);
     uint32_t opcode_vkCmdClearAttachments = OP_vkCmdClearAttachments;
-    stream->write(&opcode_vkCmdClearAttachments, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdClearAttachments, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdClearAttachments, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdClearAttachments, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_539;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_539, 1);
-    stream->write((uint64_t*)&cgen_var_539, 1 * 8);
-    stream->write((uint32_t*)&local_attachmentCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_539, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_attachmentCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
     {
-        marshal_VkClearAttachment(stream, (VkClearAttachment*)(local_pAttachments + i));
+        marshal_VkClearAttachment(stream, (VkClearAttachment*)(local_pAttachments + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_rectCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_rectCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
     {
-        marshal_VkClearRect(stream, (VkClearRect*)(local_pRects + i));
+        marshal_VkClearRect(stream, (VkClearRect*)(local_pRects + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8280,24 +8836,31 @@ void VkEncoder::vkCmdResolveImage(
         }
     }
     uint32_t packetSize_vkCmdResolveImage = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResolveImage);
     uint32_t opcode_vkCmdResolveImage = OP_vkCmdResolveImage;
-    stream->write(&opcode_vkCmdResolveImage, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdResolveImage, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdResolveImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdResolveImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_543;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_543, 1);
-    stream->write((uint64_t*)&cgen_var_543, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_543, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_544;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_srcImage, &cgen_var_544, 1);
-    stream->write((uint64_t*)&cgen_var_544, 1 * 8);
-    stream->write((VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_544, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
     uint64_t cgen_var_545;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_dstImage, &cgen_var_545, 1);
-    stream->write((uint64_t*)&cgen_var_545, 1 * 8);
-    stream->write((VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    stream->write((uint32_t*)&local_regionCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_545, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+    streamPtr += sizeof(VkImageLayout);
+    memcpy(streamPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
     {
-        marshal_VkImageResolve(stream, (VkImageResolve*)(local_pRegions + i));
+        marshal_VkImageResolve(stream, (VkImageResolve*)(local_pRegions + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8332,16 +8895,20 @@ void VkEncoder::vkCmdSetEvent(
         *countPtr += sizeof(VkPipelineStageFlags);
     }
     uint32_t packetSize_vkCmdSetEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetEvent);
     uint32_t opcode_vkCmdSetEvent = OP_vkCmdSetEvent;
-    stream->write(&opcode_vkCmdSetEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_548;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_548, 1);
-    stream->write((uint64_t*)&cgen_var_548, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_548, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_549;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_549, 1);
-    stream->write((uint64_t*)&cgen_var_549, 1 * 8);
-    stream->write((VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_549, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetEvent");;
@@ -8375,16 +8942,20 @@ void VkEncoder::vkCmdResetEvent(
         *countPtr += sizeof(VkPipelineStageFlags);
     }
     uint32_t packetSize_vkCmdResetEvent = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetEvent);
     uint32_t opcode_vkCmdResetEvent = OP_vkCmdResetEvent;
-    stream->write(&opcode_vkCmdResetEvent, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdResetEvent, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_552;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_552, 1);
-    stream->write((uint64_t*)&cgen_var_552, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_552, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_553;
     stream->handleMapping()->mapHandles_VkEvent_u64(&local_event, &cgen_var_553, 1);
-    stream->write((uint64_t*)&cgen_var_553, 1 * 8);
-    stream->write((VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_553, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdResetEvent");;
@@ -8510,36 +9081,45 @@ void VkEncoder::vkCmdWaitEvents(
         }
     }
     uint32_t packetSize_vkCmdWaitEvents = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWaitEvents);
     uint32_t opcode_vkCmdWaitEvents = OP_vkCmdWaitEvents;
-    stream->write(&opcode_vkCmdWaitEvents, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdWaitEvents, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdWaitEvents, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdWaitEvents, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_556;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_556, 1);
-    stream->write((uint64_t*)&cgen_var_556, 1 * 8);
-    stream->write((uint32_t*)&local_eventCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_556, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_eventCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((eventCount)))
     {
         uint64_t* cgen_var_557;
         stream->alloc((void**)&cgen_var_557, ((eventCount)) * 8);
         stream->handleMapping()->mapHandles_VkEvent_u64(local_pEvents, cgen_var_557, ((eventCount)));
-        stream->write((uint64_t*)cgen_var_557, ((eventCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_557, ((eventCount)) * 8);
+        streamPtr += ((eventCount)) * 8;
     }
-    stream->write((VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
-    stream->write((VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
-    stream->write((uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
+    memcpy(streamPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
     {
-        marshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+        marshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
     {
-        marshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
+        marshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
     {
-        marshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+        marshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8655,29 +9235,37 @@ void VkEncoder::vkCmdPipelineBarrier(
         }
     }
     uint32_t packetSize_vkCmdPipelineBarrier = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPipelineBarrier);
     uint32_t opcode_vkCmdPipelineBarrier = OP_vkCmdPipelineBarrier;
-    stream->write(&opcode_vkCmdPipelineBarrier, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdPipelineBarrier, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdPipelineBarrier, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdPipelineBarrier, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_559;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_559, 1);
-    stream->write((uint64_t*)&cgen_var_559, 1 * 8);
-    stream->write((VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
-    stream->write((VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
-    stream->write((VkDependencyFlags*)&local_dependencyFlags, sizeof(VkDependencyFlags));
-    stream->write((uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_559, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
+    memcpy(streamPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
+    streamPtr += sizeof(VkPipelineStageFlags);
+    memcpy(streamPtr, (VkDependencyFlags*)&local_dependencyFlags, sizeof(VkDependencyFlags));
+    streamPtr += sizeof(VkDependencyFlags);
+    memcpy(streamPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
     {
-        marshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+        marshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
     {
-        marshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
+        marshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtr);
     }
-    stream->write((uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
     {
-        marshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+        marshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -8716,17 +9304,22 @@ void VkEncoder::vkCmdBeginQuery(
         *countPtr += sizeof(VkQueryControlFlags);
     }
     uint32_t packetSize_vkCmdBeginQuery = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginQuery);
     uint32_t opcode_vkCmdBeginQuery = OP_vkCmdBeginQuery;
-    stream->write(&opcode_vkCmdBeginQuery, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBeginQuery, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBeginQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBeginQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_562;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_562, 1);
-    stream->write((uint64_t*)&cgen_var_562, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_562, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_563;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_563, 1);
-    stream->write((uint64_t*)&cgen_var_563, 1 * 8);
-    stream->write((uint32_t*)&local_query, sizeof(uint32_t));
-    stream->write((VkQueryControlFlags*)&local_flags, sizeof(VkQueryControlFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_563, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (VkQueryControlFlags*)&local_flags, sizeof(VkQueryControlFlags));
+    streamPtr += sizeof(VkQueryControlFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBeginQuery");;
@@ -8760,16 +9353,20 @@ void VkEncoder::vkCmdEndQuery(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdEndQuery = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndQuery);
     uint32_t opcode_vkCmdEndQuery = OP_vkCmdEndQuery;
-    stream->write(&opcode_vkCmdEndQuery, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdEndQuery, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdEndQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdEndQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_566;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_566, 1);
-    stream->write((uint64_t*)&cgen_var_566, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_566, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_567;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_567, 1);
-    stream->write((uint64_t*)&cgen_var_567, 1 * 8);
-    stream->write((uint32_t*)&local_query, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_567, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdEndQuery");;
@@ -8807,17 +9404,22 @@ void VkEncoder::vkCmdResetQueryPool(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdResetQueryPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetQueryPool);
     uint32_t opcode_vkCmdResetQueryPool = OP_vkCmdResetQueryPool;
-    stream->write(&opcode_vkCmdResetQueryPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdResetQueryPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdResetQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdResetQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_570;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_570, 1);
-    stream->write((uint64_t*)&cgen_var_570, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_570, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_571;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_571, 1);
-    stream->write((uint64_t*)&cgen_var_571, 1 * 8);
-    stream->write((uint32_t*)&local_firstQuery, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_queryCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_571, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdResetQueryPool");;
@@ -8855,17 +9457,22 @@ void VkEncoder::vkCmdWriteTimestamp(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteTimestamp = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteTimestamp);
     uint32_t opcode_vkCmdWriteTimestamp = OP_vkCmdWriteTimestamp;
-    stream->write(&opcode_vkCmdWriteTimestamp, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdWriteTimestamp, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdWriteTimestamp, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdWriteTimestamp, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_574;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_574, 1);
-    stream->write((uint64_t*)&cgen_var_574, 1 * 8);
-    stream->write((VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_574, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+    streamPtr += sizeof(VkPipelineStageFlagBits);
     uint64_t cgen_var_575;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_575, 1);
-    stream->write((uint64_t*)&cgen_var_575, 1 * 8);
-    stream->write((uint32_t*)&local_query, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_575, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdWriteTimestamp");;
@@ -8920,23 +9527,32 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
         *countPtr += sizeof(VkQueryResultFlags);
     }
     uint32_t packetSize_vkCmdCopyQueryPoolResults = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyQueryPoolResults);
     uint32_t opcode_vkCmdCopyQueryPoolResults = OP_vkCmdCopyQueryPoolResults;
-    stream->write(&opcode_vkCmdCopyQueryPoolResults, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdCopyQueryPoolResults, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdCopyQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdCopyQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_579;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_579, 1);
-    stream->write((uint64_t*)&cgen_var_579, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_579, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_580;
     stream->handleMapping()->mapHandles_VkQueryPool_u64(&local_queryPool, &cgen_var_580, 1);
-    stream->write((uint64_t*)&cgen_var_580, 1 * 8);
-    stream->write((uint32_t*)&local_firstQuery, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_queryCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_580, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_581;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_581, 1);
-    stream->write((uint64_t*)&cgen_var_581, 1 * 8);
-    stream->write((VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    stream->write((VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
-    stream->write((VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_581, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
+    streamPtr += sizeof(VkQueryResultFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdCopyQueryPoolResults");;
@@ -8986,19 +9602,26 @@ void VkEncoder::vkCmdPushConstants(
         *countPtr += ((size)) * sizeof(uint8_t);
     }
     uint32_t packetSize_vkCmdPushConstants = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushConstants);
     uint32_t opcode_vkCmdPushConstants = OP_vkCmdPushConstants;
-    stream->write(&opcode_vkCmdPushConstants, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdPushConstants, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdPushConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdPushConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_584;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_584, 1);
-    stream->write((uint64_t*)&cgen_var_584, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_584, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_585;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(&local_layout, &cgen_var_585, 1);
-    stream->write((uint64_t*)&cgen_var_585, 1 * 8);
-    stream->write((VkShaderStageFlags*)&local_stageFlags, sizeof(VkShaderStageFlags));
-    stream->write((uint32_t*)&local_offset, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_size, sizeof(uint32_t));
-    stream->write((void*)local_pValues, ((size)) * sizeof(uint8_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_585, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkShaderStageFlags*)&local_stageFlags, sizeof(VkShaderStageFlags));
+    streamPtr += sizeof(VkShaderStageFlags);
+    memcpy(streamPtr, (uint32_t*)&local_offset, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_size, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (void*)local_pValues, ((size)) * sizeof(uint8_t));
+    streamPtr += ((size)) * sizeof(uint8_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdPushConstants");;
@@ -9040,14 +9663,17 @@ void VkEncoder::vkCmdBeginRenderPass(
         *countPtr += sizeof(VkSubpassContents);
     }
     uint32_t packetSize_vkCmdBeginRenderPass = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass);
     uint32_t opcode_vkCmdBeginRenderPass = OP_vkCmdBeginRenderPass;
-    stream->write(&opcode_vkCmdBeginRenderPass, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBeginRenderPass, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBeginRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBeginRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_587;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_587, 1);
-    stream->write((uint64_t*)&cgen_var_587, 1 * 8);
-    marshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
-    stream->write((VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_587, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtr);
+    memcpy(streamPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+    streamPtr += sizeof(VkSubpassContents);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBeginRenderPass");;
@@ -9076,13 +9702,16 @@ void VkEncoder::vkCmdNextSubpass(
         *countPtr += sizeof(VkSubpassContents);
     }
     uint32_t packetSize_vkCmdNextSubpass = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass);
     uint32_t opcode_vkCmdNextSubpass = OP_vkCmdNextSubpass;
-    stream->write(&opcode_vkCmdNextSubpass, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdNextSubpass, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdNextSubpass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdNextSubpass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_589;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_589, 1);
-    stream->write((uint64_t*)&cgen_var_589, 1 * 8);
-    stream->write((VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_589, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+    streamPtr += sizeof(VkSubpassContents);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdNextSubpass");;
@@ -9107,12 +9736,14 @@ void VkEncoder::vkCmdEndRenderPass(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndRenderPass = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass);
     uint32_t opcode_vkCmdEndRenderPass = OP_vkCmdEndRenderPass;
-    stream->write(&opcode_vkCmdEndRenderPass, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdEndRenderPass, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdEndRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdEndRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_591;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_591, 1);
-    stream->write((uint64_t*)&cgen_var_591, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_591, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdEndRenderPass");;
@@ -9152,19 +9783,23 @@ void VkEncoder::vkCmdExecuteCommands(
         }
     }
     uint32_t packetSize_vkCmdExecuteCommands = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdExecuteCommands);
     uint32_t opcode_vkCmdExecuteCommands = OP_vkCmdExecuteCommands;
-    stream->write(&opcode_vkCmdExecuteCommands, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdExecuteCommands, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdExecuteCommands, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdExecuteCommands, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_594;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_594, 1);
-    stream->write((uint64_t*)&cgen_var_594, 1 * 8);
-    stream->write((uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_594, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((commandBufferCount)))
     {
         uint64_t* cgen_var_595;
         stream->alloc((void**)&cgen_var_595, ((commandBufferCount)) * 8);
         stream->handleMapping()->mapHandles_VkCommandBuffer_u64(local_pCommandBuffers, cgen_var_595, ((commandBufferCount)));
-        stream->write((uint64_t*)cgen_var_595, ((commandBufferCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_595, ((commandBufferCount)) * 8);
+        streamPtr += ((commandBufferCount)) * 8;
     }
     pool->freeAll();
     stream->clearPool();
@@ -9189,10 +9824,12 @@ VkResult VkEncoder::vkEnumerateInstanceVersion(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkEnumerateInstanceVersion = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceVersion);
     uint32_t opcode_vkEnumerateInstanceVersion = OP_vkEnumerateInstanceVersion;
-    stream->write(&opcode_vkEnumerateInstanceVersion, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumerateInstanceVersion, sizeof(uint32_t));
-    stream->write((uint32_t*)pApiVersion, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumerateInstanceVersion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumerateInstanceVersion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)pApiVersion, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     stream->read((uint32_t*)pApiVersion, sizeof(uint32_t));
     VkResult vkEnumerateInstanceVersion_VkResult_return = (VkResult)0;
     stream->read(&vkEnumerateInstanceVersion_VkResult_return, sizeof(VkResult));
@@ -9247,16 +9884,19 @@ VkResult VkEncoder::vkBindBufferMemory2(
         }
     }
     uint32_t packetSize_vkBindBufferMemory2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2);
     uint32_t opcode_vkBindBufferMemory2 = OP_vkBindBufferMemory2;
-    stream->write(&opcode_vkBindBufferMemory2, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindBufferMemory2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindBufferMemory2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindBufferMemory2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_597;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_597, 1);
-    stream->write((uint64_t*)&cgen_var_597, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_597, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindBufferMemoryInfo(stream, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
+        marshal_VkBindBufferMemoryInfo(stream, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), streamPtr);
     }
     VkResult vkBindBufferMemory2_VkResult_return = (VkResult)0;
     stream->read(&vkBindBufferMemory2_VkResult_return, sizeof(VkResult));
@@ -9311,16 +9951,19 @@ VkResult VkEncoder::vkBindImageMemory2(
         }
     }
     uint32_t packetSize_vkBindImageMemory2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2);
     uint32_t opcode_vkBindImageMemory2 = OP_vkBindImageMemory2;
-    stream->write(&opcode_vkBindImageMemory2, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindImageMemory2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindImageMemory2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindImageMemory2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_599;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_599, 1);
-    stream->write((uint64_t*)&cgen_var_599, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_599, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindImageMemoryInfo(stream, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
+        marshal_VkBindImageMemoryInfo(stream, (VkBindImageMemoryInfo*)(local_pBindInfos + i), streamPtr);
     }
     VkResult vkBindImageMemory2_VkResult_return = (VkResult)0;
     stream->read(&vkBindImageMemory2_VkResult_return, sizeof(VkResult));
@@ -9363,16 +10006,22 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
         *countPtr += sizeof(VkPeerMemoryFeatureFlags);
     }
     uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeatures = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeatures);
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeatures = OP_vkGetDeviceGroupPeerMemoryFeatures;
-    stream->write(&opcode_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_601;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_601, 1);
-    stream->write((uint64_t*)&cgen_var_601, 1 * 8);
-    stream->write((uint32_t*)&local_heapIndex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_localDeviceIndex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_remoteDeviceIndex, sizeof(uint32_t));
-    stream->write((VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_601, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_heapIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_localDeviceIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_remoteDeviceIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
+    streamPtr += sizeof(VkPeerMemoryFeatureFlags);
     stream->read((VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
     pool->freeAll();
     stream->clearPool();
@@ -9402,13 +10051,16 @@ void VkEncoder::vkCmdSetDeviceMask(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetDeviceMask = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMask);
     uint32_t opcode_vkCmdSetDeviceMask = OP_vkCmdSetDeviceMask;
-    stream->write(&opcode_vkCmdSetDeviceMask, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetDeviceMask, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetDeviceMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetDeviceMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_603;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_603, 1);
-    stream->write((uint64_t*)&cgen_var_603, 1 * 8);
-    stream->write((uint32_t*)&local_deviceMask, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_603, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetDeviceMask");;
@@ -9457,18 +10109,26 @@ void VkEncoder::vkCmdDispatchBase(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatchBase = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBase);
     uint32_t opcode_vkCmdDispatchBase = OP_vkCmdDispatchBase;
-    stream->write(&opcode_vkCmdDispatchBase, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDispatchBase, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDispatchBase, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDispatchBase, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_605;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_605, 1);
-    stream->write((uint64_t*)&cgen_var_605, 1 * 8);
-    stream->write((uint32_t*)&local_baseGroupX, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_baseGroupY, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_605, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDispatchBase");;
@@ -9510,27 +10170,32 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
         }
     }
     uint32_t packetSize_vkEnumeratePhysicalDeviceGroups = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroups);
     uint32_t opcode_vkEnumeratePhysicalDeviceGroups = OP_vkEnumeratePhysicalDeviceGroups;
-    stream->write(&opcode_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_607;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_607, 1);
-    stream->write((uint64_t*)&cgen_var_607, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_607, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_608 = (uint64_t)(uintptr_t)pPhysicalDeviceGroupCount;
-    stream->putBe64(cgen_var_608);
+    memcpy(streamPtr, &cgen_var_608, 8);
+    streamPtr += 8;
     if (pPhysicalDeviceGroupCount)
     {
-        stream->write((uint32_t*)pPhysicalDeviceGroupCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPhysicalDeviceGroupCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_609 = (uint64_t)(uintptr_t)pPhysicalDeviceGroupProperties;
-    stream->putBe64(cgen_var_609);
+    memcpy(streamPtr, &cgen_var_609, 8);
+    streamPtr += 8;
     if (pPhysicalDeviceGroupProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
         {
-            marshal_VkPhysicalDeviceGroupProperties(stream, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
+            marshal_VkPhysicalDeviceGroupProperties(stream, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -9607,14 +10272,16 @@ void VkEncoder::vkGetImageMemoryRequirements2(
         count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetImageMemoryRequirements2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2);
     uint32_t opcode_vkGetImageMemoryRequirements2 = OP_vkGetImageMemoryRequirements2;
-    stream->write(&opcode_vkGetImageMemoryRequirements2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageMemoryRequirements2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_613;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_613, 1);
-    stream->write((uint64_t*)&cgen_var_613, 1 * 8);
-    marshal_VkImageMemoryRequirementsInfo2(stream, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
-    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_613, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageMemoryRequirementsInfo2(stream, (VkImageMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
+    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -9659,14 +10326,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
         count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2);
     uint32_t opcode_vkGetBufferMemoryRequirements2 = OP_vkGetBufferMemoryRequirements2;
-    stream->write(&opcode_vkGetBufferMemoryRequirements2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetBufferMemoryRequirements2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetBufferMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetBufferMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_615;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_615, 1);
-    stream->write((uint64_t*)&cgen_var_615, 1 * 8);
-    marshal_VkBufferMemoryRequirementsInfo2(stream, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
-    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_615, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkBufferMemoryRequirementsInfo2(stream, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
+    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -9726,28 +10395,33 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
         }
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2);
     uint32_t opcode_vkGetImageSparseMemoryRequirements2 = OP_vkGetImageSparseMemoryRequirements2;
-    stream->write(&opcode_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_617;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_617, 1);
-    stream->write((uint64_t*)&cgen_var_617, 1 * 8);
-    marshal_VkImageSparseMemoryRequirementsInfo2(stream, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_617, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageSparseMemoryRequirementsInfo2(stream, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_618 = (uint64_t)(uintptr_t)pSparseMemoryRequirementCount;
-    stream->putBe64(cgen_var_618);
+    memcpy(streamPtr, &cgen_var_618, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirementCount)
     {
-        stream->write((uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_619 = (uint64_t)(uintptr_t)pSparseMemoryRequirements;
-    stream->putBe64(cgen_var_619);
+    memcpy(streamPtr, &cgen_var_619, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirements)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
         {
-            marshal_VkSparseImageMemoryRequirements2(stream, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
+            marshal_VkSparseImageMemoryRequirements2(stream, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -9808,13 +10482,15 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(
         count_VkPhysicalDeviceFeatures2(featureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2);
     uint32_t opcode_vkGetPhysicalDeviceFeatures2 = OP_vkGetPhysicalDeviceFeatures2;
-    stream->write(&opcode_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_623;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_623, 1);
-    stream->write((uint64_t*)&cgen_var_623, 1 * 8);
-    marshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_623, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures), streamPtr);
     unmarshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures));
     if (pFeatures)
     {
@@ -9846,13 +10522,15 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(
         count_VkPhysicalDeviceProperties2(featureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2);
     uint32_t opcode_vkGetPhysicalDeviceProperties2 = OP_vkGetPhysicalDeviceProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_625;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_625, 1);
-    stream->write((uint64_t*)&cgen_var_625, 1 * 8);
-    marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_625, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties), streamPtr);
     unmarshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
     if (pProperties)
     {
@@ -9889,14 +10567,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
         count_VkFormatProperties2(featureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2);
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2 = OP_vkGetPhysicalDeviceFormatProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_627;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_627, 1);
-    stream->write((uint64_t*)&cgen_var_627, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    marshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_627, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    marshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties), streamPtr);
     unmarshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties));
     if (pFormatProperties)
     {
@@ -9941,14 +10622,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
         count_VkImageFormatProperties2(featureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2);
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2 = OP_vkGetPhysicalDeviceImageFormatProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_629;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_629, 1);
-    stream->write((uint64_t*)&cgen_var_629, 1 * 8);
-    marshal_VkPhysicalDeviceImageFormatInfo2(stream, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
-    marshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_629, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceImageFormatInfo2(stream, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), streamPtr);
+    marshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties), streamPtr);
     unmarshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
@@ -9998,27 +10681,32 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2);
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2 = OP_vkGetPhysicalDeviceQueueFamilyProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_631;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_631, 1);
-    stream->write((uint64_t*)&cgen_var_631, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_631, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_632 = (uint64_t)(uintptr_t)pQueueFamilyPropertyCount;
-    stream->putBe64(cgen_var_632);
+    memcpy(streamPtr, &cgen_var_632, 8);
+    streamPtr += 8;
     if (pQueueFamilyPropertyCount)
     {
-        stream->write((uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_633 = (uint64_t)(uintptr_t)pQueueFamilyProperties;
-    stream->putBe64(cgen_var_633);
+    memcpy(streamPtr, &cgen_var_633, 8);
+    streamPtr += 8;
     if (pQueueFamilyProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
         {
-            marshal_VkQueueFamilyProperties2(stream, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
+            marshal_VkQueueFamilyProperties2(stream, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -10079,13 +10767,15 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
         count_VkPhysicalDeviceMemoryProperties2(featureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2);
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2 = OP_vkGetPhysicalDeviceMemoryProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_637;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_637, 1);
-    stream->write((uint64_t*)&cgen_var_637, 1 * 8);
-    marshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_637, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), streamPtr);
     unmarshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     if (pMemoryProperties)
     {
@@ -10146,28 +10836,33 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2);
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2 = OP_vkGetPhysicalDeviceSparseImageFormatProperties2;
-    stream->write(&opcode_vkGetPhysicalDeviceSparseImageFormatProperties2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_639;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_639, 1);
-    stream->write((uint64_t*)&cgen_var_639, 1 * 8);
-    marshal_VkPhysicalDeviceSparseImageFormatInfo2(stream, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_639, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceSparseImageFormatInfo2(stream, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_640 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_640);
+    memcpy(streamPtr, &cgen_var_640, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_641 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_641);
+    memcpy(streamPtr, &cgen_var_641, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkSparseImageFormatProperties2(stream, (VkSparseImageFormatProperties2*)(pProperties + i));
+            marshal_VkSparseImageFormatProperties2(stream, (VkSparseImageFormatProperties2*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -10235,16 +10930,20 @@ void VkEncoder::vkTrimCommandPool(
         *countPtr += sizeof(VkCommandPoolTrimFlags);
     }
     uint32_t packetSize_vkTrimCommandPool = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPool);
     uint32_t opcode_vkTrimCommandPool = OP_vkTrimCommandPool;
-    stream->write(&opcode_vkTrimCommandPool, sizeof(uint32_t));
-    stream->write(&packetSize_vkTrimCommandPool, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkTrimCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkTrimCommandPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_646;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_646, 1);
-    stream->write((uint64_t*)&cgen_var_646, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_646, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_647;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(&local_commandPool, &cgen_var_647, 1);
-    stream->write((uint64_t*)&cgen_var_647, 1 * 8);
-    stream->write((VkCommandPoolTrimFlags*)&local_flags, sizeof(VkCommandPoolTrimFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_647, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkCommandPoolTrimFlags*)&local_flags, sizeof(VkCommandPoolTrimFlags));
+    streamPtr += sizeof(VkCommandPoolTrimFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkTrimCommandPool");;
@@ -10285,17 +10984,20 @@ void VkEncoder::vkGetDeviceQueue2(
         *countPtr += 8;
     }
     uint32_t packetSize_vkGetDeviceQueue2 = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue2);
     uint32_t opcode_vkGetDeviceQueue2 = OP_vkGetDeviceQueue2;
-    stream->write(&opcode_vkGetDeviceQueue2, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceQueue2, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceQueue2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceQueue2, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_650;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_650, 1);
-    stream->write((uint64_t*)&cgen_var_650, 1 * 8);
-    marshal_VkDeviceQueueInfo2(stream, (VkDeviceQueueInfo2*)(local_pQueueInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_650, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDeviceQueueInfo2(stream, (VkDeviceQueueInfo2*)(local_pQueueInfo), streamPtr);
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_651;
     stream->handleMapping()->mapHandles_VkQueue_u64(pQueue, &cgen_var_651, 1);
-    stream->write((uint64_t*)&cgen_var_651, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_651, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_652;
     stream->read((uint64_t*)&cgen_var_652, 8);
@@ -10359,24 +11061,28 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSamplerYcbcrConversion = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversion);
     uint32_t opcode_vkCreateSamplerYcbcrConversion = OP_vkCreateSamplerYcbcrConversion;
-    stream->write(&opcode_vkCreateSamplerYcbcrConversion, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSamplerYcbcrConversion, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSamplerYcbcrConversion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSamplerYcbcrConversion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_655;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_655, 1);
-    stream->write((uint64_t*)&cgen_var_655, 1 * 8);
-    marshal_VkSamplerYcbcrConversionCreateInfo(stream, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_655, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSamplerYcbcrConversionCreateInfo(stream, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_656 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_656);
+    memcpy(streamPtr, &cgen_var_656, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_657;
     stream->handleMapping()->mapHandles_VkSamplerYcbcrConversion_u64(pYcbcrConversion, &cgen_var_657, 1);
-    stream->write((uint64_t*)&cgen_var_657, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_657, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_658;
@@ -10434,21 +11140,25 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
         }
     }
     uint32_t packetSize_vkDestroySamplerYcbcrConversion = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversion);
     uint32_t opcode_vkDestroySamplerYcbcrConversion = OP_vkDestroySamplerYcbcrConversion;
-    stream->write(&opcode_vkDestroySamplerYcbcrConversion, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySamplerYcbcrConversion, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySamplerYcbcrConversion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySamplerYcbcrConversion, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_661;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_661, 1);
-    stream->write((uint64_t*)&cgen_var_661, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_661, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_662;
     stream->handleMapping()->mapHandles_VkSamplerYcbcrConversion_u64(&local_ycbcrConversion, &cgen_var_662, 1);
-    stream->write((uint64_t*)&cgen_var_662, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_662, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_663 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_663);
+    memcpy(streamPtr, &cgen_var_663, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&ycbcrConversion);
     pool->freeAll();
@@ -10510,24 +11220,28 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDescriptorUpdateTemplate = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplate);
     uint32_t opcode_vkCreateDescriptorUpdateTemplate = OP_vkCreateDescriptorUpdateTemplate;
-    stream->write(&opcode_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_666;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_666, 1);
-    stream->write((uint64_t*)&cgen_var_666, 1 * 8);
-    marshal_VkDescriptorUpdateTemplateCreateInfo(stream, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_666, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorUpdateTemplateCreateInfo(stream, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_667 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_667);
+    memcpy(streamPtr, &cgen_var_667, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_668;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(pDescriptorUpdateTemplate, &cgen_var_668, 1);
-    stream->write((uint64_t*)&cgen_var_668, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_668, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_669;
@@ -10586,21 +11300,25 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
         }
     }
     uint32_t packetSize_vkDestroyDescriptorUpdateTemplate = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplate);
     uint32_t opcode_vkDestroyDescriptorUpdateTemplate = OP_vkDestroyDescriptorUpdateTemplate;
-    stream->write(&opcode_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_672;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_672, 1);
-    stream->write((uint64_t*)&cgen_var_672, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_672, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_673;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_673, 1);
-    stream->write((uint64_t*)&cgen_var_673, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_673, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_674 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_674);
+    memcpy(streamPtr, &cgen_var_674, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&descriptorUpdateTemplate);
     pool->freeAll();
@@ -10650,24 +11368,30 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
         }
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplate = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplate);
     uint32_t opcode_vkUpdateDescriptorSetWithTemplate = OP_vkUpdateDescriptorSetWithTemplate;
-    stream->write(&opcode_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t));
-    stream->write(&packetSize_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_678;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_678, 1);
-    stream->write((uint64_t*)&cgen_var_678, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_678, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_679;
     stream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_679, 1);
-    stream->write((uint64_t*)&cgen_var_679, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_679, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_680;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_680, 1);
-    stream->write((uint64_t*)&cgen_var_680, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_680, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_681 = (uint64_t)(uintptr_t)local_pData;
-    stream->putBe64(cgen_var_681);
+    memcpy(streamPtr, &cgen_var_681, 8);
+    streamPtr += 8;
     if (local_pData)
     {
-        stream->write((void*)local_pData, sizeof(uint8_t));
+        memcpy(streamPtr, (void*)local_pData, sizeof(uint8_t));
+        streamPtr += sizeof(uint8_t);
     }
     pool->freeAll();
     stream->clearPool();
@@ -10709,14 +11433,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
         count_VkExternalBufferProperties(featureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalBufferProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferProperties);
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferProperties = OP_vkGetPhysicalDeviceExternalBufferProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_683;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_683, 1);
-    stream->write((uint64_t*)&cgen_var_683, 1 * 8);
-    marshal_VkPhysicalDeviceExternalBufferInfo(stream, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
-    marshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_683, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalBufferInfo(stream, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), streamPtr);
+    marshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties), streamPtr);
     unmarshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties));
     if (pExternalBufferProperties)
     {
@@ -10762,14 +11488,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
         count_VkExternalFenceProperties(featureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalFenceProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFenceProperties);
     uint32_t opcode_vkGetPhysicalDeviceExternalFenceProperties = OP_vkGetPhysicalDeviceExternalFenceProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_685;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_685, 1);
-    stream->write((uint64_t*)&cgen_var_685, 1 * 8);
-    marshal_VkPhysicalDeviceExternalFenceInfo(stream, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
-    marshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_685, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalFenceInfo(stream, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), streamPtr);
+    marshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties), streamPtr);
     unmarshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties));
     if (pExternalFenceProperties)
     {
@@ -10814,14 +11542,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
         count_VkExternalSemaphoreProperties(featureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties);
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphoreProperties = OP_vkGetPhysicalDeviceExternalSemaphoreProperties;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_687;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_687, 1);
-    stream->write((uint64_t*)&cgen_var_687, 1 * 8);
-    marshal_VkPhysicalDeviceExternalSemaphoreInfo(stream, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
-    marshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_687, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalSemaphoreInfo(stream, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), streamPtr);
+    marshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), streamPtr);
     unmarshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     if (pExternalSemaphoreProperties)
     {
@@ -10866,14 +11596,16 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
         count_VkDescriptorSetLayoutSupport(featureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
     }
     uint32_t packetSize_vkGetDescriptorSetLayoutSupport = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupport);
     uint32_t opcode_vkGetDescriptorSetLayoutSupport = OP_vkGetDescriptorSetLayoutSupport;
-    stream->write(&opcode_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_689;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_689, 1);
-    stream->write((uint64_t*)&cgen_var_689, 1 * 8);
-    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
-    marshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_689, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), streamPtr);
+    marshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport), streamPtr);
     unmarshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport));
     if (pSupport)
     {
@@ -10929,21 +11661,25 @@ void VkEncoder::vkDestroySurfaceKHR(
         }
     }
     uint32_t packetSize_vkDestroySurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySurfaceKHR);
     uint32_t opcode_vkDestroySurfaceKHR = OP_vkDestroySurfaceKHR;
-    stream->write(&opcode_vkDestroySurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_692;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_692, 1);
-    stream->write((uint64_t*)&cgen_var_692, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_692, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_693;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_693, 1);
-    stream->write((uint64_t*)&cgen_var_693, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_693, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_694 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_694);
+    memcpy(streamPtr, &cgen_var_694, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSurfaceKHR((VkSurfaceKHR*)&surface);
     pool->freeAll();
@@ -10981,17 +11717,22 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceSupportKHR = OP_vkGetPhysicalDeviceSurfaceSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_697;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_697, 1);
-    stream->write((uint64_t*)&cgen_var_697, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_697, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_698;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_698, 1);
-    stream->write((uint64_t*)&cgen_var_698, 1 * 8);
-    stream->write((VkBool32*)pSupported, sizeof(VkBool32));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_698, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkBool32*)pSupported, sizeof(VkBool32));
+    streamPtr += sizeof(VkBool32);
     stream->read((VkBool32*)pSupported, sizeof(VkBool32));
     VkResult vkGetPhysicalDeviceSurfaceSupportKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceSurfaceSupportKHR_VkResult_return, sizeof(VkResult));
@@ -11027,16 +11768,19 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
         count_VkSurfaceCapabilitiesKHR(featureBits, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = OP_vkGetPhysicalDeviceSurfaceCapabilitiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_701;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_701, 1);
-    stream->write((uint64_t*)&cgen_var_701, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_701, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_702;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_702, 1);
-    stream->write((uint64_t*)&cgen_var_702, 1 * 8);
-    marshal_VkSurfaceCapabilitiesKHR(stream, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_702, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSurfaceCapabilitiesKHR(stream, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities), streamPtr);
     unmarshal_VkSurfaceCapabilitiesKHR(stream, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
@@ -11091,30 +11835,36 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormatsKHR = OP_vkGetPhysicalDeviceSurfaceFormatsKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_705;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_705, 1);
-    stream->write((uint64_t*)&cgen_var_705, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_705, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_706;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_706, 1);
-    stream->write((uint64_t*)&cgen_var_706, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_706, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_707 = (uint64_t)(uintptr_t)pSurfaceFormatCount;
-    stream->putBe64(cgen_var_707);
+    memcpy(streamPtr, &cgen_var_707, 8);
+    streamPtr += 8;
     if (pSurfaceFormatCount)
     {
-        stream->write((uint32_t*)pSurfaceFormatCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSurfaceFormatCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_708 = (uint64_t)(uintptr_t)pSurfaceFormats;
-    stream->putBe64(cgen_var_708);
+    memcpy(streamPtr, &cgen_var_708, 8);
+    streamPtr += 8;
     if (pSurfaceFormats)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
         {
-            marshal_VkSurfaceFormatKHR(stream, (VkSurfaceFormatKHR*)(pSurfaceFormats + i));
+            marshal_VkSurfaceFormatKHR(stream, (VkSurfaceFormatKHR*)(pSurfaceFormats + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -11195,28 +11945,35 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfacePresentModesKHR = OP_vkGetPhysicalDeviceSurfacePresentModesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_713;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_713, 1);
-    stream->write((uint64_t*)&cgen_var_713, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_713, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_714;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_714, 1);
-    stream->write((uint64_t*)&cgen_var_714, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_714, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_715 = (uint64_t)(uintptr_t)pPresentModeCount;
-    stream->putBe64(cgen_var_715);
+    memcpy(streamPtr, &cgen_var_715, 8);
+    streamPtr += 8;
     if (pPresentModeCount)
     {
-        stream->write((uint32_t*)pPresentModeCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPresentModeCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_716 = (uint64_t)(uintptr_t)pPresentModes;
-    stream->putBe64(cgen_var_716);
+    memcpy(streamPtr, &cgen_var_716, 8);
+    streamPtr += 8;
     if (pPresentModes)
     {
-        stream->write((VkPresentModeKHR*)pPresentModes, (*(pPresentModeCount)) * sizeof(VkPresentModeKHR));
+        memcpy(streamPtr, (VkPresentModeKHR*)pPresentModes, (*(pPresentModeCount)) * sizeof(VkPresentModeKHR));
+        streamPtr += (*(pPresentModeCount)) * sizeof(VkPresentModeKHR);
     }
     // WARNING PTR CHECK
     uint32_t* check_pPresentModeCount;
@@ -11304,24 +12061,28 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSwapchainKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSwapchainKHR);
     uint32_t opcode_vkCreateSwapchainKHR = OP_vkCreateSwapchainKHR;
-    stream->write(&opcode_vkCreateSwapchainKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSwapchainKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSwapchainKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSwapchainKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_721;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_721, 1);
-    stream->write((uint64_t*)&cgen_var_721, 1 * 8);
-    marshal_VkSwapchainCreateInfoKHR(stream, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_721, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSwapchainCreateInfoKHR(stream, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_722 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_722);
+    memcpy(streamPtr, &cgen_var_722, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_723;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(pSwapchain, &cgen_var_723, 1);
-    stream->write((uint64_t*)&cgen_var_723, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_723, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_724;
@@ -11379,21 +12140,25 @@ void VkEncoder::vkDestroySwapchainKHR(
         }
     }
     uint32_t packetSize_vkDestroySwapchainKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySwapchainKHR);
     uint32_t opcode_vkDestroySwapchainKHR = OP_vkDestroySwapchainKHR;
-    stream->write(&opcode_vkDestroySwapchainKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySwapchainKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySwapchainKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySwapchainKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_727;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_727, 1);
-    stream->write((uint64_t*)&cgen_var_727, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_727, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_728;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_728, 1);
-    stream->write((uint64_t*)&cgen_var_728, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_728, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_729 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_729);
+    memcpy(streamPtr, &cgen_var_729, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSwapchainKHR((VkSwapchainKHR*)&swapchain);
     pool->freeAll();
@@ -11442,26 +12207,32 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
         }
     }
     uint32_t packetSize_vkGetSwapchainImagesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainImagesKHR);
     uint32_t opcode_vkGetSwapchainImagesKHR = OP_vkGetSwapchainImagesKHR;
-    stream->write(&opcode_vkGetSwapchainImagesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSwapchainImagesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSwapchainImagesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSwapchainImagesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_733;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_733, 1);
-    stream->write((uint64_t*)&cgen_var_733, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_733, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_734;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_734, 1);
-    stream->write((uint64_t*)&cgen_var_734, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_734, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_735 = (uint64_t)(uintptr_t)pSwapchainImageCount;
-    stream->putBe64(cgen_var_735);
+    memcpy(streamPtr, &cgen_var_735, 8);
+    streamPtr += 8;
     if (pSwapchainImageCount)
     {
-        stream->write((uint32_t*)pSwapchainImageCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSwapchainImageCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     // WARNING PTR CHECK
     uint64_t cgen_var_736 = (uint64_t)(uintptr_t)pSwapchainImages;
-    stream->putBe64(cgen_var_736);
+    memcpy(streamPtr, &cgen_var_736, 8);
+    streamPtr += 8;
     if (pSwapchainImages)
     {
         if ((*(pSwapchainImageCount)))
@@ -11469,7 +12240,8 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
             uint64_t* cgen_var_737;
             stream->alloc((void**)&cgen_var_737, (*(pSwapchainImageCount)) * 8);
             stream->handleMapping()->mapHandles_VkImage_u64(pSwapchainImages, cgen_var_737, (*(pSwapchainImageCount)));
-            stream->write((uint64_t*)cgen_var_737, (*(pSwapchainImageCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_737, (*(pSwapchainImageCount)) * 8);
+            streamPtr += (*(pSwapchainImageCount)) * 8;
         }
     }
     stream->setHandleMapping(resources->unwrapMapping());
@@ -11549,23 +12321,30 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkAcquireNextImageKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImageKHR);
     uint32_t opcode_vkAcquireNextImageKHR = OP_vkAcquireNextImageKHR;
-    stream->write(&opcode_vkAcquireNextImageKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkAcquireNextImageKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAcquireNextImageKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAcquireNextImageKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_745;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_745, 1);
-    stream->write((uint64_t*)&cgen_var_745, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_745, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_746;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_746, 1);
-    stream->write((uint64_t*)&cgen_var_746, 1 * 8);
-    stream->write((uint64_t*)&local_timeout, sizeof(uint64_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_746, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint64_t*)&local_timeout, sizeof(uint64_t));
+    streamPtr += sizeof(uint64_t);
     uint64_t cgen_var_747;
     stream->handleMapping()->mapHandles_VkSemaphore_u64(&local_semaphore, &cgen_var_747, 1);
-    stream->write((uint64_t*)&cgen_var_747, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_747, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_748;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_748, 1);
-    stream->write((uint64_t*)&cgen_var_748, 1 * 8);
-    stream->write((uint32_t*)pImageIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_748, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)pImageIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     stream->read((uint32_t*)pImageIndex, sizeof(uint32_t));
     VkResult vkAcquireNextImageKHR_VkResult_return = (VkResult)0;
     stream->read(&vkAcquireNextImageKHR_VkResult_return, sizeof(VkResult));
@@ -11607,13 +12386,15 @@ VkResult VkEncoder::vkQueuePresentKHR(
         count_VkPresentInfoKHR(featureBits, (VkPresentInfoKHR*)(local_pPresentInfo), countPtr);
     }
     uint32_t packetSize_vkQueuePresentKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueuePresentKHR);
     uint32_t opcode_vkQueuePresentKHR = OP_vkQueuePresentKHR;
-    stream->write(&opcode_vkQueuePresentKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueuePresentKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueuePresentKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueuePresentKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_750;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_750, 1);
-    stream->write((uint64_t*)&cgen_var_750, 1 * 8);
-    marshal_VkPresentInfoKHR(stream, (VkPresentInfoKHR*)(local_pPresentInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_750, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPresentInfoKHR(stream, (VkPresentInfoKHR*)(local_pPresentInfo), streamPtr);
     VkResult vkQueuePresentKHR_VkResult_return = (VkResult)0;
     stream->read(&vkQueuePresentKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -11643,13 +12424,15 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
         count_VkDeviceGroupPresentCapabilitiesKHR(featureBits, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetDeviceGroupPresentCapabilitiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPresentCapabilitiesKHR);
     uint32_t opcode_vkGetDeviceGroupPresentCapabilitiesKHR = OP_vkGetDeviceGroupPresentCapabilitiesKHR;
-    stream->write(&opcode_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_752;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_752, 1);
-    stream->write((uint64_t*)&cgen_var_752, 1 * 8);
-    marshal_VkDeviceGroupPresentCapabilitiesKHR(stream, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_752, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDeviceGroupPresentCapabilitiesKHR(stream, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities), streamPtr);
     unmarshal_VkDeviceGroupPresentCapabilitiesKHR(stream, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities));
     if (pDeviceGroupPresentCapabilities)
     {
@@ -11694,21 +12477,26 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
         }
     }
     uint32_t packetSize_vkGetDeviceGroupSurfacePresentModesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupSurfacePresentModesKHR);
     uint32_t opcode_vkGetDeviceGroupSurfacePresentModesKHR = OP_vkGetDeviceGroupSurfacePresentModesKHR;
-    stream->write(&opcode_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_755;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_755, 1);
-    stream->write((uint64_t*)&cgen_var_755, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_755, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_756;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_756, 1);
-    stream->write((uint64_t*)&cgen_var_756, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_756, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_757 = (uint64_t)(uintptr_t)pModes;
-    stream->putBe64(cgen_var_757);
+    memcpy(streamPtr, &cgen_var_757, 8);
+    streamPtr += 8;
     if (pModes)
     {
-        stream->write((VkDeviceGroupPresentModeFlagsKHR*)pModes, sizeof(VkDeviceGroupPresentModeFlagsKHR));
+        memcpy(streamPtr, (VkDeviceGroupPresentModeFlagsKHR*)pModes, sizeof(VkDeviceGroupPresentModeFlagsKHR));
+        streamPtr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
     }
     // WARNING PTR CHECK
     VkDeviceGroupPresentModeFlagsKHR* check_pModes;
@@ -11770,30 +12558,36 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDevicePresentRectanglesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDevicePresentRectanglesKHR);
     uint32_t opcode_vkGetPhysicalDevicePresentRectanglesKHR = OP_vkGetPhysicalDevicePresentRectanglesKHR;
-    stream->write(&opcode_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_761;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_761, 1);
-    stream->write((uint64_t*)&cgen_var_761, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_761, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_762;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_762, 1);
-    stream->write((uint64_t*)&cgen_var_762, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_762, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_763 = (uint64_t)(uintptr_t)pRectCount;
-    stream->putBe64(cgen_var_763);
+    memcpy(streamPtr, &cgen_var_763, 8);
+    streamPtr += 8;
     if (pRectCount)
     {
-        stream->write((uint32_t*)pRectCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pRectCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_764 = (uint64_t)(uintptr_t)pRects;
-    stream->putBe64(cgen_var_764);
+    memcpy(streamPtr, &cgen_var_764, 8);
+    streamPtr += 8;
     if (pRects)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pRectCount)); ++i)
         {
-            marshal_VkRect2D(stream, (VkRect2D*)(pRects + i));
+            marshal_VkRect2D(stream, (VkRect2D*)(pRects + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -11870,14 +12664,17 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkAcquireNextImage2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImage2KHR);
     uint32_t opcode_vkAcquireNextImage2KHR = OP_vkAcquireNextImage2KHR;
-    stream->write(&opcode_vkAcquireNextImage2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkAcquireNextImage2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAcquireNextImage2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAcquireNextImage2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_768;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_768, 1);
-    stream->write((uint64_t*)&cgen_var_768, 1 * 8);
-    marshal_VkAcquireNextImageInfoKHR(stream, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
-    stream->write((uint32_t*)pImageIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_768, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkAcquireNextImageInfoKHR(stream, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo), streamPtr);
+    memcpy(streamPtr, (uint32_t*)pImageIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     stream->read((uint32_t*)pImageIndex, sizeof(uint32_t));
     VkResult vkAcquireNextImage2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkAcquireNextImage2KHR_VkResult_return, sizeof(VkResult));
@@ -11925,27 +12722,32 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceDisplayPropertiesKHR = OP_vkGetPhysicalDeviceDisplayPropertiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_770;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_770, 1);
-    stream->write((uint64_t*)&cgen_var_770, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_770, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_771 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_771);
+    memcpy(streamPtr, &cgen_var_771, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_772 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_772);
+    memcpy(streamPtr, &cgen_var_772, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayPropertiesKHR(stream, (VkDisplayPropertiesKHR*)(pProperties + i));
+            marshal_VkDisplayPropertiesKHR(stream, (VkDisplayPropertiesKHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -12024,27 +12826,32 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = OP_vkGetPhysicalDeviceDisplayPlanePropertiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_776;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_776, 1);
-    stream->write((uint64_t*)&cgen_var_776, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_776, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_777 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_777);
+    memcpy(streamPtr, &cgen_var_777, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_778 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_778);
+    memcpy(streamPtr, &cgen_var_778, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayPlanePropertiesKHR(stream, (VkDisplayPlanePropertiesKHR*)(pProperties + i));
+            marshal_VkDisplayPlanePropertiesKHR(stream, (VkDisplayPlanePropertiesKHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -12127,24 +12934,30 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
         }
     }
     uint32_t packetSize_vkGetDisplayPlaneSupportedDisplaysKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneSupportedDisplaysKHR);
     uint32_t opcode_vkGetDisplayPlaneSupportedDisplaysKHR = OP_vkGetDisplayPlaneSupportedDisplaysKHR;
-    stream->write(&opcode_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_783;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_783, 1);
-    stream->write((uint64_t*)&cgen_var_783, 1 * 8);
-    stream->write((uint32_t*)&local_planeIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_783, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_planeIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_784 = (uint64_t)(uintptr_t)pDisplayCount;
-    stream->putBe64(cgen_var_784);
+    memcpy(streamPtr, &cgen_var_784, 8);
+    streamPtr += 8;
     if (pDisplayCount)
     {
-        stream->write((uint32_t*)pDisplayCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pDisplayCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     // WARNING PTR CHECK
     uint64_t cgen_var_785 = (uint64_t)(uintptr_t)pDisplays;
-    stream->putBe64(cgen_var_785);
+    memcpy(streamPtr, &cgen_var_785, 8);
+    streamPtr += 8;
     if (pDisplays)
     {
         if ((*(pDisplayCount)))
@@ -12152,7 +12965,8 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
             uint64_t* cgen_var_786;
             stream->alloc((void**)&cgen_var_786, (*(pDisplayCount)) * 8);
             stream->handleMapping()->mapHandles_VkDisplayKHR_u64(pDisplays, cgen_var_786, (*(pDisplayCount)));
-            stream->write((uint64_t*)cgen_var_786, (*(pDisplayCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_786, (*(pDisplayCount)) * 8);
+            streamPtr += (*(pDisplayCount)) * 8;
         }
     }
     stream->setHandleMapping(resources->unwrapMapping());
@@ -12233,30 +13047,36 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
         }
     }
     uint32_t packetSize_vkGetDisplayModePropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModePropertiesKHR);
     uint32_t opcode_vkGetDisplayModePropertiesKHR = OP_vkGetDisplayModePropertiesKHR;
-    stream->write(&opcode_vkGetDisplayModePropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDisplayModePropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDisplayModePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDisplayModePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_792;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_792, 1);
-    stream->write((uint64_t*)&cgen_var_792, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_792, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_793;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_793, 1);
-    stream->write((uint64_t*)&cgen_var_793, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_793, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_794 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_794);
+    memcpy(streamPtr, &cgen_var_794, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_795 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_795);
+    memcpy(streamPtr, &cgen_var_795, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayModePropertiesKHR(stream, (VkDisplayModePropertiesKHR*)(pProperties + i));
+            marshal_VkDisplayModePropertiesKHR(stream, (VkDisplayModePropertiesKHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -12358,27 +13178,32 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDisplayModeKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayModeKHR);
     uint32_t opcode_vkCreateDisplayModeKHR = OP_vkCreateDisplayModeKHR;
-    stream->write(&opcode_vkCreateDisplayModeKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDisplayModeKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDisplayModeKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDisplayModeKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_801;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_801, 1);
-    stream->write((uint64_t*)&cgen_var_801, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_801, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_802;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_802, 1);
-    stream->write((uint64_t*)&cgen_var_802, 1 * 8);
-    marshal_VkDisplayModeCreateInfoKHR(stream, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_802, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDisplayModeCreateInfoKHR(stream, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_803 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_803);
+    memcpy(streamPtr, &cgen_var_803, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_804;
     stream->handleMapping()->mapHandles_VkDisplayModeKHR_u64(pMode, &cgen_var_804, 1);
-    stream->write((uint64_t*)&cgen_var_804, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_804, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_805;
@@ -12423,17 +13248,21 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
         count_VkDisplayPlaneCapabilitiesKHR(featureBits, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetDisplayPlaneCapabilitiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilitiesKHR);
     uint32_t opcode_vkGetDisplayPlaneCapabilitiesKHR = OP_vkGetDisplayPlaneCapabilitiesKHR;
-    stream->write(&opcode_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_808;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_808, 1);
-    stream->write((uint64_t*)&cgen_var_808, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_808, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_809;
     stream->handleMapping()->mapHandles_VkDisplayModeKHR_u64(&local_mode, &cgen_var_809, 1);
-    stream->write((uint64_t*)&cgen_var_809, 1 * 8);
-    stream->write((uint32_t*)&local_planeIndex, sizeof(uint32_t));
-    marshal_VkDisplayPlaneCapabilitiesKHR(stream, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_809, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_planeIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    marshal_VkDisplayPlaneCapabilitiesKHR(stream, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities), streamPtr);
     unmarshal_VkDisplayPlaneCapabilitiesKHR(stream, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities));
     if (pCapabilities)
     {
@@ -12501,24 +13330,28 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDisplayPlaneSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayPlaneSurfaceKHR);
     uint32_t opcode_vkCreateDisplayPlaneSurfaceKHR = OP_vkCreateDisplayPlaneSurfaceKHR;
-    stream->write(&opcode_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_812;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_812, 1);
-    stream->write((uint64_t*)&cgen_var_812, 1 * 8);
-    marshal_VkDisplaySurfaceCreateInfoKHR(stream, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_812, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDisplaySurfaceCreateInfoKHR(stream, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_813 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_813);
+    memcpy(streamPtr, &cgen_var_813, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_814;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_814, 1);
-    stream->write((uint64_t*)&cgen_var_814, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_814, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_815;
     stream->read((uint64_t*)&cgen_var_815, 8);
@@ -12602,23 +13435,27 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
         }
     }
     uint32_t packetSize_vkCreateSharedSwapchainsKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSharedSwapchainsKHR);
     uint32_t opcode_vkCreateSharedSwapchainsKHR = OP_vkCreateSharedSwapchainsKHR;
-    stream->write(&opcode_vkCreateSharedSwapchainsKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSharedSwapchainsKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSharedSwapchainsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSharedSwapchainsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_818;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_818, 1);
-    stream->write((uint64_t*)&cgen_var_818, 1 * 8);
-    stream->write((uint32_t*)&local_swapchainCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_818, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_swapchainCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
     {
-        marshal_VkSwapchainCreateInfoKHR(stream, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i));
+        marshal_VkSwapchainCreateInfoKHR(stream, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i), streamPtr);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_819 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_819);
+    memcpy(streamPtr, &cgen_var_819, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     if (((swapchainCount)))
@@ -12626,7 +13463,8 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
         uint64_t* cgen_var_820;
         stream->alloc((void**)&cgen_var_820, ((swapchainCount)) * 8);
         stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(pSwapchains, cgen_var_820, ((swapchainCount)));
-        stream->write((uint64_t*)cgen_var_820, ((swapchainCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_820, ((swapchainCount)) * 8);
+        streamPtr += ((swapchainCount)) * 8;
     }
     stream->setHandleMapping(resources->unwrapMapping());
     if (((swapchainCount)))
@@ -12700,24 +13538,28 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateXlibSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXlibSurfaceKHR);
     uint32_t opcode_vkCreateXlibSurfaceKHR = OP_vkCreateXlibSurfaceKHR;
-    stream->write(&opcode_vkCreateXlibSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateXlibSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateXlibSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateXlibSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_824;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_824, 1);
-    stream->write((uint64_t*)&cgen_var_824, 1 * 8);
-    marshal_VkXlibSurfaceCreateInfoKHR(stream, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_824, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkXlibSurfaceCreateInfoKHR(stream, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_825 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_825);
+    memcpy(streamPtr, &cgen_var_825, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_826;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_826, 1);
-    stream->write((uint64_t*)&cgen_var_826, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_826, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_827;
     stream->read((uint64_t*)&cgen_var_827, 8);
@@ -12759,15 +13601,20 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
         *countPtr += sizeof(VisualID);
     }
     uint32_t packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR = OP_vkGetPhysicalDeviceXlibPresentationSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_829;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_829, 1);
-    stream->write((uint64_t*)&cgen_var_829, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
-    stream->write((Display*)dpy, sizeof(Display));
-    stream->write((VisualID*)&local_visualID, sizeof(VisualID));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_829, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (Display*)dpy, sizeof(Display));
+    streamPtr += sizeof(Display);
+    memcpy(streamPtr, (VisualID*)&local_visualID, sizeof(VisualID));
+    streamPtr += sizeof(VisualID);
     stream->read((Display*)dpy, sizeof(Display));
     VkBool32 vkGetPhysicalDeviceXlibPresentationSupportKHR_VkBool32_return = (VkBool32)0;
     stream->read(&vkGetPhysicalDeviceXlibPresentationSupportKHR_VkBool32_return, sizeof(VkBool32));
@@ -12833,24 +13680,28 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateXcbSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXcbSurfaceKHR);
     uint32_t opcode_vkCreateXcbSurfaceKHR = OP_vkCreateXcbSurfaceKHR;
-    stream->write(&opcode_vkCreateXcbSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateXcbSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateXcbSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateXcbSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_832;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_832, 1);
-    stream->write((uint64_t*)&cgen_var_832, 1 * 8);
-    marshal_VkXcbSurfaceCreateInfoKHR(stream, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_832, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkXcbSurfaceCreateInfoKHR(stream, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_833 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_833);
+    memcpy(streamPtr, &cgen_var_833, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_834;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_834, 1);
-    stream->write((uint64_t*)&cgen_var_834, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_834, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_835;
     stream->read((uint64_t*)&cgen_var_835, 8);
@@ -12892,15 +13743,20 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
         *countPtr += sizeof(xcb_visualid_t);
     }
     uint32_t packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR = OP_vkGetPhysicalDeviceXcbPresentationSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_837;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_837, 1);
-    stream->write((uint64_t*)&cgen_var_837, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
-    stream->write((xcb_connection_t*)connection, sizeof(xcb_connection_t));
-    stream->write((xcb_visualid_t*)&local_visual_id, sizeof(xcb_visualid_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_837, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (xcb_connection_t*)connection, sizeof(xcb_connection_t));
+    streamPtr += sizeof(xcb_connection_t);
+    memcpy(streamPtr, (xcb_visualid_t*)&local_visual_id, sizeof(xcb_visualid_t));
+    streamPtr += sizeof(xcb_visualid_t);
     stream->read((xcb_connection_t*)connection, sizeof(xcb_connection_t));
     VkBool32 vkGetPhysicalDeviceXcbPresentationSupportKHR_VkBool32_return = (VkBool32)0;
     stream->read(&vkGetPhysicalDeviceXcbPresentationSupportKHR_VkBool32_return, sizeof(VkBool32));
@@ -12966,24 +13822,28 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateWaylandSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWaylandSurfaceKHR);
     uint32_t opcode_vkCreateWaylandSurfaceKHR = OP_vkCreateWaylandSurfaceKHR;
-    stream->write(&opcode_vkCreateWaylandSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateWaylandSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateWaylandSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateWaylandSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_840;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_840, 1);
-    stream->write((uint64_t*)&cgen_var_840, 1 * 8);
-    marshal_VkWaylandSurfaceCreateInfoKHR(stream, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_840, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkWaylandSurfaceCreateInfoKHR(stream, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_841 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_841);
+    memcpy(streamPtr, &cgen_var_841, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_842;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_842, 1);
-    stream->write((uint64_t*)&cgen_var_842, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_842, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_843;
     stream->read((uint64_t*)&cgen_var_843, 8);
@@ -13021,14 +13881,18 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
         *countPtr += sizeof(wl_display);
     }
     uint32_t packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR = OP_vkGetPhysicalDeviceWaylandPresentationSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_845;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_845, 1);
-    stream->write((uint64_t*)&cgen_var_845, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
-    stream->write((wl_display*)display, sizeof(wl_display));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_845, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (wl_display*)display, sizeof(wl_display));
+    streamPtr += sizeof(wl_display);
     stream->read((wl_display*)display, sizeof(wl_display));
     VkBool32 vkGetPhysicalDeviceWaylandPresentationSupportKHR_VkBool32_return = (VkBool32)0;
     stream->read(&vkGetPhysicalDeviceWaylandPresentationSupportKHR_VkBool32_return, sizeof(VkBool32));
@@ -13094,24 +13958,28 @@ VkResult VkEncoder::vkCreateMirSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateMirSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMirSurfaceKHR);
     uint32_t opcode_vkCreateMirSurfaceKHR = OP_vkCreateMirSurfaceKHR;
-    stream->write(&opcode_vkCreateMirSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateMirSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateMirSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateMirSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_848;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_848, 1);
-    stream->write((uint64_t*)&cgen_var_848, 1 * 8);
-    marshal_VkMirSurfaceCreateInfoKHR(stream, (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_848, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMirSurfaceCreateInfoKHR(stream, (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_849 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_849);
+    memcpy(streamPtr, &cgen_var_849, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_850;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_850, 1);
-    stream->write((uint64_t*)&cgen_var_850, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_850, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_851;
     stream->read((uint64_t*)&cgen_var_851, 8);
@@ -13149,14 +14017,18 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
         *countPtr += sizeof(MirConnection);
     }
     uint32_t packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceMirPresentationSupportKHR = OP_vkGetPhysicalDeviceMirPresentationSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceMirPresentationSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceMirPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_853;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_853, 1);
-    stream->write((uint64_t*)&cgen_var_853, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
-    stream->write((MirConnection*)connection, sizeof(MirConnection));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_853, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (MirConnection*)connection, sizeof(MirConnection));
+    streamPtr += sizeof(MirConnection);
     stream->read((MirConnection*)connection, sizeof(MirConnection));
     VkBool32 vkGetPhysicalDeviceMirPresentationSupportKHR_VkBool32_return = (VkBool32)0;
     stream->read(&vkGetPhysicalDeviceMirPresentationSupportKHR_VkBool32_return, sizeof(VkBool32));
@@ -13222,24 +14094,28 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateAndroidSurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateAndroidSurfaceKHR);
     uint32_t opcode_vkCreateAndroidSurfaceKHR = OP_vkCreateAndroidSurfaceKHR;
-    stream->write(&opcode_vkCreateAndroidSurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateAndroidSurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateAndroidSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateAndroidSurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_856;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_856, 1);
-    stream->write((uint64_t*)&cgen_var_856, 1 * 8);
-    marshal_VkAndroidSurfaceCreateInfoKHR(stream, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_856, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkAndroidSurfaceCreateInfoKHR(stream, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_857 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_857);
+    memcpy(streamPtr, &cgen_var_857, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_858;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_858, 1);
-    stream->write((uint64_t*)&cgen_var_858, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_858, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_859;
     stream->read((uint64_t*)&cgen_var_859, 8);
@@ -13308,24 +14184,28 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateWin32SurfaceKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWin32SurfaceKHR);
     uint32_t opcode_vkCreateWin32SurfaceKHR = OP_vkCreateWin32SurfaceKHR;
-    stream->write(&opcode_vkCreateWin32SurfaceKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateWin32SurfaceKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateWin32SurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateWin32SurfaceKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_862;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_862, 1);
-    stream->write((uint64_t*)&cgen_var_862, 1 * 8);
-    marshal_VkWin32SurfaceCreateInfoKHR(stream, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_862, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkWin32SurfaceCreateInfoKHR(stream, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_863 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_863);
+    memcpy(streamPtr, &cgen_var_863, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_864;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_864, 1);
-    stream->write((uint64_t*)&cgen_var_864, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_864, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_865;
     stream->read((uint64_t*)&cgen_var_865, 8);
@@ -13361,13 +14241,16 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR);
     uint32_t opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR = OP_vkGetPhysicalDeviceWin32PresentationSupportKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_867;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_867, 1);
-    stream->write((uint64_t*)&cgen_var_867, 1 * 8);
-    stream->write((uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_867, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_queueFamilyIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     VkBool32 vkGetPhysicalDeviceWin32PresentationSupportKHR_VkBool32_return = (VkBool32)0;
     stream->read(&vkGetPhysicalDeviceWin32PresentationSupportKHR_VkBool32_return, sizeof(VkBool32));
     pool->freeAll();
@@ -13403,13 +14286,15 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(
         count_VkPhysicalDeviceFeatures2(featureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2KHR);
     uint32_t opcode_vkGetPhysicalDeviceFeatures2KHR = OP_vkGetPhysicalDeviceFeatures2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_869;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_869, 1);
-    stream->write((uint64_t*)&cgen_var_869, 1 * 8);
-    marshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_869, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures), streamPtr);
     unmarshal_VkPhysicalDeviceFeatures2(stream, (VkPhysicalDeviceFeatures2*)(pFeatures));
     if (pFeatures)
     {
@@ -13441,13 +14326,15 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
         count_VkPhysicalDeviceProperties2(featureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceProperties2KHR = OP_vkGetPhysicalDeviceProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_871;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_871, 1);
-    stream->write((uint64_t*)&cgen_var_871, 1 * 8);
-    marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_871, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties), streamPtr);
     unmarshal_VkPhysicalDeviceProperties2(stream, (VkPhysicalDeviceProperties2*)(pProperties));
     if (pProperties)
     {
@@ -13484,14 +14371,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
         count_VkFormatProperties2(featureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2KHR = OP_vkGetPhysicalDeviceFormatProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_873;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_873, 1);
-    stream->write((uint64_t*)&cgen_var_873, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    marshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_873, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    marshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties), streamPtr);
     unmarshal_VkFormatProperties2(stream, (VkFormatProperties2*)(pFormatProperties));
     if (pFormatProperties)
     {
@@ -13536,14 +14426,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
         count_VkImageFormatProperties2(featureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2KHR = OP_vkGetPhysicalDeviceImageFormatProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_875;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_875, 1);
-    stream->write((uint64_t*)&cgen_var_875, 1 * 8);
-    marshal_VkPhysicalDeviceImageFormatInfo2(stream, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
-    marshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_875, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceImageFormatInfo2(stream, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), streamPtr);
+    marshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties), streamPtr);
     unmarshal_VkImageFormatProperties2(stream, (VkImageFormatProperties2*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
@@ -13593,27 +14485,32 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR = OP_vkGetPhysicalDeviceQueueFamilyProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_877;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_877, 1);
-    stream->write((uint64_t*)&cgen_var_877, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_877, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_878 = (uint64_t)(uintptr_t)pQueueFamilyPropertyCount;
-    stream->putBe64(cgen_var_878);
+    memcpy(streamPtr, &cgen_var_878, 8);
+    streamPtr += 8;
     if (pQueueFamilyPropertyCount)
     {
-        stream->write((uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pQueueFamilyPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_879 = (uint64_t)(uintptr_t)pQueueFamilyProperties;
-    stream->putBe64(cgen_var_879);
+    memcpy(streamPtr, &cgen_var_879, 8);
+    streamPtr += 8;
     if (pQueueFamilyProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
         {
-            marshal_VkQueueFamilyProperties2(stream, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
+            marshal_VkQueueFamilyProperties2(stream, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -13674,13 +14571,15 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
         count_VkPhysicalDeviceMemoryProperties2(featureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2KHR = OP_vkGetPhysicalDeviceMemoryProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_883;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_883, 1);
-    stream->write((uint64_t*)&cgen_var_883, 1 * 8);
-    marshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_883, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), streamPtr);
     unmarshal_VkPhysicalDeviceMemoryProperties2(stream, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     if (pMemoryProperties)
     {
@@ -13741,28 +14640,33 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR = OP_vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_885;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_885, 1);
-    stream->write((uint64_t*)&cgen_var_885, 1 * 8);
-    marshal_VkPhysicalDeviceSparseImageFormatInfo2(stream, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_885, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceSparseImageFormatInfo2(stream, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_886 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_886);
+    memcpy(streamPtr, &cgen_var_886, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_887 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_887);
+    memcpy(streamPtr, &cgen_var_887, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkSparseImageFormatProperties2(stream, (VkSparseImageFormatProperties2*)(pProperties + i));
+            marshal_VkSparseImageFormatProperties2(stream, (VkSparseImageFormatProperties2*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -13837,16 +14741,22 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
         *countPtr += sizeof(VkPeerMemoryFeatureFlags);
     }
     uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR);
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR = OP_vkGetDeviceGroupPeerMemoryFeaturesKHR;
-    stream->write(&opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_891;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_891, 1);
-    stream->write((uint64_t*)&cgen_var_891, 1 * 8);
-    stream->write((uint32_t*)&local_heapIndex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_localDeviceIndex, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_remoteDeviceIndex, sizeof(uint32_t));
-    stream->write((VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_891, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_heapIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_localDeviceIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_remoteDeviceIndex, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
+    streamPtr += sizeof(VkPeerMemoryFeatureFlags);
     stream->read((VkPeerMemoryFeatureFlags*)pPeerMemoryFeatures, sizeof(VkPeerMemoryFeatureFlags));
     pool->freeAll();
     stream->clearPool();
@@ -13876,13 +14786,16 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetDeviceMaskKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMaskKHR);
     uint32_t opcode_vkCmdSetDeviceMaskKHR = OP_vkCmdSetDeviceMaskKHR;
-    stream->write(&opcode_vkCmdSetDeviceMaskKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetDeviceMaskKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetDeviceMaskKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetDeviceMaskKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_893;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_893, 1);
-    stream->write((uint64_t*)&cgen_var_893, 1 * 8);
-    stream->write((uint32_t*)&local_deviceMask, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_893, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetDeviceMaskKHR");;
@@ -13931,18 +14844,26 @@ void VkEncoder::vkCmdDispatchBaseKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatchBaseKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBaseKHR);
     uint32_t opcode_vkCmdDispatchBaseKHR = OP_vkCmdDispatchBaseKHR;
-    stream->write(&opcode_vkCmdDispatchBaseKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDispatchBaseKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDispatchBaseKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDispatchBaseKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_895;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_895, 1);
-    stream->write((uint64_t*)&cgen_var_895, 1 * 8);
-    stream->write((uint32_t*)&local_baseGroupX, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_baseGroupY, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_895, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDispatchBaseKHR");;
@@ -13980,16 +14901,20 @@ void VkEncoder::vkTrimCommandPoolKHR(
         *countPtr += sizeof(VkCommandPoolTrimFlags);
     }
     uint32_t packetSize_vkTrimCommandPoolKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPoolKHR);
     uint32_t opcode_vkTrimCommandPoolKHR = OP_vkTrimCommandPoolKHR;
-    stream->write(&opcode_vkTrimCommandPoolKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkTrimCommandPoolKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkTrimCommandPoolKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkTrimCommandPoolKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_898;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_898, 1);
-    stream->write((uint64_t*)&cgen_var_898, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_898, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_899;
     stream->handleMapping()->mapHandles_VkCommandPool_u64(&local_commandPool, &cgen_var_899, 1);
-    stream->write((uint64_t*)&cgen_var_899, 1 * 8);
-    stream->write((VkCommandPoolTrimFlags*)&local_flags, sizeof(VkCommandPoolTrimFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_899, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkCommandPoolTrimFlags*)&local_flags, sizeof(VkCommandPoolTrimFlags));
+    streamPtr += sizeof(VkCommandPoolTrimFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkTrimCommandPoolKHR");;
@@ -14033,27 +14958,32 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
         }
     }
     uint32_t packetSize_vkEnumeratePhysicalDeviceGroupsKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroupsKHR);
     uint32_t opcode_vkEnumeratePhysicalDeviceGroupsKHR = OP_vkEnumeratePhysicalDeviceGroupsKHR;
-    stream->write(&opcode_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_901;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_901, 1);
-    stream->write((uint64_t*)&cgen_var_901, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_901, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_902 = (uint64_t)(uintptr_t)pPhysicalDeviceGroupCount;
-    stream->putBe64(cgen_var_902);
+    memcpy(streamPtr, &cgen_var_902, 8);
+    streamPtr += 8;
     if (pPhysicalDeviceGroupCount)
     {
-        stream->write((uint32_t*)pPhysicalDeviceGroupCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPhysicalDeviceGroupCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_903 = (uint64_t)(uintptr_t)pPhysicalDeviceGroupProperties;
-    stream->putBe64(cgen_var_903);
+    memcpy(streamPtr, &cgen_var_903, 8);
+    streamPtr += 8;
     if (pPhysicalDeviceGroupProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
         {
-            marshal_VkPhysicalDeviceGroupProperties(stream, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
+            marshal_VkPhysicalDeviceGroupProperties(stream, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -14133,14 +15063,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
         count_VkExternalBufferProperties(featureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR = OP_vkGetPhysicalDeviceExternalBufferPropertiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_907;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_907, 1);
-    stream->write((uint64_t*)&cgen_var_907, 1 * 8);
-    marshal_VkPhysicalDeviceExternalBufferInfo(stream, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
-    marshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_907, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalBufferInfo(stream, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), streamPtr);
+    marshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties), streamPtr);
     unmarshal_VkExternalBufferProperties(stream, (VkExternalBufferProperties*)(pExternalBufferProperties));
     if (pExternalBufferProperties)
     {
@@ -14190,14 +15122,17 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
         *countPtr += sizeof(HANDLE);
     }
     uint32_t packetSize_vkGetMemoryWin32HandleKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleKHR);
     uint32_t opcode_vkGetMemoryWin32HandleKHR = OP_vkGetMemoryWin32HandleKHR;
-    stream->write(&opcode_vkGetMemoryWin32HandleKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryWin32HandleKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_909;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_909, 1);
-    stream->write((uint64_t*)&cgen_var_909, 1 * 8);
-    marshal_VkMemoryGetWin32HandleInfoKHR(stream, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
-    stream->write((HANDLE*)pHandle, sizeof(HANDLE));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_909, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryGetWin32HandleInfoKHR(stream, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), streamPtr);
+    memcpy(streamPtr, (HANDLE*)pHandle, sizeof(HANDLE));
+    streamPtr += sizeof(HANDLE);
     stream->read((HANDLE*)pHandle, sizeof(HANDLE));
     VkResult vkGetMemoryWin32HandleKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryWin32HandleKHR_VkResult_return, sizeof(VkResult));
@@ -14236,15 +15171,19 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
         count_VkMemoryWin32HandlePropertiesKHR(featureBits, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties), countPtr);
     }
     uint32_t packetSize_vkGetMemoryWin32HandlePropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandlePropertiesKHR);
     uint32_t opcode_vkGetMemoryWin32HandlePropertiesKHR = OP_vkGetMemoryWin32HandlePropertiesKHR;
-    stream->write(&opcode_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_911;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_911, 1);
-    stream->write((uint64_t*)&cgen_var_911, 1 * 8);
-    stream->write((VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    stream->write((HANDLE*)&local_handle, sizeof(HANDLE));
-    marshal_VkMemoryWin32HandlePropertiesKHR(stream, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_911, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
+    streamPtr += sizeof(VkExternalMemoryHandleTypeFlagBits);
+    memcpy(streamPtr, (HANDLE*)&local_handle, sizeof(HANDLE));
+    streamPtr += sizeof(HANDLE);
+    marshal_VkMemoryWin32HandlePropertiesKHR(stream, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties), streamPtr);
     unmarshal_VkMemoryWin32HandlePropertiesKHR(stream, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties));
     if (pMemoryWin32HandleProperties)
     {
@@ -14294,14 +15233,17 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetMemoryFdKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdKHR);
     uint32_t opcode_vkGetMemoryFdKHR = OP_vkGetMemoryFdKHR;
-    stream->write(&opcode_vkGetMemoryFdKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryFdKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_913;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_913, 1);
-    stream->write((uint64_t*)&cgen_var_913, 1 * 8);
-    marshal_VkMemoryGetFdInfoKHR(stream, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
-    stream->write((int*)pFd, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_913, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryGetFdInfoKHR(stream, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo), streamPtr);
+    memcpy(streamPtr, (int*)pFd, sizeof(int));
+    streamPtr += sizeof(int);
     stream->read((int*)pFd, sizeof(int));
     VkResult vkGetMemoryFdKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryFdKHR_VkResult_return, sizeof(VkResult));
@@ -14340,15 +15282,19 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
         count_VkMemoryFdPropertiesKHR(featureBits, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties), countPtr);
     }
     uint32_t packetSize_vkGetMemoryFdPropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdPropertiesKHR);
     uint32_t opcode_vkGetMemoryFdPropertiesKHR = OP_vkGetMemoryFdPropertiesKHR;
-    stream->write(&opcode_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_915;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_915, 1);
-    stream->write((uint64_t*)&cgen_var_915, 1 * 8);
-    stream->write((VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    stream->write((int*)&local_fd, sizeof(int));
-    marshal_VkMemoryFdPropertiesKHR(stream, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_915, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
+    streamPtr += sizeof(VkExternalMemoryHandleTypeFlagBits);
+    memcpy(streamPtr, (int*)&local_fd, sizeof(int));
+    streamPtr += sizeof(int);
+    marshal_VkMemoryFdPropertiesKHR(stream, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties), streamPtr);
     unmarshal_VkMemoryFdPropertiesKHR(stream, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties));
     if (pMemoryFdProperties)
     {
@@ -14400,14 +15346,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
         count_VkExternalSemaphoreProperties(featureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = OP_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_917;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_917, 1);
-    stream->write((uint64_t*)&cgen_var_917, 1 * 8);
-    marshal_VkPhysicalDeviceExternalSemaphoreInfo(stream, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
-    marshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_917, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalSemaphoreInfo(stream, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), streamPtr);
+    marshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), streamPtr);
     unmarshal_VkExternalSemaphoreProperties(stream, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     if (pExternalSemaphoreProperties)
     {
@@ -14454,13 +15402,15 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
         count_VkImportSemaphoreWin32HandleInfoKHR(featureBits, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo), countPtr);
     }
     uint32_t packetSize_vkImportSemaphoreWin32HandleKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreWin32HandleKHR);
     uint32_t opcode_vkImportSemaphoreWin32HandleKHR = OP_vkImportSemaphoreWin32HandleKHR;
-    stream->write(&opcode_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_919;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_919, 1);
-    stream->write((uint64_t*)&cgen_var_919, 1 * 8);
-    marshal_VkImportSemaphoreWin32HandleInfoKHR(stream, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_919, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImportSemaphoreWin32HandleInfoKHR(stream, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo), streamPtr);
     VkResult vkImportSemaphoreWin32HandleKHR_VkResult_return = (VkResult)0;
     stream->read(&vkImportSemaphoreWin32HandleKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -14503,14 +15453,17 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
         *countPtr += sizeof(HANDLE);
     }
     uint32_t packetSize_vkGetSemaphoreWin32HandleKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreWin32HandleKHR);
     uint32_t opcode_vkGetSemaphoreWin32HandleKHR = OP_vkGetSemaphoreWin32HandleKHR;
-    stream->write(&opcode_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_921;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_921, 1);
-    stream->write((uint64_t*)&cgen_var_921, 1 * 8);
-    marshal_VkSemaphoreGetWin32HandleInfoKHR(stream, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
-    stream->write((HANDLE*)pHandle, sizeof(HANDLE));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_921, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSemaphoreGetWin32HandleInfoKHR(stream, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), streamPtr);
+    memcpy(streamPtr, (HANDLE*)pHandle, sizeof(HANDLE));
+    streamPtr += sizeof(HANDLE);
     stream->read((HANDLE*)pHandle, sizeof(HANDLE));
     VkResult vkGetSemaphoreWin32HandleKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetSemaphoreWin32HandleKHR_VkResult_return, sizeof(VkResult));
@@ -14554,13 +15507,15 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
         count_VkImportSemaphoreFdInfoKHR(featureBits, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo), countPtr);
     }
     uint32_t packetSize_vkImportSemaphoreFdKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreFdKHR);
     uint32_t opcode_vkImportSemaphoreFdKHR = OP_vkImportSemaphoreFdKHR;
-    stream->write(&opcode_vkImportSemaphoreFdKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkImportSemaphoreFdKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkImportSemaphoreFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkImportSemaphoreFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_923;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_923, 1);
-    stream->write((uint64_t*)&cgen_var_923, 1 * 8);
-    marshal_VkImportSemaphoreFdInfoKHR(stream, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_923, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImportSemaphoreFdInfoKHR(stream, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo), streamPtr);
     VkResult vkImportSemaphoreFdKHR_VkResult_return = (VkResult)0;
     stream->read(&vkImportSemaphoreFdKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -14603,14 +15558,17 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetSemaphoreFdKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreFdKHR);
     uint32_t opcode_vkGetSemaphoreFdKHR = OP_vkGetSemaphoreFdKHR;
-    stream->write(&opcode_vkGetSemaphoreFdKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSemaphoreFdKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSemaphoreFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSemaphoreFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_925;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_925, 1);
-    stream->write((uint64_t*)&cgen_var_925, 1 * 8);
-    marshal_VkSemaphoreGetFdInfoKHR(stream, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
-    stream->write((int*)pFd, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_925, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSemaphoreGetFdInfoKHR(stream, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo), streamPtr);
+    memcpy(streamPtr, (int*)pFd, sizeof(int));
+    streamPtr += sizeof(int);
     stream->read((int*)pFd, sizeof(int));
     VkResult vkGetSemaphoreFdKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetSemaphoreFdKHR_VkResult_return, sizeof(VkResult));
@@ -14680,21 +15638,27 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
         }
     }
     uint32_t packetSize_vkCmdPushDescriptorSetKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetKHR);
     uint32_t opcode_vkCmdPushDescriptorSetKHR = OP_vkCmdPushDescriptorSetKHR;
-    stream->write(&opcode_vkCmdPushDescriptorSetKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdPushDescriptorSetKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdPushDescriptorSetKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdPushDescriptorSetKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_928;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_928, 1);
-    stream->write((uint64_t*)&cgen_var_928, 1 * 8);
-    stream->write((VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_928, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+    streamPtr += sizeof(VkPipelineBindPoint);
     uint64_t cgen_var_929;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(&local_layout, &cgen_var_929, 1);
-    stream->write((uint64_t*)&cgen_var_929, 1 * 8);
-    stream->write((uint32_t*)&local_set, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_929, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_set, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
     {
-        marshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
+        marshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -14747,25 +15711,32 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
         }
     }
     uint32_t packetSize_vkCmdPushDescriptorSetWithTemplateKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetWithTemplateKHR);
     uint32_t opcode_vkCmdPushDescriptorSetWithTemplateKHR = OP_vkCmdPushDescriptorSetWithTemplateKHR;
-    stream->write(&opcode_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_933;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_933, 1);
-    stream->write((uint64_t*)&cgen_var_933, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_933, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_934;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_934, 1);
-    stream->write((uint64_t*)&cgen_var_934, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_934, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_935;
     stream->handleMapping()->mapHandles_VkPipelineLayout_u64(&local_layout, &cgen_var_935, 1);
-    stream->write((uint64_t*)&cgen_var_935, 1 * 8);
-    stream->write((uint32_t*)&local_set, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_935, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_set, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_936 = (uint64_t)(uintptr_t)local_pData;
-    stream->putBe64(cgen_var_936);
+    memcpy(streamPtr, &cgen_var_936, 8);
+    streamPtr += 8;
     if (local_pData)
     {
-        stream->write((void*)local_pData, sizeof(uint8_t));
+        memcpy(streamPtr, (void*)local_pData, sizeof(uint8_t));
+        streamPtr += sizeof(uint8_t);
     }
     pool->freeAll();
     stream->clearPool();
@@ -14832,24 +15803,28 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDescriptorUpdateTemplateKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplateKHR);
     uint32_t opcode_vkCreateDescriptorUpdateTemplateKHR = OP_vkCreateDescriptorUpdateTemplateKHR;
-    stream->write(&opcode_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_939;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_939, 1);
-    stream->write((uint64_t*)&cgen_var_939, 1 * 8);
-    marshal_VkDescriptorUpdateTemplateCreateInfo(stream, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_939, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorUpdateTemplateCreateInfo(stream, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_940 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_940);
+    memcpy(streamPtr, &cgen_var_940, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_941;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(pDescriptorUpdateTemplate, &cgen_var_941, 1);
-    stream->write((uint64_t*)&cgen_var_941, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_941, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_942;
@@ -14908,21 +15883,25 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
         }
     }
     uint32_t packetSize_vkDestroyDescriptorUpdateTemplateKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplateKHR);
     uint32_t opcode_vkDestroyDescriptorUpdateTemplateKHR = OP_vkDestroyDescriptorUpdateTemplateKHR;
-    stream->write(&opcode_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_945;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_945, 1);
-    stream->write((uint64_t*)&cgen_var_945, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_945, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_946;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_946, 1);
-    stream->write((uint64_t*)&cgen_var_946, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_946, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_947 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_947);
+    memcpy(streamPtr, &cgen_var_947, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDescriptorUpdateTemplate((VkDescriptorUpdateTemplate*)&descriptorUpdateTemplate);
     pool->freeAll();
@@ -14972,24 +15951,30 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
         }
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplateKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateKHR);
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateKHR = OP_vkUpdateDescriptorSetWithTemplateKHR;
-    stream->write(&opcode_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_951;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_951, 1);
-    stream->write((uint64_t*)&cgen_var_951, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_951, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_952;
     stream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_952, 1);
-    stream->write((uint64_t*)&cgen_var_952, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_952, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_953;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_953, 1);
-    stream->write((uint64_t*)&cgen_var_953, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_953, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_954 = (uint64_t)(uintptr_t)local_pData;
-    stream->putBe64(cgen_var_954);
+    memcpy(streamPtr, &cgen_var_954, 8);
+    streamPtr += 8;
     if (local_pData)
     {
-        stream->write((void*)local_pData, sizeof(uint8_t));
+        memcpy(streamPtr, (void*)local_pData, sizeof(uint8_t));
+        streamPtr += sizeof(uint8_t);
     }
     pool->freeAll();
     stream->clearPool();
@@ -15052,24 +16037,28 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateRenderPass2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass2KHR);
     uint32_t opcode_vkCreateRenderPass2KHR = OP_vkCreateRenderPass2KHR;
-    stream->write(&opcode_vkCreateRenderPass2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateRenderPass2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_957;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_957, 1);
-    stream->write((uint64_t*)&cgen_var_957, 1 * 8);
-    marshal_VkRenderPassCreateInfo2KHR(stream, (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_957, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkRenderPassCreateInfo2KHR(stream, (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_958 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_958);
+    memcpy(streamPtr, &cgen_var_958, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_959;
     stream->handleMapping()->mapHandles_VkRenderPass_u64(pRenderPass, &cgen_var_959, 1);
-    stream->write((uint64_t*)&cgen_var_959, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_959, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_960;
     stream->read((uint64_t*)&cgen_var_960, 8);
@@ -15127,14 +16116,16 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
         count_VkSubpassBeginInfoKHR(featureBits, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginRenderPass2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass2KHR);
     uint32_t opcode_vkCmdBeginRenderPass2KHR = OP_vkCmdBeginRenderPass2KHR;
-    stream->write(&opcode_vkCmdBeginRenderPass2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBeginRenderPass2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBeginRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBeginRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_962;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_962, 1);
-    stream->write((uint64_t*)&cgen_var_962, 1 * 8);
-    marshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
-    marshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_962, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtr);
+    marshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBeginRenderPass2KHR");;
@@ -15185,14 +16176,16 @@ void VkEncoder::vkCmdNextSubpass2KHR(
         count_VkSubpassEndInfoKHR(featureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdNextSubpass2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass2KHR);
     uint32_t opcode_vkCmdNextSubpass2KHR = OP_vkCmdNextSubpass2KHR;
-    stream->write(&opcode_vkCmdNextSubpass2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdNextSubpass2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdNextSubpass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdNextSubpass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_964;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_964, 1);
-    stream->write((uint64_t*)&cgen_var_964, 1 * 8);
-    marshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
-    marshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_964, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtr);
+    marshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdNextSubpass2KHR");;
@@ -15230,13 +16223,15 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
         count_VkSubpassEndInfoKHR(featureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdEndRenderPass2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass2KHR);
     uint32_t opcode_vkCmdEndRenderPass2KHR = OP_vkCmdEndRenderPass2KHR;
-    stream->write(&opcode_vkCmdEndRenderPass2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdEndRenderPass2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdEndRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdEndRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_966;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_966, 1);
-    stream->write((uint64_t*)&cgen_var_966, 1 * 8);
-    marshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_966, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdEndRenderPass2KHR");;
@@ -15268,15 +16263,18 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkGetSwapchainStatusKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainStatusKHR);
     uint32_t opcode_vkGetSwapchainStatusKHR = OP_vkGetSwapchainStatusKHR;
-    stream->write(&opcode_vkGetSwapchainStatusKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSwapchainStatusKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSwapchainStatusKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSwapchainStatusKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_969;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_969, 1);
-    stream->write((uint64_t*)&cgen_var_969, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_969, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_970;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_970, 1);
-    stream->write((uint64_t*)&cgen_var_970, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_970, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkGetSwapchainStatusKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetSwapchainStatusKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -15321,14 +16319,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
         count_VkExternalFenceProperties(featureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR);
     uint32_t opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR = OP_vkGetPhysicalDeviceExternalFencePropertiesKHR;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_972;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_972, 1);
-    stream->write((uint64_t*)&cgen_var_972, 1 * 8);
-    marshal_VkPhysicalDeviceExternalFenceInfo(stream, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
-    marshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_972, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceExternalFenceInfo(stream, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), streamPtr);
+    marshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties), streamPtr);
     unmarshal_VkExternalFenceProperties(stream, (VkExternalFenceProperties*)(pExternalFenceProperties));
     if (pExternalFenceProperties)
     {
@@ -15375,13 +16375,15 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
         count_VkImportFenceWin32HandleInfoKHR(featureBits, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo), countPtr);
     }
     uint32_t packetSize_vkImportFenceWin32HandleKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceWin32HandleKHR);
     uint32_t opcode_vkImportFenceWin32HandleKHR = OP_vkImportFenceWin32HandleKHR;
-    stream->write(&opcode_vkImportFenceWin32HandleKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkImportFenceWin32HandleKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkImportFenceWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkImportFenceWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_974;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_974, 1);
-    stream->write((uint64_t*)&cgen_var_974, 1 * 8);
-    marshal_VkImportFenceWin32HandleInfoKHR(stream, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_974, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImportFenceWin32HandleInfoKHR(stream, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo), streamPtr);
     VkResult vkImportFenceWin32HandleKHR_VkResult_return = (VkResult)0;
     stream->read(&vkImportFenceWin32HandleKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -15424,14 +16426,17 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
         *countPtr += sizeof(HANDLE);
     }
     uint32_t packetSize_vkGetFenceWin32HandleKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceWin32HandleKHR);
     uint32_t opcode_vkGetFenceWin32HandleKHR = OP_vkGetFenceWin32HandleKHR;
-    stream->write(&opcode_vkGetFenceWin32HandleKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetFenceWin32HandleKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetFenceWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetFenceWin32HandleKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_976;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_976, 1);
-    stream->write((uint64_t*)&cgen_var_976, 1 * 8);
-    marshal_VkFenceGetWin32HandleInfoKHR(stream, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
-    stream->write((HANDLE*)pHandle, sizeof(HANDLE));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_976, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkFenceGetWin32HandleInfoKHR(stream, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), streamPtr);
+    memcpy(streamPtr, (HANDLE*)pHandle, sizeof(HANDLE));
+    streamPtr += sizeof(HANDLE);
     stream->read((HANDLE*)pHandle, sizeof(HANDLE));
     VkResult vkGetFenceWin32HandleKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetFenceWin32HandleKHR_VkResult_return, sizeof(VkResult));
@@ -15475,13 +16480,15 @@ VkResult VkEncoder::vkImportFenceFdKHR(
         count_VkImportFenceFdInfoKHR(featureBits, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo), countPtr);
     }
     uint32_t packetSize_vkImportFenceFdKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceFdKHR);
     uint32_t opcode_vkImportFenceFdKHR = OP_vkImportFenceFdKHR;
-    stream->write(&opcode_vkImportFenceFdKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkImportFenceFdKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkImportFenceFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkImportFenceFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_978;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_978, 1);
-    stream->write((uint64_t*)&cgen_var_978, 1 * 8);
-    marshal_VkImportFenceFdInfoKHR(stream, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_978, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImportFenceFdInfoKHR(stream, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo), streamPtr);
     VkResult vkImportFenceFdKHR_VkResult_return = (VkResult)0;
     stream->read(&vkImportFenceFdKHR_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -15524,14 +16531,17 @@ VkResult VkEncoder::vkGetFenceFdKHR(
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetFenceFdKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceFdKHR);
     uint32_t opcode_vkGetFenceFdKHR = OP_vkGetFenceFdKHR;
-    stream->write(&opcode_vkGetFenceFdKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetFenceFdKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetFenceFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetFenceFdKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_980;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_980, 1);
-    stream->write((uint64_t*)&cgen_var_980, 1 * 8);
-    marshal_VkFenceGetFdInfoKHR(stream, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
-    stream->write((int*)pFd, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_980, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkFenceGetFdInfoKHR(stream, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo), streamPtr);
+    memcpy(streamPtr, (int*)pFd, sizeof(int));
+    streamPtr += sizeof(int);
     stream->read((int*)pFd, sizeof(int));
     VkResult vkGetFenceFdKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetFenceFdKHR_VkResult_return, sizeof(VkResult));
@@ -15579,14 +16589,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
         count_VkSurfaceCapabilities2KHR(featureBits, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR = OP_vkGetPhysicalDeviceSurfaceCapabilities2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_982;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_982, 1);
-    stream->write((uint64_t*)&cgen_var_982, 1 * 8);
-    marshal_VkPhysicalDeviceSurfaceInfo2KHR(stream, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
-    marshal_VkSurfaceCapabilities2KHR(stream, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_982, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceSurfaceInfo2KHR(stream, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), streamPtr);
+    marshal_VkSurfaceCapabilities2KHR(stream, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities), streamPtr);
     unmarshal_VkSurfaceCapabilities2KHR(stream, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
@@ -15649,28 +16661,33 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormats2KHR = OP_vkGetPhysicalDeviceSurfaceFormats2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_984;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_984, 1);
-    stream->write((uint64_t*)&cgen_var_984, 1 * 8);
-    marshal_VkPhysicalDeviceSurfaceInfo2KHR(stream, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_984, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkPhysicalDeviceSurfaceInfo2KHR(stream, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_985 = (uint64_t)(uintptr_t)pSurfaceFormatCount;
-    stream->putBe64(cgen_var_985);
+    memcpy(streamPtr, &cgen_var_985, 8);
+    streamPtr += 8;
     if (pSurfaceFormatCount)
     {
-        stream->write((uint32_t*)pSurfaceFormatCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSurfaceFormatCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_986 = (uint64_t)(uintptr_t)pSurfaceFormats;
-    stream->putBe64(cgen_var_986);
+    memcpy(streamPtr, &cgen_var_986, 8);
+    streamPtr += 8;
     if (pSurfaceFormats)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
         {
-            marshal_VkSurfaceFormat2KHR(stream, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i));
+            marshal_VkSurfaceFormat2KHR(stream, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -15753,27 +16770,32 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceDisplayProperties2KHR = OP_vkGetPhysicalDeviceDisplayProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_990;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_990, 1);
-    stream->write((uint64_t*)&cgen_var_990, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_990, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_991 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_991);
+    memcpy(streamPtr, &cgen_var_991, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_992 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_992);
+    memcpy(streamPtr, &cgen_var_992, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayProperties2KHR(stream, (VkDisplayProperties2KHR*)(pProperties + i));
+            marshal_VkDisplayProperties2KHR(stream, (VkDisplayProperties2KHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -15852,27 +16874,32 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
         }
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR);
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = OP_vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
-    stream->write(&opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_996;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_996, 1);
-    stream->write((uint64_t*)&cgen_var_996, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_996, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_997 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_997);
+    memcpy(streamPtr, &cgen_var_997, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_998 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_998);
+    memcpy(streamPtr, &cgen_var_998, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayPlaneProperties2KHR(stream, (VkDisplayPlaneProperties2KHR*)(pProperties + i));
+            marshal_VkDisplayPlaneProperties2KHR(stream, (VkDisplayPlaneProperties2KHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -15956,30 +16983,36 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
         }
     }
     uint32_t packetSize_vkGetDisplayModeProperties2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModeProperties2KHR);
     uint32_t opcode_vkGetDisplayModeProperties2KHR = OP_vkGetDisplayModeProperties2KHR;
-    stream->write(&opcode_vkGetDisplayModeProperties2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDisplayModeProperties2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDisplayModeProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDisplayModeProperties2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1003;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1003, 1);
-    stream->write((uint64_t*)&cgen_var_1003, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1003, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1004;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_1004, 1);
-    stream->write((uint64_t*)&cgen_var_1004, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1004, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1005 = (uint64_t)(uintptr_t)pPropertyCount;
-    stream->putBe64(cgen_var_1005);
+    memcpy(streamPtr, &cgen_var_1005, 8);
+    streamPtr += 8;
     if (pPropertyCount)
     {
-        stream->write((uint32_t*)pPropertyCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPropertyCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1006 = (uint64_t)(uintptr_t)pProperties;
-    stream->putBe64(cgen_var_1006);
+    memcpy(streamPtr, &cgen_var_1006, 8);
+    streamPtr += 8;
     if (pProperties)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
         {
-            marshal_VkDisplayModeProperties2KHR(stream, (VkDisplayModeProperties2KHR*)(pProperties + i));
+            marshal_VkDisplayModeProperties2KHR(stream, (VkDisplayModeProperties2KHR*)(pProperties + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -16056,14 +17089,16 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
         count_VkDisplayPlaneCapabilities2KHR(featureBits, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetDisplayPlaneCapabilities2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilities2KHR);
     uint32_t opcode_vkGetDisplayPlaneCapabilities2KHR = OP_vkGetDisplayPlaneCapabilities2KHR;
-    stream->write(&opcode_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1010;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1010, 1);
-    stream->write((uint64_t*)&cgen_var_1010, 1 * 8);
-    marshal_VkDisplayPlaneInfo2KHR(stream, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
-    marshal_VkDisplayPlaneCapabilities2KHR(stream, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1010, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDisplayPlaneInfo2KHR(stream, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo), streamPtr);
+    marshal_VkDisplayPlaneCapabilities2KHR(stream, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities), streamPtr);
     unmarshal_VkDisplayPlaneCapabilities2KHR(stream, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities));
     if (pCapabilities)
     {
@@ -16119,14 +17154,16 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
         count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetImageMemoryRequirements2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2KHR);
     uint32_t opcode_vkGetImageMemoryRequirements2KHR = OP_vkGetImageMemoryRequirements2KHR;
-    stream->write(&opcode_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1012;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1012, 1);
-    stream->write((uint64_t*)&cgen_var_1012, 1 * 8);
-    marshal_VkImageMemoryRequirementsInfo2(stream, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
-    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1012, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageMemoryRequirementsInfo2(stream, (VkImageMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
+    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -16171,14 +17208,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
         count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2KHR);
     uint32_t opcode_vkGetBufferMemoryRequirements2KHR = OP_vkGetBufferMemoryRequirements2KHR;
-    stream->write(&opcode_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1014;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1014, 1);
-    stream->write((uint64_t*)&cgen_var_1014, 1 * 8);
-    marshal_VkBufferMemoryRequirementsInfo2(stream, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
-    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1014, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkBufferMemoryRequirementsInfo2(stream, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
+    marshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements), streamPtr);
     unmarshal_VkMemoryRequirements2(stream, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
@@ -16238,28 +17277,33 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
         }
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2KHR);
     uint32_t opcode_vkGetImageSparseMemoryRequirements2KHR = OP_vkGetImageSparseMemoryRequirements2KHR;
-    stream->write(&opcode_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1016;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1016, 1);
-    stream->write((uint64_t*)&cgen_var_1016, 1 * 8);
-    marshal_VkImageSparseMemoryRequirementsInfo2(stream, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1016, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageSparseMemoryRequirementsInfo2(stream, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1017 = (uint64_t)(uintptr_t)pSparseMemoryRequirementCount;
-    stream->putBe64(cgen_var_1017);
+    memcpy(streamPtr, &cgen_var_1017, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirementCount)
     {
-        stream->write((uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pSparseMemoryRequirementCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1018 = (uint64_t)(uintptr_t)pSparseMemoryRequirements;
-    stream->putBe64(cgen_var_1018);
+    memcpy(streamPtr, &cgen_var_1018, 8);
+    streamPtr += 8;
     if (pSparseMemoryRequirements)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
         {
-            marshal_VkSparseImageMemoryRequirements2(stream, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
+            marshal_VkSparseImageMemoryRequirements2(stream, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -16357,24 +17401,28 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSamplerYcbcrConversionKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversionKHR);
     uint32_t opcode_vkCreateSamplerYcbcrConversionKHR = OP_vkCreateSamplerYcbcrConversionKHR;
-    stream->write(&opcode_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1023;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1023, 1);
-    stream->write((uint64_t*)&cgen_var_1023, 1 * 8);
-    marshal_VkSamplerYcbcrConversionCreateInfo(stream, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1023, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSamplerYcbcrConversionCreateInfo(stream, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1024 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1024);
+    memcpy(streamPtr, &cgen_var_1024, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1025;
     stream->handleMapping()->mapHandles_VkSamplerYcbcrConversion_u64(pYcbcrConversion, &cgen_var_1025, 1);
-    stream->write((uint64_t*)&cgen_var_1025, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1025, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1026;
@@ -16432,21 +17480,25 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
         }
     }
     uint32_t packetSize_vkDestroySamplerYcbcrConversionKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversionKHR);
     uint32_t opcode_vkDestroySamplerYcbcrConversionKHR = OP_vkDestroySamplerYcbcrConversionKHR;
-    stream->write(&opcode_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1029;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1029, 1);
-    stream->write((uint64_t*)&cgen_var_1029, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1029, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1030;
     stream->handleMapping()->mapHandles_VkSamplerYcbcrConversion_u64(&local_ycbcrConversion, &cgen_var_1030, 1);
-    stream->write((uint64_t*)&cgen_var_1030, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1030, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1031 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1031);
+    memcpy(streamPtr, &cgen_var_1031, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkSamplerYcbcrConversion((VkSamplerYcbcrConversion*)&ycbcrConversion);
     pool->freeAll();
@@ -16501,16 +17553,19 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
         }
     }
     uint32_t packetSize_vkBindBufferMemory2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2KHR);
     uint32_t opcode_vkBindBufferMemory2KHR = OP_vkBindBufferMemory2KHR;
-    stream->write(&opcode_vkBindBufferMemory2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindBufferMemory2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindBufferMemory2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindBufferMemory2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1033;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1033, 1);
-    stream->write((uint64_t*)&cgen_var_1033, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1033, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindBufferMemoryInfo(stream, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
+        marshal_VkBindBufferMemoryInfo(stream, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), streamPtr);
     }
     VkResult vkBindBufferMemory2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkBindBufferMemory2KHR_VkResult_return, sizeof(VkResult));
@@ -16565,16 +17620,19 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
         }
     }
     uint32_t packetSize_vkBindImageMemory2KHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2KHR);
     uint32_t opcode_vkBindImageMemory2KHR = OP_vkBindImageMemory2KHR;
-    stream->write(&opcode_vkBindImageMemory2KHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkBindImageMemory2KHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBindImageMemory2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBindImageMemory2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1035;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1035, 1);
-    stream->write((uint64_t*)&cgen_var_1035, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1035, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindImageMemoryInfo(stream, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
+        marshal_VkBindImageMemoryInfo(stream, (VkBindImageMemoryInfo*)(local_pBindInfos + i), streamPtr);
     }
     VkResult vkBindImageMemory2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkBindImageMemory2KHR_VkResult_return, sizeof(VkResult));
@@ -16620,14 +17678,16 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
         count_VkDescriptorSetLayoutSupport(featureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
     }
     uint32_t packetSize_vkGetDescriptorSetLayoutSupportKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupportKHR);
     uint32_t opcode_vkGetDescriptorSetLayoutSupportKHR = OP_vkGetDescriptorSetLayoutSupportKHR;
-    stream->write(&opcode_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1037;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1037, 1);
-    stream->write((uint64_t*)&cgen_var_1037, 1 * 8);
-    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
-    marshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1037, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDescriptorSetLayoutCreateInfo(stream, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), streamPtr);
+    marshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport), streamPtr);
     unmarshal_VkDescriptorSetLayoutSupport(stream, (VkDescriptorSetLayoutSupport*)(pSupport));
     if (pSupport)
     {
@@ -16685,22 +17745,30 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectCountKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountKHR);
     uint32_t opcode_vkCmdDrawIndirectCountKHR = OP_vkCmdDrawIndirectCountKHR;
-    stream->write(&opcode_vkCmdDrawIndirectCountKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndirectCountKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1041;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1041, 1);
-    stream->write((uint64_t*)&cgen_var_1041, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1041, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1042;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1042, 1);
-    stream->write((uint64_t*)&cgen_var_1042, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1042, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     uint64_t cgen_var_1043;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_countBuffer, &cgen_var_1043, 1);
-    stream->write((uint64_t*)&cgen_var_1043, 1 * 8);
-    stream->write((VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1043, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndirectCountKHR");;
@@ -16751,22 +17819,30 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirectCountKHR = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountKHR);
     uint32_t opcode_vkCmdDrawIndexedIndirectCountKHR = OP_vkCmdDrawIndexedIndirectCountKHR;
-    stream->write(&opcode_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1047;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1047, 1);
-    stream->write((uint64_t*)&cgen_var_1047, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1047, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1048;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1048, 1);
-    stream->write((uint64_t*)&cgen_var_1048, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1048, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     uint64_t cgen_var_1049;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_countBuffer, &cgen_var_1049, 1);
-    stream->write((uint64_t*)&cgen_var_1049, 1 * 8);
-    stream->write((VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1049, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndexedIndirectCountKHR");;
@@ -16807,15 +17883,20 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetSwapchainGrallocUsageANDROID = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainGrallocUsageANDROID);
     uint32_t opcode_vkGetSwapchainGrallocUsageANDROID = OP_vkGetSwapchainGrallocUsageANDROID;
-    stream->write(&opcode_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1051;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1051, 1);
-    stream->write((uint64_t*)&cgen_var_1051, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    stream->write((VkImageUsageFlags*)&local_imageUsage, sizeof(VkImageUsageFlags));
-    stream->write((int*)grallocUsage, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1051, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    memcpy(streamPtr, (VkImageUsageFlags*)&local_imageUsage, sizeof(VkImageUsageFlags));
+    streamPtr += sizeof(VkImageUsageFlags);
+    memcpy(streamPtr, (int*)grallocUsage, sizeof(int));
+    streamPtr += sizeof(int);
     stream->read((int*)grallocUsage, sizeof(int));
     VkResult vkGetSwapchainGrallocUsageANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkGetSwapchainGrallocUsageANDROID_VkResult_return, sizeof(VkResult));
@@ -16864,22 +17945,28 @@ VkResult VkEncoder::vkAcquireImageANDROID(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkAcquireImageANDROID = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireImageANDROID);
     uint32_t opcode_vkAcquireImageANDROID = OP_vkAcquireImageANDROID;
-    stream->write(&opcode_vkAcquireImageANDROID, sizeof(uint32_t));
-    stream->write(&packetSize_vkAcquireImageANDROID, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAcquireImageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAcquireImageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1056;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1056, 1);
-    stream->write((uint64_t*)&cgen_var_1056, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1056, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1057;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1057, 1);
-    stream->write((uint64_t*)&cgen_var_1057, 1 * 8);
-    stream->write((int*)&local_nativeFenceFd, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1057, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (int*)&local_nativeFenceFd, sizeof(int));
+    streamPtr += sizeof(int);
     uint64_t cgen_var_1058;
     stream->handleMapping()->mapHandles_VkSemaphore_u64(&local_semaphore, &cgen_var_1058, 1);
-    stream->write((uint64_t*)&cgen_var_1058, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1058, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1059;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_1059, 1);
-    stream->write((uint64_t*)&cgen_var_1059, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1059, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkAcquireImageANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkAcquireImageANDROID_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -16934,16 +18021,20 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkQueueSignalReleaseImageANDROID = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSignalReleaseImageANDROID);
     uint32_t opcode_vkQueueSignalReleaseImageANDROID = OP_vkQueueSignalReleaseImageANDROID;
-    stream->write(&opcode_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1063;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1063, 1);
-    stream->write((uint64_t*)&cgen_var_1063, 1 * 8);
-    stream->write((uint32_t*)&local_waitSemaphoreCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1063, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_waitSemaphoreCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_1064 = (uint64_t)(uintptr_t)local_pWaitSemaphores;
-    stream->putBe64(cgen_var_1064);
+    memcpy(streamPtr, &cgen_var_1064, 8);
+    streamPtr += 8;
     if (local_pWaitSemaphores)
     {
         if (((waitSemaphoreCount)))
@@ -16951,13 +18042,16 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
             uint64_t* cgen_var_1065;
             stream->alloc((void**)&cgen_var_1065, ((waitSemaphoreCount)) * 8);
             stream->handleMapping()->mapHandles_VkSemaphore_u64(local_pWaitSemaphores, cgen_var_1065, ((waitSemaphoreCount)));
-            stream->write((uint64_t*)cgen_var_1065, ((waitSemaphoreCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_1065, ((waitSemaphoreCount)) * 8);
+            streamPtr += ((waitSemaphoreCount)) * 8;
         }
     }
     uint64_t cgen_var_1066;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1066, 1);
-    stream->write((uint64_t*)&cgen_var_1066, 1 * 8);
-    stream->write((int*)pNativeFenceFd, sizeof(int));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1066, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (int*)pNativeFenceFd, sizeof(int));
+    streamPtr += sizeof(int);
     stream->read((int*)pNativeFenceFd, sizeof(int));
     VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkQueueSignalReleaseImageANDROID_VkResult_return, sizeof(VkResult));
@@ -17024,24 +18118,28 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDebugReportCallbackEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugReportCallbackEXT);
     uint32_t opcode_vkCreateDebugReportCallbackEXT = OP_vkCreateDebugReportCallbackEXT;
-    stream->write(&opcode_vkCreateDebugReportCallbackEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDebugReportCallbackEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDebugReportCallbackEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDebugReportCallbackEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1069;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1069, 1);
-    stream->write((uint64_t*)&cgen_var_1069, 1 * 8);
-    marshal_VkDebugReportCallbackCreateInfoEXT(stream, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1069, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugReportCallbackCreateInfoEXT(stream, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1070 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1070);
+    memcpy(streamPtr, &cgen_var_1070, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1071;
     stream->handleMapping()->mapHandles_VkDebugReportCallbackEXT_u64(pCallback, &cgen_var_1071, 1);
-    stream->write((uint64_t*)&cgen_var_1071, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1071, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1072;
@@ -17099,21 +18197,25 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
         }
     }
     uint32_t packetSize_vkDestroyDebugReportCallbackEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugReportCallbackEXT);
     uint32_t opcode_vkDestroyDebugReportCallbackEXT = OP_vkDestroyDebugReportCallbackEXT;
-    stream->write(&opcode_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1075;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1075, 1);
-    stream->write((uint64_t*)&cgen_var_1075, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1075, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1076;
     stream->handleMapping()->mapHandles_VkDebugReportCallbackEXT_u64(&local_callback, &cgen_var_1076, 1);
-    stream->write((uint64_t*)&cgen_var_1076, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1076, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1077 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1077);
+    memcpy(streamPtr, &cgen_var_1077, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDebugReportCallbackEXT((VkDebugReportCallbackEXT*)&callback);
     pool->freeAll();
@@ -17176,20 +18278,39 @@ void VkEncoder::vkDebugReportMessageEXT(
         *countPtr += sizeof(uint32_t) + (local_pMessage ? strlen(local_pMessage) : 0);
     }
     uint32_t packetSize_vkDebugReportMessageEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDebugReportMessageEXT);
     uint32_t opcode_vkDebugReportMessageEXT = OP_vkDebugReportMessageEXT;
-    stream->write(&opcode_vkDebugReportMessageEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDebugReportMessageEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDebugReportMessageEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDebugReportMessageEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1079;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1079, 1);
-    stream->write((uint64_t*)&cgen_var_1079, 1 * 8);
-    stream->write((VkDebugReportFlagsEXT*)&local_flags, sizeof(VkDebugReportFlagsEXT));
-    stream->write((VkDebugReportObjectTypeEXT*)&local_objectType, sizeof(VkDebugReportObjectTypeEXT));
-    stream->write((uint64_t*)&local_object, sizeof(uint64_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1079, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDebugReportFlagsEXT*)&local_flags, sizeof(VkDebugReportFlagsEXT));
+    streamPtr += sizeof(VkDebugReportFlagsEXT);
+    memcpy(streamPtr, (VkDebugReportObjectTypeEXT*)&local_objectType, sizeof(VkDebugReportObjectTypeEXT));
+    streamPtr += sizeof(VkDebugReportObjectTypeEXT);
+    memcpy(streamPtr, (uint64_t*)&local_object, sizeof(uint64_t));
+    streamPtr += sizeof(uint64_t);
     uint64_t cgen_var_1080 = (uint64_t)local_location;
-    stream->putBe64(cgen_var_1080);
-    stream->write((int32_t*)&local_messageCode, sizeof(int32_t));
-    stream->putString(local_pLayerPrefix);
-    stream->putString(local_pMessage);
+    memcpy(streamPtr, &cgen_var_1080, 8);
+    streamPtr += 8;
+    memcpy(streamPtr, (int32_t*)&local_messageCode, sizeof(int32_t));
+    streamPtr += sizeof(int32_t);
+    {
+        uint32_t l = local_pLayerPrefix ? strlen(local_pLayerPrefix): 0;
+        memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
+        memcpy(streamPtr, (char*)local_pLayerPrefix, l);
+        streamPtr += l;
+    }
+    {
+        uint32_t l = local_pMessage ? strlen(local_pMessage): 0;
+        memcpy(streamPtr, (uint32_t*)&l, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
+        memcpy(streamPtr, (char*)local_pMessage, l);
+        streamPtr += l;
+    }
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkDebugReportMessageEXT");;
@@ -17241,13 +18362,15 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
         count_VkDebugMarkerObjectTagInfoEXT(featureBits, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo), countPtr);
     }
     uint32_t packetSize_vkDebugMarkerSetObjectTagEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectTagEXT);
     uint32_t opcode_vkDebugMarkerSetObjectTagEXT = OP_vkDebugMarkerSetObjectTagEXT;
-    stream->write(&opcode_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1082;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1082, 1);
-    stream->write((uint64_t*)&cgen_var_1082, 1 * 8);
-    marshal_VkDebugMarkerObjectTagInfoEXT(stream, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1082, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugMarkerObjectTagInfoEXT(stream, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo), streamPtr);
     VkResult vkDebugMarkerSetObjectTagEXT_VkResult_return = (VkResult)0;
     stream->read(&vkDebugMarkerSetObjectTagEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -17288,13 +18411,15 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
         count_VkDebugMarkerObjectNameInfoEXT(featureBits, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo), countPtr);
     }
     uint32_t packetSize_vkDebugMarkerSetObjectNameEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectNameEXT);
     uint32_t opcode_vkDebugMarkerSetObjectNameEXT = OP_vkDebugMarkerSetObjectNameEXT;
-    stream->write(&opcode_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1084;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1084, 1);
-    stream->write((uint64_t*)&cgen_var_1084, 1 * 8);
-    marshal_VkDebugMarkerObjectNameInfoEXT(stream, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1084, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugMarkerObjectNameInfoEXT(stream, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo), streamPtr);
     VkResult vkDebugMarkerSetObjectNameEXT_VkResult_return = (VkResult)0;
     stream->read(&vkDebugMarkerSetObjectNameEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -17335,13 +18460,15 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
         count_VkDebugMarkerMarkerInfoEXT(featureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
     }
     uint32_t packetSize_vkCmdDebugMarkerBeginEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerBeginEXT);
     uint32_t opcode_vkCmdDebugMarkerBeginEXT = OP_vkCmdDebugMarkerBeginEXT;
-    stream->write(&opcode_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1086;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1086, 1);
-    stream->write((uint64_t*)&cgen_var_1086, 1 * 8);
-    marshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1086, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDebugMarkerBeginEXT");;
@@ -17366,12 +18493,14 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdDebugMarkerEndEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerEndEXT);
     uint32_t opcode_vkCmdDebugMarkerEndEXT = OP_vkCmdDebugMarkerEndEXT;
-    stream->write(&opcode_vkCmdDebugMarkerEndEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDebugMarkerEndEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDebugMarkerEndEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDebugMarkerEndEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1088;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1088, 1);
-    stream->write((uint64_t*)&cgen_var_1088, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1088, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDebugMarkerEndEXT");;
@@ -17409,13 +18538,15 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
         count_VkDebugMarkerMarkerInfoEXT(featureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
     }
     uint32_t packetSize_vkCmdDebugMarkerInsertEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerInsertEXT);
     uint32_t opcode_vkCmdDebugMarkerInsertEXT = OP_vkCmdDebugMarkerInsertEXT;
-    stream->write(&opcode_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1090;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1090, 1);
-    stream->write((uint64_t*)&cgen_var_1090, 1 * 8);
-    marshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1090, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDebugMarkerInsertEXT");;
@@ -17472,22 +18603,30 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectCountAMD = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountAMD);
     uint32_t opcode_vkCmdDrawIndirectCountAMD = OP_vkCmdDrawIndirectCountAMD;
-    stream->write(&opcode_vkCmdDrawIndirectCountAMD, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndirectCountAMD, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1094;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1094, 1);
-    stream->write((uint64_t*)&cgen_var_1094, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1094, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1095;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1095, 1);
-    stream->write((uint64_t*)&cgen_var_1095, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1095, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     uint64_t cgen_var_1096;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_countBuffer, &cgen_var_1096, 1);
-    stream->write((uint64_t*)&cgen_var_1096, 1 * 8);
-    stream->write((VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1096, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndirectCountAMD");;
@@ -17538,22 +18677,30 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirectCountAMD = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountAMD);
     uint32_t opcode_vkCmdDrawIndexedIndirectCountAMD = OP_vkCmdDrawIndexedIndirectCountAMD;
-    stream->write(&opcode_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1100;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1100, 1);
-    stream->write((uint64_t*)&cgen_var_1100, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1100, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1101;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1101, 1);
-    stream->write((uint64_t*)&cgen_var_1101, 1 * 8);
-    stream->write((VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1101, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     uint64_t cgen_var_1102;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_countBuffer, &cgen_var_1102, 1);
-    stream->write((uint64_t*)&cgen_var_1102, 1 * 8);
-    stream->write((VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_stride, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1102, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdDrawIndexedIndirectCountAMD");;
@@ -17615,31 +18762,40 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
         }
     }
     uint32_t packetSize_vkGetShaderInfoAMD = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetShaderInfoAMD);
     uint32_t opcode_vkGetShaderInfoAMD = OP_vkGetShaderInfoAMD;
-    stream->write(&opcode_vkGetShaderInfoAMD, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetShaderInfoAMD, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetShaderInfoAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetShaderInfoAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1105;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1105, 1);
-    stream->write((uint64_t*)&cgen_var_1105, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1105, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1106;
     stream->handleMapping()->mapHandles_VkPipeline_u64(&local_pipeline, &cgen_var_1106, 1);
-    stream->write((uint64_t*)&cgen_var_1106, 1 * 8);
-    stream->write((VkShaderStageFlagBits*)&local_shaderStage, sizeof(VkShaderStageFlagBits));
-    stream->write((VkShaderInfoTypeAMD*)&local_infoType, sizeof(VkShaderInfoTypeAMD));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1106, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkShaderStageFlagBits*)&local_shaderStage, sizeof(VkShaderStageFlagBits));
+    streamPtr += sizeof(VkShaderStageFlagBits);
+    memcpy(streamPtr, (VkShaderInfoTypeAMD*)&local_infoType, sizeof(VkShaderInfoTypeAMD));
+    streamPtr += sizeof(VkShaderInfoTypeAMD);
     // WARNING PTR CHECK
     uint64_t cgen_var_1107 = (uint64_t)(uintptr_t)pInfoSize;
-    stream->putBe64(cgen_var_1107);
+    memcpy(streamPtr, &cgen_var_1107, 8);
+    streamPtr += 8;
     if (pInfoSize)
     {
         uint64_t cgen_var_1108 = (uint64_t)(*pInfoSize);
-        stream->putBe64(cgen_var_1108);
+        memcpy(streamPtr, &cgen_var_1108, 8);
+        streamPtr += 8;
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1109 = (uint64_t)(uintptr_t)pInfo;
-    stream->putBe64(cgen_var_1109);
+    memcpy(streamPtr, &cgen_var_1109, 8);
+    streamPtr += 8;
     if (pInfo)
     {
-        stream->write((void*)pInfo, (*(pInfoSize)) * sizeof(uint8_t));
+        memcpy(streamPtr, (void*)pInfo, (*(pInfoSize)) * sizeof(uint8_t));
+        streamPtr += (*(pInfoSize)) * sizeof(uint8_t);
     }
     // WARNING PTR CHECK
     size_t* check_pInfoSize;
@@ -17722,19 +18878,27 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
         count_VkExternalImageFormatPropertiesNV(featureBits, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV);
     uint32_t opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = OP_vkGetPhysicalDeviceExternalImageFormatPropertiesNV;
-    stream->write(&opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1114;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1114, 1);
-    stream->write((uint64_t*)&cgen_var_1114, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    stream->write((VkImageType*)&local_type, sizeof(VkImageType));
-    stream->write((VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
-    stream->write((VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
-    stream->write((VkImageCreateFlags*)&local_flags, sizeof(VkImageCreateFlags));
-    stream->write((VkExternalMemoryHandleTypeFlagsNV*)&local_externalHandleType, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    marshal_VkExternalImageFormatPropertiesNV(stream, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1114, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    memcpy(streamPtr, (VkImageType*)&local_type, sizeof(VkImageType));
+    streamPtr += sizeof(VkImageType);
+    memcpy(streamPtr, (VkImageTiling*)&local_tiling, sizeof(VkImageTiling));
+    streamPtr += sizeof(VkImageTiling);
+    memcpy(streamPtr, (VkImageUsageFlags*)&local_usage, sizeof(VkImageUsageFlags));
+    streamPtr += sizeof(VkImageUsageFlags);
+    memcpy(streamPtr, (VkImageCreateFlags*)&local_flags, sizeof(VkImageCreateFlags));
+    streamPtr += sizeof(VkImageCreateFlags);
+    memcpy(streamPtr, (VkExternalMemoryHandleTypeFlagsNV*)&local_externalHandleType, sizeof(VkExternalMemoryHandleTypeFlagsNV));
+    streamPtr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
+    marshal_VkExternalImageFormatPropertiesNV(stream, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties), streamPtr);
     unmarshal_VkExternalImageFormatPropertiesNV(stream, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties));
     if (pExternalImageFormatProperties)
     {
@@ -17783,17 +18947,22 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
         *countPtr += sizeof(HANDLE);
     }
     uint32_t packetSize_vkGetMemoryWin32HandleNV = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleNV);
     uint32_t opcode_vkGetMemoryWin32HandleNV = OP_vkGetMemoryWin32HandleNV;
-    stream->write(&opcode_vkGetMemoryWin32HandleNV, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryWin32HandleNV, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryWin32HandleNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryWin32HandleNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1117;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1117, 1);
-    stream->write((uint64_t*)&cgen_var_1117, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1117, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1118;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1118, 1);
-    stream->write((uint64_t*)&cgen_var_1118, 1 * 8);
-    stream->write((VkExternalMemoryHandleTypeFlagsNV*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    stream->write((HANDLE*)pHandle, sizeof(HANDLE));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1118, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkExternalMemoryHandleTypeFlagsNV*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagsNV));
+    streamPtr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
+    memcpy(streamPtr, (HANDLE*)pHandle, sizeof(HANDLE));
+    streamPtr += sizeof(HANDLE);
     stream->read((HANDLE*)pHandle, sizeof(HANDLE));
     VkResult vkGetMemoryWin32HandleNV_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryWin32HandleNV_VkResult_return, sizeof(VkResult));
@@ -17863,24 +19032,28 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateViSurfaceNN = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateViSurfaceNN);
     uint32_t opcode_vkCreateViSurfaceNN = OP_vkCreateViSurfaceNN;
-    stream->write(&opcode_vkCreateViSurfaceNN, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateViSurfaceNN, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateViSurfaceNN, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateViSurfaceNN, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1121;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1121, 1);
-    stream->write((uint64_t*)&cgen_var_1121, 1 * 8);
-    marshal_VkViSurfaceCreateInfoNN(stream, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1121, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkViSurfaceCreateInfoNN(stream, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1122 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1122);
+    memcpy(streamPtr, &cgen_var_1122, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1123;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_1123, 1);
-    stream->write((uint64_t*)&cgen_var_1123, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1123, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_1124;
     stream->read((uint64_t*)&cgen_var_1124, 8);
@@ -17931,13 +19104,15 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
         count_VkConditionalRenderingBeginInfoEXT(featureBits, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), countPtr);
     }
     uint32_t packetSize_vkCmdBeginConditionalRenderingEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginConditionalRenderingEXT);
     uint32_t opcode_vkCmdBeginConditionalRenderingEXT = OP_vkCmdBeginConditionalRenderingEXT;
-    stream->write(&opcode_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1126;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1126, 1);
-    stream->write((uint64_t*)&cgen_var_1126, 1 * 8);
-    marshal_VkConditionalRenderingBeginInfoEXT(stream, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1126, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkConditionalRenderingBeginInfoEXT(stream, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBeginConditionalRenderingEXT");;
@@ -17962,12 +19137,14 @@ void VkEncoder::vkCmdEndConditionalRenderingEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndConditionalRenderingEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndConditionalRenderingEXT);
     uint32_t opcode_vkCmdEndConditionalRenderingEXT = OP_vkCmdEndConditionalRenderingEXT;
-    stream->write(&opcode_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1128;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1128, 1);
-    stream->write((uint64_t*)&cgen_var_1128, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1128, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdEndConditionalRenderingEXT");;
@@ -18007,13 +19184,15 @@ void VkEncoder::vkCmdProcessCommandsNVX(
         count_VkCmdProcessCommandsInfoNVX(featureBits, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), countPtr);
     }
     uint32_t packetSize_vkCmdProcessCommandsNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdProcessCommandsNVX);
     uint32_t opcode_vkCmdProcessCommandsNVX = OP_vkCmdProcessCommandsNVX;
-    stream->write(&opcode_vkCmdProcessCommandsNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdProcessCommandsNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdProcessCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdProcessCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1130;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1130, 1);
-    stream->write((uint64_t*)&cgen_var_1130, 1 * 8);
-    marshal_VkCmdProcessCommandsInfoNVX(stream, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1130, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCmdProcessCommandsInfoNVX(stream, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdProcessCommandsNVX");;
@@ -18051,13 +19230,15 @@ void VkEncoder::vkCmdReserveSpaceForCommandsNVX(
         count_VkCmdReserveSpaceForCommandsInfoNVX(featureBits, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), countPtr);
     }
     uint32_t packetSize_vkCmdReserveSpaceForCommandsNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdReserveSpaceForCommandsNVX);
     uint32_t opcode_vkCmdReserveSpaceForCommandsNVX = OP_vkCmdReserveSpaceForCommandsNVX;
-    stream->write(&opcode_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1132;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1132, 1);
-    stream->write((uint64_t*)&cgen_var_1132, 1 * 8);
-    marshal_VkCmdReserveSpaceForCommandsInfoNVX(stream, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1132, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCmdReserveSpaceForCommandsInfoNVX(stream, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdReserveSpaceForCommandsNVX");;
@@ -18117,24 +19298,28 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNVX(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateIndirectCommandsLayoutNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIndirectCommandsLayoutNVX);
     uint32_t opcode_vkCreateIndirectCommandsLayoutNVX = OP_vkCreateIndirectCommandsLayoutNVX;
-    stream->write(&opcode_vkCreateIndirectCommandsLayoutNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateIndirectCommandsLayoutNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateIndirectCommandsLayoutNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateIndirectCommandsLayoutNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1135;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1135, 1);
-    stream->write((uint64_t*)&cgen_var_1135, 1 * 8);
-    marshal_VkIndirectCommandsLayoutCreateInfoNVX(stream, (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1135, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkIndirectCommandsLayoutCreateInfoNVX(stream, (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1136 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1136);
+    memcpy(streamPtr, &cgen_var_1136, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1137;
     stream->handleMapping()->mapHandles_VkIndirectCommandsLayoutNVX_u64(pIndirectCommandsLayout, &cgen_var_1137, 1);
-    stream->write((uint64_t*)&cgen_var_1137, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1137, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1138;
@@ -18192,21 +19377,25 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
         }
     }
     uint32_t packetSize_vkDestroyIndirectCommandsLayoutNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyIndirectCommandsLayoutNVX);
     uint32_t opcode_vkDestroyIndirectCommandsLayoutNVX = OP_vkDestroyIndirectCommandsLayoutNVX;
-    stream->write(&opcode_vkDestroyIndirectCommandsLayoutNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyIndirectCommandsLayoutNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyIndirectCommandsLayoutNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyIndirectCommandsLayoutNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1141;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1141, 1);
-    stream->write((uint64_t*)&cgen_var_1141, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1141, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1142;
     stream->handleMapping()->mapHandles_VkIndirectCommandsLayoutNVX_u64(&local_indirectCommandsLayout, &cgen_var_1142, 1);
-    stream->write((uint64_t*)&cgen_var_1142, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1142, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1143 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1143);
+    memcpy(streamPtr, &cgen_var_1143, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkIndirectCommandsLayoutNVX((VkIndirectCommandsLayoutNVX*)&indirectCommandsLayout);
     pool->freeAll();
@@ -18268,24 +19457,28 @@ VkResult VkEncoder::vkCreateObjectTableNVX(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateObjectTableNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateObjectTableNVX);
     uint32_t opcode_vkCreateObjectTableNVX = OP_vkCreateObjectTableNVX;
-    stream->write(&opcode_vkCreateObjectTableNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateObjectTableNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateObjectTableNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateObjectTableNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1146;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1146, 1);
-    stream->write((uint64_t*)&cgen_var_1146, 1 * 8);
-    marshal_VkObjectTableCreateInfoNVX(stream, (VkObjectTableCreateInfoNVX*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1146, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkObjectTableCreateInfoNVX(stream, (VkObjectTableCreateInfoNVX*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1147 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1147);
+    memcpy(streamPtr, &cgen_var_1147, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1148;
     stream->handleMapping()->mapHandles_VkObjectTableNVX_u64(pObjectTable, &cgen_var_1148, 1);
-    stream->write((uint64_t*)&cgen_var_1148, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1148, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1149;
@@ -18343,21 +19536,25 @@ void VkEncoder::vkDestroyObjectTableNVX(
         }
     }
     uint32_t packetSize_vkDestroyObjectTableNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyObjectTableNVX);
     uint32_t opcode_vkDestroyObjectTableNVX = OP_vkDestroyObjectTableNVX;
-    stream->write(&opcode_vkDestroyObjectTableNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyObjectTableNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyObjectTableNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyObjectTableNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1152;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1152, 1);
-    stream->write((uint64_t*)&cgen_var_1152, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1152, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1153;
     stream->handleMapping()->mapHandles_VkObjectTableNVX_u64(&local_objectTable, &cgen_var_1153, 1);
-    stream->write((uint64_t*)&cgen_var_1153, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1153, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1154 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1154);
+    memcpy(streamPtr, &cgen_var_1154, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkObjectTableNVX((VkObjectTableNVX*)&objectTable);
     pool->freeAll();
@@ -18406,18 +19603,23 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
         *countPtr += ((objectCount)) * sizeof(uint32_t);
     }
     uint32_t packetSize_vkRegisterObjectsNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterObjectsNVX);
     uint32_t opcode_vkRegisterObjectsNVX = OP_vkRegisterObjectsNVX;
-    stream->write(&opcode_vkRegisterObjectsNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkRegisterObjectsNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkRegisterObjectsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkRegisterObjectsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1157;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1157, 1);
-    stream->write((uint64_t*)&cgen_var_1157, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1157, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1158;
     stream->handleMapping()->mapHandles_VkObjectTableNVX_u64(&local_objectTable, &cgen_var_1158, 1);
-    stream->write((uint64_t*)&cgen_var_1158, 1 * 8);
-    stream->write((uint32_t*)&local_objectCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1158, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_objectCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     (void)local_ppObjectTableEntries;
-    stream->write((uint32_t*)local_pObjectIndices, ((objectCount)) * sizeof(uint32_t));
+    memcpy(streamPtr, (uint32_t*)local_pObjectIndices, ((objectCount)) * sizeof(uint32_t));
+    streamPtr += ((objectCount)) * sizeof(uint32_t);
     VkResult vkRegisterObjectsNVX_VkResult_return = (VkResult)0;
     stream->read(&vkRegisterObjectsNVX_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -18470,18 +19672,24 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
         *countPtr += ((objectCount)) * sizeof(uint32_t);
     }
     uint32_t packetSize_vkUnregisterObjectsNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUnregisterObjectsNVX);
     uint32_t opcode_vkUnregisterObjectsNVX = OP_vkUnregisterObjectsNVX;
-    stream->write(&opcode_vkUnregisterObjectsNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkUnregisterObjectsNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUnregisterObjectsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUnregisterObjectsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1161;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1161, 1);
-    stream->write((uint64_t*)&cgen_var_1161, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1161, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1162;
     stream->handleMapping()->mapHandles_VkObjectTableNVX_u64(&local_objectTable, &cgen_var_1162, 1);
-    stream->write((uint64_t*)&cgen_var_1162, 1 * 8);
-    stream->write((uint32_t*)&local_objectCount, sizeof(uint32_t));
-    stream->write((VkObjectEntryTypeNVX*)local_pObjectEntryTypes, ((objectCount)) * sizeof(VkObjectEntryTypeNVX));
-    stream->write((uint32_t*)local_pObjectIndices, ((objectCount)) * sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1162, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_objectCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (VkObjectEntryTypeNVX*)local_pObjectEntryTypes, ((objectCount)) * sizeof(VkObjectEntryTypeNVX));
+    streamPtr += ((objectCount)) * sizeof(VkObjectEntryTypeNVX);
+    memcpy(streamPtr, (uint32_t*)local_pObjectIndices, ((objectCount)) * sizeof(uint32_t));
+    streamPtr += ((objectCount)) * sizeof(uint32_t);
     VkResult vkUnregisterObjectsNVX_VkResult_return = (VkResult)0;
     stream->read(&vkUnregisterObjectsNVX_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -18513,14 +19721,16 @@ void VkEncoder::vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX(
         count_VkDeviceGeneratedCommandsLimitsNVX(featureBits, (VkDeviceGeneratedCommandsLimitsNVX*)(pLimits), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX);
     uint32_t opcode_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX = OP_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX;
-    stream->write(&opcode_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1164;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1164, 1);
-    stream->write((uint64_t*)&cgen_var_1164, 1 * 8);
-    marshal_VkDeviceGeneratedCommandsFeaturesNVX(stream, (VkDeviceGeneratedCommandsFeaturesNVX*)(pFeatures));
-    marshal_VkDeviceGeneratedCommandsLimitsNVX(stream, (VkDeviceGeneratedCommandsLimitsNVX*)(pLimits));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1164, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDeviceGeneratedCommandsFeaturesNVX(stream, (VkDeviceGeneratedCommandsFeaturesNVX*)(pFeatures), streamPtr);
+    marshal_VkDeviceGeneratedCommandsLimitsNVX(stream, (VkDeviceGeneratedCommandsLimitsNVX*)(pLimits), streamPtr);
     unmarshal_VkDeviceGeneratedCommandsFeaturesNVX(stream, (VkDeviceGeneratedCommandsFeaturesNVX*)(pFeatures));
     if (pFeatures)
     {
@@ -18587,17 +19797,21 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
         }
     }
     uint32_t packetSize_vkCmdSetViewportWScalingNV = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewportWScalingNV);
     uint32_t opcode_vkCmdSetViewportWScalingNV = OP_vkCmdSetViewportWScalingNV;
-    stream->write(&opcode_vkCmdSetViewportWScalingNV, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetViewportWScalingNV, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetViewportWScalingNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetViewportWScalingNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1166;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1166, 1);
-    stream->write((uint64_t*)&cgen_var_1166, 1 * 8);
-    stream->write((uint32_t*)&local_firstViewport, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_viewportCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1166, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
     {
-        marshal_VkViewportWScalingNV(stream, (VkViewportWScalingNV*)(local_pViewportWScalings + i));
+        marshal_VkViewportWScalingNV(stream, (VkViewportWScalingNV*)(local_pViewportWScalings + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -18630,15 +19844,18 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkReleaseDisplayEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkReleaseDisplayEXT);
     uint32_t opcode_vkReleaseDisplayEXT = OP_vkReleaseDisplayEXT;
-    stream->write(&opcode_vkReleaseDisplayEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkReleaseDisplayEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkReleaseDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkReleaseDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1169;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1169, 1);
-    stream->write((uint64_t*)&cgen_var_1169, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1169, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1170;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_1170, 1);
-    stream->write((uint64_t*)&cgen_var_1170, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1170, 1 * 8);
+    streamPtr += 1 * 8;
     VkResult vkReleaseDisplayEXT_VkResult_return = (VkResult)0;
     stream->read(&vkReleaseDisplayEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -18675,16 +19892,20 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkAcquireXlibDisplayEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireXlibDisplayEXT);
     uint32_t opcode_vkAcquireXlibDisplayEXT = OP_vkAcquireXlibDisplayEXT;
-    stream->write(&opcode_vkAcquireXlibDisplayEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkAcquireXlibDisplayEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkAcquireXlibDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkAcquireXlibDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1173;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1173, 1);
-    stream->write((uint64_t*)&cgen_var_1173, 1 * 8);
-    stream->write((Display*)dpy, sizeof(Display));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1173, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (Display*)dpy, sizeof(Display));
+    streamPtr += sizeof(Display);
     uint64_t cgen_var_1174;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_1174, 1);
-    stream->write((uint64_t*)&cgen_var_1174, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1174, 1 * 8);
+    streamPtr += 1 * 8;
     stream->read((Display*)dpy, sizeof(Display));
     VkResult vkAcquireXlibDisplayEXT_VkResult_return = (VkResult)0;
     stream->read(&vkAcquireXlibDisplayEXT_VkResult_return, sizeof(VkResult));
@@ -18722,18 +19943,23 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkGetRandROutputDisplayEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetRandROutputDisplayEXT);
     uint32_t opcode_vkGetRandROutputDisplayEXT = OP_vkGetRandROutputDisplayEXT;
-    stream->write(&opcode_vkGetRandROutputDisplayEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetRandROutputDisplayEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetRandROutputDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetRandROutputDisplayEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1177;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1177, 1);
-    stream->write((uint64_t*)&cgen_var_1177, 1 * 8);
-    stream->write((Display*)dpy, sizeof(Display));
-    stream->write((RROutput*)&local_rrOutput, sizeof(RROutput));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1177, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (Display*)dpy, sizeof(Display));
+    streamPtr += sizeof(Display);
+    memcpy(streamPtr, (RROutput*)&local_rrOutput, sizeof(RROutput));
+    streamPtr += sizeof(RROutput);
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1178;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(pDisplay, &cgen_var_1178, 1);
-    stream->write((uint64_t*)&cgen_var_1178, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1178, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->read((Display*)dpy, sizeof(Display));
     uint64_t cgen_var_1179;
@@ -18775,16 +20001,19 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
         count_VkSurfaceCapabilities2EXT(featureBits, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT);
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT = OP_vkGetPhysicalDeviceSurfaceCapabilities2EXT;
-    stream->write(&opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1182;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1182, 1);
-    stream->write((uint64_t*)&cgen_var_1182, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1182, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1183;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&local_surface, &cgen_var_1183, 1);
-    stream->write((uint64_t*)&cgen_var_1183, 1 * 8);
-    marshal_VkSurfaceCapabilities2EXT(stream, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1183, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSurfaceCapabilities2EXT(stream, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities), streamPtr);
     unmarshal_VkSurfaceCapabilities2EXT(stream, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
@@ -18837,16 +20066,19 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
         count_VkDisplayPowerInfoEXT(featureBits, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo), countPtr);
     }
     uint32_t packetSize_vkDisplayPowerControlEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDisplayPowerControlEXT);
     uint32_t opcode_vkDisplayPowerControlEXT = OP_vkDisplayPowerControlEXT;
-    stream->write(&opcode_vkDisplayPowerControlEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDisplayPowerControlEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDisplayPowerControlEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDisplayPowerControlEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1186;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1186, 1);
-    stream->write((uint64_t*)&cgen_var_1186, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1186, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1187;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_1187, 1);
-    stream->write((uint64_t*)&cgen_var_1187, 1 * 8);
-    marshal_VkDisplayPowerInfoEXT(stream, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1187, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDisplayPowerInfoEXT(stream, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo), streamPtr);
     VkResult vkDisplayPowerControlEXT_VkResult_return = (VkResult)0;
     stream->read(&vkDisplayPowerControlEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -18909,24 +20141,28 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkRegisterDeviceEventEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDeviceEventEXT);
     uint32_t opcode_vkRegisterDeviceEventEXT = OP_vkRegisterDeviceEventEXT;
-    stream->write(&opcode_vkRegisterDeviceEventEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkRegisterDeviceEventEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkRegisterDeviceEventEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkRegisterDeviceEventEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1190;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1190, 1);
-    stream->write((uint64_t*)&cgen_var_1190, 1 * 8);
-    marshal_VkDeviceEventInfoEXT(stream, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1190, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDeviceEventInfoEXT(stream, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1191 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1191);
+    memcpy(streamPtr, &cgen_var_1191, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1192;
     stream->handleMapping()->mapHandles_VkFence_u64(pFence, &cgen_var_1192, 1);
-    stream->write((uint64_t*)&cgen_var_1192, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1192, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_1193;
     stream->read((uint64_t*)&cgen_var_1193, 8);
@@ -18998,27 +20234,32 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkRegisterDisplayEventEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDisplayEventEXT);
     uint32_t opcode_vkRegisterDisplayEventEXT = OP_vkRegisterDisplayEventEXT;
-    stream->write(&opcode_vkRegisterDisplayEventEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkRegisterDisplayEventEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkRegisterDisplayEventEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkRegisterDisplayEventEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1197;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1197, 1);
-    stream->write((uint64_t*)&cgen_var_1197, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1197, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1198;
     stream->handleMapping()->mapHandles_VkDisplayKHR_u64(&local_display, &cgen_var_1198, 1);
-    stream->write((uint64_t*)&cgen_var_1198, 1 * 8);
-    marshal_VkDisplayEventInfoEXT(stream, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1198, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDisplayEventInfoEXT(stream, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1199 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1199);
+    memcpy(streamPtr, &cgen_var_1199, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1200;
     stream->handleMapping()->mapHandles_VkFence_u64(pFence, &cgen_var_1200, 1);
-    stream->write((uint64_t*)&cgen_var_1200, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1200, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_1201;
     stream->read((uint64_t*)&cgen_var_1201, 8);
@@ -19061,17 +20302,22 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
         *countPtr += sizeof(uint64_t);
     }
     uint32_t packetSize_vkGetSwapchainCounterEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainCounterEXT);
     uint32_t opcode_vkGetSwapchainCounterEXT = OP_vkGetSwapchainCounterEXT;
-    stream->write(&opcode_vkGetSwapchainCounterEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetSwapchainCounterEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetSwapchainCounterEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetSwapchainCounterEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1204;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1204, 1);
-    stream->write((uint64_t*)&cgen_var_1204, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1204, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1205;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_1205, 1);
-    stream->write((uint64_t*)&cgen_var_1205, 1 * 8);
-    stream->write((VkSurfaceCounterFlagBitsEXT*)&local_counter, sizeof(VkSurfaceCounterFlagBitsEXT));
-    stream->write((uint64_t*)pCounterValue, sizeof(uint64_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1205, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkSurfaceCounterFlagBitsEXT*)&local_counter, sizeof(VkSurfaceCounterFlagBitsEXT));
+    streamPtr += sizeof(VkSurfaceCounterFlagBitsEXT);
+    memcpy(streamPtr, (uint64_t*)pCounterValue, sizeof(uint64_t));
+    streamPtr += sizeof(uint64_t);
     stream->read((uint64_t*)pCounterValue, sizeof(uint64_t));
     VkResult vkGetSwapchainCounterEXT_VkResult_return = (VkResult)0;
     stream->read(&vkGetSwapchainCounterEXT_VkResult_return, sizeof(VkResult));
@@ -19109,16 +20355,19 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
         count_VkRefreshCycleDurationGOOGLE(featureBits, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties), countPtr);
     }
     uint32_t packetSize_vkGetRefreshCycleDurationGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetRefreshCycleDurationGOOGLE);
     uint32_t opcode_vkGetRefreshCycleDurationGOOGLE = OP_vkGetRefreshCycleDurationGOOGLE;
-    stream->write(&opcode_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1208;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1208, 1);
-    stream->write((uint64_t*)&cgen_var_1208, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1208, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1209;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_1209, 1);
-    stream->write((uint64_t*)&cgen_var_1209, 1 * 8);
-    marshal_VkRefreshCycleDurationGOOGLE(stream, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1209, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkRefreshCycleDurationGOOGLE(stream, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties), streamPtr);
     unmarshal_VkRefreshCycleDurationGOOGLE(stream, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties));
     if (pDisplayTimingProperties)
     {
@@ -19173,30 +20422,36 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
         }
     }
     uint32_t packetSize_vkGetPastPresentationTimingGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPastPresentationTimingGOOGLE);
     uint32_t opcode_vkGetPastPresentationTimingGOOGLE = OP_vkGetPastPresentationTimingGOOGLE;
-    stream->write(&opcode_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1212;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1212, 1);
-    stream->write((uint64_t*)&cgen_var_1212, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1212, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1213;
     stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&local_swapchain, &cgen_var_1213, 1);
-    stream->write((uint64_t*)&cgen_var_1213, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1213, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1214 = (uint64_t)(uintptr_t)pPresentationTimingCount;
-    stream->putBe64(cgen_var_1214);
+    memcpy(streamPtr, &cgen_var_1214, 8);
+    streamPtr += 8;
     if (pPresentationTimingCount)
     {
-        stream->write((uint32_t*)pPresentationTimingCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pPresentationTimingCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1215 = (uint64_t)(uintptr_t)pPresentationTimings;
-    stream->putBe64(cgen_var_1215);
+    memcpy(streamPtr, &cgen_var_1215, 8);
+    streamPtr += 8;
     if (pPresentationTimings)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pPresentationTimingCount)); ++i)
         {
-            marshal_VkPastPresentationTimingGOOGLE(stream, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i));
+            marshal_VkPastPresentationTimingGOOGLE(stream, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -19300,17 +20555,21 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
         }
     }
     uint32_t packetSize_vkCmdSetDiscardRectangleEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDiscardRectangleEXT);
     uint32_t opcode_vkCmdSetDiscardRectangleEXT = OP_vkCmdSetDiscardRectangleEXT;
-    stream->write(&opcode_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1219;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1219, 1);
-    stream->write((uint64_t*)&cgen_var_1219, 1 * 8);
-    stream->write((uint32_t*)&local_firstDiscardRectangle, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_discardRectangleCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1219, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_firstDiscardRectangle, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_discardRectangleCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
     {
-        marshal_VkRect2D(stream, (VkRect2D*)(local_pDiscardRectangles + i));
+        marshal_VkRect2D(stream, (VkRect2D*)(local_pDiscardRectangles + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -19379,23 +20638,27 @@ void VkEncoder::vkSetHdrMetadataEXT(
         }
     }
     uint32_t packetSize_vkSetHdrMetadataEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSetHdrMetadataEXT);
     uint32_t opcode_vkSetHdrMetadataEXT = OP_vkSetHdrMetadataEXT;
-    stream->write(&opcode_vkSetHdrMetadataEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkSetHdrMetadataEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSetHdrMetadataEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSetHdrMetadataEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1222;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1222, 1);
-    stream->write((uint64_t*)&cgen_var_1222, 1 * 8);
-    stream->write((uint32_t*)&local_swapchainCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1222, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_swapchainCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((swapchainCount)))
     {
         uint64_t* cgen_var_1223;
         stream->alloc((void**)&cgen_var_1223, ((swapchainCount)) * 8);
         stream->handleMapping()->mapHandles_VkSwapchainKHR_u64(local_pSwapchains, cgen_var_1223, ((swapchainCount)));
-        stream->write((uint64_t*)cgen_var_1223, ((swapchainCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_1223, ((swapchainCount)) * 8);
+        streamPtr += ((swapchainCount)) * 8;
     }
     for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
     {
-        marshal_VkHdrMetadataEXT(stream, (VkHdrMetadataEXT*)(local_pMetadata + i));
+        marshal_VkHdrMetadataEXT(stream, (VkHdrMetadataEXT*)(local_pMetadata + i), streamPtr);
     }
     pool->freeAll();
     stream->clearPool();
@@ -19458,24 +20721,28 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateIOSSurfaceMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIOSSurfaceMVK);
     uint32_t opcode_vkCreateIOSSurfaceMVK = OP_vkCreateIOSSurfaceMVK;
-    stream->write(&opcode_vkCreateIOSSurfaceMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateIOSSurfaceMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateIOSSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateIOSSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1226;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1226, 1);
-    stream->write((uint64_t*)&cgen_var_1226, 1 * 8);
-    marshal_VkIOSSurfaceCreateInfoMVK(stream, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1226, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkIOSSurfaceCreateInfoMVK(stream, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1227 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1227);
+    memcpy(streamPtr, &cgen_var_1227, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1228;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_1228, 1);
-    stream->write((uint64_t*)&cgen_var_1228, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1228, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_1229;
     stream->read((uint64_t*)&cgen_var_1229, 8);
@@ -19544,24 +20811,28 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateMacOSSurfaceMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMacOSSurfaceMVK);
     uint32_t opcode_vkCreateMacOSSurfaceMVK = OP_vkCreateMacOSSurfaceMVK;
-    stream->write(&opcode_vkCreateMacOSSurfaceMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateMacOSSurfaceMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateMacOSSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateMacOSSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1232;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1232, 1);
-    stream->write((uint64_t*)&cgen_var_1232, 1 * 8);
-    marshal_VkMacOSSurfaceCreateInfoMVK(stream, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1232, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMacOSSurfaceCreateInfoMVK(stream, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1233 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1233);
+    memcpy(streamPtr, &cgen_var_1233, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1234;
     stream->handleMapping()->mapHandles_VkSurfaceKHR_u64(pSurface, &cgen_var_1234, 1);
-    stream->write((uint64_t*)&cgen_var_1234, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1234, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     uint64_t cgen_var_1235;
     stream->read((uint64_t*)&cgen_var_1235, 8);
@@ -19612,13 +20883,15 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
         count_VkDebugUtilsObjectNameInfoEXT(featureBits, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo), countPtr);
     }
     uint32_t packetSize_vkSetDebugUtilsObjectNameEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectNameEXT);
     uint32_t opcode_vkSetDebugUtilsObjectNameEXT = OP_vkSetDebugUtilsObjectNameEXT;
-    stream->write(&opcode_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1237;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1237, 1);
-    stream->write((uint64_t*)&cgen_var_1237, 1 * 8);
-    marshal_VkDebugUtilsObjectNameInfoEXT(stream, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1237, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsObjectNameInfoEXT(stream, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo), streamPtr);
     VkResult vkSetDebugUtilsObjectNameEXT_VkResult_return = (VkResult)0;
     stream->read(&vkSetDebugUtilsObjectNameEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -19659,13 +20932,15 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
         count_VkDebugUtilsObjectTagInfoEXT(featureBits, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo), countPtr);
     }
     uint32_t packetSize_vkSetDebugUtilsObjectTagEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectTagEXT);
     uint32_t opcode_vkSetDebugUtilsObjectTagEXT = OP_vkSetDebugUtilsObjectTagEXT;
-    stream->write(&opcode_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1239;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1239, 1);
-    stream->write((uint64_t*)&cgen_var_1239, 1 * 8);
-    marshal_VkDebugUtilsObjectTagInfoEXT(stream, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1239, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsObjectTagInfoEXT(stream, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo), streamPtr);
     VkResult vkSetDebugUtilsObjectTagEXT_VkResult_return = (VkResult)0;
     stream->read(&vkSetDebugUtilsObjectTagEXT_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -19706,13 +20981,15 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
         count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkQueueBeginDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBeginDebugUtilsLabelEXT);
     uint32_t opcode_vkQueueBeginDebugUtilsLabelEXT = OP_vkQueueBeginDebugUtilsLabelEXT;
-    stream->write(&opcode_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1241;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1241, 1);
-    stream->write((uint64_t*)&cgen_var_1241, 1 * 8);
-    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1241, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkQueueBeginDebugUtilsLabelEXT");;
@@ -19737,12 +21014,14 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueEndDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueEndDebugUtilsLabelEXT);
     uint32_t opcode_vkQueueEndDebugUtilsLabelEXT = OP_vkQueueEndDebugUtilsLabelEXT;
-    stream->write(&opcode_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1243;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1243, 1);
-    stream->write((uint64_t*)&cgen_var_1243, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1243, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkQueueEndDebugUtilsLabelEXT");;
@@ -19780,13 +21059,15 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
         count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkQueueInsertDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueInsertDebugUtilsLabelEXT);
     uint32_t opcode_vkQueueInsertDebugUtilsLabelEXT = OP_vkQueueInsertDebugUtilsLabelEXT;
-    stream->write(&opcode_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1245;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1245, 1);
-    stream->write((uint64_t*)&cgen_var_1245, 1 * 8);
-    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1245, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkQueueInsertDebugUtilsLabelEXT");;
@@ -19824,13 +21105,15 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
         count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginDebugUtilsLabelEXT);
     uint32_t opcode_vkCmdBeginDebugUtilsLabelEXT = OP_vkCmdBeginDebugUtilsLabelEXT;
-    stream->write(&opcode_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1247;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1247, 1);
-    stream->write((uint64_t*)&cgen_var_1247, 1 * 8);
-    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1247, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdBeginDebugUtilsLabelEXT");;
@@ -19855,12 +21138,14 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndDebugUtilsLabelEXT);
     uint32_t opcode_vkCmdEndDebugUtilsLabelEXT = OP_vkCmdEndDebugUtilsLabelEXT;
-    stream->write(&opcode_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1249;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1249, 1);
-    stream->write((uint64_t*)&cgen_var_1249, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1249, 1 * 8);
+    streamPtr += 1 * 8;
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdEndDebugUtilsLabelEXT");;
@@ -19898,13 +21183,15 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
         count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkCmdInsertDebugUtilsLabelEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdInsertDebugUtilsLabelEXT);
     uint32_t opcode_vkCmdInsertDebugUtilsLabelEXT = OP_vkCmdInsertDebugUtilsLabelEXT;
-    stream->write(&opcode_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1251;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1251, 1);
-    stream->write((uint64_t*)&cgen_var_1251, 1 * 8);
-    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1251, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdInsertDebugUtilsLabelEXT");;
@@ -19964,24 +21251,28 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDebugUtilsMessengerEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugUtilsMessengerEXT);
     uint32_t opcode_vkCreateDebugUtilsMessengerEXT = OP_vkCreateDebugUtilsMessengerEXT;
-    stream->write(&opcode_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1254;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1254, 1);
-    stream->write((uint64_t*)&cgen_var_1254, 1 * 8);
-    marshal_VkDebugUtilsMessengerCreateInfoEXT(stream, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1254, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkDebugUtilsMessengerCreateInfoEXT(stream, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1255 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1255);
+    memcpy(streamPtr, &cgen_var_1255, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1256;
     stream->handleMapping()->mapHandles_VkDebugUtilsMessengerEXT_u64(pMessenger, &cgen_var_1256, 1);
-    stream->write((uint64_t*)&cgen_var_1256, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1256, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1257;
@@ -20039,21 +21330,25 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
         }
     }
     uint32_t packetSize_vkDestroyDebugUtilsMessengerEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugUtilsMessengerEXT);
     uint32_t opcode_vkDestroyDebugUtilsMessengerEXT = OP_vkDestroyDebugUtilsMessengerEXT;
-    stream->write(&opcode_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1260;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1260, 1);
-    stream->write((uint64_t*)&cgen_var_1260, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1260, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1261;
     stream->handleMapping()->mapHandles_VkDebugUtilsMessengerEXT_u64(&local_messenger, &cgen_var_1261, 1);
-    stream->write((uint64_t*)&cgen_var_1261, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1261, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1262 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1262);
+    memcpy(streamPtr, &cgen_var_1262, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkDebugUtilsMessengerEXT((VkDebugUtilsMessengerEXT*)&messenger);
     pool->freeAll();
@@ -20101,15 +21396,19 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
         count_VkDebugUtilsMessengerCallbackDataEXT(featureBits, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData), countPtr);
     }
     uint32_t packetSize_vkSubmitDebugUtilsMessageEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSubmitDebugUtilsMessageEXT);
     uint32_t opcode_vkSubmitDebugUtilsMessageEXT = OP_vkSubmitDebugUtilsMessageEXT;
-    stream->write(&opcode_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1264;
     stream->handleMapping()->mapHandles_VkInstance_u64(&local_instance, &cgen_var_1264, 1);
-    stream->write((uint64_t*)&cgen_var_1264, 1 * 8);
-    stream->write((VkDebugUtilsMessageSeverityFlagBitsEXT*)&local_messageSeverity, sizeof(VkDebugUtilsMessageSeverityFlagBitsEXT));
-    stream->write((VkDebugUtilsMessageTypeFlagsEXT*)&local_messageTypes, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
-    marshal_VkDebugUtilsMessengerCallbackDataEXT(stream, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1264, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDebugUtilsMessageSeverityFlagBitsEXT*)&local_messageSeverity, sizeof(VkDebugUtilsMessageSeverityFlagBitsEXT));
+    streamPtr += sizeof(VkDebugUtilsMessageSeverityFlagBitsEXT);
+    memcpy(streamPtr, (VkDebugUtilsMessageTypeFlagsEXT*)&local_messageTypes, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
+    streamPtr += sizeof(VkDebugUtilsMessageTypeFlagsEXT);
+    marshal_VkDebugUtilsMessengerCallbackDataEXT(stream, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkSubmitDebugUtilsMessageEXT");;
@@ -20146,14 +21445,17 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
         count_VkAndroidHardwareBufferPropertiesANDROID(featureBits, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), countPtr);
     }
     uint32_t packetSize_vkGetAndroidHardwareBufferPropertiesANDROID = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetAndroidHardwareBufferPropertiesANDROID);
     uint32_t opcode_vkGetAndroidHardwareBufferPropertiesANDROID = OP_vkGetAndroidHardwareBufferPropertiesANDROID;
-    stream->write(&opcode_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1266;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1266, 1);
-    stream->write((uint64_t*)&cgen_var_1266, 1 * 8);
-    stream->write((AHardwareBuffer*)local_buffer, sizeof(AHardwareBuffer));
-    marshal_VkAndroidHardwareBufferPropertiesANDROID(stream, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1266, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (AHardwareBuffer*)local_buffer, sizeof(AHardwareBuffer));
+    streamPtr += sizeof(AHardwareBuffer);
+    marshal_VkAndroidHardwareBufferPropertiesANDROID(stream, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), streamPtr);
     unmarshal_VkAndroidHardwareBufferPropertiesANDROID(stream, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties));
     if (pProperties)
     {
@@ -20201,14 +21503,17 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
         *countPtr += sizeof(AHardwareBuffer*);
     }
     uint32_t packetSize_vkGetMemoryAndroidHardwareBufferANDROID = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryAndroidHardwareBufferANDROID);
     uint32_t opcode_vkGetMemoryAndroidHardwareBufferANDROID = OP_vkGetMemoryAndroidHardwareBufferANDROID;
-    stream->write(&opcode_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1268;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1268, 1);
-    stream->write((uint64_t*)&cgen_var_1268, 1 * 8);
-    marshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(stream, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
-    stream->write((AHardwareBuffer**)pBuffer, sizeof(AHardwareBuffer*));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1268, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(stream, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo), streamPtr);
+    memcpy(streamPtr, (AHardwareBuffer**)pBuffer, sizeof(AHardwareBuffer*));
+    streamPtr += sizeof(AHardwareBuffer*);
     stream->read((AHardwareBuffer**)pBuffer, sizeof(AHardwareBuffer*));
     VkResult vkGetMemoryAndroidHardwareBufferANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryAndroidHardwareBufferANDROID_VkResult_return, sizeof(VkResult));
@@ -20262,13 +21567,15 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
         count_VkSampleLocationsInfoEXT(featureBits, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), countPtr);
     }
     uint32_t packetSize_vkCmdSetSampleLocationsEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetSampleLocationsEXT);
     uint32_t opcode_vkCmdSetSampleLocationsEXT = OP_vkCmdSetSampleLocationsEXT;
-    stream->write(&opcode_vkCmdSetSampleLocationsEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetSampleLocationsEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetSampleLocationsEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetSampleLocationsEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1270;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1270, 1);
-    stream->write((uint64_t*)&cgen_var_1270, 1 * 8);
-    marshal_VkSampleLocationsInfoEXT(stream, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1270, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkSampleLocationsInfoEXT(stream, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdSetSampleLocationsEXT");;
@@ -20299,14 +21606,17 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
         count_VkMultisamplePropertiesEXT(featureBits, (VkMultisamplePropertiesEXT*)(pMultisampleProperties), countPtr);
     }
     uint32_t packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT);
     uint32_t opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT = OP_vkGetPhysicalDeviceMultisamplePropertiesEXT;
-    stream->write(&opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1272;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1272, 1);
-    stream->write((uint64_t*)&cgen_var_1272, 1 * 8);
-    stream->write((VkSampleCountFlagBits*)&local_samples, sizeof(VkSampleCountFlagBits));
-    marshal_VkMultisamplePropertiesEXT(stream, (VkMultisamplePropertiesEXT*)(pMultisampleProperties));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1272, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkSampleCountFlagBits*)&local_samples, sizeof(VkSampleCountFlagBits));
+    streamPtr += sizeof(VkSampleCountFlagBits);
+    marshal_VkMultisamplePropertiesEXT(stream, (VkMultisamplePropertiesEXT*)(pMultisampleProperties), streamPtr);
     unmarshal_VkMultisamplePropertiesEXT(stream, (VkMultisamplePropertiesEXT*)(pMultisampleProperties));
     if (pMultisampleProperties)
     {
@@ -20383,24 +21693,28 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateValidationCacheEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateValidationCacheEXT);
     uint32_t opcode_vkCreateValidationCacheEXT = OP_vkCreateValidationCacheEXT;
-    stream->write(&opcode_vkCreateValidationCacheEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateValidationCacheEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateValidationCacheEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateValidationCacheEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1275;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1275, 1);
-    stream->write((uint64_t*)&cgen_var_1275, 1 * 8);
-    marshal_VkValidationCacheCreateInfoEXT(stream, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1275, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkValidationCacheCreateInfoEXT(stream, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1276 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1276);
+    memcpy(streamPtr, &cgen_var_1276, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1277;
     stream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(pValidationCache, &cgen_var_1277, 1);
-    stream->write((uint64_t*)&cgen_var_1277, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1277, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1278;
@@ -20458,21 +21772,25 @@ void VkEncoder::vkDestroyValidationCacheEXT(
         }
     }
     uint32_t packetSize_vkDestroyValidationCacheEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyValidationCacheEXT);
     uint32_t opcode_vkDestroyValidationCacheEXT = OP_vkDestroyValidationCacheEXT;
-    stream->write(&opcode_vkDestroyValidationCacheEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkDestroyValidationCacheEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkDestroyValidationCacheEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkDestroyValidationCacheEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1281;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1281, 1);
-    stream->write((uint64_t*)&cgen_var_1281, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1281, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1282;
     stream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(&local_validationCache, &cgen_var_1282, 1);
-    stream->write((uint64_t*)&cgen_var_1282, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1282, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1283 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1283);
+    memcpy(streamPtr, &cgen_var_1283, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     resources->destroyMapping()->mapHandles_VkValidationCacheEXT((VkValidationCacheEXT*)&validationCache);
     pool->freeAll();
@@ -20519,22 +21837,27 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
         }
     }
     uint32_t packetSize_vkMergeValidationCachesEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkMergeValidationCachesEXT);
     uint32_t opcode_vkMergeValidationCachesEXT = OP_vkMergeValidationCachesEXT;
-    stream->write(&opcode_vkMergeValidationCachesEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkMergeValidationCachesEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkMergeValidationCachesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkMergeValidationCachesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1287;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1287, 1);
-    stream->write((uint64_t*)&cgen_var_1287, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1287, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1288;
     stream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(&local_dstCache, &cgen_var_1288, 1);
-    stream->write((uint64_t*)&cgen_var_1288, 1 * 8);
-    stream->write((uint32_t*)&local_srcCacheCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1288, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_srcCacheCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     if (((srcCacheCount)))
     {
         uint64_t* cgen_var_1289;
         stream->alloc((void**)&cgen_var_1289, ((srcCacheCount)) * 8);
         stream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(local_pSrcCaches, cgen_var_1289, ((srcCacheCount)));
-        stream->write((uint64_t*)cgen_var_1289, ((srcCacheCount)) * 8);
+        memcpy(streamPtr, (uint64_t*)cgen_var_1289, ((srcCacheCount)) * 8);
+        streamPtr += ((srcCacheCount)) * 8;
     }
     VkResult vkMergeValidationCachesEXT_VkResult_return = (VkResult)0;
     stream->read(&vkMergeValidationCachesEXT_VkResult_return, sizeof(VkResult));
@@ -20582,29 +21905,36 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
         }
     }
     uint32_t packetSize_vkGetValidationCacheDataEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetValidationCacheDataEXT);
     uint32_t opcode_vkGetValidationCacheDataEXT = OP_vkGetValidationCacheDataEXT;
-    stream->write(&opcode_vkGetValidationCacheDataEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetValidationCacheDataEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetValidationCacheDataEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetValidationCacheDataEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1292;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1292, 1);
-    stream->write((uint64_t*)&cgen_var_1292, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1292, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1293;
     stream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(&local_validationCache, &cgen_var_1293, 1);
-    stream->write((uint64_t*)&cgen_var_1293, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1293, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1294 = (uint64_t)(uintptr_t)pDataSize;
-    stream->putBe64(cgen_var_1294);
+    memcpy(streamPtr, &cgen_var_1294, 8);
+    streamPtr += 8;
     if (pDataSize)
     {
         uint64_t cgen_var_1295 = (uint64_t)(*pDataSize);
-        stream->putBe64(cgen_var_1295);
+        memcpy(streamPtr, &cgen_var_1295, 8);
+        streamPtr += 8;
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1296 = (uint64_t)(uintptr_t)pData;
-    stream->putBe64(cgen_var_1296);
+    memcpy(streamPtr, &cgen_var_1296, 8);
+    streamPtr += 8;
     if (pData)
     {
-        stream->write((void*)pData, (*(pDataSize)) * sizeof(uint8_t));
+        memcpy(streamPtr, (void*)pData, (*(pDataSize)) * sizeof(uint8_t));
+        streamPtr += (*(pDataSize)) * sizeof(uint8_t);
     }
     // WARNING PTR CHECK
     size_t* check_pDataSize;
@@ -20682,21 +22012,26 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
         count_VkMemoryHostPointerPropertiesEXT(featureBits, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties), countPtr);
     }
     uint32_t packetSize_vkGetMemoryHostPointerPropertiesEXT = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostPointerPropertiesEXT);
     uint32_t opcode_vkGetMemoryHostPointerPropertiesEXT = OP_vkGetMemoryHostPointerPropertiesEXT;
-    stream->write(&opcode_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1301;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1301, 1);
-    stream->write((uint64_t*)&cgen_var_1301, 1 * 8);
-    stream->write((VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1301, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkExternalMemoryHandleTypeFlagBits*)&local_handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
+    streamPtr += sizeof(VkExternalMemoryHandleTypeFlagBits);
     // WARNING PTR CHECK
     uint64_t cgen_var_1302 = (uint64_t)(uintptr_t)local_pHostPointer;
-    stream->putBe64(cgen_var_1302);
+    memcpy(streamPtr, &cgen_var_1302, 8);
+    streamPtr += 8;
     if (local_pHostPointer)
     {
-        stream->write((void*)local_pHostPointer, sizeof(uint8_t));
+        memcpy(streamPtr, (void*)local_pHostPointer, sizeof(uint8_t));
+        streamPtr += sizeof(uint8_t);
     }
-    marshal_VkMemoryHostPointerPropertiesEXT(stream, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties));
+    marshal_VkMemoryHostPointerPropertiesEXT(stream, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties), streamPtr);
     unmarshal_VkMemoryHostPointerPropertiesEXT(stream, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties));
     if (pMemoryHostPointerProperties)
     {
@@ -20748,18 +22083,24 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteBufferMarkerAMD = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteBufferMarkerAMD);
     uint32_t opcode_vkCmdWriteBufferMarkerAMD = OP_vkCmdWriteBufferMarkerAMD;
-    stream->write(&opcode_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1305;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1305, 1);
-    stream->write((uint64_t*)&cgen_var_1305, 1 * 8);
-    stream->write((VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1305, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+    streamPtr += sizeof(VkPipelineStageFlagBits);
     uint64_t cgen_var_1306;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_dstBuffer, &cgen_var_1306, 1);
-    stream->write((uint64_t*)&cgen_var_1306, 1 * 8);
-    stream->write((VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    stream->write((uint32_t*)&local_marker, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1306, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (uint32_t*)&local_marker, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCmdWriteBufferMarkerAMD");;
@@ -20805,18 +22146,22 @@ void VkEncoder::vkCmdSetCheckpointNV(
         }
     }
     uint32_t packetSize_vkCmdSetCheckpointNV = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetCheckpointNV);
     uint32_t opcode_vkCmdSetCheckpointNV = OP_vkCmdSetCheckpointNV;
-    stream->write(&opcode_vkCmdSetCheckpointNV, sizeof(uint32_t));
-    stream->write(&packetSize_vkCmdSetCheckpointNV, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCmdSetCheckpointNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCmdSetCheckpointNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1308;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1308, 1);
-    stream->write((uint64_t*)&cgen_var_1308, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1308, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1309 = (uint64_t)(uintptr_t)local_pCheckpointMarker;
-    stream->putBe64(cgen_var_1309);
+    memcpy(streamPtr, &cgen_var_1309, 8);
+    streamPtr += 8;
     if (local_pCheckpointMarker)
     {
-        stream->write((void*)local_pCheckpointMarker, sizeof(uint8_t));
+        memcpy(streamPtr, (void*)local_pCheckpointMarker, sizeof(uint8_t));
+        streamPtr += sizeof(uint8_t);
     }
     pool->freeAll();
     stream->clearPool();
@@ -20859,27 +22204,32 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
         }
     }
     uint32_t packetSize_vkGetQueueCheckpointDataNV = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueueCheckpointDataNV);
     uint32_t opcode_vkGetQueueCheckpointDataNV = OP_vkGetQueueCheckpointDataNV;
-    stream->write(&opcode_vkGetQueueCheckpointDataNV, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetQueueCheckpointDataNV, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetQueueCheckpointDataNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetQueueCheckpointDataNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1311;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1311, 1);
-    stream->write((uint64_t*)&cgen_var_1311, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1311, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1312 = (uint64_t)(uintptr_t)pCheckpointDataCount;
-    stream->putBe64(cgen_var_1312);
+    memcpy(streamPtr, &cgen_var_1312, 8);
+    streamPtr += 8;
     if (pCheckpointDataCount)
     {
-        stream->write((uint32_t*)pCheckpointDataCount, sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)pCheckpointDataCount, sizeof(uint32_t));
+        streamPtr += sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1313 = (uint64_t)(uintptr_t)pCheckpointData;
-    stream->putBe64(cgen_var_1313);
+    memcpy(streamPtr, &cgen_var_1313, 8);
+    streamPtr += 8;
     if (pCheckpointData)
     {
         for (uint32_t i = 0; i < (uint32_t)(*(pCheckpointDataCount)); ++i)
         {
-            marshal_VkCheckpointDataNV(stream, (VkCheckpointDataNV*)(pCheckpointData + i));
+            marshal_VkCheckpointDataNV(stream, (VkCheckpointDataNV*)(pCheckpointData + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
@@ -20954,21 +22304,26 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
         }
     }
     uint32_t packetSize_vkMapMemoryIntoAddressSpaceGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkMapMemoryIntoAddressSpaceGOOGLE);
     uint32_t opcode_vkMapMemoryIntoAddressSpaceGOOGLE = OP_vkMapMemoryIntoAddressSpaceGOOGLE;
-    stream->write(&opcode_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1318;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1318, 1);
-    stream->write((uint64_t*)&cgen_var_1318, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1318, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1319;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1319, 1);
-    stream->write((uint64_t*)&cgen_var_1319, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1319, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1320 = (uint64_t)(uintptr_t)pAddress;
-    stream->putBe64(cgen_var_1320);
+    memcpy(streamPtr, &cgen_var_1320, 8);
+    streamPtr += 8;
     if (pAddress)
     {
-        stream->write((uint64_t*)pAddress, sizeof(uint64_t));
+        memcpy(streamPtr, (uint64_t*)pAddress, sizeof(uint64_t));
+        streamPtr += sizeof(uint64_t);
     }
     // WARNING PTR CHECK
     uint64_t* check_pAddress;
@@ -21020,16 +22375,20 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkRegisterImageColorBufferGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterImageColorBufferGOOGLE);
     uint32_t opcode_vkRegisterImageColorBufferGOOGLE = OP_vkRegisterImageColorBufferGOOGLE;
-    stream->write(&opcode_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1324;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1324, 1);
-    stream->write((uint64_t*)&cgen_var_1324, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1324, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1325;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1325, 1);
-    stream->write((uint64_t*)&cgen_var_1325, 1 * 8);
-    stream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1325, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_colorBuffer, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     VkResult vkRegisterImageColorBufferGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkRegisterImageColorBufferGOOGLE_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -21066,16 +22425,20 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkRegisterBufferColorBufferGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterBufferColorBufferGOOGLE);
     uint32_t opcode_vkRegisterBufferColorBufferGOOGLE = OP_vkRegisterBufferColorBufferGOOGLE;
-    stream->write(&opcode_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1328;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1328, 1);
-    stream->write((uint64_t*)&cgen_var_1328, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1328, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1329;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1329, 1);
-    stream->write((uint64_t*)&cgen_var_1329, 1 * 8);
-    stream->write((uint32_t*)&local_colorBuffer, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1329, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_colorBuffer, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     VkResult vkRegisterBufferColorBufferGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkRegisterBufferColorBufferGOOGLE_VkResult_return, sizeof(VkResult));
     pool->freeAll();
@@ -21236,65 +22599,81 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         }
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE);
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = OP_vkUpdateDescriptorSetWithTemplateSizedGOOGLE;
-    stream->write(&opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1334;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1334, 1);
-    stream->write((uint64_t*)&cgen_var_1334, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1334, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1335;
     stream->handleMapping()->mapHandles_VkDescriptorSet_u64(&local_descriptorSet, &cgen_var_1335, 1);
-    stream->write((uint64_t*)&cgen_var_1335, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1335, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1336;
     stream->handleMapping()->mapHandles_VkDescriptorUpdateTemplate_u64(&local_descriptorUpdateTemplate, &cgen_var_1336, 1);
-    stream->write((uint64_t*)&cgen_var_1336, 1 * 8);
-    stream->write((uint32_t*)&local_imageInfoCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_bufferInfoCount, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_bufferViewCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1336, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_imageInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_bufferInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_bufferViewCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     // WARNING PTR CHECK
     uint64_t cgen_var_1337 = (uint64_t)(uintptr_t)local_pImageInfoEntryIndices;
-    stream->putBe64(cgen_var_1337);
+    memcpy(streamPtr, &cgen_var_1337, 8);
+    streamPtr += 8;
     if (local_pImageInfoEntryIndices)
     {
-        stream->write((uint32_t*)local_pImageInfoEntryIndices, ((imageInfoCount)) * sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)local_pImageInfoEntryIndices, ((imageInfoCount)) * sizeof(uint32_t));
+        streamPtr += ((imageInfoCount)) * sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1338 = (uint64_t)(uintptr_t)local_pBufferInfoEntryIndices;
-    stream->putBe64(cgen_var_1338);
+    memcpy(streamPtr, &cgen_var_1338, 8);
+    streamPtr += 8;
     if (local_pBufferInfoEntryIndices)
     {
-        stream->write((uint32_t*)local_pBufferInfoEntryIndices, ((bufferInfoCount)) * sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)local_pBufferInfoEntryIndices, ((bufferInfoCount)) * sizeof(uint32_t));
+        streamPtr += ((bufferInfoCount)) * sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1339 = (uint64_t)(uintptr_t)local_pBufferViewEntryIndices;
-    stream->putBe64(cgen_var_1339);
+    memcpy(streamPtr, &cgen_var_1339, 8);
+    streamPtr += 8;
     if (local_pBufferViewEntryIndices)
     {
-        stream->write((uint32_t*)local_pBufferViewEntryIndices, ((bufferViewCount)) * sizeof(uint32_t));
+        memcpy(streamPtr, (uint32_t*)local_pBufferViewEntryIndices, ((bufferViewCount)) * sizeof(uint32_t));
+        streamPtr += ((bufferViewCount)) * sizeof(uint32_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1340 = (uint64_t)(uintptr_t)local_pImageInfos;
-    stream->putBe64(cgen_var_1340);
+    memcpy(streamPtr, &cgen_var_1340, 8);
+    streamPtr += 8;
     if (local_pImageInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((imageInfoCount)); ++i)
         {
-            marshal_VkDescriptorImageInfo(stream, (VkDescriptorImageInfo*)(local_pImageInfos + i));
+            marshal_VkDescriptorImageInfo(stream, (VkDescriptorImageInfo*)(local_pImageInfos + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1341 = (uint64_t)(uintptr_t)local_pBufferInfos;
-    stream->putBe64(cgen_var_1341);
+    memcpy(streamPtr, &cgen_var_1341, 8);
+    streamPtr += 8;
     if (local_pBufferInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bufferInfoCount)); ++i)
         {
-            marshal_VkDescriptorBufferInfo(stream, (VkDescriptorBufferInfo*)(local_pBufferInfos + i));
+            marshal_VkDescriptorBufferInfo(stream, (VkDescriptorBufferInfo*)(local_pBufferInfos + i), streamPtr);
         }
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1342 = (uint64_t)(uintptr_t)local_pBufferViews;
-    stream->putBe64(cgen_var_1342);
+    memcpy(streamPtr, &cgen_var_1342, 8);
+    streamPtr += 8;
     if (local_pBufferViews)
     {
         if (((bufferViewCount)))
@@ -21302,7 +22681,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             uint64_t* cgen_var_1343;
             stream->alloc((void**)&cgen_var_1343, ((bufferViewCount)) * 8);
             stream->handleMapping()->mapHandles_VkBufferView_u64(local_pBufferViews, cgen_var_1343, ((bufferViewCount)));
-            stream->write((uint64_t*)cgen_var_1343, ((bufferViewCount)) * 8);
+            memcpy(streamPtr, (uint64_t*)cgen_var_1343, ((bufferViewCount)) * 8);
+            streamPtr += ((bufferViewCount)) * 8;
         }
     }
     pool->freeAll();
@@ -21344,13 +22724,15 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
         count_VkCommandBufferBeginInfo(featureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
     }
     uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBufferAsyncGOOGLE);
     uint32_t opcode_vkBeginCommandBufferAsyncGOOGLE = OP_vkBeginCommandBufferAsyncGOOGLE;
-    stream->write(&opcode_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1345;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1345, 1);
-    stream->write((uint64_t*)&cgen_var_1345, 1 * 8);
-    marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1345, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtr);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkBeginCommandBufferAsyncGOOGLE");;
@@ -21375,12 +22757,14 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBufferAsyncGOOGLE);
     uint32_t opcode_vkEndCommandBufferAsyncGOOGLE = OP_vkEndCommandBufferAsyncGOOGLE;
-    stream->write(&opcode_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1347;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1347, 1);
-    stream->write((uint64_t*)&cgen_var_1347, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1347, 1 * 8);
+    streamPtr += 1 * 8;
     stream->flush();
     pool->freeAll();
     stream->clearPool();
@@ -21410,13 +22794,16 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
         *countPtr += sizeof(VkCommandBufferResetFlags);
     }
     uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBufferAsyncGOOGLE);
     uint32_t opcode_vkResetCommandBufferAsyncGOOGLE = OP_vkResetCommandBufferAsyncGOOGLE;
-    stream->write(&opcode_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1349;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1349, 1);
-    stream->write((uint64_t*)&cgen_var_1349, 1 * 8);
-    stream->write((VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1349, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+    streamPtr += sizeof(VkCommandBufferResetFlags);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkResetCommandBufferAsyncGOOGLE");;
@@ -21449,14 +22836,18 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCommandBufferHostSyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCommandBufferHostSyncGOOGLE);
     uint32_t opcode_vkCommandBufferHostSyncGOOGLE = OP_vkCommandBufferHostSyncGOOGLE;
-    stream->write(&opcode_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1351;
     stream->handleMapping()->mapHandles_VkCommandBuffer_u64(&local_commandBuffer, &cgen_var_1351, 1);
-    stream->write((uint64_t*)&cgen_var_1351, 1 * 8);
-    stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1351, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_needHostSync, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkCommandBufferHostSyncGOOGLE");;
@@ -21521,26 +22912,30 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
         count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkCreateImageWithRequirementsGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageWithRequirementsGOOGLE);
     uint32_t opcode_vkCreateImageWithRequirementsGOOGLE = OP_vkCreateImageWithRequirementsGOOGLE;
-    stream->write(&opcode_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1354;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1354, 1);
-    stream->write((uint64_t*)&cgen_var_1354, 1 * 8);
-    marshal_VkImageCreateInfo(stream, (VkImageCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1354, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkImageCreateInfo(stream, (VkImageCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1355 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1355);
+    memcpy(streamPtr, &cgen_var_1355, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1356;
     stream->handleMapping()->mapHandles_VkImage_u64(pImage, &cgen_var_1356, 1);
-    stream->write((uint64_t*)&cgen_var_1356, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1356, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
-    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
+    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements), streamPtr);
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1357;
     stream->read((uint64_t*)&cgen_var_1357, 8);
@@ -21615,26 +23010,30 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
         count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
     }
     uint32_t packetSize_vkCreateBufferWithRequirementsGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferWithRequirementsGOOGLE);
     uint32_t opcode_vkCreateBufferWithRequirementsGOOGLE = OP_vkCreateBufferWithRequirementsGOOGLE;
-    stream->write(&opcode_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1360;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1360, 1);
-    stream->write((uint64_t*)&cgen_var_1360, 1 * 8);
-    marshal_VkBufferCreateInfo(stream, (VkBufferCreateInfo*)(local_pCreateInfo));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1360, 1 * 8);
+    streamPtr += 1 * 8;
+    marshal_VkBufferCreateInfo(stream, (VkBufferCreateInfo*)(local_pCreateInfo), streamPtr);
     // WARNING PTR CHECK
     uint64_t cgen_var_1361 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1361);
+    memcpy(streamPtr, &cgen_var_1361, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     stream->unsetHandleMapping() /* emit_marshal, is handle, possibly out */;
     uint64_t cgen_var_1362;
     stream->handleMapping()->mapHandles_VkBuffer_u64(pBuffer, &cgen_var_1362, 1);
-    stream->write((uint64_t*)&cgen_var_1362, 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1362, 8);
+    streamPtr += 8;
     stream->setHandleMapping(resources->unwrapMapping());
-    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements));
+    marshal_VkMemoryRequirements(stream, (VkMemoryRequirements*)(pMemoryRequirements), streamPtr);
     stream->setHandleMapping(resources->createMapping());
     uint64_t cgen_var_1363;
     stream->read((uint64_t*)&cgen_var_1363, 8);
@@ -21701,35 +23100,44 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(
         }
     }
     uint32_t packetSize_vkGetMemoryHostAddressInfoGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostAddressInfoGOOGLE);
     uint32_t opcode_vkGetMemoryHostAddressInfoGOOGLE = OP_vkGetMemoryHostAddressInfoGOOGLE;
-    stream->write(&opcode_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1366;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1366, 1);
-    stream->write((uint64_t*)&cgen_var_1366, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1366, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1367;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1367, 1);
-    stream->write((uint64_t*)&cgen_var_1367, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1367, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1368 = (uint64_t)(uintptr_t)pAddress;
-    stream->putBe64(cgen_var_1368);
+    memcpy(streamPtr, &cgen_var_1368, 8);
+    streamPtr += 8;
     if (pAddress)
     {
-        stream->write((uint64_t*)pAddress, sizeof(uint64_t));
+        memcpy(streamPtr, (uint64_t*)pAddress, sizeof(uint64_t));
+        streamPtr += sizeof(uint64_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1369 = (uint64_t)(uintptr_t)pSize;
-    stream->putBe64(cgen_var_1369);
+    memcpy(streamPtr, &cgen_var_1369, 8);
+    streamPtr += 8;
     if (pSize)
     {
-        stream->write((uint64_t*)pSize, sizeof(uint64_t));
+        memcpy(streamPtr, (uint64_t*)pSize, sizeof(uint64_t));
+        streamPtr += sizeof(uint64_t);
     }
     // WARNING PTR CHECK
     uint64_t cgen_var_1370 = (uint64_t)(uintptr_t)pHostmemId;
-    stream->putBe64(cgen_var_1370);
+    memcpy(streamPtr, &cgen_var_1370, 8);
+    streamPtr += 8;
     if (pHostmemId)
     {
-        stream->write((uint64_t*)pHostmemId, sizeof(uint64_t));
+        memcpy(streamPtr, (uint64_t*)pHostmemId, sizeof(uint64_t));
+        streamPtr += sizeof(uint64_t);
     }
     // WARNING PTR CHECK
     uint64_t* check_pAddress;
@@ -21814,21 +23222,25 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(
         }
     }
     uint32_t packetSize_vkFreeMemorySyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemorySyncGOOGLE);
     uint32_t opcode_vkFreeMemorySyncGOOGLE = OP_vkFreeMemorySyncGOOGLE;
-    stream->write(&opcode_vkFreeMemorySyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkFreeMemorySyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkFreeMemorySyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkFreeMemorySyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1376;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1376, 1);
-    stream->write((uint64_t*)&cgen_var_1376, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1376, 1 * 8);
+    streamPtr += 1 * 8;
     uint64_t cgen_var_1377;
     stream->handleMapping()->mapHandles_VkDeviceMemory_u64(&local_memory, &cgen_var_1377, 1);
-    stream->write((uint64_t*)&cgen_var_1377, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1377, 1 * 8);
+    streamPtr += 1 * 8;
     // WARNING PTR CHECK
     uint64_t cgen_var_1378 = (uint64_t)(uintptr_t)local_pAllocator;
-    stream->putBe64(cgen_var_1378);
+    memcpy(streamPtr, &cgen_var_1378, 8);
+    streamPtr += 8;
     if (local_pAllocator)
     {
-        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator));
+        marshal_VkAllocationCallbacks(stream, (VkAllocationCallbacks*)(local_pAllocator), streamPtr);
     }
     VkResult vkFreeMemorySyncGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkFreeMemorySyncGOOGLE_VkResult_return, sizeof(VkResult));
@@ -21868,14 +23280,18 @@ void VkEncoder::vkQueueHostSyncGOOGLE(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkQueueHostSyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueHostSyncGOOGLE);
     uint32_t opcode_vkQueueHostSyncGOOGLE = OP_vkQueueHostSyncGOOGLE;
-    stream->write(&opcode_vkQueueHostSyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueHostSyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1380;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1380, 1);
-    stream->write((uint64_t*)&cgen_var_1380, 1 * 8);
-    stream->write((uint32_t*)&local_needHostSync, sizeof(uint32_t));
-    stream->write((uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1380, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_needHostSync, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, (uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     pool->freeAll();
     stream->clearPool();
     mImpl->log("finish vkQueueHostSyncGOOGLE");;
@@ -21931,20 +23347,24 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueSubmitAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmitAsyncGOOGLE);
     uint32_t opcode_vkQueueSubmitAsyncGOOGLE = OP_vkQueueSubmitAsyncGOOGLE;
-    stream->write(&opcode_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1383;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1383, 1);
-    stream->write((uint64_t*)&cgen_var_1383, 1 * 8);
-    stream->write((uint32_t*)&local_submitCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1383, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_submitCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
     {
-        marshal_VkSubmitInfo(stream, (VkSubmitInfo*)(local_pSubmits + i));
+        marshal_VkSubmitInfo(stream, (VkSubmitInfo*)(local_pSubmits + i), streamPtr);
     }
     uint64_t cgen_var_1384;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_1384, 1);
-    stream->write((uint64_t*)&cgen_var_1384, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1384, 1 * 8);
+    streamPtr += 1 * 8;
     stream->flush();
     pool->freeAll();
     stream->clearPool();
@@ -21970,12 +23390,14 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueWaitIdleAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdleAsyncGOOGLE);
     uint32_t opcode_vkQueueWaitIdleAsyncGOOGLE = OP_vkQueueWaitIdleAsyncGOOGLE;
-    stream->write(&opcode_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1386;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1386, 1);
-    stream->write((uint64_t*)&cgen_var_1386, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1386, 1 * 8);
+    streamPtr += 1 * 8;
     stream->flush();
     pool->freeAll();
     stream->clearPool();
@@ -22032,20 +23454,24 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueBindSparseAsyncGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparseAsyncGOOGLE);
     uint32_t opcode_vkQueueBindSparseAsyncGOOGLE = OP_vkQueueBindSparseAsyncGOOGLE;
-    stream->write(&opcode_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1389;
     stream->handleMapping()->mapHandles_VkQueue_u64(&local_queue, &cgen_var_1389, 1);
-    stream->write((uint64_t*)&cgen_var_1389, 1 * 8);
-    stream->write((uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1389, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (uint32_t*)&local_bindInfoCount, sizeof(uint32_t));
+    streamPtr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
     {
-        marshal_VkBindSparseInfo(stream, (VkBindSparseInfo*)(local_pBindInfo + i));
+        marshal_VkBindSparseInfo(stream, (VkBindSparseInfo*)(local_pBindInfo + i), streamPtr);
     }
     uint64_t cgen_var_1390;
     stream->handleMapping()->mapHandles_VkFence_u64(&local_fence, &cgen_var_1390, 1);
-    stream->write((uint64_t*)&cgen_var_1390, 1 * 8);
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1390, 1 * 8);
+    streamPtr += 1 * 8;
     stream->flush();
     pool->freeAll();
     stream->clearPool();
@@ -22081,15 +23507,20 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkGetLinearImageLayoutGOOGLE = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetLinearImageLayoutGOOGLE);
     uint32_t opcode_vkGetLinearImageLayoutGOOGLE = OP_vkGetLinearImageLayoutGOOGLE;
-    stream->write(&opcode_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1392;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_1392, 1);
-    stream->write((uint64_t*)&cgen_var_1392, 1 * 8);
-    stream->write((VkFormat*)&local_format, sizeof(VkFormat));
-    stream->write((VkDeviceSize*)pOffset, sizeof(VkDeviceSize));
-    stream->write((VkDeviceSize*)pRowPitchAlignment, sizeof(VkDeviceSize));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1392, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (VkFormat*)&local_format, sizeof(VkFormat));
+    streamPtr += sizeof(VkFormat);
+    memcpy(streamPtr, (VkDeviceSize*)pOffset, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
+    memcpy(streamPtr, (VkDeviceSize*)pRowPitchAlignment, sizeof(VkDeviceSize));
+    streamPtr += sizeof(VkDeviceSize);
     stream->read((VkDeviceSize*)pOffset, sizeof(VkDeviceSize));
     stream->read((VkDeviceSize*)pRowPitchAlignment, sizeof(VkDeviceSize));
     pool->freeAll();
@@ -22120,13 +23551,16 @@ void VkEncoder::vkGetMTLDeviceMVK(
         *countPtr += sizeof(void*);
     }
     uint32_t packetSize_vkGetMTLDeviceMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLDeviceMVK);
     uint32_t opcode_vkGetMTLDeviceMVK = OP_vkGetMTLDeviceMVK;
-    stream->write(&opcode_vkGetMTLDeviceMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMTLDeviceMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMTLDeviceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMTLDeviceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1394;
     stream->handleMapping()->mapHandles_VkPhysicalDevice_u64(&local_physicalDevice, &cgen_var_1394, 1);
-    stream->write((uint64_t*)&cgen_var_1394, 1 * 8);
-    stream->write((void**)pMTLDevice, sizeof(void*));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1394, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void**)pMTLDevice, sizeof(void*));
+    streamPtr += sizeof(void*);
     stream->read((void**)pMTLDevice, sizeof(void*));
     pool->freeAll();
     stream->clearPool();
@@ -22154,13 +23588,16 @@ VkResult VkEncoder::vkSetMTLTextureMVK(
         *countPtr += sizeof(uint8_t);
     }
     uint32_t packetSize_vkSetMTLTextureMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkSetMTLTextureMVK);
     uint32_t opcode_vkSetMTLTextureMVK = OP_vkSetMTLTextureMVK;
-    stream->write(&opcode_vkSetMTLTextureMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkSetMTLTextureMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkSetMTLTextureMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkSetMTLTextureMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1396;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1396, 1);
-    stream->write((uint64_t*)&cgen_var_1396, 1 * 8);
-    stream->write((void*)mtlTexture, sizeof(uint8_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1396, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void*)mtlTexture, sizeof(uint8_t));
+    streamPtr += sizeof(uint8_t);
     stream->read((void*)mtlTexture, sizeof(uint8_t));
     VkResult vkSetMTLTextureMVK_VkResult_return = (VkResult)0;
     stream->read(&vkSetMTLTextureMVK_VkResult_return, sizeof(VkResult));
@@ -22191,13 +23628,16 @@ void VkEncoder::vkGetMTLTextureMVK(
         *countPtr += sizeof(void*);
     }
     uint32_t packetSize_vkGetMTLTextureMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLTextureMVK);
     uint32_t opcode_vkGetMTLTextureMVK = OP_vkGetMTLTextureMVK;
-    stream->write(&opcode_vkGetMTLTextureMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMTLTextureMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMTLTextureMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMTLTextureMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1398;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1398, 1);
-    stream->write((uint64_t*)&cgen_var_1398, 1 * 8);
-    stream->write((void**)pMTLTexture, sizeof(void*));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1398, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void**)pMTLTexture, sizeof(void*));
+    streamPtr += sizeof(void*);
     stream->read((void**)pMTLTexture, sizeof(void*));
     pool->freeAll();
     stream->clearPool();
@@ -22225,13 +23665,16 @@ void VkEncoder::vkGetMTLBufferMVK(
         *countPtr += sizeof(void*);
     }
     uint32_t packetSize_vkGetMTLBufferMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLBufferMVK);
     uint32_t opcode_vkGetMTLBufferMVK = OP_vkGetMTLBufferMVK;
-    stream->write(&opcode_vkGetMTLBufferMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetMTLBufferMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetMTLBufferMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetMTLBufferMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1400;
     stream->handleMapping()->mapHandles_VkBuffer_u64(&local_buffer, &cgen_var_1400, 1);
-    stream->write((uint64_t*)&cgen_var_1400, 1 * 8);
-    stream->write((void**)pMTLBuffer, sizeof(void*));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1400, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void**)pMTLBuffer, sizeof(void*));
+    streamPtr += sizeof(void*);
     stream->read((void**)pMTLBuffer, sizeof(void*));
     pool->freeAll();
     stream->clearPool();
@@ -22259,13 +23702,16 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(
         *countPtr += sizeof(uint8_t);
     }
     uint32_t packetSize_vkUseIOSurfaceMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkUseIOSurfaceMVK);
     uint32_t opcode_vkUseIOSurfaceMVK = OP_vkUseIOSurfaceMVK;
-    stream->write(&opcode_vkUseIOSurfaceMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkUseIOSurfaceMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkUseIOSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkUseIOSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1402;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1402, 1);
-    stream->write((uint64_t*)&cgen_var_1402, 1 * 8);
-    stream->write((void*)ioSurface, sizeof(uint8_t));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1402, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void*)ioSurface, sizeof(uint8_t));
+    streamPtr += sizeof(uint8_t);
     stream->read((void*)ioSurface, sizeof(uint8_t));
     VkResult vkUseIOSurfaceMVK_VkResult_return = (VkResult)0;
     stream->read(&vkUseIOSurfaceMVK_VkResult_return, sizeof(VkResult));
@@ -22296,13 +23742,16 @@ void VkEncoder::vkGetIOSurfaceMVK(
         *countPtr += sizeof(void*);
     }
     uint32_t packetSize_vkGetIOSurfaceMVK = 4 + 4 + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkGetIOSurfaceMVK);
     uint32_t opcode_vkGetIOSurfaceMVK = OP_vkGetIOSurfaceMVK;
-    stream->write(&opcode_vkGetIOSurfaceMVK, sizeof(uint32_t));
-    stream->write(&packetSize_vkGetIOSurfaceMVK, sizeof(uint32_t));
+    memcpy(&streamPtr, &opcode_vkGetIOSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(&streamPtr, &packetSize_vkGetIOSurfaceMVK, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     uint64_t cgen_var_1404;
     stream->handleMapping()->mapHandles_VkImage_u64(&local_image, &cgen_var_1404, 1);
-    stream->write((uint64_t*)&cgen_var_1404, 1 * 8);
-    stream->write((void**)pIOSurface, sizeof(void*));
+    memcpy(streamPtr, (uint64_t*)&cgen_var_1404, 1 * 8);
+    streamPtr += 1 * 8;
+    memcpy(streamPtr, (void**)pIOSurface, sizeof(void*));
+    streamPtr += sizeof(void*);
     stream->read((void**)pIOSurface, sizeof(void*));
     pool->freeAll();
     stream->clearPool();
