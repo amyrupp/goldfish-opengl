@@ -219,8 +219,11 @@ void reservedmarshal_VkInstanceCreateInfo(
             uint32_t l = forMarshaling->ppEnabledLayerNames ? strlen(forMarshaling->ppEnabledLayerNames[i]): 0;
             memcpy(ptr, (uint32_t*)&l, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy(ptr, (char*)forMarshaling->ppEnabledLayerNames, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy(ptr, (char*)forMarshaling->ppEnabledLayerNames, l);
+                ptr += l;
+            }
         }
     }
     memcpy(ptr, (uint32_t*)&forMarshaling->enabledExtensionCount, sizeof(uint32_t));
@@ -234,8 +237,11 @@ void reservedmarshal_VkInstanceCreateInfo(
             uint32_t l = forMarshaling->ppEnabledExtensionNames ? strlen(forMarshaling->ppEnabledExtensionNames[i]): 0;
             memcpy(ptr, (uint32_t*)&l, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy(ptr, (char*)forMarshaling->ppEnabledExtensionNames, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy(ptr, (char*)forMarshaling->ppEnabledExtensionNames, l);
+                ptr += l;
+            }
         }
     }
 }
@@ -273,8 +279,11 @@ void reservedunmarshal_VkInstanceCreateInfo(
             uint32_t l = forUnmarshaling->ppEnabledLayerNames ? strlen(forUnmarshaling->ppEnabledLayerNames[i]): 0;
             memcpy((uint32_t*)&l, ptr, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->ppEnabledLayerNames, ptr, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy((char*)forUnmarshaling->ppEnabledLayerNames, ptr, l);
+                ptr += l;
+            }
         }
     }
     memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, ptr, sizeof(uint32_t));
@@ -288,8 +297,11 @@ void reservedunmarshal_VkInstanceCreateInfo(
             uint32_t l = forUnmarshaling->ppEnabledExtensionNames ? strlen(forUnmarshaling->ppEnabledExtensionNames[i]): 0;
             memcpy((uint32_t*)&l, ptr, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->ppEnabledExtensionNames, ptr, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy((char*)forUnmarshaling->ppEnabledExtensionNames, ptr, l);
+                ptr += l;
+            }
         }
     }
 }
@@ -1365,8 +1377,11 @@ void reservedmarshal_VkDeviceCreateInfo(
             uint32_t l = forMarshaling->ppEnabledLayerNames ? strlen(forMarshaling->ppEnabledLayerNames[i]): 0;
             memcpy(ptr, (uint32_t*)&l, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy(ptr, (char*)forMarshaling->ppEnabledLayerNames, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy(ptr, (char*)forMarshaling->ppEnabledLayerNames, l);
+                ptr += l;
+            }
         }
     }
     memcpy(ptr, (uint32_t*)&forMarshaling->enabledExtensionCount, sizeof(uint32_t));
@@ -1380,8 +1395,11 @@ void reservedmarshal_VkDeviceCreateInfo(
             uint32_t l = forMarshaling->ppEnabledExtensionNames ? strlen(forMarshaling->ppEnabledExtensionNames[i]): 0;
             memcpy(ptr, (uint32_t*)&l, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy(ptr, (char*)forMarshaling->ppEnabledExtensionNames, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy(ptr, (char*)forMarshaling->ppEnabledExtensionNames, l);
+                ptr += l;
+            }
         }
     }
     // WARNING PTR CHECK
@@ -1421,8 +1439,11 @@ void reservedunmarshal_VkDeviceCreateInfo(
             uint32_t l = forUnmarshaling->ppEnabledLayerNames ? strlen(forUnmarshaling->ppEnabledLayerNames[i]): 0;
             memcpy((uint32_t*)&l, ptr, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->ppEnabledLayerNames, ptr, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy((char*)forUnmarshaling->ppEnabledLayerNames, ptr, l);
+                ptr += l;
+            }
         }
     }
     memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, ptr, sizeof(uint32_t));
@@ -1436,8 +1457,11 @@ void reservedunmarshal_VkDeviceCreateInfo(
             uint32_t l = forUnmarshaling->ppEnabledExtensionNames ? strlen(forUnmarshaling->ppEnabledExtensionNames[i]): 0;
             memcpy((uint32_t*)&l, ptr, sizeof(uint32_t));
             ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->ppEnabledExtensionNames, ptr, l);
-            ptr += l;
+            if (l)
+            {
+                memcpy((char*)forUnmarshaling->ppEnabledExtensionNames, ptr, l);
+                ptr += l;
+            }
         }
     }
     // WARNING PTR CHECK
