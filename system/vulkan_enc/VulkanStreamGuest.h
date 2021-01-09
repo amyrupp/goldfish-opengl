@@ -59,6 +59,7 @@ public:
     void incStreamRef();
     bool decStreamRef();
 
+    uint8_t* reserve(size_t size);
 private:
     class Impl;
     std::unique_ptr<Impl> mImpl;
