@@ -55,17 +55,6 @@ public:
         }
     }
 
-    void incRef() {
-        __atomic_add_fetch(&m_refCount, 1, __ATOMIC_SEQ_CST);
-    }
-
-    bool decRef() {
-        if (0 == __atomic_sub_fetch(&m_refCount, 1, __ATOMIC_SEQ_CST)) {
-            return true;
-        }
-        return false;
-    }
-
 private:
     VulkanCountingStream m_countingStream;
     VulkanStreamGuest m_stream;
@@ -76,7 +65,6 @@ private:
     std::atomic_flag mLock = ATOMIC_FLAG_INIT;
     static thread_local Impl* sAcquiredEncoderThreadLocal;
     static thread_local uint32_t sAcquiredEncoderThreadLockLevels;
-    uint32_t m_refCount = 1;
 };
 
 VkEncoder::~VkEncoder() { }
@@ -111,14 +99,13 @@ void VkEncoder::unlock() {
 }
 
 void VkEncoder::incRef() {
-    mImpl->incRef();
+    __atomic_add_fetch(&refCount, 1, __ATOMIC_SEQ_CST);
 }
 
 bool VkEncoder::decRef() {
-    if (mImpl->decRef()) {
+    if (0 == __atomic_sub_fetch(&refCount, 1, __ATOMIC_SEQ_CST)) {
         delete this;
         return true;
     }
     return false;
 }
-
