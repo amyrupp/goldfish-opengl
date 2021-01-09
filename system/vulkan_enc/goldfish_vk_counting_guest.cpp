@@ -90,14 +90,14 @@ void count_VkInstanceCreateInfo(
         count_VkApplicationInfo(featureBits, (const VkApplicationInfo*)(toCount->pApplicationInfo), count);
     }
     *count += sizeof(uint32_t);
-    *count += sizeof(uint32_t) + toCount->enabledLayerCount;
+    *count += sizeof(uint32_t);
     for (uint32_t i = 0; i < toCount->enabledLayerCount; ++i)
     {
         size_t l = toCount->ppEnabledLayerNames[i] ? strlen(toCount->ppEnabledLayerNames[i]) : 0;
         *count += sizeof(uint32_t) + (toCount->ppEnabledLayerNames[i] ? strlen(toCount->ppEnabledLayerNames[i]) : 0);
     }
     *count += sizeof(uint32_t);
-    *count += sizeof(uint32_t) + toCount->enabledExtensionCount;
+    *count += sizeof(uint32_t);
     for (uint32_t i = 0; i < toCount->enabledExtensionCount; ++i)
     {
         size_t l = toCount->ppEnabledExtensionNames[i] ? strlen(toCount->ppEnabledExtensionNames[i]) : 0;
@@ -431,14 +431,14 @@ void count_VkDeviceCreateInfo(
         count_VkDeviceQueueCreateInfo(featureBits, (const VkDeviceQueueCreateInfo*)(toCount->pQueueCreateInfos + i), count);
     }
     *count += sizeof(uint32_t);
-    *count += sizeof(uint32_t) + toCount->enabledLayerCount;
+    *count += sizeof(uint32_t);
     for (uint32_t i = 0; i < toCount->enabledLayerCount; ++i)
     {
         size_t l = toCount->ppEnabledLayerNames[i] ? strlen(toCount->ppEnabledLayerNames[i]) : 0;
         *count += sizeof(uint32_t) + (toCount->ppEnabledLayerNames[i] ? strlen(toCount->ppEnabledLayerNames[i]) : 0);
     }
     *count += sizeof(uint32_t);
-    *count += sizeof(uint32_t) + toCount->enabledExtensionCount;
+    *count += sizeof(uint32_t);
     for (uint32_t i = 0; i < toCount->enabledExtensionCount; ++i)
     {
         size_t l = toCount->ppEnabledExtensionNames[i] ? strlen(toCount->ppEnabledExtensionNames[i]) : 0;
@@ -5362,6 +5362,25 @@ void count_extension_struct(
     const void* structExtension,
     size_t* count)
 {
+    VkInstanceCreateInfo* structAccess = (VkInstanceCreateInfo*)(structExtension);
+    size_t currExtSize = goldfish_vk_extension_struct_size_with_stream_features(featureBits, structExtension);
+    if (!currExtSize && structExtension)
+    {
+        // unknown struct extension; skip and call on its pNext field
+        count_extension_struct(featureBits, (void*)structAccess->pNext, count);
+        return;
+    }
+    else
+    {
+        // known or null extension struct
+        *count += sizeof(uint32_t);
+        if (!currExtSize)
+        {
+            // exit if this was a null extension struct (size == 0 in this branch)
+            return;
+        }
+    }
+    *count += sizeof(VkStructureType);
     if (!structExtension)
     {
         return;
@@ -6028,7 +6047,8 @@ void count_extension_struct(
 #endif
         default:
         {
-            return;
+            // fatal; the switch is only taken if the extension struct is known
+            abort();
         }
     }
 }
