@@ -139,26 +139,12 @@ void reservedunmarshal_VkApplicationInfo(
             {
                 fprintf(stderr, "fatal: forUnmarshaling->pApplicationName inconsistent between guest and host\n");
             }
-            {
-                uint32_t l = forUnmarshaling->pApplicationName ? strlen(forUnmarshaling->pApplicationName): 0;
-                memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-                android::base::Stream::fromBe32((uint8_t*)&l);
-                *ptr += sizeof(uint32_t);
-                memcpy((char*)forUnmarshaling->pApplicationName, *ptr, l);
-                *ptr += l;
-            }
+            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pApplicationName, ptr);
         }
     }
     else
     {
-        {
-            uint32_t l = forUnmarshaling->pApplicationName ? strlen(forUnmarshaling->pApplicationName): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->pApplicationName, *ptr, l);
-            *ptr += l;
-        }
+        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pApplicationName, ptr);
     }
     memcpy((uint32_t*)&forUnmarshaling->applicationVersion, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -175,26 +161,12 @@ void reservedunmarshal_VkApplicationInfo(
             {
                 fprintf(stderr, "fatal: forUnmarshaling->pEngineName inconsistent between guest and host\n");
             }
-            {
-                uint32_t l = forUnmarshaling->pEngineName ? strlen(forUnmarshaling->pEngineName): 0;
-                memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-                android::base::Stream::fromBe32((uint8_t*)&l);
-                *ptr += sizeof(uint32_t);
-                memcpy((char*)forUnmarshaling->pEngineName, *ptr, l);
-                *ptr += l;
-            }
+            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pEngineName, ptr);
         }
     }
     else
     {
-        {
-            uint32_t l = forUnmarshaling->pEngineName ? strlen(forUnmarshaling->pEngineName): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->pEngineName, *ptr, l);
-            *ptr += l;
-        }
+        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pEngineName, ptr);
     }
     memcpy((uint32_t*)&forUnmarshaling->engineVersion, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -288,44 +260,10 @@ void reservedunmarshal_VkInstanceCreateInfo(
     }
     memcpy((uint32_t*)&forUnmarshaling->enabledLayerCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    {
-        uint32_t c = forUnmarshaling->enabledLayerCount;
-        memcpy((uint32_t*)&c, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&c);
-        *ptr += sizeof(uint32_t);
-        for (uint32_t i = 0; i < c; ++i)
-        {
-            uint32_t l = forUnmarshaling->ppEnabledLayerNames ? strlen(forUnmarshaling->ppEnabledLayerNames[i]): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            if (l)
-            {
-                memcpy((char*)(forUnmarshaling->ppEnabledLayerNames[i]), *ptr, l);
-                *ptr += l;
-            }
-        }
-    }
+    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledLayerNames, ptr);
     memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    {
-        uint32_t c = forUnmarshaling->enabledExtensionCount;
-        memcpy((uint32_t*)&c, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&c);
-        *ptr += sizeof(uint32_t);
-        for (uint32_t i = 0; i < c; ++i)
-        {
-            uint32_t l = forUnmarshaling->ppEnabledExtensionNames ? strlen(forUnmarshaling->ppEnabledExtensionNames[i]): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            if (l)
-            {
-                memcpy((char*)(forUnmarshaling->ppEnabledExtensionNames[i]), *ptr, l);
-                *ptr += l;
-            }
-        }
-    }
+    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledExtensionNames, ptr);
 }
 
 void reservedmarshal_VkAllocationCallbacks(
@@ -1471,44 +1409,10 @@ void reservedunmarshal_VkDeviceCreateInfo(
     }
     memcpy((uint32_t*)&forUnmarshaling->enabledLayerCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    {
-        uint32_t c = forUnmarshaling->enabledLayerCount;
-        memcpy((uint32_t*)&c, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&c);
-        *ptr += sizeof(uint32_t);
-        for (uint32_t i = 0; i < c; ++i)
-        {
-            uint32_t l = forUnmarshaling->ppEnabledLayerNames ? strlen(forUnmarshaling->ppEnabledLayerNames[i]): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            if (l)
-            {
-                memcpy((char*)(forUnmarshaling->ppEnabledLayerNames[i]), *ptr, l);
-                *ptr += l;
-            }
-        }
-    }
+    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledLayerNames, ptr);
     memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    {
-        uint32_t c = forUnmarshaling->enabledExtensionCount;
-        memcpy((uint32_t*)&c, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&c);
-        *ptr += sizeof(uint32_t);
-        for (uint32_t i = 0; i < c; ++i)
-        {
-            uint32_t l = forUnmarshaling->ppEnabledExtensionNames ? strlen(forUnmarshaling->ppEnabledExtensionNames[i]): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            if (l)
-            {
-                memcpy((char*)(forUnmarshaling->ppEnabledExtensionNames[i]), *ptr, l);
-                *ptr += l;
-            }
-        }
-    }
+    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledExtensionNames, ptr);
     // WARNING PTR CHECK
     const VkPhysicalDeviceFeatures* check_pEnabledFeatures;
     memcpy((VkPhysicalDeviceFeatures*)check_pEnabledFeatures, (*ptr), 8);
@@ -2765,14 +2669,7 @@ void reservedunmarshal_VkPipelineShaderStageCreateInfo(
     memcpy((uint64_t*)&cgen_var_62, *ptr, 1 * 8);
     *ptr += 1 * 8;
     vkStream->handleMapping()->mapHandles_u64_VkShaderModule(&cgen_var_62, (VkShaderModule*)&forUnmarshaling->module, 1);
-    {
-        uint32_t l = forUnmarshaling->pName ? strlen(forUnmarshaling->pName): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->pName, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pName, ptr);
     // WARNING PTR CHECK
     const VkSpecializationInfo* check_pSpecializationInfo;
     memcpy((VkSpecializationInfo*)check_pSpecializationInfo, (*ptr), 8);
@@ -8180,14 +8077,7 @@ void reservedunmarshal_VkDisplayPropertiesKHR(
     memcpy((uint64_t*)&cgen_var_211, *ptr, 1 * 8);
     *ptr += 1 * 8;
     vkStream->handleMapping()->mapHandles_u64_VkDisplayKHR(&cgen_var_211, (VkDisplayKHR*)&forUnmarshaling->display, 1);
-    {
-        uint32_t l = forUnmarshaling->displayName ? strlen(forUnmarshaling->displayName): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->displayName, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->displayName, ptr);
     reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->physicalDimensions), ptr);
     reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->physicalResolution), ptr);
     memcpy((VkSurfaceTransformFlagsKHR*)&forUnmarshaling->supportedTransforms, *ptr, sizeof(VkSurfaceTransformFlagsKHR));
@@ -10615,14 +10505,7 @@ void reservedunmarshal_VkDebugMarkerObjectNameInfoEXT(
     *ptr += sizeof(VkDebugReportObjectTypeEXT);
     memcpy((uint64_t*)&forUnmarshaling->object, *ptr, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
-    {
-        uint32_t l = forUnmarshaling->pObjectName ? strlen(forUnmarshaling->pObjectName): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->pObjectName, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
 }
 
 void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
@@ -10696,14 +10579,7 @@ void reservedunmarshal_VkDebugMarkerMarkerInfoEXT(
     memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    {
-        uint32_t l = forUnmarshaling->pMarkerName ? strlen(forUnmarshaling->pMarkerName): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->pMarkerName, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMarkerName, ptr);
     memcpy((float*)forUnmarshaling->color, *ptr, 4 * sizeof(float));
     *ptr += 4 * sizeof(float);
 }
@@ -12767,26 +12643,12 @@ void reservedunmarshal_VkDebugUtilsObjectNameInfoEXT(
             {
                 fprintf(stderr, "fatal: forUnmarshaling->pObjectName inconsistent between guest and host\n");
             }
-            {
-                uint32_t l = forUnmarshaling->pObjectName ? strlen(forUnmarshaling->pObjectName): 0;
-                memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-                android::base::Stream::fromBe32((uint8_t*)&l);
-                *ptr += sizeof(uint32_t);
-                memcpy((char*)forUnmarshaling->pObjectName, *ptr, l);
-                *ptr += l;
-            }
+            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
         }
     }
     else
     {
-        {
-            uint32_t l = forUnmarshaling->pObjectName ? strlen(forUnmarshaling->pObjectName): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->pObjectName, *ptr, l);
-            *ptr += l;
-        }
+        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
     }
 }
 
@@ -12861,14 +12723,7 @@ void reservedunmarshal_VkDebugUtilsLabelEXT(
     memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    {
-        uint32_t l = forUnmarshaling->pLabelName ? strlen(forUnmarshaling->pLabelName): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->pLabelName, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pLabelName, ptr);
     memcpy((float*)forUnmarshaling->color, *ptr, 4 * sizeof(float));
     *ptr += 4 * sizeof(float);
 }
@@ -12990,37 +12845,16 @@ void reservedunmarshal_VkDebugUtilsMessengerCallbackDataEXT(
             {
                 fprintf(stderr, "fatal: forUnmarshaling->pMessageIdName inconsistent between guest and host\n");
             }
-            {
-                uint32_t l = forUnmarshaling->pMessageIdName ? strlen(forUnmarshaling->pMessageIdName): 0;
-                memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-                android::base::Stream::fromBe32((uint8_t*)&l);
-                *ptr += sizeof(uint32_t);
-                memcpy((char*)forUnmarshaling->pMessageIdName, *ptr, l);
-                *ptr += l;
-            }
+            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessageIdName, ptr);
         }
     }
     else
     {
-        {
-            uint32_t l = forUnmarshaling->pMessageIdName ? strlen(forUnmarshaling->pMessageIdName): 0;
-            memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-            android::base::Stream::fromBe32((uint8_t*)&l);
-            *ptr += sizeof(uint32_t);
-            memcpy((char*)forUnmarshaling->pMessageIdName, *ptr, l);
-            *ptr += l;
-        }
+        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessageIdName, ptr);
     }
     memcpy((int32_t*)&forUnmarshaling->messageIdNumber, *ptr, sizeof(int32_t));
     *ptr += sizeof(int32_t);
-    {
-        uint32_t l = forUnmarshaling->pMessage ? strlen(forUnmarshaling->pMessage): 0;
-        memcpy((uint32_t*)&l, *ptr, sizeof(uint32_t));
-        android::base::Stream::fromBe32((uint8_t*)&l);
-        *ptr += sizeof(uint32_t);
-        memcpy((char*)forUnmarshaling->pMessage, *ptr, l);
-        *ptr += l;
-    }
+    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessage, ptr);
     memcpy((uint32_t*)&forUnmarshaling->queueLabelCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
