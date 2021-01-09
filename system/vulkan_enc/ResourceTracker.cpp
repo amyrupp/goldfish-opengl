@@ -5167,21 +5167,21 @@ public:
         struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
         if (!cb) return 0;
 
-        currentEncoder->incRef();
-
         auto lastEncoder = cb->lastUsedEncoder;
+
+        if (lastEncoder == currentEncoder) return 0;
+
+        currentEncoder->incRef();
 
         cb->lastUsedEncoder = currentEncoder;
 
         if (!lastEncoder) return 0;
 
-        if (lastEncoder != currentEncoder) {
-            auto oldSeq = cb->sequenceNumber;
-            cb->sequenceNumber += 2;
-            lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1);
-            lastEncoder->flush();
-            currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2);
-        }
+        auto oldSeq = cb->sequenceNumber;
+        cb->sequenceNumber += 2;
+        lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1);
+        lastEncoder->flush();
+        currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2);
 
         if (lastEncoder->decRef()) {
             cb->lastUsedEncoder = nullptr;
@@ -5197,21 +5197,21 @@ public:
         struct goldfish_VkQueue* q = as_goldfish_VkQueue(queue);
         if (!q) return 0;
 
-        currentEncoder->incRef();
-
         auto lastEncoder = q->lastUsedEncoder;
+
+        if (lastEncoder == currentEncoder) return 0;
+
+        currentEncoder->incRef();
 
         q->lastUsedEncoder = currentEncoder;
 
         if (!lastEncoder) return 0;
 
-        if (lastEncoder != currentEncoder) {
-            auto oldSeq = q->sequenceNumber;
-            q->sequenceNumber += 2;
-            lastEncoder->vkQueueHostSyncGOOGLE(queue, false, oldSeq + 1);
-            lastEncoder->flush();
-            currentEncoder->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2);
-        }
+        auto oldSeq = q->sequenceNumber;
+        q->sequenceNumber += 2;
+        lastEncoder->vkQueueHostSyncGOOGLE(queue, false, oldSeq + 1);
+        lastEncoder->flush();
+        currentEncoder->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2);
 
         if (lastEncoder->decRef()) {
             q->lastUsedEncoder = nullptr;

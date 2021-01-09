@@ -49,19 +49,9 @@ void reservedmarshal_VkApplicationInfo(
     const VkApplicationInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkApplicationInfo(
-    VulkanStreamGuest* vkStream,
-    VkApplicationInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkInstanceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkInstanceCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkInstanceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkInstanceCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkAllocationCallbacks(
@@ -69,19 +59,9 @@ void reservedmarshal_VkAllocationCallbacks(
     const VkAllocationCallbacks* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAllocationCallbacks(
-    VulkanStreamGuest* vkStream,
-    VkAllocationCallbacks* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceFeatures* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceFeatures* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkFormatProperties(
@@ -89,19 +69,9 @@ void reservedmarshal_VkFormatProperties(
     const VkFormatProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkFormatProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExtent3D(
     VulkanStreamGuest* vkStream,
     const VkExtent3D* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExtent3D(
-    VulkanStreamGuest* vkStream,
-    VkExtent3D* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageFormatProperties(
@@ -109,19 +79,9 @@ void reservedmarshal_VkImageFormatProperties(
     const VkImageFormatProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceLimits(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceLimits* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceLimits(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceLimits* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceSparseProperties(
@@ -129,19 +89,9 @@ void reservedmarshal_VkPhysicalDeviceSparseProperties(
     const VkPhysicalDeviceSparseProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSparseProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSparseProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkQueueFamilyProperties(
@@ -149,19 +99,9 @@ void reservedmarshal_VkQueueFamilyProperties(
     const VkQueueFamilyProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkQueueFamilyProperties(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryType(
     VulkanStreamGuest* vkStream,
     const VkMemoryType* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryType(
-    VulkanStreamGuest* vkStream,
-    VkMemoryType* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryHeap(
@@ -169,19 +109,9 @@ void reservedmarshal_VkMemoryHeap(
     const VkMemoryHeap* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryHeap(
-    VulkanStreamGuest* vkStream,
-    VkMemoryHeap* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceMemoryProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceMemoryProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMemoryProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceQueueCreateInfo(
@@ -189,19 +119,9 @@ void reservedmarshal_VkDeviceQueueCreateInfo(
     const VkDeviceQueueCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceQueueCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExtensionProperties(
@@ -209,19 +129,9 @@ void reservedmarshal_VkExtensionProperties(
     const VkExtensionProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExtensionProperties(
-    VulkanStreamGuest* vkStream,
-    VkExtensionProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkLayerProperties(
     VulkanStreamGuest* vkStream,
     const VkLayerProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkLayerProperties(
-    VulkanStreamGuest* vkStream,
-    VkLayerProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSubmitInfo(
@@ -229,19 +139,9 @@ void reservedmarshal_VkSubmitInfo(
     const VkSubmitInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkSubmitInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkMemoryAllocateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryAllocateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMappedMemoryRange(
@@ -249,19 +149,9 @@ void reservedmarshal_VkMappedMemoryRange(
     const VkMappedMemoryRange* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMappedMemoryRange(
-    VulkanStreamGuest* vkStream,
-    VkMappedMemoryRange* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryRequirements(
     VulkanStreamGuest* vkStream,
     const VkMemoryRequirements* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryRequirements(
-    VulkanStreamGuest* vkStream,
-    VkMemoryRequirements* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSparseImageFormatProperties(
@@ -269,19 +159,9 @@ void reservedmarshal_VkSparseImageFormatProperties(
     const VkSparseImageFormatProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSparseImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSparseImageMemoryRequirements(
     VulkanStreamGuest* vkStream,
     const VkSparseImageMemoryRequirements* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSparseImageMemoryRequirements(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryRequirements* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSparseMemoryBind(
@@ -289,19 +169,9 @@ void reservedmarshal_VkSparseMemoryBind(
     const VkSparseMemoryBind* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSparseMemoryBind(
-    VulkanStreamGuest* vkStream,
-    VkSparseMemoryBind* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSparseBufferMemoryBindInfo(
     VulkanStreamGuest* vkStream,
     const VkSparseBufferMemoryBindInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSparseBufferMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseBufferMemoryBindInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSparseImageOpaqueMemoryBindInfo(
@@ -309,19 +179,9 @@ void reservedmarshal_VkSparseImageOpaqueMemoryBindInfo(
     const VkSparseImageOpaqueMemoryBindInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSparseImageOpaqueMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageOpaqueMemoryBindInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageSubresource(
     VulkanStreamGuest* vkStream,
     const VkImageSubresource* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageSubresource(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresource* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkOffset3D(
@@ -329,19 +189,9 @@ void reservedmarshal_VkOffset3D(
     const VkOffset3D* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkOffset3D(
-    VulkanStreamGuest* vkStream,
-    VkOffset3D* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSparseImageMemoryBind(
     VulkanStreamGuest* vkStream,
     const VkSparseImageMemoryBind* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSparseImageMemoryBind(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryBind* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSparseImageMemoryBindInfo(
@@ -349,19 +199,9 @@ void reservedmarshal_VkSparseImageMemoryBindInfo(
     const VkSparseImageMemoryBindInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSparseImageMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryBindInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBindSparseInfo(
     VulkanStreamGuest* vkStream,
     const VkBindSparseInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBindSparseInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindSparseInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkFenceCreateInfo(
@@ -369,19 +209,9 @@ void reservedmarshal_VkFenceCreateInfo(
     const VkFenceCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkFenceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkFenceCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSemaphoreCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkSemaphoreCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSemaphoreCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkEventCreateInfo(
@@ -389,19 +219,9 @@ void reservedmarshal_VkEventCreateInfo(
     const VkEventCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkEventCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkEventCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkQueryPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkQueryPoolCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkQueryPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkQueryPoolCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkBufferCreateInfo(
@@ -409,19 +229,9 @@ void reservedmarshal_VkBufferCreateInfo(
     const VkBufferCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkBufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkBufferCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBufferViewCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkBufferViewCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBufferViewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkBufferViewCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageCreateInfo(
@@ -429,19 +239,9 @@ void reservedmarshal_VkImageCreateInfo(
     const VkImageCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSubresourceLayout(
     VulkanStreamGuest* vkStream,
     const VkSubresourceLayout* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSubresourceLayout(
-    VulkanStreamGuest* vkStream,
-    VkSubresourceLayout* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkComponentMapping(
@@ -449,19 +249,9 @@ void reservedmarshal_VkComponentMapping(
     const VkComponentMapping* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkComponentMapping(
-    VulkanStreamGuest* vkStream,
-    VkComponentMapping* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageSubresourceRange(
     VulkanStreamGuest* vkStream,
     const VkImageSubresourceRange* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageSubresourceRange(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresourceRange* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageViewCreateInfo(
@@ -469,19 +259,9 @@ void reservedmarshal_VkImageViewCreateInfo(
     const VkImageViewCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageViewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageViewCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkShaderModuleCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkShaderModuleCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkShaderModuleCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkShaderModuleCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineCacheCreateInfo(
@@ -489,19 +269,9 @@ void reservedmarshal_VkPipelineCacheCreateInfo(
     const VkPipelineCacheCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineCacheCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCacheCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSpecializationMapEntry(
     VulkanStreamGuest* vkStream,
     const VkSpecializationMapEntry* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSpecializationMapEntry(
-    VulkanStreamGuest* vkStream,
-    VkSpecializationMapEntry* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSpecializationInfo(
@@ -509,19 +279,9 @@ void reservedmarshal_VkSpecializationInfo(
     const VkSpecializationInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSpecializationInfo(
-    VulkanStreamGuest* vkStream,
-    VkSpecializationInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineShaderStageCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineShaderStageCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineShaderStageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineShaderStageCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkVertexInputBindingDescription(
@@ -529,19 +289,9 @@ void reservedmarshal_VkVertexInputBindingDescription(
     const VkVertexInputBindingDescription* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkVertexInputBindingDescription(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputBindingDescription* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkVertexInputAttributeDescription(
     VulkanStreamGuest* vkStream,
     const VkVertexInputAttributeDescription* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkVertexInputAttributeDescription(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputAttributeDescription* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineVertexInputStateCreateInfo(
@@ -549,19 +299,9 @@ void reservedmarshal_VkPipelineVertexInputStateCreateInfo(
     const VkPipelineVertexInputStateCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineVertexInputStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineVertexInputStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineInputAssemblyStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineInputAssemblyStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineInputAssemblyStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineTessellationStateCreateInfo(
@@ -569,19 +309,9 @@ void reservedmarshal_VkPipelineTessellationStateCreateInfo(
     const VkPipelineTessellationStateCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineTessellationStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineTessellationStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkViewport(
     VulkanStreamGuest* vkStream,
     const VkViewport* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkViewport(
-    VulkanStreamGuest* vkStream,
-    VkViewport* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkOffset2D(
@@ -589,19 +319,9 @@ void reservedmarshal_VkOffset2D(
     const VkOffset2D* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkOffset2D(
-    VulkanStreamGuest* vkStream,
-    VkOffset2D* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExtent2D(
     VulkanStreamGuest* vkStream,
     const VkExtent2D* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExtent2D(
-    VulkanStreamGuest* vkStream,
-    VkExtent2D* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkRect2D(
@@ -609,19 +329,9 @@ void reservedmarshal_VkRect2D(
     const VkRect2D* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRect2D(
-    VulkanStreamGuest* vkStream,
-    VkRect2D* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineViewportStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineViewportStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineViewportStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineRasterizationStateCreateInfo(
@@ -629,19 +339,9 @@ void reservedmarshal_VkPipelineRasterizationStateCreateInfo(
     const VkPipelineRasterizationStateCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineRasterizationStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineMultisampleStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineMultisampleStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineMultisampleStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkStencilOpState(
@@ -649,19 +349,9 @@ void reservedmarshal_VkStencilOpState(
     const VkStencilOpState* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkStencilOpState(
-    VulkanStreamGuest* vkStream,
-    VkStencilOpState* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineDepthStencilStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineDepthStencilStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineDepthStencilStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDepthStencilStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineColorBlendAttachmentState(
@@ -669,19 +359,9 @@ void reservedmarshal_VkPipelineColorBlendAttachmentState(
     const VkPipelineColorBlendAttachmentState* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineColorBlendAttachmentState(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendAttachmentState* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineColorBlendStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineColorBlendStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineColorBlendStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineDynamicStateCreateInfo(
@@ -689,19 +369,9 @@ void reservedmarshal_VkPipelineDynamicStateCreateInfo(
     const VkPipelineDynamicStateCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineDynamicStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDynamicStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkGraphicsPipelineCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkGraphicsPipelineCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkGraphicsPipelineCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkGraphicsPipelineCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkComputePipelineCreateInfo(
@@ -709,19 +379,9 @@ void reservedmarshal_VkComputePipelineCreateInfo(
     const VkComputePipelineCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkComputePipelineCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkComputePipelineCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPushConstantRange(
     VulkanStreamGuest* vkStream,
     const VkPushConstantRange* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPushConstantRange(
-    VulkanStreamGuest* vkStream,
-    VkPushConstantRange* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPipelineLayoutCreateInfo(
@@ -729,19 +389,9 @@ void reservedmarshal_VkPipelineLayoutCreateInfo(
     const VkPipelineLayoutCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineLayoutCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineLayoutCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSamplerCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkSamplerCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSamplerCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorSetLayoutBinding(
@@ -749,19 +399,9 @@ void reservedmarshal_VkDescriptorSetLayoutBinding(
     const VkDescriptorSetLayoutBinding* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorSetLayoutBinding(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutBinding* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorSetLayoutCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetLayoutCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDescriptorSetLayoutCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorPoolSize(
@@ -769,19 +409,9 @@ void reservedmarshal_VkDescriptorPoolSize(
     const VkDescriptorPoolSize* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorPoolSize(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorPoolSize* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDescriptorPoolCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDescriptorPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorPoolCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorSetAllocateInfo(
@@ -789,19 +419,9 @@ void reservedmarshal_VkDescriptorSetAllocateInfo(
     const VkDescriptorSetAllocateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorSetAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetAllocateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorImageInfo(
     VulkanStreamGuest* vkStream,
     const VkDescriptorImageInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDescriptorImageInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorImageInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorBufferInfo(
@@ -809,19 +429,9 @@ void reservedmarshal_VkDescriptorBufferInfo(
     const VkDescriptorBufferInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorBufferInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorBufferInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkWriteDescriptorSet(
     VulkanStreamGuest* vkStream,
     const VkWriteDescriptorSet* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkWriteDescriptorSet(
-    VulkanStreamGuest* vkStream,
-    VkWriteDescriptorSet* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkCopyDescriptorSet(
@@ -829,19 +439,9 @@ void reservedmarshal_VkCopyDescriptorSet(
     const VkCopyDescriptorSet* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkCopyDescriptorSet(
-    VulkanStreamGuest* vkStream,
-    VkCopyDescriptorSet* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkFramebufferCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkFramebufferCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkFramebufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkFramebufferCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkAttachmentDescription(
@@ -849,19 +449,9 @@ void reservedmarshal_VkAttachmentDescription(
     const VkAttachmentDescription* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAttachmentDescription(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentDescription* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkAttachmentReference(
     VulkanStreamGuest* vkStream,
     const VkAttachmentReference* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkAttachmentReference(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentReference* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSubpassDescription(
@@ -869,19 +459,9 @@ void reservedmarshal_VkSubpassDescription(
     const VkSubpassDescription* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSubpassDescription(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDescription* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSubpassDependency(
     VulkanStreamGuest* vkStream,
     const VkSubpassDependency* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSubpassDependency(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDependency* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkRenderPassCreateInfo(
@@ -889,19 +469,9 @@ void reservedmarshal_VkRenderPassCreateInfo(
     const VkRenderPassCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRenderPassCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkCommandPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkCommandPoolCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkCommandPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandPoolCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkCommandBufferAllocateInfo(
@@ -909,19 +479,9 @@ void reservedmarshal_VkCommandBufferAllocateInfo(
     const VkCommandBufferAllocateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkCommandBufferAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferAllocateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkCommandBufferInheritanceInfo(
     VulkanStreamGuest* vkStream,
     const VkCommandBufferInheritanceInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkCommandBufferInheritanceInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferInheritanceInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkCommandBufferBeginInfo(
@@ -929,19 +489,9 @@ void reservedmarshal_VkCommandBufferBeginInfo(
     const VkCommandBufferBeginInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkCommandBufferBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferBeginInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBufferCopy(
     VulkanStreamGuest* vkStream,
     const VkBufferCopy* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBufferCopy(
-    VulkanStreamGuest* vkStream,
-    VkBufferCopy* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageSubresourceLayers(
@@ -949,19 +499,9 @@ void reservedmarshal_VkImageSubresourceLayers(
     const VkImageSubresourceLayers* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageSubresourceLayers(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresourceLayers* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageCopy(
     VulkanStreamGuest* vkStream,
     const VkImageCopy* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageCopy(
-    VulkanStreamGuest* vkStream,
-    VkImageCopy* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageBlit(
@@ -969,19 +509,9 @@ void reservedmarshal_VkImageBlit(
     const VkImageBlit* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageBlit(
-    VulkanStreamGuest* vkStream,
-    VkImageBlit* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBufferImageCopy(
     VulkanStreamGuest* vkStream,
     const VkBufferImageCopy* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBufferImageCopy(
-    VulkanStreamGuest* vkStream,
-    VkBufferImageCopy* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkClearColorValue(
@@ -989,19 +519,9 @@ void reservedmarshal_VkClearColorValue(
     const VkClearColorValue* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkClearColorValue(
-    VulkanStreamGuest* vkStream,
-    VkClearColorValue* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkClearDepthStencilValue(
     VulkanStreamGuest* vkStream,
     const VkClearDepthStencilValue* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkClearDepthStencilValue(
-    VulkanStreamGuest* vkStream,
-    VkClearDepthStencilValue* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkClearValue(
@@ -1009,19 +529,9 @@ void reservedmarshal_VkClearValue(
     const VkClearValue* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkClearValue(
-    VulkanStreamGuest* vkStream,
-    VkClearValue* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkClearAttachment(
     VulkanStreamGuest* vkStream,
     const VkClearAttachment* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkClearAttachment(
-    VulkanStreamGuest* vkStream,
-    VkClearAttachment* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkClearRect(
@@ -1029,19 +539,9 @@ void reservedmarshal_VkClearRect(
     const VkClearRect* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkClearRect(
-    VulkanStreamGuest* vkStream,
-    VkClearRect* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageResolve(
     VulkanStreamGuest* vkStream,
     const VkImageResolve* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageResolve(
-    VulkanStreamGuest* vkStream,
-    VkImageResolve* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryBarrier(
@@ -1049,19 +549,9 @@ void reservedmarshal_VkMemoryBarrier(
     const VkMemoryBarrier* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkMemoryBarrier* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBufferMemoryBarrier(
     VulkanStreamGuest* vkStream,
     const VkBufferMemoryBarrier* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBufferMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkBufferMemoryBarrier* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageMemoryBarrier(
@@ -1069,19 +559,9 @@ void reservedmarshal_VkImageMemoryBarrier(
     const VkImageMemoryBarrier* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkImageMemoryBarrier* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkRenderPassBeginInfo(
     VulkanStreamGuest* vkStream,
     const VkRenderPassBeginInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkRenderPassBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassBeginInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDispatchIndirectCommand(
@@ -1089,19 +569,9 @@ void reservedmarshal_VkDispatchIndirectCommand(
     const VkDispatchIndirectCommand* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDispatchIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDispatchIndirectCommand* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDrawIndexedIndirectCommand(
     VulkanStreamGuest* vkStream,
     const VkDrawIndexedIndirectCommand* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDrawIndexedIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDrawIndexedIndirectCommand* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDrawIndirectCommand(
@@ -1109,29 +579,14 @@ void reservedmarshal_VkDrawIndirectCommand(
     const VkDrawIndirectCommand* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDrawIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDrawIndirectCommand* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBaseOutStructure(
     VulkanStreamGuest* vkStream,
     const VkBaseOutStructure* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkBaseOutStructure(
-    VulkanStreamGuest* vkStream,
-    VkBaseOutStructure* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBaseInStructure(
     VulkanStreamGuest* vkStream,
     const VkBaseInStructure* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBaseInStructure(
-    VulkanStreamGuest* vkStream,
-    VkBaseInStructure* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -1141,19 +596,9 @@ void reservedmarshal_VkPhysicalDeviceSubgroupProperties(
     const VkPhysicalDeviceSubgroupProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSubgroupProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSubgroupProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBindBufferMemoryInfo(
     VulkanStreamGuest* vkStream,
     const VkBindBufferMemoryInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBindBufferMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindBufferMemoryInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkBindImageMemoryInfo(
@@ -1161,19 +606,9 @@ void reservedmarshal_VkBindImageMemoryInfo(
     const VkBindImageMemoryInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkBindImageMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemoryInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDevice16BitStorageFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDevice16BitStorageFeatures* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDevice16BitStorageFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevice16BitStorageFeatures* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryDedicatedRequirements(
@@ -1181,19 +616,9 @@ void reservedmarshal_VkMemoryDedicatedRequirements(
     const VkMemoryDedicatedRequirements* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryDedicatedRequirements(
-    VulkanStreamGuest* vkStream,
-    VkMemoryDedicatedRequirements* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryDedicatedAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkMemoryDedicatedAllocateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryDedicatedAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryDedicatedAllocateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryAllocateFlagsInfo(
@@ -1201,19 +626,9 @@ void reservedmarshal_VkMemoryAllocateFlagsInfo(
     const VkMemoryAllocateFlagsInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryAllocateFlagsInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryAllocateFlagsInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceGroupRenderPassBeginInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupRenderPassBeginInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceGroupRenderPassBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupRenderPassBeginInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
@@ -1221,19 +636,9 @@ void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
     const VkDeviceGroupCommandBufferBeginInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceGroupCommandBufferBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupCommandBufferBeginInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceGroupSubmitInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupSubmitInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceGroupSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupSubmitInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceGroupBindSparseInfo(
@@ -1241,19 +646,9 @@ void reservedmarshal_VkDeviceGroupBindSparseInfo(
     const VkDeviceGroupBindSparseInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceGroupBindSparseInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupBindSparseInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBindBufferMemoryDeviceGroupInfo(
     VulkanStreamGuest* vkStream,
     const VkBindBufferMemoryDeviceGroupInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBindBufferMemoryDeviceGroupInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindBufferMemoryDeviceGroupInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
@@ -1261,19 +656,9 @@ void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
     const VkBindImageMemoryDeviceGroupInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkBindImageMemoryDeviceGroupInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemoryDeviceGroupInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceGroupProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceGroupProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceGroupProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceGroupProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
@@ -1281,19 +666,9 @@ void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
     const VkDeviceGroupDeviceCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceGroupDeviceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupDeviceCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBufferMemoryRequirementsInfo2(
     VulkanStreamGuest* vkStream,
     const VkBufferMemoryRequirementsInfo2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBufferMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkBufferMemoryRequirementsInfo2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageMemoryRequirementsInfo2(
@@ -1301,19 +676,9 @@ void reservedmarshal_VkImageMemoryRequirementsInfo2(
     const VkImageMemoryRequirementsInfo2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkImageMemoryRequirementsInfo2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageSparseMemoryRequirementsInfo2(
     VulkanStreamGuest* vkStream,
     const VkImageSparseMemoryRequirementsInfo2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageSparseMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkImageSparseMemoryRequirementsInfo2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryRequirements2(
@@ -1321,19 +686,9 @@ void reservedmarshal_VkMemoryRequirements2(
     const VkMemoryRequirements2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryRequirements2(
-    VulkanStreamGuest* vkStream,
-    VkMemoryRequirements2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSparseImageMemoryRequirements2(
     VulkanStreamGuest* vkStream,
     const VkSparseImageMemoryRequirements2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSparseImageMemoryRequirements2(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryRequirements2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceFeatures2(
@@ -1341,19 +696,9 @@ void reservedmarshal_VkPhysicalDeviceFeatures2(
     const VkPhysicalDeviceFeatures2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceFeatures2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceFeatures2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceProperties2(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceProperties2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceProperties2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProperties2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkFormatProperties2(
@@ -1361,19 +706,9 @@ void reservedmarshal_VkFormatProperties2(
     const VkFormatProperties2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkFormatProperties2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     const VkImageFormatProperties2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImageFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatProperties2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
@@ -1381,19 +716,9 @@ void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
     const VkPhysicalDeviceImageFormatInfo2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceImageFormatInfo2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceImageFormatInfo2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkQueueFamilyProperties2(
     VulkanStreamGuest* vkStream,
     const VkQueueFamilyProperties2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkQueueFamilyProperties2(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyProperties2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
@@ -1401,19 +726,9 @@ void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
     const VkPhysicalDeviceMemoryProperties2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceMemoryProperties2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMemoryProperties2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSparseImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     const VkSparseImageFormatProperties2* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSparseImageFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageFormatProperties2* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
@@ -1421,19 +736,9 @@ void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     const VkPhysicalDeviceSparseImageFormatInfo2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSparseImageFormatInfo2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDevicePointClippingProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDevicePointClippingProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDevicePointClippingProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevicePointClippingProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkInputAttachmentAspectReference(
@@ -1441,19 +746,9 @@ void reservedmarshal_VkInputAttachmentAspectReference(
     const VkInputAttachmentAspectReference* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkInputAttachmentAspectReference(
-    VulkanStreamGuest* vkStream,
-    VkInputAttachmentAspectReference* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkRenderPassInputAttachmentAspectCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassInputAttachmentAspectCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageViewUsageCreateInfo(
@@ -1461,19 +756,9 @@ void reservedmarshal_VkImageViewUsageCreateInfo(
     const VkImageViewUsageCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageViewUsageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageViewUsageCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineTessellationDomainOriginStateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineTessellationDomainOriginStateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkRenderPassMultiviewCreateInfo(
@@ -1481,19 +766,9 @@ void reservedmarshal_VkRenderPassMultiviewCreateInfo(
     const VkRenderPassMultiviewCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRenderPassMultiviewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassMultiviewCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceMultiviewFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceMultiviewFeatures* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceMultiviewFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewFeatures* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceMultiviewProperties(
@@ -1501,19 +776,9 @@ void reservedmarshal_VkPhysicalDeviceMultiviewProperties(
     const VkPhysicalDeviceMultiviewProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceMultiviewProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceVariablePointerFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceVariablePointerFeatures* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceVariablePointerFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceVariablePointerFeatures* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
@@ -1521,19 +786,9 @@ void reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     const VkPhysicalDeviceProtectedMemoryFeatures* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProtectedMemoryFeatures* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceProtectedMemoryProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceProtectedMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProtectedMemoryProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceQueueInfo2(
@@ -1541,19 +796,9 @@ void reservedmarshal_VkDeviceQueueInfo2(
     const VkDeviceQueueInfo2* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceQueueInfo2(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueInfo2* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkProtectedSubmitInfo(
     VulkanStreamGuest* vkStream,
     const VkProtectedSubmitInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkProtectedSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkProtectedSubmitInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSamplerYcbcrConversionCreateInfo(
@@ -1561,19 +806,9 @@ void reservedmarshal_VkSamplerYcbcrConversionCreateInfo(
     const VkSamplerYcbcrConversionCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSamplerYcbcrConversionCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSamplerYcbcrConversionInfo(
     VulkanStreamGuest* vkStream,
     const VkSamplerYcbcrConversionInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSamplerYcbcrConversionInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkBindImagePlaneMemoryInfo(
@@ -1581,19 +816,9 @@ void reservedmarshal_VkBindImagePlaneMemoryInfo(
     const VkBindImagePlaneMemoryInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkBindImagePlaneMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImagePlaneMemoryInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImagePlaneMemoryRequirementsInfo(
     VulkanStreamGuest* vkStream,
     const VkImagePlaneMemoryRequirementsInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImagePlaneMemoryRequirementsInfo(
-    VulkanStreamGuest* vkStream,
-    VkImagePlaneMemoryRequirementsInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
@@ -1601,19 +826,9 @@ void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     const VkPhysicalDeviceSamplerYcbcrConversionFeatures* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSamplerYcbcrConversionFeatures* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkSamplerYcbcrConversionImageFormatProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSamplerYcbcrConversionImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionImageFormatProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorUpdateTemplateEntry(
@@ -1621,19 +836,9 @@ void reservedmarshal_VkDescriptorUpdateTemplateEntry(
     const VkDescriptorUpdateTemplateEntry* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorUpdateTemplateEntry(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorUpdateTemplateEntry* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorUpdateTemplateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDescriptorUpdateTemplateCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDescriptorUpdateTemplateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorUpdateTemplateCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalMemoryProperties(
@@ -1641,19 +846,9 @@ void reservedmarshal_VkExternalMemoryProperties(
     const VkExternalMemoryProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalImageFormatInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceExternalImageFormatInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalImageFormatInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalImageFormatProperties(
@@ -1661,19 +856,9 @@ void reservedmarshal_VkExternalImageFormatProperties(
     const VkExternalImageFormatProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceExternalBufferInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalBufferInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceExternalBufferInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalBufferInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalBufferProperties(
@@ -1681,19 +866,9 @@ void reservedmarshal_VkExternalBufferProperties(
     const VkExternalBufferProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalBufferProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalBufferProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceIDProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceIDProperties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceIDProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceIDProperties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalMemoryImageCreateInfo(
@@ -1701,19 +876,9 @@ void reservedmarshal_VkExternalMemoryImageCreateInfo(
     const VkExternalMemoryImageCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalMemoryImageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryImageCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExternalMemoryBufferCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkExternalMemoryBufferCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExternalMemoryBufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryBufferCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExportMemoryAllocateInfo(
@@ -1721,19 +886,9 @@ void reservedmarshal_VkExportMemoryAllocateInfo(
     const VkExportMemoryAllocateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExportMemoryAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryAllocateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceExternalFenceInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalFenceInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceExternalFenceInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalFenceInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalFenceProperties(
@@ -1741,19 +896,9 @@ void reservedmarshal_VkExternalFenceProperties(
     const VkExternalFenceProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalFenceProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalFenceProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportFenceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkExportFenceCreateInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExportFenceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportFenceCreateInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExportSemaphoreCreateInfo(
@@ -1761,19 +906,9 @@ void reservedmarshal_VkExportSemaphoreCreateInfo(
     const VkExportSemaphoreCreateInfo* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExportSemaphoreCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportSemaphoreCreateInfo* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalSemaphoreInfo* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalSemaphoreInfo* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkExternalSemaphoreProperties(
@@ -1781,19 +916,9 @@ void reservedmarshal_VkExternalSemaphoreProperties(
     const VkExternalSemaphoreProperties* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalSemaphoreProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalSemaphoreProperties* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceMaintenance3Properties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceMaintenance3Properties* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceMaintenance3Properties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMaintenance3Properties* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDescriptorSetLayoutSupport(
@@ -1801,19 +926,9 @@ void reservedmarshal_VkDescriptorSetLayoutSupport(
     const VkDescriptorSetLayoutSupport* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorSetLayoutSupport(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutSupport* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceShaderDrawParameterFeatures* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderDrawParameterFeatures* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -1823,19 +938,9 @@ void reservedmarshal_VkSurfaceCapabilitiesKHR(
     const VkSurfaceCapabilitiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSurfaceCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSurfaceFormatKHR(
     VulkanStreamGuest* vkStream,
     const VkSurfaceFormatKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSurfaceFormatKHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceFormatKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -1845,19 +950,9 @@ void reservedmarshal_VkSwapchainCreateInfoKHR(
     const VkSwapchainCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSwapchainCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPresentInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkPresentInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkImageSwapchainCreateInfoKHR(
@@ -1865,19 +960,9 @@ void reservedmarshal_VkImageSwapchainCreateInfoKHR(
     const VkImageSwapchainCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImageSwapchainCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkBindImageMemorySwapchainInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkBindImageMemorySwapchainInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkBindImageMemorySwapchainInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemorySwapchainInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkAcquireNextImageInfoKHR(
@@ -1885,19 +970,9 @@ void reservedmarshal_VkAcquireNextImageInfoKHR(
     const VkAcquireNextImageInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAcquireNextImageInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkAcquireNextImageInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupPresentCapabilitiesKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceGroupPresentCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupPresentCapabilitiesKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDeviceGroupPresentInfoKHR(
@@ -1905,19 +980,9 @@ void reservedmarshal_VkDeviceGroupPresentInfoKHR(
     const VkDeviceGroupPresentInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceGroupPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupPresentInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupSwapchainCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupSwapchainCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -1927,19 +992,9 @@ void reservedmarshal_VkDisplayPropertiesKHR(
     const VkDisplayPropertiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPropertiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayModeParametersKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayModeParametersKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDisplayModeParametersKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeParametersKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDisplayModePropertiesKHR(
@@ -1947,19 +1002,9 @@ void reservedmarshal_VkDisplayModePropertiesKHR(
     const VkDisplayModePropertiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayModePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayModeCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayModeCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDisplayModeCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
@@ -1967,29 +1012,14 @@ void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
     const VkDisplayPlaneCapabilitiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPlaneCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayPlanePropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlanePropertiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPlanePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlanePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplaySurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplaySurfaceCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDisplaySurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplaySurfaceCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -1999,21 +1029,11 @@ void reservedmarshal_VkDisplayPresentInfoKHR(
     const VkDisplayPresentInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPresentInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_xlib_surface
 void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkXlibSurfaceCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkXlibSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkXlibSurfaceCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2023,21 +1043,11 @@ void reservedmarshal_VkXcbSurfaceCreateInfoKHR(
     const VkXcbSurfaceCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkXcbSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkXcbSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_wayland_surface
 void reservedmarshal_VkWaylandSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkWaylandSurfaceCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkWaylandSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWaylandSurfaceCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2047,11 +1057,6 @@ void reservedmarshal_VkMirSurfaceCreateInfoKHR(
     const VkMirSurfaceCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMirSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMirSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_android_surface
 void reservedmarshal_VkAndroidSurfaceCreateInfoKHR(
@@ -2059,21 +1064,11 @@ void reservedmarshal_VkAndroidSurfaceCreateInfoKHR(
     const VkAndroidSurfaceCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAndroidSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkAndroidSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_win32_surface
 void reservedmarshal_VkWin32SurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkWin32SurfaceCreateInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkWin32SurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWin32SurfaceCreateInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2101,19 +1096,9 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoKHR(
     const VkImportMemoryWin32HandleInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportMemoryWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryWin32HandleInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExportMemoryWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryWin32HandleInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryWin32HandlePropertiesKHR(
@@ -2121,19 +1106,9 @@ void reservedmarshal_VkMemoryWin32HandlePropertiesKHR(
     const VkMemoryWin32HandlePropertiesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryWin32HandlePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryWin32HandlePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkMemoryGetWin32HandleInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetWin32HandleInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2143,19 +1118,9 @@ void reservedmarshal_VkImportMemoryFdInfoKHR(
     const VkImportMemoryFdInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportMemoryFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryFdPropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkMemoryFdPropertiesKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMemoryFdPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryFdPropertiesKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryGetFdInfoKHR(
@@ -2163,21 +1128,11 @@ void reservedmarshal_VkMemoryGetFdInfoKHR(
     const VkMemoryGetFdInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_win32_keyed_mutex
 void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkWin32KeyedMutexAcquireReleaseInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWin32KeyedMutexAcquireReleaseInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2191,19 +1146,9 @@ void reservedmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     const VkImportSemaphoreWin32HandleInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportSemaphoreWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportSemaphoreWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkExportSemaphoreWin32HandleInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExportSemaphoreWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportSemaphoreWin32HandleInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
@@ -2211,19 +1156,9 @@ void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
     const VkD3D12FenceSubmitInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkD3D12FenceSubmitInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkD3D12FenceSubmitInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkSemaphoreGetWin32HandleInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSemaphoreGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreGetWin32HandleInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2233,19 +1168,9 @@ void reservedmarshal_VkImportSemaphoreFdInfoKHR(
     const VkImportSemaphoreFdInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportSemaphoreFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportSemaphoreFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSemaphoreGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkSemaphoreGetFdInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSemaphoreGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreGetFdInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2253,11 +1178,6 @@ void reservedunmarshal_VkSemaphoreGetFdInfoKHR(
 void reservedmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDevicePushDescriptorPropertiesKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevicePushDescriptorPropertiesKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2269,29 +1189,14 @@ void reservedmarshal_VkRectLayerKHR(
     const VkRectLayerKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRectLayerKHR(
-    VulkanStreamGuest* vkStream,
-    VkRectLayerKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPresentRegionKHR(
     VulkanStreamGuest* vkStream,
     const VkPresentRegionKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPresentRegionKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentRegionKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPresentRegionsKHR(
     VulkanStreamGuest* vkStream,
     const VkPresentRegionsKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPresentRegionsKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentRegionsKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2303,19 +1208,9 @@ void reservedmarshal_VkAttachmentDescription2KHR(
     const VkAttachmentDescription2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAttachmentDescription2KHR(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentDescription2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkAttachmentReference2KHR(
     VulkanStreamGuest* vkStream,
     const VkAttachmentReference2KHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkAttachmentReference2KHR(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentReference2KHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSubpassDescription2KHR(
@@ -2323,19 +1218,9 @@ void reservedmarshal_VkSubpassDescription2KHR(
     const VkSubpassDescription2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSubpassDescription2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDescription2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSubpassDependency2KHR(
     VulkanStreamGuest* vkStream,
     const VkSubpassDependency2KHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSubpassDependency2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDependency2KHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkRenderPassCreateInfo2KHR(
@@ -2343,19 +1228,9 @@ void reservedmarshal_VkRenderPassCreateInfo2KHR(
     const VkRenderPassCreateInfo2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRenderPassCreateInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassCreateInfo2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSubpassBeginInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkSubpassBeginInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSubpassBeginInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassBeginInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkSubpassEndInfoKHR(
@@ -2363,21 +1238,11 @@ void reservedmarshal_VkSubpassEndInfoKHR(
     const VkSubpassEndInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSubpassEndInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassEndInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_shared_presentable_image
 void reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     const VkSharedPresentSurfaceCapabilitiesKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkSharedPresentSurfaceCapabilitiesKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2391,29 +1256,14 @@ void reservedmarshal_VkImportFenceWin32HandleInfoKHR(
     const VkImportFenceWin32HandleInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportFenceWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportFenceWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportFenceWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkExportFenceWin32HandleInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExportFenceWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportFenceWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkFenceGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkFenceGetWin32HandleInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkFenceGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkFenceGetWin32HandleInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2423,19 +1273,9 @@ void reservedmarshal_VkImportFenceFdInfoKHR(
     const VkImportFenceFdInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportFenceFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportFenceFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkFenceGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkFenceGetFdInfoKHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkFenceGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkFenceGetFdInfoKHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2447,29 +1287,14 @@ void reservedmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     const VkPhysicalDeviceSurfaceInfo2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSurfaceInfo2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSurfaceCapabilities2KHR(
     VulkanStreamGuest* vkStream,
     const VkSurfaceCapabilities2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSurfaceCapabilities2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilities2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSurfaceFormat2KHR(
     VulkanStreamGuest* vkStream,
     const VkSurfaceFormat2KHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSurfaceFormat2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceFormat2KHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2481,19 +1306,9 @@ void reservedmarshal_VkDisplayProperties2KHR(
     const VkDisplayProperties2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayProperties2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayPlaneProperties2KHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlaneProperties2KHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDisplayPlaneProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneProperties2KHR* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDisplayModeProperties2KHR(
@@ -2501,29 +1316,14 @@ void reservedmarshal_VkDisplayModeProperties2KHR(
     const VkDisplayModeProperties2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayModeProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeProperties2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayPlaneInfo2KHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlaneInfo2KHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPlaneInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneInfo2KHR* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDisplayPlaneCapabilities2KHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlaneCapabilities2KHR* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDisplayPlaneCapabilities2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneCapabilities2KHR* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2541,11 +1341,6 @@ void reservedmarshal_VkImageFormatListCreateInfoKHR(
     const VkImageFormatListCreateInfoKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImageFormatListCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatListCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_sampler_ycbcr_conversion
 #endif
@@ -2561,21 +1356,11 @@ void reservedmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
     const VkPhysicalDevice8BitStorageFeaturesKHR* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevice8BitStorageFeaturesKHR* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_KHR_shader_float16_int8
 void reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceShaderFloat16Int8Features* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderFloat16Int8Features* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2585,21 +1370,11 @@ void reservedmarshal_VkNativeBufferANDROID(
     const VkNativeBufferANDROID* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkNativeBufferANDROID(
-    VulkanStreamGuest* vkStream,
-    VkNativeBufferANDROID* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_EXT_debug_report
 void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugReportCallbackCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDebugReportCallbackCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugReportCallbackCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2615,11 +1390,6 @@ void reservedmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     const VkPipelineRasterizationStateRasterizationOrderAMD* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationStateRasterizationOrderAMD* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_AMD_shader_trinary_minmax
 #endif
@@ -2631,29 +1401,14 @@ void reservedmarshal_VkDebugMarkerObjectNameInfoEXT(
     const VkDebugMarkerObjectNameInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDebugMarkerObjectNameInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerObjectNameInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugMarkerObjectTagInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDebugMarkerObjectTagInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerObjectTagInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDebugMarkerMarkerInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugMarkerMarkerInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDebugMarkerMarkerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerMarkerInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2665,29 +1420,14 @@ void reservedmarshal_VkDedicatedAllocationImageCreateInfoNV(
     const VkDedicatedAllocationImageCreateInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDedicatedAllocationImageCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationImageCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkDedicatedAllocationBufferCreateInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDedicatedAllocationBufferCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationBufferCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkDedicatedAllocationMemoryAllocateInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationMemoryAllocateInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2705,11 +1445,6 @@ void reservedmarshal_VkTextureLODGatherFormatPropertiesAMD(
     const VkTextureLODGatherFormatPropertiesAMD* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkTextureLODGatherFormatPropertiesAMD(
-    VulkanStreamGuest* vkStream,
-    VkTextureLODGatherFormatPropertiesAMD* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_AMD_shader_info
 void reservedmarshal_VkShaderResourceUsageAMD(
@@ -2717,19 +1452,9 @@ void reservedmarshal_VkShaderResourceUsageAMD(
     const VkShaderResourceUsageAMD* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkShaderResourceUsageAMD(
-    VulkanStreamGuest* vkStream,
-    VkShaderResourceUsageAMD* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkShaderStatisticsInfoAMD(
     VulkanStreamGuest* vkStream,
     const VkShaderStatisticsInfoAMD* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkShaderStatisticsInfoAMD(
-    VulkanStreamGuest* vkStream,
-    VkShaderStatisticsInfoAMD* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2743,11 +1468,6 @@ void reservedmarshal_VkExternalImageFormatPropertiesNV(
     const VkExternalImageFormatPropertiesNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalImageFormatPropertiesNV(
-    VulkanStreamGuest* vkStream,
-    VkExternalImageFormatPropertiesNV* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_NV_external_memory
 void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
@@ -2755,19 +1475,9 @@ void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
     const VkExternalMemoryImageCreateInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkExternalMemoryImageCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryImageCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryAllocateInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExportMemoryAllocateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryAllocateInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2777,19 +1487,9 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoNV(
     const VkImportMemoryWin32HandleInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportMemoryWin32HandleInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryWin32HandleInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryWin32HandleInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExportMemoryWin32HandleInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryWin32HandleInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2799,11 +1499,6 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     const VkWin32KeyedMutexAcquireReleaseInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkWin32KeyedMutexAcquireReleaseInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_EXT_validation_flags
 void reservedmarshal_VkValidationFlagsEXT(
@@ -2811,21 +1506,11 @@ void reservedmarshal_VkValidationFlagsEXT(
     const VkValidationFlagsEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkValidationFlagsEXT(
-    VulkanStreamGuest* vkStream,
-    VkValidationFlagsEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_NN_vi_surface
 void reservedmarshal_VkViSurfaceCreateInfoNN(
     VulkanStreamGuest* vkStream,
     const VkViSurfaceCreateInfoNN* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkViSurfaceCreateInfoNN(
-    VulkanStreamGuest* vkStream,
-    VkViSurfaceCreateInfoNN* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2839,29 +1524,14 @@ void reservedmarshal_VkConditionalRenderingBeginInfoEXT(
     const VkConditionalRenderingBeginInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkConditionalRenderingBeginInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkConditionalRenderingBeginInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceConditionalRenderingFeaturesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceConditionalRenderingFeaturesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkCommandBufferInheritanceConditionalRenderingInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferInheritanceConditionalRenderingInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -2871,19 +1541,9 @@ void reservedmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
     const VkDeviceGeneratedCommandsFeaturesNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGeneratedCommandsFeaturesNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceGeneratedCommandsLimitsNVX(
     VulkanStreamGuest* vkStream,
     const VkDeviceGeneratedCommandsLimitsNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceGeneratedCommandsLimitsNVX(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGeneratedCommandsLimitsNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkIndirectCommandsTokenNVX(
@@ -2891,19 +1551,9 @@ void reservedmarshal_VkIndirectCommandsTokenNVX(
     const VkIndirectCommandsTokenNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkIndirectCommandsTokenNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsTokenNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkIndirectCommandsLayoutTokenNVX(
     VulkanStreamGuest* vkStream,
     const VkIndirectCommandsLayoutTokenNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkIndirectCommandsLayoutTokenNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsLayoutTokenNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
@@ -2911,19 +1561,9 @@ void reservedmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
     const VkIndirectCommandsLayoutCreateInfoNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsLayoutCreateInfoNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkCmdProcessCommandsInfoNVX(
     VulkanStreamGuest* vkStream,
     const VkCmdProcessCommandsInfoNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkCmdProcessCommandsInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkCmdProcessCommandsInfoNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
@@ -2931,19 +1571,9 @@ void reservedmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
     const VkCmdReserveSpaceForCommandsInfoNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkCmdReserveSpaceForCommandsInfoNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkObjectTableCreateInfoNVX(
     VulkanStreamGuest* vkStream,
     const VkObjectTableCreateInfoNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkObjectTableCreateInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableCreateInfoNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkObjectTableEntryNVX(
@@ -2951,19 +1581,9 @@ void reservedmarshal_VkObjectTableEntryNVX(
     const VkObjectTableEntryNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkObjectTableEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableEntryNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkObjectTablePipelineEntryNVX(
     VulkanStreamGuest* vkStream,
     const VkObjectTablePipelineEntryNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkObjectTablePipelineEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTablePipelineEntryNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkObjectTableDescriptorSetEntryNVX(
@@ -2971,19 +1591,9 @@ void reservedmarshal_VkObjectTableDescriptorSetEntryNVX(
     const VkObjectTableDescriptorSetEntryNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkObjectTableDescriptorSetEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableDescriptorSetEntryNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkObjectTableVertexBufferEntryNVX(
     VulkanStreamGuest* vkStream,
     const VkObjectTableVertexBufferEntryNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkObjectTableVertexBufferEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableVertexBufferEntryNVX* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkObjectTableIndexBufferEntryNVX(
@@ -2991,19 +1601,9 @@ void reservedmarshal_VkObjectTableIndexBufferEntryNVX(
     const VkObjectTableIndexBufferEntryNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkObjectTableIndexBufferEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableIndexBufferEntryNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkObjectTablePushConstantEntryNVX(
     VulkanStreamGuest* vkStream,
     const VkObjectTablePushConstantEntryNVX* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkObjectTablePushConstantEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTablePushConstantEntryNVX* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3013,19 +1613,9 @@ void reservedmarshal_VkViewportWScalingNV(
     const VkViewportWScalingNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkViewportWScalingNV(
-    VulkanStreamGuest* vkStream,
-    VkViewportWScalingNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkPipelineViewportWScalingStateCreateInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportWScalingStateCreateInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3039,11 +1629,6 @@ void reservedmarshal_VkSurfaceCapabilities2EXT(
     const VkSurfaceCapabilities2EXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSurfaceCapabilities2EXT(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilities2EXT* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_EXT_display_control
 void reservedmarshal_VkDisplayPowerInfoEXT(
@@ -3051,19 +1636,9 @@ void reservedmarshal_VkDisplayPowerInfoEXT(
     const VkDisplayPowerInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayPowerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPowerInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDeviceEventInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDeviceEventInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDeviceEventInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDeviceEventInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDisplayEventInfoEXT(
@@ -3071,19 +1646,9 @@ void reservedmarshal_VkDisplayEventInfoEXT(
     const VkDisplayEventInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDisplayEventInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDisplayEventInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSwapchainCounterCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkSwapchainCounterCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSwapchainCounterCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSwapchainCounterCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3093,19 +1658,9 @@ void reservedmarshal_VkRefreshCycleDurationGOOGLE(
     const VkRefreshCycleDurationGOOGLE* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRefreshCycleDurationGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkRefreshCycleDurationGOOGLE* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPastPresentationTimingGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkPastPresentationTimingGOOGLE* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPastPresentationTimingGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPastPresentationTimingGOOGLE* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPresentTimeGOOGLE(
@@ -3113,19 +1668,9 @@ void reservedmarshal_VkPresentTimeGOOGLE(
     const VkPresentTimeGOOGLE* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPresentTimeGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPresentTimeGOOGLE* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPresentTimesInfoGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkPresentTimesInfoGOOGLE* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPresentTimesInfoGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPresentTimesInfoGOOGLE* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3141,11 +1686,6 @@ void reservedmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     const VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_NV_viewport_swizzle
 void reservedmarshal_VkViewportSwizzleNV(
@@ -3153,19 +1693,9 @@ void reservedmarshal_VkViewportSwizzleNV(
     const VkViewportSwizzleNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkViewportSwizzleNV(
-    VulkanStreamGuest* vkStream,
-    VkViewportSwizzleNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkPipelineViewportSwizzleStateCreateInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportSwizzleStateCreateInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3175,19 +1705,9 @@ void reservedmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     const VkPhysicalDeviceDiscardRectanglePropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDiscardRectanglePropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineDiscardRectangleStateCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDiscardRectangleStateCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3197,19 +1717,9 @@ void reservedmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     const VkPhysicalDeviceConservativeRasterizationPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceConservativeRasterizationPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineRasterizationConservativeStateCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationConservativeStateCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3221,19 +1731,9 @@ void reservedmarshal_VkXYColorEXT(
     const VkXYColorEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkXYColorEXT(
-    VulkanStreamGuest* vkStream,
-    VkXYColorEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkHdrMetadataEXT(
     VulkanStreamGuest* vkStream,
     const VkHdrMetadataEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkHdrMetadataEXT(
-    VulkanStreamGuest* vkStream,
-    VkHdrMetadataEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3243,21 +1743,11 @@ void reservedmarshal_VkIOSSurfaceCreateInfoMVK(
     const VkIOSSurfaceCreateInfoMVK* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkIOSSurfaceCreateInfoMVK(
-    VulkanStreamGuest* vkStream,
-    VkIOSSurfaceCreateInfoMVK* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_MVK_macos_surface
 void reservedmarshal_VkMacOSSurfaceCreateInfoMVK(
     VulkanStreamGuest* vkStream,
     const VkMacOSSurfaceCreateInfoMVK* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMacOSSurfaceCreateInfoMVK(
-    VulkanStreamGuest* vkStream,
-    VkMacOSSurfaceCreateInfoMVK* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3271,19 +1761,9 @@ void reservedmarshal_VkDebugUtilsObjectNameInfoEXT(
     const VkDebugUtilsObjectNameInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDebugUtilsObjectNameInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsObjectNameInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDebugUtilsObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugUtilsObjectTagInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDebugUtilsObjectTagInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsObjectTagInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkDebugUtilsLabelEXT(
@@ -3291,29 +1771,14 @@ void reservedmarshal_VkDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDebugUtilsLabelEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsLabelEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugUtilsMessengerCallbackDataEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDebugUtilsMessengerCallbackDataEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsMessengerCallbackDataEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugUtilsMessengerCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDebugUtilsMessengerCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsMessengerCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3323,19 +1788,9 @@ void reservedmarshal_VkAndroidHardwareBufferUsageANDROID(
     const VkAndroidHardwareBufferUsageANDROID* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAndroidHardwareBufferUsageANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferUsageANDROID* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     VulkanStreamGuest* vkStream,
     const VkAndroidHardwareBufferPropertiesANDROID* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkAndroidHardwareBufferPropertiesANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferPropertiesANDROID* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
@@ -3343,19 +1798,9 @@ void reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     const VkAndroidHardwareBufferFormatPropertiesANDROID* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferFormatPropertiesANDROID* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     VulkanStreamGuest* vkStream,
     const VkImportAndroidHardwareBufferInfoANDROID* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImportAndroidHardwareBufferInfoANDROID(
-    VulkanStreamGuest* vkStream,
-    VkImportAndroidHardwareBufferInfoANDROID* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
@@ -3363,19 +1808,9 @@ void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     const VkMemoryGetAndroidHardwareBufferInfoANDROID* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetAndroidHardwareBufferInfoANDROID* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkExternalFormatANDROID(
     VulkanStreamGuest* vkStream,
     const VkExternalFormatANDROID* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkExternalFormatANDROID(
-    VulkanStreamGuest* vkStream,
-    VkExternalFormatANDROID* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3385,19 +1820,9 @@ void reservedmarshal_VkSamplerReductionModeCreateInfoEXT(
     const VkSamplerReductionModeCreateInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSamplerReductionModeCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSamplerReductionModeCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3415,19 +1840,9 @@ void reservedmarshal_VkSampleLocationEXT(
     const VkSampleLocationEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkSampleLocationEXT(
-    VulkanStreamGuest* vkStream,
-    VkSampleLocationEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSampleLocationsInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkSampleLocationsInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSampleLocationsInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSampleLocationsInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkAttachmentSampleLocationsEXT(
@@ -3435,19 +1850,9 @@ void reservedmarshal_VkAttachmentSampleLocationsEXT(
     const VkAttachmentSampleLocationsEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkAttachmentSampleLocationsEXT(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentSampleLocationsEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkSubpassSampleLocationsEXT(
     VulkanStreamGuest* vkStream,
     const VkSubpassSampleLocationsEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkSubpassSampleLocationsEXT(
-    VulkanStreamGuest* vkStream,
-    VkSubpassSampleLocationsEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
@@ -3455,19 +1860,9 @@ void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     const VkRenderPassSampleLocationsBeginInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassSampleLocationsBeginInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineSampleLocationsStateCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineSampleLocationsStateCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
@@ -3475,19 +1870,9 @@ void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     const VkPhysicalDeviceSampleLocationsPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSampleLocationsPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMultisamplePropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkMultisamplePropertiesEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkMultisamplePropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkMultisamplePropertiesEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3497,29 +1882,14 @@ void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     const VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineColorBlendAdvancedStateCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendAdvancedStateCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3529,21 +1899,11 @@ void reservedmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     const VkPipelineCoverageToColorStateCreateInfoNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCoverageToColorStateCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_NV_framebuffer_mixed_samples
 void reservedmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkPipelineCoverageModulationStateCreateInfoNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCoverageModulationStateCreateInfoNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3557,19 +1917,9 @@ void reservedmarshal_VkValidationCacheCreateInfoEXT(
     const VkValidationCacheCreateInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkValidationCacheCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkValidationCacheCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkShaderModuleValidationCacheCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkShaderModuleValidationCacheCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3579,19 +1929,9 @@ void reservedmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
     const VkDescriptorSetLayoutBindingFlagsCreateInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutBindingFlagsCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceDescriptorIndexingFeaturesEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDescriptorIndexingFeaturesEXT* forUnmarshaling,
     uint8_t** ptr);
 
 void reservedmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
@@ -3599,29 +1939,14 @@ void reservedmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
     const VkPhysicalDeviceDescriptorIndexingPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDescriptorIndexingPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetVariableDescriptorCountAllocateInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetVariableDescriptorCountAllocateInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetVariableDescriptorCountLayoutSupportEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetVariableDescriptorCountLayoutSupportEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3633,11 +1958,6 @@ void reservedmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     const VkDeviceQueueGlobalPriorityCreateInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueGlobalPriorityCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_EXT_external_memory_host
 void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
@@ -3645,29 +1965,14 @@ void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
     const VkImportMemoryHostPointerInfoEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportMemoryHostPointerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryHostPointerInfoEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkMemoryHostPointerPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkMemoryHostPointerPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkMemoryHostPointerPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkMemoryHostPointerPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalMemoryHostPropertiesEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalMemoryHostPropertiesEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3679,11 +1984,6 @@ void reservedmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     const VkPhysicalDeviceShaderCorePropertiesAMD* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderCorePropertiesAMD* forUnmarshaling,
-    uint8_t** ptr);
-
 #endif
 #ifdef VK_EXT_vertex_attribute_divisor
 void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
@@ -3691,29 +1991,14 @@ void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     const VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkVertexInputBindingDivisorDescriptionEXT(
     VulkanStreamGuest* vkStream,
     const VkVertexInputBindingDivisorDescriptionEXT* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkVertexInputBindingDivisorDescriptionEXT(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputBindingDivisorDescriptionEXT* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineVertexInputDivisorStateCreateInfoEXT* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineVertexInputDivisorStateCreateInfoEXT* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3725,19 +2010,9 @@ void reservedmarshal_VkQueueFamilyCheckpointPropertiesNV(
     const VkQueueFamilyCheckpointPropertiesNV* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkQueueFamilyCheckpointPropertiesNV(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyCheckpointPropertiesNV* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkCheckpointDataNV(
     VulkanStreamGuest* vkStream,
     const VkCheckpointDataNV* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkCheckpointDataNV(
-    VulkanStreamGuest* vkStream,
-    VkCheckpointDataNV* forUnmarshaling,
     uint8_t** ptr);
 
 #endif
@@ -3749,29 +2024,14 @@ void reservedmarshal_VkImportColorBufferGOOGLE(
     const VkImportColorBufferGOOGLE* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportColorBufferGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportColorBufferGOOGLE* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImportBufferGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkImportBufferGOOGLE* forMarshaling,
     uint8_t** ptr);
 
-void reservedunmarshal_VkImportBufferGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportBufferGOOGLE* forUnmarshaling,
-    uint8_t** ptr);
-
 void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkImportPhysicalAddressGOOGLE* forMarshaling,
-    uint8_t** ptr);
-
-void reservedunmarshal_VkImportPhysicalAddressGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportPhysicalAddressGOOGLE* forUnmarshaling,
     uint8_t** ptr);
 
 #endif

@@ -28,6 +28,8 @@
 #include "goldfish_vk_extension_structs_guest.h"
 #include "goldfish_vk_private_defs.h"
 
+#include "Resources.h"
+
 
 namespace goldfish_vk {
 
@@ -118,62 +120,6 @@ void reservedmarshal_VkApplicationInfo(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkApplicationInfo(
-    VulkanStreamGuest* vkStream,
-    VkApplicationInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
-    {
-        // WARNING PTR CHECK
-        const char* check_pApplicationName;
-        memcpy((char*)check_pApplicationName, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pApplicationName);
-        *ptr += 8;
-        if (forUnmarshaling->pApplicationName)
-        {
-            if (!(check_pApplicationName))
-            {
-                fprintf(stderr, "fatal: forUnmarshaling->pApplicationName inconsistent between guest and host\n");
-            }
-            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pApplicationName, ptr);
-        }
-    }
-    else
-    {
-        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pApplicationName, ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->applicationVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
-    {
-        // WARNING PTR CHECK
-        const char* check_pEngineName;
-        memcpy((char*)check_pEngineName, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pEngineName);
-        *ptr += 8;
-        if (forUnmarshaling->pEngineName)
-        {
-            if (!(check_pEngineName))
-            {
-                fprintf(stderr, "fatal: forUnmarshaling->pEngineName inconsistent between guest and host\n");
-            }
-            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pEngineName, ptr);
-        }
-    }
-    else
-    {
-        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pEngineName, ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->engineVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->apiVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkInstanceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkInstanceCreateInfo* forMarshaling,
@@ -185,8 +131,8 @@ void reservedmarshal_VkInstanceCreateInfo(
     memcpy(*ptr, (VkInstanceCreateFlags*)&forMarshaling->flags, sizeof(VkInstanceCreateFlags));
     *ptr += sizeof(VkInstanceCreateFlags);
     // WARNING PTR CHECK
-    uint64_t cgen_var_4 = (uint64_t)(uintptr_t)forMarshaling->pApplicationInfo;
-    memcpy((*ptr), &cgen_var_4, 8);
+    uint64_t cgen_var_2 = (uint64_t)(uintptr_t)forMarshaling->pApplicationInfo;
+    memcpy((*ptr), &cgen_var_2, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pApplicationInfo)
@@ -235,45 +181,14 @@ void reservedmarshal_VkInstanceCreateInfo(
     }
 }
 
-void reservedunmarshal_VkInstanceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkInstanceCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkInstanceCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkInstanceCreateFlags));
-    *ptr += sizeof(VkInstanceCreateFlags);
-    // WARNING PTR CHECK
-    const VkApplicationInfo* check_pApplicationInfo;
-    memcpy((VkApplicationInfo*)check_pApplicationInfo, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pApplicationInfo);
-    *ptr += 8;
-    if (forUnmarshaling->pApplicationInfo)
-    {
-        if (!(check_pApplicationInfo))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pApplicationInfo inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkApplicationInfo(vkStream, (VkApplicationInfo*)(forUnmarshaling->pApplicationInfo), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->enabledLayerCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledLayerNames, ptr);
-    memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledExtensionNames, ptr);
-}
-
 void reservedmarshal_VkAllocationCallbacks(
     VulkanStreamGuest* vkStream,
     const VkAllocationCallbacks* forMarshaling,
     uint8_t** ptr)
 {
     // WARNING PTR CHECK
-    uint64_t cgen_var_6 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    memcpy((*ptr), &cgen_var_6, 8);
+    uint64_t cgen_var_3 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
+    memcpy((*ptr), &cgen_var_3, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pUserData)
@@ -281,61 +196,25 @@ void reservedmarshal_VkAllocationCallbacks(
         memcpy(*ptr, (void*)forMarshaling->pUserData, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
-    uint64_t cgen_var_7 = (uint64_t)forMarshaling->pfnAllocation;
+    uint64_t cgen_var_4 = (uint64_t)forMarshaling->pfnAllocation;
+    memcpy((*ptr), &cgen_var_4, 8);
+    android::base::Stream::toBe64((uint8_t*)(*ptr));
+    *ptr += 8;
+    uint64_t cgen_var_5 = (uint64_t)forMarshaling->pfnReallocation;
+    memcpy((*ptr), &cgen_var_5, 8);
+    android::base::Stream::toBe64((uint8_t*)(*ptr));
+    *ptr += 8;
+    uint64_t cgen_var_6 = (uint64_t)forMarshaling->pfnFree;
+    memcpy((*ptr), &cgen_var_6, 8);
+    android::base::Stream::toBe64((uint8_t*)(*ptr));
+    *ptr += 8;
+    uint64_t cgen_var_7 = (uint64_t)forMarshaling->pfnInternalAllocation;
     memcpy((*ptr), &cgen_var_7, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
-    uint64_t cgen_var_8 = (uint64_t)forMarshaling->pfnReallocation;
+    uint64_t cgen_var_8 = (uint64_t)forMarshaling->pfnInternalFree;
     memcpy((*ptr), &cgen_var_8, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-    uint64_t cgen_var_9 = (uint64_t)forMarshaling->pfnFree;
-    memcpy((*ptr), &cgen_var_9, 8);
-    android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-    uint64_t cgen_var_10 = (uint64_t)forMarshaling->pfnInternalAllocation;
-    memcpy((*ptr), &cgen_var_10, 8);
-    android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-    uint64_t cgen_var_11 = (uint64_t)forMarshaling->pfnInternalFree;
-    memcpy((*ptr), &cgen_var_11, 8);
-    android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-}
-
-void reservedunmarshal_VkAllocationCallbacks(
-    VulkanStreamGuest* vkStream,
-    VkAllocationCallbacks* forUnmarshaling,
-    uint8_t** ptr)
-{
-    // WARNING PTR CHECK
-    void* check_pUserData;
-    memcpy((void*)check_pUserData, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pUserData);
-    *ptr += 8;
-    if (forUnmarshaling->pUserData)
-    {
-        if (!(check_pUserData))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pUserData, *ptr, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-    memcpy((PFN_vkAllocationFunction*)&forUnmarshaling->pfnAllocation, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnAllocation);
-    *ptr += 8;
-    memcpy((PFN_vkReallocationFunction*)&forUnmarshaling->pfnReallocation, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnReallocation);
-    *ptr += 8;
-    memcpy((PFN_vkFreeFunction*)&forUnmarshaling->pfnFree, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnFree);
-    *ptr += 8;
-    memcpy((PFN_vkInternalAllocationNotification*)&forUnmarshaling->pfnInternalAllocation, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnInternalAllocation);
-    *ptr += 8;
-    memcpy((PFN_vkInternalFreeNotification*)&forUnmarshaling->pfnInternalFree, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnInternalFree);
     *ptr += 8;
 }
 
@@ -456,123 +335,6 @@ void reservedmarshal_VkPhysicalDeviceFeatures(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkBool32*)&forUnmarshaling->robustBufferAccess, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->fullDrawIndexUint32, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->imageCubeArray, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->independentBlend, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->geometryShader, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->tessellationShader, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sampleRateShading, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->dualSrcBlend, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->logicOp, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->multiDrawIndirect, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->drawIndirectFirstInstance, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->depthClamp, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->depthBiasClamp, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->fillModeNonSolid, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->depthBounds, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->wideLines, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->largePoints, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->alphaToOne, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->multiViewport, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->samplerAnisotropy, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->textureCompressionETC2, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->textureCompressionASTC_LDR, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->textureCompressionBC, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->occlusionQueryPrecise, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->pipelineStatisticsQuery, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->vertexPipelineStoresAndAtomics, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->fragmentStoresAndAtomics, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderTessellationAndGeometryPointSize, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderImageGatherExtended, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageExtendedFormats, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageMultisample, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageReadWithoutFormat, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageWriteWithoutFormat, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderUniformBufferArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderSampledImageArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageBufferArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderClipDistance, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderCullDistance, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderFloat64, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInt64, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInt16, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderResourceResidency, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderResourceMinLod, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseBinding, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidencyBuffer, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidencyImage2D, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidencyImage3D, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidency2Samples, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidency4Samples, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidency8Samples, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidency16Samples, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->sparseResidencyAliased, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->variableMultisampleRate, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->inheritedQueries, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkFormatProperties* forMarshaling,
@@ -583,19 +345,6 @@ void reservedmarshal_VkFormatProperties(
     memcpy(*ptr, (VkFormatFeatureFlags*)&forMarshaling->optimalTilingFeatures, sizeof(VkFormatFeatureFlags));
     *ptr += sizeof(VkFormatFeatureFlags);
     memcpy(*ptr, (VkFormatFeatureFlags*)&forMarshaling->bufferFeatures, sizeof(VkFormatFeatureFlags));
-    *ptr += sizeof(VkFormatFeatureFlags);
-}
-
-void reservedunmarshal_VkFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkFormatProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkFormatFeatureFlags*)&forUnmarshaling->linearTilingFeatures, *ptr, sizeof(VkFormatFeatureFlags));
-    *ptr += sizeof(VkFormatFeatureFlags);
-    memcpy((VkFormatFeatureFlags*)&forUnmarshaling->optimalTilingFeatures, *ptr, sizeof(VkFormatFeatureFlags));
-    *ptr += sizeof(VkFormatFeatureFlags);
-    memcpy((VkFormatFeatureFlags*)&forUnmarshaling->bufferFeatures, *ptr, sizeof(VkFormatFeatureFlags));
     *ptr += sizeof(VkFormatFeatureFlags);
 }
 
@@ -612,19 +361,6 @@ void reservedmarshal_VkExtent3D(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkExtent3D(
-    VulkanStreamGuest* vkStream,
-    VkExtent3D* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->width, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->height, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->depth, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkImageFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkImageFormatProperties* forMarshaling,
@@ -638,22 +374,6 @@ void reservedmarshal_VkImageFormatProperties(
     memcpy(*ptr, (VkSampleCountFlags*)&forMarshaling->sampleCounts, sizeof(VkSampleCountFlags));
     *ptr += sizeof(VkSampleCountFlags);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->maxResourceSize, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->maxExtent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxMipLevels, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxArrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkDeviceSize*)&forUnmarshaling->maxResourceSize, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -794,8 +514,8 @@ void reservedmarshal_VkPhysicalDeviceLimits(
     *ptr += 2 * sizeof(float);
     memcpy(*ptr, (uint32_t*)&forMarshaling->viewportSubPixelBits, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_18 = (uint64_t)forMarshaling->minMemoryMapAlignment;
-    memcpy((*ptr), &cgen_var_18, 8);
+    uint64_t cgen_var_9 = (uint64_t)forMarshaling->minMemoryMapAlignment;
+    memcpy((*ptr), &cgen_var_9, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->minTexelBufferOffsetAlignment, sizeof(VkDeviceSize));
@@ -878,226 +598,6 @@ void reservedmarshal_VkPhysicalDeviceLimits(
     *ptr += sizeof(VkDeviceSize);
 }
 
-void reservedunmarshal_VkPhysicalDeviceLimits(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceLimits* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->maxImageDimension1D, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageDimension2D, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageDimension3D, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageDimensionCube, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageArrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTexelBufferElements, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxUniformBufferRange, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxStorageBufferRange, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPushConstantsSize, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxMemoryAllocationCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxSamplerAllocationCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDeviceSize*)&forUnmarshaling->bufferImageGranularity, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->sparseAddressSpaceSize, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((uint32_t*)&forUnmarshaling->maxBoundDescriptorSets, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorSamplers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUniformBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorStorageBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorSampledImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorStorageImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorInputAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageResources, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetSamplers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUniformBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUniformBuffersDynamic, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetStorageBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetStorageBuffersDynamic, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetSampledImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetStorageImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetInputAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexInputAttributes, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexInputBindings, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexInputAttributeOffset, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexInputBindingStride, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationGenerationLevel, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationPatchSize, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationControlPerVertexInputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationControlPerVertexOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationControlPerPatchOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationControlTotalOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationEvaluationInputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTessellationEvaluationOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxGeometryShaderInvocations, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxGeometryInputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxGeometryOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxGeometryOutputVertices, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxGeometryTotalOutputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFragmentInputComponents, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFragmentOutputAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFragmentDualSrcAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFragmentCombinedOutputResources, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxComputeSharedMemorySize, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->maxComputeWorkGroupCount, *ptr, 3 * sizeof(uint32_t));
-    *ptr += 3 * sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxComputeWorkGroupInvocations, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->maxComputeWorkGroupSize, *ptr, 3 * sizeof(uint32_t));
-    *ptr += 3 * sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->subPixelPrecisionBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->subTexelPrecisionBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->mipmapPrecisionBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDrawIndexedIndexValue, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDrawIndirectCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((float*)&forUnmarshaling->maxSamplerLodBias, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxSamplerAnisotropy, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->maxViewports, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->maxViewportDimensions, *ptr, 2 * sizeof(uint32_t));
-    *ptr += 2 * sizeof(uint32_t);
-    memcpy((float*)forUnmarshaling->viewportBoundsRange, *ptr, 2 * sizeof(float));
-    *ptr += 2 * sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->viewportSubPixelBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((size_t*)&forUnmarshaling->minMemoryMapAlignment, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->minMemoryMapAlignment);
-    *ptr += 8;
-    memcpy((VkDeviceSize*)&forUnmarshaling->minTexelBufferOffsetAlignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->minUniformBufferOffsetAlignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->minStorageBufferOffsetAlignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((int32_t*)&forUnmarshaling->minTexelOffset, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTexelOffset, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((int32_t*)&forUnmarshaling->minTexelGatherOffset, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxTexelGatherOffset, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((float*)&forUnmarshaling->minInterpolationOffset, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxInterpolationOffset, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->subPixelInterpolationOffsetBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFramebufferWidth, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFramebufferHeight, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxFramebufferLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->framebufferColorSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->framebufferDepthSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->framebufferStencilSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->framebufferNoAttachmentsSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((uint32_t*)&forUnmarshaling->maxColorAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampledImageColorSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampledImageIntegerSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampledImageDepthSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampledImageStencilSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->storageImageSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    memcpy((uint32_t*)&forUnmarshaling->maxSampleMaskWords, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkBool32*)&forUnmarshaling->timestampComputeAndGraphics, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((float*)&forUnmarshaling->timestampPeriod, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->maxClipDistances, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxCullDistances, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxCombinedClipAndCullDistances, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->discreteQueuePriorities, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((float*)forUnmarshaling->pointSizeRange, *ptr, 2 * sizeof(float));
-    *ptr += 2 * sizeof(float);
-    memcpy((float*)forUnmarshaling->lineWidthRange, *ptr, 2 * sizeof(float));
-    *ptr += 2 * sizeof(float);
-    memcpy((float*)&forUnmarshaling->pointSizeGranularity, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->lineWidthGranularity, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkBool32*)&forUnmarshaling->strictLines, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->standardSampleLocations, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkDeviceSize*)&forUnmarshaling->optimalBufferCopyOffsetAlignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->optimalBufferCopyRowPitchAlignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->nonCoherentAtomSize, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
 void reservedmarshal_VkPhysicalDeviceSparseProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceSparseProperties* forMarshaling,
@@ -1112,23 +612,6 @@ void reservedmarshal_VkPhysicalDeviceSparseProperties(
     memcpy(*ptr, (VkBool32*)&forMarshaling->residencyAlignedMipSize, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->residencyNonResidentStrict, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceSparseProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSparseProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkBool32*)&forUnmarshaling->residencyStandard2DBlockShape, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->residencyStandard2DMultisampleBlockShape, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->residencyStandard3DBlockShape, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->residencyAlignedMipSize, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->residencyNonResidentStrict, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -1155,29 +638,6 @@ void reservedmarshal_VkPhysicalDeviceProperties(
     reservedmarshal_VkPhysicalDeviceSparseProperties(vkStream, (VkPhysicalDeviceSparseProperties*)(&forMarshaling->sparseProperties), ptr);
 }
 
-void reservedunmarshal_VkPhysicalDeviceProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->apiVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->driverVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->vendorID, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->deviceID, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkPhysicalDeviceType*)&forUnmarshaling->deviceType, *ptr, sizeof(VkPhysicalDeviceType));
-    *ptr += sizeof(VkPhysicalDeviceType);
-    memcpy((char*)forUnmarshaling->deviceName, *ptr, VK_MAX_PHYSICAL_DEVICE_NAME_SIZE * sizeof(char));
-    *ptr += VK_MAX_PHYSICAL_DEVICE_NAME_SIZE * sizeof(char);
-    memcpy((uint8_t*)forUnmarshaling->pipelineCacheUUID, *ptr, VK_UUID_SIZE * sizeof(uint8_t));
-    *ptr += VK_UUID_SIZE * sizeof(uint8_t);
-    reservedunmarshal_VkPhysicalDeviceLimits(vkStream, (VkPhysicalDeviceLimits*)(&forUnmarshaling->limits), ptr);
-    reservedunmarshal_VkPhysicalDeviceSparseProperties(vkStream, (VkPhysicalDeviceSparseProperties*)(&forUnmarshaling->sparseProperties), ptr);
-}
-
 void reservedmarshal_VkQueueFamilyProperties(
     VulkanStreamGuest* vkStream,
     const VkQueueFamilyProperties* forMarshaling,
@@ -1192,20 +652,6 @@ void reservedmarshal_VkQueueFamilyProperties(
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->minImageTransferGranularity), ptr);
 }
 
-void reservedunmarshal_VkQueueFamilyProperties(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkQueueFlags*)&forUnmarshaling->queueFlags, *ptr, sizeof(VkQueueFlags));
-    *ptr += sizeof(VkQueueFlags);
-    memcpy((uint32_t*)&forUnmarshaling->queueCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->timestampValidBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->minImageTransferGranularity), ptr);
-}
-
 void reservedmarshal_VkMemoryType(
     VulkanStreamGuest* vkStream,
     const VkMemoryType* forMarshaling,
@@ -1217,17 +663,6 @@ void reservedmarshal_VkMemoryType(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryType(
-    VulkanStreamGuest* vkStream,
-    VkMemoryType* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkMemoryPropertyFlags*)&forUnmarshaling->propertyFlags, *ptr, sizeof(VkMemoryPropertyFlags));
-    *ptr += sizeof(VkMemoryPropertyFlags);
-    memcpy((uint32_t*)&forUnmarshaling->heapIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkMemoryHeap(
     VulkanStreamGuest* vkStream,
     const VkMemoryHeap* forMarshaling,
@@ -1236,17 +671,6 @@ void reservedmarshal_VkMemoryHeap(
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->size, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkMemoryHeapFlags*)&forMarshaling->flags, sizeof(VkMemoryHeapFlags));
-    *ptr += sizeof(VkMemoryHeapFlags);
-}
-
-void reservedunmarshal_VkMemoryHeap(
-    VulkanStreamGuest* vkStream,
-    VkMemoryHeap* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkMemoryHeapFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkMemoryHeapFlags));
     *ptr += sizeof(VkMemoryHeapFlags);
 }
 
@@ -1269,25 +693,6 @@ void reservedmarshal_VkPhysicalDeviceMemoryProperties(
     }
 }
 
-void reservedunmarshal_VkPhysicalDeviceMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMemoryProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)VK_MAX_MEMORY_TYPES; ++i)
-    {
-        reservedunmarshal_VkMemoryType(vkStream, (VkMemoryType*)(forUnmarshaling->memoryTypes + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->memoryHeapCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)VK_MAX_MEMORY_HEAPS; ++i)
-    {
-        reservedunmarshal_VkMemoryHeap(vkStream, (VkMemoryHeap*)(forUnmarshaling->memoryHeaps + i), ptr);
-    }
-}
-
 void reservedmarshal_VkDeviceQueueCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceQueueCreateInfo* forMarshaling,
@@ -1304,24 +709,6 @@ void reservedmarshal_VkDeviceQueueCreateInfo(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const float*)forMarshaling->pQueuePriorities, forMarshaling->queueCount * sizeof(const float));
     *ptr += forMarshaling->queueCount * sizeof(const float);
-}
-
-void reservedunmarshal_VkDeviceQueueCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceQueueCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDeviceQueueCreateFlags));
-    *ptr += sizeof(VkDeviceQueueCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->queueCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((float*)forUnmarshaling->pQueuePriorities, *ptr, forUnmarshaling->queueCount * sizeof(const float));
-    *ptr += forUnmarshaling->queueCount * sizeof(const float);
 }
 
 void reservedmarshal_VkDeviceCreateInfo(
@@ -1381,50 +768,13 @@ void reservedmarshal_VkDeviceCreateInfo(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_20 = (uint64_t)(uintptr_t)forMarshaling->pEnabledFeatures;
-    memcpy((*ptr), &cgen_var_20, 8);
+    uint64_t cgen_var_10 = (uint64_t)(uintptr_t)forMarshaling->pEnabledFeatures;
+    memcpy((*ptr), &cgen_var_10, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pEnabledFeatures)
     {
         reservedmarshal_VkPhysicalDeviceFeatures(vkStream, (const VkPhysicalDeviceFeatures*)(forMarshaling->pEnabledFeatures), ptr);
-    }
-}
-
-void reservedunmarshal_VkDeviceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDeviceCreateFlags));
-    *ptr += sizeof(VkDeviceCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->queueCreateInfoCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->queueCreateInfoCount; ++i)
-    {
-        reservedunmarshal_VkDeviceQueueCreateInfo(vkStream, (VkDeviceQueueCreateInfo*)(forUnmarshaling->pQueueCreateInfos + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->enabledLayerCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledLayerNames, ptr);
-    memcpy((uint32_t*)&forUnmarshaling->enabledExtensionCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    vkStream->loadStringArrayInPlaceWithStreamPtr((char***)&forUnmarshaling->ppEnabledExtensionNames, ptr);
-    // WARNING PTR CHECK
-    const VkPhysicalDeviceFeatures* check_pEnabledFeatures;
-    memcpy((VkPhysicalDeviceFeatures*)check_pEnabledFeatures, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pEnabledFeatures);
-    *ptr += 8;
-    if (forUnmarshaling->pEnabledFeatures)
-    {
-        if (!(check_pEnabledFeatures))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pEnabledFeatures inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkPhysicalDeviceFeatures(vkStream, (VkPhysicalDeviceFeatures*)(forUnmarshaling->pEnabledFeatures), ptr);
     }
 }
 
@@ -1436,17 +786,6 @@ void reservedmarshal_VkExtensionProperties(
     memcpy(*ptr, (char*)forMarshaling->extensionName, VK_MAX_EXTENSION_NAME_SIZE * sizeof(char));
     *ptr += VK_MAX_EXTENSION_NAME_SIZE * sizeof(char);
     memcpy(*ptr, (uint32_t*)&forMarshaling->specVersion, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkExtensionProperties(
-    VulkanStreamGuest* vkStream,
-    VkExtensionProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((char*)forUnmarshaling->extensionName, *ptr, VK_MAX_EXTENSION_NAME_SIZE * sizeof(char));
-    *ptr += VK_MAX_EXTENSION_NAME_SIZE * sizeof(char);
-    memcpy((uint32_t*)&forUnmarshaling->specVersion, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -1465,21 +804,6 @@ void reservedmarshal_VkLayerProperties(
     *ptr += VK_MAX_DESCRIPTION_SIZE * sizeof(char);
 }
 
-void reservedunmarshal_VkLayerProperties(
-    VulkanStreamGuest* vkStream,
-    VkLayerProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((char*)forUnmarshaling->layerName, *ptr, VK_MAX_EXTENSION_NAME_SIZE * sizeof(char));
-    *ptr += VK_MAX_EXTENSION_NAME_SIZE * sizeof(char);
-    memcpy((uint32_t*)&forUnmarshaling->specVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->implementationVersion, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((char*)forUnmarshaling->description, *ptr, VK_MAX_DESCRIPTION_SIZE * sizeof(char));
-    *ptr += VK_MAX_DESCRIPTION_SIZE * sizeof(char);
-}
-
 void reservedmarshal_VkSubmitInfo(
     VulkanStreamGuest* vkStream,
     const VkSubmitInfo* forMarshaling,
@@ -1492,10 +816,13 @@ void reservedmarshal_VkSubmitInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->waitSemaphoreCount)
     {
-        uint64_t* cgen_var_22;
-        vkStream->alloc((void**)&cgen_var_22, forMarshaling->waitSemaphoreCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSemaphore_u64(forMarshaling->pWaitSemaphores, cgen_var_22, forMarshaling->waitSemaphoreCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_22, forMarshaling->waitSemaphoreCount * 8);
+        uint64_t* cgen_var_11;
+        vkStream->alloc((void**)&cgen_var_11, forMarshaling->waitSemaphoreCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
+        {
+            cgen_var_11[k] = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_11, forMarshaling->waitSemaphoreCount * 8);
         *ptr += forMarshaling->waitSemaphoreCount * 8;
     }
     memcpy(*ptr, (const VkPipelineStageFlags*)forMarshaling->pWaitDstStageMask, forMarshaling->waitSemaphoreCount * sizeof(const VkPipelineStageFlags));
@@ -1504,63 +831,27 @@ void reservedmarshal_VkSubmitInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->commandBufferCount)
     {
-        uint64_t* cgen_var_23;
-        vkStream->alloc((void**)&cgen_var_23, forMarshaling->commandBufferCount * 8);
-        vkStream->handleMapping()->mapHandles_VkCommandBuffer_u64(forMarshaling->pCommandBuffers, cgen_var_23, forMarshaling->commandBufferCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_23, forMarshaling->commandBufferCount * 8);
+        uint64_t* cgen_var_12;
+        vkStream->alloc((void**)&cgen_var_12, forMarshaling->commandBufferCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->commandBufferCount; ++k)
+        {
+            cgen_var_12[k] = get_host_u64_VkCommandBuffer(forMarshaling->pCommandBuffers[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_12, forMarshaling->commandBufferCount * 8);
         *ptr += forMarshaling->commandBufferCount * 8;
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->signalSemaphoreCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     if (forMarshaling->signalSemaphoreCount)
     {
-        uint64_t* cgen_var_24;
-        vkStream->alloc((void**)&cgen_var_24, forMarshaling->signalSemaphoreCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSemaphore_u64(forMarshaling->pSignalSemaphores, cgen_var_24, forMarshaling->signalSemaphoreCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_24, forMarshaling->signalSemaphoreCount * 8);
+        uint64_t* cgen_var_13;
+        vkStream->alloc((void**)&cgen_var_13, forMarshaling->signalSemaphoreCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->signalSemaphoreCount; ++k)
+        {
+            cgen_var_13[k] = get_host_u64_VkSemaphore(forMarshaling->pSignalSemaphores[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_13, forMarshaling->signalSemaphoreCount * 8);
         *ptr += forMarshaling->signalSemaphoreCount * 8;
-    }
-}
-
-void reservedunmarshal_VkSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkSubmitInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->waitSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->waitSemaphoreCount)
-    {
-        uint64_t* cgen_var_25;
-        vkStream->alloc((void**)&cgen_var_25, forUnmarshaling->waitSemaphoreCount * 8);
-        memcpy((uint64_t*)cgen_var_25, *ptr, forUnmarshaling->waitSemaphoreCount * 8);
-        *ptr += forUnmarshaling->waitSemaphoreCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_25, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
-    }
-    memcpy((VkPipelineStageFlags*)forUnmarshaling->pWaitDstStageMask, *ptr, forUnmarshaling->waitSemaphoreCount * sizeof(const VkPipelineStageFlags));
-    *ptr += forUnmarshaling->waitSemaphoreCount * sizeof(const VkPipelineStageFlags);
-    memcpy((uint32_t*)&forUnmarshaling->commandBufferCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->commandBufferCount)
-    {
-        uint64_t* cgen_var_26;
-        vkStream->alloc((void**)&cgen_var_26, forUnmarshaling->commandBufferCount * 8);
-        memcpy((uint64_t*)cgen_var_26, *ptr, forUnmarshaling->commandBufferCount * 8);
-        *ptr += forUnmarshaling->commandBufferCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkCommandBuffer(cgen_var_26, (VkCommandBuffer*)forUnmarshaling->pCommandBuffers, forUnmarshaling->commandBufferCount);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->signalSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->signalSemaphoreCount)
-    {
-        uint64_t* cgen_var_27;
-        vkStream->alloc((void**)&cgen_var_27, forUnmarshaling->signalSemaphoreCount * 8);
-        memcpy((uint64_t*)cgen_var_27, *ptr, forUnmarshaling->signalSemaphoreCount * 8);
-        *ptr += forUnmarshaling->signalSemaphoreCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_27, (VkSemaphore*)forUnmarshaling->pSignalSemaphores, forUnmarshaling->signalSemaphoreCount);
     }
 }
 
@@ -1578,20 +869,6 @@ void reservedmarshal_VkMemoryAllocateInfo(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryAllocateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceSize*)&forUnmarshaling->allocationSize, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkMappedMemoryRange(
     VulkanStreamGuest* vkStream,
     const VkMappedMemoryRange* forMarshaling,
@@ -1600,31 +877,13 @@ void reservedmarshal_VkMappedMemoryRange(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_28;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_28, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_28, 1 * 8);
+    uint64_t cgen_var_14;
+    *&cgen_var_14 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_14, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->size, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkMappedMemoryRange(
-    VulkanStreamGuest* vkStream,
-    VkMappedMemoryRange* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_29;
-    memcpy((uint64_t*)&cgen_var_29, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_29, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -1641,19 +900,6 @@ void reservedmarshal_VkMemoryRequirements(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryRequirements(
-    VulkanStreamGuest* vkStream,
-    VkMemoryRequirements* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->alignment, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkSparseImageFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkSparseImageFormatProperties* forMarshaling,
@@ -1663,18 +909,6 @@ void reservedmarshal_VkSparseImageFormatProperties(
     *ptr += sizeof(VkImageAspectFlags);
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->imageGranularity), ptr);
     memcpy(*ptr, (VkSparseImageFormatFlags*)&forMarshaling->flags, sizeof(VkSparseImageFormatFlags));
-    *ptr += sizeof(VkSparseImageFormatFlags);
-}
-
-void reservedunmarshal_VkSparseImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->imageGranularity), ptr);
-    memcpy((VkSparseImageFormatFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSparseImageFormatFlags));
     *ptr += sizeof(VkSparseImageFormatFlags);
 }
 
@@ -1694,22 +928,6 @@ void reservedmarshal_VkSparseImageMemoryRequirements(
     *ptr += sizeof(VkDeviceSize);
 }
 
-void reservedunmarshal_VkSparseImageMemoryRequirements(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryRequirements* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkSparseImageFormatProperties(vkStream, (VkSparseImageFormatProperties*)(&forUnmarshaling->formatProperties), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->imageMipTailFirstLod, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDeviceSize*)&forUnmarshaling->imageMipTailSize, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->imageMipTailOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->imageMipTailStride, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
 void reservedmarshal_VkSparseMemoryBind(
     VulkanStreamGuest* vkStream,
     const VkSparseMemoryBind* forMarshaling,
@@ -1719,32 +937,13 @@ void reservedmarshal_VkSparseMemoryBind(
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->size, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_30;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_30, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_30, 1 * 8);
+    uint64_t cgen_var_15;
+    *&cgen_var_15 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_15, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->memoryOffset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkSparseMemoryBindFlags*)&forMarshaling->flags, sizeof(VkSparseMemoryBindFlags));
-    *ptr += sizeof(VkSparseMemoryBindFlags);
-}
-
-void reservedunmarshal_VkSparseMemoryBind(
-    VulkanStreamGuest* vkStream,
-    VkSparseMemoryBind* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->resourceOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_31;
-    memcpy((uint64_t*)&cgen_var_31, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_31, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->memoryOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkSparseMemoryBindFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSparseMemoryBindFlags));
     *ptr += sizeof(VkSparseMemoryBindFlags);
 }
 
@@ -1753,32 +952,15 @@ void reservedmarshal_VkSparseBufferMemoryBindInfo(
     const VkSparseBufferMemoryBindInfo* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_32;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_32, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_32, 1 * 8);
+    uint64_t cgen_var_16;
+    *&cgen_var_16 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_16, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->bindCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)forMarshaling->bindCount; ++i)
     {
         reservedmarshal_VkSparseMemoryBind(vkStream, (const VkSparseMemoryBind*)(forMarshaling->pBinds + i), ptr);
-    }
-}
-
-void reservedunmarshal_VkSparseBufferMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseBufferMemoryBindInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_33;
-    memcpy((uint64_t*)&cgen_var_33, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_33, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((uint32_t*)&forUnmarshaling->bindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
-    {
-        reservedunmarshal_VkSparseMemoryBind(vkStream, (VkSparseMemoryBind*)(forUnmarshaling->pBinds + i), ptr);
     }
 }
 
@@ -1787,32 +969,15 @@ void reservedmarshal_VkSparseImageOpaqueMemoryBindInfo(
     const VkSparseImageOpaqueMemoryBindInfo* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_34;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_34, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_34, 1 * 8);
+    uint64_t cgen_var_17;
+    *&cgen_var_17 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_17, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->bindCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)forMarshaling->bindCount; ++i)
     {
         reservedmarshal_VkSparseMemoryBind(vkStream, (const VkSparseMemoryBind*)(forMarshaling->pBinds + i), ptr);
-    }
-}
-
-void reservedunmarshal_VkSparseImageOpaqueMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageOpaqueMemoryBindInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_35;
-    memcpy((uint64_t*)&cgen_var_35, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_35, (VkImage*)&forUnmarshaling->image, 1);
-    memcpy((uint32_t*)&forUnmarshaling->bindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
-    {
-        reservedunmarshal_VkSparseMemoryBind(vkStream, (VkSparseMemoryBind*)(forUnmarshaling->pBinds + i), ptr);
     }
 }
 
@@ -1829,19 +994,6 @@ void reservedmarshal_VkImageSubresource(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkImageSubresource(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresource* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-    memcpy((uint32_t*)&forUnmarshaling->mipLevel, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->arrayLayer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkOffset3D(
     VulkanStreamGuest* vkStream,
     const VkOffset3D* forMarshaling,
@@ -1855,19 +1007,6 @@ void reservedmarshal_VkOffset3D(
     *ptr += sizeof(int32_t);
 }
 
-void reservedunmarshal_VkOffset3D(
-    VulkanStreamGuest* vkStream,
-    VkOffset3D* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((int32_t*)&forUnmarshaling->x, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((int32_t*)&forUnmarshaling->y, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((int32_t*)&forUnmarshaling->z, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-}
-
 void reservedmarshal_VkSparseImageMemoryBind(
     VulkanStreamGuest* vkStream,
     const VkSparseImageMemoryBind* forMarshaling,
@@ -1876,31 +1015,13 @@ void reservedmarshal_VkSparseImageMemoryBind(
     reservedmarshal_VkImageSubresource(vkStream, (VkImageSubresource*)(&forMarshaling->subresource), ptr);
     reservedmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forMarshaling->offset), ptr);
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->extent), ptr);
-    uint64_t cgen_var_36;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_36, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_36, 1 * 8);
+    uint64_t cgen_var_18;
+    *&cgen_var_18 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_18, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->memoryOffset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkSparseMemoryBindFlags*)&forMarshaling->flags, sizeof(VkSparseMemoryBindFlags));
-    *ptr += sizeof(VkSparseMemoryBindFlags);
-}
-
-void reservedunmarshal_VkSparseImageMemoryBind(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryBind* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkImageSubresource(vkStream, (VkImageSubresource*)(&forUnmarshaling->subresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->offset), ptr);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->extent), ptr);
-    uint64_t cgen_var_37;
-    memcpy((uint64_t*)&cgen_var_37, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_37, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->memoryOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkSparseMemoryBindFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSparseMemoryBindFlags));
     *ptr += sizeof(VkSparseMemoryBindFlags);
 }
 
@@ -1909,32 +1030,15 @@ void reservedmarshal_VkSparseImageMemoryBindInfo(
     const VkSparseImageMemoryBindInfo* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_38;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_38, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_38, 1 * 8);
+    uint64_t cgen_var_19;
+    *&cgen_var_19 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_19, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->bindCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     for (uint32_t i = 0; i < (uint32_t)forMarshaling->bindCount; ++i)
     {
         reservedmarshal_VkSparseImageMemoryBind(vkStream, (const VkSparseImageMemoryBind*)(forMarshaling->pBinds + i), ptr);
-    }
-}
-
-void reservedunmarshal_VkSparseImageMemoryBindInfo(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryBindInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_39;
-    memcpy((uint64_t*)&cgen_var_39, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_39, (VkImage*)&forUnmarshaling->image, 1);
-    memcpy((uint32_t*)&forUnmarshaling->bindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindCount; ++i)
-    {
-        reservedunmarshal_VkSparseImageMemoryBind(vkStream, (VkSparseImageMemoryBind*)(forUnmarshaling->pBinds + i), ptr);
     }
 }
 
@@ -1950,10 +1054,13 @@ void reservedmarshal_VkBindSparseInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->waitSemaphoreCount)
     {
-        uint64_t* cgen_var_40;
-        vkStream->alloc((void**)&cgen_var_40, forMarshaling->waitSemaphoreCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSemaphore_u64(forMarshaling->pWaitSemaphores, cgen_var_40, forMarshaling->waitSemaphoreCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_40, forMarshaling->waitSemaphoreCount * 8);
+        uint64_t* cgen_var_20;
+        vkStream->alloc((void**)&cgen_var_20, forMarshaling->waitSemaphoreCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
+        {
+            cgen_var_20[k] = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_20, forMarshaling->waitSemaphoreCount * 8);
         *ptr += forMarshaling->waitSemaphoreCount * 8;
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->bufferBindCount, sizeof(uint32_t));
@@ -1978,59 +1085,14 @@ void reservedmarshal_VkBindSparseInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->signalSemaphoreCount)
     {
-        uint64_t* cgen_var_41;
-        vkStream->alloc((void**)&cgen_var_41, forMarshaling->signalSemaphoreCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSemaphore_u64(forMarshaling->pSignalSemaphores, cgen_var_41, forMarshaling->signalSemaphoreCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_41, forMarshaling->signalSemaphoreCount * 8);
+        uint64_t* cgen_var_21;
+        vkStream->alloc((void**)&cgen_var_21, forMarshaling->signalSemaphoreCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->signalSemaphoreCount; ++k)
+        {
+            cgen_var_21[k] = get_host_u64_VkSemaphore(forMarshaling->pSignalSemaphores[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_21, forMarshaling->signalSemaphoreCount * 8);
         *ptr += forMarshaling->signalSemaphoreCount * 8;
-    }
-}
-
-void reservedunmarshal_VkBindSparseInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindSparseInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->waitSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->waitSemaphoreCount)
-    {
-        uint64_t* cgen_var_42;
-        vkStream->alloc((void**)&cgen_var_42, forUnmarshaling->waitSemaphoreCount * 8);
-        memcpy((uint64_t*)cgen_var_42, *ptr, forUnmarshaling->waitSemaphoreCount * 8);
-        *ptr += forUnmarshaling->waitSemaphoreCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_42, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->bufferBindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bufferBindCount; ++i)
-    {
-        reservedunmarshal_VkSparseBufferMemoryBindInfo(vkStream, (VkSparseBufferMemoryBindInfo*)(forUnmarshaling->pBufferBinds + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->imageOpaqueBindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->imageOpaqueBindCount; ++i)
-    {
-        reservedunmarshal_VkSparseImageOpaqueMemoryBindInfo(vkStream, (VkSparseImageOpaqueMemoryBindInfo*)(forUnmarshaling->pImageOpaqueBinds + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->imageBindCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->imageBindCount; ++i)
-    {
-        reservedunmarshal_VkSparseImageMemoryBindInfo(vkStream, (VkSparseImageMemoryBindInfo*)(forUnmarshaling->pImageBinds + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->signalSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->signalSemaphoreCount)
-    {
-        uint64_t* cgen_var_43;
-        vkStream->alloc((void**)&cgen_var_43, forUnmarshaling->signalSemaphoreCount * 8);
-        memcpy((uint64_t*)cgen_var_43, *ptr, forUnmarshaling->signalSemaphoreCount * 8);
-        *ptr += forUnmarshaling->signalSemaphoreCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_43, (VkSemaphore*)forUnmarshaling->pSignalSemaphores, forUnmarshaling->signalSemaphoreCount);
     }
 }
 
@@ -2046,18 +1108,6 @@ void reservedmarshal_VkFenceCreateInfo(
     *ptr += sizeof(VkFenceCreateFlags);
 }
 
-void reservedunmarshal_VkFenceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkFenceCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFenceCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkFenceCreateFlags));
-    *ptr += sizeof(VkFenceCreateFlags);
-}
-
 void reservedmarshal_VkSemaphoreCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkSemaphoreCreateInfo* forMarshaling,
@@ -2070,18 +1120,6 @@ void reservedmarshal_VkSemaphoreCreateInfo(
     *ptr += sizeof(VkSemaphoreCreateFlags);
 }
 
-void reservedunmarshal_VkSemaphoreCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSemaphoreCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSemaphoreCreateFlags));
-    *ptr += sizeof(VkSemaphoreCreateFlags);
-}
-
 void reservedmarshal_VkEventCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkEventCreateInfo* forMarshaling,
@@ -2091,18 +1129,6 @@ void reservedmarshal_VkEventCreateInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkEventCreateFlags*)&forMarshaling->flags, sizeof(VkEventCreateFlags));
-    *ptr += sizeof(VkEventCreateFlags);
-}
-
-void reservedunmarshal_VkEventCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkEventCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkEventCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkEventCreateFlags));
     *ptr += sizeof(VkEventCreateFlags);
 }
 
@@ -2121,24 +1147,6 @@ void reservedmarshal_VkQueryPoolCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->queryCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (VkQueryPipelineStatisticFlags*)&forMarshaling->pipelineStatistics, sizeof(VkQueryPipelineStatisticFlags));
-    *ptr += sizeof(VkQueryPipelineStatisticFlags);
-}
-
-void reservedunmarshal_VkQueryPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkQueryPoolCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkQueryPoolCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkQueryPoolCreateFlags));
-    *ptr += sizeof(VkQueryPoolCreateFlags);
-    memcpy((VkQueryType*)&forUnmarshaling->queryType, *ptr, sizeof(VkQueryType));
-    *ptr += sizeof(VkQueryType);
-    memcpy((uint32_t*)&forUnmarshaling->queryCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkQueryPipelineStatisticFlags*)&forUnmarshaling->pipelineStatistics, *ptr, sizeof(VkQueryPipelineStatisticFlags));
     *ptr += sizeof(VkQueryPipelineStatisticFlags);
 }
 
@@ -2161,48 +1169,14 @@ void reservedmarshal_VkBufferCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_44 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    memcpy((*ptr), &cgen_var_44, 8);
+    uint64_t cgen_var_22 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
+    memcpy((*ptr), &cgen_var_22, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pQueueFamilyIndices)
     {
         memcpy(*ptr, (const uint32_t*)forMarshaling->pQueueFamilyIndices, forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
         *ptr += forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t);
-    }
-}
-
-void reservedunmarshal_VkBufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkBufferCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBufferCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkBufferCreateFlags));
-    *ptr += sizeof(VkBufferCreateFlags);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkBufferUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkBufferUsageFlags));
-    *ptr += sizeof(VkBufferUsageFlags);
-    memcpy((VkSharingMode*)&forUnmarshaling->sharingMode, *ptr, sizeof(VkSharingMode));
-    *ptr += sizeof(VkSharingMode);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const uint32_t* check_pQueueFamilyIndices;
-    memcpy((uint32_t*)check_pQueueFamilyIndices, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pQueueFamilyIndices);
-    *ptr += 8;
-    if (forUnmarshaling->pQueueFamilyIndices)
-    {
-        if (!(check_pQueueFamilyIndices))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
-        }
-        memcpy((uint32_t*)forUnmarshaling->pQueueFamilyIndices, *ptr, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
-        *ptr += forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t);
     }
 }
 
@@ -2216,37 +1190,15 @@ void reservedmarshal_VkBufferViewCreateInfo(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBufferViewCreateFlags*)&forMarshaling->flags, sizeof(VkBufferViewCreateFlags));
     *ptr += sizeof(VkBufferViewCreateFlags);
-    uint64_t cgen_var_46;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_46, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_46, 1 * 8);
+    uint64_t cgen_var_23;
+    *&cgen_var_23 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_23, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkFormat*)&forMarshaling->format, sizeof(VkFormat));
     *ptr += sizeof(VkFormat);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->range, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkBufferViewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkBufferViewCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBufferViewCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkBufferViewCreateFlags));
-    *ptr += sizeof(VkBufferViewCreateFlags);
-    uint64_t cgen_var_47;
-    memcpy((uint64_t*)&cgen_var_47, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_47, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->range, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -2280,8 +1232,8 @@ void reservedmarshal_VkImageCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_48 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    memcpy((*ptr), &cgen_var_48, 8);
+    uint64_t cgen_var_24 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
+    memcpy((*ptr), &cgen_var_24, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pQueueFamilyIndices)
@@ -2290,53 +1242,6 @@ void reservedmarshal_VkImageCreateInfo(
         *ptr += forMarshaling->queueFamilyIndexCount * sizeof(const uint32_t);
     }
     memcpy(*ptr, (VkImageLayout*)&forMarshaling->initialLayout, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-}
-
-void reservedunmarshal_VkImageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkImageCreateFlags));
-    *ptr += sizeof(VkImageCreateFlags);
-    memcpy((VkImageType*)&forUnmarshaling->imageType, *ptr, sizeof(VkImageType));
-    *ptr += sizeof(VkImageType);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->extent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->mipLevels, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->arrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->samples, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    memcpy((VkImageTiling*)&forUnmarshaling->tiling, *ptr, sizeof(VkImageTiling));
-    *ptr += sizeof(VkImageTiling);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-    memcpy((VkSharingMode*)&forUnmarshaling->sharingMode, *ptr, sizeof(VkSharingMode));
-    *ptr += sizeof(VkSharingMode);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const uint32_t* check_pQueueFamilyIndices;
-    memcpy((uint32_t*)check_pQueueFamilyIndices, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pQueueFamilyIndices);
-    *ptr += 8;
-    if (forUnmarshaling->pQueueFamilyIndices)
-    {
-        if (!(check_pQueueFamilyIndices))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
-        }
-        memcpy((uint32_t*)forUnmarshaling->pQueueFamilyIndices, *ptr, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
-        *ptr += forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t);
-    }
-    memcpy((VkImageLayout*)&forUnmarshaling->initialLayout, *ptr, sizeof(VkImageLayout));
     *ptr += sizeof(VkImageLayout);
 }
 
@@ -2357,23 +1262,6 @@ void reservedmarshal_VkSubresourceLayout(
     *ptr += sizeof(VkDeviceSize);
 }
 
-void reservedunmarshal_VkSubresourceLayout(
-    VulkanStreamGuest* vkStream,
-    VkSubresourceLayout* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->rowPitch, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->arrayPitch, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->depthPitch, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
 void reservedmarshal_VkComponentMapping(
     VulkanStreamGuest* vkStream,
     const VkComponentMapping* forMarshaling,
@@ -2386,21 +1274,6 @@ void reservedmarshal_VkComponentMapping(
     memcpy(*ptr, (VkComponentSwizzle*)&forMarshaling->b, sizeof(VkComponentSwizzle));
     *ptr += sizeof(VkComponentSwizzle);
     memcpy(*ptr, (VkComponentSwizzle*)&forMarshaling->a, sizeof(VkComponentSwizzle));
-    *ptr += sizeof(VkComponentSwizzle);
-}
-
-void reservedunmarshal_VkComponentMapping(
-    VulkanStreamGuest* vkStream,
-    VkComponentMapping* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkComponentSwizzle*)&forUnmarshaling->r, *ptr, sizeof(VkComponentSwizzle));
-    *ptr += sizeof(VkComponentSwizzle);
-    memcpy((VkComponentSwizzle*)&forUnmarshaling->g, *ptr, sizeof(VkComponentSwizzle));
-    *ptr += sizeof(VkComponentSwizzle);
-    memcpy((VkComponentSwizzle*)&forUnmarshaling->b, *ptr, sizeof(VkComponentSwizzle));
-    *ptr += sizeof(VkComponentSwizzle);
-    memcpy((VkComponentSwizzle*)&forUnmarshaling->a, *ptr, sizeof(VkComponentSwizzle));
     *ptr += sizeof(VkComponentSwizzle);
 }
 
@@ -2421,23 +1294,6 @@ void reservedmarshal_VkImageSubresourceRange(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkImageSubresourceRange(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresourceRange* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-    memcpy((uint32_t*)&forUnmarshaling->baseMipLevel, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->levelCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->baseArrayLayer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->layerCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkImageViewCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkImageViewCreateInfo* forMarshaling,
@@ -2448,9 +1304,9 @@ void reservedmarshal_VkImageViewCreateInfo(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkImageViewCreateFlags*)&forMarshaling->flags, sizeof(VkImageViewCreateFlags));
     *ptr += sizeof(VkImageViewCreateFlags);
-    uint64_t cgen_var_50;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_50, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_50, 1 * 8);
+    uint64_t cgen_var_25;
+    *&cgen_var_25 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_25, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkImageViewType*)&forMarshaling->viewType, sizeof(VkImageViewType));
     *ptr += sizeof(VkImageViewType);
@@ -2458,28 +1314,6 @@ void reservedmarshal_VkImageViewCreateInfo(
     *ptr += sizeof(VkFormat);
     reservedmarshal_VkComponentMapping(vkStream, (VkComponentMapping*)(&forMarshaling->components), ptr);
     reservedmarshal_VkImageSubresourceRange(vkStream, (VkImageSubresourceRange*)(&forMarshaling->subresourceRange), ptr);
-}
-
-void reservedunmarshal_VkImageViewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageViewCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageViewCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkImageViewCreateFlags));
-    *ptr += sizeof(VkImageViewCreateFlags);
-    uint64_t cgen_var_51;
-    memcpy((uint64_t*)&cgen_var_51, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_51, (VkImage*)&forUnmarshaling->image, 1);
-    memcpy((VkImageViewType*)&forUnmarshaling->viewType, *ptr, sizeof(VkImageViewType));
-    *ptr += sizeof(VkImageViewType);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    reservedunmarshal_VkComponentMapping(vkStream, (VkComponentMapping*)(&forUnmarshaling->components), ptr);
-    reservedunmarshal_VkImageSubresourceRange(vkStream, (VkImageSubresourceRange*)(&forUnmarshaling->subresourceRange), ptr);
 }
 
 void reservedmarshal_VkShaderModuleCreateInfo(
@@ -2492,29 +1326,12 @@ void reservedmarshal_VkShaderModuleCreateInfo(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkShaderModuleCreateFlags*)&forMarshaling->flags, sizeof(VkShaderModuleCreateFlags));
     *ptr += sizeof(VkShaderModuleCreateFlags);
-    uint64_t cgen_var_52 = (uint64_t)forMarshaling->codeSize;
-    memcpy((*ptr), &cgen_var_52, 8);
+    uint64_t cgen_var_26 = (uint64_t)forMarshaling->codeSize;
+    memcpy((*ptr), &cgen_var_26, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const uint32_t*)forMarshaling->pCode, (forMarshaling->codeSize / 4) * sizeof(const uint32_t));
     *ptr += (forMarshaling->codeSize / 4) * sizeof(const uint32_t);
-}
-
-void reservedunmarshal_VkShaderModuleCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkShaderModuleCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkShaderModuleCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkShaderModuleCreateFlags));
-    *ptr += sizeof(VkShaderModuleCreateFlags);
-    memcpy((size_t*)&forUnmarshaling->codeSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->codeSize);
-    *ptr += 8;
-    memcpy((uint32_t*)forUnmarshaling->pCode, *ptr, (forUnmarshaling->codeSize / 4) * sizeof(const uint32_t));
-    *ptr += (forUnmarshaling->codeSize / 4) * sizeof(const uint32_t);
 }
 
 void reservedmarshal_VkPipelineCacheCreateInfo(
@@ -2527,29 +1344,12 @@ void reservedmarshal_VkPipelineCacheCreateInfo(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkPipelineCacheCreateFlags*)&forMarshaling->flags, sizeof(VkPipelineCacheCreateFlags));
     *ptr += sizeof(VkPipelineCacheCreateFlags);
-    uint64_t cgen_var_54 = (uint64_t)forMarshaling->initialDataSize;
-    memcpy((*ptr), &cgen_var_54, 8);
+    uint64_t cgen_var_27 = (uint64_t)forMarshaling->initialDataSize;
+    memcpy((*ptr), &cgen_var_27, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const void*)forMarshaling->pInitialData, forMarshaling->initialDataSize * sizeof(const uint8_t));
     *ptr += forMarshaling->initialDataSize * sizeof(const uint8_t);
-}
-
-void reservedunmarshal_VkPipelineCacheCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCacheCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineCacheCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineCacheCreateFlags));
-    *ptr += sizeof(VkPipelineCacheCreateFlags);
-    memcpy((size_t*)&forUnmarshaling->initialDataSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->initialDataSize);
-    *ptr += 8;
-    memcpy((void*)forUnmarshaling->pInitialData, *ptr, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
-    *ptr += forUnmarshaling->initialDataSize * sizeof(const uint8_t);
 }
 
 void reservedmarshal_VkSpecializationMapEntry(
@@ -2561,23 +1361,9 @@ void reservedmarshal_VkSpecializationMapEntry(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->offset, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_56 = (uint64_t)forMarshaling->size;
-    memcpy((*ptr), &cgen_var_56, 8);
+    uint64_t cgen_var_28 = (uint64_t)forMarshaling->size;
+    memcpy((*ptr), &cgen_var_28, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-}
-
-void reservedunmarshal_VkSpecializationMapEntry(
-    VulkanStreamGuest* vkStream,
-    VkSpecializationMapEntry* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->constantID, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->offset, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((size_t*)&forUnmarshaling->size, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->size);
     *ptr += 8;
 }
 
@@ -2592,30 +1378,12 @@ void reservedmarshal_VkSpecializationInfo(
     {
         reservedmarshal_VkSpecializationMapEntry(vkStream, (const VkSpecializationMapEntry*)(forMarshaling->pMapEntries + i), ptr);
     }
-    uint64_t cgen_var_58 = (uint64_t)forMarshaling->dataSize;
-    memcpy((*ptr), &cgen_var_58, 8);
+    uint64_t cgen_var_29 = (uint64_t)forMarshaling->dataSize;
+    memcpy((*ptr), &cgen_var_29, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const void*)forMarshaling->pData, forMarshaling->dataSize * sizeof(const uint8_t));
     *ptr += forMarshaling->dataSize * sizeof(const uint8_t);
-}
-
-void reservedunmarshal_VkSpecializationInfo(
-    VulkanStreamGuest* vkStream,
-    VkSpecializationInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->mapEntryCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->mapEntryCount; ++i)
-    {
-        reservedunmarshal_VkSpecializationMapEntry(vkStream, (VkSpecializationMapEntry*)(forUnmarshaling->pMapEntries + i), ptr);
-    }
-    memcpy((size_t*)&forUnmarshaling->dataSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->dataSize);
-    *ptr += 8;
-    memcpy((void*)forUnmarshaling->pData, *ptr, forUnmarshaling->dataSize * sizeof(const uint8_t));
-    *ptr += forUnmarshaling->dataSize * sizeof(const uint8_t);
 }
 
 void reservedmarshal_VkPipelineShaderStageCreateInfo(
@@ -2630,9 +1398,9 @@ void reservedmarshal_VkPipelineShaderStageCreateInfo(
     *ptr += sizeof(VkPipelineShaderStageCreateFlags);
     memcpy(*ptr, (VkShaderStageFlagBits*)&forMarshaling->stage, sizeof(VkShaderStageFlagBits));
     *ptr += sizeof(VkShaderStageFlagBits);
-    uint64_t cgen_var_60;
-    vkStream->handleMapping()->mapHandles_VkShaderModule_u64(&forMarshaling->module, &cgen_var_60, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_60, 1 * 8);
+    uint64_t cgen_var_30;
+    *&cgen_var_30 = get_host_u64_VkShaderModule((*&forMarshaling->module));
+    memcpy(*ptr, (uint64_t*)&cgen_var_30, 1 * 8);
     *ptr += 1 * 8;
     {
         uint32_t l = forMarshaling->pName ? strlen(forMarshaling->pName): 0;
@@ -2643,45 +1411,13 @@ void reservedmarshal_VkPipelineShaderStageCreateInfo(
         *ptr += l;
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_61 = (uint64_t)(uintptr_t)forMarshaling->pSpecializationInfo;
-    memcpy((*ptr), &cgen_var_61, 8);
+    uint64_t cgen_var_31 = (uint64_t)(uintptr_t)forMarshaling->pSpecializationInfo;
+    memcpy((*ptr), &cgen_var_31, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pSpecializationInfo)
     {
         reservedmarshal_VkSpecializationInfo(vkStream, (const VkSpecializationInfo*)(forMarshaling->pSpecializationInfo), ptr);
-    }
-}
-
-void reservedunmarshal_VkPipelineShaderStageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineShaderStageCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineShaderStageCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineShaderStageCreateFlags));
-    *ptr += sizeof(VkPipelineShaderStageCreateFlags);
-    memcpy((VkShaderStageFlagBits*)&forUnmarshaling->stage, *ptr, sizeof(VkShaderStageFlagBits));
-    *ptr += sizeof(VkShaderStageFlagBits);
-    uint64_t cgen_var_62;
-    memcpy((uint64_t*)&cgen_var_62, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkShaderModule(&cgen_var_62, (VkShaderModule*)&forUnmarshaling->module, 1);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pName, ptr);
-    // WARNING PTR CHECK
-    const VkSpecializationInfo* check_pSpecializationInfo;
-    memcpy((VkSpecializationInfo*)check_pSpecializationInfo, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pSpecializationInfo);
-    *ptr += 8;
-    if (forUnmarshaling->pSpecializationInfo)
-    {
-        if (!(check_pSpecializationInfo))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pSpecializationInfo inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkSpecializationInfo(vkStream, (VkSpecializationInfo*)(forUnmarshaling->pSpecializationInfo), ptr);
     }
 }
 
@@ -2698,19 +1434,6 @@ void reservedmarshal_VkVertexInputBindingDescription(
     *ptr += sizeof(VkVertexInputRate);
 }
 
-void reservedunmarshal_VkVertexInputBindingDescription(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputBindingDescription* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->binding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->stride, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkVertexInputRate*)&forUnmarshaling->inputRate, *ptr, sizeof(VkVertexInputRate));
-    *ptr += sizeof(VkVertexInputRate);
-}
-
 void reservedmarshal_VkVertexInputAttributeDescription(
     VulkanStreamGuest* vkStream,
     const VkVertexInputAttributeDescription* forMarshaling,
@@ -2723,21 +1446,6 @@ void reservedmarshal_VkVertexInputAttributeDescription(
     memcpy(*ptr, (VkFormat*)&forMarshaling->format, sizeof(VkFormat));
     *ptr += sizeof(VkFormat);
     memcpy(*ptr, (uint32_t*)&forMarshaling->offset, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkVertexInputAttributeDescription(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputAttributeDescription* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->location, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->binding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((uint32_t*)&forUnmarshaling->offset, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -2765,30 +1473,6 @@ void reservedmarshal_VkPipelineVertexInputStateCreateInfo(
     }
 }
 
-void reservedunmarshal_VkPipelineVertexInputStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineVertexInputStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineVertexInputStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineVertexInputStateCreateFlags));
-    *ptr += sizeof(VkPipelineVertexInputStateCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->vertexBindingDescriptionCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexBindingDescriptionCount; ++i)
-    {
-        reservedunmarshal_VkVertexInputBindingDescription(vkStream, (VkVertexInputBindingDescription*)(forUnmarshaling->pVertexBindingDescriptions + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->vertexAttributeDescriptionCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexAttributeDescriptionCount; ++i)
-    {
-        reservedunmarshal_VkVertexInputAttributeDescription(vkStream, (VkVertexInputAttributeDescription*)(forUnmarshaling->pVertexAttributeDescriptions + i), ptr);
-    }
-}
-
 void reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineInputAssemblyStateCreateInfo* forMarshaling,
@@ -2805,22 +1489,6 @@ void reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPipelineInputAssemblyStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineInputAssemblyStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineInputAssemblyStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineInputAssemblyStateCreateFlags));
-    *ptr += sizeof(VkPipelineInputAssemblyStateCreateFlags);
-    memcpy((VkPrimitiveTopology*)&forUnmarshaling->topology, *ptr, sizeof(VkPrimitiveTopology));
-    *ptr += sizeof(VkPrimitiveTopology);
-    memcpy((VkBool32*)&forUnmarshaling->primitiveRestartEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkPipelineTessellationStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineTessellationStateCreateInfo* forMarshaling,
@@ -2832,20 +1500,6 @@ void reservedmarshal_VkPipelineTessellationStateCreateInfo(
     memcpy(*ptr, (VkPipelineTessellationStateCreateFlags*)&forMarshaling->flags, sizeof(VkPipelineTessellationStateCreateFlags));
     *ptr += sizeof(VkPipelineTessellationStateCreateFlags);
     memcpy(*ptr, (uint32_t*)&forMarshaling->patchControlPoints, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkPipelineTessellationStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineTessellationStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineTessellationStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineTessellationStateCreateFlags));
-    *ptr += sizeof(VkPipelineTessellationStateCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->patchControlPoints, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -2868,25 +1522,6 @@ void reservedmarshal_VkViewport(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkViewport(
-    VulkanStreamGuest* vkStream,
-    VkViewport* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)&forUnmarshaling->x, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->y, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->width, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->height, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->minDepth, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxDepth, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 void reservedmarshal_VkOffset2D(
     VulkanStreamGuest* vkStream,
     const VkOffset2D* forMarshaling,
@@ -2895,17 +1530,6 @@ void reservedmarshal_VkOffset2D(
     memcpy(*ptr, (int32_t*)&forMarshaling->x, sizeof(int32_t));
     *ptr += sizeof(int32_t);
     memcpy(*ptr, (int32_t*)&forMarshaling->y, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-}
-
-void reservedunmarshal_VkOffset2D(
-    VulkanStreamGuest* vkStream,
-    VkOffset2D* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((int32_t*)&forUnmarshaling->x, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((int32_t*)&forUnmarshaling->y, *ptr, sizeof(int32_t));
     *ptr += sizeof(int32_t);
 }
 
@@ -2920,17 +1544,6 @@ void reservedmarshal_VkExtent2D(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkExtent2D(
-    VulkanStreamGuest* vkStream,
-    VkExtent2D* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->width, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->height, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkRect2D(
     VulkanStreamGuest* vkStream,
     const VkRect2D* forMarshaling,
@@ -2938,15 +1551,6 @@ void reservedmarshal_VkRect2D(
 {
     reservedmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forMarshaling->offset), ptr);
     reservedmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forMarshaling->extent), ptr);
-}
-
-void reservedunmarshal_VkRect2D(
-    VulkanStreamGuest* vkStream,
-    VkRect2D* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->offset), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->extent), ptr);
 }
 
 void reservedmarshal_VkPipelineViewportStateCreateInfo(
@@ -2962,8 +1566,8 @@ void reservedmarshal_VkPipelineViewportStateCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_64 = (uint64_t)(uintptr_t)forMarshaling->pViewports;
-    memcpy((*ptr), &cgen_var_64, 8);
+    uint64_t cgen_var_32 = (uint64_t)(uintptr_t)forMarshaling->pViewports;
+    memcpy((*ptr), &cgen_var_32, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pViewports)
@@ -2976,8 +1580,8 @@ void reservedmarshal_VkPipelineViewportStateCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->scissorCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_65 = (uint64_t)(uintptr_t)forMarshaling->pScissors;
-    memcpy((*ptr), &cgen_var_65, 8);
+    uint64_t cgen_var_33 = (uint64_t)(uintptr_t)forMarshaling->pScissors;
+    memcpy((*ptr), &cgen_var_33, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pScissors)
@@ -2985,54 +1589,6 @@ void reservedmarshal_VkPipelineViewportStateCreateInfo(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->scissorCount; ++i)
         {
             reservedmarshal_VkRect2D(vkStream, (const VkRect2D*)(forMarshaling->pScissors + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPipelineViewportStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineViewportStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineViewportStateCreateFlags));
-    *ptr += sizeof(VkPipelineViewportStateCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->viewportCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkViewport* check_pViewports;
-    memcpy((VkViewport*)check_pViewports, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pViewports);
-    *ptr += 8;
-    if (forUnmarshaling->pViewports)
-    {
-        if (!(check_pViewports))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pViewports inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
-        {
-            reservedunmarshal_VkViewport(vkStream, (VkViewport*)(forUnmarshaling->pViewports + i), ptr);
-        }
-    }
-    memcpy((uint32_t*)&forUnmarshaling->scissorCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkRect2D* check_pScissors;
-    memcpy((VkRect2D*)check_pScissors, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pScissors);
-    *ptr += 8;
-    if (forUnmarshaling->pScissors)
-    {
-        if (!(check_pScissors))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pScissors inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->scissorCount; ++i)
-        {
-            reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pScissors + i), ptr);
         }
     }
 }
@@ -3069,38 +1625,6 @@ void reservedmarshal_VkPipelineRasterizationStateCreateInfo(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkPipelineRasterizationStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineRasterizationStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineRasterizationStateCreateFlags));
-    *ptr += sizeof(VkPipelineRasterizationStateCreateFlags);
-    memcpy((VkBool32*)&forUnmarshaling->depthClampEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->rasterizerDiscardEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkPolygonMode*)&forUnmarshaling->polygonMode, *ptr, sizeof(VkPolygonMode));
-    *ptr += sizeof(VkPolygonMode);
-    memcpy((VkCullModeFlags*)&forUnmarshaling->cullMode, *ptr, sizeof(VkCullModeFlags));
-    *ptr += sizeof(VkCullModeFlags);
-    memcpy((VkFrontFace*)&forUnmarshaling->frontFace, *ptr, sizeof(VkFrontFace));
-    *ptr += sizeof(VkFrontFace);
-    memcpy((VkBool32*)&forUnmarshaling->depthBiasEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((float*)&forUnmarshaling->depthBiasConstantFactor, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->depthBiasClamp, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->depthBiasSlopeFactor, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->lineWidth, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineMultisampleStateCreateInfo* forMarshaling,
@@ -3118,8 +1642,8 @@ void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     memcpy(*ptr, (float*)&forMarshaling->minSampleShading, sizeof(float));
     *ptr += sizeof(float);
     // WARNING PTR CHECK
-    uint64_t cgen_var_68 = (uint64_t)(uintptr_t)forMarshaling->pSampleMask;
-    memcpy((*ptr), &cgen_var_68, 8);
+    uint64_t cgen_var_34 = (uint64_t)(uintptr_t)forMarshaling->pSampleMask;
+    memcpy((*ptr), &cgen_var_34, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pSampleMask)
@@ -3130,42 +1654,6 @@ void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     memcpy(*ptr, (VkBool32*)&forMarshaling->alphaToCoverageEnable, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->alphaToOneEnable, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPipelineMultisampleStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineMultisampleStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineMultisampleStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineMultisampleStateCreateFlags));
-    *ptr += sizeof(VkPipelineMultisampleStateCreateFlags);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->rasterizationSamples, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    memcpy((VkBool32*)&forUnmarshaling->sampleShadingEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((float*)&forUnmarshaling->minSampleShading, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    // WARNING PTR CHECK
-    const VkSampleMask* check_pSampleMask;
-    memcpy((VkSampleMask*)check_pSampleMask, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pSampleMask);
-    *ptr += 8;
-    if (forUnmarshaling->pSampleMask)
-    {
-        if (!(check_pSampleMask))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pSampleMask inconsistent between guest and host\n");
-        }
-        memcpy((VkSampleMask*)forUnmarshaling->pSampleMask, *ptr, (((forUnmarshaling->rasterizationSamples) + 31) / 32) * sizeof(const VkSampleMask));
-        *ptr += (((forUnmarshaling->rasterizationSamples) + 31) / 32) * sizeof(const VkSampleMask);
-    }
-    memcpy((VkBool32*)&forUnmarshaling->alphaToCoverageEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->alphaToOneEnable, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -3187,27 +1675,6 @@ void reservedmarshal_VkStencilOpState(
     memcpy(*ptr, (uint32_t*)&forMarshaling->writeMask, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->reference, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkStencilOpState(
-    VulkanStreamGuest* vkStream,
-    VkStencilOpState* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStencilOp*)&forUnmarshaling->failOp, *ptr, sizeof(VkStencilOp));
-    *ptr += sizeof(VkStencilOp);
-    memcpy((VkStencilOp*)&forUnmarshaling->passOp, *ptr, sizeof(VkStencilOp));
-    *ptr += sizeof(VkStencilOp);
-    memcpy((VkStencilOp*)&forUnmarshaling->depthFailOp, *ptr, sizeof(VkStencilOp));
-    *ptr += sizeof(VkStencilOp);
-    memcpy((VkCompareOp*)&forUnmarshaling->compareOp, *ptr, sizeof(VkCompareOp));
-    *ptr += sizeof(VkCompareOp);
-    memcpy((uint32_t*)&forUnmarshaling->compareMask, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->writeMask, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->reference, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -3239,34 +1706,6 @@ void reservedmarshal_VkPipelineDepthStencilStateCreateInfo(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkPipelineDepthStencilStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDepthStencilStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineDepthStencilStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineDepthStencilStateCreateFlags));
-    *ptr += sizeof(VkPipelineDepthStencilStateCreateFlags);
-    memcpy((VkBool32*)&forUnmarshaling->depthTestEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->depthWriteEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkCompareOp*)&forUnmarshaling->depthCompareOp, *ptr, sizeof(VkCompareOp));
-    *ptr += sizeof(VkCompareOp);
-    memcpy((VkBool32*)&forUnmarshaling->depthBoundsTestEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->stencilTestEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    reservedunmarshal_VkStencilOpState(vkStream, (VkStencilOpState*)(&forUnmarshaling->front), ptr);
-    reservedunmarshal_VkStencilOpState(vkStream, (VkStencilOpState*)(&forUnmarshaling->back), ptr);
-    memcpy((float*)&forUnmarshaling->minDepthBounds, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxDepthBounds, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 void reservedmarshal_VkPipelineColorBlendAttachmentState(
     VulkanStreamGuest* vkStream,
     const VkPipelineColorBlendAttachmentState* forMarshaling,
@@ -3287,29 +1726,6 @@ void reservedmarshal_VkPipelineColorBlendAttachmentState(
     memcpy(*ptr, (VkBlendOp*)&forMarshaling->alphaBlendOp, sizeof(VkBlendOp));
     *ptr += sizeof(VkBlendOp);
     memcpy(*ptr, (VkColorComponentFlags*)&forMarshaling->colorWriteMask, sizeof(VkColorComponentFlags));
-    *ptr += sizeof(VkColorComponentFlags);
-}
-
-void reservedunmarshal_VkPipelineColorBlendAttachmentState(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendAttachmentState* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkBool32*)&forUnmarshaling->blendEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBlendFactor*)&forUnmarshaling->srcColorBlendFactor, *ptr, sizeof(VkBlendFactor));
-    *ptr += sizeof(VkBlendFactor);
-    memcpy((VkBlendFactor*)&forUnmarshaling->dstColorBlendFactor, *ptr, sizeof(VkBlendFactor));
-    *ptr += sizeof(VkBlendFactor);
-    memcpy((VkBlendOp*)&forUnmarshaling->colorBlendOp, *ptr, sizeof(VkBlendOp));
-    *ptr += sizeof(VkBlendOp);
-    memcpy((VkBlendFactor*)&forUnmarshaling->srcAlphaBlendFactor, *ptr, sizeof(VkBlendFactor));
-    *ptr += sizeof(VkBlendFactor);
-    memcpy((VkBlendFactor*)&forUnmarshaling->dstAlphaBlendFactor, *ptr, sizeof(VkBlendFactor));
-    *ptr += sizeof(VkBlendFactor);
-    memcpy((VkBlendOp*)&forUnmarshaling->alphaBlendOp, *ptr, sizeof(VkBlendOp));
-    *ptr += sizeof(VkBlendOp);
-    memcpy((VkColorComponentFlags*)&forUnmarshaling->colorWriteMask, *ptr, sizeof(VkColorComponentFlags));
     *ptr += sizeof(VkColorComponentFlags);
 }
 
@@ -3337,30 +1753,6 @@ void reservedmarshal_VkPipelineColorBlendStateCreateInfo(
     *ptr += 4 * sizeof(float);
 }
 
-void reservedunmarshal_VkPipelineColorBlendStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineColorBlendStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineColorBlendStateCreateFlags));
-    *ptr += sizeof(VkPipelineColorBlendStateCreateFlags);
-    memcpy((VkBool32*)&forUnmarshaling->logicOpEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkLogicOp*)&forUnmarshaling->logicOp, *ptr, sizeof(VkLogicOp));
-    *ptr += sizeof(VkLogicOp);
-    memcpy((uint32_t*)&forUnmarshaling->attachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
-    {
-        reservedunmarshal_VkPipelineColorBlendAttachmentState(vkStream, (VkPipelineColorBlendAttachmentState*)(forUnmarshaling->pAttachments + i), ptr);
-    }
-    memcpy((float*)forUnmarshaling->blendConstants, *ptr, 4 * sizeof(float));
-    *ptr += 4 * sizeof(float);
-}
-
 void reservedmarshal_VkPipelineDynamicStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineDynamicStateCreateInfo* forMarshaling,
@@ -3377,22 +1769,6 @@ void reservedmarshal_VkPipelineDynamicStateCreateInfo(
     *ptr += forMarshaling->dynamicStateCount * sizeof(const VkDynamicState);
 }
 
-void reservedunmarshal_VkPipelineDynamicStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDynamicStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineDynamicStateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineDynamicStateCreateFlags));
-    *ptr += sizeof(VkPipelineDynamicStateCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->dynamicStateCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDynamicState*)forUnmarshaling->pDynamicStates, *ptr, forUnmarshaling->dynamicStateCount * sizeof(const VkDynamicState));
-    *ptr += forUnmarshaling->dynamicStateCount * sizeof(const VkDynamicState);
-}
-
 void reservedmarshal_VkGraphicsPipelineCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkGraphicsPipelineCreateInfo* forMarshaling,
@@ -3402,8 +1778,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
     {
         hasRasterization = (((0 == forMarshaling->pRasterizationState)) ? (0) : (!((*(forMarshaling->pRasterizationState)).rasterizerDiscardEnable)));
-        uint32_t cgen_var_70 = (uint32_t)hasRasterization;
-        memcpy((*ptr), &cgen_var_70, 4);
+        uint32_t cgen_var_35 = (uint32_t)hasRasterization;
+        memcpy((*ptr), &cgen_var_35, 4);
         android::base::Stream::toBe32((uint8_t*)(*ptr));
         *ptr += 4;
     }
@@ -3411,8 +1787,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
     {
         hasTessellation = arrayany(forMarshaling->pStages, 0, forMarshaling->stageCount, [](VkPipelineShaderStageCreateInfo s) { return ((s.stage == VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT) || (s.stage == VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT)); });
-        uint32_t cgen_var_71 = (uint32_t)hasTessellation;
-        memcpy((*ptr), &cgen_var_71, 4);
+        uint32_t cgen_var_36 = (uint32_t)hasTessellation;
+        memcpy((*ptr), &cgen_var_36, 4);
         android::base::Stream::toBe32((uint8_t*)(*ptr));
         *ptr += 4;
     }
@@ -3430,8 +1806,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     // WARNING PTR CHECK
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
     {
-        uint64_t cgen_var_72 = (uint64_t)(uintptr_t)forMarshaling->pVertexInputState;
-        memcpy((*ptr), &cgen_var_72, 8);
+        uint64_t cgen_var_37 = (uint64_t)(uintptr_t)forMarshaling->pVertexInputState;
+        memcpy((*ptr), &cgen_var_37, 8);
         android::base::Stream::toBe64((uint8_t*)(*ptr));
         *ptr += 8;
     }
@@ -3442,8 +1818,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     // WARNING PTR CHECK
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
     {
-        uint64_t cgen_var_73 = (uint64_t)(uintptr_t)forMarshaling->pInputAssemblyState;
-        memcpy((*ptr), &cgen_var_73, 8);
+        uint64_t cgen_var_38 = (uint64_t)(uintptr_t)forMarshaling->pInputAssemblyState;
+        memcpy((*ptr), &cgen_var_38, 8);
         android::base::Stream::toBe64((uint8_t*)(*ptr));
         *ptr += 8;
     }
@@ -3452,8 +1828,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(vkStream, (const VkPipelineInputAssemblyStateCreateInfo*)(forMarshaling->pInputAssemblyState), ptr);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_74 = (uint64_t)(uintptr_t)forMarshaling->pTessellationState;
-    memcpy((*ptr), &cgen_var_74, 8);
+    uint64_t cgen_var_39 = (uint64_t)(uintptr_t)forMarshaling->pTessellationState;
+    memcpy((*ptr), &cgen_var_39, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pTessellationState)
@@ -3464,8 +1840,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_75 = (uint64_t)(uintptr_t)forMarshaling->pViewportState;
-    memcpy((*ptr), &cgen_var_75, 8);
+    uint64_t cgen_var_40 = (uint64_t)(uintptr_t)forMarshaling->pViewportState;
+    memcpy((*ptr), &cgen_var_40, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pViewportState)
@@ -3478,8 +1854,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     // WARNING PTR CHECK
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
     {
-        uint64_t cgen_var_76 = (uint64_t)(uintptr_t)forMarshaling->pRasterizationState;
-        memcpy((*ptr), &cgen_var_76, 8);
+        uint64_t cgen_var_41 = (uint64_t)(uintptr_t)forMarshaling->pRasterizationState;
+        memcpy((*ptr), &cgen_var_41, 8);
         android::base::Stream::toBe64((uint8_t*)(*ptr));
         *ptr += 8;
     }
@@ -3488,8 +1864,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         reservedmarshal_VkPipelineRasterizationStateCreateInfo(vkStream, (const VkPipelineRasterizationStateCreateInfo*)(forMarshaling->pRasterizationState), ptr);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_77 = (uint64_t)(uintptr_t)forMarshaling->pMultisampleState;
-    memcpy((*ptr), &cgen_var_77, 8);
+    uint64_t cgen_var_42 = (uint64_t)(uintptr_t)forMarshaling->pMultisampleState;
+    memcpy((*ptr), &cgen_var_42, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pMultisampleState)
@@ -3500,8 +1876,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_78 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilState;
-    memcpy((*ptr), &cgen_var_78, 8);
+    uint64_t cgen_var_43 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilState;
+    memcpy((*ptr), &cgen_var_43, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pDepthStencilState)
@@ -3512,8 +1888,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_79 = (uint64_t)(uintptr_t)forMarshaling->pColorBlendState;
-    memcpy((*ptr), &cgen_var_79, 8);
+    uint64_t cgen_var_44 = (uint64_t)(uintptr_t)forMarshaling->pColorBlendState;
+    memcpy((*ptr), &cgen_var_44, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pColorBlendState)
@@ -3524,226 +1900,29 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_80 = (uint64_t)(uintptr_t)forMarshaling->pDynamicState;
-    memcpy((*ptr), &cgen_var_80, 8);
+    uint64_t cgen_var_45 = (uint64_t)(uintptr_t)forMarshaling->pDynamicState;
+    memcpy((*ptr), &cgen_var_45, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pDynamicState)
     {
         reservedmarshal_VkPipelineDynamicStateCreateInfo(vkStream, (const VkPipelineDynamicStateCreateInfo*)(forMarshaling->pDynamicState), ptr);
     }
-    uint64_t cgen_var_81;
-    vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->layout, &cgen_var_81, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_81, 1 * 8);
+    uint64_t cgen_var_46;
+    *&cgen_var_46 = get_host_u64_VkPipelineLayout((*&forMarshaling->layout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_46, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_82;
-    vkStream->handleMapping()->mapHandles_VkRenderPass_u64(&forMarshaling->renderPass, &cgen_var_82, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_82, 1 * 8);
+    uint64_t cgen_var_47;
+    *&cgen_var_47 = get_host_u64_VkRenderPass((*&forMarshaling->renderPass));
+    memcpy(*ptr, (uint64_t*)&cgen_var_47, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->subpass, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_83;
-    vkStream->handleMapping()->mapHandles_VkPipeline_u64(&forMarshaling->basePipelineHandle, &cgen_var_83, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_83, 1 * 8);
+    uint64_t cgen_var_48;
+    *&cgen_var_48 = get_host_u64_VkPipeline((*&forMarshaling->basePipelineHandle));
+    memcpy(*ptr, (uint64_t*)&cgen_var_48, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (int32_t*)&forMarshaling->basePipelineIndex, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-}
-
-void reservedunmarshal_VkGraphicsPipelineCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkGraphicsPipelineCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint32_t hasRasterization = 1;
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
-    {
-        memcpy((uint32_t*)&hasRasterization, (*ptr), 4);
-        android::base::Stream::fromBe32((uint8_t*)&hasRasterization);
-        *ptr += 4;
-    }
-    uint32_t hasTessellation = 1;
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
-    {
-        memcpy((uint32_t*)&hasTessellation, (*ptr), 4);
-        android::base::Stream::fromBe32((uint8_t*)&hasTessellation);
-        *ptr += 4;
-    }
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineCreateFlags));
-    *ptr += sizeof(VkPipelineCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->stageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->stageCount; ++i)
-    {
-        reservedunmarshal_VkPipelineShaderStageCreateInfo(vkStream, (VkPipelineShaderStageCreateInfo*)(forUnmarshaling->pStages + i), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkPipelineVertexInputStateCreateInfo* check_pVertexInputState;
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
-    {
-        memcpy((VkPipelineVertexInputStateCreateInfo*)check_pVertexInputState, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pVertexInputState);
-        *ptr += 8;
-    }
-    if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || forUnmarshaling->pVertexInputState))
-    {
-        reservedunmarshal_VkPipelineVertexInputStateCreateInfo(vkStream, (VkPipelineVertexInputStateCreateInfo*)(forUnmarshaling->pVertexInputState), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkPipelineInputAssemblyStateCreateInfo* check_pInputAssemblyState;
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
-    {
-        memcpy((VkPipelineInputAssemblyStateCreateInfo*)check_pInputAssemblyState, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pInputAssemblyState);
-        *ptr += 8;
-    }
-    if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || forUnmarshaling->pInputAssemblyState))
-    {
-        reservedunmarshal_VkPipelineInputAssemblyStateCreateInfo(vkStream, (VkPipelineInputAssemblyStateCreateInfo*)(forUnmarshaling->pInputAssemblyState), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkPipelineTessellationStateCreateInfo* check_pTessellationState;
-    memcpy((VkPipelineTessellationStateCreateInfo*)check_pTessellationState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pTessellationState);
-    *ptr += 8;
-    if (forUnmarshaling->pTessellationState)
-    {
-        if (!(check_pTessellationState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pTessellationState inconsistent between guest and host\n");
-        }
-        if (hasTessellation)
-        {
-            reservedunmarshal_VkPipelineTessellationStateCreateInfo(vkStream, (VkPipelineTessellationStateCreateInfo*)(forUnmarshaling->pTessellationState), ptr);
-        }
-        else
-        {
-            forUnmarshaling->pTessellationState = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkPipelineViewportStateCreateInfo* check_pViewportState;
-    memcpy((VkPipelineViewportStateCreateInfo*)check_pViewportState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pViewportState);
-    *ptr += 8;
-    if (forUnmarshaling->pViewportState)
-    {
-        if (!(check_pViewportState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pViewportState inconsistent between guest and host\n");
-        }
-        if (hasRasterization)
-        {
-            reservedunmarshal_VkPipelineViewportStateCreateInfo(vkStream, (VkPipelineViewportStateCreateInfo*)(forUnmarshaling->pViewportState), ptr);
-        }
-        else
-        {
-            forUnmarshaling->pViewportState = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkPipelineRasterizationStateCreateInfo* check_pRasterizationState;
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT)
-    {
-        memcpy((VkPipelineRasterizationStateCreateInfo*)check_pRasterizationState, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pRasterizationState);
-        *ptr += 8;
-    }
-    if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || forUnmarshaling->pRasterizationState))
-    {
-        reservedunmarshal_VkPipelineRasterizationStateCreateInfo(vkStream, (VkPipelineRasterizationStateCreateInfo*)(forUnmarshaling->pRasterizationState), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkPipelineMultisampleStateCreateInfo* check_pMultisampleState;
-    memcpy((VkPipelineMultisampleStateCreateInfo*)check_pMultisampleState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pMultisampleState);
-    *ptr += 8;
-    if (forUnmarshaling->pMultisampleState)
-    {
-        if (!(check_pMultisampleState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pMultisampleState inconsistent between guest and host\n");
-        }
-        if (hasRasterization)
-        {
-            reservedunmarshal_VkPipelineMultisampleStateCreateInfo(vkStream, (VkPipelineMultisampleStateCreateInfo*)(forUnmarshaling->pMultisampleState), ptr);
-        }
-        else
-        {
-            forUnmarshaling->pMultisampleState = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkPipelineDepthStencilStateCreateInfo* check_pDepthStencilState;
-    memcpy((VkPipelineDepthStencilStateCreateInfo*)check_pDepthStencilState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pDepthStencilState);
-    *ptr += 8;
-    if (forUnmarshaling->pDepthStencilState)
-    {
-        if (!(check_pDepthStencilState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilState inconsistent between guest and host\n");
-        }
-        if (hasRasterization)
-        {
-            reservedunmarshal_VkPipelineDepthStencilStateCreateInfo(vkStream, (VkPipelineDepthStencilStateCreateInfo*)(forUnmarshaling->pDepthStencilState), ptr);
-        }
-        else
-        {
-            forUnmarshaling->pDepthStencilState = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkPipelineColorBlendStateCreateInfo* check_pColorBlendState;
-    memcpy((VkPipelineColorBlendStateCreateInfo*)check_pColorBlendState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pColorBlendState);
-    *ptr += 8;
-    if (forUnmarshaling->pColorBlendState)
-    {
-        if (!(check_pColorBlendState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pColorBlendState inconsistent between guest and host\n");
-        }
-        if (hasRasterization)
-        {
-            reservedunmarshal_VkPipelineColorBlendStateCreateInfo(vkStream, (VkPipelineColorBlendStateCreateInfo*)(forUnmarshaling->pColorBlendState), ptr);
-        }
-        else
-        {
-            forUnmarshaling->pColorBlendState = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkPipelineDynamicStateCreateInfo* check_pDynamicState;
-    memcpy((VkPipelineDynamicStateCreateInfo*)check_pDynamicState, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pDynamicState);
-    *ptr += 8;
-    if (forUnmarshaling->pDynamicState)
-    {
-        if (!(check_pDynamicState))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pDynamicState inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkPipelineDynamicStateCreateInfo(vkStream, (VkPipelineDynamicStateCreateInfo*)(forUnmarshaling->pDynamicState), ptr);
-    }
-    uint64_t cgen_var_95;
-    memcpy((uint64_t*)&cgen_var_95, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipelineLayout(&cgen_var_95, (VkPipelineLayout*)&forUnmarshaling->layout, 1);
-    uint64_t cgen_var_96;
-    memcpy((uint64_t*)&cgen_var_96, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkRenderPass(&cgen_var_96, (VkRenderPass*)&forUnmarshaling->renderPass, 1);
-    memcpy((uint32_t*)&forUnmarshaling->subpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_97;
-    memcpy((uint64_t*)&cgen_var_97, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipeline(&cgen_var_97, (VkPipeline*)&forUnmarshaling->basePipelineHandle, 1);
-    memcpy((int32_t*)&forUnmarshaling->basePipelineIndex, *ptr, sizeof(int32_t));
     *ptr += sizeof(int32_t);
 }
 
@@ -3758,38 +1937,15 @@ void reservedmarshal_VkComputePipelineCreateInfo(
     memcpy(*ptr, (VkPipelineCreateFlags*)&forMarshaling->flags, sizeof(VkPipelineCreateFlags));
     *ptr += sizeof(VkPipelineCreateFlags);
     reservedmarshal_VkPipelineShaderStageCreateInfo(vkStream, (VkPipelineShaderStageCreateInfo*)(&forMarshaling->stage), ptr);
-    uint64_t cgen_var_98;
-    vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->layout, &cgen_var_98, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_98, 1 * 8);
+    uint64_t cgen_var_49;
+    *&cgen_var_49 = get_host_u64_VkPipelineLayout((*&forMarshaling->layout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_49, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_99;
-    vkStream->handleMapping()->mapHandles_VkPipeline_u64(&forMarshaling->basePipelineHandle, &cgen_var_99, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_99, 1 * 8);
+    uint64_t cgen_var_50;
+    *&cgen_var_50 = get_host_u64_VkPipeline((*&forMarshaling->basePipelineHandle));
+    memcpy(*ptr, (uint64_t*)&cgen_var_50, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (int32_t*)&forMarshaling->basePipelineIndex, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-}
-
-void reservedunmarshal_VkComputePipelineCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkComputePipelineCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineCreateFlags));
-    *ptr += sizeof(VkPipelineCreateFlags);
-    reservedunmarshal_VkPipelineShaderStageCreateInfo(vkStream, (VkPipelineShaderStageCreateInfo*)(&forUnmarshaling->stage), ptr);
-    uint64_t cgen_var_100;
-    memcpy((uint64_t*)&cgen_var_100, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipelineLayout(&cgen_var_100, (VkPipelineLayout*)&forUnmarshaling->layout, 1);
-    uint64_t cgen_var_101;
-    memcpy((uint64_t*)&cgen_var_101, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipeline(&cgen_var_101, (VkPipeline*)&forUnmarshaling->basePipelineHandle, 1);
-    memcpy((int32_t*)&forUnmarshaling->basePipelineIndex, *ptr, sizeof(int32_t));
     *ptr += sizeof(int32_t);
 }
 
@@ -3803,19 +1959,6 @@ void reservedmarshal_VkPushConstantRange(
     memcpy(*ptr, (uint32_t*)&forMarshaling->offset, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->size, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkPushConstantRange(
-    VulkanStreamGuest* vkStream,
-    VkPushConstantRange* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkShaderStageFlags*)&forUnmarshaling->stageFlags, *ptr, sizeof(VkShaderStageFlags));
-    *ptr += sizeof(VkShaderStageFlags);
-    memcpy((uint32_t*)&forUnmarshaling->offset, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->size, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -3833,10 +1976,13 @@ void reservedmarshal_VkPipelineLayoutCreateInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->setLayoutCount)
     {
-        uint64_t* cgen_var_102;
-        vkStream->alloc((void**)&cgen_var_102, forMarshaling->setLayoutCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDescriptorSetLayout_u64(forMarshaling->pSetLayouts, cgen_var_102, forMarshaling->setLayoutCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_102, forMarshaling->setLayoutCount * 8);
+        uint64_t* cgen_var_51;
+        vkStream->alloc((void**)&cgen_var_51, forMarshaling->setLayoutCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->setLayoutCount; ++k)
+        {
+            cgen_var_51[k] = get_host_u64_VkDescriptorSetLayout(forMarshaling->pSetLayouts[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_51, forMarshaling->setLayoutCount * 8);
         *ptr += forMarshaling->setLayoutCount * 8;
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->pushConstantRangeCount, sizeof(uint32_t));
@@ -3844,34 +1990,6 @@ void reservedmarshal_VkPipelineLayoutCreateInfo(
     for (uint32_t i = 0; i < (uint32_t)forMarshaling->pushConstantRangeCount; ++i)
     {
         reservedmarshal_VkPushConstantRange(vkStream, (const VkPushConstantRange*)(forMarshaling->pPushConstantRanges + i), ptr);
-    }
-}
-
-void reservedunmarshal_VkPipelineLayoutCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineLayoutCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineLayoutCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineLayoutCreateFlags));
-    *ptr += sizeof(VkPipelineLayoutCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->setLayoutCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->setLayoutCount)
-    {
-        uint64_t* cgen_var_103;
-        vkStream->alloc((void**)&cgen_var_103, forUnmarshaling->setLayoutCount * 8);
-        memcpy((uint64_t*)cgen_var_103, *ptr, forUnmarshaling->setLayoutCount * 8);
-        *ptr += forUnmarshaling->setLayoutCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDescriptorSetLayout(cgen_var_103, (VkDescriptorSetLayout*)forUnmarshaling->pSetLayouts, forUnmarshaling->setLayoutCount);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->pushConstantRangeCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->pushConstantRangeCount; ++i)
-    {
-        reservedunmarshal_VkPushConstantRange(vkStream, (VkPushConstantRange*)(forUnmarshaling->pPushConstantRanges + i), ptr);
     }
 }
 
@@ -3917,48 +2035,6 @@ void reservedmarshal_VkSamplerCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkSamplerCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSamplerCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSamplerCreateFlags));
-    *ptr += sizeof(VkSamplerCreateFlags);
-    memcpy((VkFilter*)&forUnmarshaling->magFilter, *ptr, sizeof(VkFilter));
-    *ptr += sizeof(VkFilter);
-    memcpy((VkFilter*)&forUnmarshaling->minFilter, *ptr, sizeof(VkFilter));
-    *ptr += sizeof(VkFilter);
-    memcpy((VkSamplerMipmapMode*)&forUnmarshaling->mipmapMode, *ptr, sizeof(VkSamplerMipmapMode));
-    *ptr += sizeof(VkSamplerMipmapMode);
-    memcpy((VkSamplerAddressMode*)&forUnmarshaling->addressModeU, *ptr, sizeof(VkSamplerAddressMode));
-    *ptr += sizeof(VkSamplerAddressMode);
-    memcpy((VkSamplerAddressMode*)&forUnmarshaling->addressModeV, *ptr, sizeof(VkSamplerAddressMode));
-    *ptr += sizeof(VkSamplerAddressMode);
-    memcpy((VkSamplerAddressMode*)&forUnmarshaling->addressModeW, *ptr, sizeof(VkSamplerAddressMode));
-    *ptr += sizeof(VkSamplerAddressMode);
-    memcpy((float*)&forUnmarshaling->mipLodBias, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkBool32*)&forUnmarshaling->anisotropyEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((float*)&forUnmarshaling->maxAnisotropy, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkBool32*)&forUnmarshaling->compareEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkCompareOp*)&forUnmarshaling->compareOp, *ptr, sizeof(VkCompareOp));
-    *ptr += sizeof(VkCompareOp);
-    memcpy((float*)&forUnmarshaling->minLod, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxLod, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkBorderColor*)&forUnmarshaling->borderColor, *ptr, sizeof(VkBorderColor));
-    *ptr += sizeof(VkBorderColor);
-    memcpy((VkBool32*)&forUnmarshaling->unnormalizedCoordinates, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkDescriptorSetLayoutBinding(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetLayoutBinding* forMarshaling,
@@ -3973,54 +2049,22 @@ void reservedmarshal_VkDescriptorSetLayoutBinding(
     memcpy(*ptr, (VkShaderStageFlags*)&forMarshaling->stageFlags, sizeof(VkShaderStageFlags));
     *ptr += sizeof(VkShaderStageFlags);
     // WARNING PTR CHECK
-    uint64_t cgen_var_104 = (uint64_t)(uintptr_t)forMarshaling->pImmutableSamplers;
-    memcpy((*ptr), &cgen_var_104, 8);
+    uint64_t cgen_var_52 = (uint64_t)(uintptr_t)forMarshaling->pImmutableSamplers;
+    memcpy((*ptr), &cgen_var_52, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pImmutableSamplers)
     {
         if (forMarshaling->descriptorCount)
         {
-            uint64_t* cgen_var_105;
-            vkStream->alloc((void**)&cgen_var_105, forMarshaling->descriptorCount * 8);
-            vkStream->handleMapping()->mapHandles_VkSampler_u64(forMarshaling->pImmutableSamplers, cgen_var_105, forMarshaling->descriptorCount);
-            memcpy(*ptr, (uint64_t*)cgen_var_105, forMarshaling->descriptorCount * 8);
+            uint64_t* cgen_var_53;
+            vkStream->alloc((void**)&cgen_var_53, forMarshaling->descriptorCount * 8);
+            for (uint32_t k = 0; k < forMarshaling->descriptorCount; ++k)
+            {
+                cgen_var_53[k] = get_host_u64_VkSampler(forMarshaling->pImmutableSamplers[k]);
+            }
+            memcpy(*ptr, (uint64_t*)cgen_var_53, forMarshaling->descriptorCount * 8);
             *ptr += forMarshaling->descriptorCount * 8;
-        }
-    }
-}
-
-void reservedunmarshal_VkDescriptorSetLayoutBinding(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutBinding* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->binding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDescriptorType*)&forUnmarshaling->descriptorType, *ptr, sizeof(VkDescriptorType));
-    *ptr += sizeof(VkDescriptorType);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkShaderStageFlags*)&forUnmarshaling->stageFlags, *ptr, sizeof(VkShaderStageFlags));
-    *ptr += sizeof(VkShaderStageFlags);
-    // WARNING PTR CHECK
-    const VkSampler* check_pImmutableSamplers;
-    memcpy((VkSampler*)check_pImmutableSamplers, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pImmutableSamplers);
-    *ptr += 8;
-    if (forUnmarshaling->pImmutableSamplers)
-    {
-        if (!(check_pImmutableSamplers))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pImmutableSamplers inconsistent between guest and host\n");
-        }
-        if (forUnmarshaling->descriptorCount)
-        {
-            uint64_t* cgen_var_107;
-            vkStream->alloc((void**)&cgen_var_107, forUnmarshaling->descriptorCount * 8);
-            memcpy((uint64_t*)cgen_var_107, *ptr, forUnmarshaling->descriptorCount * 8);
-            *ptr += forUnmarshaling->descriptorCount * 8;
-            vkStream->handleMapping()->mapHandles_u64_VkSampler(cgen_var_107, (VkSampler*)forUnmarshaling->pImmutableSamplers, forUnmarshaling->descriptorCount);
         }
     }
 }
@@ -4043,24 +2087,6 @@ void reservedmarshal_VkDescriptorSetLayoutCreateInfo(
     }
 }
 
-void reservedunmarshal_VkDescriptorSetLayoutCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDescriptorSetLayoutCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDescriptorSetLayoutCreateFlags));
-    *ptr += sizeof(VkDescriptorSetLayoutCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->bindingCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->bindingCount; ++i)
-    {
-        reservedunmarshal_VkDescriptorSetLayoutBinding(vkStream, (VkDescriptorSetLayoutBinding*)(forUnmarshaling->pBindings + i), ptr);
-    }
-}
-
 void reservedmarshal_VkDescriptorPoolSize(
     VulkanStreamGuest* vkStream,
     const VkDescriptorPoolSize* forMarshaling,
@@ -4069,17 +2095,6 @@ void reservedmarshal_VkDescriptorPoolSize(
     memcpy(*ptr, (VkDescriptorType*)&forMarshaling->type, sizeof(VkDescriptorType));
     *ptr += sizeof(VkDescriptorType);
     memcpy(*ptr, (uint32_t*)&forMarshaling->descriptorCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDescriptorPoolSize(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorPoolSize* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDescriptorType*)&forUnmarshaling->type, *ptr, sizeof(VkDescriptorType));
-    *ptr += sizeof(VkDescriptorType);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -4103,26 +2118,6 @@ void reservedmarshal_VkDescriptorPoolCreateInfo(
     }
 }
 
-void reservedunmarshal_VkDescriptorPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorPoolCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDescriptorPoolCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDescriptorPoolCreateFlags));
-    *ptr += sizeof(VkDescriptorPoolCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->maxSets, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->poolSizeCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->poolSizeCount; ++i)
-    {
-        reservedunmarshal_VkDescriptorPoolSize(vkStream, (VkDescriptorPoolSize*)(forUnmarshaling->pPoolSizes + i), ptr);
-    }
-}
-
 void reservedmarshal_VkDescriptorSetAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetAllocateInfo* forMarshaling,
@@ -4131,43 +2126,22 @@ void reservedmarshal_VkDescriptorSetAllocateInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_108;
-    vkStream->handleMapping()->mapHandles_VkDescriptorPool_u64(&forMarshaling->descriptorPool, &cgen_var_108, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_108, 1 * 8);
+    uint64_t cgen_var_54;
+    *&cgen_var_54 = get_host_u64_VkDescriptorPool((*&forMarshaling->descriptorPool));
+    memcpy(*ptr, (uint64_t*)&cgen_var_54, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->descriptorSetCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     if (forMarshaling->descriptorSetCount)
     {
-        uint64_t* cgen_var_109;
-        vkStream->alloc((void**)&cgen_var_109, forMarshaling->descriptorSetCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDescriptorSetLayout_u64(forMarshaling->pSetLayouts, cgen_var_109, forMarshaling->descriptorSetCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_109, forMarshaling->descriptorSetCount * 8);
+        uint64_t* cgen_var_55;
+        vkStream->alloc((void**)&cgen_var_55, forMarshaling->descriptorSetCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->descriptorSetCount; ++k)
+        {
+            cgen_var_55[k] = get_host_u64_VkDescriptorSetLayout(forMarshaling->pSetLayouts[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_55, forMarshaling->descriptorSetCount * 8);
         *ptr += forMarshaling->descriptorSetCount * 8;
-    }
-}
-
-void reservedunmarshal_VkDescriptorSetAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetAllocateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_110;
-    memcpy((uint64_t*)&cgen_var_110, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorPool(&cgen_var_110, (VkDescriptorPool*)&forUnmarshaling->descriptorPool, 1);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorSetCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->descriptorSetCount)
-    {
-        uint64_t* cgen_var_111;
-        vkStream->alloc((void**)&cgen_var_111, forUnmarshaling->descriptorSetCount * 8);
-        memcpy((uint64_t*)cgen_var_111, *ptr, forUnmarshaling->descriptorSetCount * 8);
-        *ptr += forUnmarshaling->descriptorSetCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDescriptorSetLayout(cgen_var_111, (VkDescriptorSetLayout*)forUnmarshaling->pSetLayouts, forUnmarshaling->descriptorSetCount);
     }
 }
 
@@ -4176,32 +2150,15 @@ void reservedmarshal_VkDescriptorImageInfo(
     const VkDescriptorImageInfo* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_112;
-    vkStream->handleMapping()->mapHandles_VkSampler_u64(&forMarshaling->sampler, &cgen_var_112, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_112, 1 * 8);
+    uint64_t cgen_var_56;
+    *&cgen_var_56 = get_host_u64_VkSampler((*&forMarshaling->sampler));
+    memcpy(*ptr, (uint64_t*)&cgen_var_56, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_113;
-    vkStream->handleMapping()->mapHandles_VkImageView_u64(&forMarshaling->imageView, &cgen_var_113, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_113, 1 * 8);
+    uint64_t cgen_var_57;
+    *&cgen_var_57 = get_host_u64_VkImageView((*&forMarshaling->imageView));
+    memcpy(*ptr, (uint64_t*)&cgen_var_57, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkImageLayout*)&forMarshaling->imageLayout, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-}
-
-void reservedunmarshal_VkDescriptorImageInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorImageInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_114;
-    memcpy((uint64_t*)&cgen_var_114, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSampler(&cgen_var_114, (VkSampler*)&forUnmarshaling->sampler, 1);
-    uint64_t cgen_var_115;
-    memcpy((uint64_t*)&cgen_var_115, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImageView(&cgen_var_115, (VkImageView*)&forUnmarshaling->imageView, 1);
-    memcpy((VkImageLayout*)&forUnmarshaling->imageLayout, *ptr, sizeof(VkImageLayout));
     *ptr += sizeof(VkImageLayout);
 }
 
@@ -4210,28 +2167,13 @@ void reservedmarshal_VkDescriptorBufferInfo(
     const VkDescriptorBufferInfo* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_116;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_116, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_116, 1 * 8);
+    uint64_t cgen_var_58;
+    *&cgen_var_58 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_58, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->range, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkDescriptorBufferInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorBufferInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_117;
-    memcpy((uint64_t*)&cgen_var_117, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_117, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->range, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -4243,9 +2185,9 @@ void reservedmarshal_VkWriteDescriptorSet(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_118;
-    vkStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&forMarshaling->dstSet, &cgen_var_118, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_118, 1 * 8);
+    uint64_t cgen_var_59;
+    *&cgen_var_59 = get_host_u64_VkDescriptorSet((*&forMarshaling->dstSet));
+    memcpy(*ptr, (uint64_t*)&cgen_var_59, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->dstBinding, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -4256,8 +2198,8 @@ void reservedmarshal_VkWriteDescriptorSet(
     memcpy(*ptr, (VkDescriptorType*)&forMarshaling->descriptorType, sizeof(VkDescriptorType));
     *ptr += sizeof(VkDescriptorType);
     // WARNING PTR CHECK
-    uint64_t cgen_var_119 = (uint64_t)(uintptr_t)forMarshaling->pImageInfo;
-    memcpy((*ptr), &cgen_var_119, 8);
+    uint64_t cgen_var_60 = (uint64_t)(uintptr_t)forMarshaling->pImageInfo;
+    memcpy((*ptr), &cgen_var_60, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pImageInfo)
@@ -4271,8 +2213,8 @@ void reservedmarshal_VkWriteDescriptorSet(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_120 = (uint64_t)(uintptr_t)forMarshaling->pBufferInfo;
-    memcpy((*ptr), &cgen_var_120, 8);
+    uint64_t cgen_var_61 = (uint64_t)(uintptr_t)forMarshaling->pBufferInfo;
+    memcpy((*ptr), &cgen_var_61, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pBufferInfo)
@@ -4286,8 +2228,8 @@ void reservedmarshal_VkWriteDescriptorSet(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_121 = (uint64_t)(uintptr_t)forMarshaling->pTexelBufferView;
-    memcpy((*ptr), &cgen_var_121, 8);
+    uint64_t cgen_var_62 = (uint64_t)(uintptr_t)forMarshaling->pTexelBufferView;
+    memcpy((*ptr), &cgen_var_62, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pTexelBufferView)
@@ -4296,107 +2238,15 @@ void reservedmarshal_VkWriteDescriptorSet(
         {
             if (forMarshaling->descriptorCount)
             {
-                uint64_t* cgen_var_122;
-                vkStream->alloc((void**)&cgen_var_122, forMarshaling->descriptorCount * 8);
-                vkStream->handleMapping()->mapHandles_VkBufferView_u64(forMarshaling->pTexelBufferView, cgen_var_122, forMarshaling->descriptorCount);
-                memcpy(*ptr, (uint64_t*)cgen_var_122, forMarshaling->descriptorCount * 8);
+                uint64_t* cgen_var_63;
+                vkStream->alloc((void**)&cgen_var_63, forMarshaling->descriptorCount * 8);
+                for (uint32_t k = 0; k < forMarshaling->descriptorCount; ++k)
+                {
+                    cgen_var_63[k] = get_host_u64_VkBufferView(forMarshaling->pTexelBufferView[k]);
+                }
+                memcpy(*ptr, (uint64_t*)cgen_var_63, forMarshaling->descriptorCount * 8);
                 *ptr += forMarshaling->descriptorCount * 8;
             }
-        }
-    }
-}
-
-void reservedunmarshal_VkWriteDescriptorSet(
-    VulkanStreamGuest* vkStream,
-    VkWriteDescriptorSet* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_123;
-    memcpy((uint64_t*)&cgen_var_123, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorSet(&cgen_var_123, (VkDescriptorSet*)&forUnmarshaling->dstSet, 1);
-    memcpy((uint32_t*)&forUnmarshaling->dstBinding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstArrayElement, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDescriptorType*)&forUnmarshaling->descriptorType, *ptr, sizeof(VkDescriptorType));
-    *ptr += sizeof(VkDescriptorType);
-    // WARNING PTR CHECK
-    const VkDescriptorImageInfo* check_pImageInfo;
-    memcpy((VkDescriptorImageInfo*)check_pImageInfo, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pImageInfo);
-    *ptr += 8;
-    if (forUnmarshaling->pImageInfo)
-    {
-        if (!(check_pImageInfo))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pImageInfo inconsistent between guest and host\n");
-        }
-        if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || ((VK_DESCRIPTOR_TYPE_SAMPLER == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_STORAGE_IMAGE == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT == forUnmarshaling->descriptorType))))
-        {
-            for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorCount; ++i)
-            {
-                reservedunmarshal_VkDescriptorImageInfo(vkStream, (VkDescriptorImageInfo*)(forUnmarshaling->pImageInfo + i), ptr);
-            }
-        }
-        else
-        {
-            forUnmarshaling->pImageInfo = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkDescriptorBufferInfo* check_pBufferInfo;
-    memcpy((VkDescriptorBufferInfo*)check_pBufferInfo, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pBufferInfo);
-    *ptr += 8;
-    if (forUnmarshaling->pBufferInfo)
-    {
-        if (!(check_pBufferInfo))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pBufferInfo inconsistent between guest and host\n");
-        }
-        if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || ((VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_STORAGE_BUFFER == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC == forUnmarshaling->descriptorType))))
-        {
-            for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorCount; ++i)
-            {
-                reservedunmarshal_VkDescriptorBufferInfo(vkStream, (VkDescriptorBufferInfo*)(forUnmarshaling->pBufferInfo + i), ptr);
-            }
-        }
-        else
-        {
-            forUnmarshaling->pBufferInfo = 0;
-        }
-    }
-    // WARNING PTR CHECK
-    const VkBufferView* check_pTexelBufferView;
-    memcpy((VkBufferView*)check_pTexelBufferView, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pTexelBufferView);
-    *ptr += 8;
-    if (forUnmarshaling->pTexelBufferView)
-    {
-        if (!(check_pTexelBufferView))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pTexelBufferView inconsistent between guest and host\n");
-        }
-        if ((!(vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT) || ((VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER == forUnmarshaling->descriptorType) || (VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER == forUnmarshaling->descriptorType))))
-        {
-            if (forUnmarshaling->descriptorCount)
-            {
-                uint64_t* cgen_var_127;
-                vkStream->alloc((void**)&cgen_var_127, forUnmarshaling->descriptorCount * 8);
-                memcpy((uint64_t*)cgen_var_127, *ptr, forUnmarshaling->descriptorCount * 8);
-                *ptr += forUnmarshaling->descriptorCount * 8;
-                vkStream->handleMapping()->mapHandles_u64_VkBufferView(cgen_var_127, (VkBufferView*)forUnmarshaling->pTexelBufferView, forUnmarshaling->descriptorCount);
-            }
-        }
-        else
-        {
-            forUnmarshaling->pTexelBufferView = 0;
         }
     }
 }
@@ -4409,51 +2259,23 @@ void reservedmarshal_VkCopyDescriptorSet(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_128;
-    vkStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&forMarshaling->srcSet, &cgen_var_128, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_128, 1 * 8);
+    uint64_t cgen_var_64;
+    *&cgen_var_64 = get_host_u64_VkDescriptorSet((*&forMarshaling->srcSet));
+    memcpy(*ptr, (uint64_t*)&cgen_var_64, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->srcBinding, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->srcArrayElement, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_129;
-    vkStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&forMarshaling->dstSet, &cgen_var_129, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_129, 1 * 8);
+    uint64_t cgen_var_65;
+    *&cgen_var_65 = get_host_u64_VkDescriptorSet((*&forMarshaling->dstSet));
+    memcpy(*ptr, (uint64_t*)&cgen_var_65, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->dstBinding, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->dstArrayElement, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->descriptorCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkCopyDescriptorSet(
-    VulkanStreamGuest* vkStream,
-    VkCopyDescriptorSet* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_130;
-    memcpy((uint64_t*)&cgen_var_130, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorSet(&cgen_var_130, (VkDescriptorSet*)&forUnmarshaling->srcSet, 1);
-    memcpy((uint32_t*)&forUnmarshaling->srcBinding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->srcArrayElement, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_131;
-    memcpy((uint64_t*)&cgen_var_131, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorSet(&cgen_var_131, (VkDescriptorSet*)&forUnmarshaling->dstSet, 1);
-    memcpy((uint32_t*)&forUnmarshaling->dstBinding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstArrayElement, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -4467,18 +2289,21 @@ void reservedmarshal_VkFramebufferCreateInfo(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkFramebufferCreateFlags*)&forMarshaling->flags, sizeof(VkFramebufferCreateFlags));
     *ptr += sizeof(VkFramebufferCreateFlags);
-    uint64_t cgen_var_132;
-    vkStream->handleMapping()->mapHandles_VkRenderPass_u64(&forMarshaling->renderPass, &cgen_var_132, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_132, 1 * 8);
+    uint64_t cgen_var_66;
+    *&cgen_var_66 = get_host_u64_VkRenderPass((*&forMarshaling->renderPass));
+    memcpy(*ptr, (uint64_t*)&cgen_var_66, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->attachmentCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     if (forMarshaling->attachmentCount)
     {
-        uint64_t* cgen_var_133;
-        vkStream->alloc((void**)&cgen_var_133, forMarshaling->attachmentCount * 8);
-        vkStream->handleMapping()->mapHandles_VkImageView_u64(forMarshaling->pAttachments, cgen_var_133, forMarshaling->attachmentCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_133, forMarshaling->attachmentCount * 8);
+        uint64_t* cgen_var_67;
+        vkStream->alloc((void**)&cgen_var_67, forMarshaling->attachmentCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->attachmentCount; ++k)
+        {
+            cgen_var_67[k] = get_host_u64_VkImageView(forMarshaling->pAttachments[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_67, forMarshaling->attachmentCount * 8);
         *ptr += forMarshaling->attachmentCount * 8;
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->width, sizeof(uint32_t));
@@ -4486,38 +2311,6 @@ void reservedmarshal_VkFramebufferCreateInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->height, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->layers, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkFramebufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkFramebufferCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFramebufferCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkFramebufferCreateFlags));
-    *ptr += sizeof(VkFramebufferCreateFlags);
-    uint64_t cgen_var_134;
-    memcpy((uint64_t*)&cgen_var_134, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkRenderPass(&cgen_var_134, (VkRenderPass*)&forUnmarshaling->renderPass, 1);
-    memcpy((uint32_t*)&forUnmarshaling->attachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->attachmentCount)
-    {
-        uint64_t* cgen_var_135;
-        vkStream->alloc((void**)&cgen_var_135, forUnmarshaling->attachmentCount * 8);
-        memcpy((uint64_t*)cgen_var_135, *ptr, forUnmarshaling->attachmentCount * 8);
-        *ptr += forUnmarshaling->attachmentCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkImageView(cgen_var_135, (VkImageView*)forUnmarshaling->pAttachments, forUnmarshaling->attachmentCount);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->width, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->height, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->layers, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -4546,31 +2339,6 @@ void reservedmarshal_VkAttachmentDescription(
     *ptr += sizeof(VkImageLayout);
 }
 
-void reservedunmarshal_VkAttachmentDescription(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentDescription* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkAttachmentDescriptionFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkAttachmentDescriptionFlags));
-    *ptr += sizeof(VkAttachmentDescriptionFlags);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->samples, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    memcpy((VkAttachmentLoadOp*)&forUnmarshaling->loadOp, *ptr, sizeof(VkAttachmentLoadOp));
-    *ptr += sizeof(VkAttachmentLoadOp);
-    memcpy((VkAttachmentStoreOp*)&forUnmarshaling->storeOp, *ptr, sizeof(VkAttachmentStoreOp));
-    *ptr += sizeof(VkAttachmentStoreOp);
-    memcpy((VkAttachmentLoadOp*)&forUnmarshaling->stencilLoadOp, *ptr, sizeof(VkAttachmentLoadOp));
-    *ptr += sizeof(VkAttachmentLoadOp);
-    memcpy((VkAttachmentStoreOp*)&forUnmarshaling->stencilStoreOp, *ptr, sizeof(VkAttachmentStoreOp));
-    *ptr += sizeof(VkAttachmentStoreOp);
-    memcpy((VkImageLayout*)&forUnmarshaling->initialLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-    memcpy((VkImageLayout*)&forUnmarshaling->finalLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-}
-
 void reservedmarshal_VkAttachmentReference(
     VulkanStreamGuest* vkStream,
     const VkAttachmentReference* forMarshaling,
@@ -4579,17 +2347,6 @@ void reservedmarshal_VkAttachmentReference(
     memcpy(*ptr, (uint32_t*)&forMarshaling->attachment, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (VkImageLayout*)&forMarshaling->layout, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-}
-
-void reservedunmarshal_VkAttachmentReference(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentReference* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->attachment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkImageLayout*)&forUnmarshaling->layout, *ptr, sizeof(VkImageLayout));
     *ptr += sizeof(VkImageLayout);
 }
 
@@ -4615,8 +2372,8 @@ void reservedmarshal_VkSubpassDescription(
         reservedmarshal_VkAttachmentReference(vkStream, (const VkAttachmentReference*)(forMarshaling->pColorAttachments + i), ptr);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_136 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
-    memcpy((*ptr), &cgen_var_136, 8);
+    uint64_t cgen_var_68 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
+    memcpy((*ptr), &cgen_var_68, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pResolveAttachments)
@@ -4627,8 +2384,8 @@ void reservedmarshal_VkSubpassDescription(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_137 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
-    memcpy((*ptr), &cgen_var_137, 8);
+    uint64_t cgen_var_69 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
+    memcpy((*ptr), &cgen_var_69, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pDepthStencilAttachment)
@@ -4639,62 +2396,6 @@ void reservedmarshal_VkSubpassDescription(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const uint32_t*)forMarshaling->pPreserveAttachments, forMarshaling->preserveAttachmentCount * sizeof(const uint32_t));
     *ptr += forMarshaling->preserveAttachmentCount * sizeof(const uint32_t);
-}
-
-void reservedunmarshal_VkSubpassDescription(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDescription* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkSubpassDescriptionFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSubpassDescriptionFlags));
-    *ptr += sizeof(VkSubpassDescriptionFlags);
-    memcpy((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, *ptr, sizeof(VkPipelineBindPoint));
-    *ptr += sizeof(VkPipelineBindPoint);
-    memcpy((uint32_t*)&forUnmarshaling->inputAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->inputAttachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pInputAttachments + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->colorAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pColorAttachments + i), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkAttachmentReference* check_pResolveAttachments;
-    memcpy((VkAttachmentReference*)check_pResolveAttachments, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pResolveAttachments);
-    *ptr += 8;
-    if (forUnmarshaling->pResolveAttachments)
-    {
-        if (!(check_pResolveAttachments))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pResolveAttachments inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
-        {
-            reservedunmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pResolveAttachments + i), ptr);
-        }
-    }
-    // WARNING PTR CHECK
-    const VkAttachmentReference* check_pDepthStencilAttachment;
-    memcpy((VkAttachmentReference*)check_pDepthStencilAttachment, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pDepthStencilAttachment);
-    *ptr += 8;
-    if (forUnmarshaling->pDepthStencilAttachment)
-    {
-        if (!(check_pDepthStencilAttachment))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilAttachment inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkAttachmentReference(vkStream, (VkAttachmentReference*)(forUnmarshaling->pDepthStencilAttachment), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->preserveAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pPreserveAttachments, *ptr, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t);
 }
 
 void reservedmarshal_VkSubpassDependency(
@@ -4715,27 +2416,6 @@ void reservedmarshal_VkSubpassDependency(
     memcpy(*ptr, (VkAccessFlags*)&forMarshaling->dstAccessMask, sizeof(VkAccessFlags));
     *ptr += sizeof(VkAccessFlags);
     memcpy(*ptr, (VkDependencyFlags*)&forMarshaling->dependencyFlags, sizeof(VkDependencyFlags));
-    *ptr += sizeof(VkDependencyFlags);
-}
-
-void reservedunmarshal_VkSubpassDependency(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDependency* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->srcSubpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstSubpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkPipelineStageFlags*)&forUnmarshaling->srcStageMask, *ptr, sizeof(VkPipelineStageFlags));
-    *ptr += sizeof(VkPipelineStageFlags);
-    memcpy((VkPipelineStageFlags*)&forUnmarshaling->dstStageMask, *ptr, sizeof(VkPipelineStageFlags));
-    *ptr += sizeof(VkPipelineStageFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->srcAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->dstAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkDependencyFlags*)&forUnmarshaling->dependencyFlags, *ptr, sizeof(VkDependencyFlags));
     *ptr += sizeof(VkDependencyFlags);
 }
 
@@ -4769,36 +2449,6 @@ void reservedmarshal_VkRenderPassCreateInfo(
     }
 }
 
-void reservedunmarshal_VkRenderPassCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkRenderPassCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkRenderPassCreateFlags));
-    *ptr += sizeof(VkRenderPassCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->attachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentDescription(vkStream, (VkAttachmentDescription*)(forUnmarshaling->pAttachments + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->subpassCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->subpassCount; ++i)
-    {
-        reservedunmarshal_VkSubpassDescription(vkStream, (VkSubpassDescription*)(forUnmarshaling->pSubpasses + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->dependencyCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->dependencyCount; ++i)
-    {
-        reservedunmarshal_VkSubpassDependency(vkStream, (VkSubpassDependency*)(forUnmarshaling->pDependencies + i), ptr);
-    }
-}
-
 void reservedmarshal_VkCommandPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkCommandPoolCreateInfo* forMarshaling,
@@ -4813,20 +2463,6 @@ void reservedmarshal_VkCommandPoolCreateInfo(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkCommandPoolCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandPoolCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkCommandPoolCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkCommandPoolCreateFlags));
-    *ptr += sizeof(VkCommandPoolCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkCommandBufferAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkCommandBufferAllocateInfo* forMarshaling,
@@ -4835,31 +2471,13 @@ void reservedmarshal_VkCommandBufferAllocateInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_140;
-    vkStream->handleMapping()->mapHandles_VkCommandPool_u64(&forMarshaling->commandPool, &cgen_var_140, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_140, 1 * 8);
+    uint64_t cgen_var_70;
+    *&cgen_var_70 = get_host_u64_VkCommandPool((*&forMarshaling->commandPool));
+    memcpy(*ptr, (uint64_t*)&cgen_var_70, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkCommandBufferLevel*)&forMarshaling->level, sizeof(VkCommandBufferLevel));
     *ptr += sizeof(VkCommandBufferLevel);
     memcpy(*ptr, (uint32_t*)&forMarshaling->commandBufferCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkCommandBufferAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferAllocateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_141;
-    memcpy((uint64_t*)&cgen_var_141, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkCommandPool(&cgen_var_141, (VkCommandPool*)&forUnmarshaling->commandPool, 1);
-    memcpy((VkCommandBufferLevel*)&forUnmarshaling->level, *ptr, sizeof(VkCommandBufferLevel));
-    *ptr += sizeof(VkCommandBufferLevel);
-    memcpy((uint32_t*)&forUnmarshaling->commandBufferCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -4871,47 +2489,21 @@ void reservedmarshal_VkCommandBufferInheritanceInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_142;
-    vkStream->handleMapping()->mapHandles_VkRenderPass_u64(&forMarshaling->renderPass, &cgen_var_142, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_142, 1 * 8);
+    uint64_t cgen_var_71;
+    *&cgen_var_71 = get_host_u64_VkRenderPass((*&forMarshaling->renderPass));
+    memcpy(*ptr, (uint64_t*)&cgen_var_71, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->subpass, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_143;
-    vkStream->handleMapping()->mapHandles_VkFramebuffer_u64(&forMarshaling->framebuffer, &cgen_var_143, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_143, 1 * 8);
+    uint64_t cgen_var_72;
+    *&cgen_var_72 = get_host_u64_VkFramebuffer((*&forMarshaling->framebuffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_72, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkBool32*)&forMarshaling->occlusionQueryEnable, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkQueryControlFlags*)&forMarshaling->queryFlags, sizeof(VkQueryControlFlags));
     *ptr += sizeof(VkQueryControlFlags);
     memcpy(*ptr, (VkQueryPipelineStatisticFlags*)&forMarshaling->pipelineStatistics, sizeof(VkQueryPipelineStatisticFlags));
-    *ptr += sizeof(VkQueryPipelineStatisticFlags);
-}
-
-void reservedunmarshal_VkCommandBufferInheritanceInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferInheritanceInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_144;
-    memcpy((uint64_t*)&cgen_var_144, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkRenderPass(&cgen_var_144, (VkRenderPass*)&forUnmarshaling->renderPass, 1);
-    memcpy((uint32_t*)&forUnmarshaling->subpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_145;
-    memcpy((uint64_t*)&cgen_var_145, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFramebuffer(&cgen_var_145, (VkFramebuffer*)&forUnmarshaling->framebuffer, 1);
-    memcpy((VkBool32*)&forUnmarshaling->occlusionQueryEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkQueryControlFlags*)&forUnmarshaling->queryFlags, *ptr, sizeof(VkQueryControlFlags));
-    *ptr += sizeof(VkQueryControlFlags);
-    memcpy((VkQueryPipelineStatisticFlags*)&forUnmarshaling->pipelineStatistics, *ptr, sizeof(VkQueryPipelineStatisticFlags));
     *ptr += sizeof(VkQueryPipelineStatisticFlags);
 }
 
@@ -4926,38 +2518,13 @@ void reservedmarshal_VkCommandBufferBeginInfo(
     memcpy(*ptr, (VkCommandBufferUsageFlags*)&forMarshaling->flags, sizeof(VkCommandBufferUsageFlags));
     *ptr += sizeof(VkCommandBufferUsageFlags);
     // WARNING PTR CHECK
-    uint64_t cgen_var_146 = (uint64_t)(uintptr_t)forMarshaling->pInheritanceInfo;
-    memcpy((*ptr), &cgen_var_146, 8);
+    uint64_t cgen_var_73 = (uint64_t)(uintptr_t)forMarshaling->pInheritanceInfo;
+    memcpy((*ptr), &cgen_var_73, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pInheritanceInfo)
     {
         reservedmarshal_VkCommandBufferInheritanceInfo(vkStream, (const VkCommandBufferInheritanceInfo*)(forMarshaling->pInheritanceInfo), ptr);
-    }
-}
-
-void reservedunmarshal_VkCommandBufferBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferBeginInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkCommandBufferUsageFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkCommandBufferUsageFlags));
-    *ptr += sizeof(VkCommandBufferUsageFlags);
-    // WARNING PTR CHECK
-    const VkCommandBufferInheritanceInfo* check_pInheritanceInfo;
-    memcpy((VkCommandBufferInheritanceInfo*)check_pInheritanceInfo, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pInheritanceInfo);
-    *ptr += 8;
-    if (forUnmarshaling->pInheritanceInfo)
-    {
-        if (!(check_pInheritanceInfo))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pInheritanceInfo inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkCommandBufferInheritanceInfo(vkStream, (VkCommandBufferInheritanceInfo*)(forUnmarshaling->pInheritanceInfo), ptr);
     }
 }
 
@@ -4971,19 +2538,6 @@ void reservedmarshal_VkBufferCopy(
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->dstOffset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->size, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkBufferCopy(
-    VulkanStreamGuest* vkStream,
-    VkBufferCopy* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->srcOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->dstOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -5002,21 +2556,6 @@ void reservedmarshal_VkImageSubresourceLayers(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkImageSubresourceLayers(
-    VulkanStreamGuest* vkStream,
-    VkImageSubresourceLayers* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-    memcpy((uint32_t*)&forUnmarshaling->mipLevel, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->baseArrayLayer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->layerCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkImageCopy(
     VulkanStreamGuest* vkStream,
     const VkImageCopy* forMarshaling,
@@ -5027,18 +2566,6 @@ void reservedmarshal_VkImageCopy(
     reservedmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forMarshaling->dstSubresource), ptr);
     reservedmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forMarshaling->dstOffset), ptr);
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->extent), ptr);
-}
-
-void reservedunmarshal_VkImageCopy(
-    VulkanStreamGuest* vkStream,
-    VkImageCopy* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->srcSubresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->srcOffset), ptr);
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->dstSubresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->dstOffset), ptr);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->extent), ptr);
 }
 
 void reservedmarshal_VkImageBlit(
@@ -5058,23 +2585,6 @@ void reservedmarshal_VkImageBlit(
     }
 }
 
-void reservedunmarshal_VkImageBlit(
-    VulkanStreamGuest* vkStream,
-    VkImageBlit* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->srcSubresource), ptr);
-    for (uint32_t i = 0; i < (uint32_t)2; ++i)
-    {
-        reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(forUnmarshaling->srcOffsets + i), ptr);
-    }
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->dstSubresource), ptr);
-    for (uint32_t i = 0; i < (uint32_t)2; ++i)
-    {
-        reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(forUnmarshaling->dstOffsets + i), ptr);
-    }
-}
-
 void reservedmarshal_VkBufferImageCopy(
     VulkanStreamGuest* vkStream,
     const VkBufferImageCopy* forMarshaling,
@@ -5091,37 +2601,12 @@ void reservedmarshal_VkBufferImageCopy(
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->imageExtent), ptr);
 }
 
-void reservedunmarshal_VkBufferImageCopy(
-    VulkanStreamGuest* vkStream,
-    VkBufferImageCopy* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDeviceSize*)&forUnmarshaling->bufferOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((uint32_t*)&forUnmarshaling->bufferRowLength, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->bufferImageHeight, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->imageSubresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->imageOffset), ptr);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->imageExtent), ptr);
-}
-
 void reservedmarshal_VkClearColorValue(
     VulkanStreamGuest* vkStream,
     const VkClearColorValue* forMarshaling,
     uint8_t** ptr)
 {
     memcpy(*ptr, (float*)forMarshaling->float32, 4 * sizeof(float));
-    *ptr += 4 * sizeof(float);
-}
-
-void reservedunmarshal_VkClearColorValue(
-    VulkanStreamGuest* vkStream,
-    VkClearColorValue* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)forUnmarshaling->float32, *ptr, 4 * sizeof(float));
     *ptr += 4 * sizeof(float);
 }
 
@@ -5136,31 +2621,12 @@ void reservedmarshal_VkClearDepthStencilValue(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkClearDepthStencilValue(
-    VulkanStreamGuest* vkStream,
-    VkClearDepthStencilValue* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)&forUnmarshaling->depth, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->stencil, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkClearValue(
     VulkanStreamGuest* vkStream,
     const VkClearValue* forMarshaling,
     uint8_t** ptr)
 {
     reservedmarshal_VkClearColorValue(vkStream, (VkClearColorValue*)(&forMarshaling->color), ptr);
-}
-
-void reservedunmarshal_VkClearValue(
-    VulkanStreamGuest* vkStream,
-    VkClearValue* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkClearColorValue(vkStream, (VkClearColorValue*)(&forUnmarshaling->color), ptr);
 }
 
 void reservedmarshal_VkClearAttachment(
@@ -5175,18 +2641,6 @@ void reservedmarshal_VkClearAttachment(
     reservedmarshal_VkClearValue(vkStream, (VkClearValue*)(&forMarshaling->clearValue), ptr);
 }
 
-void reservedunmarshal_VkClearAttachment(
-    VulkanStreamGuest* vkStream,
-    VkClearAttachment* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-    memcpy((uint32_t*)&forUnmarshaling->colorAttachment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkClearValue(vkStream, (VkClearValue*)(&forUnmarshaling->clearValue), ptr);
-}
-
 void reservedmarshal_VkClearRect(
     VulkanStreamGuest* vkStream,
     const VkClearRect* forMarshaling,
@@ -5196,18 +2650,6 @@ void reservedmarshal_VkClearRect(
     memcpy(*ptr, (uint32_t*)&forMarshaling->baseArrayLayer, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->layerCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkClearRect(
-    VulkanStreamGuest* vkStream,
-    VkClearRect* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(&forUnmarshaling->rect), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->baseArrayLayer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->layerCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -5223,18 +2665,6 @@ void reservedmarshal_VkImageResolve(
     reservedmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forMarshaling->extent), ptr);
 }
 
-void reservedunmarshal_VkImageResolve(
-    VulkanStreamGuest* vkStream,
-    VkImageResolve* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->srcSubresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->srcOffset), ptr);
-    reservedunmarshal_VkImageSubresourceLayers(vkStream, (VkImageSubresourceLayers*)(&forUnmarshaling->dstSubresource), ptr);
-    reservedunmarshal_VkOffset3D(vkStream, (VkOffset3D*)(&forUnmarshaling->dstOffset), ptr);
-    reservedunmarshal_VkExtent3D(vkStream, (VkExtent3D*)(&forUnmarshaling->extent), ptr);
-}
-
 void reservedmarshal_VkMemoryBarrier(
     VulkanStreamGuest* vkStream,
     const VkMemoryBarrier* forMarshaling,
@@ -5246,20 +2676,6 @@ void reservedmarshal_VkMemoryBarrier(
     memcpy(*ptr, (VkAccessFlags*)&forMarshaling->srcAccessMask, sizeof(VkAccessFlags));
     *ptr += sizeof(VkAccessFlags);
     memcpy(*ptr, (VkAccessFlags*)&forMarshaling->dstAccessMask, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-}
-
-void reservedunmarshal_VkMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkMemoryBarrier* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkAccessFlags*)&forUnmarshaling->srcAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->dstAccessMask, *ptr, sizeof(VkAccessFlags));
     *ptr += sizeof(VkAccessFlags);
 }
 
@@ -5279,39 +2695,13 @@ void reservedmarshal_VkBufferMemoryBarrier(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->dstQueueFamilyIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_148;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_148, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_148, 1 * 8);
+    uint64_t cgen_var_74;
+    *&cgen_var_74 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_74, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->size, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkBufferMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkBufferMemoryBarrier* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkAccessFlags*)&forUnmarshaling->srcAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->dstAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((uint32_t*)&forUnmarshaling->srcQueueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstQueueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_149;
-    memcpy((uint64_t*)&cgen_var_149, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_149, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -5335,38 +2725,11 @@ void reservedmarshal_VkImageMemoryBarrier(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->dstQueueFamilyIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_150;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_150, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_150, 1 * 8);
+    uint64_t cgen_var_75;
+    *&cgen_var_75 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_75, 1 * 8);
     *ptr += 1 * 8;
     reservedmarshal_VkImageSubresourceRange(vkStream, (VkImageSubresourceRange*)(&forMarshaling->subresourceRange), ptr);
-}
-
-void reservedunmarshal_VkImageMemoryBarrier(
-    VulkanStreamGuest* vkStream,
-    VkImageMemoryBarrier* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkAccessFlags*)&forUnmarshaling->srcAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->dstAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkImageLayout*)&forUnmarshaling->oldLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-    memcpy((VkImageLayout*)&forUnmarshaling->newLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-    memcpy((uint32_t*)&forUnmarshaling->srcQueueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstQueueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_151;
-    memcpy((uint64_t*)&cgen_var_151, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_151, (VkImage*)&forUnmarshaling->image, 1);
-    reservedunmarshal_VkImageSubresourceRange(vkStream, (VkImageSubresourceRange*)(&forUnmarshaling->subresourceRange), ptr);
 }
 
 void reservedmarshal_VkRenderPassBeginInfo(
@@ -5377,20 +2740,20 @@ void reservedmarshal_VkRenderPassBeginInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_152;
-    vkStream->handleMapping()->mapHandles_VkRenderPass_u64(&forMarshaling->renderPass, &cgen_var_152, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_152, 1 * 8);
+    uint64_t cgen_var_76;
+    *&cgen_var_76 = get_host_u64_VkRenderPass((*&forMarshaling->renderPass));
+    memcpy(*ptr, (uint64_t*)&cgen_var_76, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_153;
-    vkStream->handleMapping()->mapHandles_VkFramebuffer_u64(&forMarshaling->framebuffer, &cgen_var_153, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_153, 1 * 8);
+    uint64_t cgen_var_77;
+    *&cgen_var_77 = get_host_u64_VkFramebuffer((*&forMarshaling->framebuffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_77, 1 * 8);
     *ptr += 1 * 8;
     reservedmarshal_VkRect2D(vkStream, (VkRect2D*)(&forMarshaling->renderArea), ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->clearValueCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_154 = (uint64_t)(uintptr_t)forMarshaling->pClearValues;
-    memcpy((*ptr), &cgen_var_154, 8);
+    uint64_t cgen_var_78 = (uint64_t)(uintptr_t)forMarshaling->pClearValues;
+    memcpy((*ptr), &cgen_var_78, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pClearValues)
@@ -5398,43 +2761,6 @@ void reservedmarshal_VkRenderPassBeginInfo(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->clearValueCount; ++i)
         {
             reservedmarshal_VkClearValue(vkStream, (const VkClearValue*)(forMarshaling->pClearValues + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkRenderPassBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassBeginInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_155;
-    memcpy((uint64_t*)&cgen_var_155, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkRenderPass(&cgen_var_155, (VkRenderPass*)&forUnmarshaling->renderPass, 1);
-    uint64_t cgen_var_156;
-    memcpy((uint64_t*)&cgen_var_156, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFramebuffer(&cgen_var_156, (VkFramebuffer*)&forUnmarshaling->framebuffer, 1);
-    reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(&forUnmarshaling->renderArea), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->clearValueCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkClearValue* check_pClearValues;
-    memcpy((VkClearValue*)check_pClearValues, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pClearValues);
-    *ptr += 8;
-    if (forUnmarshaling->pClearValues)
-    {
-        if (!(check_pClearValues))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pClearValues inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->clearValueCount; ++i)
-        {
-            reservedunmarshal_VkClearValue(vkStream, (VkClearValue*)(forUnmarshaling->pClearValues + i), ptr);
         }
     }
 }
@@ -5449,19 +2775,6 @@ void reservedmarshal_VkDispatchIndirectCommand(
     memcpy(*ptr, (uint32_t*)&forMarshaling->y, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->z, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDispatchIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDispatchIndirectCommand* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->x, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->y, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->z, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -5482,23 +2795,6 @@ void reservedmarshal_VkDrawIndexedIndirectCommand(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkDrawIndexedIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDrawIndexedIndirectCommand* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->indexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->instanceCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->firstIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((int32_t*)&forUnmarshaling->vertexOffset, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    memcpy((uint32_t*)&forUnmarshaling->firstInstance, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkDrawIndirectCommand(
     VulkanStreamGuest* vkStream,
     const VkDrawIndirectCommand* forMarshaling,
@@ -5514,21 +2810,6 @@ void reservedmarshal_VkDrawIndirectCommand(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkDrawIndirectCommand(
-    VulkanStreamGuest* vkStream,
-    VkDrawIndirectCommand* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->vertexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->instanceCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->firstVertex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->firstInstance, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkBaseOutStructure(
     VulkanStreamGuest* vkStream,
     const VkBaseOutStructure* forMarshaling,
@@ -5539,16 +2820,6 @@ void reservedmarshal_VkBaseOutStructure(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
 }
 
-void reservedunmarshal_VkBaseOutStructure(
-    VulkanStreamGuest* vkStream,
-    VkBaseOutStructure* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-}
-
 void reservedmarshal_VkBaseInStructure(
     VulkanStreamGuest* vkStream,
     const VkBaseInStructure* forMarshaling,
@@ -5557,16 +2828,6 @@ void reservedmarshal_VkBaseInStructure(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-}
-
-void reservedunmarshal_VkBaseInStructure(
-    VulkanStreamGuest* vkStream,
-    VkBaseInStructure* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
 }
 
 #endif
@@ -5589,24 +2850,6 @@ void reservedmarshal_VkPhysicalDeviceSubgroupProperties(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceSubgroupProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSubgroupProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->subgroupSize, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkShaderStageFlags*)&forUnmarshaling->supportedStages, *ptr, sizeof(VkShaderStageFlags));
-    *ptr += sizeof(VkShaderStageFlags);
-    memcpy((VkSubgroupFeatureFlags*)&forUnmarshaling->supportedOperations, *ptr, sizeof(VkSubgroupFeatureFlags));
-    *ptr += sizeof(VkSubgroupFeatureFlags);
-    memcpy((VkBool32*)&forUnmarshaling->quadOperationsInAllStages, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkBindBufferMemoryInfo(
     VulkanStreamGuest* vkStream,
     const VkBindBufferMemoryInfo* forMarshaling,
@@ -5615,35 +2858,15 @@ void reservedmarshal_VkBindBufferMemoryInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_158;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_158, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_158, 1 * 8);
+    uint64_t cgen_var_79;
+    *&cgen_var_79 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_79, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_159;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_159, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_159, 1 * 8);
+    uint64_t cgen_var_80;
+    *&cgen_var_80 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_80, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->memoryOffset, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkBindBufferMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindBufferMemoryInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_160;
-    memcpy((uint64_t*)&cgen_var_160, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_160, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    uint64_t cgen_var_161;
-    memcpy((uint64_t*)&cgen_var_161, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_161, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->memoryOffset, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -5655,35 +2878,15 @@ void reservedmarshal_VkBindImageMemoryInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_162;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_162, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_162, 1 * 8);
+    uint64_t cgen_var_81;
+    *&cgen_var_81 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_81, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_163;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_163, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_163, 1 * 8);
+    uint64_t cgen_var_82;
+    *&cgen_var_82 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_82, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->memoryOffset, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkBindImageMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemoryInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_164;
-    memcpy((uint64_t*)&cgen_var_164, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_164, (VkImage*)&forUnmarshaling->image, 1);
-    uint64_t cgen_var_165;
-    memcpy((uint64_t*)&cgen_var_165, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_165, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->memoryOffset, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -5705,24 +2908,6 @@ void reservedmarshal_VkPhysicalDevice16BitStorageFeatures(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDevice16BitStorageFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevice16BitStorageFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->storageBuffer16BitAccess, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->uniformAndStorageBuffer16BitAccess, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->storagePushConstant16, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->storageInputOutput16, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkMemoryDedicatedRequirements(
     VulkanStreamGuest* vkStream,
     const VkMemoryDedicatedRequirements* forMarshaling,
@@ -5737,20 +2922,6 @@ void reservedmarshal_VkMemoryDedicatedRequirements(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkMemoryDedicatedRequirements(
-    VulkanStreamGuest* vkStream,
-    VkMemoryDedicatedRequirements* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->prefersDedicatedAllocation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->requiresDedicatedAllocation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkMemoryDedicatedAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkMemoryDedicatedAllocateInfo* forMarshaling,
@@ -5759,32 +2930,14 @@ void reservedmarshal_VkMemoryDedicatedAllocateInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_166;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_166, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_166, 1 * 8);
+    uint64_t cgen_var_83;
+    *&cgen_var_83 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_83, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_167;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_167, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_167, 1 * 8);
+    uint64_t cgen_var_84;
+    *&cgen_var_84 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_84, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkMemoryDedicatedAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryDedicatedAllocateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_168;
-    memcpy((uint64_t*)&cgen_var_168, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_168, (VkImage*)&forUnmarshaling->image, 1);
-    uint64_t cgen_var_169;
-    memcpy((uint64_t*)&cgen_var_169, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_169, (VkBuffer*)&forUnmarshaling->buffer, 1);
 }
 
 void reservedmarshal_VkMemoryAllocateFlagsInfo(
@@ -5798,20 +2951,6 @@ void reservedmarshal_VkMemoryAllocateFlagsInfo(
     memcpy(*ptr, (VkMemoryAllocateFlags*)&forMarshaling->flags, sizeof(VkMemoryAllocateFlags));
     *ptr += sizeof(VkMemoryAllocateFlags);
     memcpy(*ptr, (uint32_t*)&forMarshaling->deviceMask, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkMemoryAllocateFlagsInfo(
-    VulkanStreamGuest* vkStream,
-    VkMemoryAllocateFlagsInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkMemoryAllocateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkMemoryAllocateFlags));
-    *ptr += sizeof(VkMemoryAllocateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->deviceMask, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -5833,24 +2972,6 @@ void reservedmarshal_VkDeviceGroupRenderPassBeginInfo(
     }
 }
 
-void reservedunmarshal_VkDeviceGroupRenderPassBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupRenderPassBeginInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->deviceMask, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->deviceRenderAreaCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->deviceRenderAreaCount; ++i)
-    {
-        reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pDeviceRenderAreas + i), ptr);
-    }
-}
-
 void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupCommandBufferBeginInfo* forMarshaling,
@@ -5860,18 +2981,6 @@ void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->deviceMask, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDeviceGroupCommandBufferBeginInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupCommandBufferBeginInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->deviceMask, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -5897,28 +3006,6 @@ void reservedmarshal_VkDeviceGroupSubmitInfo(
     *ptr += forMarshaling->signalSemaphoreCount * sizeof(const uint32_t);
 }
 
-void reservedunmarshal_VkDeviceGroupSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupSubmitInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->waitSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pWaitSemaphoreDeviceIndices, *ptr, forUnmarshaling->waitSemaphoreCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->waitSemaphoreCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->commandBufferCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pCommandBufferDeviceMasks, *ptr, forUnmarshaling->commandBufferCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->commandBufferCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->signalSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pSignalSemaphoreDeviceIndices, *ptr, forUnmarshaling->signalSemaphoreCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->signalSemaphoreCount * sizeof(const uint32_t);
-}
-
 void reservedmarshal_VkDeviceGroupBindSparseInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupBindSparseInfo* forMarshaling,
@@ -5930,20 +3017,6 @@ void reservedmarshal_VkDeviceGroupBindSparseInfo(
     memcpy(*ptr, (uint32_t*)&forMarshaling->resourceDeviceIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->memoryDeviceIndex, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDeviceGroupBindSparseInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupBindSparseInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->resourceDeviceIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->memoryDeviceIndex, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -5959,20 +3032,6 @@ void reservedmarshal_VkBindBufferMemoryDeviceGroupInfo(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const uint32_t*)forMarshaling->pDeviceIndices, forMarshaling->deviceIndexCount * sizeof(const uint32_t));
     *ptr += forMarshaling->deviceIndexCount * sizeof(const uint32_t);
-}
-
-void reservedunmarshal_VkBindBufferMemoryDeviceGroupInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindBufferMemoryDeviceGroupInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->deviceIndexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pDeviceIndices, *ptr, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->deviceIndexCount * sizeof(const uint32_t);
 }
 
 void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
@@ -5995,26 +3054,6 @@ void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
     }
 }
 
-void reservedunmarshal_VkBindImageMemoryDeviceGroupInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemoryDeviceGroupInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->deviceIndexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pDeviceIndices, *ptr, forUnmarshaling->deviceIndexCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->deviceIndexCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->splitInstanceBindRegionCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->splitInstanceBindRegionCount; ++i)
-    {
-        reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pSplitInstanceBindRegions + i), ptr);
-    }
-}
-
 void reservedmarshal_VkPhysicalDeviceGroupProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceGroupProperties* forMarshaling,
@@ -6031,22 +3070,6 @@ void reservedmarshal_VkPhysicalDeviceGroupProperties(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceGroupProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceGroupProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->physicalDeviceCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkPhysicalDevice*)forUnmarshaling->physicalDevices, *ptr, VK_MAX_DEVICE_GROUP_SIZE * sizeof(VkPhysicalDevice));
-    *ptr += VK_MAX_DEVICE_GROUP_SIZE * sizeof(VkPhysicalDevice);
-    memcpy((VkBool32*)&forUnmarshaling->subsetAllocation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupDeviceCreateInfo* forMarshaling,
@@ -6059,31 +3082,14 @@ void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->physicalDeviceCount)
     {
-        uint64_t* cgen_var_170;
-        vkStream->alloc((void**)&cgen_var_170, forMarshaling->physicalDeviceCount * 8);
-        vkStream->handleMapping()->mapHandles_VkPhysicalDevice_u64(forMarshaling->pPhysicalDevices, cgen_var_170, forMarshaling->physicalDeviceCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_170, forMarshaling->physicalDeviceCount * 8);
+        uint64_t* cgen_var_85;
+        vkStream->alloc((void**)&cgen_var_85, forMarshaling->physicalDeviceCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->physicalDeviceCount; ++k)
+        {
+            cgen_var_85[k] = get_host_u64_VkPhysicalDevice(forMarshaling->pPhysicalDevices[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_85, forMarshaling->physicalDeviceCount * 8);
         *ptr += forMarshaling->physicalDeviceCount * 8;
-    }
-}
-
-void reservedunmarshal_VkDeviceGroupDeviceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupDeviceCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->physicalDeviceCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->physicalDeviceCount)
-    {
-        uint64_t* cgen_var_171;
-        vkStream->alloc((void**)&cgen_var_171, forUnmarshaling->physicalDeviceCount * 8);
-        memcpy((uint64_t*)cgen_var_171, *ptr, forUnmarshaling->physicalDeviceCount * 8);
-        *ptr += forUnmarshaling->physicalDeviceCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkPhysicalDevice(cgen_var_171, (VkPhysicalDevice*)forUnmarshaling->pPhysicalDevices, forUnmarshaling->physicalDeviceCount);
     }
 }
 
@@ -6095,24 +3101,10 @@ void reservedmarshal_VkBufferMemoryRequirementsInfo2(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_172;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_172, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_172, 1 * 8);
+    uint64_t cgen_var_86;
+    *&cgen_var_86 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_86, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkBufferMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkBufferMemoryRequirementsInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_173;
-    memcpy((uint64_t*)&cgen_var_173, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_173, (VkBuffer*)&forUnmarshaling->buffer, 1);
 }
 
 void reservedmarshal_VkImageMemoryRequirementsInfo2(
@@ -6123,24 +3115,10 @@ void reservedmarshal_VkImageMemoryRequirementsInfo2(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_174;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_174, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_174, 1 * 8);
+    uint64_t cgen_var_87;
+    *&cgen_var_87 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_87, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkImageMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkImageMemoryRequirementsInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_175;
-    memcpy((uint64_t*)&cgen_var_175, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_175, (VkImage*)&forUnmarshaling->image, 1);
 }
 
 void reservedmarshal_VkImageSparseMemoryRequirementsInfo2(
@@ -6151,24 +3129,10 @@ void reservedmarshal_VkImageSparseMemoryRequirementsInfo2(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_176;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_176, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_176, 1 * 8);
+    uint64_t cgen_var_88;
+    *&cgen_var_88 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_88, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkImageSparseMemoryRequirementsInfo2(
-    VulkanStreamGuest* vkStream,
-    VkImageSparseMemoryRequirementsInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_177;
-    memcpy((uint64_t*)&cgen_var_177, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_177, (VkImage*)&forUnmarshaling->image, 1);
 }
 
 void reservedmarshal_VkMemoryRequirements2(
@@ -6182,17 +3146,6 @@ void reservedmarshal_VkMemoryRequirements2(
     reservedmarshal_VkMemoryRequirements(vkStream, (VkMemoryRequirements*)(&forMarshaling->memoryRequirements), ptr);
 }
 
-void reservedunmarshal_VkMemoryRequirements2(
-    VulkanStreamGuest* vkStream,
-    VkMemoryRequirements2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkMemoryRequirements(vkStream, (VkMemoryRequirements*)(&forUnmarshaling->memoryRequirements), ptr);
-}
-
 void reservedmarshal_VkSparseImageMemoryRequirements2(
     VulkanStreamGuest* vkStream,
     const VkSparseImageMemoryRequirements2* forMarshaling,
@@ -6202,17 +3155,6 @@ void reservedmarshal_VkSparseImageMemoryRequirements2(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkSparseImageMemoryRequirements(vkStream, (VkSparseImageMemoryRequirements*)(&forMarshaling->memoryRequirements), ptr);
-}
-
-void reservedunmarshal_VkSparseImageMemoryRequirements2(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageMemoryRequirements2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkSparseImageMemoryRequirements(vkStream, (VkSparseImageMemoryRequirements*)(&forUnmarshaling->memoryRequirements), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceFeatures2(
@@ -6226,17 +3168,6 @@ void reservedmarshal_VkPhysicalDeviceFeatures2(
     reservedmarshal_VkPhysicalDeviceFeatures(vkStream, (VkPhysicalDeviceFeatures*)(&forMarshaling->features), ptr);
 }
 
-void reservedunmarshal_VkPhysicalDeviceFeatures2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceFeatures2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkPhysicalDeviceFeatures(vkStream, (VkPhysicalDeviceFeatures*)(&forUnmarshaling->features), ptr);
-}
-
 void reservedmarshal_VkPhysicalDeviceProperties2(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceProperties2* forMarshaling,
@@ -6246,17 +3177,6 @@ void reservedmarshal_VkPhysicalDeviceProperties2(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkPhysicalDeviceProperties(vkStream, (VkPhysicalDeviceProperties*)(&forMarshaling->properties), ptr);
-}
-
-void reservedunmarshal_VkPhysicalDeviceProperties2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkPhysicalDeviceProperties(vkStream, (VkPhysicalDeviceProperties*)(&forUnmarshaling->properties), ptr);
 }
 
 void reservedmarshal_VkFormatProperties2(
@@ -6270,17 +3190,6 @@ void reservedmarshal_VkFormatProperties2(
     reservedmarshal_VkFormatProperties(vkStream, (VkFormatProperties*)(&forMarshaling->formatProperties), ptr);
 }
 
-void reservedunmarshal_VkFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkFormatProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkFormatProperties(vkStream, (VkFormatProperties*)(&forUnmarshaling->formatProperties), ptr);
-}
-
 void reservedmarshal_VkImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     const VkImageFormatProperties2* forMarshaling,
@@ -6290,17 +3199,6 @@ void reservedmarshal_VkImageFormatProperties2(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkImageFormatProperties(vkStream, (VkImageFormatProperties*)(&forMarshaling->imageFormatProperties), ptr);
-}
-
-void reservedunmarshal_VkImageFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkImageFormatProperties(vkStream, (VkImageFormatProperties*)(&forUnmarshaling->imageFormatProperties), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
@@ -6323,26 +3221,6 @@ void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
     *ptr += sizeof(VkImageCreateFlags);
 }
 
-void reservedunmarshal_VkPhysicalDeviceImageFormatInfo2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceImageFormatInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkImageType*)&forUnmarshaling->type, *ptr, sizeof(VkImageType));
-    *ptr += sizeof(VkImageType);
-    memcpy((VkImageTiling*)&forUnmarshaling->tiling, *ptr, sizeof(VkImageTiling));
-    *ptr += sizeof(VkImageTiling);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-    memcpy((VkImageCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkImageCreateFlags));
-    *ptr += sizeof(VkImageCreateFlags);
-}
-
 void reservedmarshal_VkQueueFamilyProperties2(
     VulkanStreamGuest* vkStream,
     const VkQueueFamilyProperties2* forMarshaling,
@@ -6352,17 +3230,6 @@ void reservedmarshal_VkQueueFamilyProperties2(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkQueueFamilyProperties(vkStream, (VkQueueFamilyProperties*)(&forMarshaling->queueFamilyProperties), ptr);
-}
-
-void reservedunmarshal_VkQueueFamilyProperties2(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkQueueFamilyProperties(vkStream, (VkQueueFamilyProperties*)(&forUnmarshaling->queueFamilyProperties), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
@@ -6376,17 +3243,6 @@ void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
     reservedmarshal_VkPhysicalDeviceMemoryProperties(vkStream, (VkPhysicalDeviceMemoryProperties*)(&forMarshaling->memoryProperties), ptr);
 }
 
-void reservedunmarshal_VkPhysicalDeviceMemoryProperties2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMemoryProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkPhysicalDeviceMemoryProperties(vkStream, (VkPhysicalDeviceMemoryProperties*)(&forUnmarshaling->memoryProperties), ptr);
-}
-
 void reservedmarshal_VkSparseImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     const VkSparseImageFormatProperties2* forMarshaling,
@@ -6396,17 +3252,6 @@ void reservedmarshal_VkSparseImageFormatProperties2(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkSparseImageFormatProperties(vkStream, (VkSparseImageFormatProperties*)(&forMarshaling->properties), ptr);
-}
-
-void reservedunmarshal_VkSparseImageFormatProperties2(
-    VulkanStreamGuest* vkStream,
-    VkSparseImageFormatProperties2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkSparseImageFormatProperties(vkStream, (VkSparseImageFormatProperties*)(&forUnmarshaling->properties), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
@@ -6429,26 +3274,6 @@ void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     *ptr += sizeof(VkImageTiling);
 }
 
-void reservedunmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSparseImageFormatInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkImageType*)&forUnmarshaling->type, *ptr, sizeof(VkImageType));
-    *ptr += sizeof(VkImageType);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->samples, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-    memcpy((VkImageTiling*)&forUnmarshaling->tiling, *ptr, sizeof(VkImageTiling));
-    *ptr += sizeof(VkImageTiling);
-}
-
 void reservedmarshal_VkPhysicalDevicePointClippingProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDevicePointClippingProperties* forMarshaling,
@@ -6458,18 +3283,6 @@ void reservedmarshal_VkPhysicalDevicePointClippingProperties(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkPointClippingBehavior*)&forMarshaling->pointClippingBehavior, sizeof(VkPointClippingBehavior));
-    *ptr += sizeof(VkPointClippingBehavior);
-}
-
-void reservedunmarshal_VkPhysicalDevicePointClippingProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevicePointClippingProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPointClippingBehavior*)&forUnmarshaling->pointClippingBehavior, *ptr, sizeof(VkPointClippingBehavior));
     *ptr += sizeof(VkPointClippingBehavior);
 }
 
@@ -6483,19 +3296,6 @@ void reservedmarshal_VkInputAttachmentAspectReference(
     memcpy(*ptr, (uint32_t*)&forMarshaling->inputAttachmentIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (VkImageAspectFlags*)&forMarshaling->aspectMask, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-}
-
-void reservedunmarshal_VkInputAttachmentAspectReference(
-    VulkanStreamGuest* vkStream,
-    VkInputAttachmentAspectReference* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->subpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->inputAttachmentIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
     *ptr += sizeof(VkImageAspectFlags);
 }
 
@@ -6515,22 +3315,6 @@ void reservedmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     }
 }
 
-void reservedunmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassInputAttachmentAspectCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->aspectReferenceCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->aspectReferenceCount; ++i)
-    {
-        reservedunmarshal_VkInputAttachmentAspectReference(vkStream, (VkInputAttachmentAspectReference*)(forUnmarshaling->pAspectReferences + i), ptr);
-    }
-}
-
 void reservedmarshal_VkImageViewUsageCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkImageViewUsageCreateInfo* forMarshaling,
@@ -6543,18 +3327,6 @@ void reservedmarshal_VkImageViewUsageCreateInfo(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
-void reservedunmarshal_VkImageViewUsageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkImageViewUsageCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-}
-
 void reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkPipelineTessellationDomainOriginStateCreateInfo* forMarshaling,
@@ -6564,18 +3336,6 @@ void reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkTessellationDomainOrigin*)&forMarshaling->domainOrigin, sizeof(VkTessellationDomainOrigin));
-    *ptr += sizeof(VkTessellationDomainOrigin);
-}
-
-void reservedunmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkPipelineTessellationDomainOriginStateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkTessellationDomainOrigin*)&forUnmarshaling->domainOrigin, *ptr, sizeof(VkTessellationDomainOrigin));
     *ptr += sizeof(VkTessellationDomainOrigin);
 }
 
@@ -6601,28 +3361,6 @@ void reservedmarshal_VkRenderPassMultiviewCreateInfo(
     *ptr += forMarshaling->correlationMaskCount * sizeof(const uint32_t);
 }
 
-void reservedunmarshal_VkRenderPassMultiviewCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassMultiviewCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->subpassCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pViewMasks, *ptr, forUnmarshaling->subpassCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->subpassCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dependencyCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((int32_t*)forUnmarshaling->pViewOffsets, *ptr, forUnmarshaling->dependencyCount * sizeof(const int32_t));
-    *ptr += forUnmarshaling->dependencyCount * sizeof(const int32_t);
-    memcpy((uint32_t*)&forUnmarshaling->correlationMaskCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pCorrelationMasks, *ptr, forUnmarshaling->correlationMaskCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->correlationMaskCount * sizeof(const uint32_t);
-}
-
 void reservedmarshal_VkPhysicalDeviceMultiviewFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceMultiviewFeatures* forMarshaling,
@@ -6636,22 +3374,6 @@ void reservedmarshal_VkPhysicalDeviceMultiviewFeatures(
     memcpy(*ptr, (VkBool32*)&forMarshaling->multiviewGeometryShader, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->multiviewTessellationShader, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceMultiviewFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->multiview, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->multiviewGeometryShader, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->multiviewTessellationShader, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -6669,20 +3391,6 @@ void reservedmarshal_VkPhysicalDeviceMultiviewProperties(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkPhysicalDeviceMultiviewProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxMultiviewViewCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxMultiviewInstanceIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkPhysicalDeviceVariablePointerFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceVariablePointerFeatures* forMarshaling,
@@ -6694,20 +3402,6 @@ void reservedmarshal_VkPhysicalDeviceVariablePointerFeatures(
     memcpy(*ptr, (VkBool32*)&forMarshaling->variablePointersStorageBuffer, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->variablePointers, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceVariablePointerFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceVariablePointerFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->variablePointersStorageBuffer, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->variablePointers, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -6723,18 +3417,6 @@ void reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProtectedMemoryFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->protectedMemory, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceProtectedMemoryProperties* forMarshaling,
@@ -6744,18 +3426,6 @@ void reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->protectedNoFault, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceProtectedMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceProtectedMemoryProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->protectedNoFault, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -6775,22 +3445,6 @@ void reservedmarshal_VkDeviceQueueInfo2(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkDeviceQueueInfo2(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueInfo2* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceQueueCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDeviceQueueCreateFlags));
-    *ptr += sizeof(VkDeviceQueueCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->queueIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkProtectedSubmitInfo(
     VulkanStreamGuest* vkStream,
     const VkProtectedSubmitInfo* forMarshaling,
@@ -6800,18 +3454,6 @@ void reservedmarshal_VkProtectedSubmitInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->protectedSubmit, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkProtectedSubmitInfo(
-    VulkanStreamGuest* vkStream,
-    VkProtectedSubmitInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->protectedSubmit, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -6840,31 +3482,6 @@ void reservedmarshal_VkSamplerYcbcrConversionCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkSamplerYcbcrConversionCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkSamplerYcbcrModelConversion*)&forUnmarshaling->ycbcrModel, *ptr, sizeof(VkSamplerYcbcrModelConversion));
-    *ptr += sizeof(VkSamplerYcbcrModelConversion);
-    memcpy((VkSamplerYcbcrRange*)&forUnmarshaling->ycbcrRange, *ptr, sizeof(VkSamplerYcbcrRange));
-    *ptr += sizeof(VkSamplerYcbcrRange);
-    reservedunmarshal_VkComponentMapping(vkStream, (VkComponentMapping*)(&forUnmarshaling->components), ptr);
-    memcpy((VkChromaLocation*)&forUnmarshaling->xChromaOffset, *ptr, sizeof(VkChromaLocation));
-    *ptr += sizeof(VkChromaLocation);
-    memcpy((VkChromaLocation*)&forUnmarshaling->yChromaOffset, *ptr, sizeof(VkChromaLocation));
-    *ptr += sizeof(VkChromaLocation);
-    memcpy((VkFilter*)&forUnmarshaling->chromaFilter, *ptr, sizeof(VkFilter));
-    *ptr += sizeof(VkFilter);
-    memcpy((VkBool32*)&forUnmarshaling->forceExplicitReconstruction, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkSamplerYcbcrConversionInfo(
     VulkanStreamGuest* vkStream,
     const VkSamplerYcbcrConversionInfo* forMarshaling,
@@ -6873,24 +3490,10 @@ void reservedmarshal_VkSamplerYcbcrConversionInfo(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_178;
-    vkStream->handleMapping()->mapHandles_VkSamplerYcbcrConversion_u64(&forMarshaling->conversion, &cgen_var_178, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_178, 1 * 8);
+    uint64_t cgen_var_89;
+    *&cgen_var_89 = get_host_u64_VkSamplerYcbcrConversion((*&forMarshaling->conversion));
+    memcpy(*ptr, (uint64_t*)&cgen_var_89, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkSamplerYcbcrConversionInfo(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_179;
-    memcpy((uint64_t*)&cgen_var_179, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSamplerYcbcrConversion(&cgen_var_179, (VkSamplerYcbcrConversion*)&forUnmarshaling->conversion, 1);
 }
 
 void reservedmarshal_VkBindImagePlaneMemoryInfo(
@@ -6902,18 +3505,6 @@ void reservedmarshal_VkBindImagePlaneMemoryInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkImageAspectFlagBits*)&forMarshaling->planeAspect, sizeof(VkImageAspectFlagBits));
-    *ptr += sizeof(VkImageAspectFlagBits);
-}
-
-void reservedunmarshal_VkBindImagePlaneMemoryInfo(
-    VulkanStreamGuest* vkStream,
-    VkBindImagePlaneMemoryInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageAspectFlagBits*)&forUnmarshaling->planeAspect, *ptr, sizeof(VkImageAspectFlagBits));
     *ptr += sizeof(VkImageAspectFlagBits);
 }
 
@@ -6929,18 +3520,6 @@ void reservedmarshal_VkImagePlaneMemoryRequirementsInfo(
     *ptr += sizeof(VkImageAspectFlagBits);
 }
 
-void reservedunmarshal_VkImagePlaneMemoryRequirementsInfo(
-    VulkanStreamGuest* vkStream,
-    VkImagePlaneMemoryRequirementsInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageAspectFlagBits*)&forUnmarshaling->planeAspect, *ptr, sizeof(VkImageAspectFlagBits));
-    *ptr += sizeof(VkImageAspectFlagBits);
-}
-
 void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceSamplerYcbcrConversionFeatures* forMarshaling,
@@ -6953,18 +3532,6 @@ void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSamplerYcbcrConversionFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->samplerYcbcrConversion, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkSamplerYcbcrConversionImageFormatProperties* forMarshaling,
@@ -6974,18 +3541,6 @@ void reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->combinedImageSamplerDescriptorCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkSamplerYcbcrConversionImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkSamplerYcbcrConversionImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->combinedImageSamplerDescriptorCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -7002,34 +3557,13 @@ void reservedmarshal_VkDescriptorUpdateTemplateEntry(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (VkDescriptorType*)&forMarshaling->descriptorType, sizeof(VkDescriptorType));
     *ptr += sizeof(VkDescriptorType);
-    uint64_t cgen_var_180 = (uint64_t)forMarshaling->offset;
-    memcpy((*ptr), &cgen_var_180, 8);
+    uint64_t cgen_var_90 = (uint64_t)forMarshaling->offset;
+    memcpy((*ptr), &cgen_var_90, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
-    uint64_t cgen_var_181 = (uint64_t)forMarshaling->stride;
-    memcpy((*ptr), &cgen_var_181, 8);
+    uint64_t cgen_var_91 = (uint64_t)forMarshaling->stride;
+    memcpy((*ptr), &cgen_var_91, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-}
-
-void reservedunmarshal_VkDescriptorUpdateTemplateEntry(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorUpdateTemplateEntry* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->dstBinding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstArrayElement, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDescriptorType*)&forUnmarshaling->descriptorType, *ptr, sizeof(VkDescriptorType));
-    *ptr += sizeof(VkDescriptorType);
-    memcpy((size_t*)&forUnmarshaling->offset, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->offset);
-    *ptr += 8;
-    memcpy((size_t*)&forUnmarshaling->stride, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->stride);
     *ptr += 8;
 }
 
@@ -7051,49 +3585,17 @@ void reservedmarshal_VkDescriptorUpdateTemplateCreateInfo(
     }
     memcpy(*ptr, (VkDescriptorUpdateTemplateType*)&forMarshaling->templateType, sizeof(VkDescriptorUpdateTemplateType));
     *ptr += sizeof(VkDescriptorUpdateTemplateType);
-    uint64_t cgen_var_184;
-    vkStream->handleMapping()->mapHandles_VkDescriptorSetLayout_u64(&forMarshaling->descriptorSetLayout, &cgen_var_184, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_184, 1 * 8);
+    uint64_t cgen_var_92;
+    *&cgen_var_92 = get_host_u64_VkDescriptorSetLayout((*&forMarshaling->descriptorSetLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_92, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkPipelineBindPoint*)&forMarshaling->pipelineBindPoint, sizeof(VkPipelineBindPoint));
     *ptr += sizeof(VkPipelineBindPoint);
-    uint64_t cgen_var_185;
-    vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->pipelineLayout, &cgen_var_185, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_185, 1 * 8);
+    uint64_t cgen_var_93;
+    *&cgen_var_93 = get_host_u64_VkPipelineLayout((*&forMarshaling->pipelineLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_93, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->set, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDescriptorUpdateTemplateCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorUpdateTemplateCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDescriptorUpdateTemplateCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkDescriptorUpdateTemplateCreateFlags));
-    *ptr += sizeof(VkDescriptorUpdateTemplateCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorUpdateEntryCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->descriptorUpdateEntryCount; ++i)
-    {
-        reservedunmarshal_VkDescriptorUpdateTemplateEntry(vkStream, (VkDescriptorUpdateTemplateEntry*)(forUnmarshaling->pDescriptorUpdateEntries + i), ptr);
-    }
-    memcpy((VkDescriptorUpdateTemplateType*)&forUnmarshaling->templateType, *ptr, sizeof(VkDescriptorUpdateTemplateType));
-    *ptr += sizeof(VkDescriptorUpdateTemplateType);
-    uint64_t cgen_var_186;
-    memcpy((uint64_t*)&cgen_var_186, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorSetLayout(&cgen_var_186, (VkDescriptorSetLayout*)&forUnmarshaling->descriptorSetLayout, 1);
-    memcpy((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, *ptr, sizeof(VkPipelineBindPoint));
-    *ptr += sizeof(VkPipelineBindPoint);
-    uint64_t cgen_var_187;
-    memcpy((uint64_t*)&cgen_var_187, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipelineLayout(&cgen_var_187, (VkPipelineLayout*)&forUnmarshaling->pipelineLayout, 1);
-    memcpy((uint32_t*)&forUnmarshaling->set, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -7110,19 +3612,6 @@ void reservedmarshal_VkExternalMemoryProperties(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
-void reservedunmarshal_VkExternalMemoryProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkExternalMemoryFeatureFlags*)&forUnmarshaling->externalMemoryFeatures, *ptr, sizeof(VkExternalMemoryFeatureFlags));
-    *ptr += sizeof(VkExternalMemoryFeatureFlags);
-    memcpy((VkExternalMemoryHandleTypeFlags*)&forUnmarshaling->exportFromImportedHandleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlags));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
-    memcpy((VkExternalMemoryHandleTypeFlags*)&forUnmarshaling->compatibleHandleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlags));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
-}
-
 void reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalImageFormatInfo* forMarshaling,
@@ -7135,18 +3624,6 @@ void reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
-void reservedunmarshal_VkPhysicalDeviceExternalImageFormatInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalImageFormatInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-}
-
 void reservedmarshal_VkExternalImageFormatProperties(
     VulkanStreamGuest* vkStream,
     const VkExternalImageFormatProperties* forMarshaling,
@@ -7156,17 +3633,6 @@ void reservedmarshal_VkExternalImageFormatProperties(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkExternalMemoryProperties(vkStream, (VkExternalMemoryProperties*)(&forMarshaling->externalMemoryProperties), ptr);
-}
-
-void reservedunmarshal_VkExternalImageFormatProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalImageFormatProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkExternalMemoryProperties(vkStream, (VkExternalMemoryProperties*)(&forUnmarshaling->externalMemoryProperties), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceExternalBufferInfo(
@@ -7185,22 +3651,6 @@ void reservedmarshal_VkPhysicalDeviceExternalBufferInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
-void reservedunmarshal_VkPhysicalDeviceExternalBufferInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalBufferInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBufferCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkBufferCreateFlags));
-    *ptr += sizeof(VkBufferCreateFlags);
-    memcpy((VkBufferUsageFlags*)&forUnmarshaling->usage, *ptr, sizeof(VkBufferUsageFlags));
-    *ptr += sizeof(VkBufferUsageFlags);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-}
-
 void reservedmarshal_VkExternalBufferProperties(
     VulkanStreamGuest* vkStream,
     const VkExternalBufferProperties* forMarshaling,
@@ -7210,17 +3660,6 @@ void reservedmarshal_VkExternalBufferProperties(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkExternalMemoryProperties(vkStream, (VkExternalMemoryProperties*)(&forMarshaling->externalMemoryProperties), ptr);
-}
-
-void reservedunmarshal_VkExternalBufferProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalBufferProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkExternalMemoryProperties(vkStream, (VkExternalMemoryProperties*)(&forUnmarshaling->externalMemoryProperties), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceIDProperties(
@@ -7243,26 +3682,6 @@ void reservedmarshal_VkPhysicalDeviceIDProperties(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceIDProperties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceIDProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint8_t*)forUnmarshaling->deviceUUID, *ptr, VK_UUID_SIZE * sizeof(uint8_t));
-    *ptr += VK_UUID_SIZE * sizeof(uint8_t);
-    memcpy((uint8_t*)forUnmarshaling->driverUUID, *ptr, VK_UUID_SIZE * sizeof(uint8_t));
-    *ptr += VK_UUID_SIZE * sizeof(uint8_t);
-    memcpy((uint8_t*)forUnmarshaling->deviceLUID, *ptr, VK_LUID_SIZE * sizeof(uint8_t));
-    *ptr += VK_LUID_SIZE * sizeof(uint8_t);
-    memcpy((uint32_t*)&forUnmarshaling->deviceNodeMask, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkBool32*)&forUnmarshaling->deviceLUIDValid, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkExternalMemoryImageCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkExternalMemoryImageCreateInfo* forMarshaling,
@@ -7272,18 +3691,6 @@ void reservedmarshal_VkExternalMemoryImageCreateInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkExternalMemoryHandleTypeFlags*)&forMarshaling->handleTypes, sizeof(VkExternalMemoryHandleTypeFlags));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
-}
-
-void reservedunmarshal_VkExternalMemoryImageCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryImageCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlags*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlags));
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
@@ -7299,18 +3706,6 @@ void reservedmarshal_VkExternalMemoryBufferCreateInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
-void reservedunmarshal_VkExternalMemoryBufferCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryBufferCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlags*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlags));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
-}
-
 void reservedmarshal_VkExportMemoryAllocateInfo(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryAllocateInfo* forMarshaling,
@@ -7323,18 +3718,6 @@ void reservedmarshal_VkExportMemoryAllocateInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
-void reservedunmarshal_VkExportMemoryAllocateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryAllocateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlags*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlags));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
-}
-
 void reservedmarshal_VkPhysicalDeviceExternalFenceInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalFenceInfo* forMarshaling,
@@ -7344,18 +3727,6 @@ void reservedmarshal_VkPhysicalDeviceExternalFenceInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkExternalFenceHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalFenceHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkPhysicalDeviceExternalFenceInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalFenceInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalFenceHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalFenceHandleTypeFlagBits));
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
@@ -7375,22 +3746,6 @@ void reservedmarshal_VkExternalFenceProperties(
     *ptr += sizeof(VkExternalFenceFeatureFlags);
 }
 
-void reservedunmarshal_VkExternalFenceProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalFenceProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalFenceHandleTypeFlags*)&forUnmarshaling->exportFromImportedHandleTypes, *ptr, sizeof(VkExternalFenceHandleTypeFlags));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlags);
-    memcpy((VkExternalFenceHandleTypeFlags*)&forUnmarshaling->compatibleHandleTypes, *ptr, sizeof(VkExternalFenceHandleTypeFlags));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlags);
-    memcpy((VkExternalFenceFeatureFlags*)&forUnmarshaling->externalFenceFeatures, *ptr, sizeof(VkExternalFenceFeatureFlags));
-    *ptr += sizeof(VkExternalFenceFeatureFlags);
-}
-
 void reservedmarshal_VkExportFenceCreateInfo(
     VulkanStreamGuest* vkStream,
     const VkExportFenceCreateInfo* forMarshaling,
@@ -7400,18 +3755,6 @@ void reservedmarshal_VkExportFenceCreateInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkExternalFenceHandleTypeFlags*)&forMarshaling->handleTypes, sizeof(VkExternalFenceHandleTypeFlags));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlags);
-}
-
-void reservedunmarshal_VkExportFenceCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportFenceCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalFenceHandleTypeFlags*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalFenceHandleTypeFlags));
     *ptr += sizeof(VkExternalFenceHandleTypeFlags);
 }
 
@@ -7427,18 +3770,6 @@ void reservedmarshal_VkExportSemaphoreCreateInfo(
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlags);
 }
 
-void reservedunmarshal_VkExportSemaphoreCreateInfo(
-    VulkanStreamGuest* vkStream,
-    VkExportSemaphoreCreateInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalSemaphoreHandleTypeFlags*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlags));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlags);
-}
-
 void reservedmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalSemaphoreInfo* forMarshaling,
@@ -7448,18 +3779,6 @@ void reservedmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkExternalSemaphoreHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalSemaphoreInfo* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalSemaphoreHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
@@ -7479,22 +3798,6 @@ void reservedmarshal_VkExternalSemaphoreProperties(
     *ptr += sizeof(VkExternalSemaphoreFeatureFlags);
 }
 
-void reservedunmarshal_VkExternalSemaphoreProperties(
-    VulkanStreamGuest* vkStream,
-    VkExternalSemaphoreProperties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalSemaphoreHandleTypeFlags*)&forUnmarshaling->exportFromImportedHandleTypes, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlags));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlags);
-    memcpy((VkExternalSemaphoreHandleTypeFlags*)&forUnmarshaling->compatibleHandleTypes, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlags));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlags);
-    memcpy((VkExternalSemaphoreFeatureFlags*)&forUnmarshaling->externalSemaphoreFeatures, *ptr, sizeof(VkExternalSemaphoreFeatureFlags));
-    *ptr += sizeof(VkExternalSemaphoreFeatureFlags);
-}
-
 void reservedmarshal_VkPhysicalDeviceMaintenance3Properties(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceMaintenance3Properties* forMarshaling,
@@ -7506,20 +3809,6 @@ void reservedmarshal_VkPhysicalDeviceMaintenance3Properties(
     memcpy(*ptr, (uint32_t*)&forMarshaling->maxPerSetDescriptors, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->maxMemoryAllocationSize, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkPhysicalDeviceMaintenance3Properties(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMaintenance3Properties* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerSetDescriptors, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDeviceSize*)&forUnmarshaling->maxMemoryAllocationSize, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -7535,18 +3824,6 @@ void reservedmarshal_VkDescriptorSetLayoutSupport(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkDescriptorSetLayoutSupport(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutSupport* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->supported, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceShaderDrawParameterFeatures* forMarshaling,
@@ -7556,18 +3833,6 @@ void reservedmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->shaderDrawParameters, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderDrawParameterFeatures* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->shaderDrawParameters, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -7597,30 +3862,6 @@ void reservedmarshal_VkSurfaceCapabilitiesKHR(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
-void reservedunmarshal_VkSurfaceCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->minImageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->currentExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->minImageExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxImageExtent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageArrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSurfaceTransformFlagsKHR*)&forUnmarshaling->supportedTransforms, *ptr, sizeof(VkSurfaceTransformFlagsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagsKHR);
-    memcpy((VkSurfaceTransformFlagBitsKHR*)&forUnmarshaling->currentTransform, *ptr, sizeof(VkSurfaceTransformFlagBitsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
-    memcpy((VkCompositeAlphaFlagsKHR*)&forUnmarshaling->supportedCompositeAlpha, *ptr, sizeof(VkCompositeAlphaFlagsKHR));
-    *ptr += sizeof(VkCompositeAlphaFlagsKHR);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->supportedUsageFlags, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-}
-
 void reservedmarshal_VkSurfaceFormatKHR(
     VulkanStreamGuest* vkStream,
     const VkSurfaceFormatKHR* forMarshaling,
@@ -7629,17 +3870,6 @@ void reservedmarshal_VkSurfaceFormatKHR(
     memcpy(*ptr, (VkFormat*)&forMarshaling->format, sizeof(VkFormat));
     *ptr += sizeof(VkFormat);
     memcpy(*ptr, (VkColorSpaceKHR*)&forMarshaling->colorSpace, sizeof(VkColorSpaceKHR));
-    *ptr += sizeof(VkColorSpaceKHR);
-}
-
-void reservedunmarshal_VkSurfaceFormatKHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceFormatKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkColorSpaceKHR*)&forUnmarshaling->colorSpace, *ptr, sizeof(VkColorSpaceKHR));
     *ptr += sizeof(VkColorSpaceKHR);
 }
 
@@ -7655,9 +3885,9 @@ void reservedmarshal_VkSwapchainCreateInfoKHR(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkSwapchainCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkSwapchainCreateFlagsKHR));
     *ptr += sizeof(VkSwapchainCreateFlagsKHR);
-    uint64_t cgen_var_188;
-    vkStream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&forMarshaling->surface, &cgen_var_188, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_188, 1 * 8);
+    uint64_t cgen_var_94;
+    *&cgen_var_94 = get_host_u64_VkSurfaceKHR((*&forMarshaling->surface));
+    memcpy(*ptr, (uint64_t*)&cgen_var_94, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->minImageCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -7675,8 +3905,8 @@ void reservedmarshal_VkSwapchainCreateInfoKHR(
     memcpy(*ptr, (uint32_t*)&forMarshaling->queueFamilyIndexCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_189 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
-    memcpy((*ptr), &cgen_var_189, 8);
+    uint64_t cgen_var_95 = (uint64_t)(uintptr_t)forMarshaling->pQueueFamilyIndices;
+    memcpy((*ptr), &cgen_var_95, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pQueueFamilyIndices)
@@ -7692,67 +3922,10 @@ void reservedmarshal_VkSwapchainCreateInfoKHR(
     *ptr += sizeof(VkPresentModeKHR);
     memcpy(*ptr, (VkBool32*)&forMarshaling->clipped, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
-    uint64_t cgen_var_190;
-    vkStream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&forMarshaling->oldSwapchain, &cgen_var_190, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_190, 1 * 8);
+    uint64_t cgen_var_96;
+    *&cgen_var_96 = get_host_u64_VkSwapchainKHR((*&forMarshaling->oldSwapchain));
+    memcpy(*ptr, (uint64_t*)&cgen_var_96, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSwapchainCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSwapchainCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkSwapchainCreateFlagsKHR));
-    *ptr += sizeof(VkSwapchainCreateFlagsKHR);
-    uint64_t cgen_var_191;
-    memcpy((uint64_t*)&cgen_var_191, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSurfaceKHR(&cgen_var_191, (VkSurfaceKHR*)&forUnmarshaling->surface, 1);
-    memcpy((uint32_t*)&forUnmarshaling->minImageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkFormat*)&forUnmarshaling->imageFormat, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkColorSpaceKHR*)&forUnmarshaling->imageColorSpace, *ptr, sizeof(VkColorSpaceKHR));
-    *ptr += sizeof(VkColorSpaceKHR);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->imageExtent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->imageArrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->imageUsage, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-    memcpy((VkSharingMode*)&forUnmarshaling->imageSharingMode, *ptr, sizeof(VkSharingMode));
-    *ptr += sizeof(VkSharingMode);
-    memcpy((uint32_t*)&forUnmarshaling->queueFamilyIndexCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const uint32_t* check_pQueueFamilyIndices;
-    memcpy((uint32_t*)check_pQueueFamilyIndices, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pQueueFamilyIndices);
-    *ptr += 8;
-    if (forUnmarshaling->pQueueFamilyIndices)
-    {
-        if (!(check_pQueueFamilyIndices))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pQueueFamilyIndices inconsistent between guest and host\n");
-        }
-        memcpy((uint32_t*)forUnmarshaling->pQueueFamilyIndices, *ptr, forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t));
-        *ptr += forUnmarshaling->queueFamilyIndexCount * sizeof(const uint32_t);
-    }
-    memcpy((VkSurfaceTransformFlagBitsKHR*)&forUnmarshaling->preTransform, *ptr, sizeof(VkSurfaceTransformFlagBitsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
-    memcpy((VkCompositeAlphaFlagBitsKHR*)&forUnmarshaling->compositeAlpha, *ptr, sizeof(VkCompositeAlphaFlagBitsKHR));
-    *ptr += sizeof(VkCompositeAlphaFlagBitsKHR);
-    memcpy((VkPresentModeKHR*)&forUnmarshaling->presentMode, *ptr, sizeof(VkPresentModeKHR));
-    *ptr += sizeof(VkPresentModeKHR);
-    memcpy((VkBool32*)&forUnmarshaling->clipped, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    uint64_t cgen_var_193;
-    memcpy((uint64_t*)&cgen_var_193, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(&cgen_var_193, (VkSwapchainKHR*)&forUnmarshaling->oldSwapchain, 1);
 }
 
 void reservedmarshal_VkPresentInfoKHR(
@@ -7767,79 +3940,39 @@ void reservedmarshal_VkPresentInfoKHR(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->waitSemaphoreCount)
     {
-        uint64_t* cgen_var_194;
-        vkStream->alloc((void**)&cgen_var_194, forMarshaling->waitSemaphoreCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSemaphore_u64(forMarshaling->pWaitSemaphores, cgen_var_194, forMarshaling->waitSemaphoreCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_194, forMarshaling->waitSemaphoreCount * 8);
+        uint64_t* cgen_var_97;
+        vkStream->alloc((void**)&cgen_var_97, forMarshaling->waitSemaphoreCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
+        {
+            cgen_var_97[k] = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_97, forMarshaling->waitSemaphoreCount * 8);
         *ptr += forMarshaling->waitSemaphoreCount * 8;
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->swapchainCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     if (forMarshaling->swapchainCount)
     {
-        uint64_t* cgen_var_195;
-        vkStream->alloc((void**)&cgen_var_195, forMarshaling->swapchainCount * 8);
-        vkStream->handleMapping()->mapHandles_VkSwapchainKHR_u64(forMarshaling->pSwapchains, cgen_var_195, forMarshaling->swapchainCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_195, forMarshaling->swapchainCount * 8);
+        uint64_t* cgen_var_98;
+        vkStream->alloc((void**)&cgen_var_98, forMarshaling->swapchainCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->swapchainCount; ++k)
+        {
+            cgen_var_98[k] = get_host_u64_VkSwapchainKHR(forMarshaling->pSwapchains[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_98, forMarshaling->swapchainCount * 8);
         *ptr += forMarshaling->swapchainCount * 8;
     }
     memcpy(*ptr, (const uint32_t*)forMarshaling->pImageIndices, forMarshaling->swapchainCount * sizeof(const uint32_t));
     *ptr += forMarshaling->swapchainCount * sizeof(const uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_196 = (uint64_t)(uintptr_t)forMarshaling->pResults;
-    memcpy((*ptr), &cgen_var_196, 8);
+    uint64_t cgen_var_99 = (uint64_t)(uintptr_t)forMarshaling->pResults;
+    memcpy((*ptr), &cgen_var_99, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pResults)
     {
         memcpy(*ptr, (VkResult*)forMarshaling->pResults, forMarshaling->swapchainCount * sizeof(VkResult));
         *ptr += forMarshaling->swapchainCount * sizeof(VkResult);
-    }
-}
-
-void reservedunmarshal_VkPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->waitSemaphoreCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->waitSemaphoreCount)
-    {
-        uint64_t* cgen_var_197;
-        vkStream->alloc((void**)&cgen_var_197, forUnmarshaling->waitSemaphoreCount * 8);
-        memcpy((uint64_t*)cgen_var_197, *ptr, forUnmarshaling->waitSemaphoreCount * 8);
-        *ptr += forUnmarshaling->waitSemaphoreCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSemaphore(cgen_var_197, (VkSemaphore*)forUnmarshaling->pWaitSemaphores, forUnmarshaling->waitSemaphoreCount);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->swapchainCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->swapchainCount)
-    {
-        uint64_t* cgen_var_198;
-        vkStream->alloc((void**)&cgen_var_198, forUnmarshaling->swapchainCount * 8);
-        memcpy((uint64_t*)cgen_var_198, *ptr, forUnmarshaling->swapchainCount * 8);
-        *ptr += forUnmarshaling->swapchainCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(cgen_var_198, (VkSwapchainKHR*)forUnmarshaling->pSwapchains, forUnmarshaling->swapchainCount);
-    }
-    memcpy((uint32_t*)forUnmarshaling->pImageIndices, *ptr, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->swapchainCount * sizeof(const uint32_t);
-    // WARNING PTR CHECK
-    VkResult* check_pResults;
-    memcpy((VkResult*)check_pResults, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pResults);
-    *ptr += 8;
-    if (forUnmarshaling->pResults)
-    {
-        if (!(check_pResults))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pResults inconsistent between guest and host\n");
-        }
-        memcpy((VkResult*)forUnmarshaling->pResults, *ptr, forUnmarshaling->swapchainCount * sizeof(VkResult));
-        *ptr += forUnmarshaling->swapchainCount * sizeof(VkResult);
     }
 }
 
@@ -7851,24 +3984,10 @@ void reservedmarshal_VkImageSwapchainCreateInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_200;
-    vkStream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&forMarshaling->swapchain, &cgen_var_200, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_200, 1 * 8);
+    uint64_t cgen_var_100;
+    *&cgen_var_100 = get_host_u64_VkSwapchainKHR((*&forMarshaling->swapchain));
+    memcpy(*ptr, (uint64_t*)&cgen_var_100, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkImageSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImageSwapchainCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_201;
-    memcpy((uint64_t*)&cgen_var_201, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(&cgen_var_201, (VkSwapchainKHR*)&forUnmarshaling->swapchain, 1);
 }
 
 void reservedmarshal_VkBindImageMemorySwapchainInfoKHR(
@@ -7879,27 +3998,11 @@ void reservedmarshal_VkBindImageMemorySwapchainInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_202;
-    vkStream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&forMarshaling->swapchain, &cgen_var_202, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_202, 1 * 8);
+    uint64_t cgen_var_101;
+    *&cgen_var_101 = get_host_u64_VkSwapchainKHR((*&forMarshaling->swapchain));
+    memcpy(*ptr, (uint64_t*)&cgen_var_101, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->imageIndex, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkBindImageMemorySwapchainInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkBindImageMemorySwapchainInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_203;
-    memcpy((uint64_t*)&cgen_var_203, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(&cgen_var_203, (VkSwapchainKHR*)&forUnmarshaling->swapchain, 1);
-    memcpy((uint32_t*)&forUnmarshaling->imageIndex, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -7911,47 +4014,21 @@ void reservedmarshal_VkAcquireNextImageInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_204;
-    vkStream->handleMapping()->mapHandles_VkSwapchainKHR_u64(&forMarshaling->swapchain, &cgen_var_204, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_204, 1 * 8);
+    uint64_t cgen_var_102;
+    *&cgen_var_102 = get_host_u64_VkSwapchainKHR((*&forMarshaling->swapchain));
+    memcpy(*ptr, (uint64_t*)&cgen_var_102, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint64_t*)&forMarshaling->timeout, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
-    uint64_t cgen_var_205;
-    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_205, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_205, 1 * 8);
+    uint64_t cgen_var_103;
+    *&cgen_var_103 = get_host_u64_VkSemaphore((*&forMarshaling->semaphore));
+    memcpy(*ptr, (uint64_t*)&cgen_var_103, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_206;
-    vkStream->handleMapping()->mapHandles_VkFence_u64(&forMarshaling->fence, &cgen_var_206, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_206, 1 * 8);
+    uint64_t cgen_var_104;
+    *&cgen_var_104 = get_host_u64_VkFence((*&forMarshaling->fence));
+    memcpy(*ptr, (uint64_t*)&cgen_var_104, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->deviceMask, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkAcquireNextImageInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkAcquireNextImageInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_207;
-    memcpy((uint64_t*)&cgen_var_207, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSwapchainKHR(&cgen_var_207, (VkSwapchainKHR*)&forUnmarshaling->swapchain, 1);
-    memcpy((uint64_t*)&forUnmarshaling->timeout, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    uint64_t cgen_var_208;
-    memcpy((uint64_t*)&cgen_var_208, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_208, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
-    uint64_t cgen_var_209;
-    memcpy((uint64_t*)&cgen_var_209, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFence(&cgen_var_209, (VkFence*)&forUnmarshaling->fence, 1);
-    memcpy((uint32_t*)&forUnmarshaling->deviceMask, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -7966,20 +4043,6 @@ void reservedmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     memcpy(*ptr, (uint32_t*)forMarshaling->presentMask, VK_MAX_DEVICE_GROUP_SIZE * sizeof(uint32_t));
     *ptr += VK_MAX_DEVICE_GROUP_SIZE * sizeof(uint32_t);
     memcpy(*ptr, (VkDeviceGroupPresentModeFlagsKHR*)&forMarshaling->modes, sizeof(VkDeviceGroupPresentModeFlagsKHR));
-    *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
-}
-
-void reservedunmarshal_VkDeviceGroupPresentCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupPresentCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)forUnmarshaling->presentMask, *ptr, VK_MAX_DEVICE_GROUP_SIZE * sizeof(uint32_t));
-    *ptr += VK_MAX_DEVICE_GROUP_SIZE * sizeof(uint32_t);
-    memcpy((VkDeviceGroupPresentModeFlagsKHR*)&forUnmarshaling->modes, *ptr, sizeof(VkDeviceGroupPresentModeFlagsKHR));
     *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
 }
 
@@ -7999,22 +4062,6 @@ void reservedmarshal_VkDeviceGroupPresentInfoKHR(
     *ptr += sizeof(VkDeviceGroupPresentModeFlagBitsKHR);
 }
 
-void reservedunmarshal_VkDeviceGroupPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupPresentInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->swapchainCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pDeviceMasks, *ptr, forUnmarshaling->swapchainCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->swapchainCount * sizeof(const uint32_t);
-    memcpy((VkDeviceGroupPresentModeFlagBitsKHR*)&forUnmarshaling->mode, *ptr, sizeof(VkDeviceGroupPresentModeFlagBitsKHR));
-    *ptr += sizeof(VkDeviceGroupPresentModeFlagBitsKHR);
-}
-
 void reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkDeviceGroupSwapchainCreateInfoKHR* forMarshaling,
@@ -8027,18 +4074,6 @@ void reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
 }
 
-void reservedunmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGroupSwapchainCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceGroupPresentModeFlagsKHR*)&forUnmarshaling->modes, *ptr, sizeof(VkDeviceGroupPresentModeFlagsKHR));
-    *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
-}
-
 #endif
 #ifdef VK_KHR_display
 void reservedmarshal_VkDisplayPropertiesKHR(
@@ -8046,9 +4081,9 @@ void reservedmarshal_VkDisplayPropertiesKHR(
     const VkDisplayPropertiesKHR* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_210;
-    vkStream->handleMapping()->mapHandles_VkDisplayKHR_u64(&forMarshaling->display, &cgen_var_210, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_210, 1 * 8);
+    uint64_t cgen_var_105;
+    *&cgen_var_105 = get_host_u64_VkDisplayKHR((*&forMarshaling->display));
+    memcpy(*ptr, (uint64_t*)&cgen_var_105, 1 * 8);
     *ptr += 1 * 8;
     {
         uint32_t l = forMarshaling->displayName ? strlen(forMarshaling->displayName): 0;
@@ -8068,26 +4103,6 @@ void reservedmarshal_VkDisplayPropertiesKHR(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkDisplayPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_211;
-    memcpy((uint64_t*)&cgen_var_211, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDisplayKHR(&cgen_var_211, (VkDisplayKHR*)&forUnmarshaling->display, 1);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->displayName, ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->physicalDimensions), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->physicalResolution), ptr);
-    memcpy((VkSurfaceTransformFlagsKHR*)&forUnmarshaling->supportedTransforms, *ptr, sizeof(VkSurfaceTransformFlagsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagsKHR);
-    memcpy((VkBool32*)&forUnmarshaling->planeReorderPossible, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->persistentContent, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkDisplayModeParametersKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayModeParametersKHR* forMarshaling,
@@ -8098,38 +4113,16 @@ void reservedmarshal_VkDisplayModeParametersKHR(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkDisplayModeParametersKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeParametersKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->visibleRegion), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->refreshRate, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkDisplayModePropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayModePropertiesKHR* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_212;
-    vkStream->handleMapping()->mapHandles_VkDisplayModeKHR_u64(&forMarshaling->displayMode, &cgen_var_212, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_212, 1 * 8);
+    uint64_t cgen_var_106;
+    *&cgen_var_106 = get_host_u64_VkDisplayModeKHR((*&forMarshaling->displayMode));
+    memcpy(*ptr, (uint64_t*)&cgen_var_106, 1 * 8);
     *ptr += 1 * 8;
     reservedmarshal_VkDisplayModeParametersKHR(vkStream, (VkDisplayModeParametersKHR*)(&forMarshaling->parameters), ptr);
-}
-
-void reservedunmarshal_VkDisplayModePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_213;
-    memcpy((uint64_t*)&cgen_var_213, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDisplayModeKHR(&cgen_var_213, (VkDisplayModeKHR*)&forUnmarshaling->displayMode, 1);
-    reservedunmarshal_VkDisplayModeParametersKHR(vkStream, (VkDisplayModeParametersKHR*)(&forUnmarshaling->parameters), ptr);
 }
 
 void reservedmarshal_VkDisplayModeCreateInfoKHR(
@@ -8143,19 +4136,6 @@ void reservedmarshal_VkDisplayModeCreateInfoKHR(
     memcpy(*ptr, (VkDisplayModeCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkDisplayModeCreateFlagsKHR));
     *ptr += sizeof(VkDisplayModeCreateFlagsKHR);
     reservedmarshal_VkDisplayModeParametersKHR(vkStream, (VkDisplayModeParametersKHR*)(&forMarshaling->parameters), ptr);
-}
-
-void reservedunmarshal_VkDisplayModeCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDisplayModeCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkDisplayModeCreateFlagsKHR));
-    *ptr += sizeof(VkDisplayModeCreateFlagsKHR);
-    reservedunmarshal_VkDisplayModeParametersKHR(vkStream, (VkDisplayModeParametersKHR*)(&forUnmarshaling->parameters), ptr);
 }
 
 void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
@@ -8175,46 +4155,16 @@ void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
     reservedmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forMarshaling->maxDstExtent), ptr);
 }
 
-void reservedunmarshal_VkDisplayPlaneCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkDisplayPlaneAlphaFlagsKHR*)&forUnmarshaling->supportedAlpha, *ptr, sizeof(VkDisplayPlaneAlphaFlagsKHR));
-    *ptr += sizeof(VkDisplayPlaneAlphaFlagsKHR);
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->minSrcPosition), ptr);
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->maxSrcPosition), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->minSrcExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxSrcExtent), ptr);
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->minDstPosition), ptr);
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->maxDstPosition), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->minDstExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxDstExtent), ptr);
-}
-
 void reservedmarshal_VkDisplayPlanePropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlanePropertiesKHR* forMarshaling,
     uint8_t** ptr)
 {
-    uint64_t cgen_var_214;
-    vkStream->handleMapping()->mapHandles_VkDisplayKHR_u64(&forMarshaling->currentDisplay, &cgen_var_214, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_214, 1 * 8);
+    uint64_t cgen_var_107;
+    *&cgen_var_107 = get_host_u64_VkDisplayKHR((*&forMarshaling->currentDisplay));
+    memcpy(*ptr, (uint64_t*)&cgen_var_107, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->currentStackIndex, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDisplayPlanePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlanePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    uint64_t cgen_var_215;
-    memcpy((uint64_t*)&cgen_var_215, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDisplayKHR(&cgen_var_215, (VkDisplayKHR*)&forUnmarshaling->currentDisplay, 1);
-    memcpy((uint32_t*)&forUnmarshaling->currentStackIndex, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -8228,9 +4178,9 @@ void reservedmarshal_VkDisplaySurfaceCreateInfoKHR(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkDisplaySurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkDisplaySurfaceCreateFlagsKHR));
     *ptr += sizeof(VkDisplaySurfaceCreateFlagsKHR);
-    uint64_t cgen_var_216;
-    vkStream->handleMapping()->mapHandles_VkDisplayModeKHR_u64(&forMarshaling->displayMode, &cgen_var_216, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_216, 1 * 8);
+    uint64_t cgen_var_108;
+    *&cgen_var_108 = get_host_u64_VkDisplayModeKHR((*&forMarshaling->displayMode));
+    memcpy(*ptr, (uint64_t*)&cgen_var_108, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->planeIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -8243,33 +4193,6 @@ void reservedmarshal_VkDisplaySurfaceCreateInfoKHR(
     memcpy(*ptr, (VkDisplayPlaneAlphaFlagBitsKHR*)&forMarshaling->alphaMode, sizeof(VkDisplayPlaneAlphaFlagBitsKHR));
     *ptr += sizeof(VkDisplayPlaneAlphaFlagBitsKHR);
     reservedmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forMarshaling->imageExtent), ptr);
-}
-
-void reservedunmarshal_VkDisplaySurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplaySurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDisplaySurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkDisplaySurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkDisplaySurfaceCreateFlagsKHR);
-    uint64_t cgen_var_217;
-    memcpy((uint64_t*)&cgen_var_217, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDisplayModeKHR(&cgen_var_217, (VkDisplayModeKHR*)&forUnmarshaling->displayMode, 1);
-    memcpy((uint32_t*)&forUnmarshaling->planeIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->planeStackIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSurfaceTransformFlagBitsKHR*)&forUnmarshaling->transform, *ptr, sizeof(VkSurfaceTransformFlagBitsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
-    memcpy((float*)&forUnmarshaling->globalAlpha, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkDisplayPlaneAlphaFlagBitsKHR*)&forUnmarshaling->alphaMode, *ptr, sizeof(VkDisplayPlaneAlphaFlagBitsKHR));
-    *ptr += sizeof(VkDisplayPlaneAlphaFlagBitsKHR);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->imageExtent), ptr);
 }
 
 #endif
@@ -8288,20 +4211,6 @@ void reservedmarshal_VkDisplayPresentInfoKHR(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkDisplayPresentInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPresentInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(&forUnmarshaling->srcRect), ptr);
-    reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(&forUnmarshaling->dstRect), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->persistent, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 #endif
 #ifdef VK_KHR_xlib_surface
 void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
@@ -8315,8 +4224,8 @@ void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
     memcpy(*ptr, (VkXlibSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkXlibSurfaceCreateFlagsKHR));
     *ptr += sizeof(VkXlibSurfaceCreateFlagsKHR);
     // WARNING PTR CHECK
-    uint64_t cgen_var_218 = (uint64_t)(uintptr_t)forMarshaling->dpy;
-    memcpy((*ptr), &cgen_var_218, 8);
+    uint64_t cgen_var_109 = (uint64_t)(uintptr_t)forMarshaling->dpy;
+    memcpy((*ptr), &cgen_var_109, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->dpy)
@@ -8325,34 +4234,6 @@ void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
         *ptr += sizeof(Display);
     }
     memcpy(*ptr, (Window*)&forMarshaling->window, sizeof(Window));
-    *ptr += sizeof(Window);
-}
-
-void reservedunmarshal_VkXlibSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkXlibSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkXlibSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkXlibSurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkXlibSurfaceCreateFlagsKHR);
-    // WARNING PTR CHECK
-    Display* check_dpy;
-    memcpy((Display*)check_dpy, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_dpy);
-    *ptr += 8;
-    if (forUnmarshaling->dpy)
-    {
-        if (!(check_dpy))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->dpy inconsistent between guest and host\n");
-        }
-        memcpy((Display*)forUnmarshaling->dpy, *ptr, sizeof(Display));
-        *ptr += sizeof(Display);
-    }
-    memcpy((Window*)&forUnmarshaling->window, *ptr, sizeof(Window));
     *ptr += sizeof(Window);
 }
 
@@ -8369,8 +4250,8 @@ void reservedmarshal_VkXcbSurfaceCreateInfoKHR(
     memcpy(*ptr, (VkXcbSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkXcbSurfaceCreateFlagsKHR));
     *ptr += sizeof(VkXcbSurfaceCreateFlagsKHR);
     // WARNING PTR CHECK
-    uint64_t cgen_var_220 = (uint64_t)(uintptr_t)forMarshaling->connection;
-    memcpy((*ptr), &cgen_var_220, 8);
+    uint64_t cgen_var_110 = (uint64_t)(uintptr_t)forMarshaling->connection;
+    memcpy((*ptr), &cgen_var_110, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->connection)
@@ -8379,34 +4260,6 @@ void reservedmarshal_VkXcbSurfaceCreateInfoKHR(
         *ptr += sizeof(xcb_connection_t);
     }
     memcpy(*ptr, (xcb_window_t*)&forMarshaling->window, sizeof(xcb_window_t));
-    *ptr += sizeof(xcb_window_t);
-}
-
-void reservedunmarshal_VkXcbSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkXcbSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkXcbSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkXcbSurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkXcbSurfaceCreateFlagsKHR);
-    // WARNING PTR CHECK
-    xcb_connection_t* check_connection;
-    memcpy((xcb_connection_t*)check_connection, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_connection);
-    *ptr += 8;
-    if (forUnmarshaling->connection)
-    {
-        if (!(check_connection))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->connection inconsistent between guest and host\n");
-        }
-        memcpy((xcb_connection_t*)forUnmarshaling->connection, *ptr, sizeof(xcb_connection_t));
-        *ptr += sizeof(xcb_connection_t);
-    }
-    memcpy((xcb_window_t*)&forUnmarshaling->window, *ptr, sizeof(xcb_window_t));
     *ptr += sizeof(xcb_window_t);
 }
 
@@ -8423,8 +4276,8 @@ void reservedmarshal_VkWaylandSurfaceCreateInfoKHR(
     memcpy(*ptr, (VkWaylandSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkWaylandSurfaceCreateFlagsKHR));
     *ptr += sizeof(VkWaylandSurfaceCreateFlagsKHR);
     // WARNING PTR CHECK
-    uint64_t cgen_var_222 = (uint64_t)(uintptr_t)forMarshaling->display;
-    memcpy((*ptr), &cgen_var_222, 8);
+    uint64_t cgen_var_111 = (uint64_t)(uintptr_t)forMarshaling->display;
+    memcpy((*ptr), &cgen_var_111, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->display)
@@ -8433,53 +4286,13 @@ void reservedmarshal_VkWaylandSurfaceCreateInfoKHR(
         *ptr += sizeof(wl_display);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_223 = (uint64_t)(uintptr_t)forMarshaling->surface;
-    memcpy((*ptr), &cgen_var_223, 8);
+    uint64_t cgen_var_112 = (uint64_t)(uintptr_t)forMarshaling->surface;
+    memcpy((*ptr), &cgen_var_112, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->surface)
     {
         memcpy(*ptr, (wl_surface*)forMarshaling->surface, sizeof(wl_surface));
-        *ptr += sizeof(wl_surface);
-    }
-}
-
-void reservedunmarshal_VkWaylandSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWaylandSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkWaylandSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkWaylandSurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkWaylandSurfaceCreateFlagsKHR);
-    // WARNING PTR CHECK
-    wl_display* check_display;
-    memcpy((wl_display*)check_display, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_display);
-    *ptr += 8;
-    if (forUnmarshaling->display)
-    {
-        if (!(check_display))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->display inconsistent between guest and host\n");
-        }
-        memcpy((wl_display*)forUnmarshaling->display, *ptr, sizeof(wl_display));
-        *ptr += sizeof(wl_display);
-    }
-    // WARNING PTR CHECK
-    wl_surface* check_surface;
-    memcpy((wl_surface*)check_surface, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_surface);
-    *ptr += 8;
-    if (forUnmarshaling->surface)
-    {
-        if (!(check_surface))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->surface inconsistent between guest and host\n");
-        }
-        memcpy((wl_surface*)forUnmarshaling->surface, *ptr, sizeof(wl_surface));
         *ptr += sizeof(wl_surface);
     }
 }
@@ -8497,8 +4310,8 @@ void reservedmarshal_VkMirSurfaceCreateInfoKHR(
     memcpy(*ptr, (VkMirSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkMirSurfaceCreateFlagsKHR));
     *ptr += sizeof(VkMirSurfaceCreateFlagsKHR);
     // WARNING PTR CHECK
-    uint64_t cgen_var_226 = (uint64_t)(uintptr_t)forMarshaling->connection;
-    memcpy((*ptr), &cgen_var_226, 8);
+    uint64_t cgen_var_113 = (uint64_t)(uintptr_t)forMarshaling->connection;
+    memcpy((*ptr), &cgen_var_113, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->connection)
@@ -8507,53 +4320,13 @@ void reservedmarshal_VkMirSurfaceCreateInfoKHR(
         *ptr += sizeof(MirConnection);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_227 = (uint64_t)(uintptr_t)forMarshaling->mirSurface;
-    memcpy((*ptr), &cgen_var_227, 8);
+    uint64_t cgen_var_114 = (uint64_t)(uintptr_t)forMarshaling->mirSurface;
+    memcpy((*ptr), &cgen_var_114, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->mirSurface)
     {
         memcpy(*ptr, (MirSurface*)forMarshaling->mirSurface, sizeof(MirSurface));
-        *ptr += sizeof(MirSurface);
-    }
-}
-
-void reservedunmarshal_VkMirSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMirSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkMirSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkMirSurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkMirSurfaceCreateFlagsKHR);
-    // WARNING PTR CHECK
-    MirConnection* check_connection;
-    memcpy((MirConnection*)check_connection, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_connection);
-    *ptr += 8;
-    if (forUnmarshaling->connection)
-    {
-        if (!(check_connection))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->connection inconsistent between guest and host\n");
-        }
-        memcpy((MirConnection*)forUnmarshaling->connection, *ptr, sizeof(MirConnection));
-        *ptr += sizeof(MirConnection);
-    }
-    // WARNING PTR CHECK
-    MirSurface* check_mirSurface;
-    memcpy((MirSurface*)check_mirSurface, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_mirSurface);
-    *ptr += 8;
-    if (forUnmarshaling->mirSurface)
-    {
-        if (!(check_mirSurface))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->mirSurface inconsistent between guest and host\n");
-        }
-        memcpy((MirSurface*)forUnmarshaling->mirSurface, *ptr, sizeof(MirSurface));
         *ptr += sizeof(MirSurface);
     }
 }
@@ -8571,39 +4344,13 @@ void reservedmarshal_VkAndroidSurfaceCreateInfoKHR(
     memcpy(*ptr, (VkAndroidSurfaceCreateFlagsKHR*)&forMarshaling->flags, sizeof(VkAndroidSurfaceCreateFlagsKHR));
     *ptr += sizeof(VkAndroidSurfaceCreateFlagsKHR);
     // WARNING PTR CHECK
-    uint64_t cgen_var_230 = (uint64_t)(uintptr_t)forMarshaling->window;
-    memcpy((*ptr), &cgen_var_230, 8);
+    uint64_t cgen_var_115 = (uint64_t)(uintptr_t)forMarshaling->window;
+    memcpy((*ptr), &cgen_var_115, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->window)
     {
         memcpy(*ptr, (ANativeWindow*)forMarshaling->window, sizeof(ANativeWindow));
-        *ptr += sizeof(ANativeWindow);
-    }
-}
-
-void reservedunmarshal_VkAndroidSurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkAndroidSurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkAndroidSurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkAndroidSurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkAndroidSurfaceCreateFlagsKHR);
-    // WARNING PTR CHECK
-    ANativeWindow* check_window;
-    memcpy((ANativeWindow*)check_window, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_window);
-    *ptr += 8;
-    if (forUnmarshaling->window)
-    {
-        if (!(check_window))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->window inconsistent between guest and host\n");
-        }
-        memcpy((ANativeWindow*)forUnmarshaling->window, *ptr, sizeof(ANativeWindow));
         *ptr += sizeof(ANativeWindow);
     }
 }
@@ -8623,22 +4370,6 @@ void reservedmarshal_VkWin32SurfaceCreateInfoKHR(
     memcpy(*ptr, (HINSTANCE*)&forMarshaling->hinstance, sizeof(HINSTANCE));
     *ptr += sizeof(HINSTANCE);
     memcpy(*ptr, (HWND*)&forMarshaling->hwnd, sizeof(HWND));
-    *ptr += sizeof(HWND);
-}
-
-void reservedunmarshal_VkWin32SurfaceCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWin32SurfaceCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkWin32SurfaceCreateFlagsKHR*)&forUnmarshaling->flags, *ptr, sizeof(VkWin32SurfaceCreateFlagsKHR));
-    *ptr += sizeof(VkWin32SurfaceCreateFlagsKHR);
-    memcpy((HINSTANCE*)&forUnmarshaling->hinstance, *ptr, sizeof(HINSTANCE));
-    *ptr += sizeof(HINSTANCE);
-    memcpy((HWND*)&forUnmarshaling->hwnd, *ptr, sizeof(HWND));
     *ptr += sizeof(HWND);
 }
 
@@ -8678,22 +4409,6 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
-void reservedunmarshal_VkImportMemoryWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-    memcpy((HANDLE*)&forUnmarshaling->handle, *ptr, sizeof(HANDLE));
-    *ptr += sizeof(HANDLE);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
 void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryWin32HandleInfoKHR* forMarshaling,
@@ -8703,8 +4418,8 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     // WARNING PTR CHECK
-    uint64_t cgen_var_232 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    memcpy((*ptr), &cgen_var_232, 8);
+    uint64_t cgen_var_116 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
+    memcpy((*ptr), &cgen_var_116, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pAttributes)
@@ -8715,34 +4430,6 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     memcpy(*ptr, (DWORD*)&forMarshaling->dwAccess, sizeof(DWORD));
     *ptr += sizeof(DWORD);
     memcpy(*ptr, (LPCWSTR*)&forMarshaling->name, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
-void reservedunmarshal_VkExportMemoryWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    // WARNING PTR CHECK
-    const SECURITY_ATTRIBUTES* check_pAttributes;
-    memcpy((SECURITY_ATTRIBUTES*)check_pAttributes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pAttributes);
-    *ptr += 8;
-    if (forUnmarshaling->pAttributes)
-    {
-        if (!(check_pAttributes))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
-        }
-        memcpy((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, *ptr, sizeof(const SECURITY_ATTRIBUTES));
-        *ptr += sizeof(const SECURITY_ATTRIBUTES);
-    }
-    memcpy((DWORD*)&forUnmarshaling->dwAccess, *ptr, sizeof(DWORD));
-    *ptr += sizeof(DWORD);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
     *ptr += sizeof(LPCWSTR);
 }
 
@@ -8758,18 +4445,6 @@ void reservedmarshal_VkMemoryWin32HandlePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryWin32HandlePropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryWin32HandlePropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkMemoryGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkMemoryGetWin32HandleInfoKHR* forMarshaling,
@@ -8778,27 +4453,11 @@ void reservedmarshal_VkMemoryGetWin32HandleInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_234;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_234, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_234, 1 * 8);
+    uint64_t cgen_var_117;
+    *&cgen_var_117 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_117, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalMemoryHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkMemoryGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_235;
-    memcpy((uint64_t*)&cgen_var_235, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_235, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
@@ -8818,20 +4477,6 @@ void reservedmarshal_VkImportMemoryFdInfoKHR(
     *ptr += sizeof(int);
 }
 
-void reservedunmarshal_VkImportMemoryFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-    memcpy((int*)&forUnmarshaling->fd, *ptr, sizeof(int));
-    *ptr += sizeof(int);
-}
-
 void reservedmarshal_VkMemoryFdPropertiesKHR(
     VulkanStreamGuest* vkStream,
     const VkMemoryFdPropertiesKHR* forMarshaling,
@@ -8844,18 +4489,6 @@ void reservedmarshal_VkMemoryFdPropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryFdPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryFdPropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkMemoryGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkMemoryGetFdInfoKHR* forMarshaling,
@@ -8864,27 +4497,11 @@ void reservedmarshal_VkMemoryGetFdInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_236;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_236, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_236, 1 * 8);
+    uint64_t cgen_var_118;
+    *&cgen_var_118 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_118, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalMemoryHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkMemoryGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_237;
-    memcpy((uint64_t*)&cgen_var_237, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_237, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
@@ -8902,10 +4519,13 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->acquireCount)
     {
-        uint64_t* cgen_var_238;
-        vkStream->alloc((void**)&cgen_var_238, forMarshaling->acquireCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(forMarshaling->pAcquireSyncs, cgen_var_238, forMarshaling->acquireCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_238, forMarshaling->acquireCount * 8);
+        uint64_t* cgen_var_119;
+        vkStream->alloc((void**)&cgen_var_119, forMarshaling->acquireCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->acquireCount; ++k)
+        {
+            cgen_var_119[k] = get_host_u64_VkDeviceMemory(forMarshaling->pAcquireSyncs[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_119, forMarshaling->acquireCount * 8);
         *ptr += forMarshaling->acquireCount * 8;
     }
     memcpy(*ptr, (const uint64_t*)forMarshaling->pAcquireKeys, forMarshaling->acquireCount * sizeof(const uint64_t));
@@ -8916,50 +4536,17 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->releaseCount)
     {
-        uint64_t* cgen_var_239;
-        vkStream->alloc((void**)&cgen_var_239, forMarshaling->releaseCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(forMarshaling->pReleaseSyncs, cgen_var_239, forMarshaling->releaseCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_239, forMarshaling->releaseCount * 8);
+        uint64_t* cgen_var_120;
+        vkStream->alloc((void**)&cgen_var_120, forMarshaling->releaseCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->releaseCount; ++k)
+        {
+            cgen_var_120[k] = get_host_u64_VkDeviceMemory(forMarshaling->pReleaseSyncs[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_120, forMarshaling->releaseCount * 8);
         *ptr += forMarshaling->releaseCount * 8;
     }
     memcpy(*ptr, (const uint64_t*)forMarshaling->pReleaseKeys, forMarshaling->releaseCount * sizeof(const uint64_t));
     *ptr += forMarshaling->releaseCount * sizeof(const uint64_t);
-}
-
-void reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkWin32KeyedMutexAcquireReleaseInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->acquireCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->acquireCount)
-    {
-        uint64_t* cgen_var_240;
-        vkStream->alloc((void**)&cgen_var_240, forUnmarshaling->acquireCount * 8);
-        memcpy((uint64_t*)cgen_var_240, *ptr, forUnmarshaling->acquireCount * 8);
-        *ptr += forUnmarshaling->acquireCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_240, (VkDeviceMemory*)forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount);
-    }
-    memcpy((uint64_t*)forUnmarshaling->pAcquireKeys, *ptr, forUnmarshaling->acquireCount * sizeof(const uint64_t));
-    *ptr += forUnmarshaling->acquireCount * sizeof(const uint64_t);
-    memcpy((uint32_t*)forUnmarshaling->pAcquireTimeouts, *ptr, forUnmarshaling->acquireCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->acquireCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->releaseCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->releaseCount)
-    {
-        uint64_t* cgen_var_241;
-        vkStream->alloc((void**)&cgen_var_241, forUnmarshaling->releaseCount * 8);
-        memcpy((uint64_t*)cgen_var_241, *ptr, forUnmarshaling->releaseCount * 8);
-        *ptr += forUnmarshaling->releaseCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_241, (VkDeviceMemory*)forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount);
-    }
-    memcpy((uint64_t*)forUnmarshaling->pReleaseKeys, *ptr, forUnmarshaling->releaseCount * sizeof(const uint64_t));
-    *ptr += forUnmarshaling->releaseCount * sizeof(const uint64_t);
 }
 
 #endif
@@ -8976,9 +4563,9 @@ void reservedmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_242;
-    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_242, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_242, 1 * 8);
+    uint64_t cgen_var_121;
+    *&cgen_var_121 = get_host_u64_VkSemaphore((*&forMarshaling->semaphore));
+    memcpy(*ptr, (uint64_t*)&cgen_var_121, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkSemaphoreImportFlags*)&forMarshaling->flags, sizeof(VkSemaphoreImportFlags));
     *ptr += sizeof(VkSemaphoreImportFlags);
@@ -8987,28 +4574,6 @@ void reservedmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     memcpy(*ptr, (HANDLE*)&forMarshaling->handle, sizeof(HANDLE));
     *ptr += sizeof(HANDLE);
     memcpy(*ptr, (LPCWSTR*)&forMarshaling->name, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
-void reservedunmarshal_VkImportSemaphoreWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportSemaphoreWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_243;
-    memcpy((uint64_t*)&cgen_var_243, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_243, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
-    memcpy((VkSemaphoreImportFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSemaphoreImportFlags));
-    *ptr += sizeof(VkSemaphoreImportFlags);
-    memcpy((VkExternalSemaphoreHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
-    memcpy((HANDLE*)&forUnmarshaling->handle, *ptr, sizeof(HANDLE));
-    *ptr += sizeof(HANDLE);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
     *ptr += sizeof(LPCWSTR);
 }
 
@@ -9021,8 +4586,8 @@ void reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     // WARNING PTR CHECK
-    uint64_t cgen_var_244 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    memcpy((*ptr), &cgen_var_244, 8);
+    uint64_t cgen_var_122 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
+    memcpy((*ptr), &cgen_var_122, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pAttributes)
@@ -9033,34 +4598,6 @@ void reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     memcpy(*ptr, (DWORD*)&forMarshaling->dwAccess, sizeof(DWORD));
     *ptr += sizeof(DWORD);
     memcpy(*ptr, (LPCWSTR*)&forMarshaling->name, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
-void reservedunmarshal_VkExportSemaphoreWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportSemaphoreWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    // WARNING PTR CHECK
-    const SECURITY_ATTRIBUTES* check_pAttributes;
-    memcpy((SECURITY_ATTRIBUTES*)check_pAttributes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pAttributes);
-    *ptr += 8;
-    if (forUnmarshaling->pAttributes)
-    {
-        if (!(check_pAttributes))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
-        }
-        memcpy((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, *ptr, sizeof(const SECURITY_ATTRIBUTES));
-        *ptr += sizeof(const SECURITY_ATTRIBUTES);
-    }
-    memcpy((DWORD*)&forUnmarshaling->dwAccess, *ptr, sizeof(DWORD));
-    *ptr += sizeof(DWORD);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
     *ptr += sizeof(LPCWSTR);
 }
 
@@ -9075,8 +4612,8 @@ void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
     memcpy(*ptr, (uint32_t*)&forMarshaling->waitSemaphoreValuesCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_246 = (uint64_t)(uintptr_t)forMarshaling->pWaitSemaphoreValues;
-    memcpy((*ptr), &cgen_var_246, 8);
+    uint64_t cgen_var_123 = (uint64_t)(uintptr_t)forMarshaling->pWaitSemaphoreValues;
+    memcpy((*ptr), &cgen_var_123, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pWaitSemaphoreValues)
@@ -9087,56 +4624,14 @@ void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
     memcpy(*ptr, (uint32_t*)&forMarshaling->signalSemaphoreValuesCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_247 = (uint64_t)(uintptr_t)forMarshaling->pSignalSemaphoreValues;
-    memcpy((*ptr), &cgen_var_247, 8);
+    uint64_t cgen_var_124 = (uint64_t)(uintptr_t)forMarshaling->pSignalSemaphoreValues;
+    memcpy((*ptr), &cgen_var_124, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pSignalSemaphoreValues)
     {
         memcpy(*ptr, (const uint64_t*)forMarshaling->pSignalSemaphoreValues, forMarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t));
         *ptr += forMarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t);
-    }
-}
-
-void reservedunmarshal_VkD3D12FenceSubmitInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkD3D12FenceSubmitInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->waitSemaphoreValuesCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const uint64_t* check_pWaitSemaphoreValues;
-    memcpy((uint64_t*)check_pWaitSemaphoreValues, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pWaitSemaphoreValues);
-    *ptr += 8;
-    if (forUnmarshaling->pWaitSemaphoreValues)
-    {
-        if (!(check_pWaitSemaphoreValues))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pWaitSemaphoreValues inconsistent between guest and host\n");
-        }
-        memcpy((uint64_t*)forUnmarshaling->pWaitSemaphoreValues, *ptr, forUnmarshaling->waitSemaphoreValuesCount * sizeof(const uint64_t));
-        *ptr += forUnmarshaling->waitSemaphoreValuesCount * sizeof(const uint64_t);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->signalSemaphoreValuesCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const uint64_t* check_pSignalSemaphoreValues;
-    memcpy((uint64_t*)check_pSignalSemaphoreValues, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pSignalSemaphoreValues);
-    *ptr += 8;
-    if (forUnmarshaling->pSignalSemaphoreValues)
-    {
-        if (!(check_pSignalSemaphoreValues))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pSignalSemaphoreValues inconsistent between guest and host\n");
-        }
-        memcpy((uint64_t*)forUnmarshaling->pSignalSemaphoreValues, *ptr, forUnmarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t));
-        *ptr += forUnmarshaling->signalSemaphoreValuesCount * sizeof(const uint64_t);
     }
 }
 
@@ -9148,27 +4643,11 @@ void reservedmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_250;
-    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_250, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_250, 1 * 8);
+    uint64_t cgen_var_125;
+    *&cgen_var_125 = get_host_u64_VkSemaphore((*&forMarshaling->semaphore));
+    memcpy(*ptr, (uint64_t*)&cgen_var_125, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalSemaphoreHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkSemaphoreGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreGetWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_251;
-    memcpy((uint64_t*)&cgen_var_251, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_251, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
-    memcpy((VkExternalSemaphoreHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
@@ -9182,35 +4661,15 @@ void reservedmarshal_VkImportSemaphoreFdInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_252;
-    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_252, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_252, 1 * 8);
+    uint64_t cgen_var_126;
+    *&cgen_var_126 = get_host_u64_VkSemaphore((*&forMarshaling->semaphore));
+    memcpy(*ptr, (uint64_t*)&cgen_var_126, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkSemaphoreImportFlags*)&forMarshaling->flags, sizeof(VkSemaphoreImportFlags));
     *ptr += sizeof(VkSemaphoreImportFlags);
     memcpy(*ptr, (VkExternalSemaphoreHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
     memcpy(*ptr, (int*)&forMarshaling->fd, sizeof(int));
-    *ptr += sizeof(int);
-}
-
-void reservedunmarshal_VkImportSemaphoreFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportSemaphoreFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_253;
-    memcpy((uint64_t*)&cgen_var_253, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_253, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
-    memcpy((VkSemaphoreImportFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSemaphoreImportFlags));
-    *ptr += sizeof(VkSemaphoreImportFlags);
-    memcpy((VkExternalSemaphoreHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
-    memcpy((int*)&forUnmarshaling->fd, *ptr, sizeof(int));
     *ptr += sizeof(int);
 }
 
@@ -9222,27 +4681,11 @@ void reservedmarshal_VkSemaphoreGetFdInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_254;
-    vkStream->handleMapping()->mapHandles_VkSemaphore_u64(&forMarshaling->semaphore, &cgen_var_254, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_254, 1 * 8);
+    uint64_t cgen_var_127;
+    *&cgen_var_127 = get_host_u64_VkSemaphore((*&forMarshaling->semaphore));
+    memcpy(*ptr, (uint64_t*)&cgen_var_127, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalSemaphoreHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkSemaphoreGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSemaphoreGetFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_255;
-    memcpy((uint64_t*)&cgen_var_255, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSemaphore(&cgen_var_255, (VkSemaphore*)&forUnmarshaling->semaphore, 1);
-    memcpy((VkExternalSemaphoreHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalSemaphoreHandleTypeFlagBits));
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
@@ -9257,18 +4700,6 @@ void reservedmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->maxPushDescriptors, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevicePushDescriptorPropertiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxPushDescriptors, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -9287,17 +4718,6 @@ void reservedmarshal_VkRectLayerKHR(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkRectLayerKHR(
-    VulkanStreamGuest* vkStream,
-    VkRectLayerKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkOffset2D(vkStream, (VkOffset2D*)(&forUnmarshaling->offset), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->extent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->layer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkPresentRegionKHR(
     VulkanStreamGuest* vkStream,
     const VkPresentRegionKHR* forMarshaling,
@@ -9306,8 +4726,8 @@ void reservedmarshal_VkPresentRegionKHR(
     memcpy(*ptr, (uint32_t*)&forMarshaling->rectangleCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_256 = (uint64_t)(uintptr_t)forMarshaling->pRectangles;
-    memcpy((*ptr), &cgen_var_256, 8);
+    uint64_t cgen_var_128 = (uint64_t)(uintptr_t)forMarshaling->pRectangles;
+    memcpy((*ptr), &cgen_var_128, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pRectangles)
@@ -9315,31 +4735,6 @@ void reservedmarshal_VkPresentRegionKHR(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->rectangleCount; ++i)
         {
             reservedmarshal_VkRectLayerKHR(vkStream, (const VkRectLayerKHR*)(forMarshaling->pRectangles + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPresentRegionKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentRegionKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->rectangleCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkRectLayerKHR* check_pRectangles;
-    memcpy((VkRectLayerKHR*)check_pRectangles, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pRectangles);
-    *ptr += 8;
-    if (forUnmarshaling->pRectangles)
-    {
-        if (!(check_pRectangles))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pRectangles inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->rectangleCount; ++i)
-        {
-            reservedunmarshal_VkRectLayerKHR(vkStream, (VkRectLayerKHR*)(forUnmarshaling->pRectangles + i), ptr);
         }
     }
 }
@@ -9355,8 +4750,8 @@ void reservedmarshal_VkPresentRegionsKHR(
     memcpy(*ptr, (uint32_t*)&forMarshaling->swapchainCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_258 = (uint64_t)(uintptr_t)forMarshaling->pRegions;
-    memcpy((*ptr), &cgen_var_258, 8);
+    uint64_t cgen_var_129 = (uint64_t)(uintptr_t)forMarshaling->pRegions;
+    memcpy((*ptr), &cgen_var_129, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pRegions)
@@ -9364,34 +4759,6 @@ void reservedmarshal_VkPresentRegionsKHR(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->swapchainCount; ++i)
         {
             reservedmarshal_VkPresentRegionKHR(vkStream, (const VkPresentRegionKHR*)(forMarshaling->pRegions + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPresentRegionsKHR(
-    VulkanStreamGuest* vkStream,
-    VkPresentRegionsKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->swapchainCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkPresentRegionKHR* check_pRegions;
-    memcpy((VkPresentRegionKHR*)check_pRegions, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pRegions);
-    *ptr += 8;
-    if (forUnmarshaling->pRegions)
-    {
-        if (!(check_pRegions))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pRegions inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->swapchainCount; ++i)
-        {
-            reservedunmarshal_VkPresentRegionKHR(vkStream, (VkPresentRegionKHR*)(forUnmarshaling->pRegions + i), ptr);
         }
     }
 }
@@ -9428,34 +4795,6 @@ void reservedmarshal_VkAttachmentDescription2KHR(
     *ptr += sizeof(VkImageLayout);
 }
 
-void reservedunmarshal_VkAttachmentDescription2KHR(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentDescription2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkAttachmentDescriptionFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkAttachmentDescriptionFlags));
-    *ptr += sizeof(VkAttachmentDescriptionFlags);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->samples, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    memcpy((VkAttachmentLoadOp*)&forUnmarshaling->loadOp, *ptr, sizeof(VkAttachmentLoadOp));
-    *ptr += sizeof(VkAttachmentLoadOp);
-    memcpy((VkAttachmentStoreOp*)&forUnmarshaling->storeOp, *ptr, sizeof(VkAttachmentStoreOp));
-    *ptr += sizeof(VkAttachmentStoreOp);
-    memcpy((VkAttachmentLoadOp*)&forUnmarshaling->stencilLoadOp, *ptr, sizeof(VkAttachmentLoadOp));
-    *ptr += sizeof(VkAttachmentLoadOp);
-    memcpy((VkAttachmentStoreOp*)&forUnmarshaling->stencilStoreOp, *ptr, sizeof(VkAttachmentStoreOp));
-    *ptr += sizeof(VkAttachmentStoreOp);
-    memcpy((VkImageLayout*)&forUnmarshaling->initialLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-    memcpy((VkImageLayout*)&forUnmarshaling->finalLayout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-}
-
 void reservedmarshal_VkAttachmentReference2KHR(
     VulkanStreamGuest* vkStream,
     const VkAttachmentReference2KHR* forMarshaling,
@@ -9469,22 +4808,6 @@ void reservedmarshal_VkAttachmentReference2KHR(
     memcpy(*ptr, (VkImageLayout*)&forMarshaling->layout, sizeof(VkImageLayout));
     *ptr += sizeof(VkImageLayout);
     memcpy(*ptr, (VkImageAspectFlags*)&forMarshaling->aspectMask, sizeof(VkImageAspectFlags));
-    *ptr += sizeof(VkImageAspectFlags);
-}
-
-void reservedunmarshal_VkAttachmentReference2KHR(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentReference2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->attachment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkImageLayout*)&forUnmarshaling->layout, *ptr, sizeof(VkImageLayout));
-    *ptr += sizeof(VkImageLayout);
-    memcpy((VkImageAspectFlags*)&forUnmarshaling->aspectMask, *ptr, sizeof(VkImageAspectFlags));
     *ptr += sizeof(VkImageAspectFlags);
 }
 
@@ -9515,8 +4838,8 @@ void reservedmarshal_VkSubpassDescription2KHR(
         reservedmarshal_VkAttachmentReference2KHR(vkStream, (const VkAttachmentReference2KHR*)(forMarshaling->pColorAttachments + i), ptr);
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_260 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
-    memcpy((*ptr), &cgen_var_260, 8);
+    uint64_t cgen_var_130 = (uint64_t)(uintptr_t)forMarshaling->pResolveAttachments;
+    memcpy((*ptr), &cgen_var_130, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pResolveAttachments)
@@ -9527,8 +4850,8 @@ void reservedmarshal_VkSubpassDescription2KHR(
         }
     }
     // WARNING PTR CHECK
-    uint64_t cgen_var_261 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
-    memcpy((*ptr), &cgen_var_261, 8);
+    uint64_t cgen_var_131 = (uint64_t)(uintptr_t)forMarshaling->pDepthStencilAttachment;
+    memcpy((*ptr), &cgen_var_131, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pDepthStencilAttachment)
@@ -9539,67 +4862,6 @@ void reservedmarshal_VkSubpassDescription2KHR(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const uint32_t*)forMarshaling->pPreserveAttachments, forMarshaling->preserveAttachmentCount * sizeof(const uint32_t));
     *ptr += forMarshaling->preserveAttachmentCount * sizeof(const uint32_t);
-}
-
-void reservedunmarshal_VkSubpassDescription2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDescription2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSubpassDescriptionFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkSubpassDescriptionFlags));
-    *ptr += sizeof(VkSubpassDescriptionFlags);
-    memcpy((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, *ptr, sizeof(VkPipelineBindPoint));
-    *ptr += sizeof(VkPipelineBindPoint);
-    memcpy((uint32_t*)&forUnmarshaling->viewMask, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->inputAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->inputAttachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pInputAttachments + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->colorAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pColorAttachments + i), ptr);
-    }
-    // WARNING PTR CHECK
-    const VkAttachmentReference2KHR* check_pResolveAttachments;
-    memcpy((VkAttachmentReference2KHR*)check_pResolveAttachments, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pResolveAttachments);
-    *ptr += 8;
-    if (forUnmarshaling->pResolveAttachments)
-    {
-        if (!(check_pResolveAttachments))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pResolveAttachments inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->colorAttachmentCount; ++i)
-        {
-            reservedunmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pResolveAttachments + i), ptr);
-        }
-    }
-    // WARNING PTR CHECK
-    const VkAttachmentReference2KHR* check_pDepthStencilAttachment;
-    memcpy((VkAttachmentReference2KHR*)check_pDepthStencilAttachment, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pDepthStencilAttachment);
-    *ptr += 8;
-    if (forUnmarshaling->pDepthStencilAttachment)
-    {
-        if (!(check_pDepthStencilAttachment))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pDepthStencilAttachment inconsistent between guest and host\n");
-        }
-        reservedunmarshal_VkAttachmentReference2KHR(vkStream, (VkAttachmentReference2KHR*)(forUnmarshaling->pDepthStencilAttachment), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->preserveAttachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pPreserveAttachments, *ptr, forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->preserveAttachmentCount * sizeof(const uint32_t);
 }
 
 void reservedmarshal_VkSubpassDependency2KHR(
@@ -9625,32 +4887,6 @@ void reservedmarshal_VkSubpassDependency2KHR(
     memcpy(*ptr, (VkDependencyFlags*)&forMarshaling->dependencyFlags, sizeof(VkDependencyFlags));
     *ptr += sizeof(VkDependencyFlags);
     memcpy(*ptr, (int32_t*)&forMarshaling->viewOffset, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-}
-
-void reservedunmarshal_VkSubpassDependency2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassDependency2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->srcSubpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dstSubpass, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkPipelineStageFlags*)&forUnmarshaling->srcStageMask, *ptr, sizeof(VkPipelineStageFlags));
-    *ptr += sizeof(VkPipelineStageFlags);
-    memcpy((VkPipelineStageFlags*)&forUnmarshaling->dstStageMask, *ptr, sizeof(VkPipelineStageFlags));
-    *ptr += sizeof(VkPipelineStageFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->srcAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkAccessFlags*)&forUnmarshaling->dstAccessMask, *ptr, sizeof(VkAccessFlags));
-    *ptr += sizeof(VkAccessFlags);
-    memcpy((VkDependencyFlags*)&forUnmarshaling->dependencyFlags, *ptr, sizeof(VkDependencyFlags));
-    *ptr += sizeof(VkDependencyFlags);
-    memcpy((int32_t*)&forUnmarshaling->viewOffset, *ptr, sizeof(int32_t));
     *ptr += sizeof(int32_t);
 }
 
@@ -9688,40 +4924,6 @@ void reservedmarshal_VkRenderPassCreateInfo2KHR(
     *ptr += forMarshaling->correlatedViewMaskCount * sizeof(const uint32_t);
 }
 
-void reservedunmarshal_VkRenderPassCreateInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassCreateInfo2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkRenderPassCreateFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkRenderPassCreateFlags));
-    *ptr += sizeof(VkRenderPassCreateFlags);
-    memcpy((uint32_t*)&forUnmarshaling->attachmentCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentDescription2KHR(vkStream, (VkAttachmentDescription2KHR*)(forUnmarshaling->pAttachments + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->subpassCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->subpassCount; ++i)
-    {
-        reservedunmarshal_VkSubpassDescription2KHR(vkStream, (VkSubpassDescription2KHR*)(forUnmarshaling->pSubpasses + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->dependencyCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->dependencyCount; ++i)
-    {
-        reservedunmarshal_VkSubpassDependency2KHR(vkStream, (VkSubpassDependency2KHR*)(forUnmarshaling->pDependencies + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->correlatedViewMaskCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pCorrelatedViewMasks, *ptr, forUnmarshaling->correlatedViewMaskCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->correlatedViewMaskCount * sizeof(const uint32_t);
-}
-
 void reservedmarshal_VkSubpassBeginInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkSubpassBeginInfoKHR* forMarshaling,
@@ -9731,18 +4933,6 @@ void reservedmarshal_VkSubpassBeginInfoKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkSubpassContents*)&forMarshaling->contents, sizeof(VkSubpassContents));
-    *ptr += sizeof(VkSubpassContents);
-}
-
-void reservedunmarshal_VkSubpassBeginInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassBeginInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSubpassContents*)&forUnmarshaling->contents, *ptr, sizeof(VkSubpassContents));
     *ptr += sizeof(VkSubpassContents);
 }
 
@@ -9756,16 +4946,6 @@ void reservedmarshal_VkSubpassEndInfoKHR(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
 }
 
-void reservedunmarshal_VkSubpassEndInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkSubpassEndInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-}
-
 #endif
 #ifdef VK_KHR_shared_presentable_image
 void reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
@@ -9777,18 +4957,6 @@ void reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkImageUsageFlags*)&forMarshaling->sharedPresentSupportedUsageFlags, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-}
-
-void reservedunmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
-    VulkanStreamGuest* vkStream,
-    VkSharedPresentSurfaceCapabilitiesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->sharedPresentSupportedUsageFlags, *ptr, sizeof(VkImageUsageFlags));
     *ptr += sizeof(VkImageUsageFlags);
 }
 
@@ -9806,9 +4974,9 @@ void reservedmarshal_VkImportFenceWin32HandleInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_264;
-    vkStream->handleMapping()->mapHandles_VkFence_u64(&forMarshaling->fence, &cgen_var_264, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_264, 1 * 8);
+    uint64_t cgen_var_132;
+    *&cgen_var_132 = get_host_u64_VkFence((*&forMarshaling->fence));
+    memcpy(*ptr, (uint64_t*)&cgen_var_132, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkFenceImportFlags*)&forMarshaling->flags, sizeof(VkFenceImportFlags));
     *ptr += sizeof(VkFenceImportFlags);
@@ -9817,28 +4985,6 @@ void reservedmarshal_VkImportFenceWin32HandleInfoKHR(
     memcpy(*ptr, (HANDLE*)&forMarshaling->handle, sizeof(HANDLE));
     *ptr += sizeof(HANDLE);
     memcpy(*ptr, (LPCWSTR*)&forMarshaling->name, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
-void reservedunmarshal_VkImportFenceWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportFenceWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_265;
-    memcpy((uint64_t*)&cgen_var_265, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFence(&cgen_var_265, (VkFence*)&forUnmarshaling->fence, 1);
-    memcpy((VkFenceImportFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkFenceImportFlags));
-    *ptr += sizeof(VkFenceImportFlags);
-    memcpy((VkExternalFenceHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalFenceHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
-    memcpy((HANDLE*)&forUnmarshaling->handle, *ptr, sizeof(HANDLE));
-    *ptr += sizeof(HANDLE);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
     *ptr += sizeof(LPCWSTR);
 }
 
@@ -9851,8 +4997,8 @@ void reservedmarshal_VkExportFenceWin32HandleInfoKHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     // WARNING PTR CHECK
-    uint64_t cgen_var_266 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    memcpy((*ptr), &cgen_var_266, 8);
+    uint64_t cgen_var_133 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
+    memcpy((*ptr), &cgen_var_133, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pAttributes)
@@ -9866,34 +5012,6 @@ void reservedmarshal_VkExportFenceWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
-void reservedunmarshal_VkExportFenceWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkExportFenceWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    // WARNING PTR CHECK
-    const SECURITY_ATTRIBUTES* check_pAttributes;
-    memcpy((SECURITY_ATTRIBUTES*)check_pAttributes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pAttributes);
-    *ptr += 8;
-    if (forUnmarshaling->pAttributes)
-    {
-        if (!(check_pAttributes))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
-        }
-        memcpy((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, *ptr, sizeof(const SECURITY_ATTRIBUTES));
-        *ptr += sizeof(const SECURITY_ATTRIBUTES);
-    }
-    memcpy((DWORD*)&forUnmarshaling->dwAccess, *ptr, sizeof(DWORD));
-    *ptr += sizeof(DWORD);
-    memcpy((LPCWSTR*)&forUnmarshaling->name, *ptr, sizeof(LPCWSTR));
-    *ptr += sizeof(LPCWSTR);
-}
-
 void reservedmarshal_VkFenceGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     const VkFenceGetWin32HandleInfoKHR* forMarshaling,
@@ -9902,27 +5020,11 @@ void reservedmarshal_VkFenceGetWin32HandleInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_268;
-    vkStream->handleMapping()->mapHandles_VkFence_u64(&forMarshaling->fence, &cgen_var_268, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_268, 1 * 8);
+    uint64_t cgen_var_134;
+    *&cgen_var_134 = get_host_u64_VkFence((*&forMarshaling->fence));
+    memcpy(*ptr, (uint64_t*)&cgen_var_134, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalFenceHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalFenceHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkFenceGetWin32HandleInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkFenceGetWin32HandleInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_269;
-    memcpy((uint64_t*)&cgen_var_269, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFence(&cgen_var_269, (VkFence*)&forUnmarshaling->fence, 1);
-    memcpy((VkExternalFenceHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalFenceHandleTypeFlagBits));
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
@@ -9936,35 +5038,15 @@ void reservedmarshal_VkImportFenceFdInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_270;
-    vkStream->handleMapping()->mapHandles_VkFence_u64(&forMarshaling->fence, &cgen_var_270, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_270, 1 * 8);
+    uint64_t cgen_var_135;
+    *&cgen_var_135 = get_host_u64_VkFence((*&forMarshaling->fence));
+    memcpy(*ptr, (uint64_t*)&cgen_var_135, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkFenceImportFlags*)&forMarshaling->flags, sizeof(VkFenceImportFlags));
     *ptr += sizeof(VkFenceImportFlags);
     memcpy(*ptr, (VkExternalFenceHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalFenceHandleTypeFlagBits));
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
     memcpy(*ptr, (int*)&forMarshaling->fd, sizeof(int));
-    *ptr += sizeof(int);
-}
-
-void reservedunmarshal_VkImportFenceFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImportFenceFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_271;
-    memcpy((uint64_t*)&cgen_var_271, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFence(&cgen_var_271, (VkFence*)&forUnmarshaling->fence, 1);
-    memcpy((VkFenceImportFlags*)&forUnmarshaling->flags, *ptr, sizeof(VkFenceImportFlags));
-    *ptr += sizeof(VkFenceImportFlags);
-    memcpy((VkExternalFenceHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalFenceHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
-    memcpy((int*)&forUnmarshaling->fd, *ptr, sizeof(int));
     *ptr += sizeof(int);
 }
 
@@ -9976,27 +5058,11 @@ void reservedmarshal_VkFenceGetFdInfoKHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_272;
-    vkStream->handleMapping()->mapHandles_VkFence_u64(&forMarshaling->fence, &cgen_var_272, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_272, 1 * 8);
+    uint64_t cgen_var_136;
+    *&cgen_var_136 = get_host_u64_VkFence((*&forMarshaling->fence));
+    memcpy(*ptr, (uint64_t*)&cgen_var_136, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkExternalFenceHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalFenceHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
-}
-
-void reservedunmarshal_VkFenceGetFdInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkFenceGetFdInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_273;
-    memcpy((uint64_t*)&cgen_var_273, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkFence(&cgen_var_273, (VkFence*)&forUnmarshaling->fence, 1);
-    memcpy((VkExternalFenceHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalFenceHandleTypeFlagBits));
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
@@ -10012,24 +5078,10 @@ void reservedmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_274;
-    vkStream->handleMapping()->mapHandles_VkSurfaceKHR_u64(&forMarshaling->surface, &cgen_var_274, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_274, 1 * 8);
+    uint64_t cgen_var_137;
+    *&cgen_var_137 = get_host_u64_VkSurfaceKHR((*&forMarshaling->surface));
+    memcpy(*ptr, (uint64_t*)&cgen_var_137, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSurfaceInfo2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_275;
-    memcpy((uint64_t*)&cgen_var_275, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkSurfaceKHR(&cgen_var_275, (VkSurfaceKHR*)&forUnmarshaling->surface, 1);
 }
 
 void reservedmarshal_VkSurfaceCapabilities2KHR(
@@ -10043,17 +5095,6 @@ void reservedmarshal_VkSurfaceCapabilities2KHR(
     reservedmarshal_VkSurfaceCapabilitiesKHR(vkStream, (VkSurfaceCapabilitiesKHR*)(&forMarshaling->surfaceCapabilities), ptr);
 }
 
-void reservedunmarshal_VkSurfaceCapabilities2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilities2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkSurfaceCapabilitiesKHR(vkStream, (VkSurfaceCapabilitiesKHR*)(&forUnmarshaling->surfaceCapabilities), ptr);
-}
-
 void reservedmarshal_VkSurfaceFormat2KHR(
     VulkanStreamGuest* vkStream,
     const VkSurfaceFormat2KHR* forMarshaling,
@@ -10063,17 +5104,6 @@ void reservedmarshal_VkSurfaceFormat2KHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkSurfaceFormatKHR(vkStream, (VkSurfaceFormatKHR*)(&forMarshaling->surfaceFormat), ptr);
-}
-
-void reservedunmarshal_VkSurfaceFormat2KHR(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceFormat2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkSurfaceFormatKHR(vkStream, (VkSurfaceFormatKHR*)(&forUnmarshaling->surfaceFormat), ptr);
 }
 
 #endif
@@ -10091,17 +5121,6 @@ void reservedmarshal_VkDisplayProperties2KHR(
     reservedmarshal_VkDisplayPropertiesKHR(vkStream, (VkDisplayPropertiesKHR*)(&forMarshaling->displayProperties), ptr);
 }
 
-void reservedunmarshal_VkDisplayProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayProperties2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkDisplayPropertiesKHR(vkStream, (VkDisplayPropertiesKHR*)(&forUnmarshaling->displayProperties), ptr);
-}
-
 void reservedmarshal_VkDisplayPlaneProperties2KHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlaneProperties2KHR* forMarshaling,
@@ -10111,17 +5130,6 @@ void reservedmarshal_VkDisplayPlaneProperties2KHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkDisplayPlanePropertiesKHR(vkStream, (VkDisplayPlanePropertiesKHR*)(&forMarshaling->displayPlaneProperties), ptr);
-}
-
-void reservedunmarshal_VkDisplayPlaneProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneProperties2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkDisplayPlanePropertiesKHR(vkStream, (VkDisplayPlanePropertiesKHR*)(&forUnmarshaling->displayPlaneProperties), ptr);
 }
 
 void reservedmarshal_VkDisplayModeProperties2KHR(
@@ -10135,17 +5143,6 @@ void reservedmarshal_VkDisplayModeProperties2KHR(
     reservedmarshal_VkDisplayModePropertiesKHR(vkStream, (VkDisplayModePropertiesKHR*)(&forMarshaling->displayModeProperties), ptr);
 }
 
-void reservedunmarshal_VkDisplayModeProperties2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayModeProperties2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkDisplayModePropertiesKHR(vkStream, (VkDisplayModePropertiesKHR*)(&forUnmarshaling->displayModeProperties), ptr);
-}
-
 void reservedmarshal_VkDisplayPlaneInfo2KHR(
     VulkanStreamGuest* vkStream,
     const VkDisplayPlaneInfo2KHR* forMarshaling,
@@ -10154,27 +5151,11 @@ void reservedmarshal_VkDisplayPlaneInfo2KHR(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_276;
-    vkStream->handleMapping()->mapHandles_VkDisplayModeKHR_u64(&forMarshaling->mode, &cgen_var_276, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_276, 1 * 8);
+    uint64_t cgen_var_138;
+    *&cgen_var_138 = get_host_u64_VkDisplayModeKHR((*&forMarshaling->mode));
+    memcpy(*ptr, (uint64_t*)&cgen_var_138, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->planeIndex, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDisplayPlaneInfo2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneInfo2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_277;
-    memcpy((uint64_t*)&cgen_var_277, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDisplayModeKHR(&cgen_var_277, (VkDisplayModeKHR*)&forUnmarshaling->mode, 1);
-    memcpy((uint32_t*)&forUnmarshaling->planeIndex, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -10187,17 +5168,6 @@ void reservedmarshal_VkDisplayPlaneCapabilities2KHR(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkDisplayPlaneCapabilitiesKHR(vkStream, (VkDisplayPlaneCapabilitiesKHR*)(&forMarshaling->capabilities), ptr);
-}
-
-void reservedunmarshal_VkDisplayPlaneCapabilities2KHR(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPlaneCapabilities2KHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkDisplayPlaneCapabilitiesKHR(vkStream, (VkDisplayPlaneCapabilitiesKHR*)(&forUnmarshaling->capabilities), ptr);
 }
 
 #endif
@@ -10222,20 +5192,6 @@ void reservedmarshal_VkImageFormatListCreateInfoKHR(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const VkFormat*)forMarshaling->pViewFormats, forMarshaling->viewFormatCount * sizeof(const VkFormat));
     *ptr += forMarshaling->viewFormatCount * sizeof(const VkFormat);
-}
-
-void reservedunmarshal_VkImageFormatListCreateInfoKHR(
-    VulkanStreamGuest* vkStream,
-    VkImageFormatListCreateInfoKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->viewFormatCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkFormat*)forUnmarshaling->pViewFormats, *ptr, forUnmarshaling->viewFormatCount * sizeof(const VkFormat));
-    *ptr += forUnmarshaling->viewFormatCount * sizeof(const VkFormat);
 }
 
 #endif
@@ -10264,22 +5220,6 @@ void reservedmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDevice8BitStorageFeaturesKHR* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->storageBuffer8BitAccess, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->uniformAndStorageBuffer8BitAccess, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->storagePushConstant8, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 #endif
 #ifdef VK_KHR_shader_float16_int8
 void reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
@@ -10296,20 +5236,6 @@ void reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderFloat16Int8Features* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->shaderFloat16, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInt8, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 #endif
 #ifdef VK_ANDROID_native_buffer
 void reservedmarshal_VkNativeBufferANDROID(
@@ -10321,8 +5247,8 @@ void reservedmarshal_VkNativeBufferANDROID(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     // WARNING PTR CHECK
-    uint64_t cgen_var_278 = (uint64_t)(uintptr_t)forMarshaling->handle;
-    memcpy((*ptr), &cgen_var_278, 8);
+    uint64_t cgen_var_139 = (uint64_t)(uintptr_t)forMarshaling->handle;
+    memcpy((*ptr), &cgen_var_139, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->handle)
@@ -10342,40 +5268,6 @@ void reservedmarshal_VkNativeBufferANDROID(
     *ptr += sizeof(uint64_t);
 }
 
-void reservedunmarshal_VkNativeBufferANDROID(
-    VulkanStreamGuest* vkStream,
-    VkNativeBufferANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    // WARNING PTR CHECK
-    const uint32_t* check_handle;
-    memcpy((uint32_t*)check_handle, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_handle);
-    *ptr += 8;
-    if (forUnmarshaling->handle)
-    {
-        if (!(check_handle))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->handle inconsistent between guest and host\n");
-        }
-        memcpy((uint32_t*)forUnmarshaling->handle, *ptr, sizeof(const uint32_t));
-        *ptr += sizeof(const uint32_t);
-    }
-    memcpy((int*)&forUnmarshaling->stride, *ptr, sizeof(int));
-    *ptr += sizeof(int);
-    memcpy((int*)&forUnmarshaling->format, *ptr, sizeof(int));
-    *ptr += sizeof(int);
-    memcpy((int*)&forUnmarshaling->usage, *ptr, sizeof(int));
-    *ptr += sizeof(int);
-    memcpy((uint64_t*)&forUnmarshaling->consumer, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->producer, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
 #endif
 #ifdef VK_EXT_debug_report
 void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
@@ -10388,47 +5280,18 @@ void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkDebugReportFlagsEXT*)&forMarshaling->flags, sizeof(VkDebugReportFlagsEXT));
     *ptr += sizeof(VkDebugReportFlagsEXT);
-    uint64_t cgen_var_280 = (uint64_t)forMarshaling->pfnCallback;
-    memcpy((*ptr), &cgen_var_280, 8);
+    uint64_t cgen_var_140 = (uint64_t)forMarshaling->pfnCallback;
+    memcpy((*ptr), &cgen_var_140, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     // WARNING PTR CHECK
-    uint64_t cgen_var_281 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    memcpy((*ptr), &cgen_var_281, 8);
+    uint64_t cgen_var_141 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
+    memcpy((*ptr), &cgen_var_141, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pUserData)
     {
         memcpy(*ptr, (void*)forMarshaling->pUserData, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-}
-
-void reservedunmarshal_VkDebugReportCallbackCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugReportCallbackCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDebugReportFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkDebugReportFlagsEXT));
-    *ptr += sizeof(VkDebugReportFlagsEXT);
-    memcpy((PFN_vkDebugReportCallbackEXT*)&forUnmarshaling->pfnCallback, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnCallback);
-    *ptr += 8;
-    // WARNING PTR CHECK
-    void* check_pUserData;
-    memcpy((void*)check_pUserData, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pUserData);
-    *ptr += 8;
-    if (forUnmarshaling->pUserData)
-    {
-        if (!(check_pUserData))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pUserData, *ptr, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
 }
@@ -10450,18 +5313,6 @@ void reservedmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkRasterizationOrderAMD*)&forMarshaling->rasterizationOrder, sizeof(VkRasterizationOrderAMD));
-    *ptr += sizeof(VkRasterizationOrderAMD);
-}
-
-void reservedunmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationStateRasterizationOrderAMD* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkRasterizationOrderAMD*)&forUnmarshaling->rasterizationOrder, *ptr, sizeof(VkRasterizationOrderAMD));
     *ptr += sizeof(VkRasterizationOrderAMD);
 }
 
@@ -10493,21 +5344,6 @@ void reservedmarshal_VkDebugMarkerObjectNameInfoEXT(
     }
 }
 
-void reservedunmarshal_VkDebugMarkerObjectNameInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerObjectNameInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDebugReportObjectTypeEXT*)&forUnmarshaling->objectType, *ptr, sizeof(VkDebugReportObjectTypeEXT));
-    *ptr += sizeof(VkDebugReportObjectTypeEXT);
-    memcpy((uint64_t*)&forUnmarshaling->object, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
-}
-
 void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugMarkerObjectTagInfoEXT* forMarshaling,
@@ -10522,33 +5358,12 @@ void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
     *ptr += sizeof(uint64_t);
     memcpy(*ptr, (uint64_t*)&forMarshaling->tagName, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
-    uint64_t cgen_var_284 = (uint64_t)forMarshaling->tagSize;
-    memcpy((*ptr), &cgen_var_284, 8);
+    uint64_t cgen_var_142 = (uint64_t)forMarshaling->tagSize;
+    memcpy((*ptr), &cgen_var_142, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const void*)forMarshaling->pTag, forMarshaling->tagSize * sizeof(const uint8_t));
     *ptr += forMarshaling->tagSize * sizeof(const uint8_t);
-}
-
-void reservedunmarshal_VkDebugMarkerObjectTagInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerObjectTagInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDebugReportObjectTypeEXT*)&forUnmarshaling->objectType, *ptr, sizeof(VkDebugReportObjectTypeEXT));
-    *ptr += sizeof(VkDebugReportObjectTypeEXT);
-    memcpy((uint64_t*)&forUnmarshaling->object, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->tagName, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((size_t*)&forUnmarshaling->tagSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->tagSize);
-    *ptr += 8;
-    memcpy((void*)forUnmarshaling->pTag, *ptr, forUnmarshaling->tagSize * sizeof(const uint8_t));
-    *ptr += forUnmarshaling->tagSize * sizeof(const uint8_t);
 }
 
 void reservedmarshal_VkDebugMarkerMarkerInfoEXT(
@@ -10571,19 +5386,6 @@ void reservedmarshal_VkDebugMarkerMarkerInfoEXT(
     *ptr += 4 * sizeof(float);
 }
 
-void reservedunmarshal_VkDebugMarkerMarkerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugMarkerMarkerInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMarkerName, ptr);
-    memcpy((float*)forUnmarshaling->color, *ptr, 4 * sizeof(float));
-    *ptr += 4 * sizeof(float);
-}
-
 #endif
 #ifdef VK_AMD_gcn_shader
 #endif
@@ -10600,18 +5402,6 @@ void reservedmarshal_VkDedicatedAllocationImageCreateInfoNV(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkDedicatedAllocationImageCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationImageCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->dedicatedAllocation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkDedicatedAllocationBufferCreateInfoNV* forMarshaling,
@@ -10624,18 +5414,6 @@ void reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkDedicatedAllocationBufferCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationBufferCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->dedicatedAllocation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkDedicatedAllocationMemoryAllocateInfoNV* forMarshaling,
@@ -10644,32 +5422,14 @@ void reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_286;
-    vkStream->handleMapping()->mapHandles_VkImage_u64(&forMarshaling->image, &cgen_var_286, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_286, 1 * 8);
+    uint64_t cgen_var_143;
+    *&cgen_var_143 = get_host_u64_VkImage((*&forMarshaling->image));
+    memcpy(*ptr, (uint64_t*)&cgen_var_143, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_287;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_287, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_287, 1 * 8);
+    uint64_t cgen_var_144;
+    *&cgen_var_144 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_144, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkDedicatedAllocationMemoryAllocateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_288;
-    memcpy((uint64_t*)&cgen_var_288, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkImage(&cgen_var_288, (VkImage*)&forUnmarshaling->image, 1);
-    uint64_t cgen_var_289;
-    memcpy((uint64_t*)&cgen_var_289, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_289, (VkBuffer*)&forUnmarshaling->buffer, 1);
 }
 
 #endif
@@ -10694,18 +5454,6 @@ void reservedmarshal_VkTextureLODGatherFormatPropertiesAMD(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkTextureLODGatherFormatPropertiesAMD(
-    VulkanStreamGuest* vkStream,
-    VkTextureLODGatherFormatPropertiesAMD* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->supportsTextureGatherLODBiasAMD, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 #endif
 #ifdef VK_AMD_shader_info
 void reservedmarshal_VkShaderResourceUsageAMD(
@@ -10719,32 +5467,13 @@ void reservedmarshal_VkShaderResourceUsageAMD(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->ldsSizePerLocalWorkGroup, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_290 = (uint64_t)forMarshaling->ldsUsageSizeInBytes;
-    memcpy((*ptr), &cgen_var_290, 8);
+    uint64_t cgen_var_145 = (uint64_t)forMarshaling->ldsUsageSizeInBytes;
+    memcpy((*ptr), &cgen_var_145, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
-    uint64_t cgen_var_291 = (uint64_t)forMarshaling->scratchMemUsageInBytes;
-    memcpy((*ptr), &cgen_var_291, 8);
+    uint64_t cgen_var_146 = (uint64_t)forMarshaling->scratchMemUsageInBytes;
+    memcpy((*ptr), &cgen_var_146, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
-    *ptr += 8;
-}
-
-void reservedunmarshal_VkShaderResourceUsageAMD(
-    VulkanStreamGuest* vkStream,
-    VkShaderResourceUsageAMD* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->numUsedVgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->numUsedSgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->ldsSizePerLocalWorkGroup, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((size_t*)&forUnmarshaling->ldsUsageSizeInBytes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->ldsUsageSizeInBytes);
-    *ptr += 8;
-    memcpy((size_t*)&forUnmarshaling->scratchMemUsageInBytes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->scratchMemUsageInBytes);
     *ptr += 8;
 }
 
@@ -10768,26 +5497,6 @@ void reservedmarshal_VkShaderStatisticsInfoAMD(
     *ptr += 3 * sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkShaderStatisticsInfoAMD(
-    VulkanStreamGuest* vkStream,
-    VkShaderStatisticsInfoAMD* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkShaderStageFlags*)&forUnmarshaling->shaderStageMask, *ptr, sizeof(VkShaderStageFlags));
-    *ptr += sizeof(VkShaderStageFlags);
-    reservedunmarshal_VkShaderResourceUsageAMD(vkStream, (VkShaderResourceUsageAMD*)(&forUnmarshaling->resourceUsage), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->numPhysicalVgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->numPhysicalSgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->numAvailableVgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->numAvailableSgprs, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->computeWorkGroupSize, *ptr, 3 * sizeof(uint32_t));
-    *ptr += 3 * sizeof(uint32_t);
-}
-
 #endif
 #ifdef VK_AMD_shader_image_load_store_lod
 #endif
@@ -10808,20 +5517,6 @@ void reservedmarshal_VkExternalImageFormatPropertiesNV(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
-void reservedunmarshal_VkExternalImageFormatPropertiesNV(
-    VulkanStreamGuest* vkStream,
-    VkExternalImageFormatPropertiesNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    reservedunmarshal_VkImageFormatProperties(vkStream, (VkImageFormatProperties*)(&forUnmarshaling->imageFormatProperties), ptr);
-    memcpy((VkExternalMemoryFeatureFlagsNV*)&forUnmarshaling->externalMemoryFeatures, *ptr, sizeof(VkExternalMemoryFeatureFlagsNV));
-    *ptr += sizeof(VkExternalMemoryFeatureFlagsNV);
-    memcpy((VkExternalMemoryHandleTypeFlagsNV*)&forUnmarshaling->exportFromImportedHandleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-    memcpy((VkExternalMemoryHandleTypeFlagsNV*)&forUnmarshaling->compatibleHandleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-}
-
 #endif
 #ifdef VK_NV_external_memory
 void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
@@ -10836,18 +5531,6 @@ void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
-void reservedunmarshal_VkExternalMemoryImageCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExternalMemoryImageCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagsNV*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-}
-
 void reservedmarshal_VkExportMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryAllocateInfoNV* forMarshaling,
@@ -10857,18 +5540,6 @@ void reservedmarshal_VkExportMemoryAllocateInfoNV(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkExternalMemoryHandleTypeFlagsNV*)&forMarshaling->handleTypes, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-}
-
-void reservedunmarshal_VkExportMemoryAllocateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryAllocateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagsNV*)&forUnmarshaling->handleTypes, *ptr, sizeof(VkExternalMemoryHandleTypeFlagsNV));
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
@@ -10888,20 +5559,6 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoNV(
     *ptr += sizeof(HANDLE);
 }
 
-void reservedunmarshal_VkImportMemoryWin32HandleInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryWin32HandleInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagsNV*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagsNV));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-    memcpy((HANDLE*)&forUnmarshaling->handle, *ptr, sizeof(HANDLE));
-    *ptr += sizeof(HANDLE);
-}
-
 void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
     VulkanStreamGuest* vkStream,
     const VkExportMemoryWin32HandleInfoNV* forMarshaling,
@@ -10911,8 +5568,8 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     // WARNING PTR CHECK
-    uint64_t cgen_var_294 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
-    memcpy((*ptr), &cgen_var_294, 8);
+    uint64_t cgen_var_147 = (uint64_t)(uintptr_t)forMarshaling->pAttributes;
+    memcpy((*ptr), &cgen_var_147, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pAttributes)
@@ -10921,32 +5578,6 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
         *ptr += sizeof(const SECURITY_ATTRIBUTES);
     }
     memcpy(*ptr, (DWORD*)&forMarshaling->dwAccess, sizeof(DWORD));
-    *ptr += sizeof(DWORD);
-}
-
-void reservedunmarshal_VkExportMemoryWin32HandleInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkExportMemoryWin32HandleInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    // WARNING PTR CHECK
-    const SECURITY_ATTRIBUTES* check_pAttributes;
-    memcpy((SECURITY_ATTRIBUTES*)check_pAttributes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pAttributes);
-    *ptr += 8;
-    if (forUnmarshaling->pAttributes)
-    {
-        if (!(check_pAttributes))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pAttributes inconsistent between guest and host\n");
-        }
-        memcpy((SECURITY_ATTRIBUTES*)forUnmarshaling->pAttributes, *ptr, sizeof(const SECURITY_ATTRIBUTES));
-        *ptr += sizeof(const SECURITY_ATTRIBUTES);
-    }
-    memcpy((DWORD*)&forUnmarshaling->dwAccess, *ptr, sizeof(DWORD));
     *ptr += sizeof(DWORD);
 }
 
@@ -10964,10 +5595,13 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->acquireCount)
     {
-        uint64_t* cgen_var_296;
-        vkStream->alloc((void**)&cgen_var_296, forMarshaling->acquireCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(forMarshaling->pAcquireSyncs, cgen_var_296, forMarshaling->acquireCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_296, forMarshaling->acquireCount * 8);
+        uint64_t* cgen_var_148;
+        vkStream->alloc((void**)&cgen_var_148, forMarshaling->acquireCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->acquireCount; ++k)
+        {
+            cgen_var_148[k] = get_host_u64_VkDeviceMemory(forMarshaling->pAcquireSyncs[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_148, forMarshaling->acquireCount * 8);
         *ptr += forMarshaling->acquireCount * 8;
     }
     memcpy(*ptr, (const uint64_t*)forMarshaling->pAcquireKeys, forMarshaling->acquireCount * sizeof(const uint64_t));
@@ -10978,50 +5612,17 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     *ptr += sizeof(uint32_t);
     if (forMarshaling->releaseCount)
     {
-        uint64_t* cgen_var_297;
-        vkStream->alloc((void**)&cgen_var_297, forMarshaling->releaseCount * 8);
-        vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(forMarshaling->pReleaseSyncs, cgen_var_297, forMarshaling->releaseCount);
-        memcpy(*ptr, (uint64_t*)cgen_var_297, forMarshaling->releaseCount * 8);
+        uint64_t* cgen_var_149;
+        vkStream->alloc((void**)&cgen_var_149, forMarshaling->releaseCount * 8);
+        for (uint32_t k = 0; k < forMarshaling->releaseCount; ++k)
+        {
+            cgen_var_149[k] = get_host_u64_VkDeviceMemory(forMarshaling->pReleaseSyncs[k]);
+        }
+        memcpy(*ptr, (uint64_t*)cgen_var_149, forMarshaling->releaseCount * 8);
         *ptr += forMarshaling->releaseCount * 8;
     }
     memcpy(*ptr, (const uint64_t*)forMarshaling->pReleaseKeys, forMarshaling->releaseCount * sizeof(const uint64_t));
     *ptr += forMarshaling->releaseCount * sizeof(const uint64_t);
-}
-
-void reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkWin32KeyedMutexAcquireReleaseInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->acquireCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->acquireCount)
-    {
-        uint64_t* cgen_var_298;
-        vkStream->alloc((void**)&cgen_var_298, forUnmarshaling->acquireCount * 8);
-        memcpy((uint64_t*)cgen_var_298, *ptr, forUnmarshaling->acquireCount * 8);
-        *ptr += forUnmarshaling->acquireCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_298, (VkDeviceMemory*)forUnmarshaling->pAcquireSyncs, forUnmarshaling->acquireCount);
-    }
-    memcpy((uint64_t*)forUnmarshaling->pAcquireKeys, *ptr, forUnmarshaling->acquireCount * sizeof(const uint64_t));
-    *ptr += forUnmarshaling->acquireCount * sizeof(const uint64_t);
-    memcpy((uint32_t*)forUnmarshaling->pAcquireTimeoutMilliseconds, *ptr, forUnmarshaling->acquireCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->acquireCount * sizeof(const uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->releaseCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    if (forUnmarshaling->releaseCount)
-    {
-        uint64_t* cgen_var_299;
-        vkStream->alloc((void**)&cgen_var_299, forUnmarshaling->releaseCount * 8);
-        memcpy((uint64_t*)cgen_var_299, *ptr, forUnmarshaling->releaseCount * 8);
-        *ptr += forUnmarshaling->releaseCount * 8;
-        vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(cgen_var_299, (VkDeviceMemory*)forUnmarshaling->pReleaseSyncs, forUnmarshaling->releaseCount);
-    }
-    memcpy((uint64_t*)forUnmarshaling->pReleaseKeys, *ptr, forUnmarshaling->releaseCount * sizeof(const uint64_t));
-    *ptr += forUnmarshaling->releaseCount * sizeof(const uint64_t);
 }
 
 #endif
@@ -11040,20 +5641,6 @@ void reservedmarshal_VkValidationFlagsEXT(
     *ptr += forMarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT);
 }
 
-void reservedunmarshal_VkValidationFlagsEXT(
-    VulkanStreamGuest* vkStream,
-    VkValidationFlagsEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->disabledValidationCheckCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkValidationCheckEXT*)forUnmarshaling->pDisabledValidationChecks, *ptr, forUnmarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT));
-    *ptr += forUnmarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT);
-}
-
 #endif
 #ifdef VK_NN_vi_surface
 void reservedmarshal_VkViSurfaceCreateInfoNN(
@@ -11067,39 +5654,13 @@ void reservedmarshal_VkViSurfaceCreateInfoNN(
     memcpy(*ptr, (VkViSurfaceCreateFlagsNN*)&forMarshaling->flags, sizeof(VkViSurfaceCreateFlagsNN));
     *ptr += sizeof(VkViSurfaceCreateFlagsNN);
     // WARNING PTR CHECK
-    uint64_t cgen_var_300 = (uint64_t)(uintptr_t)forMarshaling->window;
-    memcpy((*ptr), &cgen_var_300, 8);
+    uint64_t cgen_var_150 = (uint64_t)(uintptr_t)forMarshaling->window;
+    memcpy((*ptr), &cgen_var_150, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->window)
     {
         memcpy(*ptr, (void*)forMarshaling->window, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-}
-
-void reservedunmarshal_VkViSurfaceCreateInfoNN(
-    VulkanStreamGuest* vkStream,
-    VkViSurfaceCreateInfoNN* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkViSurfaceCreateFlagsNN*)&forUnmarshaling->flags, *ptr, sizeof(VkViSurfaceCreateFlagsNN));
-    *ptr += sizeof(VkViSurfaceCreateFlagsNN);
-    // WARNING PTR CHECK
-    void* check_window;
-    memcpy((void*)check_window, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_window);
-    *ptr += 8;
-    if (forUnmarshaling->window)
-    {
-        if (!(check_window))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->window inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->window, *ptr, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
 }
@@ -11118,31 +5679,13 @@ void reservedmarshal_VkConditionalRenderingBeginInfoEXT(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_302;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_302, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_302, 1 * 8);
+    uint64_t cgen_var_151;
+    *&cgen_var_151 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_151, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (VkConditionalRenderingFlagsEXT*)&forMarshaling->flags, sizeof(VkConditionalRenderingFlagsEXT));
-    *ptr += sizeof(VkConditionalRenderingFlagsEXT);
-}
-
-void reservedunmarshal_VkConditionalRenderingBeginInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkConditionalRenderingBeginInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_303;
-    memcpy((uint64_t*)&cgen_var_303, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_303, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkConditionalRenderingFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkConditionalRenderingFlagsEXT));
     *ptr += sizeof(VkConditionalRenderingFlagsEXT);
 }
 
@@ -11160,20 +5703,6 @@ void reservedmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceConditionalRenderingFeaturesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->conditionalRendering, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->inheritedConditionalRendering, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkCommandBufferInheritanceConditionalRenderingInfoEXT* forMarshaling,
@@ -11183,18 +5712,6 @@ void reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->conditionalRenderingEnable, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkCommandBufferInheritanceConditionalRenderingInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->conditionalRenderingEnable, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -11209,18 +5726,6 @@ void reservedmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->computeBindingPointSupport, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkDeviceGeneratedCommandsFeaturesNVX(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGeneratedCommandsFeaturesNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->computeBindingPointSupport, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -11244,26 +5749,6 @@ void reservedmarshal_VkDeviceGeneratedCommandsLimitsNVX(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkDeviceGeneratedCommandsLimitsNVX(
-    VulkanStreamGuest* vkStream,
-    VkDeviceGeneratedCommandsLimitsNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxIndirectCommandsLayoutTokenCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxObjectEntryCounts, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->minSequenceCountBufferOffsetAlignment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->minSequenceIndexBufferOffsetAlignment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->minCommandsTokenBufferOffsetAlignment, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkIndirectCommandsTokenNVX(
     VulkanStreamGuest* vkStream,
     const VkIndirectCommandsTokenNVX* forMarshaling,
@@ -11271,26 +5756,11 @@ void reservedmarshal_VkIndirectCommandsTokenNVX(
 {
     memcpy(*ptr, (VkIndirectCommandsTokenTypeNVX*)&forMarshaling->tokenType, sizeof(VkIndirectCommandsTokenTypeNVX));
     *ptr += sizeof(VkIndirectCommandsTokenTypeNVX);
-    uint64_t cgen_var_304;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_304, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_304, 1 * 8);
+    uint64_t cgen_var_152;
+    *&cgen_var_152 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_152, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->offset, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkIndirectCommandsTokenNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsTokenNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkIndirectCommandsTokenTypeNVX*)&forUnmarshaling->tokenType, *ptr, sizeof(VkIndirectCommandsTokenTypeNVX));
-    *ptr += sizeof(VkIndirectCommandsTokenTypeNVX);
-    uint64_t cgen_var_305;
-    memcpy((uint64_t*)&cgen_var_305, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_305, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->offset, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -11306,21 +5776,6 @@ void reservedmarshal_VkIndirectCommandsLayoutTokenNVX(
     memcpy(*ptr, (uint32_t*)&forMarshaling->dynamicCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->divisor, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkIndirectCommandsLayoutTokenNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsLayoutTokenNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkIndirectCommandsTokenTypeNVX*)&forUnmarshaling->tokenType, *ptr, sizeof(VkIndirectCommandsTokenTypeNVX));
-    *ptr += sizeof(VkIndirectCommandsTokenTypeNVX);
-    memcpy((uint32_t*)&forUnmarshaling->bindingUnit, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->dynamicCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->divisor, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -11344,26 +5799,6 @@ void reservedmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
     }
 }
 
-void reservedunmarshal_VkIndirectCommandsLayoutCreateInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkIndirectCommandsLayoutCreateInfoNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineBindPoint*)&forUnmarshaling->pipelineBindPoint, *ptr, sizeof(VkPipelineBindPoint));
-    *ptr += sizeof(VkPipelineBindPoint);
-    memcpy((VkIndirectCommandsLayoutUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkIndirectCommandsLayoutUsageFlagsNVX));
-    *ptr += sizeof(VkIndirectCommandsLayoutUsageFlagsNVX);
-    memcpy((uint32_t*)&forUnmarshaling->tokenCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->tokenCount; ++i)
-    {
-        reservedunmarshal_VkIndirectCommandsLayoutTokenNVX(vkStream, (VkIndirectCommandsLayoutTokenNVX*)(forUnmarshaling->pTokens + i), ptr);
-    }
-}
-
 void reservedmarshal_VkCmdProcessCommandsInfoNVX(
     VulkanStreamGuest* vkStream,
     const VkCmdProcessCommandsInfoNVX* forMarshaling,
@@ -11372,13 +5807,13 @@ void reservedmarshal_VkCmdProcessCommandsInfoNVX(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_306;
-    vkStream->handleMapping()->mapHandles_VkObjectTableNVX_u64(&forMarshaling->objectTable, &cgen_var_306, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_306, 1 * 8);
+    uint64_t cgen_var_153;
+    *&cgen_var_153 = get_host_u64_VkObjectTableNVX((*&forMarshaling->objectTable));
+    memcpy(*ptr, (uint64_t*)&cgen_var_153, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_307;
-    vkStream->handleMapping()->mapHandles_VkIndirectCommandsLayoutNVX_u64(&forMarshaling->indirectCommandsLayout, &cgen_var_307, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_307, 1 * 8);
+    uint64_t cgen_var_154;
+    *&cgen_var_154 = get_host_u64_VkIndirectCommandsLayoutNVX((*&forMarshaling->indirectCommandsLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_154, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->indirectCommandsTokenCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
@@ -11388,63 +5823,21 @@ void reservedmarshal_VkCmdProcessCommandsInfoNVX(
     }
     memcpy(*ptr, (uint32_t*)&forMarshaling->maxSequencesCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_308;
-    vkStream->handleMapping()->mapHandles_VkCommandBuffer_u64(&forMarshaling->targetCommandBuffer, &cgen_var_308, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_308, 1 * 8);
+    uint64_t cgen_var_155;
+    *&cgen_var_155 = get_host_u64_VkCommandBuffer((*&forMarshaling->targetCommandBuffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_155, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_309;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->sequencesCountBuffer, &cgen_var_309, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_309, 1 * 8);
+    uint64_t cgen_var_156;
+    *&cgen_var_156 = get_host_u64_VkBuffer((*&forMarshaling->sequencesCountBuffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_156, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->sequencesCountOffset, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_310;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->sequencesIndexBuffer, &cgen_var_310, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_310, 1 * 8);
+    uint64_t cgen_var_157;
+    *&cgen_var_157 = get_host_u64_VkBuffer((*&forMarshaling->sequencesIndexBuffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_157, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->sequencesIndexOffset, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkCmdProcessCommandsInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkCmdProcessCommandsInfoNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_311;
-    memcpy((uint64_t*)&cgen_var_311, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkObjectTableNVX(&cgen_var_311, (VkObjectTableNVX*)&forUnmarshaling->objectTable, 1);
-    uint64_t cgen_var_312;
-    memcpy((uint64_t*)&cgen_var_312, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkIndirectCommandsLayoutNVX(&cgen_var_312, (VkIndirectCommandsLayoutNVX*)&forUnmarshaling->indirectCommandsLayout, 1);
-    memcpy((uint32_t*)&forUnmarshaling->indirectCommandsTokenCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->indirectCommandsTokenCount; ++i)
-    {
-        reservedunmarshal_VkIndirectCommandsTokenNVX(vkStream, (VkIndirectCommandsTokenNVX*)(forUnmarshaling->pIndirectCommandsTokens + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->maxSequencesCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    uint64_t cgen_var_313;
-    memcpy((uint64_t*)&cgen_var_313, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkCommandBuffer(&cgen_var_313, (VkCommandBuffer*)&forUnmarshaling->targetCommandBuffer, 1);
-    uint64_t cgen_var_314;
-    memcpy((uint64_t*)&cgen_var_314, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_314, (VkBuffer*)&forUnmarshaling->sequencesCountBuffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->sequencesCountOffset, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_315;
-    memcpy((uint64_t*)&cgen_var_315, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_315, (VkBuffer*)&forUnmarshaling->sequencesIndexBuffer, 1);
-    memcpy((VkDeviceSize*)&forUnmarshaling->sequencesIndexOffset, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -11456,35 +5849,15 @@ void reservedmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_316;
-    vkStream->handleMapping()->mapHandles_VkObjectTableNVX_u64(&forMarshaling->objectTable, &cgen_var_316, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_316, 1 * 8);
+    uint64_t cgen_var_158;
+    *&cgen_var_158 = get_host_u64_VkObjectTableNVX((*&forMarshaling->objectTable));
+    memcpy(*ptr, (uint64_t*)&cgen_var_158, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_317;
-    vkStream->handleMapping()->mapHandles_VkIndirectCommandsLayoutNVX_u64(&forMarshaling->indirectCommandsLayout, &cgen_var_317, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_317, 1 * 8);
+    uint64_t cgen_var_159;
+    *&cgen_var_159 = get_host_u64_VkIndirectCommandsLayoutNVX((*&forMarshaling->indirectCommandsLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_159, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (uint32_t*)&forMarshaling->maxSequencesCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkCmdReserveSpaceForCommandsInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkCmdReserveSpaceForCommandsInfoNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_318;
-    memcpy((uint64_t*)&cgen_var_318, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkObjectTableNVX(&cgen_var_318, (VkObjectTableNVX*)&forUnmarshaling->objectTable, 1);
-    uint64_t cgen_var_319;
-    memcpy((uint64_t*)&cgen_var_319, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkIndirectCommandsLayoutNVX(&cgen_var_319, (VkIndirectCommandsLayoutNVX*)&forUnmarshaling->indirectCommandsLayout, 1);
-    memcpy((uint32_t*)&forUnmarshaling->maxSequencesCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -11516,34 +5889,6 @@ void reservedmarshal_VkObjectTableCreateInfoNVX(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkObjectTableCreateInfoNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableCreateInfoNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->objectCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkObjectEntryTypeNVX*)forUnmarshaling->pObjectEntryTypes, *ptr, forUnmarshaling->objectCount * sizeof(const VkObjectEntryTypeNVX));
-    *ptr += forUnmarshaling->objectCount * sizeof(const VkObjectEntryTypeNVX);
-    memcpy((uint32_t*)forUnmarshaling->pObjectEntryCounts, *ptr, forUnmarshaling->objectCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->objectCount * sizeof(const uint32_t);
-    memcpy((VkObjectEntryUsageFlagsNVX*)forUnmarshaling->pObjectEntryUsageFlags, *ptr, forUnmarshaling->objectCount * sizeof(const VkObjectEntryUsageFlagsNVX));
-    *ptr += forUnmarshaling->objectCount * sizeof(const VkObjectEntryUsageFlagsNVX);
-    memcpy((uint32_t*)&forUnmarshaling->maxUniformBuffersPerDescriptor, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxStorageBuffersPerDescriptor, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxStorageImagesPerDescriptor, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxSampledImagesPerDescriptor, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPipelineLayouts, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkObjectTableEntryNVX(
     VulkanStreamGuest* vkStream,
     const VkObjectTableEntryNVX* forMarshaling,
@@ -11552,17 +5897,6 @@ void reservedmarshal_VkObjectTableEntryNVX(
     memcpy(*ptr, (VkObjectEntryTypeNVX*)&forMarshaling->type, sizeof(VkObjectEntryTypeNVX));
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-}
-
-void reservedunmarshal_VkObjectTableEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
 }
 
@@ -11575,25 +5909,10 @@ void reservedmarshal_VkObjectTablePipelineEntryNVX(
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_320;
-    vkStream->handleMapping()->mapHandles_VkPipeline_u64(&forMarshaling->pipeline, &cgen_var_320, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_320, 1 * 8);
+    uint64_t cgen_var_160;
+    *&cgen_var_160 = get_host_u64_VkPipeline((*&forMarshaling->pipeline));
+    memcpy(*ptr, (uint64_t*)&cgen_var_160, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkObjectTablePipelineEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTablePipelineEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_321;
-    memcpy((uint64_t*)&cgen_var_321, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipeline(&cgen_var_321, (VkPipeline*)&forUnmarshaling->pipeline, 1);
 }
 
 void reservedmarshal_VkObjectTableDescriptorSetEntryNVX(
@@ -11605,33 +5924,14 @@ void reservedmarshal_VkObjectTableDescriptorSetEntryNVX(
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_322;
-    vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->pipelineLayout, &cgen_var_322, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_322, 1 * 8);
+    uint64_t cgen_var_161;
+    *&cgen_var_161 = get_host_u64_VkPipelineLayout((*&forMarshaling->pipelineLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_161, 1 * 8);
     *ptr += 1 * 8;
-    uint64_t cgen_var_323;
-    vkStream->handleMapping()->mapHandles_VkDescriptorSet_u64(&forMarshaling->descriptorSet, &cgen_var_323, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_323, 1 * 8);
+    uint64_t cgen_var_162;
+    *&cgen_var_162 = get_host_u64_VkDescriptorSet((*&forMarshaling->descriptorSet));
+    memcpy(*ptr, (uint64_t*)&cgen_var_162, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkObjectTableDescriptorSetEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableDescriptorSetEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_324;
-    memcpy((uint64_t*)&cgen_var_324, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipelineLayout(&cgen_var_324, (VkPipelineLayout*)&forUnmarshaling->pipelineLayout, 1);
-    uint64_t cgen_var_325;
-    memcpy((uint64_t*)&cgen_var_325, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDescriptorSet(&cgen_var_325, (VkDescriptorSet*)&forUnmarshaling->descriptorSet, 1);
 }
 
 void reservedmarshal_VkObjectTableVertexBufferEntryNVX(
@@ -11643,25 +5943,10 @@ void reservedmarshal_VkObjectTableVertexBufferEntryNVX(
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_326;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_326, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_326, 1 * 8);
+    uint64_t cgen_var_163;
+    *&cgen_var_163 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_163, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkObjectTableVertexBufferEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableVertexBufferEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_327;
-    memcpy((uint64_t*)&cgen_var_327, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_327, (VkBuffer*)&forUnmarshaling->buffer, 1);
 }
 
 void reservedmarshal_VkObjectTableIndexBufferEntryNVX(
@@ -11673,28 +5958,11 @@ void reservedmarshal_VkObjectTableIndexBufferEntryNVX(
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_328;
-    vkStream->handleMapping()->mapHandles_VkBuffer_u64(&forMarshaling->buffer, &cgen_var_328, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_328, 1 * 8);
+    uint64_t cgen_var_164;
+    *&cgen_var_164 = get_host_u64_VkBuffer((*&forMarshaling->buffer));
+    memcpy(*ptr, (uint64_t*)&cgen_var_164, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkIndexType*)&forMarshaling->indexType, sizeof(VkIndexType));
-    *ptr += sizeof(VkIndexType);
-}
-
-void reservedunmarshal_VkObjectTableIndexBufferEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTableIndexBufferEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_329;
-    memcpy((uint64_t*)&cgen_var_329, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkBuffer(&cgen_var_329, (VkBuffer*)&forUnmarshaling->buffer, 1);
-    memcpy((VkIndexType*)&forUnmarshaling->indexType, *ptr, sizeof(VkIndexType));
     *ptr += sizeof(VkIndexType);
 }
 
@@ -11707,28 +5975,11 @@ void reservedmarshal_VkObjectTablePushConstantEntryNVX(
     *ptr += sizeof(VkObjectEntryTypeNVX);
     memcpy(*ptr, (VkObjectEntryUsageFlagsNVX*)&forMarshaling->flags, sizeof(VkObjectEntryUsageFlagsNVX));
     *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_330;
-    vkStream->handleMapping()->mapHandles_VkPipelineLayout_u64(&forMarshaling->pipelineLayout, &cgen_var_330, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_330, 1 * 8);
+    uint64_t cgen_var_165;
+    *&cgen_var_165 = get_host_u64_VkPipelineLayout((*&forMarshaling->pipelineLayout));
+    memcpy(*ptr, (uint64_t*)&cgen_var_165, 1 * 8);
     *ptr += 1 * 8;
     memcpy(*ptr, (VkShaderStageFlags*)&forMarshaling->stageFlags, sizeof(VkShaderStageFlags));
-    *ptr += sizeof(VkShaderStageFlags);
-}
-
-void reservedunmarshal_VkObjectTablePushConstantEntryNVX(
-    VulkanStreamGuest* vkStream,
-    VkObjectTablePushConstantEntryNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkObjectEntryTypeNVX*)&forUnmarshaling->type, *ptr, sizeof(VkObjectEntryTypeNVX));
-    *ptr += sizeof(VkObjectEntryTypeNVX);
-    memcpy((VkObjectEntryUsageFlagsNVX*)&forUnmarshaling->flags, *ptr, sizeof(VkObjectEntryUsageFlagsNVX));
-    *ptr += sizeof(VkObjectEntryUsageFlagsNVX);
-    uint64_t cgen_var_331;
-    memcpy((uint64_t*)&cgen_var_331, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkPipelineLayout(&cgen_var_331, (VkPipelineLayout*)&forUnmarshaling->pipelineLayout, 1);
-    memcpy((VkShaderStageFlags*)&forUnmarshaling->stageFlags, *ptr, sizeof(VkShaderStageFlags));
     *ptr += sizeof(VkShaderStageFlags);
 }
 
@@ -11745,17 +5996,6 @@ void reservedmarshal_VkViewportWScalingNV(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkViewportWScalingNV(
-    VulkanStreamGuest* vkStream,
-    VkViewportWScalingNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)&forUnmarshaling->xcoeff, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->ycoeff, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkPipelineViewportWScalingStateCreateInfoNV* forMarshaling,
@@ -11769,8 +6009,8 @@ void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     memcpy(*ptr, (uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_332 = (uint64_t)(uintptr_t)forMarshaling->pViewportWScalings;
-    memcpy((*ptr), &cgen_var_332, 8);
+    uint64_t cgen_var_166 = (uint64_t)(uintptr_t)forMarshaling->pViewportWScalings;
+    memcpy((*ptr), &cgen_var_166, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pViewportWScalings)
@@ -11778,36 +6018,6 @@ void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->viewportCount; ++i)
         {
             reservedmarshal_VkViewportWScalingNV(vkStream, (const VkViewportWScalingNV*)(forMarshaling->pViewportWScalings + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportWScalingStateCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->viewportWScalingEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((uint32_t*)&forUnmarshaling->viewportCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkViewportWScalingNV* check_pViewportWScalings;
-    memcpy((VkViewportWScalingNV*)check_pViewportWScalings, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pViewportWScalings);
-    *ptr += 8;
-    if (forUnmarshaling->pViewportWScalings)
-    {
-        if (!(check_pViewportWScalings))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pViewportWScalings inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
-        {
-            reservedunmarshal_VkViewportWScalingNV(vkStream, (VkViewportWScalingNV*)(forUnmarshaling->pViewportWScalings + i), ptr);
         }
     }
 }
@@ -11847,35 +6057,6 @@ void reservedmarshal_VkSurfaceCapabilities2EXT(
     *ptr += sizeof(VkSurfaceCounterFlagsEXT);
 }
 
-void reservedunmarshal_VkSurfaceCapabilities2EXT(
-    VulkanStreamGuest* vkStream,
-    VkSurfaceCapabilities2EXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->minImageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->currentExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->minImageExtent), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxImageExtent), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxImageArrayLayers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkSurfaceTransformFlagsKHR*)&forUnmarshaling->supportedTransforms, *ptr, sizeof(VkSurfaceTransformFlagsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagsKHR);
-    memcpy((VkSurfaceTransformFlagBitsKHR*)&forUnmarshaling->currentTransform, *ptr, sizeof(VkSurfaceTransformFlagBitsKHR));
-    *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
-    memcpy((VkCompositeAlphaFlagsKHR*)&forUnmarshaling->supportedCompositeAlpha, *ptr, sizeof(VkCompositeAlphaFlagsKHR));
-    *ptr += sizeof(VkCompositeAlphaFlagsKHR);
-    memcpy((VkImageUsageFlags*)&forUnmarshaling->supportedUsageFlags, *ptr, sizeof(VkImageUsageFlags));
-    *ptr += sizeof(VkImageUsageFlags);
-    memcpy((VkSurfaceCounterFlagsEXT*)&forUnmarshaling->supportedSurfaceCounters, *ptr, sizeof(VkSurfaceCounterFlagsEXT));
-    *ptr += sizeof(VkSurfaceCounterFlagsEXT);
-}
-
 #endif
 #ifdef VK_EXT_display_control
 void reservedmarshal_VkDisplayPowerInfoEXT(
@@ -11887,18 +6068,6 @@ void reservedmarshal_VkDisplayPowerInfoEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkDisplayPowerStateEXT*)&forMarshaling->powerState, sizeof(VkDisplayPowerStateEXT));
-    *ptr += sizeof(VkDisplayPowerStateEXT);
-}
-
-void reservedunmarshal_VkDisplayPowerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDisplayPowerInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDisplayPowerStateEXT*)&forUnmarshaling->powerState, *ptr, sizeof(VkDisplayPowerStateEXT));
     *ptr += sizeof(VkDisplayPowerStateEXT);
 }
 
@@ -11914,18 +6083,6 @@ void reservedmarshal_VkDeviceEventInfoEXT(
     *ptr += sizeof(VkDeviceEventTypeEXT);
 }
 
-void reservedunmarshal_VkDeviceEventInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDeviceEventInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceEventTypeEXT*)&forUnmarshaling->deviceEvent, *ptr, sizeof(VkDeviceEventTypeEXT));
-    *ptr += sizeof(VkDeviceEventTypeEXT);
-}
-
 void reservedmarshal_VkDisplayEventInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDisplayEventInfoEXT* forMarshaling,
@@ -11935,18 +6092,6 @@ void reservedmarshal_VkDisplayEventInfoEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkDisplayEventTypeEXT*)&forMarshaling->displayEvent, sizeof(VkDisplayEventTypeEXT));
-    *ptr += sizeof(VkDisplayEventTypeEXT);
-}
-
-void reservedunmarshal_VkDisplayEventInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDisplayEventInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDisplayEventTypeEXT*)&forUnmarshaling->displayEvent, *ptr, sizeof(VkDisplayEventTypeEXT));
     *ptr += sizeof(VkDisplayEventTypeEXT);
 }
 
@@ -11962,18 +6107,6 @@ void reservedmarshal_VkSwapchainCounterCreateInfoEXT(
     *ptr += sizeof(VkSurfaceCounterFlagsEXT);
 }
 
-void reservedunmarshal_VkSwapchainCounterCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSwapchainCounterCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSurfaceCounterFlagsEXT*)&forUnmarshaling->surfaceCounters, *ptr, sizeof(VkSurfaceCounterFlagsEXT));
-    *ptr += sizeof(VkSurfaceCounterFlagsEXT);
-}
-
 #endif
 #ifdef VK_GOOGLE_display_timing
 void reservedmarshal_VkRefreshCycleDurationGOOGLE(
@@ -11982,15 +6115,6 @@ void reservedmarshal_VkRefreshCycleDurationGOOGLE(
     uint8_t** ptr)
 {
     memcpy(*ptr, (uint64_t*)&forMarshaling->refreshDuration, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
-void reservedunmarshal_VkRefreshCycleDurationGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkRefreshCycleDurationGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint64_t*)&forUnmarshaling->refreshDuration, *ptr, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
 }
 
@@ -12011,23 +6135,6 @@ void reservedmarshal_VkPastPresentationTimingGOOGLE(
     *ptr += sizeof(uint64_t);
 }
 
-void reservedunmarshal_VkPastPresentationTimingGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPastPresentationTimingGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->presentID, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint64_t*)&forUnmarshaling->desiredPresentTime, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->actualPresentTime, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->earliestPresentTime, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->presentMargin, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
 void reservedmarshal_VkPresentTimeGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkPresentTimeGOOGLE* forMarshaling,
@@ -12036,17 +6143,6 @@ void reservedmarshal_VkPresentTimeGOOGLE(
     memcpy(*ptr, (uint32_t*)&forMarshaling->presentID, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint64_t*)&forMarshaling->desiredPresentTime, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
-void reservedunmarshal_VkPresentTimeGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPresentTimeGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->presentID, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint64_t*)&forUnmarshaling->desiredPresentTime, *ptr, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
 }
 
@@ -12061,8 +6157,8 @@ void reservedmarshal_VkPresentTimesInfoGOOGLE(
     memcpy(*ptr, (uint32_t*)&forMarshaling->swapchainCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_334 = (uint64_t)(uintptr_t)forMarshaling->pTimes;
-    memcpy((*ptr), &cgen_var_334, 8);
+    uint64_t cgen_var_167 = (uint64_t)(uintptr_t)forMarshaling->pTimes;
+    memcpy((*ptr), &cgen_var_167, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pTimes)
@@ -12070,34 +6166,6 @@ void reservedmarshal_VkPresentTimesInfoGOOGLE(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->swapchainCount; ++i)
         {
             reservedmarshal_VkPresentTimeGOOGLE(vkStream, (const VkPresentTimeGOOGLE*)(forMarshaling->pTimes + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPresentTimesInfoGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkPresentTimesInfoGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->swapchainCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkPresentTimeGOOGLE* check_pTimes;
-    memcpy((VkPresentTimeGOOGLE*)check_pTimes, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pTimes);
-    *ptr += 8;
-    if (forUnmarshaling->pTimes)
-    {
-        if (!(check_pTimes))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pTimes inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->swapchainCount; ++i)
-        {
-            reservedunmarshal_VkPresentTimeGOOGLE(vkStream, (VkPresentTimeGOOGLE*)(forUnmarshaling->pTimes + i), ptr);
         }
     }
 }
@@ -12122,18 +6190,6 @@ void reservedmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->perViewPositionAllComponents, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 #endif
 #ifdef VK_NV_viewport_swizzle
 void reservedmarshal_VkViewportSwizzleNV(
@@ -12151,21 +6207,6 @@ void reservedmarshal_VkViewportSwizzleNV(
     *ptr += sizeof(VkViewportCoordinateSwizzleNV);
 }
 
-void reservedunmarshal_VkViewportSwizzleNV(
-    VulkanStreamGuest* vkStream,
-    VkViewportSwizzleNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkViewportCoordinateSwizzleNV*)&forUnmarshaling->x, *ptr, sizeof(VkViewportCoordinateSwizzleNV));
-    *ptr += sizeof(VkViewportCoordinateSwizzleNV);
-    memcpy((VkViewportCoordinateSwizzleNV*)&forUnmarshaling->y, *ptr, sizeof(VkViewportCoordinateSwizzleNV));
-    *ptr += sizeof(VkViewportCoordinateSwizzleNV);
-    memcpy((VkViewportCoordinateSwizzleNV*)&forUnmarshaling->z, *ptr, sizeof(VkViewportCoordinateSwizzleNV));
-    *ptr += sizeof(VkViewportCoordinateSwizzleNV);
-    memcpy((VkViewportCoordinateSwizzleNV*)&forUnmarshaling->w, *ptr, sizeof(VkViewportCoordinateSwizzleNV));
-    *ptr += sizeof(VkViewportCoordinateSwizzleNV);
-}
-
 void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     const VkPipelineViewportSwizzleStateCreateInfoNV* forMarshaling,
@@ -12179,8 +6220,8 @@ void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     memcpy(*ptr, (uint32_t*)&forMarshaling->viewportCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_336 = (uint64_t)(uintptr_t)forMarshaling->pViewportSwizzles;
-    memcpy((*ptr), &cgen_var_336, 8);
+    uint64_t cgen_var_168 = (uint64_t)(uintptr_t)forMarshaling->pViewportSwizzles;
+    memcpy((*ptr), &cgen_var_168, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pViewportSwizzles)
@@ -12188,36 +6229,6 @@ void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->viewportCount; ++i)
         {
             reservedmarshal_VkViewportSwizzleNV(vkStream, (const VkViewportSwizzleNV*)(forMarshaling->pViewportSwizzles + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineViewportSwizzleStateCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineViewportSwizzleStateCreateFlagsNV*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineViewportSwizzleStateCreateFlagsNV));
-    *ptr += sizeof(VkPipelineViewportSwizzleStateCreateFlagsNV);
-    memcpy((uint32_t*)&forUnmarshaling->viewportCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkViewportSwizzleNV* check_pViewportSwizzles;
-    memcpy((VkViewportSwizzleNV*)check_pViewportSwizzles, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pViewportSwizzles);
-    *ptr += 8;
-    if (forUnmarshaling->pViewportSwizzles)
-    {
-        if (!(check_pViewportSwizzles))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pViewportSwizzles inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->viewportCount; ++i)
-        {
-            reservedunmarshal_VkViewportSwizzleNV(vkStream, (VkViewportSwizzleNV*)(forUnmarshaling->pViewportSwizzles + i), ptr);
         }
     }
 }
@@ -12236,18 +6247,6 @@ void reservedmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDiscardRectanglePropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxDiscardRectangles, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineDiscardRectangleStateCreateInfoEXT* forMarshaling,
@@ -12263,8 +6262,8 @@ void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->discardRectangleCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_338 = (uint64_t)(uintptr_t)forMarshaling->pDiscardRectangles;
-    memcpy((*ptr), &cgen_var_338, 8);
+    uint64_t cgen_var_169 = (uint64_t)(uintptr_t)forMarshaling->pDiscardRectangles;
+    memcpy((*ptr), &cgen_var_169, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pDiscardRectangles)
@@ -12272,38 +6271,6 @@ void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->discardRectangleCount; ++i)
         {
             reservedmarshal_VkRect2D(vkStream, (const VkRect2D*)(forMarshaling->pDiscardRectangles + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineDiscardRectangleStateCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineDiscardRectangleStateCreateFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineDiscardRectangleStateCreateFlagsEXT));
-    *ptr += sizeof(VkPipelineDiscardRectangleStateCreateFlagsEXT);
-    memcpy((VkDiscardRectangleModeEXT*)&forUnmarshaling->discardRectangleMode, *ptr, sizeof(VkDiscardRectangleModeEXT));
-    *ptr += sizeof(VkDiscardRectangleModeEXT);
-    memcpy((uint32_t*)&forUnmarshaling->discardRectangleCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const VkRect2D* check_pDiscardRectangles;
-    memcpy((VkRect2D*)check_pDiscardRectangles, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pDiscardRectangles);
-    *ptr += 8;
-    if (forUnmarshaling->pDiscardRectangles)
-    {
-        if (!(check_pDiscardRectangles))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pDiscardRectangles inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->discardRectangleCount; ++i)
-        {
-            reservedunmarshal_VkRect2D(vkStream, (VkRect2D*)(forUnmarshaling->pDiscardRectangles + i), ptr);
         }
     }
 }
@@ -12338,34 +6305,6 @@ void reservedmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceConservativeRasterizationPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((float*)&forUnmarshaling->primitiveOverestimationSize, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxExtraPrimitiveOverestimationSize, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->extraPrimitiveOverestimationSizeGranularity, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((VkBool32*)&forUnmarshaling->primitiveUnderestimation, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->conservativePointAndLineRasterization, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->degenerateTrianglesRasterized, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->degenerateLinesRasterized, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->fullyCoveredFragmentShaderInputVariable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->conservativeRasterizationPostDepthCoverage, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineRasterizationConservativeStateCreateInfoEXT* forMarshaling,
@@ -12382,22 +6321,6 @@ void reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineRasterizationConservativeStateCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineRasterizationConservativeStateCreateFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineRasterizationConservativeStateCreateFlagsEXT));
-    *ptr += sizeof(VkPipelineRasterizationConservativeStateCreateFlagsEXT);
-    memcpy((VkConservativeRasterizationModeEXT*)&forUnmarshaling->conservativeRasterizationMode, *ptr, sizeof(VkConservativeRasterizationModeEXT));
-    *ptr += sizeof(VkConservativeRasterizationModeEXT);
-    memcpy((float*)&forUnmarshaling->extraPrimitiveOverestimationSize, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 #endif
 #ifdef VK_EXT_swapchain_colorspace
 #endif
@@ -12410,17 +6333,6 @@ void reservedmarshal_VkXYColorEXT(
     memcpy(*ptr, (float*)&forMarshaling->x, sizeof(float));
     *ptr += sizeof(float);
     memcpy(*ptr, (float*)&forMarshaling->y, sizeof(float));
-    *ptr += sizeof(float);
-}
-
-void reservedunmarshal_VkXYColorEXT(
-    VulkanStreamGuest* vkStream,
-    VkXYColorEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)&forUnmarshaling->x, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->y, *ptr, sizeof(float));
     *ptr += sizeof(float);
 }
 
@@ -12446,28 +6358,6 @@ void reservedmarshal_VkHdrMetadataEXT(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkHdrMetadataEXT(
-    VulkanStreamGuest* vkStream,
-    VkHdrMetadataEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkXYColorEXT(vkStream, (VkXYColorEXT*)(&forUnmarshaling->displayPrimaryRed), ptr);
-    reservedunmarshal_VkXYColorEXT(vkStream, (VkXYColorEXT*)(&forUnmarshaling->displayPrimaryGreen), ptr);
-    reservedunmarshal_VkXYColorEXT(vkStream, (VkXYColorEXT*)(&forUnmarshaling->displayPrimaryBlue), ptr);
-    reservedunmarshal_VkXYColorEXT(vkStream, (VkXYColorEXT*)(&forUnmarshaling->whitePoint), ptr);
-    memcpy((float*)&forUnmarshaling->maxLuminance, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->minLuminance, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxContentLightLevel, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->maxFrameAverageLightLevel, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 #endif
 #ifdef VK_MVK_ios_surface
 void reservedmarshal_VkIOSSurfaceCreateInfoMVK(
@@ -12481,39 +6371,13 @@ void reservedmarshal_VkIOSSurfaceCreateInfoMVK(
     memcpy(*ptr, (VkIOSSurfaceCreateFlagsMVK*)&forMarshaling->flags, sizeof(VkIOSSurfaceCreateFlagsMVK));
     *ptr += sizeof(VkIOSSurfaceCreateFlagsMVK);
     // WARNING PTR CHECK
-    uint64_t cgen_var_340 = (uint64_t)(uintptr_t)forMarshaling->pView;
-    memcpy((*ptr), &cgen_var_340, 8);
+    uint64_t cgen_var_170 = (uint64_t)(uintptr_t)forMarshaling->pView;
+    memcpy((*ptr), &cgen_var_170, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pView)
     {
         memcpy(*ptr, (const void*)forMarshaling->pView, sizeof(const uint8_t));
-        *ptr += sizeof(const uint8_t);
-    }
-}
-
-void reservedunmarshal_VkIOSSurfaceCreateInfoMVK(
-    VulkanStreamGuest* vkStream,
-    VkIOSSurfaceCreateInfoMVK* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkIOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, *ptr, sizeof(VkIOSSurfaceCreateFlagsMVK));
-    *ptr += sizeof(VkIOSSurfaceCreateFlagsMVK);
-    // WARNING PTR CHECK
-    const void* check_pView;
-    memcpy((void*)check_pView, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pView);
-    *ptr += 8;
-    if (forUnmarshaling->pView)
-    {
-        if (!(check_pView))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pView inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pView, *ptr, sizeof(const uint8_t));
         *ptr += sizeof(const uint8_t);
     }
 }
@@ -12531,39 +6395,13 @@ void reservedmarshal_VkMacOSSurfaceCreateInfoMVK(
     memcpy(*ptr, (VkMacOSSurfaceCreateFlagsMVK*)&forMarshaling->flags, sizeof(VkMacOSSurfaceCreateFlagsMVK));
     *ptr += sizeof(VkMacOSSurfaceCreateFlagsMVK);
     // WARNING PTR CHECK
-    uint64_t cgen_var_342 = (uint64_t)(uintptr_t)forMarshaling->pView;
-    memcpy((*ptr), &cgen_var_342, 8);
+    uint64_t cgen_var_171 = (uint64_t)(uintptr_t)forMarshaling->pView;
+    memcpy((*ptr), &cgen_var_171, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pView)
     {
         memcpy(*ptr, (const void*)forMarshaling->pView, sizeof(const uint8_t));
-        *ptr += sizeof(const uint8_t);
-    }
-}
-
-void reservedunmarshal_VkMacOSSurfaceCreateInfoMVK(
-    VulkanStreamGuest* vkStream,
-    VkMacOSSurfaceCreateInfoMVK* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkMacOSSurfaceCreateFlagsMVK*)&forUnmarshaling->flags, *ptr, sizeof(VkMacOSSurfaceCreateFlagsMVK));
-    *ptr += sizeof(VkMacOSSurfaceCreateFlagsMVK);
-    // WARNING PTR CHECK
-    const void* check_pView;
-    memcpy((void*)check_pView, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pView);
-    *ptr += 8;
-    if (forUnmarshaling->pView)
-    {
-        if (!(check_pView))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pView inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pView, *ptr, sizeof(const uint8_t));
         *ptr += sizeof(const uint8_t);
     }
 }
@@ -12589,8 +6427,8 @@ void reservedmarshal_VkDebugUtilsObjectNameInfoEXT(
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
     {
         // WARNING PTR CHECK
-        uint64_t cgen_var_344 = (uint64_t)(uintptr_t)forMarshaling->pObjectName;
-        memcpy((*ptr), &cgen_var_344, 8);
+        uint64_t cgen_var_172 = (uint64_t)(uintptr_t)forMarshaling->pObjectName;
+        memcpy((*ptr), &cgen_var_172, 8);
         android::base::Stream::toBe64((uint8_t*)(*ptr));
         *ptr += 8;
         if (forMarshaling->pObjectName)
@@ -12618,40 +6456,6 @@ void reservedmarshal_VkDebugUtilsObjectNameInfoEXT(
     }
 }
 
-void reservedunmarshal_VkDebugUtilsObjectNameInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsObjectNameInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkObjectType*)&forUnmarshaling->objectType, *ptr, sizeof(VkObjectType));
-    *ptr += sizeof(VkObjectType);
-    memcpy((uint64_t*)&forUnmarshaling->objectHandle, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
-    {
-        // WARNING PTR CHECK
-        const char* check_pObjectName;
-        memcpy((char*)check_pObjectName, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pObjectName);
-        *ptr += 8;
-        if (forUnmarshaling->pObjectName)
-        {
-            if (!(check_pObjectName))
-            {
-                fprintf(stderr, "fatal: forUnmarshaling->pObjectName inconsistent between guest and host\n");
-            }
-            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
-        }
-    }
-    else
-    {
-        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pObjectName, ptr);
-    }
-}
-
 void reservedmarshal_VkDebugUtilsObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugUtilsObjectTagInfoEXT* forMarshaling,
@@ -12666,33 +6470,12 @@ void reservedmarshal_VkDebugUtilsObjectTagInfoEXT(
     *ptr += sizeof(uint64_t);
     memcpy(*ptr, (uint64_t*)&forMarshaling->tagName, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
-    uint64_t cgen_var_346 = (uint64_t)forMarshaling->tagSize;
-    memcpy((*ptr), &cgen_var_346, 8);
+    uint64_t cgen_var_173 = (uint64_t)forMarshaling->tagSize;
+    memcpy((*ptr), &cgen_var_173, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const void*)forMarshaling->pTag, forMarshaling->tagSize * sizeof(const uint8_t));
     *ptr += forMarshaling->tagSize * sizeof(const uint8_t);
-}
-
-void reservedunmarshal_VkDebugUtilsObjectTagInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsObjectTagInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkObjectType*)&forUnmarshaling->objectType, *ptr, sizeof(VkObjectType));
-    *ptr += sizeof(VkObjectType);
-    memcpy((uint64_t*)&forUnmarshaling->objectHandle, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((uint64_t*)&forUnmarshaling->tagName, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((size_t*)&forUnmarshaling->tagSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->tagSize);
-    *ptr += 8;
-    memcpy((void*)forUnmarshaling->pTag, *ptr, forUnmarshaling->tagSize * sizeof(const uint8_t));
-    *ptr += forUnmarshaling->tagSize * sizeof(const uint8_t);
 }
 
 void reservedmarshal_VkDebugUtilsLabelEXT(
@@ -12715,19 +6498,6 @@ void reservedmarshal_VkDebugUtilsLabelEXT(
     *ptr += 4 * sizeof(float);
 }
 
-void reservedunmarshal_VkDebugUtilsLabelEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsLabelEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pLabelName, ptr);
-    memcpy((float*)forUnmarshaling->color, *ptr, 4 * sizeof(float));
-    *ptr += 4 * sizeof(float);
-}
-
 void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     VulkanStreamGuest* vkStream,
     const VkDebugUtilsMessengerCallbackDataEXT* forMarshaling,
@@ -12741,8 +6511,8 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
     {
         // WARNING PTR CHECK
-        uint64_t cgen_var_348 = (uint64_t)(uintptr_t)forMarshaling->pMessageIdName;
-        memcpy((*ptr), &cgen_var_348, 8);
+        uint64_t cgen_var_174 = (uint64_t)(uintptr_t)forMarshaling->pMessageIdName;
+        memcpy((*ptr), &cgen_var_174, 8);
         android::base::Stream::toBe64((uint8_t*)(*ptr));
         *ptr += 8;
         if (forMarshaling->pMessageIdName)
@@ -12781,8 +6551,8 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->queueLabelCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_349 = (uint64_t)(uintptr_t)forMarshaling->pQueueLabels;
-    memcpy((*ptr), &cgen_var_349, 8);
+    uint64_t cgen_var_175 = (uint64_t)(uintptr_t)forMarshaling->pQueueLabels;
+    memcpy((*ptr), &cgen_var_175, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pQueueLabels)
@@ -12795,8 +6565,8 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->cmdBufLabelCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_350 = (uint64_t)(uintptr_t)forMarshaling->pCmdBufLabels;
-    memcpy((*ptr), &cgen_var_350, 8);
+    uint64_t cgen_var_176 = (uint64_t)(uintptr_t)forMarshaling->pCmdBufLabels;
+    memcpy((*ptr), &cgen_var_176, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pCmdBufLabels)
@@ -12809,8 +6579,8 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->objectCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_351 = (uint64_t)(uintptr_t)forMarshaling->pObjects;
-    memcpy((*ptr), &cgen_var_351, 8);
+    uint64_t cgen_var_177 = (uint64_t)(uintptr_t)forMarshaling->pObjects;
+    memcpy((*ptr), &cgen_var_177, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pObjects)
@@ -12818,95 +6588,6 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
         for (uint32_t i = 0; i < (uint32_t)forMarshaling->objectCount; ++i)
         {
             reservedmarshal_VkDebugUtilsObjectNameInfoEXT(vkStream, (VkDebugUtilsObjectNameInfoEXT*)(forMarshaling->pObjects + i), ptr);
-        }
-    }
-}
-
-void reservedunmarshal_VkDebugUtilsMessengerCallbackDataEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsMessengerCallbackDataEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDebugUtilsMessengerCallbackDataFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkDebugUtilsMessengerCallbackDataFlagsEXT));
-    *ptr += sizeof(VkDebugUtilsMessengerCallbackDataFlagsEXT);
-    if (vkStream->getFeatureBits() & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
-    {
-        // WARNING PTR CHECK
-        const char* check_pMessageIdName;
-        memcpy((char*)check_pMessageIdName, (*ptr), 8);
-        android::base::Stream::fromBe64((uint8_t*)check_pMessageIdName);
-        *ptr += 8;
-        if (forUnmarshaling->pMessageIdName)
-        {
-            if (!(check_pMessageIdName))
-            {
-                fprintf(stderr, "fatal: forUnmarshaling->pMessageIdName inconsistent between guest and host\n");
-            }
-            vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessageIdName, ptr);
-        }
-    }
-    else
-    {
-        vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessageIdName, ptr);
-    }
-    memcpy((int32_t*)&forUnmarshaling->messageIdNumber, *ptr, sizeof(int32_t));
-    *ptr += sizeof(int32_t);
-    vkStream->loadStringInPlaceWithStreamPtr((char**)&forUnmarshaling->pMessage, ptr);
-    memcpy((uint32_t*)&forUnmarshaling->queueLabelCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    VkDebugUtilsLabelEXT* check_pQueueLabels;
-    memcpy((VkDebugUtilsLabelEXT*)check_pQueueLabels, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pQueueLabels);
-    *ptr += 8;
-    if (forUnmarshaling->pQueueLabels)
-    {
-        if (!(check_pQueueLabels))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pQueueLabels inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->queueLabelCount; ++i)
-        {
-            reservedunmarshal_VkDebugUtilsLabelEXT(vkStream, (VkDebugUtilsLabelEXT*)(forUnmarshaling->pQueueLabels + i), ptr);
-        }
-    }
-    memcpy((uint32_t*)&forUnmarshaling->cmdBufLabelCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    VkDebugUtilsLabelEXT* check_pCmdBufLabels;
-    memcpy((VkDebugUtilsLabelEXT*)check_pCmdBufLabels, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pCmdBufLabels);
-    *ptr += 8;
-    if (forUnmarshaling->pCmdBufLabels)
-    {
-        if (!(check_pCmdBufLabels))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pCmdBufLabels inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->cmdBufLabelCount; ++i)
-        {
-            reservedunmarshal_VkDebugUtilsLabelEXT(vkStream, (VkDebugUtilsLabelEXT*)(forUnmarshaling->pCmdBufLabels + i), ptr);
-        }
-    }
-    memcpy((uint32_t*)&forUnmarshaling->objectCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    VkDebugUtilsObjectNameInfoEXT* check_pObjects;
-    memcpy((VkDebugUtilsObjectNameInfoEXT*)check_pObjects, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pObjects);
-    *ptr += 8;
-    if (forUnmarshaling->pObjects)
-    {
-        if (!(check_pObjects))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pObjects inconsistent between guest and host\n");
-        }
-        for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->objectCount; ++i)
-        {
-            reservedunmarshal_VkDebugUtilsObjectNameInfoEXT(vkStream, (VkDebugUtilsObjectNameInfoEXT*)(forUnmarshaling->pObjects + i), ptr);
         }
     }
 }
@@ -12925,51 +6606,18 @@ void reservedmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     *ptr += sizeof(VkDebugUtilsMessageSeverityFlagsEXT);
     memcpy(*ptr, (VkDebugUtilsMessageTypeFlagsEXT*)&forMarshaling->messageType, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
     *ptr += sizeof(VkDebugUtilsMessageTypeFlagsEXT);
-    uint64_t cgen_var_356 = (uint64_t)forMarshaling->pfnUserCallback;
-    memcpy((*ptr), &cgen_var_356, 8);
+    uint64_t cgen_var_178 = (uint64_t)forMarshaling->pfnUserCallback;
+    memcpy((*ptr), &cgen_var_178, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     // WARNING PTR CHECK
-    uint64_t cgen_var_357 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
-    memcpy((*ptr), &cgen_var_357, 8);
+    uint64_t cgen_var_179 = (uint64_t)(uintptr_t)forMarshaling->pUserData;
+    memcpy((*ptr), &cgen_var_179, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pUserData)
     {
         memcpy(*ptr, (void*)forMarshaling->pUserData, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-}
-
-void reservedunmarshal_VkDebugUtilsMessengerCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDebugUtilsMessengerCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDebugUtilsMessengerCreateFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkDebugUtilsMessengerCreateFlagsEXT));
-    *ptr += sizeof(VkDebugUtilsMessengerCreateFlagsEXT);
-    memcpy((VkDebugUtilsMessageSeverityFlagsEXT*)&forUnmarshaling->messageSeverity, *ptr, sizeof(VkDebugUtilsMessageSeverityFlagsEXT));
-    *ptr += sizeof(VkDebugUtilsMessageSeverityFlagsEXT);
-    memcpy((VkDebugUtilsMessageTypeFlagsEXT*)&forUnmarshaling->messageType, *ptr, sizeof(VkDebugUtilsMessageTypeFlagsEXT));
-    *ptr += sizeof(VkDebugUtilsMessageTypeFlagsEXT);
-    memcpy((PFN_vkDebugUtilsMessengerCallbackEXT*)&forUnmarshaling->pfnUserCallback, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->pfnUserCallback);
-    *ptr += 8;
-    // WARNING PTR CHECK
-    void* check_pUserData;
-    memcpy((void*)check_pUserData, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pUserData);
-    *ptr += 8;
-    if (forUnmarshaling->pUserData)
-    {
-        if (!(check_pUserData))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pUserData inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pUserData, *ptr, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
 }
@@ -12988,18 +6636,6 @@ void reservedmarshal_VkAndroidHardwareBufferUsageANDROID(
     *ptr += sizeof(uint64_t);
 }
 
-void reservedunmarshal_VkAndroidHardwareBufferUsageANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferUsageANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint64_t*)&forUnmarshaling->androidHardwareBufferUsage, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
 void reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     VulkanStreamGuest* vkStream,
     const VkAndroidHardwareBufferPropertiesANDROID* forMarshaling,
@@ -13011,20 +6647,6 @@ void reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->allocationSize, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
     memcpy(*ptr, (uint32_t*)&forMarshaling->memoryTypeBits, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkAndroidHardwareBufferPropertiesANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferPropertiesANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceSize*)&forUnmarshaling->allocationSize, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeBits, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -13053,31 +6675,6 @@ void reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     *ptr += sizeof(VkChromaLocation);
 }
 
-void reservedunmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
-    VulkanStreamGuest* vkStream,
-    VkAndroidHardwareBufferFormatPropertiesANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((uint64_t*)&forUnmarshaling->externalFormat, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((VkFormatFeatureFlags*)&forUnmarshaling->formatFeatures, *ptr, sizeof(VkFormatFeatureFlags));
-    *ptr += sizeof(VkFormatFeatureFlags);
-    reservedunmarshal_VkComponentMapping(vkStream, (VkComponentMapping*)(&forUnmarshaling->samplerYcbcrConversionComponents), ptr);
-    memcpy((VkSamplerYcbcrModelConversion*)&forUnmarshaling->suggestedYcbcrModel, *ptr, sizeof(VkSamplerYcbcrModelConversion));
-    *ptr += sizeof(VkSamplerYcbcrModelConversion);
-    memcpy((VkSamplerYcbcrRange*)&forUnmarshaling->suggestedYcbcrRange, *ptr, sizeof(VkSamplerYcbcrRange));
-    *ptr += sizeof(VkSamplerYcbcrRange);
-    memcpy((VkChromaLocation*)&forUnmarshaling->suggestedXChromaOffset, *ptr, sizeof(VkChromaLocation));
-    *ptr += sizeof(VkChromaLocation);
-    memcpy((VkChromaLocation*)&forUnmarshaling->suggestedYChromaOffset, *ptr, sizeof(VkChromaLocation));
-    *ptr += sizeof(VkChromaLocation);
-}
-
 void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     VulkanStreamGuest* vkStream,
     const VkImportAndroidHardwareBufferInfoANDROID* forMarshaling,
@@ -13090,18 +6687,6 @@ void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     *ptr += sizeof(AHardwareBuffer);
 }
 
-void reservedunmarshal_VkImportAndroidHardwareBufferInfoANDROID(
-    VulkanStreamGuest* vkStream,
-    VkImportAndroidHardwareBufferInfoANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((AHardwareBuffer*)forUnmarshaling->buffer, *ptr, sizeof(AHardwareBuffer));
-    *ptr += sizeof(AHardwareBuffer);
-}
-
 void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     VulkanStreamGuest* vkStream,
     const VkMemoryGetAndroidHardwareBufferInfoANDROID* forMarshaling,
@@ -13110,24 +6695,10 @@ void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_360;
-    vkStream->handleMapping()->mapHandles_VkDeviceMemory_u64(&forMarshaling->memory, &cgen_var_360, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_360, 1 * 8);
+    uint64_t cgen_var_180;
+    *&cgen_var_180 = get_host_u64_VkDeviceMemory((*&forMarshaling->memory));
+    memcpy(*ptr, (uint64_t*)&cgen_var_180, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
-    VulkanStreamGuest* vkStream,
-    VkMemoryGetAndroidHardwareBufferInfoANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_361;
-    memcpy((uint64_t*)&cgen_var_361, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkDeviceMemory(&cgen_var_361, (VkDeviceMemory*)&forUnmarshaling->memory, 1);
 }
 
 void reservedmarshal_VkExternalFormatANDROID(
@@ -13139,18 +6710,6 @@ void reservedmarshal_VkExternalFormatANDROID(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint64_t*)&forMarshaling->externalFormat, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-}
-
-void reservedunmarshal_VkExternalFormatANDROID(
-    VulkanStreamGuest* vkStream,
-    VkExternalFormatANDROID* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint64_t*)&forUnmarshaling->externalFormat, *ptr, sizeof(uint64_t));
     *ptr += sizeof(uint64_t);
 }
 
@@ -13168,18 +6727,6 @@ void reservedmarshal_VkSamplerReductionModeCreateInfoEXT(
     *ptr += sizeof(VkSamplerReductionModeEXT);
 }
 
-void reservedunmarshal_VkSamplerReductionModeCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSamplerReductionModeCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSamplerReductionModeEXT*)&forUnmarshaling->reductionMode, *ptr, sizeof(VkSamplerReductionModeEXT));
-    *ptr += sizeof(VkSamplerReductionModeEXT);
-}
-
 void reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT* forMarshaling,
@@ -13191,20 +6738,6 @@ void reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
     memcpy(*ptr, (VkBool32*)&forMarshaling->filterMinmaxSingleComponentFormats, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->filterMinmaxImageComponentMapping, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->filterMinmaxSingleComponentFormats, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->filterMinmaxImageComponentMapping, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -13229,17 +6762,6 @@ void reservedmarshal_VkSampleLocationEXT(
     *ptr += sizeof(float);
 }
 
-void reservedunmarshal_VkSampleLocationEXT(
-    VulkanStreamGuest* vkStream,
-    VkSampleLocationEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((float*)&forUnmarshaling->x, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-    memcpy((float*)&forUnmarshaling->y, *ptr, sizeof(float));
-    *ptr += sizeof(float);
-}
-
 void reservedmarshal_VkSampleLocationsInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkSampleLocationsInfoEXT* forMarshaling,
@@ -13259,25 +6781,6 @@ void reservedmarshal_VkSampleLocationsInfoEXT(
     }
 }
 
-void reservedunmarshal_VkSampleLocationsInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkSampleLocationsInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSampleCountFlagBits*)&forUnmarshaling->sampleLocationsPerPixel, *ptr, sizeof(VkSampleCountFlagBits));
-    *ptr += sizeof(VkSampleCountFlagBits);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->sampleLocationGridSize), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->sampleLocationsCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->sampleLocationsCount; ++i)
-    {
-        reservedunmarshal_VkSampleLocationEXT(vkStream, (VkSampleLocationEXT*)(forUnmarshaling->pSampleLocations + i), ptr);
-    }
-}
-
 void reservedmarshal_VkAttachmentSampleLocationsEXT(
     VulkanStreamGuest* vkStream,
     const VkAttachmentSampleLocationsEXT* forMarshaling,
@@ -13288,16 +6791,6 @@ void reservedmarshal_VkAttachmentSampleLocationsEXT(
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
 }
 
-void reservedunmarshal_VkAttachmentSampleLocationsEXT(
-    VulkanStreamGuest* vkStream,
-    VkAttachmentSampleLocationsEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->attachmentIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forUnmarshaling->sampleLocationsInfo), ptr);
-}
-
 void reservedmarshal_VkSubpassSampleLocationsEXT(
     VulkanStreamGuest* vkStream,
     const VkSubpassSampleLocationsEXT* forMarshaling,
@@ -13306,16 +6799,6 @@ void reservedmarshal_VkSubpassSampleLocationsEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->subpassIndex, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
-}
-
-void reservedunmarshal_VkSubpassSampleLocationsEXT(
-    VulkanStreamGuest* vkStream,
-    VkSubpassSampleLocationsEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->subpassIndex, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    reservedunmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forUnmarshaling->sampleLocationsInfo), ptr);
 }
 
 void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
@@ -13340,28 +6823,6 @@ void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     }
 }
 
-void reservedunmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkRenderPassSampleLocationsBeginInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->attachmentInitialSampleLocationsCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->attachmentInitialSampleLocationsCount; ++i)
-    {
-        reservedunmarshal_VkAttachmentSampleLocationsEXT(vkStream, (VkAttachmentSampleLocationsEXT*)(forUnmarshaling->pAttachmentInitialSampleLocations + i), ptr);
-    }
-    memcpy((uint32_t*)&forUnmarshaling->postSubpassSampleLocationsCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->postSubpassSampleLocationsCount; ++i)
-    {
-        reservedunmarshal_VkSubpassSampleLocationsEXT(vkStream, (VkSubpassSampleLocationsEXT*)(forUnmarshaling->pPostSubpassSampleLocations + i), ptr);
-    }
-}
-
 void reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineSampleLocationsStateCreateInfoEXT* forMarshaling,
@@ -13373,19 +6834,6 @@ void reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     memcpy(*ptr, (VkBool32*)&forMarshaling->sampleLocationsEnable, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
-}
-
-void reservedunmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineSampleLocationsStateCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->sampleLocationsEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    reservedunmarshal_VkSampleLocationsInfoEXT(vkStream, (VkSampleLocationsInfoEXT*)(&forUnmarshaling->sampleLocationsInfo), ptr);
 }
 
 void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
@@ -13407,25 +6855,6 @@ void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceSampleLocationsPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkSampleCountFlags*)&forUnmarshaling->sampleLocationSampleCounts, *ptr, sizeof(VkSampleCountFlags));
-    *ptr += sizeof(VkSampleCountFlags);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxSampleLocationGridSize), ptr);
-    memcpy((float*)forUnmarshaling->sampleLocationCoordinateRange, *ptr, 2 * sizeof(float));
-    *ptr += 2 * sizeof(float);
-    memcpy((uint32_t*)&forUnmarshaling->sampleLocationSubPixelBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkBool32*)&forUnmarshaling->variableSampleLocations, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkMultisamplePropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkMultisamplePropertiesEXT* forMarshaling,
@@ -13435,17 +6864,6 @@ void reservedmarshal_VkMultisamplePropertiesEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     reservedmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forMarshaling->maxSampleLocationGridSize), ptr);
-}
-
-void reservedunmarshal_VkMultisamplePropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkMultisamplePropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    reservedunmarshal_VkExtent2D(vkStream, (VkExtent2D*)(&forUnmarshaling->maxSampleLocationGridSize), ptr);
 }
 
 #endif
@@ -13459,18 +6877,6 @@ void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkBool32*)&forMarshaling->advancedBlendCoherentOperations, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendCoherentOperations, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -13496,28 +6902,6 @@ void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
-void reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->advancedBlendMaxColorAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendIndependentBlend, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendNonPremultipliedSrcColor, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendNonPremultipliedDstColor, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendCorrelatedOverlap, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->advancedBlendAllOperations, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
 void reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkPipelineColorBlendAdvancedStateCreateInfoEXT* forMarshaling,
@@ -13531,22 +6915,6 @@ void reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     memcpy(*ptr, (VkBool32*)&forMarshaling->dstPremultiplied, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBlendOverlapEXT*)&forMarshaling->blendOverlap, sizeof(VkBlendOverlapEXT));
-    *ptr += sizeof(VkBlendOverlapEXT);
-}
-
-void reservedunmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineColorBlendAdvancedStateCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->srcPremultiplied, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->dstPremultiplied, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBlendOverlapEXT*)&forUnmarshaling->blendOverlap, *ptr, sizeof(VkBlendOverlapEXT));
     *ptr += sizeof(VkBlendOverlapEXT);
 }
 
@@ -13565,22 +6933,6 @@ void reservedmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     memcpy(*ptr, (VkBool32*)&forMarshaling->coverageToColorEnable, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (uint32_t*)&forMarshaling->coverageToColorLocation, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCoverageToColorStateCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineCoverageToColorStateCreateFlagsNV*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineCoverageToColorStateCreateFlagsNV));
-    *ptr += sizeof(VkPipelineCoverageToColorStateCreateFlagsNV);
-    memcpy((VkBool32*)&forUnmarshaling->coverageToColorEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((uint32_t*)&forUnmarshaling->coverageToColorLocation, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -13603,46 +6955,14 @@ void reservedmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     memcpy(*ptr, (uint32_t*)&forMarshaling->coverageModulationTableCount, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     // WARNING PTR CHECK
-    uint64_t cgen_var_362 = (uint64_t)(uintptr_t)forMarshaling->pCoverageModulationTable;
-    memcpy((*ptr), &cgen_var_362, 8);
+    uint64_t cgen_var_181 = (uint64_t)(uintptr_t)forMarshaling->pCoverageModulationTable;
+    memcpy((*ptr), &cgen_var_181, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pCoverageModulationTable)
     {
         memcpy(*ptr, (const float*)forMarshaling->pCoverageModulationTable, forMarshaling->coverageModulationTableCount * sizeof(const float));
         *ptr += forMarshaling->coverageModulationTableCount * sizeof(const float);
-    }
-}
-
-void reservedunmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
-    VulkanStreamGuest* vkStream,
-    VkPipelineCoverageModulationStateCreateInfoNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineCoverageModulationStateCreateFlagsNV*)&forUnmarshaling->flags, *ptr, sizeof(VkPipelineCoverageModulationStateCreateFlagsNV));
-    *ptr += sizeof(VkPipelineCoverageModulationStateCreateFlagsNV);
-    memcpy((VkCoverageModulationModeNV*)&forUnmarshaling->coverageModulationMode, *ptr, sizeof(VkCoverageModulationModeNV));
-    *ptr += sizeof(VkCoverageModulationModeNV);
-    memcpy((VkBool32*)&forUnmarshaling->coverageModulationTableEnable, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((uint32_t*)&forUnmarshaling->coverageModulationTableCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    const float* check_pCoverageModulationTable;
-    memcpy((float*)check_pCoverageModulationTable, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pCoverageModulationTable);
-    *ptr += 8;
-    if (forUnmarshaling->pCoverageModulationTable)
-    {
-        if (!(check_pCoverageModulationTable))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pCoverageModulationTable inconsistent between guest and host\n");
-        }
-        memcpy((float*)forUnmarshaling->pCoverageModulationTable, *ptr, forUnmarshaling->coverageModulationTableCount * sizeof(const float));
-        *ptr += forUnmarshaling->coverageModulationTableCount * sizeof(const float);
     }
 }
 
@@ -13662,29 +6982,12 @@ void reservedmarshal_VkValidationCacheCreateInfoEXT(
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkValidationCacheCreateFlagsEXT*)&forMarshaling->flags, sizeof(VkValidationCacheCreateFlagsEXT));
     *ptr += sizeof(VkValidationCacheCreateFlagsEXT);
-    uint64_t cgen_var_364 = (uint64_t)forMarshaling->initialDataSize;
-    memcpy((*ptr), &cgen_var_364, 8);
+    uint64_t cgen_var_182 = (uint64_t)forMarshaling->initialDataSize;
+    memcpy((*ptr), &cgen_var_182, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     memcpy(*ptr, (const void*)forMarshaling->pInitialData, forMarshaling->initialDataSize * sizeof(const uint8_t));
     *ptr += forMarshaling->initialDataSize * sizeof(const uint8_t);
-}
-
-void reservedunmarshal_VkValidationCacheCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkValidationCacheCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkValidationCacheCreateFlagsEXT*)&forUnmarshaling->flags, *ptr, sizeof(VkValidationCacheCreateFlagsEXT));
-    *ptr += sizeof(VkValidationCacheCreateFlagsEXT);
-    memcpy((size_t*)&forUnmarshaling->initialDataSize, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)&forUnmarshaling->initialDataSize);
-    *ptr += 8;
-    memcpy((void*)forUnmarshaling->pInitialData, *ptr, forUnmarshaling->initialDataSize * sizeof(const uint8_t));
-    *ptr += forUnmarshaling->initialDataSize * sizeof(const uint8_t);
 }
 
 void reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
@@ -13695,24 +6998,10 @@ void reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
-    uint64_t cgen_var_366;
-    vkStream->handleMapping()->mapHandles_VkValidationCacheEXT_u64(&forMarshaling->validationCache, &cgen_var_366, 1);
-    memcpy(*ptr, (uint64_t*)&cgen_var_366, 1 * 8);
+    uint64_t cgen_var_183;
+    *&cgen_var_183 = get_host_u64_VkValidationCacheEXT((*&forMarshaling->validationCache));
+    memcpy(*ptr, (uint64_t*)&cgen_var_183, 1 * 8);
     *ptr += 1 * 8;
-}
-
-void reservedunmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkShaderModuleValidationCacheCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    uint64_t cgen_var_367;
-    memcpy((uint64_t*)&cgen_var_367, *ptr, 1 * 8);
-    *ptr += 1 * 8;
-    vkStream->handleMapping()->mapHandles_u64_VkValidationCacheEXT(&cgen_var_367, (VkValidationCacheEXT*)&forUnmarshaling->validationCache, 1);
 }
 
 #endif
@@ -13729,20 +7018,6 @@ void reservedmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (const VkDescriptorBindingFlagsEXT*)forMarshaling->pBindingFlags, forMarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT));
     *ptr += forMarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT);
-}
-
-void reservedunmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetLayoutBindingFlagsCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->bindingCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkDescriptorBindingFlagsEXT*)forUnmarshaling->pBindingFlags, *ptr, forUnmarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT));
-    *ptr += forUnmarshaling->bindingCount * sizeof(const VkDescriptorBindingFlagsEXT);
 }
 
 void reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
@@ -13792,56 +7067,6 @@ void reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
     memcpy(*ptr, (VkBool32*)&forMarshaling->descriptorBindingVariableDescriptorCount, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
     memcpy(*ptr, (VkBool32*)&forMarshaling->runtimeDescriptorArray, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-}
-
-void reservedunmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDescriptorIndexingFeaturesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInputAttachmentArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderUniformTexelBufferArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageTexelBufferArrayDynamicIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderUniformBufferArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderSampledImageArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageBufferArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInputAttachmentArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderUniformTexelBufferArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageTexelBufferArrayNonUniformIndexing, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingUniformBufferUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingSampledImageUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingStorageImageUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingStorageBufferUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingUniformTexelBufferUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingStorageTexelBufferUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingUpdateUnusedWhilePending, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingPartiallyBound, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->descriptorBindingVariableDescriptorCount, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->runtimeDescriptorArray, *ptr, sizeof(VkBool32));
     *ptr += sizeof(VkBool32);
 }
 
@@ -13901,62 +7126,6 @@ void reservedmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceDescriptorIndexingPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxUpdateAfterBindDescriptorsInAllPools, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((VkBool32*)&forUnmarshaling->shaderUniformBufferArrayNonUniformIndexingNative, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderSampledImageArrayNonUniformIndexingNative, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageBufferArrayNonUniformIndexingNative, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderStorageImageArrayNonUniformIndexingNative, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->shaderInputAttachmentArrayNonUniformIndexingNative, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->robustBufferAccessUpdateAfterBind, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((VkBool32*)&forUnmarshaling->quadDivergentImplicitLod, *ptr, sizeof(VkBool32));
-    *ptr += sizeof(VkBool32);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindSamplers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindUniformBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindStorageBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindSampledImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindStorageImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageDescriptorUpdateAfterBindInputAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxPerStageUpdateAfterBindResources, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindSamplers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindUniformBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindUniformBuffersDynamic, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindStorageBuffers, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindStorageBuffersDynamic, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindSampledImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindStorageImages, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxDescriptorSetUpdateAfterBindInputAttachments, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetVariableDescriptorCountAllocateInfoEXT* forMarshaling,
@@ -13971,20 +7140,6 @@ void reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
     *ptr += forMarshaling->descriptorSetCount * sizeof(const uint32_t);
 }
 
-void reservedunmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetVariableDescriptorCountAllocateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->descriptorSetCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)forUnmarshaling->pDescriptorCounts, *ptr, forUnmarshaling->descriptorSetCount * sizeof(const uint32_t));
-    *ptr += forUnmarshaling->descriptorSetCount * sizeof(const uint32_t);
-}
-
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
     VulkanStreamGuest* vkStream,
     const VkDescriptorSetVariableDescriptorCountLayoutSupportEXT* forMarshaling,
@@ -13994,18 +7149,6 @@ void reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->maxVariableDescriptorCount, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(
-    VulkanStreamGuest* vkStream,
-    VkDescriptorSetVariableDescriptorCountLayoutSupportEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxVariableDescriptorCount, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -14025,18 +7168,6 @@ void reservedmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     *ptr += sizeof(VkQueueGlobalPriorityEXT);
 }
 
-void reservedunmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkDeviceQueueGlobalPriorityCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkQueueGlobalPriorityEXT*)&forUnmarshaling->globalPriority, *ptr, sizeof(VkQueueGlobalPriorityEXT));
-    *ptr += sizeof(VkQueueGlobalPriorityEXT);
-}
-
 #endif
 #ifdef VK_EXT_external_memory_host
 void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
@@ -14050,39 +7181,13 @@ void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
     memcpy(*ptr, (VkExternalMemoryHandleTypeFlagBits*)&forMarshaling->handleType, sizeof(VkExternalMemoryHandleTypeFlagBits));
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
     // WARNING PTR CHECK
-    uint64_t cgen_var_368 = (uint64_t)(uintptr_t)forMarshaling->pHostPointer;
-    memcpy((*ptr), &cgen_var_368, 8);
+    uint64_t cgen_var_184 = (uint64_t)(uintptr_t)forMarshaling->pHostPointer;
+    memcpy((*ptr), &cgen_var_184, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pHostPointer)
     {
         memcpy(*ptr, (void*)forMarshaling->pHostPointer, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-}
-
-void reservedunmarshal_VkImportMemoryHostPointerInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkImportMemoryHostPointerInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkExternalMemoryHandleTypeFlagBits*)&forUnmarshaling->handleType, *ptr, sizeof(VkExternalMemoryHandleTypeFlagBits));
-    *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
-    // WARNING PTR CHECK
-    void* check_pHostPointer;
-    memcpy((void*)check_pHostPointer, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pHostPointer);
-    *ptr += 8;
-    if (forUnmarshaling->pHostPointer)
-    {
-        if (!(check_pHostPointer))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pHostPointer inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pHostPointer, *ptr, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
 }
@@ -14099,18 +7204,6 @@ void reservedmarshal_VkMemoryHostPointerPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkMemoryHostPointerPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkMemoryHostPointerPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->memoryTypeBits, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     VulkanStreamGuest* vkStream,
     const VkPhysicalDeviceExternalMemoryHostPropertiesEXT* forMarshaling,
@@ -14120,18 +7213,6 @@ void reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (VkDeviceSize*)&forMarshaling->minImportedHostPointerAlignment, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-}
-
-void reservedunmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceExternalMemoryHostPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkDeviceSize*)&forUnmarshaling->minImportedHostPointerAlignment, *ptr, sizeof(VkDeviceSize));
     *ptr += sizeof(VkDeviceSize);
 }
 
@@ -14177,44 +7258,6 @@ void reservedmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceShaderCorePropertiesAMD* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->shaderEngineCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->shaderArraysPerEngineCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->computeUnitsPerShaderArray, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->simdPerComputeUnit, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->wavefrontsPerSimd, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->wavefrontSize, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->sgprsPerSimd, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->minSgprAllocation, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxSgprAllocation, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->sgprAllocationGranularity, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->vgprsPerSimd, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->minVgprAllocation, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->maxVgprAllocation, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->vgprAllocationGranularity, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 #endif
 #ifdef VK_EXT_vertex_attribute_divisor
 void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
@@ -14229,18 +7272,6 @@ void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
-    VulkanStreamGuest* vkStream,
-    VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->maxVertexAttribDivisor, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkVertexInputBindingDivisorDescriptionEXT(
     VulkanStreamGuest* vkStream,
     const VkVertexInputBindingDivisorDescriptionEXT* forMarshaling,
@@ -14249,17 +7280,6 @@ void reservedmarshal_VkVertexInputBindingDivisorDescriptionEXT(
     memcpy(*ptr, (uint32_t*)&forMarshaling->binding, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
     memcpy(*ptr, (uint32_t*)&forMarshaling->divisor, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkVertexInputBindingDivisorDescriptionEXT(
-    VulkanStreamGuest* vkStream,
-    VkVertexInputBindingDivisorDescriptionEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((uint32_t*)&forUnmarshaling->binding, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    memcpy((uint32_t*)&forUnmarshaling->divisor, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -14279,22 +7299,6 @@ void reservedmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     }
 }
 
-void reservedunmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
-    VulkanStreamGuest* vkStream,
-    VkPipelineVertexInputDivisorStateCreateInfoEXT* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->vertexBindingDivisorCount, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)forUnmarshaling->vertexBindingDivisorCount; ++i)
-    {
-        reservedunmarshal_VkVertexInputBindingDivisorDescriptionEXT(vkStream, (VkVertexInputBindingDivisorDescriptionEXT*)(forUnmarshaling->pVertexBindingDivisors + i), ptr);
-    }
-}
-
 #endif
 #ifdef VK_NV_shader_subgroup_partitioned
 #endif
@@ -14311,18 +7315,6 @@ void reservedmarshal_VkQueueFamilyCheckpointPropertiesNV(
     *ptr += sizeof(VkPipelineStageFlags);
 }
 
-void reservedunmarshal_VkQueueFamilyCheckpointPropertiesNV(
-    VulkanStreamGuest* vkStream,
-    VkQueueFamilyCheckpointPropertiesNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineStageFlags*)&forUnmarshaling->checkpointExecutionStageMask, *ptr, sizeof(VkPipelineStageFlags));
-    *ptr += sizeof(VkPipelineStageFlags);
-}
-
 void reservedmarshal_VkCheckpointDataNV(
     VulkanStreamGuest* vkStream,
     const VkCheckpointDataNV* forMarshaling,
@@ -14334,39 +7326,13 @@ void reservedmarshal_VkCheckpointDataNV(
     memcpy(*ptr, (VkPipelineStageFlagBits*)&forMarshaling->stage, sizeof(VkPipelineStageFlagBits));
     *ptr += sizeof(VkPipelineStageFlagBits);
     // WARNING PTR CHECK
-    uint64_t cgen_var_370 = (uint64_t)(uintptr_t)forMarshaling->pCheckpointMarker;
-    memcpy((*ptr), &cgen_var_370, 8);
+    uint64_t cgen_var_185 = (uint64_t)(uintptr_t)forMarshaling->pCheckpointMarker;
+    memcpy((*ptr), &cgen_var_185, 8);
     android::base::Stream::toBe64((uint8_t*)(*ptr));
     *ptr += 8;
     if (forMarshaling->pCheckpointMarker)
     {
         memcpy(*ptr, (void*)forMarshaling->pCheckpointMarker, sizeof(uint8_t));
-        *ptr += sizeof(uint8_t);
-    }
-}
-
-void reservedunmarshal_VkCheckpointDataNV(
-    VulkanStreamGuest* vkStream,
-    VkCheckpointDataNV* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((VkPipelineStageFlagBits*)&forUnmarshaling->stage, *ptr, sizeof(VkPipelineStageFlagBits));
-    *ptr += sizeof(VkPipelineStageFlagBits);
-    // WARNING PTR CHECK
-    void* check_pCheckpointMarker;
-    memcpy((void*)check_pCheckpointMarker, (*ptr), 8);
-    android::base::Stream::fromBe64((uint8_t*)check_pCheckpointMarker);
-    *ptr += 8;
-    if (forUnmarshaling->pCheckpointMarker)
-    {
-        if (!(check_pCheckpointMarker))
-        {
-            fprintf(stderr, "fatal: forUnmarshaling->pCheckpointMarker inconsistent between guest and host\n");
-        }
-        memcpy((void*)forUnmarshaling->pCheckpointMarker, *ptr, sizeof(uint8_t));
         *ptr += sizeof(uint8_t);
     }
 }
@@ -14387,18 +7353,6 @@ void reservedmarshal_VkImportColorBufferGOOGLE(
     *ptr += sizeof(uint32_t);
 }
 
-void reservedunmarshal_VkImportColorBufferGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportColorBufferGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->colorBuffer, *ptr, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
 void reservedmarshal_VkImportBufferGOOGLE(
     VulkanStreamGuest* vkStream,
     const VkImportBufferGOOGLE* forMarshaling,
@@ -14408,18 +7362,6 @@ void reservedmarshal_VkImportBufferGOOGLE(
     *ptr += sizeof(VkStructureType);
     reservedmarshal_extension_struct(vkStream, forMarshaling->pNext, ptr);
     memcpy(*ptr, (uint32_t*)&forMarshaling->buffer, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkImportBufferGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportBufferGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint32_t*)&forUnmarshaling->buffer, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -14440,26 +7382,6 @@ void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     memcpy(*ptr, (VkImageTiling*)&forMarshaling->tiling, sizeof(VkImageTiling));
     *ptr += sizeof(VkImageTiling);
     memcpy(*ptr, (uint32_t*)&forMarshaling->tilingParameter, sizeof(uint32_t));
-    *ptr += sizeof(uint32_t);
-}
-
-void reservedunmarshal_VkImportPhysicalAddressGOOGLE(
-    VulkanStreamGuest* vkStream,
-    VkImportPhysicalAddressGOOGLE* forUnmarshaling,
-    uint8_t** ptr)
-{
-    memcpy((VkStructureType*)&forUnmarshaling->sType, *ptr, sizeof(VkStructureType));
-    *ptr += sizeof(VkStructureType);
-    reservedunmarshal_extension_struct(vkStream, (void*)(forUnmarshaling->pNext), ptr);
-    memcpy((uint64_t*)&forUnmarshaling->physicalAddress, *ptr, sizeof(uint64_t));
-    *ptr += sizeof(uint64_t);
-    memcpy((VkDeviceSize*)&forUnmarshaling->size, *ptr, sizeof(VkDeviceSize));
-    *ptr += sizeof(VkDeviceSize);
-    memcpy((VkFormat*)&forUnmarshaling->format, *ptr, sizeof(VkFormat));
-    *ptr += sizeof(VkFormat);
-    memcpy((VkImageTiling*)&forUnmarshaling->tiling, *ptr, sizeof(VkImageTiling));
-    *ptr += sizeof(VkImageTiling);
-    memcpy((uint32_t*)&forUnmarshaling->tilingParameter, *ptr, sizeof(uint32_t));
     *ptr += sizeof(uint32_t);
 }
 
@@ -14486,7 +7408,7 @@ void reservedmarshal_extension_struct(
     uint8_t** ptr)
 {
     VkInstanceCreateInfo* structAccess = (VkInstanceCreateInfo*)(structExtension);
-    size_t currExtSize = goldfish_vk_extension_struct_size_with_stream_features(vkStream->getFeatureBits(), structExtension);
+    uint32_t currExtSize = goldfish_vk_extension_struct_size_with_stream_features(vkStream->getFeatureBits(), structExtension);
     if (!currExtSize && structExtension)
     {
         // unknown struct extension; skip and call on its pNext field
@@ -15166,705 +8088,6 @@ void reservedmarshal_extension_struct(
         case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE:
         {
             reservedmarshal_VkImportPhysicalAddressGOOGLE(vkStream, reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension), ptr);
-            break;
-        }
-#endif
-        default:
-        {
-            // fatal; the switch is only taken if the extension struct is known
-            abort();
-        }
-    }
-}
-
-void reservedunmarshal_extension_struct(
-    VulkanStreamGuest* vkStream,
-    void* structExtension_out,
-    uint8_t** ptr)
-{
-    VkInstanceCreateInfo* structAccess = (VkInstanceCreateInfo*)(structExtension_out);
-    size_t currExtSize = goldfish_vk_extension_struct_size_with_stream_features(vkStream->getFeatureBits(), structExtension_out);
-    if (!currExtSize && structExtension_out)
-    {
-        // unknown struct extension; skip and call on its pNext field
-        reservedunmarshal_extension_struct(vkStream, (void*)structAccess->pNext, ptr);
-        return;
-    }
-    else
-    {
-        // known or null extension struct
-        memcpy(&currExtSize, *ptr, sizeof(uint32_t));;
-        android::base::Stream::fromBe32((uint8_t*)&currExtSize); *ptr += sizeof(uint32_t);
-        if (!currExtSize)
-        {
-            // exit if this was a null extension struct (size == 0 in this branch)
-            return;
-        }
-    }
-    uint64_t pNext_placeholder;
-    memcpy((&pNext_placeholder), *ptr, sizeof(VkStructureType)); *ptr += sizeof(VkStructureType);
-    (void)pNext_placeholder;
-    if (!structExtension_out)
-    {
-        return;
-    }
-    uint32_t structType = (uint32_t)goldfish_vk_struct_type(structExtension_out);
-    switch(structType)
-    {
-#ifdef VK_VERSION_1_1
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDeviceSubgroupProperties(vkStream, reinterpret_cast<VkPhysicalDeviceSubgroupProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDevice16BitStorageFeatures(vkStream, reinterpret_cast<VkPhysicalDevice16BitStorageFeatures*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS:
-        {
-            reservedunmarshal_VkMemoryDedicatedRequirements(vkStream, reinterpret_cast<VkMemoryDedicatedRequirements*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO:
-        {
-            reservedunmarshal_VkMemoryDedicatedAllocateInfo(vkStream, reinterpret_cast<VkMemoryDedicatedAllocateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO:
-        {
-            reservedunmarshal_VkMemoryAllocateFlagsInfo(vkStream, reinterpret_cast<VkMemoryAllocateFlagsInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO:
-        {
-            reservedunmarshal_VkDeviceGroupRenderPassBeginInfo(vkStream, reinterpret_cast<VkDeviceGroupRenderPassBeginInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO:
-        {
-            reservedunmarshal_VkDeviceGroupCommandBufferBeginInfo(vkStream, reinterpret_cast<VkDeviceGroupCommandBufferBeginInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_SUBMIT_INFO:
-        {
-            reservedunmarshal_VkDeviceGroupSubmitInfo(vkStream, reinterpret_cast<VkDeviceGroupSubmitInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO:
-        {
-            reservedunmarshal_VkDeviceGroupBindSparseInfo(vkStream, reinterpret_cast<VkDeviceGroupBindSparseInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO:
-        {
-            reservedunmarshal_VkBindBufferMemoryDeviceGroupInfo(vkStream, reinterpret_cast<VkBindBufferMemoryDeviceGroupInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO:
-        {
-            reservedunmarshal_VkBindImageMemoryDeviceGroupInfo(vkStream, reinterpret_cast<VkBindImageMemoryDeviceGroupInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO:
-        {
-            reservedunmarshal_VkDeviceGroupDeviceCreateInfo(vkStream, reinterpret_cast<VkDeviceGroupDeviceCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2:
-        {
-            reservedunmarshal_VkPhysicalDeviceFeatures2(vkStream, reinterpret_cast<VkPhysicalDeviceFeatures2*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDevicePointClippingProperties(vkStream, reinterpret_cast<VkPhysicalDevicePointClippingProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO:
-        {
-            reservedunmarshal_VkRenderPassInputAttachmentAspectCreateInfo(vkStream, reinterpret_cast<VkRenderPassInputAttachmentAspectCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO:
-        {
-            reservedunmarshal_VkImageViewUsageCreateInfo(vkStream, reinterpret_cast<VkImageViewUsageCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO:
-        {
-            reservedunmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(vkStream, reinterpret_cast<VkPipelineTessellationDomainOriginStateCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO:
-        {
-            reservedunmarshal_VkRenderPassMultiviewCreateInfo(vkStream, reinterpret_cast<VkRenderPassMultiviewCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceMultiviewFeatures(vkStream, reinterpret_cast<VkPhysicalDeviceMultiviewFeatures*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDeviceMultiviewProperties(vkStream, reinterpret_cast<VkPhysicalDeviceMultiviewProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceVariablePointerFeatures(vkStream, reinterpret_cast<VkPhysicalDeviceVariablePointerFeatures*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceProtectedMemoryFeatures(vkStream, reinterpret_cast<VkPhysicalDeviceProtectedMemoryFeatures*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDeviceProtectedMemoryProperties(vkStream, reinterpret_cast<VkPhysicalDeviceProtectedMemoryProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO:
-        {
-            reservedunmarshal_VkProtectedSubmitInfo(vkStream, reinterpret_cast<VkProtectedSubmitInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_INFO:
-        {
-            reservedunmarshal_VkSamplerYcbcrConversionInfo(vkStream, reinterpret_cast<VkSamplerYcbcrConversionInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_BIND_IMAGE_PLANE_MEMORY_INFO:
-        {
-            reservedunmarshal_VkBindImagePlaneMemoryInfo(vkStream, reinterpret_cast<VkBindImagePlaneMemoryInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO:
-        {
-            reservedunmarshal_VkImagePlaneMemoryRequirementsInfo(vkStream, reinterpret_cast<VkImagePlaneMemoryRequirementsInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(vkStream, reinterpret_cast<VkPhysicalDeviceSamplerYcbcrConversionFeatures*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES:
-        {
-            reservedunmarshal_VkSamplerYcbcrConversionImageFormatProperties(vkStream, reinterpret_cast<VkSamplerYcbcrConversionImageFormatProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO:
-        {
-            reservedunmarshal_VkPhysicalDeviceExternalImageFormatInfo(vkStream, reinterpret_cast<VkPhysicalDeviceExternalImageFormatInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXTERNAL_IMAGE_FORMAT_PROPERTIES:
-        {
-            reservedunmarshal_VkExternalImageFormatProperties(vkStream, reinterpret_cast<VkExternalImageFormatProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDeviceIDProperties(vkStream, reinterpret_cast<VkPhysicalDeviceIDProperties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO:
-        {
-            reservedunmarshal_VkExternalMemoryImageCreateInfo(vkStream, reinterpret_cast<VkExternalMemoryImageCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO:
-        {
-            reservedunmarshal_VkExternalMemoryBufferCreateInfo(vkStream, reinterpret_cast<VkExternalMemoryBufferCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO:
-        {
-            reservedunmarshal_VkExportMemoryAllocateInfo(vkStream, reinterpret_cast<VkExportMemoryAllocateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO:
-        {
-            reservedunmarshal_VkExportFenceCreateInfo(vkStream, reinterpret_cast<VkExportFenceCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO:
-        {
-            reservedunmarshal_VkExportSemaphoreCreateInfo(vkStream, reinterpret_cast<VkExportSemaphoreCreateInfo*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES:
-        {
-            reservedunmarshal_VkPhysicalDeviceMaintenance3Properties(vkStream, reinterpret_cast<VkPhysicalDeviceMaintenance3Properties*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceShaderDrawParameterFeatures(vkStream, reinterpret_cast<VkPhysicalDeviceShaderDrawParameterFeatures*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_swapchain
-        case VK_STRUCTURE_TYPE_IMAGE_SWAPCHAIN_CREATE_INFO_KHR:
-        {
-            reservedunmarshal_VkImageSwapchainCreateInfoKHR(vkStream, reinterpret_cast<VkImageSwapchainCreateInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR:
-        {
-            reservedunmarshal_VkBindImageMemorySwapchainInfoKHR(vkStream, reinterpret_cast<VkBindImageMemorySwapchainInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_INFO_KHR:
-        {
-            reservedunmarshal_VkDeviceGroupPresentInfoKHR(vkStream, reinterpret_cast<VkDeviceGroupPresentInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR:
-        {
-            reservedunmarshal_VkDeviceGroupSwapchainCreateInfoKHR(vkStream, reinterpret_cast<VkDeviceGroupSwapchainCreateInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_display_swapchain
-        case VK_STRUCTURE_TYPE_DISPLAY_PRESENT_INFO_KHR:
-        {
-            reservedunmarshal_VkDisplayPresentInfoKHR(vkStream, reinterpret_cast<VkDisplayPresentInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_external_memory_win32
-        case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR:
-        {
-            reservedunmarshal_VkImportMemoryWin32HandleInfoKHR(vkStream, reinterpret_cast<VkImportMemoryWin32HandleInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR:
-        {
-            reservedunmarshal_VkExportMemoryWin32HandleInfoKHR(vkStream, reinterpret_cast<VkExportMemoryWin32HandleInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_external_memory_fd
-        case VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR:
-        {
-            reservedunmarshal_VkImportMemoryFdInfoKHR(vkStream, reinterpret_cast<VkImportMemoryFdInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_win32_keyed_mutex
-        case VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR:
-        {
-            reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(vkStream, reinterpret_cast<VkWin32KeyedMutexAcquireReleaseInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_external_semaphore_win32
-        case VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR:
-        {
-            reservedunmarshal_VkExportSemaphoreWin32HandleInfoKHR(vkStream, reinterpret_cast<VkExportSemaphoreWin32HandleInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR:
-        {
-            reservedunmarshal_VkD3D12FenceSubmitInfoKHR(vkStream, reinterpret_cast<VkD3D12FenceSubmitInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_push_descriptor
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR:
-        {
-            reservedunmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(vkStream, reinterpret_cast<VkPhysicalDevicePushDescriptorPropertiesKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_incremental_present
-        case VK_STRUCTURE_TYPE_PRESENT_REGIONS_KHR:
-        {
-            reservedunmarshal_VkPresentRegionsKHR(vkStream, reinterpret_cast<VkPresentRegionsKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_shared_presentable_image
-        case VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR:
-        {
-            reservedunmarshal_VkSharedPresentSurfaceCapabilitiesKHR(vkStream, reinterpret_cast<VkSharedPresentSurfaceCapabilitiesKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_external_fence_win32
-        case VK_STRUCTURE_TYPE_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR:
-        {
-            reservedunmarshal_VkExportFenceWin32HandleInfoKHR(vkStream, reinterpret_cast<VkExportFenceWin32HandleInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_image_format_list
-        case VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR:
-        {
-            reservedunmarshal_VkImageFormatListCreateInfoKHR(vkStream, reinterpret_cast<VkImageFormatListCreateInfoKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_8bit_storage
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR:
-        {
-            reservedunmarshal_VkPhysicalDevice8BitStorageFeaturesKHR(vkStream, reinterpret_cast<VkPhysicalDevice8BitStorageFeaturesKHR*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_KHR_shader_float16_int8
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES:
-        {
-            reservedunmarshal_VkPhysicalDeviceShaderFloat16Int8Features(vkStream, reinterpret_cast<VkPhysicalDeviceShaderFloat16Int8Features*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_ANDROID_native_buffer
-        case VK_STRUCTURE_TYPE_NATIVE_BUFFER_ANDROID:
-        {
-            reservedunmarshal_VkNativeBufferANDROID(vkStream, reinterpret_cast<VkNativeBufferANDROID*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_debug_report
-        case VK_STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkDebugReportCallbackCreateInfoEXT(vkStream, reinterpret_cast<VkDebugReportCallbackCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_AMD_rasterization_order
-        case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD:
-        {
-            reservedunmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(vkStream, reinterpret_cast<VkPipelineRasterizationStateRasterizationOrderAMD*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_dedicated_allocation
-        case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkDedicatedAllocationImageCreateInfoNV(vkStream, reinterpret_cast<VkDedicatedAllocationImageCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkDedicatedAllocationBufferCreateInfoNV(vkStream, reinterpret_cast<VkDedicatedAllocationBufferCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV:
-        {
-            reservedunmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(vkStream, reinterpret_cast<VkDedicatedAllocationMemoryAllocateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_AMD_texture_gather_bias_lod
-        case VK_STRUCTURE_TYPE_TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD:
-        {
-            reservedunmarshal_VkTextureLODGatherFormatPropertiesAMD(vkStream, reinterpret_cast<VkTextureLODGatherFormatPropertiesAMD*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_external_memory
-        case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkExternalMemoryImageCreateInfoNV(vkStream, reinterpret_cast<VkExternalMemoryImageCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO_NV:
-        {
-            reservedunmarshal_VkExportMemoryAllocateInfoNV(vkStream, reinterpret_cast<VkExportMemoryAllocateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_external_memory_win32
-        case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV:
-        {
-            reservedunmarshal_VkImportMemoryWin32HandleInfoNV(vkStream, reinterpret_cast<VkImportMemoryWin32HandleInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV:
-        {
-            reservedunmarshal_VkExportMemoryWin32HandleInfoNV(vkStream, reinterpret_cast<VkExportMemoryWin32HandleInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_win32_keyed_mutex
-        case VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV:
-        {
-            reservedunmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(vkStream, reinterpret_cast<VkWin32KeyedMutexAcquireReleaseInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_validation_flags
-        case VK_STRUCTURE_TYPE_VALIDATION_FLAGS_EXT:
-        {
-            reservedunmarshal_VkValidationFlagsEXT(vkStream, reinterpret_cast<VkValidationFlagsEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_conditional_rendering
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceConditionalRenderingFeaturesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT:
-        {
-            reservedunmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(vkStream, reinterpret_cast<VkCommandBufferInheritanceConditionalRenderingInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_clip_space_w_scaling
-        case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkPipelineViewportWScalingStateCreateInfoNV(vkStream, reinterpret_cast<VkPipelineViewportWScalingStateCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_display_control
-        case VK_STRUCTURE_TYPE_SWAPCHAIN_COUNTER_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkSwapchainCounterCreateInfoEXT(vkStream, reinterpret_cast<VkSwapchainCounterCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_GOOGLE_display_timing
-        case VK_STRUCTURE_TYPE_PRESENT_TIMES_INFO_GOOGLE:
-        {
-            reservedunmarshal_VkPresentTimesInfoGOOGLE(vkStream, reinterpret_cast<VkPresentTimesInfoGOOGLE*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NVX_multiview_per_view_attributes
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX:
-        {
-            reservedunmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(vkStream, reinterpret_cast<VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_viewport_swizzle
-        case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(vkStream, reinterpret_cast<VkPipelineViewportSwizzleStateCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_discard_rectangles
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceDiscardRectanglePropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(vkStream, reinterpret_cast<VkPipelineDiscardRectangleStateCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_conservative_rasterization
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceConservativeRasterizationPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(vkStream, reinterpret_cast<VkPipelineRasterizationConservativeStateCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_debug_utils
-        case VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkDebugUtilsMessengerCreateInfoEXT(vkStream, reinterpret_cast<VkDebugUtilsMessengerCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_ANDROID_external_memory_android_hardware_buffer
-        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID:
-        {
-            reservedunmarshal_VkAndroidHardwareBufferUsageANDROID(vkStream, reinterpret_cast<VkAndroidHardwareBufferUsageANDROID*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID:
-        {
-            reservedunmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(vkStream, reinterpret_cast<VkAndroidHardwareBufferFormatPropertiesANDROID*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID:
-        {
-            reservedunmarshal_VkImportAndroidHardwareBufferInfoANDROID(vkStream, reinterpret_cast<VkImportAndroidHardwareBufferInfoANDROID*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID:
-        {
-            reservedunmarshal_VkExternalFormatANDROID(vkStream, reinterpret_cast<VkExternalFormatANDROID*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_sampler_filter_minmax
-        case VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkSamplerReductionModeCreateInfoEXT(vkStream, reinterpret_cast<VkSamplerReductionModeCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_sample_locations
-        case VK_STRUCTURE_TYPE_SAMPLE_LOCATIONS_INFO_EXT:
-        {
-            reservedunmarshal_VkSampleLocationsInfoEXT(vkStream, reinterpret_cast<VkSampleLocationsInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT:
-        {
-            reservedunmarshal_VkRenderPassSampleLocationsBeginInfoEXT(vkStream, reinterpret_cast<VkRenderPassSampleLocationsBeginInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(vkStream, reinterpret_cast<VkPipelineSampleLocationsStateCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceSampleLocationsPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_blend_operation_advanced
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(vkStream, reinterpret_cast<VkPipelineColorBlendAdvancedStateCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_fragment_coverage_to_color
-        case VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkPipelineCoverageToColorStateCreateInfoNV(vkStream, reinterpret_cast<VkPipelineCoverageToColorStateCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_framebuffer_mixed_samples
-        case VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV:
-        {
-            reservedunmarshal_VkPipelineCoverageModulationStateCreateInfoNV(vkStream, reinterpret_cast<VkPipelineCoverageModulationStateCreateInfoNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_validation_cache
-        case VK_STRUCTURE_TYPE_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkShaderModuleValidationCacheCreateInfoEXT(vkStream, reinterpret_cast<VkShaderModuleValidationCacheCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_descriptor_indexing
-        case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(vkStream, reinterpret_cast<VkDescriptorSetLayoutBindingFlagsCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceDescriptorIndexingFeaturesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceDescriptorIndexingFeaturesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceDescriptorIndexingPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceDescriptorIndexingPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_EXT:
-        {
-            reservedunmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(vkStream, reinterpret_cast<VkDescriptorSetVariableDescriptorCountAllocateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_EXT:
-        {
-            reservedunmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(vkStream, reinterpret_cast<VkDescriptorSetVariableDescriptorCountLayoutSupportEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_global_priority
-        case VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(vkStream, reinterpret_cast<VkDeviceQueueGlobalPriorityCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_external_memory_host
-        case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT:
-        {
-            reservedunmarshal_VkImportMemoryHostPointerInfoEXT(vkStream, reinterpret_cast<VkImportMemoryHostPointerInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceExternalMemoryHostPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_AMD_shader_core_properties
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD:
-        {
-            reservedunmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(vkStream, reinterpret_cast<VkPhysicalDeviceShaderCorePropertiesAMD*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_EXT_vertex_attribute_divisor
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT:
-        {
-            reservedunmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(vkStream, reinterpret_cast<VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT:
-        {
-            reservedunmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(vkStream, reinterpret_cast<VkPipelineVertexInputDivisorStateCreateInfoEXT*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_NV_device_diagnostic_checkpoints
-        case VK_STRUCTURE_TYPE_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV:
-        {
-            reservedunmarshal_VkQueueFamilyCheckpointPropertiesNV(vkStream, reinterpret_cast<VkQueueFamilyCheckpointPropertiesNV*>(structExtension_out), ptr);
-            break;
-        }
-#endif
-#ifdef VK_GOOGLE_color_buffer
-        case VK_STRUCTURE_TYPE_IMPORT_COLOR_BUFFER_GOOGLE:
-        {
-            reservedunmarshal_VkImportColorBufferGOOGLE(vkStream, reinterpret_cast<VkImportColorBufferGOOGLE*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_IMPORT_BUFFER_GOOGLE:
-        {
-            reservedunmarshal_VkImportBufferGOOGLE(vkStream, reinterpret_cast<VkImportBufferGOOGLE*>(structExtension_out), ptr);
-            break;
-        }
-        case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE:
-        {
-            reservedunmarshal_VkImportPhysicalAddressGOOGLE(vkStream, reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out), ptr);
             break;
         }
 #endif
