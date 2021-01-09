@@ -92,6 +92,9 @@ public:
         return mStream->decRef();
     }
 
+    uint8_t* reserve(size_t size) {
+        return (uint8_t*)mStream->alloc(size);
+    }
 private:
     size_t oustandingWriteBuffer() const {
         return mWritePos;
@@ -204,6 +207,10 @@ void VulkanStreamGuest::incStreamRef() {
 
 bool VulkanStreamGuest::decStreamRef() {
     return mImpl->decStreamRef();
+}
+
+uint8_t* VulkanStreamGuest::reserve(size_t size) {
+    return mImpl->reserve(size);
 }
 
 VulkanCountingStream::VulkanCountingStream() : VulkanStreamGuest(nullptr) { }
