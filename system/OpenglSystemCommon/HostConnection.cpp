@@ -386,13 +386,13 @@ HostConnection::~HostConnection()
         close(m_rendernodeFd);
     }
 
-    if (m_vkEnc) {
-        m_vkEnc->decRef();
-    }
+    // if (m_vkEnc) {
+        // m_vkEnc->decRef();
+    // }
 
-    if (m_stream) {
-        m_stream->decRef();
-    }
+    // if (m_stream) {
+        // m_stream->decRef();
+    // }
 }
 
 // static

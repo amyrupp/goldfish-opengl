@@ -231,6 +231,7 @@ static void entry_vkGetDeviceQueue(
     AEMU_SCOPED_TRACE("vkGetDeviceQueue");
     auto vkEnc = HostConnection::get()->vkEncoder();
     vkEnc->vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, pQueue, true /* do lock */);
+    ResourceTracker::get()->addDeviceQueue(device, *pQueue);
 }
 static VkResult entry_vkQueueSubmit(
     VkQueue queue,
@@ -262,6 +263,9 @@ static VkResult entry_vkDeviceWaitIdle(
 {
     AEMU_SCOPED_TRACE("vkDeviceWaitIdle");
     auto vkEnc = HostConnection::get()->vkEncoder();
+
+    ResourceTracker::get()->syncDeviceQueues(vkEnc, device);
+
     VkResult vkDeviceWaitIdle_VkResult_return = (VkResult)0;
     vkDeviceWaitIdle_VkResult_return = vkEnc->vkDeviceWaitIdle(device, true /* do lock */);
     return vkDeviceWaitIdle_VkResult_return;

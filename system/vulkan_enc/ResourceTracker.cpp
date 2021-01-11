@@ -5199,6 +5199,8 @@ public:
 
         auto lastEncoder = q->lastUsedEncoder;
 
+        fprintf(stderr, "%s: queue %p lastEncoder: %p current: %p\n", __func__, q, lastEncoder, currentEncoder);
+
         if (lastEncoder == currentEncoder) return 0;
 
         currentEncoder->incRef();
@@ -5340,6 +5342,65 @@ public:
                it->second.enabledExtensions.end();
     }
 
+    void appendSubObject(void* goldfish_obj, void* val) {
+        struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+        struct goldfish_vk_subobject* o = new goldfish_vk_subobject;
+        o->next = nullptr;
+        o->obj = val;
+        if (!d->subObjects) {
+            d->subObjects = o;
+            return;
+        }
+
+        struct goldfish_vk_subobject* q = d->subObjects;
+        struct goldfish_vk_subobject* p = q;
+
+        while (q) {
+            p = q;
+            q = q->next;
+        }
+
+        p->next = o;
+    }
+
+    void eraseSubObjects(void* goldfish_obj) {
+        struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+        struct goldfish_vk_subobject* q = d->subObjects;
+        struct goldfish_vk_subobject* p = q;
+
+        while (q) {
+            p = q;
+            q = q->next;
+            delete p;
+        }
+    }
+
+    void forAllSubObjects(void* goldfish_obj, std::function<void(void*)> func) {
+        struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+        struct goldfish_vk_subobject* q = d->subObjects;
+        struct goldfish_vk_subobject* p = q;
+
+        while (q) {
+            p = q;
+            q = q->next;
+            func(p->obj);
+        }
+    }
+
+    void addDeviceQueue(VkDevice device, VkQueue queue) {
+        appendSubObject((void*)device, (void*)queue);
+    }
+
+    void syncDeviceQueues(VkEncoder* enc, VkDevice device) {
+        forAllSubObjects((void*)device,
+            [enc, this](void* queue) {
+            fprintf(stderr, "%s: sync a queue: %p\n", __func__, queue);
+                syncEncodersForQueue((VkQueue)queue, enc);
+            });
+    }
+
 private:
     mutable Lock mLock;
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
@@ -5459,6 +5520,14 @@ bool ResourceTracker::hasInstanceExtension(VkInstance instance, const std::strin
 }
 bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &name) const {
     return mImpl->hasDeviceExtension(device, name);
+}
+
+void ResourceTracker::addDeviceQueue(VkDevice device, VkQueue queue) {
+    mImpl->addDeviceQueue(device, queue);
+}
+
+void ResourceTracker::syncDeviceQueues(VkEncoder* enc, VkDevice device) {
+    mImpl->syncDeviceQueues(enc, device);
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
