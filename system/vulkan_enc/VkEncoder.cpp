@@ -295,7 +295,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
             for (uint32_t k = 0; k < (*(pPhysicalDeviceCount)); ++k)
             {
                 uint64_t tmpval = (uint64_t)(pPhysicalDevices[k]);
-                memcpy(cgen_var_12_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_12_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * (*(pPhysicalDeviceCount));
         }
@@ -2952,7 +2952,7 @@ VkResult VkEncoder::vkResetFences(
         for (uint32_t k = 0; k < ((fenceCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkFence(local_pFences[k]);
-            memcpy(cgen_var_151_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_151_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((fenceCount));
     }
@@ -3073,7 +3073,7 @@ VkResult VkEncoder::vkWaitForFences(
         for (uint32_t k = 0; k < ((fenceCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkFence(local_pFences[k]);
-            memcpy(cgen_var_159_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_159_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((fenceCount));
     }
@@ -5098,7 +5098,7 @@ VkResult VkEncoder::vkMergePipelineCaches(
         for (uint32_t k = 0; k < ((srcCacheCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkPipelineCache(local_pSrcCaches[k]);
-            memcpy(cgen_var_295_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_295_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((srcCacheCount));
     }
@@ -5223,7 +5223,7 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         for (uint32_t k = 0; k < ((createInfoCount)); ++k)
         {
             uint64_t tmpval = (uint64_t)(pPipelines[k]);
-            memcpy(cgen_var_302_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_302_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((createInfoCount));
     }
@@ -5358,7 +5358,7 @@ VkResult VkEncoder::vkCreateComputePipelines(
         for (uint32_t k = 0; k < ((createInfoCount)); ++k)
         {
             uint64_t tmpval = (uint64_t)(pPipelines[k]);
-            memcpy(cgen_var_310_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_310_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((createInfoCount));
     }
@@ -6252,7 +6252,7 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
         for (uint32_t k = 0; k < pAllocateInfo->descriptorSetCount; ++k)
         {
             uint64_t tmpval = (uint64_t)(pDescriptorSets[k]);
-            memcpy(cgen_var_368_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_368_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * pAllocateInfo->descriptorSetCount;
     }
@@ -6347,7 +6347,7 @@ VkResult VkEncoder::vkFreeDescriptorSets(
             for (uint32_t k = 0; k < ((descriptorSetCount)); ++k)
             {
                 uint64_t tmpval = get_host_u64_VkDescriptorSet(local_pDescriptorSets[k]);
-                memcpy(cgen_var_376_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_376_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * ((descriptorSetCount));
         }
@@ -7145,7 +7145,7 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
         for (uint32_t k = 0; k < pAllocateInfo->commandBufferCount; ++k)
         {
             uint64_t tmpval = (uint64_t)(pCommandBuffers[k]);
-            memcpy(cgen_var_423_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_423_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * pAllocateInfo->commandBufferCount;
     }
@@ -7240,7 +7240,7 @@ void VkEncoder::vkFreeCommandBuffers(
             for (uint32_t k = 0; k < ((commandBufferCount)); ++k)
             {
                 uint64_t tmpval = get_host_u64_VkCommandBuffer(local_pCommandBuffers[k]);
-                memcpy(cgen_var_431_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_431_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * ((commandBufferCount));
         }
@@ -8043,7 +8043,7 @@ void VkEncoder::vkCmdBindDescriptorSets(
         for (uint32_t k = 0; k < ((descriptorSetCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkDescriptorSet(local_pDescriptorSets[k]);
-            memcpy(cgen_var_465_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_465_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((descriptorSetCount));
     }
@@ -8181,7 +8181,7 @@ void VkEncoder::vkCmdBindVertexBuffers(
         for (uint32_t k = 0; k < ((bindingCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkBuffer(local_pBuffers[k]);
-            memcpy(cgen_var_473_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_473_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((bindingCount));
     }
@@ -9839,7 +9839,7 @@ void VkEncoder::vkCmdWaitEvents(
         for (uint32_t k = 0; k < ((eventCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkEvent(local_pEvents[k]);
-            memcpy(cgen_var_557_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_557_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((eventCount));
     }
@@ -10614,7 +10614,7 @@ void VkEncoder::vkCmdExecuteCommands(
         for (uint32_t k = 0; k < ((commandBufferCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkCommandBuffer(local_pCommandBuffers[k]);
-            memcpy(cgen_var_595_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_595_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((commandBufferCount));
     }
@@ -13261,7 +13261,7 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
             for (uint32_t k = 0; k < (*(pSwapchainImageCount)); ++k)
             {
                 uint64_t tmpval = (uint64_t)(pSwapchainImages[k]);
-                memcpy(cgen_var_737_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_737_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * (*(pSwapchainImageCount));
         }
@@ -14042,7 +14042,7 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
             for (uint32_t k = 0; k < (*(pDisplayCount)); ++k)
             {
                 uint64_t tmpval = (uint64_t)(pDisplays[k]);
-                memcpy(cgen_var_786_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_786_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * (*(pDisplayCount));
         }
@@ -14572,7 +14572,7 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
         for (uint32_t k = 0; k < ((swapchainCount)); ++k)
         {
             uint64_t tmpval = (uint64_t)(pSwapchains[k]);
-            memcpy(cgen_var_820_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_820_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((swapchainCount));
     }
@@ -19527,7 +19527,7 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
             for (uint32_t k = 0; k < ((waitSemaphoreCount)); ++k)
             {
                 uint64_t tmpval = get_host_u64_VkSemaphore(local_pWaitSemaphores[k]);
-                memcpy(cgen_var_1065_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_1065_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * ((waitSemaphoreCount));
         }
@@ -22351,7 +22351,7 @@ void VkEncoder::vkSetHdrMetadataEXT(
         for (uint32_t k = 0; k < ((swapchainCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkSwapchainKHR(local_pSwapchains[k]);
-            memcpy(cgen_var_1223_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_1223_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((swapchainCount));
     }
@@ -23664,7 +23664,7 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
         for (uint32_t k = 0; k < ((srcCacheCount)); ++k)
         {
             uint64_t tmpval = get_host_u64_VkValidationCacheEXT(local_pSrcCaches[k]);
-            memcpy(cgen_var_1289_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_1289_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *streamPtrPtr += 8 * ((srcCacheCount));
     }
@@ -24536,7 +24536,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             for (uint32_t k = 0; k < ((bufferViewCount)); ++k)
             {
                 uint64_t tmpval = get_host_u64_VkBufferView(local_pBufferViews[k]);
-                memcpy(cgen_var_1343_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_1343_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *streamPtrPtr += 8 * ((bufferViewCount));
         }
