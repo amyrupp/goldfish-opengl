@@ -839,7 +839,7 @@ void reservedmarshal_VkSubmitInfo(
         for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
-            memcpy(cgen_var_11_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_11_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->waitSemaphoreCount;
     }
@@ -853,7 +853,7 @@ void reservedmarshal_VkSubmitInfo(
         for (uint32_t k = 0; k < forMarshaling->commandBufferCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkCommandBuffer(forMarshaling->pCommandBuffers[k]);
-            memcpy(cgen_var_12_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_12_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->commandBufferCount;
     }
@@ -865,7 +865,7 @@ void reservedmarshal_VkSubmitInfo(
         for (uint32_t k = 0; k < forMarshaling->signalSemaphoreCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSemaphore(forMarshaling->pSignalSemaphores[k]);
-            memcpy(cgen_var_13_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_13_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->signalSemaphoreCount;
     }
@@ -1087,7 +1087,7 @@ void reservedmarshal_VkBindSparseInfo(
         for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
-            memcpy(cgen_var_20_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_20_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->waitSemaphoreCount;
     }
@@ -1117,7 +1117,7 @@ void reservedmarshal_VkBindSparseInfo(
         for (uint32_t k = 0; k < forMarshaling->signalSemaphoreCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSemaphore(forMarshaling->pSignalSemaphores[k]);
-            memcpy(cgen_var_21_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_21_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->signalSemaphoreCount;
     }
@@ -2044,7 +2044,7 @@ void reservedmarshal_VkPipelineLayoutCreateInfo(
         for (uint32_t k = 0; k < forMarshaling->setLayoutCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDescriptorSetLayout(forMarshaling->pSetLayouts[k]);
-            memcpy(cgen_var_51_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_51_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->setLayoutCount;
     }
@@ -2126,7 +2126,7 @@ void reservedmarshal_VkDescriptorSetLayoutBinding(
             for (uint32_t k = 0; k < forMarshaling->descriptorCount; ++k)
             {
                 uint64_t tmpval = get_host_u64_VkSampler(forMarshaling->pImmutableSamplers[k]);
-                memcpy(cgen_var_53_ptr, &tmpval, sizeof(uint64_t));
+                memcpy(cgen_var_53_ptr + k * 8, &tmpval, sizeof(uint64_t));
             }
             *ptr += 8 * forMarshaling->descriptorCount;
         }
@@ -2206,7 +2206,7 @@ void reservedmarshal_VkDescriptorSetAllocateInfo(
         for (uint32_t k = 0; k < forMarshaling->descriptorSetCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDescriptorSetLayout(forMarshaling->pSetLayouts[k]);
-            memcpy(cgen_var_55_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_55_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->descriptorSetCount;
     }
@@ -2312,7 +2312,7 @@ void reservedmarshal_VkWriteDescriptorSet(
                 for (uint32_t k = 0; k < forMarshaling->descriptorCount; ++k)
                 {
                     uint64_t tmpval = get_host_u64_VkBufferView(forMarshaling->pTexelBufferView[k]);
-                    memcpy(cgen_var_63_ptr, &tmpval, sizeof(uint64_t));
+                    memcpy(cgen_var_63_ptr + k * 8, &tmpval, sizeof(uint64_t));
                 }
                 *ptr += 8 * forMarshaling->descriptorCount;
             }
@@ -2372,7 +2372,7 @@ void reservedmarshal_VkFramebufferCreateInfo(
         for (uint32_t k = 0; k < forMarshaling->attachmentCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkImageView(forMarshaling->pAttachments[k]);
-            memcpy(cgen_var_67_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_67_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->attachmentCount;
     }
@@ -3200,7 +3200,7 @@ void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
         for (uint32_t k = 0; k < forMarshaling->physicalDeviceCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkPhysicalDevice(forMarshaling->pPhysicalDevices[k]);
-            memcpy(cgen_var_85_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_85_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->physicalDeviceCount;
     }
@@ -4114,7 +4114,7 @@ void reservedmarshal_VkPresentInfoKHR(
         for (uint32_t k = 0; k < forMarshaling->waitSemaphoreCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSemaphore(forMarshaling->pWaitSemaphores[k]);
-            memcpy(cgen_var_97_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_97_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->waitSemaphoreCount;
     }
@@ -4126,7 +4126,7 @@ void reservedmarshal_VkPresentInfoKHR(
         for (uint32_t k = 0; k < forMarshaling->swapchainCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkSwapchainKHR(forMarshaling->pSwapchains[k]);
-            memcpy(cgen_var_98_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_98_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->swapchainCount;
     }
@@ -4719,7 +4719,7 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
         for (uint32_t k = 0; k < forMarshaling->acquireCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDeviceMemory(forMarshaling->pAcquireSyncs[k]);
-            memcpy(cgen_var_119_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_119_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->acquireCount;
     }
@@ -4735,7 +4735,7 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
         for (uint32_t k = 0; k < forMarshaling->releaseCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDeviceMemory(forMarshaling->pReleaseSyncs[k]);
-            memcpy(cgen_var_120_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_120_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->releaseCount;
     }
@@ -5845,7 +5845,7 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
         for (uint32_t k = 0; k < forMarshaling->acquireCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDeviceMemory(forMarshaling->pAcquireSyncs[k]);
-            memcpy(cgen_var_148_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_148_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->acquireCount;
     }
@@ -5861,7 +5861,7 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
         for (uint32_t k = 0; k < forMarshaling->releaseCount; ++k)
         {
             uint64_t tmpval = get_host_u64_VkDeviceMemory(forMarshaling->pReleaseSyncs[k]);
-            memcpy(cgen_var_149_ptr, &tmpval, sizeof(uint64_t));
+            memcpy(cgen_var_149_ptr + k * 8, &tmpval, sizeof(uint64_t));
         }
         *ptr += 8 * forMarshaling->releaseCount;
     }
