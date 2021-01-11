@@ -407,6 +407,9 @@ public:
         struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
         if (!cb) return;
         if (cb->lastUsedEncoder) { cb->lastUsedEncoder->decRef(); }
+        eraseSubObjects((void*)cb);
+        // if (cb->privateEncoder) { delete cb->privateEncoder; }
+        // if (cb->privateStream) { delete cb->privateStream; }
 
         AutoLock lock(mLock);
         info_VkCommandBuffer.erase(commandBuffer);
@@ -4515,23 +4518,59 @@ public:
 #endif
     }
 
+    void flushCommandBufferPendingCommandsBottomUp(void* context, VkQueue queue, const std::vector<VkCommandBuffer>& workingSet) {
+        if (workingSet.empty()) return;
+
+        std::vector<VkCommandBuffer> nextLevel;
+        for (auto cb : workingSet) {
+            forAllSubObjects((void*)cb, [&nextLevel](void* secondary) {
+                nextLevel.push_back((VkCommandBuffer)secondary);
+            });
+        }
+
+        flushCommandBufferPendingCommandsBottomUp(context, queue, nextLevel);
+
+        // After this point, everyone at the previous level has been flushed
+        for (auto cmdbuf : workingSet) {
+            struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(cmdbuf);
+
+            // There's no pending commands here, skip. (case 1)
+            if (!cb->privateStream) continue;
+
+            unsigned char* writtenPtr = 0;
+            size_t written = 0;
+            ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
+
+            // There's no pending commands here, skip. (case 2, stream created but no new recordings)
+            if (!written) continue;
+
+            // There are pending commands to flush.
+            VkEncoder* enc = (VkEncoder*)context;
+            enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, written, (const void*)writtenPtr, true /* do lock */);
+
+            // Reset this stream.
+            ((CommandBufferStagingStream*)cb->privateStream)->reset();
+        }
+    }
+
+    void resetCommandBufferPendingTopology(VkCommandBuffer cb) {
+        forAllSubObjects((void*)cb, [this, cb](void* secondary) {
+            this->resetCommandBufferPendingTopology((VkCommandBuffer)secondary);
+        });
+
+        eraseSubObjects((void*)cb);
+    }
+
     void flushStagingStreams(void* context, VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits) {
+        std::vector<VkCommandBuffer> toFlush;
         for (uint32_t i = 0; i < submitCount; ++i) {
             for (uint32_t j = 0; j < pSubmits[i].commandBufferCount; ++j) {
-                struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(pSubmits[i].pCommandBuffers[j]);
-                // fprintf(stderr, "%s: submit %d cb %d\n", __func__, i, j);
-
-                unsigned char* writtenPtr = 0;
-                size_t written = 0;
-                ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
-
-                // fprintf(stderr, "%s: written: %p, %zu bytes\n", __func__, writtenPtr, written);
-
-                VkEncoder* enc = (VkEncoder*)context;
-
-                enc->vkQueueFlushCommandsGOOGLE(queue, pSubmits[i].pCommandBuffers[j], written, (const void*)writtenPtr, true /* do lock */);
-                ((CommandBufferStagingStream*)cb->privateStream)->reset();
+                toFlush.push_back(pSubmits[i].pCommandBuffers[j]);
             }
+        }
+        flushCommandBufferPendingCommandsBottomUp(context, queue, toFlush);
+        for (auto cb : toFlush) {
+            resetCommandBufferPendingTopology(cb);
         }
     }
 
@@ -5228,6 +5267,8 @@ public:
 
         auto lastEncoder = q->lastUsedEncoder;
 
+        fprintf(stderr, "%s: queue %p lastEncoder: %p current: %p\n", __func__, q, lastEncoder, currentEncoder);
+
         if (lastEncoder == currentEncoder) return 0;
 
         currentEncoder->incRef();
@@ -5324,6 +5365,27 @@ public:
         return enc->vkCreateImageView(device, &localCreateInfo, pAllocator, pView, true /* do lock */);
     }
 
+    void on_vkCmdExecuteCommands(
+        void* context,
+        VkCommandBuffer commandBuffer,
+        uint32_t commandBufferCount,
+        const VkCommandBuffer* pCommandBuffers) {
+
+        VkEncoder* enc = (VkEncoder*)context;
+
+        if (!mFeatureInfo->hasVulkanQueueSubmitWithCommands) {
+            enc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers, true /* do lock */);
+            return;
+        }
+
+        for (uint32_t i = 0; i < commandBufferCount; ++i) {
+            appendSubObject((void*)commandBuffer, (void*)pCommandBuffers[i]);
+            // appendSuperObject((void*)pCommandBuffers[i], (void*)commandBuffer);
+        }
+
+        enc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers, true /* do lock */);
+    }
+
     uint32_t getApiVersionFromInstance(VkInstance instance) const {
         AutoLock lock(mLock);
         uint32_t api = kDefaultApiVersion;
@@ -5367,10 +5429,6 @@ public:
 
         return it->second.enabledExtensions.find(name) !=
                it->second.enabledExtensions.end();
-    }
-
-    void setSeqnoPtr(uint32_t* seqnoptr) {
-        sSeqnoPtr = seqnoptr;
     }
 
 private:
@@ -5495,8 +5553,9 @@ bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &nam
     return mImpl->hasDeviceExtension(device, name);
 }
 
+// static
 void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
-    mImpl->setSeqnoPtr(seqnoptr);
+    sSeqnoPtr = seqnoptr;
 }
 
 // static 
@@ -5517,7 +5576,6 @@ __attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncod
     if (!cb->privateEncoder) {
         cb->privateStream = new CommandBufferStagingStream;
         cb->privateEncoder = new VkEncoder(cb->privateStream);
-        fprintf(stderr, "%s: new private encoder %p\n", __func__, cb->privateEncoder);
     }
     return cb->privateEncoder;
 }
@@ -6266,6 +6324,15 @@ VkResult ResourceTracker::on_vkCreateImageView(
     VkImageView* pView) {
     return mImpl->on_vkCreateImageView(
         context, input_result, device, pCreateInfo, pAllocator, pView);
+}
+
+void ResourceTracker::on_vkCmdExecuteCommands(
+    void* context,
+    VkCommandBuffer commandBuffer,
+    uint32_t commandBufferCount,
+    const VkCommandBuffer* pCommandBuffers) {
+    mImpl->on_vkCmdExecuteCommands(
+        context, commandBuffer, commandBufferCount, pCommandBuffers);
 }
 
 void ResourceTracker::deviceMemoryTransform_tohost(
