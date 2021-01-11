@@ -20,6 +20,8 @@
 
 #include <inttypes.h>
 
+#include <functional>
+
 namespace goldfish_vk {
 class VkEncoder;
 } // namespace goldfish_vk
@@ -27,6 +29,11 @@ class VkEncoder;
 class IOStream;
 
 extern "C" {
+
+struct goldfish_vk_object_list {
+    void* obj;
+    struct goldfish_vk_object_list* next;
+};
 
 #define GOLDFISH_VK_DEFINE_DISPATCHABLE_HANDLE_STRUCT(type) \
     struct goldfish_##type { \
@@ -36,6 +43,8 @@ extern "C" {
         uint32_t sequenceNumber; \
         goldfish_vk::VkEncoder* privateEncoder; \
         IOStream* privateStream; \
+        struct goldfish_vk_object_list* subObjects; \
+        struct goldfish_vk_object_list* superObjects; \
     }; \
 
 #define GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT(type) \
@@ -83,3 +92,17 @@ GOLDFISH_VK_LIST_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_GET_HOST_U64_DECL)
 GOLDFISH_VK_LIST_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT)
 
 } // extern "C"
+
+namespace goldfish_vk {
+
+void appendSubObject(void* goldfish_obj, void* val);
+void eraseSubObject(void* goldfish_obj, void* val);
+void eraseSubObjects(void* goldfish_obj);
+void forAllSubObjects(void* goldfish_obj, std::function<void(void*)> func);
+
+void appendSuperObject(void* goldfish_obj, void* val);
+void eraseSuperObject(void* goldfish_obj, void* val);
+void eraseSuperObjects(void* goldfish_obj);
+void forAllSuperObjects(void* goldfish_obj, std::function<void(void*)> func);
+
+} // namespace goldfish_vk
