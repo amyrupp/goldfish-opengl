@@ -42,6 +42,7 @@ extern "C" {
         res->sequenceNumber = 0; \
         res->privateEncoder = 0; \
         res->privateStream = 0; \
+        res->subObjects = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -90,6 +91,7 @@ extern "C" {
         res->sequenceNumber = 0; \
         res->privateEncoder = 0; \
         res->privateStream = 0; \
+        res->subObjects = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -127,3 +129,152 @@ GOLDFISH_VK_LIST_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_NEW_TRIVIAL_NON_DISPA
 GOLDFISH_VK_LIST_NON_DISPATCHABLE_HANDLE_TYPES(GOLDFISH_VK_DELETE_GOLDFISH_IMPL)
 
 } // extern "C"
+
+
+namespace goldfish_vk {
+
+void appendSubObject(void* goldfish_obj, void* val) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+    struct goldfish_vk_object_list* o = new goldfish_vk_object_list;
+    o->next = nullptr;
+    o->obj = val;
+    if (!d->subObjects) {
+        d->subObjects = o;
+        return;
+    }
+
+    struct goldfish_vk_object_list* q = d->subObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        p = q;
+        q = q->next;
+    }
+
+    p->next = o;
+}
+
+void eraseSubObject(void* goldfish_obj, void* val) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+    if (!d->subObjects) return;
+
+    struct goldfish_vk_object_list* q = d->subObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        struct goldfish_vk_object_list* n = q->next;
+        if (val == q) {
+            delete q;
+            if (d->subObjects == q) {
+                d->subObjects = n;
+            } else {
+                p->next = n;
+            }
+            return;
+        }
+        p = q;
+        q = n;
+    }
+}
+
+void eraseSubObjects(void* goldfish_obj) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+    struct goldfish_vk_object_list* q = d->subObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q != 0) {
+        p = q;
+        q = q->next;
+        delete p;
+    }
+
+    d->subObjects = 0;
+}
+
+void forAllSubObjects(void* goldfish_obj, std::function<void(void*)> func) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+    struct goldfish_vk_object_list* q = d->subObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        p = q;
+        q = q->next;
+        func(p->obj);
+    }
+}
+
+void appendSuperObject(void* goldfish_obj, void* val) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+    struct goldfish_vk_object_list* o = new goldfish_vk_object_list;
+    o->next = nullptr;
+    o->obj = val;
+    if (!d->superObjects) {
+        d->superObjects = o;
+        return;
+    }
+
+    struct goldfish_vk_object_list* q = d->superObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        p = q;
+        q = q->next;
+    }
+
+    p->next = o;
+}
+
+void eraseSuperObjects(void* goldfish_obj) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+    struct goldfish_vk_object_list* q = d->superObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        p = q;
+        q = q->next;
+        delete p;
+    }
+
+    d->superObjects = 0;
+}
+
+void eraseSuperObject(void* goldfish_obj, void* val) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+    if (!d->superObjects) return;
+
+    struct goldfish_vk_object_list* q = d->superObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        struct goldfish_vk_object_list* n = q->next;
+        if (val == q) {
+            delete q;
+            if (d->superObjects == q) {
+                d->superObjects = n;
+            } else {
+                p->next = n;
+            }
+            return;
+        }
+        p = q;
+        q = n;
+    }
+}
+
+void forAllSuperObjects(void* goldfish_obj, std::function<void(void*)> func) {
+    struct goldfish_VkDevice* d = as_goldfish_VkDevice((VkDevice)goldfish_obj);
+
+    struct goldfish_vk_object_list* q = d->superObjects;
+    struct goldfish_vk_object_list* p = q;
+
+    while (q) {
+        p = q;
+        q = q->next;
+        func(p->obj);
+    }
+}
+
+} // namespace goldfish_vk

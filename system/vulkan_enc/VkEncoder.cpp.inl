@@ -54,7 +54,7 @@ private:
     std::atomic_flag mLock = ATOMIC_FLAG_INIT;
 };
 
-VkEncoder::~VkEncoder() { }
+VkEncoder::~VkEncoder() { fprintf(stderr, "%s: destroyed\n", __func__); }
 
 struct EncoderAutoLock {
     EncoderAutoLock(VkEncoder* enc) : mEnc(enc) {
@@ -86,9 +86,9 @@ void VkEncoder::incRef() {
 }
 
 bool VkEncoder::decRef() {
-    if (0 == __atomic_sub_fetch(&refCount, 1, __ATOMIC_SEQ_CST)) {
-        delete this;
-        return true;
-    }
+    // if (0 == __atomic_sub_fetch(&refCount, 1, __ATOMIC_SEQ_CST)) {
+    //     delete this;
+    //     return true;
+    // }
     return false;
 }
