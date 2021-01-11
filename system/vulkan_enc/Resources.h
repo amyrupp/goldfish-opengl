@@ -26,12 +26,18 @@ class VkEncoder;
 
 extern "C" {
 
+struct goldfish_vk_subobject {
+    void* obj;
+    struct goldfish_vk_subobject* next;
+};
+
 #define GOLDFISH_VK_DEFINE_DISPATCHABLE_HANDLE_STRUCT(type) \
     struct goldfish_##type { \
         hwvulkan_dispatch_t dispatch; \
         uint64_t underlying; \
         goldfish_vk::VkEncoder* lastUsedEncoder; \
         uint32_t sequenceNumber; \
+        struct goldfish_vk_subobject* subObjects; \
     }; \
 
 #define GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT(type) \
