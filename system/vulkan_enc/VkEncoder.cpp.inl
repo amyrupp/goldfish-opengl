@@ -54,7 +54,7 @@ private:
     std::atomic_flag mLock = ATOMIC_FLAG_INIT;
 };
 
-VkEncoder::~VkEncoder() { }
+VkEncoder::~VkEncoder() { fprintf(stderr, "%s: destroyed\n", __func__); }
 
 struct EncoderAutoLock {
     EncoderAutoLock(VkEncoder* enc) : mEnc(enc) {
