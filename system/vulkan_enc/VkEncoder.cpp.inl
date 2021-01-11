@@ -52,7 +52,7 @@ private:
     static thread_local uint32_t sAcquiredEncoderThreadLockLevels;
 };
 
-VkEncoder::~VkEncoder() { }
+VkEncoder::~VkEncoder() { fprintf(stderr, "%s: destroyed\n", __func__); }
 
 // static
 thread_local VkEncoder::Impl* VkEncoder::Impl::sAcquiredEncoderThreadLocal = nullptr;
@@ -88,9 +88,9 @@ void VkEncoder::incRef() {
 }
 
 bool VkEncoder::decRef() {
-    if (0 == __atomic_sub_fetch(&refCount, 1, __ATOMIC_SEQ_CST)) {
-        delete this;
-        return true;
-    }
+    // if (0 == __atomic_sub_fetch(&refCount, 1, __ATOMIC_SEQ_CST)) {
+    //     delete this;
+    //     return true;
+    // }
     return false;
 }
