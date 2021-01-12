@@ -54,6 +54,9 @@ public:
     virtual const unsigned char *commitBufferAndReadFully(size_t size, void *buf, size_t len) = 0;
     virtual const unsigned char *read( void *buf, size_t *inout_len) = 0;
     virtual int writeFully(const void* buf, size_t len) = 0;
+    virtual int writeFullyAsync(const void* buf, size_t len) {
+        return writeFully(buf, len);
+    }
 
     virtual ~IOStream() {
 
