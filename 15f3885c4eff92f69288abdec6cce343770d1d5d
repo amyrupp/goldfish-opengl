@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e32f955_2fe7f328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2021-01-12T19:28:43Z",
+      "side": 1,
+      "message": "Sorry, broke the build with my previous change.",
+      "revId": "15f3885c4eff92f69288abdec6cce343770d1d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
