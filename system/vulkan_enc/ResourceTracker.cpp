@@ -5340,12 +5340,22 @@ public:
                it->second.enabledExtensions.end();
     }
 
+    void setSeqnoPtr(uint32_t* seqnoptr) {
+        mSeqnoPtr = seqnoptr;
+    }
+
+    uint32_t nextSeqno() {
+        uint32_t res = __atomic_add_fetch(mSeqnoPtr, 1, __ATOMIC_SEQ_CST);
+        return res;
+    }
+
 private:
     mutable Lock mLock;
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
     std::unique_ptr<EmulatorFeatureInfo> mFeatureInfo;
     ResourceTracker::ThreadingCallbacks mThreadingCallbacks;
     uint32_t mStreamFeatureBits = 0;
+    uint32_t* mSeqnoPtr = nullptr;
     std::unique_ptr<GoldfishAddressSpaceBlockProvider> mGoldfishAddressSpaceBlockProvider;
 
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
@@ -5459,6 +5469,14 @@ bool ResourceTracker::hasInstanceExtension(VkInstance instance, const std::strin
 }
 bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &name) const {
     return mImpl->hasDeviceExtension(device, name);
+}
+
+void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
+    mImpl->setSeqnoPtr(seqnoptr);
+}
+
+uint32_t ResourceTracker::nextSeqno() {
+    return mImpl->nextSeqno();
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
