@@ -522,6 +522,7 @@ public:
     uint32_t getApiVersionFromDevice(VkDevice device) const;
     bool hasInstanceExtension(VkInstance instance, const std::string& name) const;
     bool hasDeviceExtension(VkDevice instance, const std::string& name) const;
+    uint32_t nextSeqno();
 
     // Transforms
     void deviceMemoryTransform_tohost(

@@ -5340,6 +5340,13 @@ public:
                it->second.enabledExtensions.end();
     }
 
+    uint32_t m_seqno = 0;
+
+    uint32_t nextSeqno() {
+        uint32_t res = __atomic_add_fetch(&m_seqno, 1, __ATOMIC_SEQ_CST);
+        return res;
+    }
+
 private:
     mutable Lock mLock;
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
@@ -5459,6 +5466,10 @@ bool ResourceTracker::hasInstanceExtension(VkInstance instance, const std::strin
 }
 bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &name) const {
     return mImpl->hasDeviceExtension(device, name);
+}
+
+uint32_t ResourceTracker::nextSeqno() {
+    return mImpl->nextSeqno();
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
