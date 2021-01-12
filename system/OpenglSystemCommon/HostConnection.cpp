@@ -634,6 +634,7 @@ GL2Encoder *HostConnection::gl2Encoder()
 
 VkEncoder *HostConnection::vkEncoder()
 {
+    rcEncoder();
     if (!m_vkEnc) {
         m_vkEnc = new VkEncoder(m_stream);
     }
