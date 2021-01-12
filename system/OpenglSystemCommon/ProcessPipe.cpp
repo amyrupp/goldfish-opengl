@@ -52,6 +52,8 @@ static pthread_once_t     sProcPipeOnce = PTHREAD_ONCE_INIT;
 static uint64_t           sProcUID = 0;
 static volatile HostConnectionType sConnType = HOST_CONNECTION_VIRTIO_GPU_PIPE;
 
+static uint32_t* sSeqnoPtr = 0;
+
 // processPipeInitOnce is used to generate a process unique ID (puid).
 // processPipeInitOnce will only be called at most once per process.
 // Use it with pthread_once for thread safety.
@@ -163,6 +165,9 @@ static void sQemuPipeInit() {
 }
 
 static void processPipeInitOnce() {
+    if (sSeqnoPtr) delete sSeqnoPtr;
+    sSeqnoPtr = new uint32_t;
+    *sSeqnoPtr = 0;
 #if defined(HOST_BUILD) || !defined(GFXSTREAM)
     sQemuPipeInit();
 #else // HOST_BUILD
@@ -244,4 +249,9 @@ void refreshHostConnection() {
     HostConnection* hostConn = HostConnection::get();
     ExtendedRCEncoderContext* rcEnc = hostConn->rcEncoder();
     rcEnc->rcSetPuid(rcEnc, sProcUID);
+}
+
+uint32_t* getSeqnoPtrForProcess() {
+    // It's assumed process pipe state has already been initialized.
+    return sSeqnoPtr;
 }
