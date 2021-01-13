@@ -56,7 +56,7 @@ public:
     void freeAll() {
         mAllocPos = 0;
         if (mNeedRealloc) {
-            mStorage.resize(mTotalWantedThisGeneration * 2 / sizeof(uint64_t));
+            mStorage.resize(mTotalWantedThisGeneration * 2);
             mNeedRealloc = false;
             for (auto ptr : mFallbackPtrs) {
                 free(ptr);
