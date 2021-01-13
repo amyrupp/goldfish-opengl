@@ -469,6 +469,8 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
     ensureType3Finished();
     ensureType1Finished();
 
+    bool isRenderingBefore = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
     m_context.ring_config->transfer_size = size;
     m_context.ring_config->transfer_mode = 3;
 
@@ -487,7 +489,8 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
                 &m_context.to_host_large_xfer.view,
                 bufferBytes + sent, sendThisTime, 1);
 
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME) {
+        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
             notifyAvailable();
         }
 
@@ -503,10 +506,25 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
         }
     }
 
+    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
+    if (!isRenderingAfter || !isRenderingBefore) {
+        notifyAvailable();
+    }
+
     ensureType3Finished();
+
     resetBackoff();
     m_context.ring_config->transfer_mode = 1;
     m_written += size;
+
+    float mb = (float)m_written / 1048576.0f;
+    if (mb > 100.0f) {
+        ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
+              mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
+        m_notifs = 0;
+        m_written = 0;
+    }
     return 0;
 }
 
@@ -597,7 +615,8 @@ void AddressSpaceStream::ensureConsumerFinishing() {
             break;
         }
 
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME) {
+        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
             notifyAvailable();
             break;
         }
@@ -634,7 +653,8 @@ void AddressSpaceStream::ensureType3Finished() {
             ring_buffer_available_read(
                 m_context.to_host_large_xfer.ring,
                 &m_context.to_host_large_xfer.view);
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME) {
+        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
             notifyAvailable();
         }
         if (isInError()) {
@@ -644,6 +664,11 @@ void AddressSpaceStream::ensureType3Finished() {
 }
 
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+
+    ensureType3Finished();
+
+    bool isRenderingBefore = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
 
@@ -674,7 +699,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
             writeBufferBytes + sent,
             sizeForRing - sent, 1);
 
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME) {
+        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
             notifyAvailable();
         }
 
@@ -690,7 +716,13 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         }
     }
 
-    ensureConsumerFinishing();
+    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
+    if (!isRenderingAfter || !isRenderingBefore) {
+        notifyAvailable();
+        // ensureConsumerFinishing();
+    }
+
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
