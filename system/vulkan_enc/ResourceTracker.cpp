@@ -16,6 +16,7 @@
 #include "ResourceTracker.h"
 
 #include "Resources.h"
+#include "CommandBufferStagingStream.h"
 
 #include "android/base/Optional.h"
 #include "android/base/threads/AndroidWorkPool.h"
@@ -5476,6 +5477,16 @@ void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
 __attribute__((always_inline)) uint32_t ResourceTracker::nextSeqno() {
     uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
     return res;
+}
+
+// static
+__attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
+    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+    if (!cb->privateEncoder) {
+        cb->privateEncoder = new VkEncoder(new CommandBufferStagingStream);
+        fprintf(stderr, "%s: new private encoder %p\n", __func__, cb->privateEncoder);
+    }
+    return cb->privateEncoder;
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(

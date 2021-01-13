@@ -32,6 +32,7 @@ extern "C" {
         uint64_t underlying; \
         goldfish_vk::VkEncoder* lastUsedEncoder; \
         uint32_t sequenceNumber; \
+        goldfish_vk::VkEncoder* privateEncoder; \
     }; \
 
 #define GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT(type) \
