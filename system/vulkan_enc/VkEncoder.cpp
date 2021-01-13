@@ -1570,7 +1570,6 @@ VkResult VkEncoder::vkDeviceWaitIdle(
     stream->write(&opcode_vkDeviceWaitIdle, sizeof(uint32_t));
     stream->write(&packetSize_vkDeviceWaitIdle, sizeof(uint32_t));
     uint32_t seqno = mImpl->resources()->nextSeqno();
-    fprintf(stderr, "%s: seqno: %u\n", __func__, seqno);
     stream->write(&seqno, sizeof(uint32_t));
     uint64_t cgen_var_97;
     stream->handleMapping()->mapHandles_VkDevice_u64(&local_device, &cgen_var_97, 1);

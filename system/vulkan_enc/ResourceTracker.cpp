@@ -5479,6 +5479,10 @@ uint32_t ResourceTracker::nextSeqno() {
     return mImpl->nextSeqno();
 }
 
+VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
+    return mImpl->getCommandBufferEncoder(commandBuffer);
+}
+
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
     void* context,
     VkResult input_result,

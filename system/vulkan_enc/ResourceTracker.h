@@ -525,6 +525,8 @@ public:
     void setSeqnoPtr(uint32_t* seqnoptr);
     uint32_t nextSeqno();
 
+    VkEncoder* getCommandBufferEncoder(VkCommandBuffer commandBuffer);
+
     // Transforms
     void deviceMemoryTransform_tohost(
         VkDeviceMemory* memory, uint32_t memoryCount,
