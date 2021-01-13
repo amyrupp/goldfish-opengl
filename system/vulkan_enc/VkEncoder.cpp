@@ -106,22 +106,22 @@ VkResult VkEncoder::vkCreateInstance(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
-        count_VkInstanceCreateInfo(featureBits, (VkInstanceCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkInstanceCreateInfo(sFeatureBits, (VkInstanceCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_0;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateInstance = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateInstance = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateInstance);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateInstance = OP_vkCreateInstance;
@@ -189,7 +189,6 @@ void VkEncoder::vkDestroyInstance(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -199,11 +198,12 @@ void VkEncoder::vkDestroyInstance(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyInstance = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyInstance = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyInstance);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyInstance = OP_vkDestroyInstance;
@@ -249,7 +249,6 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
     uint32_t local_doLock;
     local_instance = instance;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -272,7 +271,8 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumeratePhysicalDevices = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumeratePhysicalDevices = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDevices);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDevices = OP_vkEnumeratePhysicalDevices;
@@ -369,16 +369,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_16;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceFeatures(featureBits, (VkPhysicalDeviceFeatures*)(pFeatures), countPtr);
+        count_VkPhysicalDeviceFeatures(sFeatureBits, (VkPhysicalDeviceFeatures*)(pFeatures), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFeatures = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFeatures = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures = OP_vkGetPhysicalDeviceFeatures;
@@ -422,17 +422,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
     local_physicalDevice = physicalDevice;
     local_format = format;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_18;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkFormat);
-        count_VkFormatProperties(featureBits, (VkFormatProperties*)(pFormatProperties), countPtr);
+        count_VkFormatProperties(sFeatureBits, (VkFormatProperties*)(pFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties = OP_vkGetPhysicalDeviceFormatProperties;
@@ -490,7 +490,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     local_usage = usage;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -501,10 +500,11 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
         *countPtr += sizeof(VkImageTiling);
         *countPtr += sizeof(VkImageUsageFlags);
         *countPtr += sizeof(VkImageCreateFlags);
-        count_VkImageFormatProperties(featureBits, (VkImageFormatProperties*)(pImageFormatProperties), countPtr);
+        count_VkImageFormatProperties(sFeatureBits, (VkImageFormatProperties*)(pImageFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties = OP_vkGetPhysicalDeviceImageFormatProperties;
@@ -558,16 +558,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_22;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceProperties(featureBits, (VkPhysicalDeviceProperties*)(pProperties), countPtr);
+        count_VkPhysicalDeviceProperties(sFeatureBits, (VkPhysicalDeviceProperties*)(pProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties = OP_vkGetPhysicalDeviceProperties;
@@ -610,7 +610,6 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -628,12 +627,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                count_VkQueueFamilyProperties(featureBits, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i), countPtr);
+                count_VkQueueFamilyProperties(sFeatureBits, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties = OP_vkGetPhysicalDeviceQueueFamilyProperties;
@@ -722,16 +722,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_30;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceMemoryProperties(featureBits, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties), countPtr);
+        count_VkPhysicalDeviceMemoryProperties(sFeatureBits, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties = OP_vkGetPhysicalDeviceMemoryProperties;
@@ -773,13 +773,9 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
     char* local_pName;
     uint32_t local_doLock;
     local_instance = instance;
-    local_pName = nullptr;
-    if (pName)
-    {
-        local_pName = pool->strDup(pName);
-    }
+    // Avoiding deepcopy for pName
+    local_pName = (char*)pName;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -788,7 +784,8 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(
         *countPtr += sizeof(uint32_t) + (local_pName ? strlen(local_pName) : 0);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetInstanceProcAddr = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetInstanceProcAddr = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetInstanceProcAddr);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetInstanceProcAddr = OP_vkGetInstanceProcAddr;
@@ -834,13 +831,9 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
     char* local_pName;
     uint32_t local_doLock;
     local_device = device;
-    local_pName = nullptr;
-    if (pName)
-    {
-        local_pName = pool->strDup(pName);
-    }
+    // Avoiding deepcopy for pName
+    local_pName = (char*)pName;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -849,7 +842,8 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(
         *countPtr += sizeof(uint32_t) + (local_pName ? strlen(local_pName) : 0);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceProcAddr = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceProcAddr = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceProcAddr);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceProcAddr = OP_vkGetDeviceProcAddr;
@@ -920,24 +914,24 @@ VkResult VkEncoder::vkCreateDevice(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_36;
         *countPtr += 1 * 8;
-        count_VkDeviceCreateInfo(featureBits, (VkDeviceCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDeviceCreateInfo(sFeatureBits, (VkDeviceCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_37;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDevice = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDevice = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDevice);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDevice = OP_vkCreateDevice;
@@ -1010,7 +1004,6 @@ void VkEncoder::vkDestroyDevice(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1020,11 +1013,12 @@ void VkEncoder::vkDestroyDevice(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDevice = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDevice = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDevice);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDevice = OP_vkDestroyDevice;
@@ -1069,17 +1063,13 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
     auto pool = mImpl->pool();
     char* local_pLayerName;
     uint32_t local_doLock;
-    local_pLayerName = nullptr;
-    if (pLayerName)
-    {
-        local_pLayerName = pool->strDup(pLayerName);
-    }
+    // Avoiding deepcopy for pLayerName
+    local_pLayerName = (char*)pLayerName;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
-        if (featureBits & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
+        if (sFeatureBits & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
         {
             // WARNING PTR CHECK
             *countPtr += 8;
@@ -1104,12 +1094,13 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkExtensionProperties(featureBits, (VkExtensionProperties*)(pProperties + i), countPtr);
+                count_VkExtensionProperties(sFeatureBits, (VkExtensionProperties*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumerateInstanceExtensionProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumerateInstanceExtensionProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceExtensionProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceExtensionProperties = OP_vkEnumerateInstanceExtensionProperties;
@@ -1229,19 +1220,15 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(
     char* local_pLayerName;
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
-    local_pLayerName = nullptr;
-    if (pLayerName)
-    {
-        local_pLayerName = pool->strDup(pLayerName);
-    }
+    // Avoiding deepcopy for pLayerName
+    local_pLayerName = (char*)pLayerName;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_50;
         *countPtr += 1 * 8;
-        if (featureBits & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
+        if (sFeatureBits & VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT)
         {
             // WARNING PTR CHECK
             *countPtr += 8;
@@ -1266,12 +1253,13 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkExtensionProperties(featureBits, (VkExtensionProperties*)(pProperties + i), countPtr);
+                count_VkExtensionProperties(sFeatureBits, (VkExtensionProperties*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumerateDeviceExtensionProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumerateDeviceExtensionProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceExtensionProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateDeviceExtensionProperties = OP_vkEnumerateDeviceExtensionProperties;
@@ -1391,7 +1379,6 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
     auto pool = mImpl->pool();
     uint32_t local_doLock;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1407,12 +1394,13 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkLayerProperties(featureBits, (VkLayerProperties*)(pProperties + i), countPtr);
+                count_VkLayerProperties(sFeatureBits, (VkLayerProperties*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumerateInstanceLayerProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumerateInstanceLayerProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceLayerProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceLayerProperties = OP_vkEnumerateInstanceLayerProperties;
@@ -1501,7 +1489,6 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1519,12 +1506,13 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkLayerProperties(featureBits, (VkLayerProperties*)(pProperties + i), countPtr);
+                count_VkLayerProperties(sFeatureBits, (VkLayerProperties*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumerateDeviceLayerProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumerateDeviceLayerProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceLayerProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateDeviceLayerProperties = OP_vkEnumerateDeviceLayerProperties;
@@ -1622,7 +1610,6 @@ void VkEncoder::vkGetDeviceQueue(
     local_queueFamilyIndex = queueFamilyIndex;
     local_queueIndex = queueIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1634,7 +1621,8 @@ void VkEncoder::vkGetDeviceQueue(
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceQueue = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceQueue = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceQueue = OP_vkGetDeviceQueue;
@@ -1707,7 +1695,6 @@ VkResult VkEncoder::vkQueueSubmit(
             transform_tohost_VkSubmitInfo(sResourceTracker, (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1716,13 +1703,14 @@ VkResult VkEncoder::vkQueueSubmit(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
         {
-            count_VkSubmitInfo(featureBits, (VkSubmitInfo*)(local_pSubmits + i), countPtr);
+            count_VkSubmitInfo(sFeatureBits, (VkSubmitInfo*)(local_pSubmits + i), countPtr);
         }
         uint64_t cgen_var_73;
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueSubmit = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueSubmit = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmit);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSubmit = OP_vkQueueSubmit;
@@ -1769,7 +1757,6 @@ VkResult VkEncoder::vkQueueWaitIdle(
     uint32_t local_doLock;
     local_queue = queue;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1777,7 +1764,8 @@ VkResult VkEncoder::vkQueueWaitIdle(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueWaitIdle = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueWaitIdle = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdle);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueWaitIdle = OP_vkQueueWaitIdle;
@@ -1814,7 +1802,6 @@ VkResult VkEncoder::vkDeviceWaitIdle(
     uint32_t local_doLock;
     local_device = device;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1822,7 +1809,8 @@ VkResult VkEncoder::vkDeviceWaitIdle(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDeviceWaitIdle = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDeviceWaitIdle = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDeviceWaitIdle);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDeviceWaitIdle = OP_vkDeviceWaitIdle;
@@ -1885,24 +1873,24 @@ VkResult VkEncoder::vkAllocateMemory(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_80;
         *countPtr += 1 * 8;
-        count_VkMemoryAllocateInfo(featureBits, (VkMemoryAllocateInfo*)(local_pAllocateInfo), countPtr);
+        count_VkMemoryAllocateInfo(sFeatureBits, (VkMemoryAllocateInfo*)(local_pAllocateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_81;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAllocateMemory = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAllocateMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateMemory);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateMemory = OP_vkAllocateMemory;
@@ -1973,7 +1961,6 @@ void VkEncoder::vkFreeMemory(
     local_doLock = doLock;
     local_pAllocator = nullptr;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -1985,11 +1972,12 @@ void VkEncoder::vkFreeMemory(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkFreeMemory = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkFreeMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemory);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeMemory = OP_vkFreeMemory;
@@ -2082,7 +2070,6 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
             transform_tohost_VkMappedMemoryRange(sResourceTracker, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2091,11 +2078,12 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
         {
-            count_VkMappedMemoryRange(featureBits, (VkMappedMemoryRange*)(local_pMemoryRanges + i), countPtr);
+            count_VkMappedMemoryRange(sFeatureBits, (VkMappedMemoryRange*)(local_pMemoryRanges + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkFlushMappedMemoryRanges = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkFlushMappedMemoryRanges = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkFlushMappedMemoryRanges);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFlushMappedMemoryRanges = OP_vkFlushMappedMemoryRanges;
@@ -2179,7 +2167,6 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
             transform_tohost_VkMappedMemoryRange(sResourceTracker, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2188,11 +2175,12 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
         {
-            count_VkMappedMemoryRange(featureBits, (VkMappedMemoryRange*)(local_pMemoryRanges + i), countPtr);
+            count_VkMappedMemoryRange(sFeatureBits, (VkMappedMemoryRange*)(local_pMemoryRanges + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkInvalidateMappedMemoryRanges = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkInvalidateMappedMemoryRanges = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkInvalidateMappedMemoryRanges);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkInvalidateMappedMemoryRanges = OP_vkInvalidateMappedMemoryRanges;
@@ -2259,7 +2247,6 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
     local_memory = memory;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2270,7 +2257,8 @@ void VkEncoder::vkGetDeviceMemoryCommitment(
         *countPtr += sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceMemoryCommitment = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceMemoryCommitment = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceMemoryCommitment);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceMemoryCommitment = OP_vkGetDeviceMemoryCommitment;
@@ -2321,7 +2309,6 @@ VkResult VkEncoder::vkBindBufferMemory(
     local_memoryOffset = memoryOffset;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)&local_memoryOffset, 1, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2334,7 +2321,8 @@ VkResult VkEncoder::vkBindBufferMemory(
         *countPtr += sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindBufferMemory = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindBufferMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory = OP_vkBindBufferMemory;
@@ -2391,7 +2379,6 @@ VkResult VkEncoder::vkBindImageMemory(
     local_memoryOffset = memoryOffset;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)&local_memoryOffset, 1, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2404,7 +2391,8 @@ VkResult VkEncoder::vkBindImageMemory(
         *countPtr += sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindImageMemory = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindImageMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory = OP_vkBindImageMemory;
@@ -2455,7 +2443,6 @@ void VkEncoder::vkGetBufferMemoryRequirements(
     local_device = device;
     local_buffer = buffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2463,10 +2450,11 @@ void VkEncoder::vkGetBufferMemoryRequirements(
         *countPtr += 1 * 8;
         uint64_t cgen_var_112;
         *countPtr += 1 * 8;
-        count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
+        count_VkMemoryRequirements(sFeatureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetBufferMemoryRequirements = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetBufferMemoryRequirements = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements = OP_vkGetBufferMemoryRequirements;
@@ -2514,7 +2502,6 @@ void VkEncoder::vkGetImageMemoryRequirements(
     local_device = device;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2522,10 +2509,11 @@ void VkEncoder::vkGetImageMemoryRequirements(
         *countPtr += 1 * 8;
         uint64_t cgen_var_116;
         *countPtr += 1 * 8;
-        count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
+        count_VkMemoryRequirements(sFeatureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageMemoryRequirements = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageMemoryRequirements = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements = OP_vkGetImageMemoryRequirements;
@@ -2574,7 +2562,6 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
     local_device = device;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2594,12 +2581,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                count_VkSparseImageMemoryRequirements(featureBits, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i), countPtr);
+                count_VkSparseImageMemoryRequirements(sFeatureBits, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageSparseMemoryRequirements = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageSparseMemoryRequirements = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements = OP_vkGetImageSparseMemoryRequirements;
@@ -2708,7 +2696,6 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     local_usage = usage;
     local_tiling = tiling;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2731,12 +2718,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkSparseImageFormatProperties(featureBits, (VkSparseImageFormatProperties*)(pProperties + i), countPtr);
+                count_VkSparseImageFormatProperties(sFeatureBits, (VkSparseImageFormatProperties*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties = OP_vkGetPhysicalDeviceSparseImageFormatProperties;
@@ -2858,7 +2846,6 @@ VkResult VkEncoder::vkQueueBindSparse(
             transform_tohost_VkBindSparseInfo(sResourceTracker, (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -2867,13 +2854,14 @@ VkResult VkEncoder::vkQueueBindSparse(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindSparseInfo(featureBits, (VkBindSparseInfo*)(local_pBindInfo + i), countPtr);
+            count_VkBindSparseInfo(sFeatureBits, (VkBindSparseInfo*)(local_pBindInfo + i), countPtr);
         }
         uint64_t cgen_var_134;
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueBindSparse = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueBindSparse = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparse);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBindSparse = OP_vkQueueBindSparse;
@@ -2946,24 +2934,24 @@ VkResult VkEncoder::vkCreateFence(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_137;
         *countPtr += 1 * 8;
-        count_VkFenceCreateInfo(featureBits, (VkFenceCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkFenceCreateInfo(sFeatureBits, (VkFenceCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_138;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateFence = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateFence = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFence);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateFence = OP_vkCreateFence;
@@ -3037,7 +3025,6 @@ void VkEncoder::vkDestroyFence(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3049,11 +3036,12 @@ void VkEncoder::vkDestroyFence(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyFence = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyFence = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFence);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyFence = OP_vkDestroyFence;
@@ -3105,13 +3093,9 @@ VkResult VkEncoder::vkResetFences(
     uint32_t local_doLock;
     local_device = device;
     local_fenceCount = fenceCount;
-    local_pFences = nullptr;
-    if (pFences)
-    {
-        local_pFences = (VkFence*)pool->dupArray(pFences, ((fenceCount)) * sizeof(const VkFence));
-    }
+    // Avoiding deepcopy for pFences
+    local_pFences = (VkFence*)pFences;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3124,7 +3108,8 @@ VkResult VkEncoder::vkResetFences(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetFences = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetFences = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetFences);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetFences = OP_vkResetFences;
@@ -3175,7 +3160,6 @@ VkResult VkEncoder::vkGetFenceStatus(
     local_device = device;
     local_fence = fence;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3185,7 +3169,8 @@ VkResult VkEncoder::vkGetFenceStatus(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetFenceStatus = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetFenceStatus = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceStatus);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceStatus = OP_vkGetFenceStatus;
@@ -3234,15 +3219,11 @@ VkResult VkEncoder::vkWaitForFences(
     uint32_t local_doLock;
     local_device = device;
     local_fenceCount = fenceCount;
-    local_pFences = nullptr;
-    if (pFences)
-    {
-        local_pFences = (VkFence*)pool->dupArray(pFences, ((fenceCount)) * sizeof(const VkFence));
-    }
+    // Avoiding deepcopy for pFences
+    local_pFences = (VkFence*)pFences;
     local_waitAll = waitAll;
     local_timeout = timeout;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3257,7 +3238,8 @@ VkResult VkEncoder::vkWaitForFences(
         *countPtr += sizeof(uint64_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkWaitForFences = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkWaitForFences = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkWaitForFences);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWaitForFences = OP_vkWaitForFences;
@@ -3335,24 +3317,24 @@ VkResult VkEncoder::vkCreateSemaphore(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_160;
         *countPtr += 1 * 8;
-        count_VkSemaphoreCreateInfo(featureBits, (VkSemaphoreCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkSemaphoreCreateInfo(sFeatureBits, (VkSemaphoreCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_161;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSemaphore = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSemaphore = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSemaphore);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSemaphore = OP_vkCreateSemaphore;
@@ -3426,7 +3408,6 @@ void VkEncoder::vkDestroySemaphore(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3438,11 +3419,12 @@ void VkEncoder::vkDestroySemaphore(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySemaphore = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySemaphore = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySemaphore);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySemaphore = OP_vkDestroySemaphore;
@@ -3516,24 +3498,24 @@ VkResult VkEncoder::vkCreateEvent(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_171;
         *countPtr += 1 * 8;
-        count_VkEventCreateInfo(featureBits, (VkEventCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkEventCreateInfo(sFeatureBits, (VkEventCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_172;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateEvent = OP_vkCreateEvent;
@@ -3607,7 +3589,6 @@ void VkEncoder::vkDestroyEvent(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3619,11 +3600,12 @@ void VkEncoder::vkDestroyEvent(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyEvent = OP_vkDestroyEvent;
@@ -3674,7 +3656,6 @@ VkResult VkEncoder::vkGetEventStatus(
     local_device = device;
     local_event = event;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3684,7 +3665,8 @@ VkResult VkEncoder::vkGetEventStatus(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetEventStatus = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetEventStatus = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetEventStatus);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetEventStatus = OP_vkGetEventStatus;
@@ -3728,7 +3710,6 @@ VkResult VkEncoder::vkSetEvent(
     local_device = device;
     local_event = event;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3738,7 +3719,8 @@ VkResult VkEncoder::vkSetEvent(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSetEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSetEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetEvent = OP_vkSetEvent;
@@ -3782,7 +3764,6 @@ VkResult VkEncoder::vkResetEvent(
     local_device = device;
     local_event = event;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3792,7 +3773,8 @@ VkResult VkEncoder::vkResetEvent(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetEvent = OP_vkResetEvent;
@@ -3859,24 +3841,24 @@ VkResult VkEncoder::vkCreateQueryPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_194;
         *countPtr += 1 * 8;
-        count_VkQueryPoolCreateInfo(featureBits, (VkQueryPoolCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkQueryPoolCreateInfo(sFeatureBits, (VkQueryPoolCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_195;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateQueryPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateQueryPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateQueryPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateQueryPool = OP_vkCreateQueryPool;
@@ -3950,7 +3932,6 @@ void VkEncoder::vkDestroyQueryPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -3962,11 +3943,12 @@ void VkEncoder::vkDestroyQueryPool(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyQueryPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyQueryPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyQueryPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyQueryPool = OP_vkDestroyQueryPool;
@@ -4033,7 +4015,6 @@ VkResult VkEncoder::vkGetQueryPoolResults(
     local_stride = stride;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4049,7 +4030,8 @@ VkResult VkEncoder::vkGetQueryPoolResults(
         *countPtr += sizeof(VkQueryResultFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetQueryPoolResults = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetQueryPoolResults = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueryPoolResults);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetQueryPoolResults = OP_vkGetQueryPoolResults;
@@ -4131,24 +4113,24 @@ VkResult VkEncoder::vkCreateBuffer(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_210;
         *countPtr += 1 * 8;
-        count_VkBufferCreateInfo(featureBits, (VkBufferCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkBufferCreateInfo(sFeatureBits, (VkBufferCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_211;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateBuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBuffer = OP_vkCreateBuffer;
@@ -4222,7 +4204,6 @@ void VkEncoder::vkDestroyBuffer(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4234,11 +4215,12 @@ void VkEncoder::vkDestroyBuffer(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyBuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyBuffer = OP_vkDestroyBuffer;
@@ -4312,24 +4294,24 @@ VkResult VkEncoder::vkCreateBufferView(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_221;
         *countPtr += 1 * 8;
-        count_VkBufferViewCreateInfo(featureBits, (VkBufferViewCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkBufferViewCreateInfo(sFeatureBits, (VkBufferViewCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_222;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateBufferView = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateBufferView = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferView);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBufferView = OP_vkCreateBufferView;
@@ -4403,7 +4385,6 @@ void VkEncoder::vkDestroyBufferView(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4415,11 +4396,12 @@ void VkEncoder::vkDestroyBufferView(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyBufferView = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyBufferView = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBufferView);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyBufferView = OP_vkDestroyBufferView;
@@ -4494,24 +4476,24 @@ VkResult VkEncoder::vkCreateImage(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_232;
         *countPtr += 1 * 8;
-        count_VkImageCreateInfo(featureBits, (VkImageCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkImageCreateInfo(sFeatureBits, (VkImageCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_233;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateImage = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImage = OP_vkCreateImage;
@@ -4585,7 +4567,6 @@ void VkEncoder::vkDestroyImage(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4597,11 +4578,12 @@ void VkEncoder::vkDestroyImage(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyImage = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyImage = OP_vkDestroyImage;
@@ -4665,7 +4647,6 @@ void VkEncoder::vkGetImageSubresourceLayout(
     {
         transform_tohost_VkImageSubresource(sResourceTracker, (VkImageSubresource*)(local_pSubresource));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4673,11 +4654,12 @@ void VkEncoder::vkGetImageSubresourceLayout(
         *countPtr += 1 * 8;
         uint64_t cgen_var_244;
         *countPtr += 1 * 8;
-        count_VkImageSubresource(featureBits, (VkImageSubresource*)(local_pSubresource), countPtr);
-        count_VkSubresourceLayout(featureBits, (VkSubresourceLayout*)(pLayout), countPtr);
+        count_VkImageSubresource(sFeatureBits, (VkImageSubresource*)(local_pSubresource), countPtr);
+        count_VkSubresourceLayout(sFeatureBits, (VkSubresourceLayout*)(pLayout), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageSubresourceLayout = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageSubresourceLayout = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSubresourceLayout);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSubresourceLayout = OP_vkGetImageSubresourceLayout;
@@ -4748,24 +4730,24 @@ VkResult VkEncoder::vkCreateImageView(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_247;
         *countPtr += 1 * 8;
-        count_VkImageViewCreateInfo(featureBits, (VkImageViewCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkImageViewCreateInfo(sFeatureBits, (VkImageViewCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_248;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateImageView = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateImageView = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageView);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImageView = OP_vkCreateImageView;
@@ -4839,7 +4821,6 @@ void VkEncoder::vkDestroyImageView(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -4851,11 +4832,12 @@ void VkEncoder::vkDestroyImageView(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyImageView = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyImageView = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImageView);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyImageView = OP_vkDestroyImageView;
@@ -4929,24 +4911,24 @@ VkResult VkEncoder::vkCreateShaderModule(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_258;
         *countPtr += 1 * 8;
-        count_VkShaderModuleCreateInfo(featureBits, (VkShaderModuleCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkShaderModuleCreateInfo(sFeatureBits, (VkShaderModuleCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_259;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateShaderModule = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateShaderModule = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateShaderModule);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateShaderModule = OP_vkCreateShaderModule;
@@ -5020,7 +5002,6 @@ void VkEncoder::vkDestroyShaderModule(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5032,11 +5013,12 @@ void VkEncoder::vkDestroyShaderModule(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyShaderModule = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyShaderModule = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyShaderModule);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyShaderModule = OP_vkDestroyShaderModule;
@@ -5110,24 +5092,24 @@ VkResult VkEncoder::vkCreatePipelineCache(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_269;
         *countPtr += 1 * 8;
-        count_VkPipelineCacheCreateInfo(featureBits, (VkPipelineCacheCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkPipelineCacheCreateInfo(sFeatureBits, (VkPipelineCacheCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_270;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreatePipelineCache = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreatePipelineCache = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineCache);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreatePipelineCache = OP_vkCreatePipelineCache;
@@ -5201,7 +5183,6 @@ void VkEncoder::vkDestroyPipelineCache(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5213,11 +5194,12 @@ void VkEncoder::vkDestroyPipelineCache(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyPipelineCache = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyPipelineCache = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineCache);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipelineCache = OP_vkDestroyPipelineCache;
@@ -5270,7 +5252,6 @@ VkResult VkEncoder::vkGetPipelineCacheData(
     local_device = device;
     local_pipelineCache = pipelineCache;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5292,7 +5273,8 @@ VkResult VkEncoder::vkGetPipelineCacheData(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPipelineCacheData = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPipelineCacheData = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPipelineCacheData);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPipelineCacheData = OP_vkGetPipelineCacheData;
@@ -5384,13 +5366,9 @@ VkResult VkEncoder::vkMergePipelineCaches(
     local_device = device;
     local_dstCache = dstCache;
     local_srcCacheCount = srcCacheCount;
-    local_pSrcCaches = nullptr;
-    if (pSrcCaches)
-    {
-        local_pSrcCaches = (VkPipelineCache*)pool->dupArray(pSrcCaches, ((srcCacheCount)) * sizeof(const VkPipelineCache));
-    }
+    // Avoiding deepcopy for pSrcCaches
+    local_pSrcCaches = (VkPipelineCache*)pSrcCaches;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5405,7 +5383,8 @@ VkResult VkEncoder::vkMergePipelineCaches(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkMergePipelineCaches = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkMergePipelineCaches = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkMergePipelineCaches);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMergePipelineCaches = OP_vkMergePipelineCaches;
@@ -5495,7 +5474,6 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5506,13 +5484,13 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            count_VkGraphicsPipelineCreateInfo(featureBits, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i), countPtr);
+            count_VkGraphicsPipelineCreateInfo(sFeatureBits, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i), countPtr);
         }
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         if (((createInfoCount)))
         {
@@ -5520,7 +5498,8 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateGraphicsPipelines = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateGraphicsPipelines = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateGraphicsPipelines);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateGraphicsPipelines = OP_vkCreateGraphicsPipelines;
@@ -5634,7 +5613,6 @@ VkResult VkEncoder::vkCreateComputePipelines(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5645,13 +5623,13 @@ VkResult VkEncoder::vkCreateComputePipelines(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            count_VkComputePipelineCreateInfo(featureBits, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i), countPtr);
+            count_VkComputePipelineCreateInfo(sFeatureBits, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i), countPtr);
         }
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         if (((createInfoCount)))
         {
@@ -5659,7 +5637,8 @@ VkResult VkEncoder::vkCreateComputePipelines(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateComputePipelines = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateComputePipelines = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateComputePipelines);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateComputePipelines = OP_vkCreateComputePipelines;
@@ -5751,7 +5730,6 @@ void VkEncoder::vkDestroyPipeline(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5763,11 +5741,12 @@ void VkEncoder::vkDestroyPipeline(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyPipeline = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyPipeline = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipeline);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipeline = OP_vkDestroyPipeline;
@@ -5841,24 +5820,24 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_317;
         *countPtr += 1 * 8;
-        count_VkPipelineLayoutCreateInfo(featureBits, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkPipelineLayoutCreateInfo(sFeatureBits, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_318;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreatePipelineLayout = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreatePipelineLayout = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineLayout);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreatePipelineLayout = OP_vkCreatePipelineLayout;
@@ -5932,7 +5911,6 @@ void VkEncoder::vkDestroyPipelineLayout(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -5944,11 +5922,12 @@ void VkEncoder::vkDestroyPipelineLayout(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyPipelineLayout = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyPipelineLayout = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineLayout);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipelineLayout = OP_vkDestroyPipelineLayout;
@@ -6022,24 +6001,24 @@ VkResult VkEncoder::vkCreateSampler(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_328;
         *countPtr += 1 * 8;
-        count_VkSamplerCreateInfo(featureBits, (VkSamplerCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkSamplerCreateInfo(sFeatureBits, (VkSamplerCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_329;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSampler = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSampler = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSampler);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSampler = OP_vkCreateSampler;
@@ -6113,7 +6092,6 @@ void VkEncoder::vkDestroySampler(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6125,11 +6103,12 @@ void VkEncoder::vkDestroySampler(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySampler = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySampler = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySampler);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySampler = OP_vkDestroySampler;
@@ -6203,24 +6182,24 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_339;
         *countPtr += 1 * 8;
-        count_VkDescriptorSetLayoutCreateInfo(featureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorSetLayoutCreateInfo(sFeatureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_340;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDescriptorSetLayout = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDescriptorSetLayout = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorSetLayout);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorSetLayout = OP_vkCreateDescriptorSetLayout;
@@ -6294,7 +6273,6 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6306,11 +6284,12 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDescriptorSetLayout = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDescriptorSetLayout = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorSetLayout);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorSetLayout = OP_vkDestroyDescriptorSetLayout;
@@ -6384,24 +6363,24 @@ VkResult VkEncoder::vkCreateDescriptorPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_350;
         *countPtr += 1 * 8;
-        count_VkDescriptorPoolCreateInfo(featureBits, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorPoolCreateInfo(sFeatureBits, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_351;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDescriptorPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDescriptorPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorPool = OP_vkCreateDescriptorPool;
@@ -6475,7 +6454,6 @@ void VkEncoder::vkDestroyDescriptorPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6487,11 +6465,12 @@ void VkEncoder::vkDestroyDescriptorPool(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDescriptorPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDescriptorPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorPool = OP_vkDestroyDescriptorPool;
@@ -6545,7 +6524,6 @@ VkResult VkEncoder::vkResetDescriptorPool(
     local_descriptorPool = descriptorPool;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6556,7 +6534,8 @@ VkResult VkEncoder::vkResetDescriptorPool(
         *countPtr += sizeof(VkDescriptorPoolResetFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetDescriptorPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetDescriptorPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetDescriptorPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetDescriptorPool = OP_vkResetDescriptorPool;
@@ -6612,20 +6591,20 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
     {
         transform_tohost_VkDescriptorSetAllocateInfo(sResourceTracker, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_365;
         *countPtr += 1 * 8;
-        count_VkDescriptorSetAllocateInfo(featureBits, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo), countPtr);
+        count_VkDescriptorSetAllocateInfo(sFeatureBits, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo), countPtr);
         if (pAllocateInfo->descriptorSetCount)
         {
             *countPtr += pAllocateInfo->descriptorSetCount * 8;
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAllocateDescriptorSets = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAllocateDescriptorSets = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateDescriptorSets);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateDescriptorSets = OP_vkAllocateDescriptorSets;
@@ -6690,13 +6669,9 @@ VkResult VkEncoder::vkFreeDescriptorSets(
     local_device = device;
     local_descriptorPool = descriptorPool;
     local_descriptorSetCount = descriptorSetCount;
-    local_pDescriptorSets = nullptr;
-    if (pDescriptorSets)
-    {
-        local_pDescriptorSets = (VkDescriptorSet*)pool->dupArray(pDescriptorSets, ((descriptorSetCount)) * sizeof(const VkDescriptorSet));
-    }
+    // Avoiding deepcopy for pDescriptorSets
+    local_pDescriptorSets = (VkDescriptorSet*)pDescriptorSets;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6716,7 +6691,8 @@ VkResult VkEncoder::vkFreeDescriptorSets(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkFreeDescriptorSets = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkFreeDescriptorSets = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeDescriptorSets);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeDescriptorSets = OP_vkFreeDescriptorSets;
@@ -6822,7 +6798,6 @@ void VkEncoder::vkUpdateDescriptorSets(
             transform_tohost_VkCopyDescriptorSet(sResourceTracker, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -6831,16 +6806,17 @@ void VkEncoder::vkUpdateDescriptorSets(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
         {
-            count_VkWriteDescriptorSet(featureBits, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), countPtr);
+            count_VkWriteDescriptorSet(sFeatureBits, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((descriptorCopyCount)); ++i)
         {
-            count_VkCopyDescriptorSet(featureBits, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i), countPtr);
+            count_VkCopyDescriptorSet(sFeatureBits, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUpdateDescriptorSets = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUpdateDescriptorSets = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSets);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSets = OP_vkUpdateDescriptorSets;
@@ -6912,24 +6888,24 @@ VkResult VkEncoder::vkCreateFramebuffer(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_379;
         *countPtr += 1 * 8;
-        count_VkFramebufferCreateInfo(featureBits, (VkFramebufferCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkFramebufferCreateInfo(sFeatureBits, (VkFramebufferCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_380;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateFramebuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateFramebuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFramebuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateFramebuffer = OP_vkCreateFramebuffer;
@@ -7003,7 +6979,6 @@ void VkEncoder::vkDestroyFramebuffer(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7015,11 +6990,12 @@ void VkEncoder::vkDestroyFramebuffer(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyFramebuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyFramebuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFramebuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyFramebuffer = OP_vkDestroyFramebuffer;
@@ -7093,24 +7069,24 @@ VkResult VkEncoder::vkCreateRenderPass(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_390;
         *countPtr += 1 * 8;
-        count_VkRenderPassCreateInfo(featureBits, (VkRenderPassCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkRenderPassCreateInfo(sFeatureBits, (VkRenderPassCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_391;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateRenderPass = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateRenderPass = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRenderPass = OP_vkCreateRenderPass;
@@ -7184,7 +7160,6 @@ void VkEncoder::vkDestroyRenderPass(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7196,11 +7171,12 @@ void VkEncoder::vkDestroyRenderPass(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyRenderPass = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyRenderPass = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyRenderPass);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyRenderPass = OP_vkDestroyRenderPass;
@@ -7252,7 +7228,6 @@ void VkEncoder::vkGetRenderAreaGranularity(
     local_device = device;
     local_renderPass = renderPass;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7260,10 +7235,11 @@ void VkEncoder::vkGetRenderAreaGranularity(
         *countPtr += 1 * 8;
         uint64_t cgen_var_402;
         *countPtr += 1 * 8;
-        count_VkExtent2D(featureBits, (VkExtent2D*)(pGranularity), countPtr);
+        count_VkExtent2D(sFeatureBits, (VkExtent2D*)(pGranularity), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetRenderAreaGranularity = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetRenderAreaGranularity = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRenderAreaGranularity);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRenderAreaGranularity = OP_vkGetRenderAreaGranularity;
@@ -7333,24 +7309,24 @@ VkResult VkEncoder::vkCreateCommandPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_405;
         *countPtr += 1 * 8;
-        count_VkCommandPoolCreateInfo(featureBits, (VkCommandPoolCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkCommandPoolCreateInfo(sFeatureBits, (VkCommandPoolCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_406;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateCommandPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateCommandPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateCommandPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateCommandPool = OP_vkCreateCommandPool;
@@ -7424,7 +7400,6 @@ void VkEncoder::vkDestroyCommandPool(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7436,11 +7411,12 @@ void VkEncoder::vkDestroyCommandPool(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyCommandPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyCommandPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyCommandPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyCommandPool = OP_vkDestroyCommandPool;
@@ -7494,7 +7470,6 @@ VkResult VkEncoder::vkResetCommandPool(
     local_commandPool = commandPool;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7505,7 +7480,8 @@ VkResult VkEncoder::vkResetCommandPool(
         *countPtr += sizeof(VkCommandPoolResetFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetCommandPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetCommandPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandPool = OP_vkResetCommandPool;
@@ -7561,20 +7537,20 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
     {
         transform_tohost_VkCommandBufferAllocateInfo(sResourceTracker, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_420;
         *countPtr += 1 * 8;
-        count_VkCommandBufferAllocateInfo(featureBits, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo), countPtr);
+        count_VkCommandBufferAllocateInfo(sFeatureBits, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo), countPtr);
         if (pAllocateInfo->commandBufferCount)
         {
             *countPtr += pAllocateInfo->commandBufferCount * 8;
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAllocateCommandBuffers = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAllocateCommandBuffers = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateCommandBuffers);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateCommandBuffers = OP_vkAllocateCommandBuffers;
@@ -7639,13 +7615,9 @@ void VkEncoder::vkFreeCommandBuffers(
     local_device = device;
     local_commandPool = commandPool;
     local_commandBufferCount = commandBufferCount;
-    local_pCommandBuffers = nullptr;
-    if (pCommandBuffers)
-    {
-        local_pCommandBuffers = (VkCommandBuffer*)pool->dupArray(pCommandBuffers, ((commandBufferCount)) * sizeof(const VkCommandBuffer));
-    }
+    // Avoiding deepcopy for pCommandBuffers
+    local_pCommandBuffers = (VkCommandBuffer*)pCommandBuffers;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7665,7 +7637,8 @@ void VkEncoder::vkFreeCommandBuffers(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkFreeCommandBuffers = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkFreeCommandBuffers = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeCommandBuffers);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeCommandBuffers = OP_vkFreeCommandBuffers;
@@ -7738,30 +7711,38 @@ VkResult VkEncoder::vkBeginCommandBuffer(
     {
         transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_432;
         *countPtr += 1 * 8;
-        count_VkCommandBufferBeginInfo(featureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
+        count_VkCommandBufferBeginInfo(sFeatureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBeginCommandBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBeginCommandBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkBeginCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBeginCommandBuffer = OP_vkBeginCommandBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkBeginCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBeginCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_433;
-    *&cgen_var_433 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_433, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_433;
+        *&cgen_var_433 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_433, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     VkResult vkBeginCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkBeginCommandBuffer_VkResult_return, sizeof(VkResult));
     ++encodeCount;;
@@ -7785,7 +7766,6 @@ VkResult VkEncoder::vkEndCommandBuffer(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7793,20 +7773,26 @@ VkResult VkEncoder::vkEndCommandBuffer(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEndCommandBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEndCommandBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkEndCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEndCommandBuffer = OP_vkEndCommandBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkEndCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEndCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_435;
-    *&cgen_var_435 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_435, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_435;
+        *&cgen_var_435 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_435, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     VkResult vkEndCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkEndCommandBuffer_VkResult_return, sizeof(VkResult));
     ++encodeCount;;
@@ -7833,7 +7819,6 @@ VkResult VkEncoder::vkResetCommandBuffer(
     local_commandBuffer = commandBuffer;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7842,22 +7827,31 @@ VkResult VkEncoder::vkResetCommandBuffer(
         *countPtr += sizeof(VkCommandBufferResetFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetCommandBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetCommandBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkResetCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandBuffer = OP_vkResetCommandBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkResetCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetCommandBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_437;
-    *&cgen_var_437 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_437, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
-    *streamPtrPtr += sizeof(VkCommandBufferResetFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_437;
+        *&cgen_var_437 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_437, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+        *streamPtrPtr += sizeof(VkCommandBufferResetFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     VkResult vkResetCommandBuffer_VkResult_return = (VkResult)0;
     stream->read(&vkResetCommandBuffer_VkResult_return, sizeof(VkResult));
     ++encodeCount;;
@@ -7887,7 +7881,6 @@ void VkEncoder::vkCmdBindPipeline(
     local_pipelineBindPoint = pipelineBindPoint;
     local_pipeline = pipeline;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7898,26 +7891,38 @@ void VkEncoder::vkCmdBindPipeline(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBindPipeline = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBindPipeline = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindPipeline -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindPipeline);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindPipeline = OP_vkCmdBindPipeline;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBindPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBindPipeline, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_440;
-    *&cgen_var_440 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_440, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
-    *streamPtrPtr += sizeof(VkPipelineBindPoint);
-    uint64_t cgen_var_441;
-    *&cgen_var_441 = get_host_u64_VkPipeline((*&local_pipeline));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_441, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_440;
+        *&cgen_var_440 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_440, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+        *streamPtrPtr += sizeof(VkPipelineBindPoint);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_441;
+        *&cgen_var_441 = get_host_u64_VkPipeline((*&local_pipeline));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_441, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -7962,7 +7967,6 @@ void VkEncoder::vkCmdSetViewport(
             transform_tohost_VkViewport(sResourceTracker, (VkViewport*)(local_pViewports + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -7972,32 +7976,47 @@ void VkEncoder::vkCmdSetViewport(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            count_VkViewport(featureBits, (VkViewport*)(local_pViewports + i), countPtr);
+            count_VkViewport(sFeatureBits, (VkViewport*)(local_pViewports + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetViewport = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetViewport = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewport -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewport);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewport = OP_vkCmdSetViewport;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetViewport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetViewport, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_443;
-    *&cgen_var_443 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_443, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkViewport(stream, (VkViewport*)(local_pViewports + i), streamPtrPtr);
+        uint64_t cgen_var_443;
+        *&cgen_var_443 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_443, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
+        {
+            reservedmarshal_VkViewport(stream, (VkViewport*)(local_pViewports + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8042,7 +8061,6 @@ void VkEncoder::vkCmdSetScissor(
             transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pScissors + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8052,32 +8070,47 @@ void VkEncoder::vkCmdSetScissor(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
         {
-            count_VkRect2D(featureBits, (VkRect2D*)(local_pScissors + i), countPtr);
+            count_VkRect2D(sFeatureBits, (VkRect2D*)(local_pScissors + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetScissor = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetScissor = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetScissor -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetScissor);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetScissor = OP_vkCmdSetScissor;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetScissor, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetScissor, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_445;
-    *&cgen_var_445 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_445, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstScissor, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_scissorCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkRect2D(stream, (VkRect2D*)(local_pScissors + i), streamPtrPtr);
+        uint64_t cgen_var_445;
+        *&cgen_var_445 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_445, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstScissor, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_scissorCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
+        {
+            reservedmarshal_VkRect2D(stream, (VkRect2D*)(local_pScissors + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8101,7 +8134,6 @@ void VkEncoder::vkCmdSetLineWidth(
     local_commandBuffer = commandBuffer;
     local_lineWidth = lineWidth;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8110,22 +8142,31 @@ void VkEncoder::vkCmdSetLineWidth(
         *countPtr += sizeof(float);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetLineWidth = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetLineWidth = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetLineWidth -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetLineWidth);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetLineWidth = OP_vkCmdSetLineWidth;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetLineWidth, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetLineWidth, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_447;
-    *&cgen_var_447 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_447, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (float*)&local_lineWidth, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_447;
+        *&cgen_var_447 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_447, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_lineWidth, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8155,7 +8196,6 @@ void VkEncoder::vkCmdSetDepthBias(
     local_depthBiasClamp = depthBiasClamp;
     local_depthBiasSlopeFactor = depthBiasSlopeFactor;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8166,26 +8206,41 @@ void VkEncoder::vkCmdSetDepthBias(
         *countPtr += sizeof(float);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetDepthBias = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetDepthBias = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBias -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBias);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBias = OP_vkCmdSetDepthBias;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetDepthBias, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetDepthBias, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_449;
-    *&cgen_var_449 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_449, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (float*)&local_depthBiasConstantFactor, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (float*)&local_depthBiasClamp, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (float*)&local_depthBiasSlopeFactor, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_449;
+        *&cgen_var_449 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_449, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_depthBiasConstantFactor, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_depthBiasClamp, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_depthBiasSlopeFactor, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8209,7 +8264,6 @@ void VkEncoder::vkCmdSetBlendConstants(
     local_commandBuffer = commandBuffer;
     memcpy(local_blendConstants, blendConstants, 4 * sizeof(const float));
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8218,22 +8272,31 @@ void VkEncoder::vkCmdSetBlendConstants(
         *countPtr += 4 * sizeof(float);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetBlendConstants = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetBlendConstants = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetBlendConstants -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetBlendConstants);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetBlendConstants = OP_vkCmdSetBlendConstants;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetBlendConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetBlendConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_451;
-    *&cgen_var_451 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_451, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (float*)local_blendConstants, 4 * sizeof(float));
-    *streamPtrPtr += 4 * sizeof(float);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_451;
+        *&cgen_var_451 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_451, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)local_blendConstants, 4 * sizeof(float));
+        *streamPtrPtr += 4 * sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8260,7 +8323,6 @@ void VkEncoder::vkCmdSetDepthBounds(
     local_minDepthBounds = minDepthBounds;
     local_maxDepthBounds = maxDepthBounds;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8270,24 +8332,36 @@ void VkEncoder::vkCmdSetDepthBounds(
         *countPtr += sizeof(float);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetDepthBounds = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetDepthBounds = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBounds -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBounds);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBounds = OP_vkCmdSetDepthBounds;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetDepthBounds, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetDepthBounds, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_453;
-    *&cgen_var_453 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_453, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (float*)&local_minDepthBounds, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (float*)&local_maxDepthBounds, sizeof(float));
-    *streamPtrPtr += sizeof(float);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_453;
+        *&cgen_var_453 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_453, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_minDepthBounds, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (float*)&local_maxDepthBounds, sizeof(float));
+        *streamPtrPtr += sizeof(float);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8314,7 +8388,6 @@ void VkEncoder::vkCmdSetStencilCompareMask(
     local_faceMask = faceMask;
     local_compareMask = compareMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8324,24 +8397,36 @@ void VkEncoder::vkCmdSetStencilCompareMask(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetStencilCompareMask = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetStencilCompareMask = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilCompareMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilCompareMask);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilCompareMask = OP_vkCmdSetStencilCompareMask;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetStencilCompareMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetStencilCompareMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_455;
-    *&cgen_var_455 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_455, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    *streamPtrPtr += sizeof(VkStencilFaceFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_compareMask, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_455;
+        *&cgen_var_455 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_455, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+        *streamPtrPtr += sizeof(VkStencilFaceFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_compareMask, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8368,7 +8453,6 @@ void VkEncoder::vkCmdSetStencilWriteMask(
     local_faceMask = faceMask;
     local_writeMask = writeMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8378,24 +8462,36 @@ void VkEncoder::vkCmdSetStencilWriteMask(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetStencilWriteMask = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetStencilWriteMask = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilWriteMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilWriteMask);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilWriteMask = OP_vkCmdSetStencilWriteMask;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetStencilWriteMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetStencilWriteMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_457;
-    *&cgen_var_457 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_457, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    *streamPtrPtr += sizeof(VkStencilFaceFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_writeMask, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_457;
+        *&cgen_var_457 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_457, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+        *streamPtrPtr += sizeof(VkStencilFaceFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_writeMask, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8422,7 +8518,6 @@ void VkEncoder::vkCmdSetStencilReference(
     local_faceMask = faceMask;
     local_reference = reference;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8432,24 +8527,36 @@ void VkEncoder::vkCmdSetStencilReference(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetStencilReference = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetStencilReference = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilReference -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilReference);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilReference = OP_vkCmdSetStencilReference;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetStencilReference, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetStencilReference, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_459;
-    *&cgen_var_459 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_459, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
-    *streamPtrPtr += sizeof(VkStencilFaceFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_reference, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_459;
+        *&cgen_var_459 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_459, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkStencilFaceFlags*)&local_faceMask, sizeof(VkStencilFaceFlags));
+        *streamPtrPtr += sizeof(VkStencilFaceFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_reference, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8487,19 +8594,12 @@ void VkEncoder::vkCmdBindDescriptorSets(
     local_layout = layout;
     local_firstSet = firstSet;
     local_descriptorSetCount = descriptorSetCount;
-    local_pDescriptorSets = nullptr;
-    if (pDescriptorSets)
-    {
-        local_pDescriptorSets = (VkDescriptorSet*)pool->dupArray(pDescriptorSets, ((descriptorSetCount)) * sizeof(const VkDescriptorSet));
-    }
+    // Avoiding deepcopy for pDescriptorSets
+    local_pDescriptorSets = (VkDescriptorSet*)pDescriptorSets;
     local_dynamicOffsetCount = dynamicOffsetCount;
-    local_pDynamicOffsets = nullptr;
-    if (pDynamicOffsets)
-    {
-        local_pDynamicOffsets = (uint32_t*)pool->dupArray(pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(const uint32_t));
-    }
+    // Avoiding deepcopy for pDynamicOffsets
+    local_pDynamicOffsets = (uint32_t*)pDynamicOffsets;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8518,43 +8618,70 @@ void VkEncoder::vkCmdBindDescriptorSets(
         *countPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBindDescriptorSets = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBindDescriptorSets = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindDescriptorSets -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindDescriptorSets);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindDescriptorSets = OP_vkCmdBindDescriptorSets;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBindDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBindDescriptorSets, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_463;
-    *&cgen_var_463 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_463, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
-    *streamPtrPtr += sizeof(VkPipelineBindPoint);
-    uint64_t cgen_var_464;
-    *&cgen_var_464 = get_host_u64_VkPipelineLayout((*&local_layout));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_464, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstSet, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    if (((descriptorSetCount)))
+    if (queueSubmitWithCommandsEnabled)
     {
-        __attribute__((aligned(1))) uint64_t* cgen_var_465 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
-        for (uint32_t k = 0; k < ((descriptorSetCount)); ++k)
-        {
-            cgen_var_465[k] = get_host_u64_VkDescriptorSet(local_pDescriptorSets[k]);
-        }
-        *streamPtrPtr += 8 * ((descriptorSetCount));
+        uint64_t cgen_var_463;
+        *&cgen_var_463 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_463, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_dynamicOffsetCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)local_pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(uint32_t));
-    *streamPtrPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+        *streamPtrPtr += sizeof(VkPipelineBindPoint);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_464;
+        *&cgen_var_464 = get_host_u64_VkPipelineLayout((*&local_layout));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_464, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstSet, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        if (((descriptorSetCount)))
+        {
+            __attribute__((aligned(1))) uint64_t* cgen_var_465 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
+            for (uint32_t k = 0; k < ((descriptorSetCount)); ++k)
+            {
+                cgen_var_465[k] = get_host_u64_VkDescriptorSet(local_pDescriptorSets[k]);
+            }
+            *streamPtrPtr += 8 * ((descriptorSetCount));
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_dynamicOffsetCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)local_pDynamicOffsets, ((dynamicOffsetCount)) * sizeof(uint32_t));
+        *streamPtrPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8584,7 +8711,6 @@ void VkEncoder::vkCmdBindIndexBuffer(
     local_offset = offset;
     local_indexType = indexType;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8596,28 +8722,43 @@ void VkEncoder::vkCmdBindIndexBuffer(
         *countPtr += sizeof(VkIndexType);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBindIndexBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBindIndexBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindIndexBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindIndexBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindIndexBuffer = OP_vkCmdBindIndexBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBindIndexBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBindIndexBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_468;
-    *&cgen_var_468 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_468, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_469;
-    *&cgen_var_469 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_469, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (VkIndexType*)&local_indexType, sizeof(VkIndexType));
-    *streamPtrPtr += sizeof(VkIndexType);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_468;
+        *&cgen_var_468 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_468, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_469;
+        *&cgen_var_469 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_469, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkIndexType*)&local_indexType, sizeof(VkIndexType));
+        *streamPtrPtr += sizeof(VkIndexType);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8647,18 +8788,11 @@ void VkEncoder::vkCmdBindVertexBuffers(
     local_commandBuffer = commandBuffer;
     local_firstBinding = firstBinding;
     local_bindingCount = bindingCount;
-    local_pBuffers = nullptr;
-    if (pBuffers)
-    {
-        local_pBuffers = (VkBuffer*)pool->dupArray(pBuffers, ((bindingCount)) * sizeof(const VkBuffer));
-    }
-    local_pOffsets = nullptr;
-    if (pOffsets)
-    {
-        local_pOffsets = (VkDeviceSize*)pool->dupArray(pOffsets, ((bindingCount)) * sizeof(const VkDeviceSize));
-    }
+    // Avoiding deepcopy for pBuffers
+    local_pBuffers = (VkBuffer*)pBuffers;
+    // Avoiding deepcopy for pOffsets
+    local_pOffsets = (VkDeviceSize*)pOffsets;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8673,35 +8807,53 @@ void VkEncoder::vkCmdBindVertexBuffers(
         *countPtr += ((bindingCount)) * sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBindVertexBuffers = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBindVertexBuffers = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindVertexBuffers -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindVertexBuffers);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindVertexBuffers = OP_vkCmdBindVertexBuffers;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBindVertexBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBindVertexBuffers, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_472;
-    *&cgen_var_472 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_472, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstBinding, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_bindingCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    if (((bindingCount)))
+    if (queueSubmitWithCommandsEnabled)
     {
-        __attribute__((aligned(1))) uint64_t* cgen_var_473 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
-        for (uint32_t k = 0; k < ((bindingCount)); ++k)
-        {
-            cgen_var_473[k] = get_host_u64_VkBuffer(local_pBuffers[k]);
-        }
-        *streamPtrPtr += 8 * ((bindingCount));
+        uint64_t cgen_var_472;
+        *&cgen_var_472 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_472, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (VkDeviceSize*)local_pOffsets, ((bindingCount)) * sizeof(VkDeviceSize));
-    *streamPtrPtr += ((bindingCount)) * sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstBinding, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_bindingCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        if (((bindingCount)))
+        {
+            __attribute__((aligned(1))) uint64_t* cgen_var_473 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
+            for (uint32_t k = 0; k < ((bindingCount)); ++k)
+            {
+                cgen_var_473[k] = get_host_u64_VkBuffer(local_pBuffers[k]);
+            }
+            *streamPtrPtr += 8 * ((bindingCount));
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)local_pOffsets, ((bindingCount)) * sizeof(VkDeviceSize));
+        *streamPtrPtr += ((bindingCount)) * sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8734,7 +8886,6 @@ void VkEncoder::vkCmdDraw(
     local_firstVertex = firstVertex;
     local_firstInstance = firstInstance;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8746,28 +8897,46 @@ void VkEncoder::vkCmdDraw(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDraw = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDraw = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDraw -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDraw);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDraw = OP_vkCmdDraw;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDraw, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDraw, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_475;
-    *&cgen_var_475 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_475, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_vertexCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstVertex, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_475;
+        *&cgen_var_475 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_475, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_vertexCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstVertex, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8803,7 +8972,6 @@ void VkEncoder::vkCmdDrawIndexed(
     local_vertexOffset = vertexOffset;
     local_firstInstance = firstInstance;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8816,30 +8984,51 @@ void VkEncoder::vkCmdDrawIndexed(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndexed = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndexed = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexed -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexed);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexed = OP_vkCmdDrawIndexed;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndexed, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndexed, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_477;
-    *&cgen_var_477 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_477, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_indexCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstIndex, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (int32_t*)&local_vertexOffset, sizeof(int32_t));
-    *streamPtrPtr += sizeof(int32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_477;
+        *&cgen_var_477 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_477, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_indexCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_instanceCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstIndex, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (int32_t*)&local_vertexOffset, sizeof(int32_t));
+        *streamPtrPtr += sizeof(int32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstInstance, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8872,7 +9061,6 @@ void VkEncoder::vkCmdDrawIndirect(
     local_drawCount = drawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8885,30 +9073,48 @@ void VkEncoder::vkCmdDrawIndirect(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndirect = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndirect = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirect);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirect = OP_vkCmdDrawIndirect;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_480;
-    *&cgen_var_480 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_480, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_481;
-    *&cgen_var_481 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_481, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_480;
+        *&cgen_var_480 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_480, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_481;
+        *&cgen_var_481 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_481, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -8941,7 +9147,6 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
     local_drawCount = drawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -8954,30 +9159,48 @@ void VkEncoder::vkCmdDrawIndexedIndirect(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndexedIndirect = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndexedIndirect = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirect);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirect = OP_vkCmdDrawIndexedIndirect;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndexedIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_484;
-    *&cgen_var_484 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_484, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_485;
-    *&cgen_var_485 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_485, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_484;
+        *&cgen_var_484 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_484, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_485;
+        *&cgen_var_485 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_485, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_drawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9007,7 +9230,6 @@ void VkEncoder::vkCmdDispatch(
     local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9018,26 +9240,41 @@ void VkEncoder::vkCmdDispatch(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDispatch = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDispatch = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatch -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatch);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatch = OP_vkCmdDispatch;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDispatch, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDispatch, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_487;
-    *&cgen_var_487 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_487, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_487;
+        *&cgen_var_487 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_487, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9064,7 +9301,6 @@ void VkEncoder::vkCmdDispatchIndirect(
     local_buffer = buffer;
     local_offset = offset;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9075,26 +9311,38 @@ void VkEncoder::vkCmdDispatchIndirect(
         *countPtr += sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDispatchIndirect = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDispatchIndirect = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchIndirect);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchIndirect = OP_vkCmdDispatchIndirect;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDispatchIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDispatchIndirect, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_490;
-    *&cgen_var_490 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_490, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_491;
-    *&cgen_var_491 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_491, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_490;
+        *&cgen_var_490 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_490, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_491;
+        *&cgen_var_491 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_491, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9142,7 +9390,6 @@ void VkEncoder::vkCmdCopyBuffer(
             transform_tohost_VkBufferCopy(sResourceTracker, (VkBufferCopy*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9155,38 +9402,56 @@ void VkEncoder::vkCmdCopyBuffer(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkBufferCopy(featureBits, (VkBufferCopy*)(local_pRegions + i), countPtr);
+            count_VkBufferCopy(sFeatureBits, (VkBufferCopy*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdCopyBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdCopyBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBuffer = OP_vkCmdCopyBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdCopyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdCopyBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_495;
-    *&cgen_var_495 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_495, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_496;
-    *&cgen_var_496 = get_host_u64_VkBuffer((*&local_srcBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_496, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_497;
-    *&cgen_var_497 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_497, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkBufferCopy(stream, (VkBufferCopy*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_495;
+        *&cgen_var_495 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_495, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_496;
+        *&cgen_var_496 = get_host_u64_VkBuffer((*&local_srcBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_496, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_497;
+        *&cgen_var_497 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_497, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkBufferCopy(stream, (VkBufferCopy*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9240,7 +9505,6 @@ void VkEncoder::vkCmdCopyImage(
             transform_tohost_VkImageCopy(sResourceTracker, (VkImageCopy*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9255,42 +9519,66 @@ void VkEncoder::vkCmdCopyImage(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkImageCopy(featureBits, (VkImageCopy*)(local_pRegions + i), countPtr);
+            count_VkImageCopy(sFeatureBits, (VkImageCopy*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdCopyImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdCopyImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImage = OP_vkCmdCopyImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdCopyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdCopyImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_501;
-    *&cgen_var_501 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_501, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_502;
-    *&cgen_var_502 = get_host_u64_VkImage((*&local_srcImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_502, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    uint64_t cgen_var_503;
-    *&cgen_var_503 = get_host_u64_VkImage((*&local_dstImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_503, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageCopy(stream, (VkImageCopy*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_501;
+        *&cgen_var_501 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_501, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_502;
+        *&cgen_var_502 = get_host_u64_VkImage((*&local_srcImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_502, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_503;
+        *&cgen_var_503 = get_host_u64_VkImage((*&local_dstImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_503, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkImageCopy(stream, (VkImageCopy*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9347,7 +9635,6 @@ void VkEncoder::vkCmdBlitImage(
             transform_tohost_VkImageBlit(sResourceTracker, (VkImageBlit*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9362,45 +9649,72 @@ void VkEncoder::vkCmdBlitImage(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkImageBlit(featureBits, (VkImageBlit*)(local_pRegions + i), countPtr);
+            count_VkImageBlit(sFeatureBits, (VkImageBlit*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(VkFilter);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBlitImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBlitImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBlitImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBlitImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBlitImage = OP_vkCmdBlitImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBlitImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBlitImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_507;
-    *&cgen_var_507 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_507, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_508;
-    *&cgen_var_508 = get_host_u64_VkImage((*&local_srcImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_508, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    uint64_t cgen_var_509;
-    *&cgen_var_509 = get_host_u64_VkImage((*&local_dstImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_509, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageBlit(stream, (VkImageBlit*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_507;
+        *&cgen_var_507 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_507, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (VkFilter*)&local_filter, sizeof(VkFilter));
-    *streamPtrPtr += sizeof(VkFilter);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_508;
+        *&cgen_var_508 = get_host_u64_VkImage((*&local_srcImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_508, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_509;
+        *&cgen_var_509 = get_host_u64_VkImage((*&local_dstImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_509, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkImageBlit(stream, (VkImageBlit*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkFilter*)&local_filter, sizeof(VkFilter));
+        *streamPtrPtr += sizeof(VkFilter);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9451,7 +9765,6 @@ void VkEncoder::vkCmdCopyBufferToImage(
             transform_tohost_VkBufferImageCopy(sResourceTracker, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9465,40 +9778,61 @@ void VkEncoder::vkCmdCopyBufferToImage(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkBufferImageCopy(featureBits, (VkBufferImageCopy*)(local_pRegions + i), countPtr);
+            count_VkBufferImageCopy(sFeatureBits, (VkBufferImageCopy*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdCopyBufferToImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdCopyBufferToImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBufferToImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBufferToImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBufferToImage = OP_vkCmdCopyBufferToImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdCopyBufferToImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdCopyBufferToImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_513;
-    *&cgen_var_513 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_513, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_514;
-    *&cgen_var_514 = get_host_u64_VkBuffer((*&local_srcBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_514, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_515;
-    *&cgen_var_515 = get_host_u64_VkImage((*&local_dstImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_515, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_513;
+        *&cgen_var_513 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_513, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_514;
+        *&cgen_var_514 = get_host_u64_VkBuffer((*&local_srcBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_514, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_515;
+        *&cgen_var_515 = get_host_u64_VkImage((*&local_dstImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_515, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9549,7 +9883,6 @@ void VkEncoder::vkCmdCopyImageToBuffer(
             transform_tohost_VkBufferImageCopy(sResourceTracker, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9563,40 +9896,61 @@ void VkEncoder::vkCmdCopyImageToBuffer(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkBufferImageCopy(featureBits, (VkBufferImageCopy*)(local_pRegions + i), countPtr);
+            count_VkBufferImageCopy(sFeatureBits, (VkBufferImageCopy*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdCopyImageToBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdCopyImageToBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImageToBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImageToBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImageToBuffer = OP_vkCmdCopyImageToBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdCopyImageToBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdCopyImageToBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_519;
-    *&cgen_var_519 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_519, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_520;
-    *&cgen_var_520 = get_host_u64_VkImage((*&local_srcImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_520, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    uint64_t cgen_var_521;
-    *&cgen_var_521 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_521, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_519;
+        *&cgen_var_519 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_519, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_520;
+        *&cgen_var_520 = get_host_u64_VkImage((*&local_srcImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_520, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_521;
+        *&cgen_var_521 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_521, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkBufferImageCopy(stream, (VkBufferImageCopy*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9627,13 +9981,9 @@ void VkEncoder::vkCmdUpdateBuffer(
     local_dstBuffer = dstBuffer;
     local_dstOffset = dstOffset;
     local_dataSize = dataSize;
-    local_pData = nullptr;
-    if (pData)
-    {
-        local_pData = (void*)pool->dupArray(pData, ((dataSize)) * sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pData
+    local_pData = (void*)pData;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9646,30 +9996,48 @@ void VkEncoder::vkCmdUpdateBuffer(
         *countPtr += ((dataSize)) * sizeof(uint8_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdUpdateBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdUpdateBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdUpdateBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdUpdateBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdUpdateBuffer = OP_vkCmdUpdateBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdUpdateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdUpdateBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_524;
-    *&cgen_var_524 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_524, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_525;
-    *&cgen_var_525 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_525, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (void*)local_pData, ((dataSize)) * sizeof(uint8_t));
-    *streamPtrPtr += ((dataSize)) * sizeof(uint8_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_524;
+        *&cgen_var_524 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_524, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_525;
+        *&cgen_var_525 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_525, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (void*)local_pData, ((dataSize)) * sizeof(uint8_t));
+        *streamPtrPtr += ((dataSize)) * sizeof(uint8_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9702,7 +10070,6 @@ void VkEncoder::vkCmdFillBuffer(
     local_size = size;
     local_data = data;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9715,30 +10082,48 @@ void VkEncoder::vkCmdFillBuffer(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdFillBuffer = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdFillBuffer = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdFillBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdFillBuffer);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdFillBuffer = OP_vkCmdFillBuffer;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdFillBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdFillBuffer, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_528;
-    *&cgen_var_528 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_528, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_529;
-    *&cgen_var_529 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_529, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_size, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_data, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_528;
+        *&cgen_var_528 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_528, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_529;
+        *&cgen_var_529 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_529, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_size, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_data, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9798,7 +10183,6 @@ void VkEncoder::vkCmdClearColorImage(
             transform_tohost_VkImageSubresourceRange(sResourceTracker, (VkImageSubresourceRange*)(local_pRanges + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9807,41 +10191,62 @@ void VkEncoder::vkCmdClearColorImage(
         uint64_t cgen_var_531;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkImageLayout);
-        count_VkClearColorValue(featureBits, (VkClearColorValue*)(local_pColor), countPtr);
+        count_VkClearColorValue(sFeatureBits, (VkClearColorValue*)(local_pColor), countPtr);
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
         {
-            count_VkImageSubresourceRange(featureBits, (VkImageSubresourceRange*)(local_pRanges + i), countPtr);
+            count_VkImageSubresourceRange(sFeatureBits, (VkImageSubresourceRange*)(local_pRanges + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdClearColorImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdClearColorImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearColorImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearColorImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearColorImage = OP_vkCmdClearColorImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdClearColorImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdClearColorImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_532;
-    *&cgen_var_532 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_532, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_533;
-    *&cgen_var_533 = get_host_u64_VkImage((*&local_image));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_533, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    reservedmarshal_VkClearColorValue(stream, (VkClearColorValue*)(local_pColor), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtrPtr);
+        uint64_t cgen_var_532;
+        *&cgen_var_532 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_532, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_533;
+        *&cgen_var_533 = get_host_u64_VkImage((*&local_image));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_533, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkClearColorValue(stream, (VkClearColorValue*)(local_pColor), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
+        {
+            reservedmarshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -9901,7 +10306,6 @@ void VkEncoder::vkCmdClearDepthStencilImage(
             transform_tohost_VkImageSubresourceRange(sResourceTracker, (VkImageSubresourceRange*)(local_pRanges + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -9910,41 +10314,62 @@ void VkEncoder::vkCmdClearDepthStencilImage(
         uint64_t cgen_var_535;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkImageLayout);
-        count_VkClearDepthStencilValue(featureBits, (VkClearDepthStencilValue*)(local_pDepthStencil), countPtr);
+        count_VkClearDepthStencilValue(sFeatureBits, (VkClearDepthStencilValue*)(local_pDepthStencil), countPtr);
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
         {
-            count_VkImageSubresourceRange(featureBits, (VkImageSubresourceRange*)(local_pRanges + i), countPtr);
+            count_VkImageSubresourceRange(sFeatureBits, (VkImageSubresourceRange*)(local_pRanges + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdClearDepthStencilImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdClearDepthStencilImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearDepthStencilImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearDepthStencilImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearDepthStencilImage = OP_vkCmdClearDepthStencilImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdClearDepthStencilImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdClearDepthStencilImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_536;
-    *&cgen_var_536 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_536, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_537;
-    *&cgen_var_537 = get_host_u64_VkImage((*&local_image));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_537, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    reservedmarshal_VkClearDepthStencilValue(stream, (VkClearDepthStencilValue*)(local_pDepthStencil), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtrPtr);
+        uint64_t cgen_var_536;
+        *&cgen_var_536 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_536, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_537;
+        *&cgen_var_537 = get_host_u64_VkImage((*&local_image));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_537, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_imageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkClearDepthStencilValue(stream, (VkClearDepthStencilValue*)(local_pDepthStencil), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_rangeCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
+        {
+            reservedmarshal_VkImageSubresourceRange(stream, (VkImageSubresourceRange*)(local_pRanges + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10007,7 +10432,6 @@ void VkEncoder::vkCmdClearAttachments(
             transform_tohost_VkClearRect(sResourceTracker, (VkClearRect*)(local_pRects + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10016,41 +10440,59 @@ void VkEncoder::vkCmdClearAttachments(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
         {
-            count_VkClearAttachment(featureBits, (VkClearAttachment*)(local_pAttachments + i), countPtr);
+            count_VkClearAttachment(sFeatureBits, (VkClearAttachment*)(local_pAttachments + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
         {
-            count_VkClearRect(featureBits, (VkClearRect*)(local_pRects + i), countPtr);
+            count_VkClearRect(sFeatureBits, (VkClearRect*)(local_pRects + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdClearAttachments = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdClearAttachments = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearAttachments -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearAttachments);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearAttachments = OP_vkCmdClearAttachments;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdClearAttachments, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdClearAttachments, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_539;
-    *&cgen_var_539 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_539, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_attachmentCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkClearAttachment(stream, (VkClearAttachment*)(local_pAttachments + i), streamPtrPtr);
+        uint64_t cgen_var_539;
+        *&cgen_var_539 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_539, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_rectCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkClearRect(stream, (VkClearRect*)(local_pRects + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (uint32_t*)&local_attachmentCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
+        {
+            reservedmarshal_VkClearAttachment(stream, (VkClearAttachment*)(local_pAttachments + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_rectCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
+        {
+            reservedmarshal_VkClearRect(stream, (VkClearRect*)(local_pRects + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10104,7 +10546,6 @@ void VkEncoder::vkCmdResolveImage(
             transform_tohost_VkImageResolve(sResourceTracker, (VkImageResolve*)(local_pRegions + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10119,42 +10560,66 @@ void VkEncoder::vkCmdResolveImage(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            count_VkImageResolve(featureBits, (VkImageResolve*)(local_pRegions + i), countPtr);
+            count_VkImageResolve(sFeatureBits, (VkImageResolve*)(local_pRegions + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdResolveImage = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdResolveImage = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResolveImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResolveImage);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResolveImage = OP_vkCmdResolveImage;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdResolveImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdResolveImage, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_543;
-    *&cgen_var_543 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_543, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_544;
-    *&cgen_var_544 = get_host_u64_VkImage((*&local_srcImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_544, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    uint64_t cgen_var_545;
-    *&cgen_var_545 = get_host_u64_VkImage((*&local_dstImage));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_545, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
-    *streamPtrPtr += sizeof(VkImageLayout);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageResolve(stream, (VkImageResolve*)(local_pRegions + i), streamPtrPtr);
+        uint64_t cgen_var_543;
+        *&cgen_var_543 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_543, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_544;
+        *&cgen_var_544 = get_host_u64_VkImage((*&local_srcImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_544, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_srcImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_545;
+        *&cgen_var_545 = get_host_u64_VkImage((*&local_dstImage));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_545, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkImageLayout*)&local_dstImageLayout, sizeof(VkImageLayout));
+        *streamPtrPtr += sizeof(VkImageLayout);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_regionCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
+        {
+            reservedmarshal_VkImageResolve(stream, (VkImageResolve*)(local_pRegions + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10181,7 +10646,6 @@ void VkEncoder::vkCmdSetEvent(
     local_event = event;
     local_stageMask = stageMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10192,26 +10656,38 @@ void VkEncoder::vkCmdSetEvent(
         *countPtr += sizeof(VkPipelineStageFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetEvent = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetEvent -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetEvent = OP_vkCmdSetEvent;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_548;
-    *&cgen_var_548 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_548, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_549;
-    *&cgen_var_549 = get_host_u64_VkEvent((*&local_event));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_549, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_548;
+        *&cgen_var_548 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_548, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_549;
+        *&cgen_var_549 = get_host_u64_VkEvent((*&local_event));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_549, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10238,7 +10714,6 @@ void VkEncoder::vkCmdResetEvent(
     local_event = event;
     local_stageMask = stageMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10249,26 +10724,38 @@ void VkEncoder::vkCmdResetEvent(
         *countPtr += sizeof(VkPipelineStageFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdResetEvent = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdResetEvent = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResetEvent -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetEvent);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResetEvent = OP_vkCmdResetEvent;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdResetEvent, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_552;
-    *&cgen_var_552 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_552, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_553;
-    *&cgen_var_553 = get_host_u64_VkEvent((*&local_event));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_553, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_552;
+        *&cgen_var_552 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_552, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_553;
+        *&cgen_var_553 = get_host_u64_VkEvent((*&local_event));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_553, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_stageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10309,11 +10796,8 @@ void VkEncoder::vkCmdWaitEvents(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_eventCount = eventCount;
-    local_pEvents = nullptr;
-    if (pEvents)
-    {
-        local_pEvents = (VkEvent*)pool->dupArray(pEvents, ((eventCount)) * sizeof(const VkEvent));
-    }
+    // Avoiding deepcopy for pEvents
+    local_pEvents = (VkEvent*)pEvents;
     local_srcStageMask = srcStageMask;
     local_dstStageMask = dstStageMask;
     local_memoryBarrierCount = memoryBarrierCount;
@@ -10368,7 +10852,6 @@ void VkEncoder::vkCmdWaitEvents(
             transform_tohost_VkImageMemoryBarrier(sResourceTracker, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10384,67 +10867,103 @@ void VkEncoder::vkCmdWaitEvents(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
         {
-            count_VkMemoryBarrier(featureBits, (VkMemoryBarrier*)(local_pMemoryBarriers + i), countPtr);
+            count_VkMemoryBarrier(sFeatureBits, (VkMemoryBarrier*)(local_pMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
         {
-            count_VkBufferMemoryBarrier(featureBits, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), countPtr);
+            count_VkBufferMemoryBarrier(sFeatureBits, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
-            count_VkImageMemoryBarrier(featureBits, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), countPtr);
+            count_VkImageMemoryBarrier(sFeatureBits, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdWaitEvents = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdWaitEvents = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWaitEvents -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWaitEvents);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWaitEvents = OP_vkCmdWaitEvents;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdWaitEvents, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdWaitEvents, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_556;
-    *&cgen_var_556 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_556, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_eventCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    if (((eventCount)))
+    if (queueSubmitWithCommandsEnabled)
     {
-        __attribute__((aligned(1))) uint64_t* cgen_var_557 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
-        for (uint32_t k = 0; k < ((eventCount)); ++k)
+        uint64_t cgen_var_556;
+        *&cgen_var_556 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_556, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_eventCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        if (((eventCount)))
         {
-            cgen_var_557[k] = get_host_u64_VkEvent(local_pEvents[k]);
+            __attribute__((aligned(1))) uint64_t* cgen_var_557 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
+            for (uint32_t k = 0; k < ((eventCount)); ++k)
+            {
+                cgen_var_557[k] = get_host_u64_VkEvent(local_pEvents[k]);
+            }
+            *streamPtrPtr += 8 * ((eventCount));
         }
-        *streamPtrPtr += 8 * ((eventCount));
     }
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10537,7 +11056,6 @@ void VkEncoder::vkCmdPipelineBarrier(
             transform_tohost_VkImageMemoryBarrier(sResourceTracker, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10549,58 +11067,91 @@ void VkEncoder::vkCmdPipelineBarrier(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
         {
-            count_VkMemoryBarrier(featureBits, (VkMemoryBarrier*)(local_pMemoryBarriers + i), countPtr);
+            count_VkMemoryBarrier(sFeatureBits, (VkMemoryBarrier*)(local_pMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
         {
-            count_VkBufferMemoryBarrier(featureBits, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), countPtr);
+            count_VkBufferMemoryBarrier(sFeatureBits, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
-            count_VkImageMemoryBarrier(featureBits, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), countPtr);
+            count_VkImageMemoryBarrier(sFeatureBits, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdPipelineBarrier = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdPipelineBarrier = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPipelineBarrier -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPipelineBarrier);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPipelineBarrier = OP_vkCmdPipelineBarrier;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdPipelineBarrier, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdPipelineBarrier, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_559;
-    *&cgen_var_559 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_559, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
-    *streamPtrPtr += sizeof(VkPipelineStageFlags);
-    memcpy(*streamPtrPtr, (VkDependencyFlags*)&local_dependencyFlags, sizeof(VkDependencyFlags));
-    *streamPtrPtr += sizeof(VkDependencyFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtrPtr);
+        uint64_t cgen_var_559;
+        *&cgen_var_559 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_559, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_srcStageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtrPtr);
+        memcpy(*streamPtrPtr, (VkPipelineStageFlags*)&local_dstStageMask, sizeof(VkPipelineStageFlags));
+        *streamPtrPtr += sizeof(VkPipelineStageFlags);
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDependencyFlags*)&local_dependencyFlags, sizeof(VkDependencyFlags));
+        *streamPtrPtr += sizeof(VkDependencyFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_memoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkMemoryBarrier(stream, (VkMemoryBarrier*)(local_pMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_bufferMemoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkBufferMemoryBarrier(stream, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_imageMemoryBarrierCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
+        {
+            reservedmarshal_VkImageMemoryBarrier(stream, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10630,7 +11181,6 @@ void VkEncoder::vkCmdBeginQuery(
     local_query = query;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10642,28 +11192,43 @@ void VkEncoder::vkCmdBeginQuery(
         *countPtr += sizeof(VkQueryControlFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBeginQuery = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBeginQuery = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginQuery -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginQuery);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginQuery = OP_vkCmdBeginQuery;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBeginQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBeginQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_562;
-    *&cgen_var_562 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_562, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_563;
-    *&cgen_var_563 = get_host_u64_VkQueryPool((*&local_queryPool));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_563, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (VkQueryControlFlags*)&local_flags, sizeof(VkQueryControlFlags));
-    *streamPtrPtr += sizeof(VkQueryControlFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_562;
+        *&cgen_var_562 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_562, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_563;
+        *&cgen_var_563 = get_host_u64_VkQueryPool((*&local_queryPool));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_563, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkQueryControlFlags*)&local_flags, sizeof(VkQueryControlFlags));
+        *streamPtrPtr += sizeof(VkQueryControlFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10690,7 +11255,6 @@ void VkEncoder::vkCmdEndQuery(
     local_queryPool = queryPool;
     local_query = query;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10701,26 +11265,38 @@ void VkEncoder::vkCmdEndQuery(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdEndQuery = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdEndQuery = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndQuery -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndQuery);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndQuery = OP_vkCmdEndQuery;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdEndQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdEndQuery, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_566;
-    *&cgen_var_566 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_566, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_567;
-    *&cgen_var_567 = get_host_u64_VkQueryPool((*&local_queryPool));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_567, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_566;
+        *&cgen_var_566 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_566, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_567;
+        *&cgen_var_567 = get_host_u64_VkQueryPool((*&local_queryPool));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_567, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10750,7 +11326,6 @@ void VkEncoder::vkCmdResetQueryPool(
     local_firstQuery = firstQuery;
     local_queryCount = queryCount;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10762,28 +11337,43 @@ void VkEncoder::vkCmdResetQueryPool(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdResetQueryPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdResetQueryPool = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResetQueryPool -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetQueryPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResetQueryPool = OP_vkCmdResetQueryPool;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdResetQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdResetQueryPool, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_570;
-    *&cgen_var_570 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_570, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_571;
-    *&cgen_var_571 = get_host_u64_VkQueryPool((*&local_queryPool));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_571, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_570;
+        *&cgen_var_570 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_570, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_571;
+        *&cgen_var_571 = get_host_u64_VkQueryPool((*&local_queryPool));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_571, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10813,7 +11403,6 @@ void VkEncoder::vkCmdWriteTimestamp(
     local_queryPool = queryPool;
     local_query = query;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10825,28 +11414,43 @@ void VkEncoder::vkCmdWriteTimestamp(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdWriteTimestamp = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdWriteTimestamp = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteTimestamp -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteTimestamp);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteTimestamp = OP_vkCmdWriteTimestamp;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdWriteTimestamp, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdWriteTimestamp, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_574;
-    *&cgen_var_574 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_574, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
-    *streamPtrPtr += sizeof(VkPipelineStageFlagBits);
-    uint64_t cgen_var_575;
-    *&cgen_var_575 = get_host_u64_VkQueryPool((*&local_queryPool));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_575, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_574;
+        *&cgen_var_574 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_574, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+        *streamPtrPtr += sizeof(VkPipelineStageFlagBits);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_575;
+        *&cgen_var_575 = get_host_u64_VkQueryPool((*&local_queryPool));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_575, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_query, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10888,7 +11492,6 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
     local_stride = stride;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10905,38 +11508,65 @@ void VkEncoder::vkCmdCopyQueryPoolResults(
         *countPtr += sizeof(VkQueryResultFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdCopyQueryPoolResults = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdCopyQueryPoolResults = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyQueryPoolResults -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyQueryPoolResults);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyQueryPoolResults = OP_vkCmdCopyQueryPoolResults;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdCopyQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdCopyQueryPoolResults, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_579;
-    *&cgen_var_579 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_579, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_580;
-    *&cgen_var_580 = get_host_u64_VkQueryPool((*&local_queryPool));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_580, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    uint64_t cgen_var_581;
-    *&cgen_var_581 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_581, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
-    *streamPtrPtr += sizeof(VkQueryResultFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_579;
+        *&cgen_var_579 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_579, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_580;
+        *&cgen_var_580 = get_host_u64_VkQueryPool((*&local_queryPool));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_580, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstQuery, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_queryCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_581;
+        *&cgen_var_581 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_581, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_stride, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkQueryResultFlags*)&local_flags, sizeof(VkQueryResultFlags));
+        *streamPtrPtr += sizeof(VkQueryResultFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -10970,13 +11600,9 @@ void VkEncoder::vkCmdPushConstants(
     local_stageFlags = stageFlags;
     local_offset = offset;
     local_size = size;
-    local_pValues = nullptr;
-    if (pValues)
-    {
-        local_pValues = (void*)pool->dupArray(pValues, ((size)) * sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pValues
+    local_pValues = (void*)pValues;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -10990,32 +11616,53 @@ void VkEncoder::vkCmdPushConstants(
         *countPtr += ((size)) * sizeof(uint8_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdPushConstants = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdPushConstants = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushConstants -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushConstants);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushConstants = OP_vkCmdPushConstants;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdPushConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdPushConstants, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_584;
-    *&cgen_var_584 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_584, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_585;
-    *&cgen_var_585 = get_host_u64_VkPipelineLayout((*&local_layout));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_585, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkShaderStageFlags*)&local_stageFlags, sizeof(VkShaderStageFlags));
-    *streamPtrPtr += sizeof(VkShaderStageFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_offset, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_size, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (void*)local_pValues, ((size)) * sizeof(uint8_t));
-    *streamPtrPtr += ((size)) * sizeof(uint8_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_584;
+        *&cgen_var_584 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_584, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_585;
+        *&cgen_var_585 = get_host_u64_VkPipelineLayout((*&local_layout));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_585, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkShaderStageFlags*)&local_stageFlags, sizeof(VkShaderStageFlags));
+        *streamPtrPtr += sizeof(VkShaderStageFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_offset, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_size, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (void*)local_pValues, ((size)) * sizeof(uint8_t));
+        *streamPtrPtr += ((size)) * sizeof(uint8_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11051,33 +11698,44 @@ void VkEncoder::vkCmdBeginRenderPass(
     {
         transform_tohost_VkRenderPassBeginInfo(sResourceTracker, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_586;
         *countPtr += 1 * 8;
-        count_VkRenderPassBeginInfo(featureBits, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), countPtr);
+        count_VkRenderPassBeginInfo(sFeatureBits, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), countPtr);
         *countPtr += sizeof(VkSubpassContents);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBeginRenderPass = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBeginRenderPass = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderPass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderPass = OP_vkCmdBeginRenderPass;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBeginRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBeginRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_587;
-    *&cgen_var_587 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_587, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtrPtr);
-    memcpy(*streamPtrPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
-    *streamPtrPtr += sizeof(VkSubpassContents);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_587;
+        *&cgen_var_587 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_587, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+        *streamPtrPtr += sizeof(VkSubpassContents);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11101,7 +11759,6 @@ void VkEncoder::vkCmdNextSubpass(
     local_commandBuffer = commandBuffer;
     local_contents = contents;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11110,22 +11767,31 @@ void VkEncoder::vkCmdNextSubpass(
         *countPtr += sizeof(VkSubpassContents);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdNextSubpass = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdNextSubpass = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdNextSubpass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdNextSubpass = OP_vkCmdNextSubpass;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdNextSubpass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdNextSubpass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_589;
-    *&cgen_var_589 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_589, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
-    *streamPtrPtr += sizeof(VkSubpassContents);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_589;
+        *&cgen_var_589 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_589, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkSubpassContents*)&local_contents, sizeof(VkSubpassContents));
+        *streamPtrPtr += sizeof(VkSubpassContents);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11146,7 +11812,6 @@ void VkEncoder::vkCmdEndRenderPass(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11154,20 +11819,26 @@ void VkEncoder::vkCmdEndRenderPass(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdEndRenderPass = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdEndRenderPass = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderPass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderPass = OP_vkCmdEndRenderPass;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdEndRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdEndRenderPass, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_591;
-    *&cgen_var_591 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_591, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_591;
+        *&cgen_var_591 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_591, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11192,13 +11863,9 @@ void VkEncoder::vkCmdExecuteCommands(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_commandBufferCount = commandBufferCount;
-    local_pCommandBuffers = nullptr;
-    if (pCommandBuffers)
-    {
-        local_pCommandBuffers = (VkCommandBuffer*)pool->dupArray(pCommandBuffers, ((commandBufferCount)) * sizeof(const VkCommandBuffer));
-    }
+    // Avoiding deepcopy for pCommandBuffers
+    local_pCommandBuffers = (VkCommandBuffer*)pCommandBuffers;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11211,31 +11878,43 @@ void VkEncoder::vkCmdExecuteCommands(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdExecuteCommands = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdExecuteCommands = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdExecuteCommands -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdExecuteCommands);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdExecuteCommands = OP_vkCmdExecuteCommands;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdExecuteCommands, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdExecuteCommands, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_594;
-    *&cgen_var_594 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_594, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    if (((commandBufferCount)))
+    if (queueSubmitWithCommandsEnabled)
     {
-        __attribute__((aligned(1))) uint64_t* cgen_var_595 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
-        for (uint32_t k = 0; k < ((commandBufferCount)); ++k)
-        {
-            cgen_var_595[k] = get_host_u64_VkCommandBuffer(local_pCommandBuffers[k]);
-        }
-        *streamPtrPtr += 8 * ((commandBufferCount));
+        uint64_t cgen_var_594;
+        *&cgen_var_594 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_594, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_commandBufferCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        if (((commandBufferCount)))
+        {
+            __attribute__((aligned(1))) uint64_t* cgen_var_595 = (__attribute__((aligned(1))) uint64_t*)(*streamPtrPtr);
+            for (uint32_t k = 0; k < ((commandBufferCount)); ++k)
+            {
+                cgen_var_595[k] = get_host_u64_VkCommandBuffer(local_pCommandBuffers[k]);
+            }
+            *streamPtrPtr += 8 * ((commandBufferCount));
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11256,14 +11935,14 @@ VkResult VkEncoder::vkEnumerateInstanceVersion(
     auto pool = mImpl->pool();
     uint32_t local_doLock;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumerateInstanceVersion = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumerateInstanceVersion = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceVersion);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceVersion = OP_vkEnumerateInstanceVersion;
@@ -11320,7 +11999,6 @@ VkResult VkEncoder::vkBindBufferMemory2(
             transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11329,11 +12007,12 @@ VkResult VkEncoder::vkBindBufferMemory2(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindBufferMemoryInfo(featureBits, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), countPtr);
+            count_VkBindBufferMemoryInfo(sFeatureBits, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindBufferMemory2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindBufferMemory2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory2 = OP_vkBindBufferMemory2;
@@ -11397,7 +12076,6 @@ VkResult VkEncoder::vkBindImageMemory2(
             transform_tohost_VkBindImageMemoryInfo(sResourceTracker, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11406,11 +12084,12 @@ VkResult VkEncoder::vkBindImageMemory2(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindImageMemoryInfo(featureBits, (VkBindImageMemoryInfo*)(local_pBindInfos + i), countPtr);
+            count_VkBindImageMemoryInfo(sFeatureBits, (VkBindImageMemoryInfo*)(local_pBindInfos + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindImageMemory2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindImageMemory2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory2 = OP_vkBindImageMemory2;
@@ -11463,7 +12142,6 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
     local_localDeviceIndex = localDeviceIndex;
     local_remoteDeviceIndex = remoteDeviceIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11475,7 +12153,8 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(
         *countPtr += sizeof(VkPeerMemoryFeatureFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeatures = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeatures = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeatures);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeatures = OP_vkGetDeviceGroupPeerMemoryFeatures;
@@ -11521,7 +12200,6 @@ void VkEncoder::vkCmdSetDeviceMask(
     local_commandBuffer = commandBuffer;
     local_deviceMask = deviceMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11530,22 +12208,31 @@ void VkEncoder::vkCmdSetDeviceMask(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetDeviceMask = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetDeviceMask = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDeviceMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMask);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDeviceMask = OP_vkCmdSetDeviceMask;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetDeviceMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetDeviceMask, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_603;
-    *&cgen_var_603 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_603, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_603;
+        *&cgen_var_603 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_603, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11584,7 +12271,6 @@ void VkEncoder::vkCmdDispatchBase(
     local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11598,32 +12284,56 @@ void VkEncoder::vkCmdDispatchBase(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDispatchBase = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDispatchBase = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchBase -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBase);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchBase = OP_vkCmdDispatchBase;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDispatchBase, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDispatchBase, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_605;
-    *&cgen_var_605 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_605, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_605;
+        *&cgen_var_605 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_605, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -11646,7 +12356,6 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     uint32_t local_doLock;
     local_instance = instance;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -11664,12 +12373,13 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
             {
-                count_VkPhysicalDeviceGroupProperties(featureBits, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), countPtr);
+                count_VkPhysicalDeviceGroupProperties(sFeatureBits, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumeratePhysicalDeviceGroups = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumeratePhysicalDeviceGroups = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroups);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDeviceGroups = OP_vkEnumeratePhysicalDeviceGroups;
@@ -11773,17 +12483,17 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     {
         transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_612;
         *countPtr += 1 * 8;
-        count_VkImageMemoryRequirementsInfo2(featureBits, (VkImageMemoryRequirementsInfo2*)(local_pInfo), countPtr);
-        count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
+        count_VkImageMemoryRequirementsInfo2(sFeatureBits, (VkImageMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkMemoryRequirements2(sFeatureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageMemoryRequirements2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageMemoryRequirements2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements2 = OP_vkGetImageMemoryRequirements2;
@@ -11837,17 +12547,17 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     {
         transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_614;
         *countPtr += 1 * 8;
-        count_VkBufferMemoryRequirementsInfo2(featureBits, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), countPtr);
-        count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
+        count_VkBufferMemoryRequirementsInfo2(sFeatureBits, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkMemoryRequirements2(sFeatureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetBufferMemoryRequirements2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetBufferMemoryRequirements2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements2 = OP_vkGetBufferMemoryRequirements2;
@@ -11902,13 +12612,12 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     {
         transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_616;
         *countPtr += 1 * 8;
-        count_VkImageSparseMemoryRequirementsInfo2(featureBits, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkImageSparseMemoryRequirementsInfo2(sFeatureBits, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (pSparseMemoryRequirementCount)
@@ -11921,12 +12630,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                count_VkSparseImageMemoryRequirements2(featureBits, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), countPtr);
+                count_VkSparseImageMemoryRequirements2(sFeatureBits, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageSparseMemoryRequirements2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageSparseMemoryRequirements2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements2 = OP_vkGetImageSparseMemoryRequirements2;
@@ -12016,16 +12726,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_622;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceFeatures2(featureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
+        count_VkPhysicalDeviceFeatures2(sFeatureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFeatures2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFeatures2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures2 = OP_vkGetPhysicalDeviceFeatures2;
@@ -12066,16 +12776,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_624;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceProperties2(featureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
+        count_VkPhysicalDeviceProperties2(sFeatureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties2 = OP_vkGetPhysicalDeviceProperties2;
@@ -12120,17 +12830,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
     local_physicalDevice = physicalDevice;
     local_format = format;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_626;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkFormat);
-        count_VkFormatProperties2(featureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
+        count_VkFormatProperties2(sFeatureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2 = OP_vkGetPhysicalDeviceFormatProperties2;
@@ -12185,17 +12895,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     {
         transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_628;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceImageFormatInfo2(featureBits, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), countPtr);
-        count_VkImageFormatProperties2(featureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
+        count_VkPhysicalDeviceImageFormatInfo2(sFeatureBits, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), countPtr);
+        count_VkImageFormatProperties2(sFeatureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2 = OP_vkGetPhysicalDeviceImageFormatProperties2;
@@ -12241,7 +12951,6 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -12259,12 +12968,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                count_VkQueueFamilyProperties2(featureBits, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), countPtr);
+                count_VkQueueFamilyProperties2(sFeatureBits, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2 = OP_vkGetPhysicalDeviceQueueFamilyProperties2;
@@ -12353,16 +13063,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_636;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceMemoryProperties2(featureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
+        count_VkPhysicalDeviceMemoryProperties2(sFeatureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2 = OP_vkGetPhysicalDeviceMemoryProperties2;
@@ -12417,13 +13127,12 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     {
         transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_638;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceSparseImageFormatInfo2(featureBits, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), countPtr);
+        count_VkPhysicalDeviceSparseImageFormatInfo2(sFeatureBits, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (pPropertyCount)
@@ -12436,12 +13145,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkSparseImageFormatProperties2(featureBits, (VkSparseImageFormatProperties2*)(pProperties + i), countPtr);
+                count_VkSparseImageFormatProperties2(sFeatureBits, (VkSparseImageFormatProperties2*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2 = OP_vkGetPhysicalDeviceSparseImageFormatProperties2;
@@ -12536,7 +13246,6 @@ void VkEncoder::vkTrimCommandPool(
     local_commandPool = commandPool;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -12547,7 +13256,8 @@ void VkEncoder::vkTrimCommandPool(
         *countPtr += sizeof(VkCommandPoolTrimFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkTrimCommandPool = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkTrimCommandPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPool);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkTrimCommandPool = OP_vkTrimCommandPool;
@@ -12600,18 +13310,18 @@ void VkEncoder::vkGetDeviceQueue2(
     {
         transform_tohost_VkDeviceQueueInfo2(sResourceTracker, (VkDeviceQueueInfo2*)(local_pQueueInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_648;
         *countPtr += 1 * 8;
-        count_VkDeviceQueueInfo2(featureBits, (VkDeviceQueueInfo2*)(local_pQueueInfo), countPtr);
+        count_VkDeviceQueueInfo2(sFeatureBits, (VkDeviceQueueInfo2*)(local_pQueueInfo), countPtr);
         uint64_t cgen_var_649;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceQueue2 = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceQueue2 = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue2);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceQueue2 = OP_vkGetDeviceQueue2;
@@ -12681,24 +13391,24 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_653;
         *countPtr += 1 * 8;
-        count_VkSamplerYcbcrConversionCreateInfo(featureBits, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkSamplerYcbcrConversionCreateInfo(sFeatureBits, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_654;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSamplerYcbcrConversion = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSamplerYcbcrConversion = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversion);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSamplerYcbcrConversion = OP_vkCreateSamplerYcbcrConversion;
@@ -12772,7 +13482,6 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -12784,11 +13493,12 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySamplerYcbcrConversion = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySamplerYcbcrConversion = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversion);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySamplerYcbcrConversion = OP_vkDestroySamplerYcbcrConversion;
@@ -12862,24 +13572,24 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_664;
         *countPtr += 1 * 8;
-        count_VkDescriptorUpdateTemplateCreateInfo(featureBits, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorUpdateTemplateCreateInfo(sFeatureBits, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_665;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDescriptorUpdateTemplate = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDescriptorUpdateTemplate = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplate);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorUpdateTemplate = OP_vkCreateDescriptorUpdateTemplate;
@@ -12954,7 +13664,6 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -12966,11 +13675,12 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDescriptorUpdateTemplate = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDescriptorUpdateTemplate = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplate);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorUpdateTemplate = OP_vkDestroyDescriptorUpdateTemplate;
@@ -13025,13 +13735,9 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     local_device = device;
     local_descriptorSet = descriptorSet;
     local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    local_pData = nullptr;
-    if (pData)
-    {
-        local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pData
+    local_pData = (void*)pData;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13049,7 +13755,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUpdateDescriptorSetWithTemplate = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUpdateDescriptorSetWithTemplate = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplate);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplate = OP_vkUpdateDescriptorSetWithTemplate;
@@ -13115,17 +13822,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
         sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(local_pExternalBufferInfo, 1);
         transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_682;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalBufferInfo(featureBits, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), countPtr);
-        count_VkExternalBufferProperties(featureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
+        count_VkPhysicalDeviceExternalBufferInfo(sFeatureBits, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), countPtr);
+        count_VkExternalBufferProperties(sFeatureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalBufferProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalBufferProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferProperties = OP_vkGetPhysicalDeviceExternalBufferProperties;
@@ -13180,17 +13887,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     {
         transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_684;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalFenceInfo(featureBits, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), countPtr);
-        count_VkExternalFenceProperties(featureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
+        count_VkPhysicalDeviceExternalFenceInfo(sFeatureBits, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), countPtr);
+        count_VkExternalFenceProperties(sFeatureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalFenceProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalFenceProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFenceProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalFenceProperties = OP_vkGetPhysicalDeviceExternalFenceProperties;
@@ -13244,17 +13951,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     {
         transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_686;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalSemaphoreInfo(featureBits, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), countPtr);
-        count_VkExternalSemaphoreProperties(featureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
+        count_VkPhysicalDeviceExternalSemaphoreInfo(sFeatureBits, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), countPtr);
+        count_VkExternalSemaphoreProperties(sFeatureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphoreProperties = OP_vkGetPhysicalDeviceExternalSemaphoreProperties;
@@ -13308,17 +14015,17 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     {
         transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_688;
         *countPtr += 1 * 8;
-        count_VkDescriptorSetLayoutCreateInfo(featureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
-        count_VkDescriptorSetLayoutSupport(featureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
+        count_VkDescriptorSetLayoutCreateInfo(sFeatureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorSetLayoutSupport(sFeatureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDescriptorSetLayoutSupport = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDescriptorSetLayoutSupport = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupport);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDescriptorSetLayoutSupport = OP_vkGetDescriptorSetLayoutSupport;
@@ -13377,7 +14084,6 @@ void VkEncoder::vkDestroySurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13389,11 +14095,12 @@ void VkEncoder::vkDestroySurfaceKHR(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySurfaceKHR = OP_vkDestroySurfaceKHR;
@@ -13448,7 +14155,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
     local_queueFamilyIndex = queueFamilyIndex;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13460,7 +14166,8 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(
         *countPtr += sizeof(VkBool32);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceSupportKHR = OP_vkGetPhysicalDeviceSurfaceSupportKHR;
@@ -13510,7 +14217,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     local_physicalDevice = physicalDevice;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13518,10 +14224,11 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
         *countPtr += 1 * 8;
         uint64_t cgen_var_700;
         *countPtr += 1 * 8;
-        count_VkSurfaceCapabilitiesKHR(featureBits, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities), countPtr);
+        count_VkSurfaceCapabilitiesKHR(sFeatureBits, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = OP_vkGetPhysicalDeviceSurfaceCapabilitiesKHR;
@@ -13573,7 +14280,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
     local_physicalDevice = physicalDevice;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13593,12 +14299,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
             {
-                count_VkSurfaceFormatKHR(featureBits, (VkSurfaceFormatKHR*)(pSurfaceFormats + i), countPtr);
+                count_VkSurfaceFormatKHR(sFeatureBits, (VkSurfaceFormatKHR*)(pSurfaceFormats + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormatsKHR = OP_vkGetPhysicalDeviceSurfaceFormatsKHR;
@@ -13698,7 +14405,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
     local_physicalDevice = physicalDevice;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13720,7 +14426,8 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfacePresentModesKHR = OP_vkGetPhysicalDeviceSurfacePresentModesKHR;
@@ -13831,24 +14538,24 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_719;
         *countPtr += 1 * 8;
-        count_VkSwapchainCreateInfoKHR(featureBits, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkSwapchainCreateInfoKHR(sFeatureBits, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_720;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSwapchainKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSwapchainKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSwapchainKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSwapchainKHR = OP_vkCreateSwapchainKHR;
@@ -13922,7 +14629,6 @@ void VkEncoder::vkDestroySwapchainKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -13934,11 +14640,12 @@ void VkEncoder::vkDestroySwapchainKHR(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySwapchainKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySwapchainKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySwapchainKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySwapchainKHR = OP_vkDestroySwapchainKHR;
@@ -13991,7 +14698,6 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
     local_device = device;
     local_swapchain = swapchain;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14016,7 +14722,8 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSwapchainImagesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSwapchainImagesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainImagesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainImagesKHR = OP_vkGetSwapchainImagesKHR;
@@ -14127,7 +14834,6 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
     local_semaphore = semaphore;
     local_fence = fence;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14143,7 +14849,8 @@ VkResult VkEncoder::vkAcquireNextImageKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAcquireNextImageKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAcquireNextImageKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImageKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireNextImageKHR = OP_vkAcquireNextImageKHR;
@@ -14209,16 +14916,16 @@ VkResult VkEncoder::vkQueuePresentKHR(
     {
         transform_tohost_VkPresentInfoKHR(sResourceTracker, (VkPresentInfoKHR*)(local_pPresentInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_749;
         *countPtr += 1 * 8;
-        count_VkPresentInfoKHR(featureBits, (VkPresentInfoKHR*)(local_pPresentInfo), countPtr);
+        count_VkPresentInfoKHR(sFeatureBits, (VkPresentInfoKHR*)(local_pPresentInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueuePresentKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueuePresentKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueuePresentKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueuePresentKHR = OP_vkQueuePresentKHR;
@@ -14257,16 +14964,16 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     uint32_t local_doLock;
     local_device = device;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_751;
         *countPtr += 1 * 8;
-        count_VkDeviceGroupPresentCapabilitiesKHR(featureBits, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities), countPtr);
+        count_VkDeviceGroupPresentCapabilitiesKHR(sFeatureBits, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceGroupPresentCapabilitiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceGroupPresentCapabilitiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPresentCapabilitiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPresentCapabilitiesKHR = OP_vkGetDeviceGroupPresentCapabilitiesKHR;
@@ -14313,7 +15020,6 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
     local_device = device;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14329,7 +15035,8 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceGroupSurfacePresentModesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceGroupSurfacePresentModesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupSurfacePresentModesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupSurfacePresentModesKHR = OP_vkGetDeviceGroupSurfacePresentModesKHR;
@@ -14396,7 +15103,6 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
     local_physicalDevice = physicalDevice;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14416,12 +15122,13 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pRectCount)); ++i)
             {
-                count_VkRect2D(featureBits, (VkRect2D*)(pRects + i), countPtr);
+                count_VkRect2D(sFeatureBits, (VkRect2D*)(pRects + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDevicePresentRectanglesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDevicePresentRectanglesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDevicePresentRectanglesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDevicePresentRectanglesKHR = OP_vkGetPhysicalDevicePresentRectanglesKHR;
@@ -14529,17 +15236,17 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
     {
         transform_tohost_VkAcquireNextImageInfoKHR(sResourceTracker, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_767;
         *countPtr += 1 * 8;
-        count_VkAcquireNextImageInfoKHR(featureBits, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo), countPtr);
+        count_VkAcquireNextImageInfoKHR(sFeatureBits, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo), countPtr);
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAcquireNextImage2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAcquireNextImage2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImage2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireNextImage2KHR = OP_vkAcquireNextImage2KHR;
@@ -14584,7 +15291,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14602,12 +15308,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayPropertiesKHR(featureBits, (VkDisplayPropertiesKHR*)(pProperties + i), countPtr);
+                count_VkDisplayPropertiesKHR(sFeatureBits, (VkDisplayPropertiesKHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPropertiesKHR = OP_vkGetPhysicalDeviceDisplayPropertiesKHR;
@@ -14700,7 +15407,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14718,12 +15424,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayPlanePropertiesKHR(featureBits, (VkDisplayPlanePropertiesKHR*)(pProperties + i), countPtr);
+                count_VkDisplayPlanePropertiesKHR(sFeatureBits, (VkDisplayPlanePropertiesKHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR = OP_vkGetPhysicalDeviceDisplayPlanePropertiesKHR;
@@ -14819,7 +15526,6 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
     local_physicalDevice = physicalDevice;
     local_planeIndex = planeIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14843,7 +15549,8 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDisplayPlaneSupportedDisplaysKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDisplayPlaneSupportedDisplaysKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneSupportedDisplaysKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneSupportedDisplaysKHR = OP_vkGetDisplayPlaneSupportedDisplaysKHR;
@@ -14944,7 +15651,6 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
     local_physicalDevice = physicalDevice;
     local_display = display;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -14964,12 +15670,13 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayModePropertiesKHR(featureBits, (VkDisplayModePropertiesKHR*)(pProperties + i), countPtr);
+                count_VkDisplayModePropertiesKHR(sFeatureBits, (VkDisplayModePropertiesKHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDisplayModePropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDisplayModePropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModePropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayModePropertiesKHR = OP_vkGetDisplayModePropertiesKHR;
@@ -15093,7 +15800,6 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15101,18 +15807,19 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
         *countPtr += 1 * 8;
         uint64_t cgen_var_799;
         *countPtr += 1 * 8;
-        count_VkDisplayModeCreateInfoKHR(featureBits, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkDisplayModeCreateInfoKHR(sFeatureBits, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_800;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDisplayModeKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDisplayModeKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayModeKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDisplayModeKHR = OP_vkCreateDisplayModeKHR;
@@ -15181,7 +15888,6 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
     local_mode = mode;
     local_planeIndex = planeIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15190,10 +15896,11 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
         uint64_t cgen_var_807;
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
-        count_VkDisplayPlaneCapabilitiesKHR(featureBits, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities), countPtr);
+        count_VkDisplayPlaneCapabilitiesKHR(sFeatureBits, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDisplayPlaneCapabilitiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDisplayPlaneCapabilitiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilitiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneCapabilitiesKHR = OP_vkGetDisplayPlaneCapabilitiesKHR;
@@ -15268,24 +15975,24 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_810;
         *countPtr += 1 * 8;
-        count_VkDisplaySurfaceCreateInfoKHR(featureBits, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkDisplaySurfaceCreateInfoKHR(sFeatureBits, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_811;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDisplayPlaneSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDisplayPlaneSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayPlaneSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDisplayPlaneSurfaceKHR = OP_vkCreateDisplayPlaneSurfaceKHR;
@@ -15378,7 +16085,6 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15387,13 +16093,13 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
         {
-            count_VkSwapchainCreateInfoKHR(featureBits, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i), countPtr);
+            count_VkSwapchainCreateInfoKHR(sFeatureBits, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i), countPtr);
         }
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         if (((swapchainCount)))
         {
@@ -15401,7 +16107,8 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSharedSwapchainsKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSharedSwapchainsKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSharedSwapchainsKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSharedSwapchainsKHR = OP_vkCreateSharedSwapchainsKHR;
@@ -15499,24 +16206,24 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_822;
         *countPtr += 1 * 8;
-        count_VkXlibSurfaceCreateInfoKHR(featureBits, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkXlibSurfaceCreateInfoKHR(sFeatureBits, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_823;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateXlibSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateXlibSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXlibSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateXlibSurfaceKHR = OP_vkCreateXlibSurfaceKHR;
@@ -15579,7 +16286,6 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
     local_queueFamilyIndex = queueFamilyIndex;
     local_visualID = visualID;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15590,7 +16296,8 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(
         *countPtr += sizeof(VisualID);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR = OP_vkGetPhysicalDeviceXlibPresentationSupportKHR;
@@ -15662,24 +16369,24 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_830;
         *countPtr += 1 * 8;
-        count_VkXcbSurfaceCreateInfoKHR(featureBits, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkXcbSurfaceCreateInfoKHR(sFeatureBits, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_831;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateXcbSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateXcbSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXcbSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateXcbSurfaceKHR = OP_vkCreateXcbSurfaceKHR;
@@ -15742,7 +16449,6 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
     local_queueFamilyIndex = queueFamilyIndex;
     local_visual_id = visual_id;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15753,7 +16459,8 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(
         *countPtr += sizeof(xcb_visualid_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR = OP_vkGetPhysicalDeviceXcbPresentationSupportKHR;
@@ -15825,24 +16532,24 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_838;
         *countPtr += 1 * 8;
-        count_VkWaylandSurfaceCreateInfoKHR(featureBits, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkWaylandSurfaceCreateInfoKHR(sFeatureBits, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_839;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateWaylandSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateWaylandSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWaylandSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateWaylandSurfaceKHR = OP_vkCreateWaylandSurfaceKHR;
@@ -15902,7 +16609,6 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -15912,7 +16618,8 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
         *countPtr += sizeof(wl_display);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR = OP_vkGetPhysicalDeviceWaylandPresentationSupportKHR;
@@ -15982,24 +16689,24 @@ VkResult VkEncoder::vkCreateMirSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_846;
         *countPtr += 1 * 8;
-        count_VkMirSurfaceCreateInfoKHR(featureBits, (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkMirSurfaceCreateInfoKHR(sFeatureBits, (VkMirSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_847;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateMirSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateMirSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMirSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateMirSurfaceKHR = OP_vkCreateMirSurfaceKHR;
@@ -16059,7 +16766,6 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
     local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -16069,7 +16775,8 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceMirPresentationSupportKHR(
         *countPtr += sizeof(MirConnection);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMirPresentationSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMirPresentationSupportKHR = OP_vkGetPhysicalDeviceMirPresentationSupportKHR;
@@ -16139,24 +16846,24 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_854;
         *countPtr += 1 * 8;
-        count_VkAndroidSurfaceCreateInfoKHR(featureBits, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkAndroidSurfaceCreateInfoKHR(sFeatureBits, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_855;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateAndroidSurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateAndroidSurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateAndroidSurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateAndroidSurfaceKHR = OP_vkCreateAndroidSurfaceKHR;
@@ -16240,24 +16947,24 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_860;
         *countPtr += 1 * 8;
-        count_VkWin32SurfaceCreateInfoKHR(featureBits, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
+        count_VkWin32SurfaceCreateInfoKHR(sFeatureBits, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_861;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateWin32SurfaceKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateWin32SurfaceKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWin32SurfaceKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateWin32SurfaceKHR = OP_vkCreateWin32SurfaceKHR;
@@ -16316,7 +17023,6 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
     local_physicalDevice = physicalDevice;
     local_queueFamilyIndex = queueFamilyIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -16325,7 +17031,8 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR = OP_vkGetPhysicalDeviceWin32PresentationSupportKHR;
@@ -16371,16 +17078,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_868;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceFeatures2(featureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
+        count_VkPhysicalDeviceFeatures2(sFeatureBits, (VkPhysicalDeviceFeatures2*)(pFeatures), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFeatures2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFeatures2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures2KHR = OP_vkGetPhysicalDeviceFeatures2KHR;
@@ -16421,16 +17128,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_870;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceProperties2(featureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
+        count_VkPhysicalDeviceProperties2(sFeatureBits, (VkPhysicalDeviceProperties2*)(pProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties2KHR = OP_vkGetPhysicalDeviceProperties2KHR;
@@ -16475,17 +17182,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
     local_physicalDevice = physicalDevice;
     local_format = format;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_872;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkFormat);
-        count_VkFormatProperties2(featureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
+        count_VkFormatProperties2(sFeatureBits, (VkFormatProperties2*)(pFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2KHR = OP_vkGetPhysicalDeviceFormatProperties2KHR;
@@ -16540,17 +17247,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     {
         transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_874;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceImageFormatInfo2(featureBits, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), countPtr);
-        count_VkImageFormatProperties2(featureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
+        count_VkPhysicalDeviceImageFormatInfo2(sFeatureBits, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo), countPtr);
+        count_VkImageFormatProperties2(sFeatureBits, (VkImageFormatProperties2*)(pImageFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2KHR = OP_vkGetPhysicalDeviceImageFormatProperties2KHR;
@@ -16596,7 +17303,6 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -16614,12 +17320,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                count_VkQueueFamilyProperties2(featureBits, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), countPtr);
+                count_VkQueueFamilyProperties2(sFeatureBits, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR = OP_vkGetPhysicalDeviceQueueFamilyProperties2KHR;
@@ -16708,16 +17415,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_882;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceMemoryProperties2(featureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
+        count_VkPhysicalDeviceMemoryProperties2(sFeatureBits, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2KHR = OP_vkGetPhysicalDeviceMemoryProperties2KHR;
@@ -16772,13 +17479,12 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     {
         transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_884;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceSparseImageFormatInfo2(featureBits, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), countPtr);
+        count_VkPhysicalDeviceSparseImageFormatInfo2(sFeatureBits, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (pPropertyCount)
@@ -16791,12 +17497,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkSparseImageFormatProperties2(featureBits, (VkSparseImageFormatProperties2*)(pProperties + i), countPtr);
+                count_VkSparseImageFormatProperties2(sFeatureBits, (VkSparseImageFormatProperties2*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR = OP_vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
@@ -16897,7 +17604,6 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
     local_localDeviceIndex = localDeviceIndex;
     local_remoteDeviceIndex = remoteDeviceIndex;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -16909,7 +17615,8 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(
         *countPtr += sizeof(VkPeerMemoryFeatureFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR = OP_vkGetDeviceGroupPeerMemoryFeaturesKHR;
@@ -16955,7 +17662,6 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
     local_commandBuffer = commandBuffer;
     local_deviceMask = deviceMask;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -16964,22 +17670,31 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetDeviceMaskKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetDeviceMaskKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDeviceMaskKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMaskKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDeviceMaskKHR = OP_vkCmdSetDeviceMaskKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetDeviceMaskKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetDeviceMaskKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_893;
-    *&cgen_var_893 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_893, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_893;
+        *&cgen_var_893 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_893, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_deviceMask, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -17018,7 +17733,6 @@ void VkEncoder::vkCmdDispatchBaseKHR(
     local_groupCountY = groupCountY;
     local_groupCountZ = groupCountZ;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17032,32 +17746,56 @@ void VkEncoder::vkCmdDispatchBaseKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDispatchBaseKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDispatchBaseKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchBaseKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBaseKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchBaseKHR = OP_vkCmdDispatchBaseKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDispatchBaseKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDispatchBaseKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_895;
-    *&cgen_var_895 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_895, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_895;
+        *&cgen_var_895 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_895, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupX, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupY, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_baseGroupZ, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountX, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountY, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_groupCountZ, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -17088,7 +17826,6 @@ void VkEncoder::vkTrimCommandPoolKHR(
     local_commandPool = commandPool;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17099,7 +17836,8 @@ void VkEncoder::vkTrimCommandPoolKHR(
         *countPtr += sizeof(VkCommandPoolTrimFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkTrimCommandPoolKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkTrimCommandPoolKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPoolKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkTrimCommandPoolKHR = OP_vkTrimCommandPoolKHR;
@@ -17143,7 +17881,6 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     uint32_t local_doLock;
     local_instance = instance;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17161,12 +17898,13 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
             {
-                count_VkPhysicalDeviceGroupProperties(featureBits, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), countPtr);
+                count_VkPhysicalDeviceGroupProperties(sFeatureBits, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEnumeratePhysicalDeviceGroupsKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEnumeratePhysicalDeviceGroupsKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroupsKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDeviceGroupsKHR = OP_vkEnumeratePhysicalDeviceGroupsKHR;
@@ -17273,17 +18011,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
         sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(local_pExternalBufferInfo, 1);
         transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_906;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalBufferInfo(featureBits, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), countPtr);
-        count_VkExternalBufferProperties(featureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
+        count_VkPhysicalDeviceExternalBufferInfo(sFeatureBits, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo), countPtr);
+        count_VkExternalBufferProperties(sFeatureBits, (VkExternalBufferProperties*)(pExternalBufferProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR = OP_vkGetPhysicalDeviceExternalBufferPropertiesKHR;
@@ -17342,17 +18080,17 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     {
         transform_tohost_VkMemoryGetWin32HandleInfoKHR(sResourceTracker, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_908;
         *countPtr += 1 * 8;
-        count_VkMemoryGetWin32HandleInfoKHR(featureBits, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
+        count_VkMemoryGetWin32HandleInfoKHR(sFeatureBits, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
         *countPtr += sizeof(HANDLE);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryWin32HandleKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryWin32HandleKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandleKHR = OP_vkGetMemoryWin32HandleKHR;
@@ -17400,7 +18138,6 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     local_handleType = handleType;
     local_handle = handle;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17408,10 +18145,11 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkExternalMemoryHandleTypeFlagBits);
         *countPtr += sizeof(HANDLE);
-        count_VkMemoryWin32HandlePropertiesKHR(featureBits, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties), countPtr);
+        count_VkMemoryWin32HandlePropertiesKHR(sFeatureBits, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryWin32HandlePropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryWin32HandlePropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandlePropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandlePropertiesKHR = OP_vkGetMemoryWin32HandlePropertiesKHR;
@@ -17473,17 +18211,17 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
     {
         transform_tohost_VkMemoryGetFdInfoKHR(sResourceTracker, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_912;
         *countPtr += 1 * 8;
-        count_VkMemoryGetFdInfoKHR(featureBits, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
+        count_VkMemoryGetFdInfoKHR(sFeatureBits, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
         *countPtr += sizeof(int);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryFdKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryFdKHR = OP_vkGetMemoryFdKHR;
@@ -17531,7 +18269,6 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
     local_handleType = handleType;
     local_fd = fd;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17539,10 +18276,11 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkExternalMemoryHandleTypeFlagBits);
         *countPtr += sizeof(int);
-        count_VkMemoryFdPropertiesKHR(featureBits, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties), countPtr);
+        count_VkMemoryFdPropertiesKHR(sFeatureBits, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryFdPropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryFdPropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdPropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryFdPropertiesKHR = OP_vkGetMemoryFdPropertiesKHR;
@@ -17606,17 +18344,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     {
         transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_916;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalSemaphoreInfo(featureBits, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), countPtr);
-        count_VkExternalSemaphoreProperties(featureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
+        count_VkPhysicalDeviceExternalSemaphoreInfo(sFeatureBits, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo), countPtr);
+        count_VkExternalSemaphoreProperties(sFeatureBits, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = OP_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR;
@@ -17673,16 +18411,16 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     {
         transform_tohost_VkImportSemaphoreWin32HandleInfoKHR(sResourceTracker, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_918;
         *countPtr += 1 * 8;
-        count_VkImportSemaphoreWin32HandleInfoKHR(featureBits, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo), countPtr);
+        count_VkImportSemaphoreWin32HandleInfoKHR(sFeatureBits, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkImportSemaphoreWin32HandleKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkImportSemaphoreWin32HandleKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreWin32HandleKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportSemaphoreWin32HandleKHR = OP_vkImportSemaphoreWin32HandleKHR;
@@ -17733,17 +18471,17 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     {
         transform_tohost_VkSemaphoreGetWin32HandleInfoKHR(sResourceTracker, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_920;
         *countPtr += 1 * 8;
-        count_VkSemaphoreGetWin32HandleInfoKHR(featureBits, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
+        count_VkSemaphoreGetWin32HandleInfoKHR(sFeatureBits, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
         *countPtr += sizeof(HANDLE);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSemaphoreWin32HandleKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSemaphoreWin32HandleKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreWin32HandleKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreWin32HandleKHR = OP_vkGetSemaphoreWin32HandleKHR;
@@ -17798,16 +18536,16 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
     {
         transform_tohost_VkImportSemaphoreFdInfoKHR(sResourceTracker, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_922;
         *countPtr += 1 * 8;
-        count_VkImportSemaphoreFdInfoKHR(featureBits, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo), countPtr);
+        count_VkImportSemaphoreFdInfoKHR(sFeatureBits, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkImportSemaphoreFdKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkImportSemaphoreFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreFdKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportSemaphoreFdKHR = OP_vkImportSemaphoreFdKHR;
@@ -17858,17 +18596,17 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
     {
         transform_tohost_VkSemaphoreGetFdInfoKHR(sResourceTracker, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_924;
         *countPtr += 1 * 8;
-        count_VkSemaphoreGetFdInfoKHR(featureBits, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
+        count_VkSemaphoreGetFdInfoKHR(sFeatureBits, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
         *countPtr += sizeof(int);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSemaphoreFdKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSemaphoreFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreFdKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreFdKHR = OP_vkGetSemaphoreFdKHR;
@@ -17941,7 +18679,6 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
             transform_tohost_VkWriteDescriptorSet(sResourceTracker, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -17954,38 +18691,59 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
         {
-            count_VkWriteDescriptorSet(featureBits, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), countPtr);
+            count_VkWriteDescriptorSet(sFeatureBits, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdPushDescriptorSetKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdPushDescriptorSetKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushDescriptorSetKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushDescriptorSetKHR = OP_vkCmdPushDescriptorSetKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdPushDescriptorSetKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdPushDescriptorSetKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_928;
-    *&cgen_var_928 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_928, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
-    *streamPtrPtr += sizeof(VkPipelineBindPoint);
-    uint64_t cgen_var_929;
-    *&cgen_var_929 = get_host_u64_VkPipelineLayout((*&local_layout));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_929, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_set, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), streamPtrPtr);
+        uint64_t cgen_var_928;
+        *&cgen_var_928 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_928, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineBindPoint*)&local_pipelineBindPoint, sizeof(VkPipelineBindPoint));
+        *streamPtrPtr += sizeof(VkPipelineBindPoint);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_929;
+        *&cgen_var_929 = get_host_u64_VkPipelineLayout((*&local_layout));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_929, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_set, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorWriteCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
+        {
+            reservedmarshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -18016,13 +18774,9 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     local_descriptorUpdateTemplate = descriptorUpdateTemplate;
     local_layout = layout;
     local_set = set;
-    local_pData = nullptr;
-    if (pData)
-    {
-        local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pData
+    local_pData = (void*)pData;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -18041,40 +18795,58 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdPushDescriptorSetWithTemplateKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdPushDescriptorSetWithTemplateKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushDescriptorSetWithTemplateKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetWithTemplateKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushDescriptorSetWithTemplateKHR = OP_vkCmdPushDescriptorSetWithTemplateKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdPushDescriptorSetWithTemplateKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_933;
-    *&cgen_var_933 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_933, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_934;
-    *&cgen_var_934 = get_host_u64_VkDescriptorUpdateTemplate((*&local_descriptorUpdateTemplate));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_934, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_935;
-    *&cgen_var_935 = get_host_u64_VkPipelineLayout((*&local_layout));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_935, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_set, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    // WARNING PTR CHECK
-    uint64_t cgen_var_936 = (uint64_t)(uintptr_t)local_pData;
-    memcpy((*streamPtrPtr), &cgen_var_936, 8);
-    android::base::Stream::toBe64((uint8_t*)(*streamPtrPtr));
-    *streamPtrPtr += 8;
-    if (local_pData)
+    if (queueSubmitWithCommandsEnabled)
     {
-        memcpy(*streamPtrPtr, (void*)local_pData, sizeof(uint8_t));
-        *streamPtrPtr += sizeof(uint8_t);
+        uint64_t cgen_var_933;
+        *&cgen_var_933 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_933, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_934;
+        *&cgen_var_934 = get_host_u64_VkDescriptorUpdateTemplate((*&local_descriptorUpdateTemplate));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_934, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_935;
+        *&cgen_var_935 = get_host_u64_VkPipelineLayout((*&local_layout));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_935, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_set, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        // WARNING PTR CHECK
+        uint64_t cgen_var_936 = (uint64_t)(uintptr_t)local_pData;
+        memcpy((*streamPtrPtr), &cgen_var_936, 8);
+        android::base::Stream::toBe64((uint8_t*)(*streamPtrPtr));
+        *streamPtrPtr += 8;
+        if (local_pData)
+        {
+            memcpy(*streamPtrPtr, (void*)local_pData, sizeof(uint8_t));
+            *streamPtrPtr += sizeof(uint8_t);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -18127,24 +18899,24 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_937;
         *countPtr += 1 * 8;
-        count_VkDescriptorUpdateTemplateCreateInfo(featureBits, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorUpdateTemplateCreateInfo(sFeatureBits, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_938;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDescriptorUpdateTemplateKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDescriptorUpdateTemplateKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplateKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorUpdateTemplateKHR = OP_vkCreateDescriptorUpdateTemplateKHR;
@@ -18219,7 +18991,6 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -18231,11 +19002,12 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDescriptorUpdateTemplateKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDescriptorUpdateTemplateKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplateKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorUpdateTemplateKHR = OP_vkDestroyDescriptorUpdateTemplateKHR;
@@ -18290,13 +19062,9 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     local_device = device;
     local_descriptorSet = descriptorSet;
     local_descriptorUpdateTemplate = descriptorUpdateTemplate;
-    local_pData = nullptr;
-    if (pData)
-    {
-        local_pData = (void*)pool->dupArray(pData, sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pData
+    local_pData = (void*)pData;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -18314,7 +19082,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUpdateDescriptorSetWithTemplateKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUpdateDescriptorSetWithTemplateKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateKHR = OP_vkUpdateDescriptorSetWithTemplateKHR;
@@ -18394,24 +19163,24 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_955;
         *countPtr += 1 * 8;
-        count_VkRenderPassCreateInfo2KHR(featureBits, (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo), countPtr);
+        count_VkRenderPassCreateInfo2KHR(sFeatureBits, (VkRenderPassCreateInfo2KHR*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_956;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateRenderPass2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateRenderPass2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRenderPass2KHR = OP_vkCreateRenderPass2KHR;
@@ -18491,32 +19260,43 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
     {
         transform_tohost_VkSubpassBeginInfoKHR(sResourceTracker, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_961;
         *countPtr += 1 * 8;
-        count_VkRenderPassBeginInfo(featureBits, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), countPtr);
-        count_VkSubpassBeginInfoKHR(featureBits, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), countPtr);
+        count_VkRenderPassBeginInfo(sFeatureBits, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), countPtr);
+        count_VkSubpassBeginInfoKHR(sFeatureBits, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBeginRenderPass2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBeginRenderPass2KHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderPass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderPass2KHR = OP_vkCmdBeginRenderPass2KHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBeginRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBeginRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_962;
-    *&cgen_var_962 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_962, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtrPtr);
-    reservedmarshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_962;
+        *&cgen_var_962 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_962, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkRenderPassBeginInfo(stream, (VkRenderPassBeginInfo*)(local_pRenderPassBegin), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -18561,32 +19341,43 @@ void VkEncoder::vkCmdNextSubpass2KHR(
     {
         transform_tohost_VkSubpassEndInfoKHR(sResourceTracker, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_963;
         *countPtr += 1 * 8;
-        count_VkSubpassBeginInfoKHR(featureBits, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), countPtr);
-        count_VkSubpassEndInfoKHR(featureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
+        count_VkSubpassBeginInfoKHR(sFeatureBits, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), countPtr);
+        count_VkSubpassEndInfoKHR(sFeatureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdNextSubpass2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdNextSubpass2KHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdNextSubpass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdNextSubpass2KHR = OP_vkCmdNextSubpass2KHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdNextSubpass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdNextSubpass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_964;
-    *&cgen_var_964 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_964, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtrPtr);
-    reservedmarshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_964;
+        *&cgen_var_964 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_964, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkSubpassBeginInfoKHR(stream, (VkSubpassBeginInfoKHR*)(local_pSubpassBeginInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -18619,30 +19410,38 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
     {
         transform_tohost_VkSubpassEndInfoKHR(sResourceTracker, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_965;
         *countPtr += 1 * 8;
-        count_VkSubpassEndInfoKHR(featureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
+        count_VkSubpassEndInfoKHR(sFeatureBits, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdEndRenderPass2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdEndRenderPass2KHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderPass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderPass2KHR = OP_vkCmdEndRenderPass2KHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdEndRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdEndRenderPass2KHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_966;
-    *&cgen_var_966 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_966, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_966;
+        *&cgen_var_966 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_966, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkSubpassEndInfoKHR(stream, (VkSubpassEndInfoKHR*)(local_pSubpassEndInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -18668,7 +19467,6 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
     local_device = device;
     local_swapchain = swapchain;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -18678,7 +19476,8 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSwapchainStatusKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSwapchainStatusKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainStatusKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainStatusKHR = OP_vkGetSwapchainStatusKHR;
@@ -18734,17 +19533,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     {
         transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_971;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceExternalFenceInfo(featureBits, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), countPtr);
-        count_VkExternalFenceProperties(featureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
+        count_VkPhysicalDeviceExternalFenceInfo(sFeatureBits, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo), countPtr);
+        count_VkExternalFenceProperties(sFeatureBits, (VkExternalFenceProperties*)(pExternalFenceProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR = OP_vkGetPhysicalDeviceExternalFencePropertiesKHR;
@@ -18801,16 +19600,16 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     {
         transform_tohost_VkImportFenceWin32HandleInfoKHR(sResourceTracker, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_973;
         *countPtr += 1 * 8;
-        count_VkImportFenceWin32HandleInfoKHR(featureBits, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo), countPtr);
+        count_VkImportFenceWin32HandleInfoKHR(sFeatureBits, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkImportFenceWin32HandleKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkImportFenceWin32HandleKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceWin32HandleKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportFenceWin32HandleKHR = OP_vkImportFenceWin32HandleKHR;
@@ -18861,17 +19660,17 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     {
         transform_tohost_VkFenceGetWin32HandleInfoKHR(sResourceTracker, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_975;
         *countPtr += 1 * 8;
-        count_VkFenceGetWin32HandleInfoKHR(featureBits, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
+        count_VkFenceGetWin32HandleInfoKHR(sFeatureBits, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo), countPtr);
         *countPtr += sizeof(HANDLE);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetFenceWin32HandleKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetFenceWin32HandleKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceWin32HandleKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceWin32HandleKHR = OP_vkGetFenceWin32HandleKHR;
@@ -18926,16 +19725,16 @@ VkResult VkEncoder::vkImportFenceFdKHR(
     {
         transform_tohost_VkImportFenceFdInfoKHR(sResourceTracker, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_977;
         *countPtr += 1 * 8;
-        count_VkImportFenceFdInfoKHR(featureBits, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo), countPtr);
+        count_VkImportFenceFdInfoKHR(sFeatureBits, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkImportFenceFdKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkImportFenceFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceFdKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportFenceFdKHR = OP_vkImportFenceFdKHR;
@@ -18986,17 +19785,17 @@ VkResult VkEncoder::vkGetFenceFdKHR(
     {
         transform_tohost_VkFenceGetFdInfoKHR(sResourceTracker, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_979;
         *countPtr += 1 * 8;
-        count_VkFenceGetFdInfoKHR(featureBits, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
+        count_VkFenceGetFdInfoKHR(sFeatureBits, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo), countPtr);
         *countPtr += sizeof(int);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetFenceFdKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetFenceFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceFdKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceFdKHR = OP_vkGetFenceFdKHR;
@@ -19054,17 +19853,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     {
         transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_981;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceSurfaceInfo2KHR(featureBits, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), countPtr);
-        count_VkSurfaceCapabilities2KHR(featureBits, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities), countPtr);
+        count_VkPhysicalDeviceSurfaceInfo2KHR(sFeatureBits, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), countPtr);
+        count_VkSurfaceCapabilities2KHR(sFeatureBits, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR = OP_vkGetPhysicalDeviceSurfaceCapabilities2KHR;
@@ -19122,13 +19921,12 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     {
         transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_983;
         *countPtr += 1 * 8;
-        count_VkPhysicalDeviceSurfaceInfo2KHR(featureBits, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), countPtr);
+        count_VkPhysicalDeviceSurfaceInfo2KHR(sFeatureBits, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (pSurfaceFormatCount)
@@ -19141,12 +19939,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
             {
-                count_VkSurfaceFormat2KHR(featureBits, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i), countPtr);
+                count_VkSurfaceFormat2KHR(sFeatureBits, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormats2KHR = OP_vkGetPhysicalDeviceSurfaceFormats2KHR;
@@ -19244,7 +20043,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -19262,12 +20060,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayProperties2KHR(featureBits, (VkDisplayProperties2KHR*)(pProperties + i), countPtr);
+                count_VkDisplayProperties2KHR(sFeatureBits, (VkDisplayProperties2KHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceDisplayProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceDisplayProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayProperties2KHR = OP_vkGetPhysicalDeviceDisplayProperties2KHR;
@@ -19360,7 +20159,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -19378,12 +20176,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayPlaneProperties2KHR(featureBits, (VkDisplayPlaneProperties2KHR*)(pProperties + i), countPtr);
+                count_VkDisplayPlaneProperties2KHR(sFeatureBits, (VkDisplayPlaneProperties2KHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR = OP_vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
@@ -19479,7 +20278,6 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
     local_physicalDevice = physicalDevice;
     local_display = display;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -19499,12 +20297,13 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                count_VkDisplayModeProperties2KHR(featureBits, (VkDisplayModeProperties2KHR*)(pProperties + i), countPtr);
+                count_VkDisplayModeProperties2KHR(sFeatureBits, (VkDisplayModeProperties2KHR*)(pProperties + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDisplayModeProperties2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDisplayModeProperties2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModeProperties2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayModeProperties2KHR = OP_vkGetDisplayModeProperties2KHR;
@@ -19612,17 +20411,17 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     {
         transform_tohost_VkDisplayPlaneInfo2KHR(sResourceTracker, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1009;
         *countPtr += 1 * 8;
-        count_VkDisplayPlaneInfo2KHR(featureBits, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo), countPtr);
-        count_VkDisplayPlaneCapabilities2KHR(featureBits, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities), countPtr);
+        count_VkDisplayPlaneInfo2KHR(sFeatureBits, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo), countPtr);
+        count_VkDisplayPlaneCapabilities2KHR(sFeatureBits, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDisplayPlaneCapabilities2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDisplayPlaneCapabilities2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilities2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneCapabilities2KHR = OP_vkGetDisplayPlaneCapabilities2KHR;
@@ -19687,17 +20486,17 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     {
         transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1011;
         *countPtr += 1 * 8;
-        count_VkImageMemoryRequirementsInfo2(featureBits, (VkImageMemoryRequirementsInfo2*)(local_pInfo), countPtr);
-        count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
+        count_VkImageMemoryRequirementsInfo2(sFeatureBits, (VkImageMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkMemoryRequirements2(sFeatureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageMemoryRequirements2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageMemoryRequirements2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements2KHR = OP_vkGetImageMemoryRequirements2KHR;
@@ -19751,17 +20550,17 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     {
         transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1013;
         *countPtr += 1 * 8;
-        count_VkBufferMemoryRequirementsInfo2(featureBits, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), countPtr);
-        count_VkMemoryRequirements2(featureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
+        count_VkBufferMemoryRequirementsInfo2(sFeatureBits, (VkBufferMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkMemoryRequirements2(sFeatureBits, (VkMemoryRequirements2*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetBufferMemoryRequirements2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetBufferMemoryRequirements2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements2KHR = OP_vkGetBufferMemoryRequirements2KHR;
@@ -19816,13 +20615,12 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     {
         transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1015;
         *countPtr += 1 * 8;
-        count_VkImageSparseMemoryRequirementsInfo2(featureBits, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), countPtr);
+        count_VkImageSparseMemoryRequirementsInfo2(sFeatureBits, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (pSparseMemoryRequirementCount)
@@ -19835,12 +20633,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                count_VkSparseImageMemoryRequirements2(featureBits, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), countPtr);
+                count_VkSparseImageMemoryRequirements2(sFeatureBits, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetImageSparseMemoryRequirements2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetImageSparseMemoryRequirements2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements2KHR = OP_vkGetImageSparseMemoryRequirements2KHR;
@@ -19959,24 +20758,24 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1021;
         *countPtr += 1 * 8;
-        count_VkSamplerYcbcrConversionCreateInfo(featureBits, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkSamplerYcbcrConversionCreateInfo(sFeatureBits, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1022;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateSamplerYcbcrConversionKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateSamplerYcbcrConversionKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversionKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSamplerYcbcrConversionKHR = OP_vkCreateSamplerYcbcrConversionKHR;
@@ -20050,7 +20849,6 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20062,11 +20860,12 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroySamplerYcbcrConversionKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroySamplerYcbcrConversionKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversionKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySamplerYcbcrConversionKHR = OP_vkDestroySamplerYcbcrConversionKHR;
@@ -20137,7 +20936,6 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
             transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20146,11 +20944,12 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindBufferMemoryInfo(featureBits, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), countPtr);
+            count_VkBindBufferMemoryInfo(sFeatureBits, (VkBindBufferMemoryInfo*)(local_pBindInfos + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindBufferMemory2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindBufferMemory2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory2KHR = OP_vkBindBufferMemory2KHR;
@@ -20214,7 +21013,6 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
             transform_tohost_VkBindImageMemoryInfo(sResourceTracker, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20223,11 +21021,12 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindImageMemoryInfo(featureBits, (VkBindImageMemoryInfo*)(local_pBindInfos + i), countPtr);
+            count_VkBindImageMemoryInfo(sFeatureBits, (VkBindImageMemoryInfo*)(local_pBindInfos + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBindImageMemory2KHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBindImageMemory2KHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2KHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory2KHR = OP_vkBindImageMemory2KHR;
@@ -20285,17 +21084,17 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     {
         transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1036;
         *countPtr += 1 * 8;
-        count_VkDescriptorSetLayoutCreateInfo(featureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
-        count_VkDescriptorSetLayoutSupport(featureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
+        count_VkDescriptorSetLayoutCreateInfo(sFeatureBits, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkDescriptorSetLayoutSupport(sFeatureBits, (VkDescriptorSetLayoutSupport*)(pSupport), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetDescriptorSetLayoutSupportKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetDescriptorSetLayoutSupportKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupportKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDescriptorSetLayoutSupportKHR = OP_vkGetDescriptorSetLayoutSupportKHR;
@@ -20356,7 +21155,6 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
     local_maxDrawCount = maxDrawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20372,36 +21170,60 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndirectCountKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndirectCountKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectCountKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectCountKHR = OP_vkCmdDrawIndirectCountKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1041;
-    *&cgen_var_1041 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1041, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_1042;
-    *&cgen_var_1042 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1042, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_1043;
-    *&cgen_var_1043 = get_host_u64_VkBuffer((*&local_countBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1043, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1041;
+        *&cgen_var_1041 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1041, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1042;
+        *&cgen_var_1042 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1042, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1043;
+        *&cgen_var_1043 = get_host_u64_VkBuffer((*&local_countBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1043, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -20440,7 +21262,6 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
     local_maxDrawCount = maxDrawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20456,36 +21277,60 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndexedIndirectCountKHR = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndexedIndirectCountKHR = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirectCountKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountKHR);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirectCountKHR = OP_vkCmdDrawIndexedIndirectCountKHR;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1047;
-    *&cgen_var_1047 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1047, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_1048;
-    *&cgen_var_1048 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1048, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_1049;
-    *&cgen_var_1049 = get_host_u64_VkBuffer((*&local_countBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1049, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1047;
+        *&cgen_var_1047 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1047, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1048;
+        *&cgen_var_1048 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1048, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1049;
+        *&cgen_var_1049 = get_host_u64_VkBuffer((*&local_countBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1049, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -20519,7 +21364,6 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
     local_format = format;
     local_imageUsage = imageUsage;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20530,7 +21374,8 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(
         *countPtr += sizeof(int);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSwapchainGrallocUsageANDROID = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSwapchainGrallocUsageANDROID = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainGrallocUsageANDROID);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainGrallocUsageANDROID = OP_vkGetSwapchainGrallocUsageANDROID;
@@ -20587,7 +21432,6 @@ VkResult VkEncoder::vkAcquireImageANDROID(
     local_fence = fence;
     local_doLock = doLock;
     sResourceTracker->unwrap_vkAcquireImageANDROID_nativeFenceFd(nativeFenceFd, &local_nativeFenceFd);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20602,7 +21446,8 @@ VkResult VkEncoder::vkAcquireImageANDROID(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAcquireImageANDROID = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAcquireImageANDROID = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireImageANDROID);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireImageANDROID = OP_vkAcquireImageANDROID;
@@ -20660,14 +21505,10 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
     uint32_t local_doLock;
     local_queue = queue;
     local_waitSemaphoreCount = waitSemaphoreCount;
-    local_pWaitSemaphores = nullptr;
-    if (pWaitSemaphores)
-    {
-        local_pWaitSemaphores = (VkSemaphore*)pool->dupArray(pWaitSemaphores, ((waitSemaphoreCount)) * sizeof(const VkSemaphore));
-    }
+    // Avoiding deepcopy for pWaitSemaphores
+    local_pWaitSemaphores = (VkSemaphore*)pWaitSemaphores;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20688,7 +21529,8 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(
         *countPtr += sizeof(int);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueSignalReleaseImageANDROID = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueSignalReleaseImageANDROID = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSignalReleaseImageANDROID);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSignalReleaseImageANDROID = OP_vkQueueSignalReleaseImageANDROID;
@@ -20780,24 +21622,24 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1067;
         *countPtr += 1 * 8;
-        count_VkDebugReportCallbackCreateInfoEXT(featureBits, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo), countPtr);
+        count_VkDebugReportCallbackCreateInfoEXT(sFeatureBits, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1068;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDebugReportCallbackEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDebugReportCallbackEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugReportCallbackEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDebugReportCallbackEXT = OP_vkCreateDebugReportCallbackEXT;
@@ -20871,7 +21713,6 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20883,11 +21724,12 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDebugReportCallbackEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDebugReportCallbackEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugReportCallbackEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDebugReportCallbackEXT = OP_vkDestroyDebugReportCallbackEXT;
@@ -20953,18 +21795,11 @@ void VkEncoder::vkDebugReportMessageEXT(
     local_object = object;
     local_location = location;
     local_messageCode = messageCode;
-    local_pLayerPrefix = nullptr;
-    if (pLayerPrefix)
-    {
-        local_pLayerPrefix = pool->strDup(pLayerPrefix);
-    }
-    local_pMessage = nullptr;
-    if (pMessage)
-    {
-        local_pMessage = pool->strDup(pMessage);
-    }
+    // Avoiding deepcopy for pLayerPrefix
+    local_pLayerPrefix = (char*)pLayerPrefix;
+    // Avoiding deepcopy for pMessage
+    local_pMessage = (char*)pMessage;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -20979,7 +21814,8 @@ void VkEncoder::vkDebugReportMessageEXT(
         *countPtr += sizeof(uint32_t) + (local_pMessage ? strlen(local_pMessage) : 0);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDebugReportMessageEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDebugReportMessageEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugReportMessageEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugReportMessageEXT = OP_vkDebugReportMessageEXT;
@@ -21067,16 +21903,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
     {
         transform_tohost_VkDebugMarkerObjectTagInfoEXT(sResourceTracker, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1081;
         *countPtr += 1 * 8;
-        count_VkDebugMarkerObjectTagInfoEXT(featureBits, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo), countPtr);
+        count_VkDebugMarkerObjectTagInfoEXT(sFeatureBits, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDebugMarkerSetObjectTagEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDebugMarkerSetObjectTagEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectTagEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugMarkerSetObjectTagEXT = OP_vkDebugMarkerSetObjectTagEXT;
@@ -21126,16 +21962,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
     {
         transform_tohost_VkDebugMarkerObjectNameInfoEXT(sResourceTracker, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1083;
         *countPtr += 1 * 8;
-        count_VkDebugMarkerObjectNameInfoEXT(featureBits, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo), countPtr);
+        count_VkDebugMarkerObjectNameInfoEXT(sFeatureBits, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDebugMarkerSetObjectNameEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDebugMarkerSetObjectNameEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectNameEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugMarkerSetObjectNameEXT = OP_vkDebugMarkerSetObjectNameEXT;
@@ -21185,30 +22021,38 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
     {
         transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1085;
         *countPtr += 1 * 8;
-        count_VkDebugMarkerMarkerInfoEXT(featureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
+        count_VkDebugMarkerMarkerInfoEXT(sFeatureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDebugMarkerBeginEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDebugMarkerBeginEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerBeginEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerBeginEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerBeginEXT = OP_vkCmdDebugMarkerBeginEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1086;
-    *&cgen_var_1086 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1086, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1086;
+        *&cgen_var_1086 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1086, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21229,7 +22073,6 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21237,20 +22080,26 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDebugMarkerEndEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDebugMarkerEndEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerEndEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerEndEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerEndEXT = OP_vkCmdDebugMarkerEndEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerEndEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDebugMarkerEndEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1088;
-    *&cgen_var_1088 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1088, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1088;
+        *&cgen_var_1088 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1088, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21283,30 +22132,38 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
     {
         transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1089;
         *countPtr += 1 * 8;
-        count_VkDebugMarkerMarkerInfoEXT(featureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
+        count_VkDebugMarkerMarkerInfoEXT(sFeatureBits, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDebugMarkerInsertEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDebugMarkerInsertEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerInsertEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerInsertEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerInsertEXT = OP_vkCmdDebugMarkerInsertEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1090;
-    *&cgen_var_1090 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1090, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1090;
+        *&cgen_var_1090 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1090, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkDebugMarkerMarkerInfoEXT(stream, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21351,7 +22208,6 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
     local_maxDrawCount = maxDrawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21367,36 +22223,60 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndirectCountAMD = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndirectCountAMD = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectCountAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountAMD);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectCountAMD = OP_vkCmdDrawIndirectCountAMD;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1094;
-    *&cgen_var_1094 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1094, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_1095;
-    *&cgen_var_1095 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1095, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_1096;
-    *&cgen_var_1096 = get_host_u64_VkBuffer((*&local_countBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1096, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1094;
+        *&cgen_var_1094 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1094, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1095;
+        *&cgen_var_1095 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1095, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1096;
+        *&cgen_var_1096 = get_host_u64_VkBuffer((*&local_countBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1096, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21435,7 +22315,6 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
     local_maxDrawCount = maxDrawCount;
     local_stride = stride;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21451,36 +22330,60 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdDrawIndexedIndirectCountAMD = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdDrawIndexedIndirectCountAMD = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirectCountAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountAMD);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirectCountAMD = OP_vkCmdDrawIndexedIndirectCountAMD;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1100;
-    *&cgen_var_1100 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1100, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    uint64_t cgen_var_1101;
-    *&cgen_var_1101 = get_host_u64_VkBuffer((*&local_buffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1101, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    uint64_t cgen_var_1102;
-    *&cgen_var_1102 = get_host_u64_VkBuffer((*&local_countBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1102, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1100;
+        *&cgen_var_1100 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1100, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1101;
+        *&cgen_var_1101 = get_host_u64_VkBuffer((*&local_buffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1101, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_offset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1102;
+        *&cgen_var_1102 = get_host_u64_VkBuffer((*&local_countBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1102, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_countBufferOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_maxDrawCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_stride, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21522,7 +22425,6 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
     local_shaderStage = shaderStage;
     local_infoType = infoType;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21546,7 +22448,8 @@ VkResult VkEncoder::vkGetShaderInfoAMD(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetShaderInfoAMD = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetShaderInfoAMD = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetShaderInfoAMD);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetShaderInfoAMD = OP_vkGetShaderInfoAMD;
@@ -21660,7 +22563,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     local_flags = flags;
     local_externalHandleType = externalHandleType;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21672,10 +22574,11 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
         *countPtr += sizeof(VkImageUsageFlags);
         *countPtr += sizeof(VkImageCreateFlags);
         *countPtr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
-        count_VkExternalImageFormatPropertiesNV(featureBits, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties), countPtr);
+        count_VkExternalImageFormatPropertiesNV(sFeatureBits, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV = OP_vkGetPhysicalDeviceExternalImageFormatPropertiesNV;
@@ -21742,7 +22645,6 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
     local_handleType = handleType;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21754,7 +22656,8 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(
         *countPtr += sizeof(HANDLE);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryWin32HandleNV = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryWin32HandleNV = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleNV);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandleNV = OP_vkGetMemoryWin32HandleNV;
@@ -21832,24 +22735,24 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1119;
         *countPtr += 1 * 8;
-        count_VkViSurfaceCreateInfoNN(featureBits, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo), countPtr);
+        count_VkViSurfaceCreateInfoNN(sFeatureBits, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1120;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateViSurfaceNN = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateViSurfaceNN = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateViSurfaceNN);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateViSurfaceNN = OP_vkCreateViSurfaceNN;
@@ -21923,30 +22826,38 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     {
         transform_tohost_VkConditionalRenderingBeginInfoEXT(sResourceTracker, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1125;
         *countPtr += 1 * 8;
-        count_VkConditionalRenderingBeginInfoEXT(featureBits, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), countPtr);
+        count_VkConditionalRenderingBeginInfoEXT(sFeatureBits, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBeginConditionalRenderingEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBeginConditionalRenderingEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginConditionalRenderingEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginConditionalRenderingEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginConditionalRenderingEXT = OP_vkCmdBeginConditionalRenderingEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1126;
-    *&cgen_var_1126 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1126, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkConditionalRenderingBeginInfoEXT(stream, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1126;
+        *&cgen_var_1126 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1126, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkConditionalRenderingBeginInfoEXT(stream, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -21967,7 +22878,6 @@ void VkEncoder::vkCmdEndConditionalRenderingEXT(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -21975,20 +22885,26 @@ void VkEncoder::vkCmdEndConditionalRenderingEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdEndConditionalRenderingEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdEndConditionalRenderingEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndConditionalRenderingEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndConditionalRenderingEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndConditionalRenderingEXT = OP_vkCmdEndConditionalRenderingEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1128;
-    *&cgen_var_1128 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1128, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1128;
+        *&cgen_var_1128 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1128, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -22023,30 +22939,38 @@ void VkEncoder::vkCmdProcessCommandsNVX(
     {
         transform_tohost_VkCmdProcessCommandsInfoNVX(sResourceTracker, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1129;
         *countPtr += 1 * 8;
-        count_VkCmdProcessCommandsInfoNVX(featureBits, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), countPtr);
+        count_VkCmdProcessCommandsInfoNVX(sFeatureBits, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdProcessCommandsNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdProcessCommandsNVX = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdProcessCommandsNVX -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdProcessCommandsNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdProcessCommandsNVX = OP_vkCmdProcessCommandsNVX;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdProcessCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdProcessCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1130;
-    *&cgen_var_1130 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1130, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkCmdProcessCommandsInfoNVX(stream, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1130;
+        *&cgen_var_1130 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1130, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkCmdProcessCommandsInfoNVX(stream, (VkCmdProcessCommandsInfoNVX*)(local_pProcessCommandsInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -22079,30 +23003,38 @@ void VkEncoder::vkCmdReserveSpaceForCommandsNVX(
     {
         transform_tohost_VkCmdReserveSpaceForCommandsInfoNVX(sResourceTracker, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1131;
         *countPtr += 1 * 8;
-        count_VkCmdReserveSpaceForCommandsInfoNVX(featureBits, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), countPtr);
+        count_VkCmdReserveSpaceForCommandsInfoNVX(sFeatureBits, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdReserveSpaceForCommandsNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdReserveSpaceForCommandsNVX = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdReserveSpaceForCommandsNVX -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdReserveSpaceForCommandsNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdReserveSpaceForCommandsNVX = OP_vkCmdReserveSpaceForCommandsNVX;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdReserveSpaceForCommandsNVX, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1132;
-    *&cgen_var_1132 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1132, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkCmdReserveSpaceForCommandsInfoNVX(stream, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1132;
+        *&cgen_var_1132 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1132, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkCmdReserveSpaceForCommandsInfoNVX(stream, (VkCmdReserveSpaceForCommandsInfoNVX*)(local_pReserveSpaceInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -22149,24 +23081,24 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNVX(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1133;
         *countPtr += 1 * 8;
-        count_VkIndirectCommandsLayoutCreateInfoNVX(featureBits, (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo), countPtr);
+        count_VkIndirectCommandsLayoutCreateInfoNVX(sFeatureBits, (VkIndirectCommandsLayoutCreateInfoNVX*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1134;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateIndirectCommandsLayoutNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateIndirectCommandsLayoutNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIndirectCommandsLayoutNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateIndirectCommandsLayoutNVX = OP_vkCreateIndirectCommandsLayoutNVX;
@@ -22240,7 +23172,6 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22252,11 +23183,12 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNVX(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyIndirectCommandsLayoutNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyIndirectCommandsLayoutNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyIndirectCommandsLayoutNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyIndirectCommandsLayoutNVX = OP_vkDestroyIndirectCommandsLayoutNVX;
@@ -22330,24 +23262,24 @@ VkResult VkEncoder::vkCreateObjectTableNVX(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1144;
         *countPtr += 1 * 8;
-        count_VkObjectTableCreateInfoNVX(featureBits, (VkObjectTableCreateInfoNVX*)(local_pCreateInfo), countPtr);
+        count_VkObjectTableCreateInfoNVX(sFeatureBits, (VkObjectTableCreateInfoNVX*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1145;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateObjectTableNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateObjectTableNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateObjectTableNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateObjectTableNVX = OP_vkCreateObjectTableNVX;
@@ -22421,7 +23353,6 @@ void VkEncoder::vkDestroyObjectTableNVX(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22433,11 +23364,12 @@ void VkEncoder::vkDestroyObjectTableNVX(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyObjectTableNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyObjectTableNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyObjectTableNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyObjectTableNVX = OP_vkDestroyObjectTableNVX;
@@ -22495,14 +23427,10 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
     local_objectTable = objectTable;
     local_objectCount = objectCount;
     (void)ppObjectTableEntries;
-    local_pObjectIndices = nullptr;
-    if (pObjectIndices)
-    {
-        local_pObjectIndices = (uint32_t*)pool->dupArray(pObjectIndices, ((objectCount)) * sizeof(const uint32_t));
-    }
+    // Avoiding deepcopy for pObjectIndices
+    local_pObjectIndices = (uint32_t*)pObjectIndices;
     local_doLock = doLock;
     (void)local_ppObjectTableEntries;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22515,7 +23443,8 @@ VkResult VkEncoder::vkRegisterObjectsNVX(
         *countPtr += ((objectCount)) * sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkRegisterObjectsNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkRegisterObjectsNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterObjectsNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterObjectsNVX = OP_vkRegisterObjectsNVX;
@@ -22570,18 +23499,11 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
     local_device = device;
     local_objectTable = objectTable;
     local_objectCount = objectCount;
-    local_pObjectEntryTypes = nullptr;
-    if (pObjectEntryTypes)
-    {
-        local_pObjectEntryTypes = (VkObjectEntryTypeNVX*)pool->dupArray(pObjectEntryTypes, ((objectCount)) * sizeof(const VkObjectEntryTypeNVX));
-    }
-    local_pObjectIndices = nullptr;
-    if (pObjectIndices)
-    {
-        local_pObjectIndices = (uint32_t*)pool->dupArray(pObjectIndices, ((objectCount)) * sizeof(const uint32_t));
-    }
+    // Avoiding deepcopy for pObjectEntryTypes
+    local_pObjectEntryTypes = (VkObjectEntryTypeNVX*)pObjectEntryTypes;
+    // Avoiding deepcopy for pObjectIndices
+    local_pObjectIndices = (uint32_t*)pObjectIndices;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22594,7 +23516,8 @@ VkResult VkEncoder::vkUnregisterObjectsNVX(
         *countPtr += ((objectCount)) * sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUnregisterObjectsNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUnregisterObjectsNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUnregisterObjectsNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUnregisterObjectsNVX = OP_vkUnregisterObjectsNVX;
@@ -22643,17 +23566,17 @@ void VkEncoder::vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1163;
         *countPtr += 1 * 8;
-        count_VkDeviceGeneratedCommandsFeaturesNVX(featureBits, (VkDeviceGeneratedCommandsFeaturesNVX*)(pFeatures), countPtr);
-        count_VkDeviceGeneratedCommandsLimitsNVX(featureBits, (VkDeviceGeneratedCommandsLimitsNVX*)(pLimits), countPtr);
+        count_VkDeviceGeneratedCommandsFeaturesNVX(sFeatureBits, (VkDeviceGeneratedCommandsFeaturesNVX*)(pFeatures), countPtr);
+        count_VkDeviceGeneratedCommandsLimitsNVX(sFeatureBits, (VkDeviceGeneratedCommandsLimitsNVX*)(pLimits), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX = OP_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX;
@@ -22725,7 +23648,6 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
             transform_tohost_VkViewportWScalingNV(sResourceTracker, (VkViewportWScalingNV*)(local_pViewportWScalings + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22735,32 +23657,47 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            count_VkViewportWScalingNV(featureBits, (VkViewportWScalingNV*)(local_pViewportWScalings + i), countPtr);
+            count_VkViewportWScalingNV(sFeatureBits, (VkViewportWScalingNV*)(local_pViewportWScalings + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetViewportWScalingNV = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetViewportWScalingNV = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewportWScalingNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewportWScalingNV);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewportWScalingNV = OP_vkCmdSetViewportWScalingNV;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetViewportWScalingNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetViewportWScalingNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1166;
-    *&cgen_var_1166 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1166, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkViewportWScalingNV(stream, (VkViewportWScalingNV*)(local_pViewportWScalings + i), streamPtrPtr);
+        uint64_t cgen_var_1166;
+        *&cgen_var_1166 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1166, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstViewport, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_viewportCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
+        {
+            reservedmarshal_VkViewportWScalingNV(stream, (VkViewportWScalingNV*)(local_pViewportWScalings + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -22786,7 +23723,6 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
     local_physicalDevice = physicalDevice;
     local_display = display;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22796,7 +23732,8 @@ VkResult VkEncoder::vkReleaseDisplayEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkReleaseDisplayEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkReleaseDisplayEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkReleaseDisplayEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkReleaseDisplayEXT = OP_vkReleaseDisplayEXT;
@@ -22843,7 +23780,6 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
     local_physicalDevice = physicalDevice;
     local_display = display;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22854,7 +23790,8 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkAcquireXlibDisplayEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkAcquireXlibDisplayEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireXlibDisplayEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireXlibDisplayEXT = OP_vkAcquireXlibDisplayEXT;
@@ -22903,7 +23840,6 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
     local_physicalDevice = physicalDevice;
     local_rrOutput = rrOutput;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22915,7 +23851,8 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetRandROutputDisplayEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetRandROutputDisplayEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRandROutputDisplayEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRandROutputDisplayEXT = OP_vkGetRandROutputDisplayEXT;
@@ -22972,7 +23909,6 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     local_physicalDevice = physicalDevice;
     local_surface = surface;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -22980,10 +23916,11 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
         *countPtr += 1 * 8;
         uint64_t cgen_var_1181;
         *countPtr += 1 * 8;
-        count_VkSurfaceCapabilities2EXT(featureBits, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities), countPtr);
+        count_VkSurfaceCapabilities2EXT(sFeatureBits, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT = OP_vkGetPhysicalDeviceSurfaceCapabilities2EXT;
@@ -23047,7 +23984,6 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
     {
         transform_tohost_VkDisplayPowerInfoEXT(sResourceTracker, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23055,10 +23991,11 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
         *countPtr += 1 * 8;
         uint64_t cgen_var_1185;
         *countPtr += 1 * 8;
-        count_VkDisplayPowerInfoEXT(featureBits, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo), countPtr);
+        count_VkDisplayPowerInfoEXT(sFeatureBits, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDisplayPowerControlEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDisplayPowerControlEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDisplayPowerControlEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDisplayPowerControlEXT = OP_vkDisplayPowerControlEXT;
@@ -23126,24 +24063,24 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1188;
         *countPtr += 1 * 8;
-        count_VkDeviceEventInfoEXT(featureBits, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo), countPtr);
+        count_VkDeviceEventInfoEXT(sFeatureBits, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1189;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkRegisterDeviceEventEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkRegisterDeviceEventEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDeviceEventEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterDeviceEventEXT = OP_vkRegisterDeviceEventEXT;
@@ -23228,7 +24165,6 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23236,18 +24172,19 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
         *countPtr += 1 * 8;
         uint64_t cgen_var_1195;
         *countPtr += 1 * 8;
-        count_VkDisplayEventInfoEXT(featureBits, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo), countPtr);
+        count_VkDisplayEventInfoEXT(sFeatureBits, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1196;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkRegisterDisplayEventEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkRegisterDisplayEventEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDisplayEventEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterDisplayEventEXT = OP_vkRegisterDisplayEventEXT;
@@ -23314,7 +24251,6 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
     local_swapchain = swapchain;
     local_counter = counter;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23326,7 +24262,8 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(
         *countPtr += sizeof(uint64_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetSwapchainCounterEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetSwapchainCounterEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainCounterEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainCounterEXT = OP_vkGetSwapchainCounterEXT;
@@ -23378,7 +24315,6 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     local_device = device;
     local_swapchain = swapchain;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23386,10 +24322,11 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
         *countPtr += 1 * 8;
         uint64_t cgen_var_1207;
         *countPtr += 1 * 8;
-        count_VkRefreshCycleDurationGOOGLE(featureBits, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties), countPtr);
+        count_VkRefreshCycleDurationGOOGLE(sFeatureBits, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetRefreshCycleDurationGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetRefreshCycleDurationGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRefreshCycleDurationGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRefreshCycleDurationGOOGLE = OP_vkGetRefreshCycleDurationGOOGLE;
@@ -23441,7 +24378,6 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     local_device = device;
     local_swapchain = swapchain;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23461,12 +24397,13 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPresentationTimingCount)); ++i)
             {
-                count_VkPastPresentationTimingGOOGLE(featureBits, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i), countPtr);
+                count_VkPastPresentationTimingGOOGLE(sFeatureBits, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPastPresentationTimingGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPastPresentationTimingGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPastPresentationTimingGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPastPresentationTimingGOOGLE = OP_vkGetPastPresentationTimingGOOGLE;
@@ -23597,7 +24534,6 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
             transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pDiscardRectangles + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23607,32 +24543,47 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
         {
-            count_VkRect2D(featureBits, (VkRect2D*)(local_pDiscardRectangles + i), countPtr);
+            count_VkRect2D(sFeatureBits, (VkRect2D*)(local_pDiscardRectangles + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetDiscardRectangleEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetDiscardRectangleEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDiscardRectangleEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDiscardRectangleEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDiscardRectangleEXT = OP_vkCmdSetDiscardRectangleEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1219;
-    *&cgen_var_1219 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1219, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_firstDiscardRectangle, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_discardRectangleCount, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
+    if (queueSubmitWithCommandsEnabled)
     {
-        reservedmarshal_VkRect2D(stream, (VkRect2D*)(local_pDiscardRectangles + i), streamPtrPtr);
+        uint64_t cgen_var_1219;
+        *&cgen_var_1219 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1219, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_firstDiscardRectangle, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_discardRectangleCount, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
+        {
+            reservedmarshal_VkRect2D(stream, (VkRect2D*)(local_pDiscardRectangles + i), streamPtrPtr);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -23665,11 +24616,8 @@ void VkEncoder::vkSetHdrMetadataEXT(
     uint32_t local_doLock;
     local_device = device;
     local_swapchainCount = swapchainCount;
-    local_pSwapchains = nullptr;
-    if (pSwapchains)
-    {
-        local_pSwapchains = (VkSwapchainKHR*)pool->dupArray(pSwapchains, ((swapchainCount)) * sizeof(const VkSwapchainKHR));
-    }
+    // Avoiding deepcopy for pSwapchains
+    local_pSwapchains = (VkSwapchainKHR*)pSwapchains;
     local_pMetadata = nullptr;
     if (pMetadata)
     {
@@ -23687,7 +24635,6 @@ void VkEncoder::vkSetHdrMetadataEXT(
             transform_tohost_VkHdrMetadataEXT(sResourceTracker, (VkHdrMetadataEXT*)(local_pMetadata + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -23700,11 +24647,12 @@ void VkEncoder::vkSetHdrMetadataEXT(
         }
         for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
         {
-            count_VkHdrMetadataEXT(featureBits, (VkHdrMetadataEXT*)(local_pMetadata + i), countPtr);
+            count_VkHdrMetadataEXT(sFeatureBits, (VkHdrMetadataEXT*)(local_pMetadata + i), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSetHdrMetadataEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSetHdrMetadataEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetHdrMetadataEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetHdrMetadataEXT = OP_vkSetHdrMetadataEXT;
@@ -23781,24 +24729,24 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1224;
         *countPtr += 1 * 8;
-        count_VkIOSSurfaceCreateInfoMVK(featureBits, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo), countPtr);
+        count_VkIOSSurfaceCreateInfoMVK(sFeatureBits, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1225;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateIOSSurfaceMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateIOSSurfaceMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIOSSurfaceMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateIOSSurfaceMVK = OP_vkCreateIOSSurfaceMVK;
@@ -23882,24 +24830,24 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1230;
         *countPtr += 1 * 8;
-        count_VkMacOSSurfaceCreateInfoMVK(featureBits, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo), countPtr);
+        count_VkMacOSSurfaceCreateInfoMVK(sFeatureBits, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1231;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateMacOSSurfaceMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateMacOSSurfaceMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMacOSSurfaceMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateMacOSSurfaceMVK = OP_vkCreateMacOSSurfaceMVK;
@@ -23973,16 +24921,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
     {
         transform_tohost_VkDebugUtilsObjectNameInfoEXT(sResourceTracker, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1236;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsObjectNameInfoEXT(featureBits, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo), countPtr);
+        count_VkDebugUtilsObjectNameInfoEXT(sFeatureBits, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSetDebugUtilsObjectNameEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSetDebugUtilsObjectNameEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectNameEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetDebugUtilsObjectNameEXT = OP_vkSetDebugUtilsObjectNameEXT;
@@ -24032,16 +24980,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
     {
         transform_tohost_VkDebugUtilsObjectTagInfoEXT(sResourceTracker, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1238;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsObjectTagInfoEXT(featureBits, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo), countPtr);
+        count_VkDebugUtilsObjectTagInfoEXT(sFeatureBits, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSetDebugUtilsObjectTagEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSetDebugUtilsObjectTagEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectTagEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetDebugUtilsObjectTagEXT = OP_vkSetDebugUtilsObjectTagEXT;
@@ -24091,16 +25039,16 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
     {
         transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1240;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
+        count_VkDebugUtilsLabelEXT(sFeatureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueBeginDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueBeginDebugUtilsLabelEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBeginDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBeginDebugUtilsLabelEXT = OP_vkQueueBeginDebugUtilsLabelEXT;
@@ -24135,7 +25083,6 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(
     uint32_t local_doLock;
     local_queue = queue;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -24143,7 +25090,8 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueEndDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueEndDebugUtilsLabelEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueEndDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueEndDebugUtilsLabelEXT = OP_vkQueueEndDebugUtilsLabelEXT;
@@ -24189,16 +25137,16 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
     {
         transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1244;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
+        count_VkDebugUtilsLabelEXT(sFeatureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueInsertDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueInsertDebugUtilsLabelEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueInsertDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueInsertDebugUtilsLabelEXT = OP_vkQueueInsertDebugUtilsLabelEXT;
@@ -24245,30 +25193,38 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
     {
         transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1246;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
+        count_VkDebugUtilsLabelEXT(sFeatureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdBeginDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdBeginDebugUtilsLabelEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginDebugUtilsLabelEXT = OP_vkCmdBeginDebugUtilsLabelEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1247;
-    *&cgen_var_1247 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1247, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1247;
+        *&cgen_var_1247 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1247, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -24289,7 +25245,6 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -24297,20 +25252,26 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdEndDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdEndDebugUtilsLabelEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndDebugUtilsLabelEXT = OP_vkCmdEndDebugUtilsLabelEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1249;
-    *&cgen_var_1249 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1249, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1249;
+        *&cgen_var_1249 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1249, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -24343,30 +25304,38 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
     {
         transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1250;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsLabelEXT(featureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
+        count_VkDebugUtilsLabelEXT(sFeatureBits, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdInsertDebugUtilsLabelEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdInsertDebugUtilsLabelEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdInsertDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdInsertDebugUtilsLabelEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdInsertDebugUtilsLabelEXT = OP_vkCmdInsertDebugUtilsLabelEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1251;
-    *&cgen_var_1251 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1251, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1251;
+        *&cgen_var_1251 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1251, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkDebugUtilsLabelEXT(stream, (VkDebugUtilsLabelEXT*)(local_pLabelInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -24413,24 +25382,24 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1252;
         *countPtr += 1 * 8;
-        count_VkDebugUtilsMessengerCreateInfoEXT(featureBits, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo), countPtr);
+        count_VkDebugUtilsMessengerCreateInfoEXT(sFeatureBits, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1253;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateDebugUtilsMessengerEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateDebugUtilsMessengerEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugUtilsMessengerEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDebugUtilsMessengerEXT = OP_vkCreateDebugUtilsMessengerEXT;
@@ -24504,7 +25473,6 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -24516,11 +25484,12 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyDebugUtilsMessengerEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyDebugUtilsMessengerEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugUtilsMessengerEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDebugUtilsMessengerEXT = OP_vkDestroyDebugUtilsMessengerEXT;
@@ -24586,7 +25555,6 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     {
         transform_tohost_VkDebugUtilsMessengerCallbackDataEXT(sResourceTracker, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -24594,10 +25562,11 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkDebugUtilsMessageSeverityFlagBitsEXT);
         *countPtr += sizeof(VkDebugUtilsMessageTypeFlagsEXT);
-        count_VkDebugUtilsMessengerCallbackDataEXT(featureBits, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData), countPtr);
+        count_VkDebugUtilsMessengerCallbackDataEXT(sFeatureBits, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSubmitDebugUtilsMessageEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSubmitDebugUtilsMessageEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSubmitDebugUtilsMessageEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSubmitDebugUtilsMessageEXT = OP_vkSubmitDebugUtilsMessageEXT;
@@ -24640,23 +25609,20 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     AHardwareBuffer* local_buffer;
     uint32_t local_doLock;
     local_device = device;
-    local_buffer = nullptr;
-    if (buffer)
-    {
-        local_buffer = (AHardwareBuffer*)pool->dupArray(buffer, sizeof(const AHardwareBuffer));
-    }
+    // Avoiding deepcopy for buffer
+    local_buffer = (AHardwareBuffer*)buffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1265;
         *countPtr += 1 * 8;
         *countPtr += sizeof(AHardwareBuffer);
-        count_VkAndroidHardwareBufferPropertiesANDROID(featureBits, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), countPtr);
+        count_VkAndroidHardwareBufferPropertiesANDROID(sFeatureBits, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetAndroidHardwareBufferPropertiesANDROID = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetAndroidHardwareBufferPropertiesANDROID = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAndroidHardwareBufferPropertiesANDROID);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAndroidHardwareBufferPropertiesANDROID = OP_vkGetAndroidHardwareBufferPropertiesANDROID;
@@ -24714,17 +25680,17 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     {
         transform_tohost_VkMemoryGetAndroidHardwareBufferInfoANDROID(sResourceTracker, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1267;
         *countPtr += 1 * 8;
-        count_VkMemoryGetAndroidHardwareBufferInfoANDROID(featureBits, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo), countPtr);
+        count_VkMemoryGetAndroidHardwareBufferInfoANDROID(sFeatureBits, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo), countPtr);
         *countPtr += sizeof(AHardwareBuffer*);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryAndroidHardwareBufferANDROID = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryAndroidHardwareBufferANDROID = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryAndroidHardwareBufferANDROID);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryAndroidHardwareBufferANDROID = OP_vkGetMemoryAndroidHardwareBufferANDROID;
@@ -24789,30 +25755,38 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
     {
         transform_tohost_VkSampleLocationsInfoEXT(sResourceTracker, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1269;
         *countPtr += 1 * 8;
-        count_VkSampleLocationsInfoEXT(featureBits, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), countPtr);
+        count_VkSampleLocationsInfoEXT(sFeatureBits, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetSampleLocationsEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetSampleLocationsEXT = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetSampleLocationsEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetSampleLocationsEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetSampleLocationsEXT = OP_vkCmdSetSampleLocationsEXT;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetSampleLocationsEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetSampleLocationsEXT, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1270;
-    *&cgen_var_1270 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1270, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkSampleLocationsInfoEXT(stream, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1270;
+        *&cgen_var_1270 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1270, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkSampleLocationsInfoEXT(stream, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -24837,17 +25811,17 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     local_physicalDevice = physicalDevice;
     local_samples = samples;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1271;
         *countPtr += 1 * 8;
         *countPtr += sizeof(VkSampleCountFlagBits);
-        count_VkMultisamplePropertiesEXT(featureBits, (VkMultisamplePropertiesEXT*)(pMultisampleProperties), countPtr);
+        count_VkMultisamplePropertiesEXT(sFeatureBits, (VkMultisamplePropertiesEXT*)(pMultisampleProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT = OP_vkGetPhysicalDeviceMultisamplePropertiesEXT;
@@ -24927,24 +25901,24 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1273;
         *countPtr += 1 * 8;
-        count_VkValidationCacheCreateInfoEXT(featureBits, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo), countPtr);
+        count_VkValidationCacheCreateInfoEXT(sFeatureBits, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1274;
         *countPtr += 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateValidationCacheEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateValidationCacheEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateValidationCacheEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateValidationCacheEXT = OP_vkCreateValidationCacheEXT;
@@ -25018,7 +25992,6 @@ void VkEncoder::vkDestroyValidationCacheEXT(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25030,11 +26003,12 @@ void VkEncoder::vkDestroyValidationCacheEXT(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkDestroyValidationCacheEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkDestroyValidationCacheEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyValidationCacheEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyValidationCacheEXT = OP_vkDestroyValidationCacheEXT;
@@ -25089,13 +26063,9 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
     local_device = device;
     local_dstCache = dstCache;
     local_srcCacheCount = srcCacheCount;
-    local_pSrcCaches = nullptr;
-    if (pSrcCaches)
-    {
-        local_pSrcCaches = (VkValidationCacheEXT*)pool->dupArray(pSrcCaches, ((srcCacheCount)) * sizeof(const VkValidationCacheEXT));
-    }
+    // Avoiding deepcopy for pSrcCaches
+    local_pSrcCaches = (VkValidationCacheEXT*)pSrcCaches;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25110,7 +26080,8 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkMergeValidationCachesEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkMergeValidationCachesEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkMergeValidationCachesEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMergeValidationCachesEXT = OP_vkMergeValidationCachesEXT;
@@ -25167,7 +26138,6 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
     local_device = device;
     local_validationCache = validationCache;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25189,7 +26159,8 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetValidationCacheDataEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetValidationCacheDataEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetValidationCacheDataEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetValidationCacheDataEXT = OP_vkGetValidationCacheDataEXT;
@@ -25287,13 +26258,9 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     uint32_t local_doLock;
     local_device = device;
     local_handleType = handleType;
-    local_pHostPointer = nullptr;
-    if (pHostPointer)
-    {
-        local_pHostPointer = (void*)pool->dupArray(pHostPointer, sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pHostPointer
+    local_pHostPointer = (void*)pHostPointer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25306,10 +26273,11 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
         {
             *countPtr += sizeof(uint8_t);
         }
-        count_VkMemoryHostPointerPropertiesEXT(featureBits, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties), countPtr);
+        count_VkMemoryHostPointerPropertiesEXT(sFeatureBits, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryHostPointerPropertiesEXT = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryHostPointerPropertiesEXT = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostPointerPropertiesEXT);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryHostPointerPropertiesEXT = OP_vkGetMemoryHostPointerPropertiesEXT;
@@ -25378,7 +26346,6 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
     local_dstOffset = dstOffset;
     local_marker = marker;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25391,30 +26358,48 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdWriteBufferMarkerAMD = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdWriteBufferMarkerAMD = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteBufferMarkerAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteBufferMarkerAMD);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteBufferMarkerAMD = OP_vkCmdWriteBufferMarkerAMD;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1305;
-    *&cgen_var_1305 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1305, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
-    *streamPtrPtr += sizeof(VkPipelineStageFlagBits);
-    uint64_t cgen_var_1306;
-    *&cgen_var_1306 = get_host_u64_VkBuffer((*&local_dstBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1306, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
-    *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_marker, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1305;
+        *&cgen_var_1305 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1305, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkPipelineStageFlagBits*)&local_pipelineStage, sizeof(VkPipelineStageFlagBits));
+        *streamPtrPtr += sizeof(VkPipelineStageFlagBits);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1306;
+        *&cgen_var_1306 = get_host_u64_VkBuffer((*&local_dstBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1306, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dstOffset, sizeof(VkDeviceSize));
+        *streamPtrPtr += sizeof(VkDeviceSize);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_marker, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -25444,13 +26429,9 @@ void VkEncoder::vkCmdSetCheckpointNV(
     void* local_pCheckpointMarker;
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
-    local_pCheckpointMarker = nullptr;
-    if (pCheckpointMarker)
-    {
-        local_pCheckpointMarker = (void*)pool->dupArray(pCheckpointMarker, sizeof(const uint8_t));
-    }
+    // Avoiding deepcopy for pCheckpointMarker
+    local_pCheckpointMarker = (void*)pCheckpointMarker;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25464,30 +26445,39 @@ void VkEncoder::vkCmdSetCheckpointNV(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCmdSetCheckpointNV = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCmdSetCheckpointNV = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetCheckpointNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetCheckpointNV);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetCheckpointNV = OP_vkCmdSetCheckpointNV;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCmdSetCheckpointNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCmdSetCheckpointNV, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1308;
-    *&cgen_var_1308 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1308, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    // WARNING PTR CHECK
-    uint64_t cgen_var_1309 = (uint64_t)(uintptr_t)local_pCheckpointMarker;
-    memcpy((*streamPtrPtr), &cgen_var_1309, 8);
-    android::base::Stream::toBe64((uint8_t*)(*streamPtrPtr));
-    *streamPtrPtr += 8;
-    if (local_pCheckpointMarker)
+    if (queueSubmitWithCommandsEnabled)
     {
-        memcpy(*streamPtrPtr, (void*)local_pCheckpointMarker, sizeof(uint8_t));
-        *streamPtrPtr += sizeof(uint8_t);
+        uint64_t cgen_var_1308;
+        *&cgen_var_1308 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1308, 1 * 8);
+        *streamPtrPtr += 1 * 8;
     }
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        // WARNING PTR CHECK
+        uint64_t cgen_var_1309 = (uint64_t)(uintptr_t)local_pCheckpointMarker;
+        memcpy((*streamPtrPtr), &cgen_var_1309, 8);
+        android::base::Stream::toBe64((uint8_t*)(*streamPtrPtr));
+        *streamPtrPtr += 8;
+        if (local_pCheckpointMarker)
+        {
+            memcpy(*streamPtrPtr, (void*)local_pCheckpointMarker, sizeof(uint8_t));
+            *streamPtrPtr += sizeof(uint8_t);
+        }
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -25510,7 +26500,6 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
     uint32_t local_doLock;
     local_queue = queue;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25528,12 +26517,13 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCheckpointDataCount)); ++i)
             {
-                count_VkCheckpointDataNV(featureBits, (VkCheckpointDataNV*)(pCheckpointData + i), countPtr);
+                count_VkCheckpointDataNV(sFeatureBits, (VkCheckpointDataNV*)(pCheckpointData + i), countPtr);
             }
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetQueueCheckpointDataNV = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetQueueCheckpointDataNV = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueueCheckpointDataNV);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetQueueCheckpointDataNV = OP_vkGetQueueCheckpointDataNV;
@@ -25629,7 +26619,6 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
     local_memory = memory;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25645,7 +26634,8 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkMapMemoryIntoAddressSpaceGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkMapMemoryIntoAddressSpaceGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkMapMemoryIntoAddressSpaceGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMapMemoryIntoAddressSpaceGOOGLE = OP_vkMapMemoryIntoAddressSpaceGOOGLE;
@@ -25716,7 +26706,6 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
     local_image = image;
     local_colorBuffer = colorBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25727,7 +26716,8 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkRegisterImageColorBufferGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkRegisterImageColorBufferGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterImageColorBufferGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterImageColorBufferGOOGLE = OP_vkRegisterImageColorBufferGOOGLE;
@@ -25776,7 +26766,6 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(
     local_buffer = buffer;
     local_colorBuffer = colorBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25787,7 +26776,8 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkRegisterBufferColorBufferGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkRegisterBufferColorBufferGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterBufferColorBufferGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterBufferColorBufferGOOGLE = OP_vkRegisterBufferColorBufferGOOGLE;
@@ -25858,21 +26848,12 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     local_imageInfoCount = imageInfoCount;
     local_bufferInfoCount = bufferInfoCount;
     local_bufferViewCount = bufferViewCount;
-    local_pImageInfoEntryIndices = nullptr;
-    if (pImageInfoEntryIndices)
-    {
-        local_pImageInfoEntryIndices = (uint32_t*)pool->dupArray(pImageInfoEntryIndices, ((imageInfoCount)) * sizeof(const uint32_t));
-    }
-    local_pBufferInfoEntryIndices = nullptr;
-    if (pBufferInfoEntryIndices)
-    {
-        local_pBufferInfoEntryIndices = (uint32_t*)pool->dupArray(pBufferInfoEntryIndices, ((bufferInfoCount)) * sizeof(const uint32_t));
-    }
-    local_pBufferViewEntryIndices = nullptr;
-    if (pBufferViewEntryIndices)
-    {
-        local_pBufferViewEntryIndices = (uint32_t*)pool->dupArray(pBufferViewEntryIndices, ((bufferViewCount)) * sizeof(const uint32_t));
-    }
+    // Avoiding deepcopy for pImageInfoEntryIndices
+    local_pImageInfoEntryIndices = (uint32_t*)pImageInfoEntryIndices;
+    // Avoiding deepcopy for pBufferInfoEntryIndices
+    local_pBufferInfoEntryIndices = (uint32_t*)pBufferInfoEntryIndices;
+    // Avoiding deepcopy for pBufferViewEntryIndices
+    local_pBufferViewEntryIndices = (uint32_t*)pBufferViewEntryIndices;
     local_pImageInfos = nullptr;
     if (pImageInfos)
     {
@@ -25891,11 +26872,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             deepcopy_VkDescriptorBufferInfo(pool, pBufferInfos + i, (VkDescriptorBufferInfo*)(local_pBufferInfos + i));
         }
     }
-    local_pBufferViews = nullptr;
-    if (pBufferViews)
-    {
-        local_pBufferViews = (VkBufferView*)pool->dupArray(pBufferViews, ((bufferViewCount)) * sizeof(const VkBufferView));
-    }
+    // Avoiding deepcopy for pBufferViews
+    local_pBufferViews = (VkBufferView*)pBufferViews;
     local_doLock = doLock;
     if (local_pImageInfos)
     {
@@ -25911,7 +26889,6 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
             transform_tohost_VkDescriptorBufferInfo(sResourceTracker, (VkDescriptorBufferInfo*)(local_pBufferInfos + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -25948,7 +26925,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         {
             for (uint32_t i = 0; i < (uint32_t)((imageInfoCount)); ++i)
             {
-                count_VkDescriptorImageInfo(featureBits, (VkDescriptorImageInfo*)(local_pImageInfos + i), countPtr);
+                count_VkDescriptorImageInfo(sFeatureBits, (VkDescriptorImageInfo*)(local_pImageInfos + i), countPtr);
             }
         }
         // WARNING PTR CHECK
@@ -25957,7 +26934,7 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         {
             for (uint32_t i = 0; i < (uint32_t)((bufferInfoCount)); ++i)
             {
-                count_VkDescriptorBufferInfo(featureBits, (VkDescriptorBufferInfo*)(local_pBufferInfos + i), countPtr);
+                count_VkDescriptorBufferInfo(sFeatureBits, (VkDescriptorBufferInfo*)(local_pBufferInfos + i), countPtr);
             }
         }
         // WARNING PTR CHECK
@@ -25971,7 +26948,8 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE = OP_vkUpdateDescriptorSetWithTemplateSizedGOOGLE;
@@ -26104,30 +27082,38 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     {
         transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1344;
         *countPtr += 1 * 8;
-        count_VkCommandBufferBeginInfo(featureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
+        count_VkCommandBufferBeginInfo(sFeatureBits, (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkBeginCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBufferAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBeginCommandBufferAsyncGOOGLE = OP_vkBeginCommandBufferAsyncGOOGLE;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1345;
-    *&cgen_var_1345 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1345, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    reservedmarshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1345;
+        *&cgen_var_1345 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1345, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        reservedmarshal_VkCommandBufferBeginInfo(stream, (VkCommandBufferBeginInfo*)(local_pBeginInfo), streamPtrPtr);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -26148,7 +27134,6 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
     uint32_t local_doLock;
     local_commandBuffer = commandBuffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26156,20 +27141,26 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkEndCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBufferAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEndCommandBufferAsyncGOOGLE = OP_vkEndCommandBufferAsyncGOOGLE;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1347;
-    *&cgen_var_1347 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1347, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1347;
+        *&cgen_var_1347 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1347, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     stream->flush();
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -26194,7 +27185,6 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
     local_commandBuffer = commandBuffer;
     local_flags = flags;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26203,22 +27193,31 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(
         *countPtr += sizeof(VkCommandBufferResetFlags);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkResetCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBufferAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandBufferAsyncGOOGLE = OP_vkResetCommandBufferAsyncGOOGLE;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1349;
-    *&cgen_var_1349 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1349, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
-    *streamPtrPtr += sizeof(VkCommandBufferResetFlags);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1349;
+        *&cgen_var_1349 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1349, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (VkCommandBufferResetFlags*)&local_flags, sizeof(VkCommandBufferResetFlags));
+        *streamPtrPtr += sizeof(VkCommandBufferResetFlags);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -26245,7 +27244,6 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
     local_needHostSync = needHostSync;
     local_sequenceNumber = sequenceNumber;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26255,24 +27253,36 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCommandBufferHostSyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCommandBufferHostSyncGOOGLE = 4 + 4 + count;
+    if (queueSubmitWithCommandsEnabled) packetSize_vkCommandBufferHostSyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCommandBufferHostSyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCommandBufferHostSyncGOOGLE = OP_vkCommandBufferHostSyncGOOGLE;
-    uint32_t seqno = ResourceTracker::nextSeqno();
     memcpy(streamPtr, &opcode_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
-    uint64_t cgen_var_1351;
-    *&cgen_var_1351 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
-    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1351, 1 * 8);
-    *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (uint32_t*)&local_needHostSync, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
-    memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
-    *streamPtrPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled)
+    {
+        uint64_t cgen_var_1351;
+        *&cgen_var_1351 = get_host_u64_VkCommandBuffer((*&local_commandBuffer));
+        memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1351, 1 * 8);
+        *streamPtrPtr += 1 * 8;
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_needHostSync, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_sequenceNumber, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
+    if (queueSubmitWithCommandsEnabled)
+    {
+        memcpy(*streamPtrPtr, (uint32_t*)&local_doLock, sizeof(uint32_t));
+        *streamPtrPtr += sizeof(uint32_t);
+    }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
@@ -26323,25 +27333,25 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1352;
         *countPtr += 1 * 8;
-        count_VkImageCreateInfo(featureBits, (VkImageCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkImageCreateInfo(sFeatureBits, (VkImageCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1353;
         *countPtr += 8;
-        count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
+        count_VkMemoryRequirements(sFeatureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateImageWithRequirementsGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateImageWithRequirementsGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageWithRequirementsGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImageWithRequirementsGOOGLE = OP_vkCreateImageWithRequirementsGOOGLE;
@@ -26432,25 +27442,25 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     {
         transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
         uint64_t cgen_var_1358;
         *countPtr += 1 * 8;
-        count_VkBufferCreateInfo(featureBits, (VkBufferCreateInfo*)(local_pCreateInfo), countPtr);
+        count_VkBufferCreateInfo(sFeatureBits, (VkBufferCreateInfo*)(local_pCreateInfo), countPtr);
         // WARNING PTR CHECK
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         uint64_t cgen_var_1359;
         *countPtr += 8;
-        count_VkMemoryRequirements(featureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
+        count_VkMemoryRequirements(sFeatureBits, (VkMemoryRequirements*)(pMemoryRequirements), countPtr);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkCreateBufferWithRequirementsGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkCreateBufferWithRequirementsGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferWithRequirementsGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBufferWithRequirementsGOOGLE = OP_vkCreateBufferWithRequirementsGOOGLE;
@@ -26523,7 +27533,6 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(
     local_memory = memory;
     local_doLock = doLock;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26551,7 +27560,8 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMemoryHostAddressInfoGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMemoryHostAddressInfoGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostAddressInfoGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryHostAddressInfoGOOGLE = OP_vkGetMemoryHostAddressInfoGOOGLE;
@@ -26670,7 +27680,6 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(
     local_doLock = doLock;
     local_pAllocator = nullptr;
     sResourceTracker->deviceMemoryTransform_tohost((VkDeviceMemory*)&local_memory, 1, (VkDeviceSize*)nullptr, 0, (VkDeviceSize*)nullptr, 0, (uint32_t*)nullptr, 0, (uint32_t*)nullptr, 0);
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26682,11 +27691,12 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(
         *countPtr += 8;
         if (local_pAllocator)
         {
-            count_VkAllocationCallbacks(featureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
+            count_VkAllocationCallbacks(sFeatureBits, (VkAllocationCallbacks*)(local_pAllocator), countPtr);
         }
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkFreeMemorySyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkFreeMemorySyncGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemorySyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeMemorySyncGOOGLE = OP_vkFreeMemorySyncGOOGLE;
@@ -26745,7 +27755,6 @@ void VkEncoder::vkQueueHostSyncGOOGLE(
     local_needHostSync = needHostSync;
     local_sequenceNumber = sequenceNumber;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26755,7 +27764,8 @@ void VkEncoder::vkQueueHostSyncGOOGLE(
         *countPtr += sizeof(uint32_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueHostSyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueHostSyncGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueHostSyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueHostSyncGOOGLE = OP_vkQueueHostSyncGOOGLE;
@@ -26817,7 +27827,6 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(
             transform_tohost_VkSubmitInfo(sResourceTracker, (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26826,13 +27835,14 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
         {
-            count_VkSubmitInfo(featureBits, (VkSubmitInfo*)(local_pSubmits + i), countPtr);
+            count_VkSubmitInfo(sFeatureBits, (VkSubmitInfo*)(local_pSubmits + i), countPtr);
         }
         uint64_t cgen_var_1382;
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueSubmitAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueSubmitAsyncGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmitAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSubmitAsyncGOOGLE = OP_vkQueueSubmitAsyncGOOGLE;
@@ -26877,7 +27887,6 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(
     uint32_t local_doLock;
     local_queue = queue;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26885,7 +27894,8 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueWaitIdleAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueWaitIdleAsyncGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdleAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueWaitIdleAsyncGOOGLE = OP_vkQueueWaitIdleAsyncGOOGLE;
@@ -26944,7 +27954,6 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(
             transform_tohost_VkBindSparseInfo(sResourceTracker, (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -26953,13 +27962,14 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(
         *countPtr += sizeof(uint32_t);
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            count_VkBindSparseInfo(featureBits, (VkBindSparseInfo*)(local_pBindInfo + i), countPtr);
+            count_VkBindSparseInfo(sFeatureBits, (VkBindSparseInfo*)(local_pBindInfo + i), countPtr);
         }
         uint64_t cgen_var_1388;
         *countPtr += 1 * 8;
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkQueueBindSparseAsyncGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkQueueBindSparseAsyncGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparseAsyncGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBindSparseAsyncGOOGLE = OP_vkQueueBindSparseAsyncGOOGLE;
@@ -27011,7 +28021,6 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(
     local_device = device;
     local_format = format;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27022,7 +28031,8 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(
         *countPtr += sizeof(VkDeviceSize);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetLinearImageLayoutGOOGLE = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetLinearImageLayoutGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetLinearImageLayoutGOOGLE);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetLinearImageLayoutGOOGLE = OP_vkGetLinearImageLayoutGOOGLE;
@@ -27067,7 +28077,6 @@ void VkEncoder::vkGetMTLDeviceMVK(
     uint32_t local_doLock;
     local_physicalDevice = physicalDevice;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27076,7 +28085,8 @@ void VkEncoder::vkGetMTLDeviceMVK(
         *countPtr += sizeof(void*);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMTLDeviceMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMTLDeviceMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLDeviceMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLDeviceMVK = OP_vkGetMTLDeviceMVK;
@@ -27114,7 +28124,6 @@ VkResult VkEncoder::vkSetMTLTextureMVK(
     uint32_t local_doLock;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27123,7 +28132,8 @@ VkResult VkEncoder::vkSetMTLTextureMVK(
         *countPtr += sizeof(uint8_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkSetMTLTextureMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkSetMTLTextureMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetMTLTextureMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetMTLTextureMVK = OP_vkSetMTLTextureMVK;
@@ -27164,7 +28174,6 @@ void VkEncoder::vkGetMTLTextureMVK(
     uint32_t local_doLock;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27173,7 +28182,8 @@ void VkEncoder::vkGetMTLTextureMVK(
         *countPtr += sizeof(void*);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMTLTextureMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMTLTextureMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLTextureMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLTextureMVK = OP_vkGetMTLTextureMVK;
@@ -27211,7 +28221,6 @@ void VkEncoder::vkGetMTLBufferMVK(
     uint32_t local_doLock;
     local_buffer = buffer;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27220,7 +28229,8 @@ void VkEncoder::vkGetMTLBufferMVK(
         *countPtr += sizeof(void*);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetMTLBufferMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetMTLBufferMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLBufferMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLBufferMVK = OP_vkGetMTLBufferMVK;
@@ -27258,7 +28268,6 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(
     uint32_t local_doLock;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27267,7 +28276,8 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(
         *countPtr += sizeof(uint8_t);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkUseIOSurfaceMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkUseIOSurfaceMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkUseIOSurfaceMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUseIOSurfaceMVK = OP_vkUseIOSurfaceMVK;
@@ -27308,7 +28318,6 @@ void VkEncoder::vkGetIOSurfaceMVK(
     uint32_t local_doLock;
     local_image = image;
     local_doLock = doLock;
-    uint32_t featureBits = stream->getFeatureBits();
     size_t count = 0;
     size_t* countPtr = &count;
     {
@@ -27317,7 +28326,8 @@ void VkEncoder::vkGetIOSurfaceMVK(
         *countPtr += sizeof(void*);
         *countPtr += sizeof(uint32_t);
     }
-    uint32_t packetSize_vkGetIOSurfaceMVK = 4 + 4 + 4 + count;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    uint32_t packetSize_vkGetIOSurfaceMVK = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetIOSurfaceMVK);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetIOSurfaceMVK = OP_vkGetIOSurfaceMVK;
