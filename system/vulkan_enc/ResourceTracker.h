@@ -524,6 +524,9 @@ public:
     bool hasDeviceExtension(VkDevice instance, const std::string& name) const;
     void setSeqnoPtr(uint32_t* seqnoptr);
     static __attribute__((always_inline)) uint32_t nextSeqno();
+    static __attribute__((always_inline)) uint32_t getSeqno();
+
+    static VkEncoder* getCommandBufferEncoder(VkCommandBuffer commandBuffer);
 
     // Transforms
     void deviceMemoryTransform_tohost(

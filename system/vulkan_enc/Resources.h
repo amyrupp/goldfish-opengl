@@ -24,6 +24,8 @@ namespace goldfish_vk {
 class VkEncoder;
 } // namespace goldfish_vk
 
+class IOStream;
+
 extern "C" {
 
 #define GOLDFISH_VK_DEFINE_DISPATCHABLE_HANDLE_STRUCT(type) \
@@ -32,6 +34,8 @@ extern "C" {
         uint64_t underlying; \
         goldfish_vk::VkEncoder* lastUsedEncoder; \
         uint32_t sequenceNumber; \
+        goldfish_vk::VkEncoder* privateEncoder; \
+        IOStream* privateStream; \
     }; \
 
 #define GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT(type) \
