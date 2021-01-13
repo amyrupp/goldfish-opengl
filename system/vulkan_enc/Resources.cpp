@@ -40,6 +40,8 @@ extern "C" {
         res->underlying = (uint64_t)underlying; \
         res->lastUsedEncoder = nullptr; \
         res->sequenceNumber = 0; \
+        res->privateEncoder = 0; \
+        res->privateStream = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -86,6 +88,8 @@ extern "C" {
         res->underlying = underlying; \
         res->lastUsedEncoder = nullptr; \
         res->sequenceNumber = 0; \
+        res->privateEncoder = 0; \
+        res->privateStream = 0; \
         return reinterpret_cast<type>(res); \
     } \
 

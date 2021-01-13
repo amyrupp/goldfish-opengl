@@ -16,6 +16,7 @@
 #include "ResourceTracker.h"
 
 #include "Resources.h"
+#include "CommandBufferStagingStream.h"
 
 #include "android/base/Optional.h"
 #include "android/base/threads/AndroidWorkPool.h"
@@ -837,6 +838,9 @@ public:
         }
         if (mFeatureInfo->hasVulkanShaderFloat16Int8) {
             mStreamFeatureBits |= VULKAN_STREAM_FEATURE_SHADER_FLOAT16_INT8_BIT;
+        }
+        if (mFeatureInfo->hasVulkanQueueSubmitWithCommands) {
+            mStreamFeatureBits |= VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
         }
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
        if (mFeatureInfo->hasVirtioGpuNext) {
@@ -4511,10 +4515,33 @@ public:
 #endif
     }
 
+    void flushStagingStreams(void* context, VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits) {
+        for (uint32_t i = 0; i < submitCount; ++i) {
+            for (uint32_t j = 0; j < pSubmits[i].commandBufferCount; ++j) {
+                struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(pSubmits[i].pCommandBuffers[j]);
+                // fprintf(stderr, "%s: submit %d cb %d\n", __func__, i, j);
+
+                unsigned char* writtenPtr = 0;
+                size_t written = 0;
+                ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
+
+                // fprintf(stderr, "%s: written: %p, %zu bytes\n", __func__, writtenPtr, written);
+
+                VkEncoder* enc = (VkEncoder*)context;
+
+                enc->vkQueueFlushCommandsGOOGLE(queue, written, (const void*)writtenPtr, true /* do lock */);
+                ((CommandBufferStagingStream*)cb->privateStream)->reset();
+            }
+        }
+    }
+
     VkResult on_vkQueueSubmit(
         void* context, VkResult input_result,
         VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits, VkFence fence) {
         AEMU_SCOPED_TRACE("on_vkQueueSubmit");
+
+        // Send command buffers to the host here
+        flushStagingStreams(context, queue, submitCount, pSubmits);
 
         std::vector<VkSemaphore> pre_signal_semaphores;
         std::vector<zx_handle_t> pre_signal_events;
@@ -5476,6 +5503,17 @@ void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
 __attribute__((always_inline)) uint32_t ResourceTracker::nextSeqno() {
     uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
     return res;
+}
+
+// static
+__attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
+    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+    if (!cb->privateEncoder) {
+        cb->privateStream = new CommandBufferStagingStream;
+        cb->privateEncoder = new VkEncoder(cb->privateStream);
+        fprintf(stderr, "%s: new private encoder %p\n", __func__, cb->privateEncoder);
+    }
+    return cb->privateEncoder;
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
