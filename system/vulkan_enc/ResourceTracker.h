@@ -523,7 +523,7 @@ public:
     bool hasInstanceExtension(VkInstance instance, const std::string& name) const;
     bool hasDeviceExtension(VkDevice instance, const std::string& name) const;
     void setSeqnoPtr(uint32_t* seqnoptr);
-    uint32_t nextSeqno();
+    static __attribute__((always_inline)) uint32_t nextSeqno();
 
     // Transforms
     void deviceMemoryTransform_tohost(
