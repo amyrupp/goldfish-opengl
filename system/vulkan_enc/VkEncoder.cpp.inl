@@ -1,7 +1,9 @@
+static ResourceTracker* sResourceTracker = nullptr;
 
 class VkEncoder::Impl {
 public:
     Impl(IOStream* stream) : m_stream(stream), m_logEncodes(false) {
+        if (!sResourceTracker) sResourceTracker = ResourceTracker::get();
         m_stream.incStreamRef();
         const char* emuVkLogEncodesPropName = "qemu.vk.log";
         char encodeProp[PROPERTY_VALUE_MAX];
