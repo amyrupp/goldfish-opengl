@@ -227,6 +227,8 @@ DEFINE_RESOURCE_TRACKING_CLASS(CreateMapping, CREATE_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(UnwrapMapping, UNWRAP_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(DestroyMapping, DESTROY_MAPPING_IMPL_FOR_TYPE)
 
+static uint32_t* sSeqnoPtr = nullptr;
+
 class ResourceTracker::Impl {
 public:
     Impl() = default;
@@ -5341,12 +5343,7 @@ public:
     }
 
     void setSeqnoPtr(uint32_t* seqnoptr) {
-        mSeqnoPtr = seqnoptr;
-    }
-
-    uint32_t nextSeqno() {
-        uint32_t res = __atomic_add_fetch(mSeqnoPtr, 1, __ATOMIC_SEQ_CST);
-        return res;
+        sSeqnoPtr = seqnoptr;
     }
 
 private:
@@ -5475,8 +5472,10 @@ void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
     mImpl->setSeqnoPtr(seqnoptr);
 }
 
-uint32_t ResourceTracker::nextSeqno() {
-    return mImpl->nextSeqno();
+// static 
+__attribute__((always_inline)) uint32_t ResourceTracker::nextSeqno() {
+    uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
+    return res;
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
