@@ -34,6 +34,7 @@
 #include "android/base/AlignedBuf.h"
 #include "android/base/BumpPool.h"
 #include "android/base/synchronization/AndroidLock.h"
+#include "android/base/Tracing.h"
 
 #include <cutils/properties.h>
 
@@ -25145,6 +25146,7 @@ void VkEncoder::vkQueueFlushCommandsGOOGLE(
     memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
     *streamPtrPtr += sizeof(VkDeviceSize);
 
+    AEMU_SCOPED_TRACE("vkQueueFlush large xfer");
     stream->flush();
     stream->writeLarge(local_pData, dataSize);
 

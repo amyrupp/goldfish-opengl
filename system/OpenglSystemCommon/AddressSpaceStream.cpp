@@ -15,6 +15,8 @@
 */
 #include "AddressSpaceStream.h"
 
+#include "android/base/Tracing.h"
+
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
 #else
@@ -321,6 +323,7 @@ size_t AddressSpaceStream::idealAllocSize(size_t len) {
 }
 
 void *AddressSpaceStream::allocBuffer(size_t minSize) {
+    AEMU_SCOPED_TRACE("allocBuffer");
     ensureType3Finished();
 
     if (!m_readBuf) {
@@ -467,6 +470,7 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
+    AEMU_SCOPED_TRACE("writeFully");
     // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
@@ -532,6 +536,7 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
 
 int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
 {
+    AEMU_SCOPED_TRACE("writeFullyAsync");
     // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
@@ -649,6 +654,7 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
 }
 
 void AddressSpaceStream::notifyAvailable() {
+    AEMU_SCOPED_TRACE("PING");
     struct address_space_ping request;
     request.metadata = ASG_NOTIFY_AVAILABLE;
     m_ops.ping(m_handle, &request);
@@ -689,6 +695,7 @@ void AddressSpaceStream::ensureConsumerFinishing() {
 }
 
 void AddressSpaceStream::ensureType1Finished() {
+    AEMU_SCOPED_TRACE("ensureType1Finished");
     // ensureConsumerFinishing();
 
     uint32_t currAvailRead =
@@ -705,6 +712,7 @@ void AddressSpaceStream::ensureType1Finished() {
 }
 
 void AddressSpaceStream::ensureType3Finished() {
+    AEMU_SCOPED_TRACE("ensureType3Finished");
     uint32_t availReadLarge =
         ring_buffer_available_read(
             m_context.to_host_large_xfer.ring,
@@ -727,6 +735,8 @@ void AddressSpaceStream::ensureType3Finished() {
 }
 
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+
+    AEMU_SCOPED_TRACE("type1Write");
 
     ensureType3Finished();
 
@@ -753,6 +763,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
+    bool hostPinged = false;
     while (sent < sizeForRing) {
 
         long sentChunks = ring_buffer_write(
@@ -760,9 +771,11 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
             writeBufferBytes + sent,
             sizeForRing - sent, 1);
 
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+        if (!hostPinged &&
+            *(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
             *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
             notifyAvailable();
+            hostPinged = true;
         }
 
         if (sentChunks == 0) {
