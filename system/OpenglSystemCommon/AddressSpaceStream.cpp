@@ -494,7 +494,6 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
         if (!pingedHost &&
             hostState != ASG_HOST_STATE_CAN_CONSUME &&
             hostState != ASG_HOST_STATE_RENDERING) {
-            pingedHost = true;
             notifyAvailable();
         }
 
@@ -510,7 +509,13 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
         }
     }
 
+    uint32_t hostState = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+    if (hostState != ASG_HOST_STATE_RENDERING) {
+        notifyAvailable();
+    }
+
     ensureType3Finished();
+
 
     resetBackoff();
     m_context.ring_config->transfer_mode = 1;
