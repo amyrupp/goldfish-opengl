@@ -57,7 +57,7 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
 
     if (remaining < allocSize) {
         size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, m_size * 2 + allocSize);
+        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
         m_buf = p;
         m_size = newAllocSize;
         return (void*)(m_buf + m_writePos);
