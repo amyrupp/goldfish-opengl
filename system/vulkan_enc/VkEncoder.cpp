@@ -25104,9 +25104,6 @@ void VkEncoder::vkQueueFlushCommandsGOOGLE(
     const void* pData,
     uint32_t doLock)
 {
-
-__attribute__ ((unused)) android::base::ScopedTraceGuest AEMU_GENSYM(aemuScopedTrace_)("vkQueueFlushCommandsGOOGLE");
-
     auto stream = mImpl->stream();
     auto pool = mImpl->pool();
     VkQueue local_queue;
