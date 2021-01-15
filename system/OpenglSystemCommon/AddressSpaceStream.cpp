@@ -321,6 +321,8 @@ size_t AddressSpaceStream::idealAllocSize(size_t len) {
 }
 
 void *AddressSpaceStream::allocBuffer(size_t minSize) {
+    ensureType3Finished();
+
     if (!m_readBuf) {
         m_readBuf = (unsigned char*)malloc(kReadSize);
     }
@@ -465,7 +467,7 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
-    ensureConsumerFinishing();
+    // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -526,6 +528,67 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
     return 0;
 }
 
+int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
+{
+    // ensureConsumerFinishing();
+    ensureType3Finished();
+    ensureType1Finished();
+
+    __atomic_store_n(&m_context.ring_config->transfer_size, size, __ATOMIC_RELEASE);
+    m_context.ring_config->transfer_mode = 3;
+
+    size_t sent = 0;
+    size_t quarterRingSize = m_writeBufferSize / 2;
+    size_t chunkSize = size < quarterRingSize ? size : quarterRingSize;
+    const uint8_t* bufferBytes = (const uint8_t*)buf;
+
+    bool pingedHost = false;
+
+    while (sent < size) {
+        size_t remaining = size - sent;
+        size_t sendThisTime = remaining < chunkSize ? remaining : chunkSize;
+
+        long sentChunks =
+            ring_buffer_view_write(
+                m_context.to_host_large_xfer.ring,
+                &m_context.to_host_large_xfer.view,
+                bufferBytes + sent, sendThisTime, 1);
+
+        uint32_t hostState = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
+        if (!pingedHost &&
+            hostState != ASG_HOST_STATE_CAN_CONSUME &&
+            hostState != ASG_HOST_STATE_RENDERING) {
+            pingedHost = true;
+            notifyAvailable();
+        }
+
+        if (sentChunks == 0) {
+            // ring_buffer_yield();
+            // backoff();
+        }
+
+        sent += sentChunks * sendThisTime;
+
+        if (isInError()) {
+            return -1;
+        }
+    }
+
+    resetBackoff();
+    m_context.ring_config->transfer_mode = 1;
+    m_written += size;
+
+    float mb = (float)m_written / 1048576.0f;
+    if (mb > 100.0f) {
+        ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
+              mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
+        m_notifs = 0;
+        m_written = 0;
+    }
+    return 0;
+}
+
 const unsigned char *AddressSpaceStream::commitBufferAndReadFully(
     size_t writeSize, void *userReadBufPtr, size_t totalReadSize) {
 
@@ -545,7 +608,7 @@ bool AddressSpaceStream::isInError() const {
 }
 
 ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t trySize) {
-    ensureConsumerFinishing();
+    // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -561,8 +624,8 @@ ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t tr
                 &m_context.from_host_large_xfer.view);
 
         if (!readAvail) {
-            ring_buffer_yield();
-            backoff();
+            // ring_buffer_yield();
+            // backoff();
             continue;
         }
 
@@ -624,7 +687,7 @@ void AddressSpaceStream::ensureConsumerFinishing() {
 }
 
 void AddressSpaceStream::ensureType1Finished() {
-    ensureConsumerFinishing();
+    // ensureConsumerFinishing();
 
     uint32_t currAvailRead =
         ring_buffer_available_read(m_context.to_host, 0);
@@ -665,8 +728,6 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     ensureType3Finished();
 
-    bool isRenderingBefore = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
-
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
 
@@ -681,12 +742,12 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     uint32_t maxSteps = m_context.ring_config->buffer_size /
             m_context.ring_config->flush_interval;
 
-    if (maxSteps > 1) maxOutstanding = maxSteps >> 1;
+    if (maxSteps > 1) maxOutstanding = maxSteps - 1;
 
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
 
     while (ringAvailReadNow >= maxOutstanding) {
-        ensureConsumerFinishing();
+        // ensureConsumerFinishing();
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
@@ -703,8 +764,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         }
 
         if (sentChunks == 0) {
-            ring_buffer_yield();
-            backoff();
+            // ring_buffer_yield();
+            // backoff();
         }
 
         sent += sentChunks * (sizeForRing - sent);
@@ -716,9 +777,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
-    if (!isRenderingAfter || !isRenderingBefore) {
+    if (!isRenderingAfter) {
         notifyAvailable();
-        // ensureConsumerFinishing();
     }
 
     m_written += size;
@@ -736,24 +796,6 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 }
 
 void AddressSpaceStream::backoff() {
-#if defined(__APPLE__) || defined(__MACOSX) || defined(__Fuchsia__)
-    static const uint32_t kBackoffItersThreshold = 50000000;
-    static const uint32_t kBackoffFactorDoublingIncrement = 50000000;
-#else
-    static const uint32_t kBackoffItersThreshold = property_get_int32("ro.boot.asg.backoffiters", 50000000);
-    static const uint32_t kBackoffFactorDoublingIncrement = property_get_int32("ro.boot.asg.backoffincrement", 50000000);
-#endif
-    ++m_backoffIters;
-
-    if (m_backoffIters > kBackoffItersThreshold) {
-        usleep(m_backoffFactor);
-        uint32_t itersSoFarAfterThreshold = m_backoffIters - kBackoffItersThreshold;
-        if (itersSoFarAfterThreshold > kBackoffFactorDoublingIncrement) {
-            m_backoffFactor = m_backoffFactor << 1;
-            if (m_backoffFactor > 1000) m_backoffFactor = 1000;
-            m_backoffIters = kBackoffItersThreshold;
-        }
-    }
 }
 
 void AddressSpaceStream::resetBackoff() {
