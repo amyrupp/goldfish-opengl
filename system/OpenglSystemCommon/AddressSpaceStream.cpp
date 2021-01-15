@@ -465,19 +465,19 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
-    ensureConsumerFinishing();
+    // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
 
-    bool isRenderingBefore = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
-
-    m_context.ring_config->transfer_size = size;
+    __atomic_store_n(&m_context.ring_config->transfer_size, size, __ATOMIC_RELEASE);
     m_context.ring_config->transfer_mode = 3;
 
     size_t sent = 0;
-    size_t quarterRingSize = m_writeBufferSize / 4;
+    size_t quarterRingSize = m_writeBufferSize / 2;
     size_t chunkSize = size < quarterRingSize ? size : quarterRingSize;
     const uint8_t* bufferBytes = (const uint8_t*)buf;
+
+    bool pingedHost = false;
 
     while (sent < size) {
         size_t remaining = size - sent;
@@ -489,14 +489,18 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
                 &m_context.to_host_large_xfer.view,
                 bufferBytes + sent, sendThisTime, 1);
 
-        if (*(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
-            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
+        uint32_t hostState = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
+        if (!pingedHost &&
+            hostState != ASG_HOST_STATE_CAN_CONSUME &&
+            hostState != ASG_HOST_STATE_RENDERING) {
+            pingedHost = true;
             notifyAvailable();
         }
 
         if (sentChunks == 0) {
-            ring_buffer_yield();
-            backoff();
+            // ring_buffer_yield();
+            // backoff();
         }
 
         sent += sentChunks * sendThisTime;
@@ -504,12 +508,6 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
         if (isInError()) {
             return -1;
         }
-    }
-
-    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
-
-    if (!isRenderingAfter || !isRenderingBefore) {
-        notifyAvailable();
     }
 
     ensureType3Finished();
@@ -547,7 +545,7 @@ bool AddressSpaceStream::isInError() const {
 }
 
 ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t trySize) {
-    ensureConsumerFinishing();
+    // ensureConsumerFinishing();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -667,8 +665,6 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     ensureType3Finished();
 
-    bool isRenderingBefore = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
-
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
 
@@ -683,12 +679,12 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     uint32_t maxSteps = m_context.ring_config->buffer_size /
             m_context.ring_config->flush_interval;
 
-    if (maxSteps > 1) maxOutstanding = maxSteps >> 1;
+    if (maxSteps > 1) maxOutstanding = maxSteps - 1;
 
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
 
     while (ringAvailReadNow >= maxOutstanding) {
-        ensureConsumerFinishing();
+        // ensureConsumerFinishing();
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
@@ -718,9 +714,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
-    if (!isRenderingAfter || !isRenderingBefore) {
+    if (!isRenderingAfter) {
         notifyAvailable();
-        // ensureConsumerFinishing();
     }
 
     m_written += size;
