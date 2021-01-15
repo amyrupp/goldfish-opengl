@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007335148",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1551581?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86c0147a_2eec1d7d",
+        "filename": "system/vulkan_enc/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-15T16:35:12Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 7
+      },
+      "revId": "b002db31e48df0b03ed736747d2734fcc66eb0d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
