@@ -23,6 +23,13 @@ LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
     vulkan_headers \
 
+LOCAL_SHARED_LIBRARIES += libdrm
+
+LOCAL_C_INCLUDES += \
+    external/libdrm \
+    external/libdrm/include \
+    external/minigbm/cros_gralloc \
+
 endif
 
 LOCAL_CFLAGS += \

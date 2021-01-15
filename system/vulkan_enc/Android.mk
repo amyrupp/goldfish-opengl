@@ -1,6 +1,6 @@
 LOCAL_PATH := $(call my-dir)
 
-$(call emugl-begin-shared-library,libvulkan_enc)
+$(call emugl-begin-static-library,libvulkan_enc)
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
 $(call emugl-import,libOpenglCodecCommon$(GOLDFISH_OPENGL_LIB_SUFFIX) lib_renderControl_enc)
 ifeq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
@@ -24,13 +24,13 @@ LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
     $(LOCAL_PATH)/../vulkan_enc \
     external/libdrm \
+    external/libdrm/include \
+    external/libdrm/include/drm \
     external/minigbm/cros_gralloc \
 
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
     vulkan_headers \
-
-LOCAL_SHARED_LIBRARIES += libdrm
 
 endif
 
