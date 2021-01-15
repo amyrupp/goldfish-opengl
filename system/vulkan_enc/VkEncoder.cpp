@@ -25127,7 +25127,7 @@ void VkEncoder::vkQueueFlushCommandsGOOGLE(
     }
     bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
     uint32_t packetSize_vkQueueFlushCommandsGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
-    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueFlushCommandsGOOGLE);
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueFlushCommandsGOOGLE - local_dataSize);
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueFlushCommandsGOOGLE = OP_vkQueueFlushCommandsGOOGLE;
     uint32_t seqno = ResourceTracker::nextSeqno();
@@ -25144,9 +25144,14 @@ void VkEncoder::vkQueueFlushCommandsGOOGLE(
     *streamPtrPtr += 1 * 8;
     memcpy(*streamPtrPtr, (VkDeviceSize*)&local_dataSize, sizeof(VkDeviceSize));
     *streamPtrPtr += sizeof(VkDeviceSize);
-    memcpy(*streamPtrPtr, (void*)local_pData, ((dataSize)) * sizeof(uint8_t));
-    *streamPtrPtr += ((dataSize)) * sizeof(uint8_t);
+
     stream->flush();
+    stream->writeLarge(local_pData, dataSize);
+
+    // memcpy(*streamPtrPtr, (void*)local_pData, ((dataSize)) * sizeof(uint8_t));
+    // *streamPtrPtr += ((dataSize)) * sizeof(uint8_t);
+
+    // stream->flush();
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
     {
