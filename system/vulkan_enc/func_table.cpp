@@ -5341,6 +5341,7 @@ static void entry_vkQueueFlushCommandsGOOGLE(
 }
 #endif
 void* goldfish_vulkan_get_proc_address(const char* name){
+    ALOGD("%s: name: %s\n", __func__, name);
 #ifdef VK_VERSION_1_0
     if (!strcmp(name, "vkCreateInstance"))
     {
@@ -6856,6 +6857,7 @@ void* goldfish_vulkan_get_proc_address(const char* name){
     return nullptr;
 }
 void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char* name){
+    ALOGD("%s: name: %s\n", __func__, name);
     auto resources = ResourceTracker::get();
     bool has1_1OrHigher = resources->getApiVersionFromInstance(instance) >= VK_API_VERSION_1_1;
 #ifdef VK_VERSION_1_0
@@ -8478,6 +8480,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 }
 void* goldfish_vulkan_get_device_proc_address(VkDevice device, const char* name){
     auto resources = ResourceTracker::get();
+    ALOGD("%s: name: %s\n", __func__, name);
     bool has1_1OrHigher = resources->getApiVersionFromDevice(device) >= VK_API_VERSION_1_1;
 #ifdef VK_VERSION_1_0
     if (!strcmp(name, "vkCreateInstance"))
