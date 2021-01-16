@@ -1,0 +1,358 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "e805ceba_b8a0367c",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 626,
+                "startChar": 22,
+                "endLine": 626,
+                "endChar": 31
+              },
+              "replacement": "Successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5e27e32e_e5b11135",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Common typo found: \"Succesful\" -- should it be \"Successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 626,
+        "startChar": 22,
+        "endLine": 626,
+        "endChar": 31
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "be906145_e10d4036",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 648,
+                "startChar": 38,
+                "endLine": 648,
+                "endChar": 44
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "98e4a1e0_f0b47911",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 648,
+        "startChar": 38,
+        "endLine": 648,
+        "endChar": 44
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "57251e24_9cdc08ed",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 704,
+                "startChar": 20,
+                "endLine": 704,
+                "endChar": 26
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8bae2025_ee977beb",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 704,
+        "startChar": 20,
+        "endLine": 704,
+        "endChar": 26
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "14557e2f_0358f999",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 734,
+                "startChar": 20,
+                "endLine": 734,
+                "endChar": 26
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1ea4ff85_791954b4",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 734,
+        "startChar": 20,
+        "endLine": 734,
+        "endChar": 26
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353015",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5712b6d8_2cd0091c",
+        "filename": "system/vulkan_enc/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 7
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "122f7dff_25951b07",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f64d2c03_137e76d3",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "90ba56f2_a1da3f70",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5593,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 5593,
+        "startChar": 9,
+        "endLine": 5593,
+        "endChar": 10
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0dbca4a_7fd4cc7a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5599,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 5599,
+        "startChar": 9,
+        "endLine": 5599,
+        "endChar": 10
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8c95940_00c98e93",
+        "filename": "system/vulkan_enc/VulkanStreamGuest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007353014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1552653?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "417c7197_cf011b6a",
+        "filename": "system/vulkan_enc/VulkanStreamGuest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-16T07:32:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "c4d74f85fbb8314d6dbd6035e331578ab5faf869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
