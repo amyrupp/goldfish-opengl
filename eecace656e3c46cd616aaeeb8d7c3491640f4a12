@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007414110",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1553043?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bcf2b5cd_aab52a84",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-19T22:38:33Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 8
+      },
+      "revId": "eecace656e3c46cd616aaeeb8d7c3491640f4a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
