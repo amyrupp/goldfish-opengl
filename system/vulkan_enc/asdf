@@ -1,0 +1,103 @@
+diff --git a/system/OpenglSystemCommon/AddressSpaceStream.cpp b/system/OpenglSystemCommon/AddressSpaceStream.cpp
+index 40dd56ea1..35119e5b3 100644
+--- a/system/OpenglSystemCommon/AddressSpaceStream.cpp
++++ b/system/OpenglSystemCommon/AddressSpaceStream.cpp
+@@ -701,8 +701,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+         }
+ 
+         if (sentChunks == 0) {
+-            ring_buffer_yield();
+-            backoff();
++            // ring_buffer_yield();
++            // backoff();
+         }
+ 
+         sent += sentChunks * (sizeForRing - sent);
+@@ -733,24 +733,6 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
+ }
+ 
+ void AddressSpaceStream::backoff() {
+-#if defined(__APPLE__) || defined(__MACOSX) || defined(__Fuchsia__)
+-    static const uint32_t kBackoffItersThreshold = 50000000;
+-    static const uint32_t kBackoffFactorDoublingIncrement = 50000000;
+-#else
+-    static const uint32_t kBackoffItersThreshold = property_get_int32("ro.boot.asg.backoffiters", 50000000);
+-    static const uint32_t kBackoffFactorDoublingIncrement = property_get_int32("ro.boot.asg.backoffincrement", 50000000);
+-#endif
+-    ++m_backoffIters;
+-
+-    if (m_backoffIters > kBackoffItersThreshold) {
+-        usleep(m_backoffFactor);
+-        uint32_t itersSoFarAfterThreshold = m_backoffIters - kBackoffItersThreshold;
+-        if (itersSoFarAfterThreshold > kBackoffFactorDoublingIncrement) {
+-            m_backoffFactor = m_backoffFactor << 1;
+-            if (m_backoffFactor > 1000) m_backoffFactor = 1000;
+-            m_backoffIters = kBackoffItersThreshold;
+-        }
+-    }
+ }
+ 
+ void AddressSpaceStream::resetBackoff() {
+diff --git a/system/vulkan_enc/ResourceTracker.cpp b/system/vulkan_enc/ResourceTracker.cpp
+index e075d36c3..45f74af45 100644
+--- a/system/vulkan_enc/ResourceTracker.cpp
++++ b/system/vulkan_enc/ResourceTracker.cpp
+@@ -231,6 +231,36 @@ DEFINE_RESOURCE_TRACKING_CLASS(DestroyMapping, DESTROY_MAPPING_IMPL_FOR_TYPE)
+ static uint32_t* sSeqnoPtr = nullptr;
+ static ResourceTracker::ThreadingCallbacks sThreadingCallbacks;
+ 
++struct StagingStreamRegistry {
++    Lock mLock;
++    std::vector<CommandBufferStagingStream*> streams;
++    std::vector<VkEncoder*> encoders;
++    StagingStreamRegistry() { streams.reserve(100); encoders.reserve(100); }
++
++    void pushStagingStreamAndEncoder(CommandBufferStagingStream* stream, VkEncoder* enc) {
++        AutoLock lock(mLock);
++        streams.push_back(stream);
++        encoders.push_back(enc);
++    }
++
++    void popStagingStreamAndEncoder(CommandBufferStagingStream** stream_out, VkEncoder** enc_out) {
++        AutoLock lock(mLock);
++        if (streams.empty()) {
++            CommandBufferStagingStream* stream = new CommandBufferStagingStream;
++            VkEncoder* enc = new VkEncoder(stream);
++            *stream_out = stream;
++            *enc_out = enc;
++            return;
++        }
++        CommandBufferStagingStream* stream = streams.back(); streams.pop_back();
++        VkEncoder* enc = encoders.back(); encoders.pop_back();
++        *stream_out = stream;
++        *enc_out = enc;
++    }
++};
++
++static StagingStreamRegistry sStagingStreamRegistry;
++
+ class ResourceTracker::Impl {
+ public:
+     Impl() = default;
+@@ -409,8 +439,9 @@ public:
+         if (!cb) return;
+         if (cb->lastUsedEncoder) { cb->lastUsedEncoder->decRef(); }
+         eraseSubObjects((void*)cb);
+-        if (cb->privateEncoder) { delete cb->privateEncoder; }
+-        if (cb->privateStream) { delete cb->privateStream; }
++        sStagingStreamRegistry.pushStagingStreamAndEncoder((CommandBufferStagingStream*)cb->privateStream, cb->privateEncoder);
++        cb->privateStream = nullptr;
++        cb->privateEncoder = nullptr;
+ 
+         AutoLock lock(mLock);
+         info_VkCommandBuffer.erase(commandBuffer);
+@@ -5574,8 +5605,7 @@ __attribute__((always_inline)) uint32_t ResourceTracker::getSeqno() {
+ __attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
+     struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+     if (!cb->privateEncoder) {
+-        cb->privateStream = new CommandBufferStagingStream;
+-        cb->privateEncoder = new VkEncoder(cb->privateStream);
++        sStagingStreamRegistry.popStagingStreamAndEncoder((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
+     }
+     return cb->privateEncoder;
+ }
