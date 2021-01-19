@@ -39,6 +39,7 @@ LOCAL_CFLAGS += \
     -DVK_ANDROID_native_buffer \
     -DVK_GOOGLE_address_space \
     -Wno-missing-field-initializers \
+    -Wno-unused-parameter \
     -Werror \
     -fstrict-aliasing \
     -DVK_USE_PLATFORM_ANDROID_KHR \
