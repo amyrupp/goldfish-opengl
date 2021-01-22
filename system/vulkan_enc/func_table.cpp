@@ -239,7 +239,7 @@ static VkResult entry_vkQueueSubmit(
     VkFence fence)
 {
     AEMU_SCOPED_TRACE("vkQueueSubmit");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     VkResult vkQueueSubmit_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
     vkQueueSubmit_VkResult_return = resources->on_vkQueueSubmit(vkEnc, VK_SUCCESS, queue, submitCount, pSubmits, fence);
@@ -249,7 +249,7 @@ static VkResult entry_vkQueueWaitIdle(
     VkQueue queue)
 {
     AEMU_SCOPED_TRACE("vkQueueWaitIdle");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     VkResult vkQueueWaitIdle_VkResult_return = (VkResult)0;
     auto resources = ResourceTracker::get();
     vkQueueWaitIdle_VkResult_return = resources->on_vkQueueWaitIdle(vkEnc, VK_SUCCESS, queue);
@@ -417,7 +417,7 @@ static VkResult entry_vkQueueBindSparse(
     VkFence fence)
 {
     AEMU_SCOPED_TRACE("vkQueueBindSparse");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     VkResult vkQueueBindSparse_VkResult_return = (VkResult)0;
     vkQueueBindSparse_VkResult_return = vkEnc->vkQueueBindSparse(queue, bindInfoCount, pBindInfo, fence, true /* do lock */);
     return vkQueueBindSparse_VkResult_return;
@@ -2215,7 +2215,7 @@ static VkResult entry_vkQueuePresentKHR(
     const VkPresentInfoKHR* pPresentInfo)
 {
     AEMU_SCOPED_TRACE("vkQueuePresentKHR");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     VkResult vkQueuePresentKHR_VkResult_return = (VkResult)0;
     vkQueuePresentKHR_VkResult_return = vkEnc->vkQueuePresentKHR(queue, pPresentInfo, true /* do lock */);
     return vkQueuePresentKHR_VkResult_return;
@@ -3699,7 +3699,7 @@ static VkResult entry_vkQueueSignalReleaseImageANDROID(
     int* pNativeFenceFd)
 {
     AEMU_SCOPED_TRACE("vkQueueSignalReleaseImageANDROID");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     VkResult vkQueueSignalReleaseImageANDROID_VkResult_return = (VkResult)0;
     vkQueueSignalReleaseImageANDROID_VkResult_return = vkEnc->vkQueueSignalReleaseImageANDROID(queue, waitSemaphoreCount, pWaitSemaphores, image, pNativeFenceFd, true /* do lock */);
     return vkQueueSignalReleaseImageANDROID_VkResult_return;
@@ -4570,14 +4570,14 @@ static void entry_vkQueueBeginDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     AEMU_SCOPED_TRACE("vkQueueBeginDebugUtilsLabelEXT");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueBeginDebugUtilsLabelEXT(queue, pLabelInfo, true /* do lock */);
 }
 static void entry_vkQueueEndDebugUtilsLabelEXT(
     VkQueue queue)
 {
     AEMU_SCOPED_TRACE("vkQueueEndDebugUtilsLabelEXT");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueEndDebugUtilsLabelEXT(queue, true /* do lock */);
 }
 static void entry_vkQueueInsertDebugUtilsLabelEXT(
@@ -4585,7 +4585,7 @@ static void entry_vkQueueInsertDebugUtilsLabelEXT(
     const VkDebugUtilsLabelEXT* pLabelInfo)
 {
     AEMU_SCOPED_TRACE("vkQueueInsertDebugUtilsLabelEXT");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueInsertDebugUtilsLabelEXT(queue, pLabelInfo, true /* do lock */);
 }
 static void entry_vkCmdBeginDebugUtilsLabelEXT(
@@ -4923,7 +4923,7 @@ static void entry_vkGetQueueCheckpointDataNV(
     VkCheckpointDataNV* pCheckpointData)
 {
     AEMU_SCOPED_TRACE("vkGetQueueCheckpointDataNV");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkGetQueueCheckpointDataNV(queue, pCheckpointDataCount, pCheckpointData, true /* do lock */);
 }
 #endif
@@ -5222,7 +5222,7 @@ static void entry_vkQueueHostSyncGOOGLE(
     uint32_t sequenceNumber)
 {
     AEMU_SCOPED_TRACE("vkQueueHostSyncGOOGLE");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueHostSyncGOOGLE(queue, needHostSync, sequenceNumber, true /* do lock */);
 }
 static void entry_vkQueueSubmitAsyncGOOGLE(
@@ -5232,14 +5232,14 @@ static void entry_vkQueueSubmitAsyncGOOGLE(
     VkFence fence)
 {
     AEMU_SCOPED_TRACE("vkQueueSubmitAsyncGOOGLE");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueSubmitAsyncGOOGLE(queue, submitCount, pSubmits, fence, true /* do lock */);
 }
 static void entry_vkQueueWaitIdleAsyncGOOGLE(
     VkQueue queue)
 {
     AEMU_SCOPED_TRACE("vkQueueWaitIdleAsyncGOOGLE");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueWaitIdleAsyncGOOGLE(queue, true /* do lock */);
 }
 static void entry_vkQueueBindSparseAsyncGOOGLE(
@@ -5249,7 +5249,7 @@ static void entry_vkQueueBindSparseAsyncGOOGLE(
     VkFence fence)
 {
     AEMU_SCOPED_TRACE("vkQueueBindSparseAsyncGOOGLE");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueBindSparseAsyncGOOGLE(queue, bindInfoCount, pBindInfo, fence, true /* do lock */);
 }
 #endif
@@ -5342,7 +5342,7 @@ static void entry_vkQueueFlushCommandsGOOGLE(
     const void* pData)
 {
     AEMU_SCOPED_TRACE("vkQueueFlushCommandsGOOGLE");
-    auto vkEnc = ResourceTracker::getThreadLocalEncoder();
+    auto vkEnc = ResourceTracker::getQueueEncoder(queue);
     vkEnc->vkQueueFlushCommandsGOOGLE(queue, commandBuffer, dataSize, pData, true /* do lock */);
 }
 #endif

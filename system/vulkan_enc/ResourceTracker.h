@@ -538,6 +538,7 @@ public:
     static __attribute__((always_inline)) uint32_t getSeqno();
 
     static VkEncoder* getCommandBufferEncoder(VkCommandBuffer commandBuffer);
+    static VkEncoder* getQueueEncoder(VkQueue queue);
     static VkEncoder* getThreadLocalEncoder();
 
     // Transforms
