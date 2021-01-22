@@ -32,7 +32,59 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "484180ad_206c43af",
+        "filename": "system/hwc2/drmTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-22T22:48:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "e17cedff56b3f8a7bd9a6184099f5e8dedab1b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007527866",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "7a3ffded_8c0643b7",
+        "filename": "system/hwc2/drmTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-22T22:48:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "e17cedff56b3f8a7bd9a6184099f5e8dedab1b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007527866",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0074dfb_18b350ef",
         "filename": "system/hwc2/drmTest.cpp",
         "patchSetId": 1
       },
@@ -80,6 +132,32 @@
     },
     {
       "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007527866",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3712a32a_85d71c26",
+        "filename": "system/hwc2/drmTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-22T22:48:30Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "e17cedff56b3f8a7bd9a6184099f5e8dedab1b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
       "robotRunId": "AR00000000000007527865",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
       "fixSuggestions": [
@@ -102,6 +180,49 @@
       ],
       "key": {
         "uuid": "b6410837_7055e228",
+        "filename": "system/hwc2/drmTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-22T22:48:30Z",
+      "side": 1,
+      "message": "Common typo found: \"retun\" -- should it be \"return\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 274,
+        "startChar": 46,
+        "endLine": 274,
+        "endChar": 51
+      },
+      "revId": "e17cedff56b3f8a7bd9a6184099f5e8dedab1b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007527865",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558472?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "cd21e5d2_0e14a17a",
+          "description": "Change to \"system/hwc2/drmTest.cpp\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/drmTest.cpp",
+              "range": {
+                "startLine": 274,
+                "startChar": 46,
+                "endLine": 274,
+                "endChar": 51
+              },
+              "replacement": "return"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c96e655f_ab5c4bf7",
         "filename": "system/hwc2/drmTest.cpp",
         "patchSetId": 1
       },
