@@ -22,6 +22,30 @@
       },
       "revId": "198e3681597b815da481206cce4ced2d6e70cc4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e87da1_698c4f54",
+        "filename": "system/vulkan_enc/VulkanStreamGuest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T03:29:44Z",
+      "side": 1,
+      "message": "I haven\u0027t yet seen a measurable improvement due to this (and I think maybe we need it to be in the header as static inline anyway) so I\u0027ll take it out.",
+      "parentUuid": "fd37f709_01ea4d57",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "198e3681597b815da481206cce4ced2d6e70cc4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
