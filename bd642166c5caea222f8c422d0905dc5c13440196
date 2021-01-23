@@ -25,6 +25,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53650154_9b766178",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc00330e_e7d2328b",
+      "range": {
+        "startLine": 624,
+        "startChar": 22,
+        "endLine": 624,
+        "endChar": 31
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4d90bb_13caed6e",
@@ -38,6 +62,30 @@
       "writtenOn": "2021-01-23T03:12:49Z",
       "side": 1,
       "message": "can we use |current| here instead of |android::base::isTracingEnabled()| so that we only retrieve the value of |atrace_enabled_tags| once?",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 0
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7840a25_0c6aeeef",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4d90bb_13caed6e",
       "range": {
         "startLine": 628,
         "startChar": 0,
@@ -72,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ba157c_01bd23ac",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea908bd0_829782d6",
+      "range": {
+        "startLine": 646,
+        "startChar": 38,
+        "endLine": 646,
+        "endChar": 44
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4bbe0c_b0ae3455",
@@ -85,6 +157,30 @@
       "writtenOn": "2021-01-23T03:12:49Z",
       "side": 1,
       "message": "nit: maybe we can store the value\n\n  if (sQueueSignalRelaseImageAndroidImpl \u003d\u003d nullptr) {\n    sQueueSignalRelaseImageAndroidImpl \u003d ....\n  }",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 42
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c2bdfb_1a3fe212",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4bbe0c_b0ae3455",
       "range": {
         "startLine": 701,
         "startChar": 8,
@@ -118,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e418542_801df86b",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4dcd805_d119d868",
+      "range": {
+        "startLine": 702,
+        "startChar": 66,
+        "endLine": 702,
+        "endChar": 67
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea6fa9dc_a88e9ba7",
@@ -131,6 +251,30 @@
       "writtenOn": "2021-01-23T03:12:49Z",
       "side": 1,
       "message": "nit: remove this colon",
+      "range": {
+        "startLine": 732,
+        "startChar": 66,
+        "endLine": 732,
+        "endChar": 67
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f899b0_75d27539",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6fa9dc_a88e9ba7",
       "range": {
         "startLine": 732,
         "startChar": 66,
