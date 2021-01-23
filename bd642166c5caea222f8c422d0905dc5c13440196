@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007542321",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558479?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "414b72a1_7f530204",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 624,
+                "startChar": 22,
+                "endLine": 624,
+                "endChar": 31
+              },
+              "replacement": "Successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1f81f5de_432faf31",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-23T02:41:39Z",
+      "side": 1,
+      "message": "Common typo found: \"Succesful\" -- should it be \"Successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 624,
+        "startChar": 22,
+        "endLine": 624,
+        "endChar": 31
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007542321",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558479?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "507023f5_a18b46d8",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 646,
+                "startChar": 38,
+                "endLine": 646,
+                "endChar": 44
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "58df3071_dc4ef9bd",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-23T02:41:39Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 646,
+        "startChar": 38,
+        "endLine": 646,
+        "endChar": 44
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007542321",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558479?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "8113f8ec_18bd7bd2",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 701,
+                "startChar": 20,
+                "endLine": 701,
+                "endChar": 26
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f76a49c3_094197d9",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-23T02:41:39Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 701,
+        "startChar": 20,
+        "endLine": 701,
+        "endChar": 26
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007542321",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1558479?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "65883eab_37ce62ba",
+          "description": "Change to \"system/vulkan/goldfish_vulkan.cpp\"",
+          "replacements": [
+            {
+              "path": "system/vulkan/goldfish_vulkan.cpp",
+              "range": {
+                "startLine": 731,
+                "startChar": 20,
+                "endLine": 731,
+                "endChar": 26
+              },
+              "replacement": "Release"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b9d7d1a2_a52c077c",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-23T02:41:39Z",
+      "side": 1,
+      "message": "Common typo found: \"Relase\" -- should it be \"Release\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 731,
+        "startChar": 20,
+        "endLine": 731,
+        "endChar": 26
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
