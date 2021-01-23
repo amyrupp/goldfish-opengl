@@ -49,6 +49,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44baa8f7_d2a55221",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5553,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9752f4_d21e0fa2",
+      "range": {
+        "startLine": 5553,
+        "startChar": 9,
+        "endLine": 5553,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418ac119_03b1b998",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5553,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19988b0_2db93986",
+      "range": {
+        "startLine": 5553,
+        "startChar": 9,
+        "endLine": 5553,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e90e75_8eacfee8",
@@ -87,6 +135,54 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "d3f47c56_086f6ae9",
+      "range": {
+        "startLine": 5559,
+        "startChar": 9,
+        "endLine": 5559,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b39c9a0_e2a335ee",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5559,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a2174a_a9ec6269",
+      "range": {
+        "startLine": 5559,
+        "startChar": 9,
+        "endLine": 5559,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b0e03a_4b957c68",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5559,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e90e75_8eacfee8",
       "range": {
         "startLine": 5559,
         "startChar": 9,
