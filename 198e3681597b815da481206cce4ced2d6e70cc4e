@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd37f709_01ea4d57",
+        "filename": "system/vulkan_enc/VulkanStreamGuest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:21:58Z",
+      "side": 1,
+      "message": "how much does |always_inline| attribute help with the performance of goldfish ICD? maybe we can use it in all the VulkanStreamGuest methods since the code here is short enough for inlining.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "198e3681597b815da481206cce4ced2d6e70cc4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
