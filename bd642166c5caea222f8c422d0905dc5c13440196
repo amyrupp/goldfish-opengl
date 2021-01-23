@@ -1,0 +1,144 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc00330e_e7d2328b",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Succesful\" -- should it be \"Successful\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "1f81f5de_432faf31",
+      "range": {
+        "startLine": 624,
+        "startChar": 22,
+        "endLine": 624,
+        "endChar": 31
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4d90bb_13caed6e",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "can we use |current| here instead of |android::base::isTracingEnabled()| so that we only retrieve the value of |atrace_enabled_tags| once?",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 0
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea908bd0_829782d6",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Relase\" -- should it be \"Release\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "58df3071_dc4ef9bd",
+      "range": {
+        "startLine": 646,
+        "startChar": 38,
+        "endLine": 646,
+        "endChar": 44
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4bbe0c_b0ae3455",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "nit: maybe we can store the value\n\n  if (sQueueSignalRelaseImageAndroidImpl \u003d\u003d nullptr) {\n    sQueueSignalRelaseImageAndroidImpl \u003d ....\n  }",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 42
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dcd805_d119d868",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "nit: redundant colon",
+      "range": {
+        "startLine": 702,
+        "startChar": 66,
+        "endLine": 702,
+        "endChar": 67
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6fa9dc_a88e9ba7",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-23T03:12:49Z",
+      "side": 1,
+      "message": "nit: remove this colon",
+      "range": {
+        "startLine": 732,
+        "startChar": 66,
+        "endLine": 732,
+        "endChar": 67
+      },
+      "revId": "bd642166c5caea222f8c422d0905dc5c13440196",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
