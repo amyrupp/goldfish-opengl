@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9752f4_d21e0fa2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5553,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:21:11Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "60b9b360_88c1c992",
+      "range": {
+        "startLine": 5553,
+        "startChar": 9,
+        "endLine": 5553,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19988b0_2db93986",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5553,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:21:11Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "a0f352e8_1a4e1abb",
+      "range": {
+        "startLine": 5553,
+        "startChar": 9,
+        "endLine": 5553,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e90e75_8eacfee8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5559,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:21:11Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "eb745951_911a664e",
+      "range": {
+        "startLine": 5559,
+        "startChar": 9,
+        "endLine": 5559,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a2174a_a9ec6269",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5559,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T04:21:11Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "d3f47c56_086f6ae9",
+      "range": {
+        "startLine": 5559,
+        "startChar": 9,
+        "endLine": 5559,
+        "endChar": 10
+      },
+      "revId": "969a61f1dbe95e7fe6fb5bb719229932a69046c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
