@@ -22,6 +22,30 @@
       },
       "revId": "c405fdeeaad31d8eb7896a9439a5358003c77c78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea98cff_4f762c0d",
+        "filename": "system/OpenglSystemCommon/ProcessPipe.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-01-23T03:23:31Z",
+      "side": 1,
+      "message": "In the host-only build, we purposely reset the sequence number and process id info in the unit tests. I\u0027ll add a comment about this.",
+      "parentUuid": "3438df7c_2a354350",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "c405fdeeaad31d8eb7896a9439a5358003c77c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
