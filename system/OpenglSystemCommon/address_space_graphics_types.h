@@ -356,6 +356,9 @@ enum asg_command {
 
     // Retrieve the host config
     ASG_GET_CONFIG = 4,
+
+    // Ping with data;
+    ASG_NOTIFY_AVAILABLE_WITH_DATA = 5,
 };
 
 } // extern "C"

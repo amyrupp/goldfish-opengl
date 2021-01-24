@@ -55,6 +55,7 @@ struct goldfish_address_space_claim_shared {
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_PING		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(12, struct address_space_ping)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_CLAIM_SHARED		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(13, struct goldfish_address_space_claim_shared)
 #define GOLDFISH_ADDRESS_SPACE_IOCTL_UNCLAIM_SHARED		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(14, __u64)
+#define GOLDFISH_ADDRESS_SPACE_IOCTL_PING_WITH_DATA		GOLDFISH_ADDRESS_SPACE_IOCTL_OP(15, struct address_space_ping_with_data)
 
 const char GOLDFISH_ADDRESS_SPACE_DEVICE_NAME[] = "/dev/goldfish_address_space";
 
@@ -79,6 +80,11 @@ long ioctl_deallocate(int fd, uint64_t offset)
 long ioctl_ping(int fd, struct address_space_ping *request)
 {
     return ::ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_PING, request);
+}
+
+long ioctl_ping_with_data(int fd, struct address_space_ping *request)
+{
+    return ::ioctl(fd, GOLDFISH_ADDRESS_SPACE_IOCTL_PING_WITH_DATA, request);
 }
 
 long set_address_space_subdevice_type(int fd, uint64_t type)
@@ -546,6 +552,19 @@ bool goldfish_address_space_ping(
     return true;
 }
 
+bool goldfish_address_space_ping_with_data(
+    address_space_handle_t handle,
+    struct address_space_ping_with_data* ping) {
+    long res = ioctl_ping_with_data(handle, ping);
+
+    if (res) {
+        ALOGE("%s: ping failed: errno: %d\n", __func__, errno);
+        return false;
+    }
+
+    return true;
+}
+
 // virtio-gpu version
 address_space_handle_t virtgpu_address_space_open() {
 return drmOpenRender(128);
@@ -566,6 +585,9 @@ const uint32_t kVirtioGpuAddressSpacePing = 0x1002;
 // out: same as input then | out: error
 const uint32_t kVirtioGpuAddressSpacePingWithResponse = 0x1003;
 
+// kVirtioGpuAddressSpacePingWithData | offset_lo | offset_hi | size_lo | size_hi | metadata_lo | metadata_hi | version | wait_fd | wait_flags | direction | data_size | [data]
+const uint32_t kVirtioGpuAddressSpacePingWithData = 0x1004;
+
 // Ping with no response
 bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_ping* info) {
 
@@ -582,6 +604,45 @@ bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_
         .flags = 0,
         .size = sizeof(words),
         .command = (uint64_t)(uintptr_t)(words),
+        .bo_handles = 0,
+        .num_bo_handles = 0,
+        .fence_fd = -1,
+    };
+
+    int queue_work_err = drmIoctl(fd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
+
+    if (queue_work_err) {
+        ALOGE("%s: failed with %d executing command buffer (%s)\n",  __func__,
+                queue_work_err, strerror(errno));
+        return false;
+    }
+
+    return true;
+}
+
+// Ping with no response
+bool virtgpu_address_space_ping_with_data(address_space_handle_t fd, struct address_space_ping_with_data* info) {
+    uint32_t word_buf[1024];
+    word_buf[0] = kVirtioGpuAddressSpacePingWithData;
+    word_buf[1] = (uint32_t)(info->offset); word_buf[2] = (uint32_t)(info->offset >> 32);
+    word_buf[3] = (uint32_t)(info->size); word_buf[4] = (uint32_t)(info->size >> 32);
+    word_buf[5] = (uint32_t)(info->metadata); word_buf[6] = (uint32_t)(info->metadata >> 32);
+    word_buf[7] = (uint32_t)(info->version); word_buf[8] = (uint32_t)(info->wait_fd);
+    word_buf[9] = (uint32_t)(info->wait_flags); word_buf[10] = (uint32_t)(info->direction);
+    word_buf[11] = (uint32_t)(info->data_size); word_buf[12] = (uint32_t)(info->data_size >> 32);
+    memcpy(word_buf + 13, (void*)(info->data_ptr), info->data_size);
+
+    uint32_t data_bytes = (uint32_t)(info->data_size);
+    uint32_t data_rem_words = data_bytes % 4;
+    uint32_t data_words = data_bytes / 4;
+    if (data_rem_words) {
+        data_words++;
+    }
+
+    drm_virtgpu_execbuffer execbuffer = {
+        .flags = 0,
+        .size = 13 +  4 * data_words,
+        .command = (uint64_t)(uintptr_t)(word_buf),
         .bo_handles = 0,
         .num_bo_handles = 0,
         .fence_fd = -1,
