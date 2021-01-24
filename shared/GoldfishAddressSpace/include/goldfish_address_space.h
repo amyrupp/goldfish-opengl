@@ -151,6 +151,18 @@ struct address_space_ping {
     uint32_t direction;
 };
 
+struct address_space_ping_with_data {
+    uint64_t offset;
+    uint64_t size;
+    uint64_t metadata;
+    uint32_t version;
+    uint32_t wait_fd;
+    uint32_t wait_flags;
+    uint32_t direction;
+    uint64_t data_size;
+    uint64_t data_ptr;
+};
+
 address_space_handle_t goldfish_address_space_open();
 void goldfish_address_space_close(address_space_handle_t);
 
@@ -171,6 +183,7 @@ void goldfish_address_space_unmap(void* ptr, uint64_t size);
 
 bool goldfish_address_space_set_subdevice_type(address_space_handle_t, GoldfishAddressSpaceSubdeviceType type, address_space_handle_t*);
 bool goldfish_address_space_ping(address_space_handle_t, struct address_space_ping*);
+bool goldfish_address_space_ping_with_data(address_space_handle_t, struct address_space_ping_with_data*);
 
 // virtio-gpu version
 
@@ -192,6 +205,7 @@ void virtgpu_address_space_close(address_space_handle_t);
 
 // Ping with no response
 bool virtgpu_address_space_ping(address_space_handle_t, struct address_space_ping*);
+bool virtgpu_address_space_ping_with_data(address_space_handle_t, struct address_space_ping_with_data*);
 
 bool virtgpu_address_space_create_context_with_subdevice(
     address_space_handle_t,
@@ -249,6 +263,10 @@ typedef bool (*address_space_ping_with_response_t)(
     struct address_space_virtgpu_info* info,
     struct address_space_ping* ping);
 
+typedef bool (*address_space_ping_with_data_t)(
+    address_space_handle_t,
+    struct address_space_ping_with_data*);
+
 struct address_space_ops {
     address_space_open_t open;
     address_space_close_t close;
@@ -261,6 +279,7 @@ struct address_space_ops {
     address_space_create_context_with_subdevice_t create_context_with_subdevice;
     address_space_allocate_hostmem_t allocate_hostmem;
     address_space_ping_with_response_t ping_with_response;
+    address_space_ping_with_data_t ping_with_data;
 };
 
 #endif  // #ifndef ANDROID_INCLUDE_HARDWARE_GOLDFISH_ADDRESS_SPACE_H

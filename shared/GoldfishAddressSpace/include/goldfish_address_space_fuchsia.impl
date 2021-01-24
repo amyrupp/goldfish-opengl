@@ -481,3 +481,12 @@ bool goldfish_address_space_ping(
     *ping = *(struct address_space_ping*)(&res);
     return true;
 }
+
+bool goldfish_address_space_ping_with_data(
+    address_space_handle_t handle,
+    struct address_space_ping_with_data* ping) {
+
+    ALOGE("%s: not supported\n", __func__);
+    abort();
+    return false;
+}

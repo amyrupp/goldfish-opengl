@@ -135,12 +135,13 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
         .unmap = goldfish_address_space_unmap,
         .set_subdevice_type = goldfish_address_space_set_subdevice_type,
         .ping = goldfish_address_space_ping,
+        .ping_with_data = goldfish_address_space_ping_with_data,
     };
 
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset, false /* not virtio */, ops);
+            ringOffset, bufferOffset, false /* not virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -253,12 +254,13 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
         .ping = virtgpu_address_space_ping,
         .allocate_hostmem = virtgpu_address_space_allocate_hostmem,
         .ping_with_response = virtgpu_address_space_ping_with_response,
+        .ping_with_data = virtgpu_address_space_ping_with_data,
     };
 
     AddressSpaceStream* res =
         new AddressSpaceStream(
             handle, version, context,
-            0, 0, true /* is virtio */, ops);
+            0, 0, true /* is virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -272,9 +274,11 @@ AddressSpaceStream::AddressSpaceStream(
     uint64_t ringOffset,
     uint64_t writeBufferOffset,
     bool virtioMode,
-    struct address_space_ops ops) :
+    struct address_space_ops ops,
+    bool smallFlushAvailable) :
     IOStream(context.ring_config->flush_interval),
     m_virtioMode(virtioMode),
+    m_smallFlushAvailable(smallFlushAvailable),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
@@ -300,6 +304,9 @@ AddressSpaceStream::AddressSpaceStream(
     // We'll use this in the future, but at the moment,
     // it's a potential compile Werror.
     (void)m_version;
+    m_smallFlushAvailable = true;
+    ALOGD("%s: New AddressSpaceStream created. virtioMode? %d smallFlushAvailable? %d\n", __func__,
+            m_virtioMode, m_smallFlushAvailable);
 }
 
 AddressSpaceStream::~AddressSpaceStream() {
@@ -372,7 +379,12 @@ int AddressSpaceStream::commitBuffer(size_t size)
         m_usingTmpBuf = false;
         return 0;
     } else {
-        int res = type1Write(m_writeStart - m_buf, size);
+        int res;
+        if (m_smallFlushAvailable && size < 4000) {
+            res = smallFlush(m_writeStart - m_buf, size);
+        } else {
+            res = type1Write(m_writeStart - m_buf, size);
+        }
         advanceWrite();
         return res;
     }
@@ -471,6 +483,7 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
     AEMU_SCOPED_TRACE("writeFully");
+    ensureSmallFlushFinished();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -536,6 +549,7 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
 int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
 {
     AEMU_SCOPED_TRACE("writeFullyAsync");
+    ensureSmallFlushFinished();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -620,6 +634,7 @@ bool AddressSpaceStream::isInError() const {
 }
 
 ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t trySize) {
+    ensureSmallFlushFinished();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -737,11 +752,30 @@ void AddressSpaceStream::ensureType3Finished() {
     }
 }
 
+void AddressSpaceStream::ensureSmallFlushFinished() {
+    AEMU_SCOPED_TRACE("ensureSmallFlushFinished");
+    uint32_t outstandingSmallFlushes =
+        m_context.ring_config->guest_write_pos -
+        m_context.ring_config->host_consumed_pos;
+
+    while (outstandingSmallFlushes) {
+        outstandingSmallFlushes =
+            m_context.ring_config->guest_write_pos -
+            m_context.ring_config->host_consumed_pos;
+        ring_buffer_yield();
+        backoff();
+        if (isInError()) {
+            return;
+        }
+    }
+}
+
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     AEMU_SCOPED_TRACE("type1Write");
 
     ensureType3Finished();
+    ensureSmallFlushFinished();
 
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
@@ -809,6 +843,24 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     }
 
     resetBackoff();
+    return 0;
+}
+
+int AddressSpaceStream::smallFlush(uint32_t offset, size_t size) {
+    ensureType3Finished();
+    ensureType1Finished();
+
+    __atomic_fetch_add(
+        &m_context.ring_config->guest_write_pos,
+       1, __ATOMIC_ACQ_REL);
+
+    struct address_space_ping_with_data request = {
+        .metadata = ASG_NOTIFY_AVAILABLE_WITH_DATA,
+        .data_size = size,
+        .data_ptr = (uint64_t)(uintptr_t)((uint8_t*)m_buf + offset),
+    };
+    m_ops.ping_with_data(m_handle, &request);
+
     return 0;
 }
 

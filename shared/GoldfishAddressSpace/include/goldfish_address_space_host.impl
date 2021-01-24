@@ -35,6 +35,7 @@ const int HOST_MEMORY_ALLOCATOR_COMMAND_UNALLOCATE_ID = 2;
 
 using android::HostAddressSpaceDevice;
 using android::emulation::AddressSpaceDevicePingInfo;
+using android::emulation::AddressSpaceDevicePingWithDataInfo;
 
 GoldfishAddressSpaceBlockProvider::GoldfishAddressSpaceBlockProvider(GoldfishAddressSpaceSubdeviceType subdevice)
     : m_handle(HostAddressSpaceDevice::get()->open())
@@ -392,5 +393,13 @@ bool goldfish_address_space_ping(
 
     HostAddressSpaceDevice::get()->ping(handle, asHostPingInfo);
 
+    return true;
+}
+
+bool goldfish_address_space_ping_with_data(
+    address_space_handle_t handle,
+    struct address_space_ping_with_data* ping) {
+    HostAddressSpaceDevice::PingWithDataInput* input = (HostAddressSpaceDevice::PingWithDataInput*)ping;
+    HostAddressSpaceDevice::get()->pingWithData(handle, input);
     return true;
 }
