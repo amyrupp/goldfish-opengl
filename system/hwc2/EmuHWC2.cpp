@@ -753,10 +753,10 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
     if (hostCompositionV2 || hostCompositionV1) {
         uint32_t numLayer = 0;
         for (auto layer: mLayers) {
-            if (layer->getCompositionType() == Composition::Device ||
-                layer->getCompositionType() == Composition::SolidColor) {
-                numLayer++;
-            }
+            // if (layer->getCompositionType() == Composition::Device ||
+            //     layer->getCompositionType() == Composition::SolidColor) {
+            //     numLayer++;
+            // }
         }
 
         ALOGVV("present %d layers total %u layers",
@@ -798,13 +798,14 @@ Error EmuHWC2::Display::present(int32_t* outRetireFence) {
         }
 
         for (auto layer: mLayers) {
-            if (layer->getCompositionType() != Composition::Device &&
-                layer->getCompositionType() != Composition::SolidColor) {
-                ALOGE("%s: Unsupported composition types %d layer %u",
-                      __FUNCTION__, layer->getCompositionType(),
-                      (uint32_t)layer->getId());
                 continue;
-            }
+            // if (layer->getCompositionType() != Composition::Device &&
+            //     layer->getCompositionType() != Composition::SolidColor) {
+            //     ALOGE("%s: Unsupported composition types %d layer %u",
+            //           __FUNCTION__, layer->getCompositionType(),
+            //           (uint32_t)layer->getId());
+            //     continue;
+            // }
             // send layer composition command to host
             if (layer->getCompositionType() == Composition::Device) {
                 int fence = layer->getLayerBuffer().getFence();

@@ -35,7 +35,8 @@ public:
         uint64_t ringOffset,
         uint64_t writeBufferOffset,
         bool virtioMode,
-        struct address_space_ops ops);
+        struct address_space_ops ops,
+        bool smallFlushAvailable);
     ~AddressSpaceStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -65,12 +66,15 @@ private:
     void ensureConsumerFinishing();
     void ensureType1Finished();
     void ensureType3Finished();
+    void ensureSmallFlushFinished();
     int type1Write(uint32_t offset, size_t size);
+    int smallFlush(uint32_t offset, size_t size);
 
     void backoff();
     void resetBackoff();
 
     bool m_virtioMode;
+    bool m_smallFlushAvailable;
     struct address_space_ops m_ops;
 
     unsigned char* m_tmpBuf;

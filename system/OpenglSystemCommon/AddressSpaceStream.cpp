@@ -30,6 +30,8 @@
 #include <string.h>
 
 static const size_t kReadSize = 512 * 1024;
+static const size_t kSmallFlushSize = 1024;
+static const size_t kRelaxedSmallFlushSize = 4096;
 static const size_t kWriteOffset = kReadSize;
 
 AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
@@ -135,12 +137,13 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
         .unmap = goldfish_address_space_unmap,
         .set_subdevice_type = goldfish_address_space_set_subdevice_type,
         .ping = goldfish_address_space_ping,
+        .ping_with_data = goldfish_address_space_ping_with_data,
     };
 
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset, false /* not virtio */, ops);
+            ringOffset, bufferOffset, false /* not virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -253,12 +256,13 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
         .ping = virtgpu_address_space_ping,
         .allocate_hostmem = virtgpu_address_space_allocate_hostmem,
         .ping_with_response = virtgpu_address_space_ping_with_response,
+        .ping_with_data = virtgpu_address_space_ping_with_data,
     };
 
     AddressSpaceStream* res =
         new AddressSpaceStream(
             handle, version, context,
-            0, 0, true /* is virtio */, ops);
+            0, 0, true /* is virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -272,9 +276,11 @@ AddressSpaceStream::AddressSpaceStream(
     uint64_t ringOffset,
     uint64_t writeBufferOffset,
     bool virtioMode,
-    struct address_space_ops ops) :
+    struct address_space_ops ops,
+    bool smallFlushAvailable) :
     IOStream(context.ring_config->flush_interval),
     m_virtioMode(virtioMode),
+    m_smallFlushAvailable(smallFlushAvailable),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
@@ -300,6 +306,9 @@ AddressSpaceStream::AddressSpaceStream(
     // We'll use this in the future, but at the moment,
     // it's a potential compile Werror.
     (void)m_version;
+    m_smallFlushAvailable = false;
+    ALOGD("%s: New AddressSpaceStream created. virtioMode? %d smallFlushAvailable? %d\n", __func__,
+            m_virtioMode, m_smallFlushAvailable);
 }
 
 AddressSpaceStream::~AddressSpaceStream() {
@@ -372,7 +381,12 @@ int AddressSpaceStream::commitBuffer(size_t size)
         m_usingTmpBuf = false;
         return 0;
     } else {
-        int res = type1Write(m_writeStart - m_buf, size);
+        int res;
+        if (m_smallFlushAvailable && size < kSmallFlushSize) {
+            res = smallFlush(m_writeStart - m_buf, size);
+        } else {
+            res = type1Write(m_writeStart - m_buf, size);
+        }
         advanceWrite();
         return res;
     }
@@ -470,72 +484,114 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
-    AEMU_SCOPED_TRACE("writeFully");
-    ensureType3Finished();
-    ensureType1Finished();
+    if (m_smallFlushAvailable && size < kSmallFlushSize) {
+        AEMU_SCOPED_TRACE("writeFullySmallFlush");
+        __atomic_fetch_add(
+            &m_context.ring_config->guest_write_pos,
+           1, __ATOMIC_ACQ_REL);
 
-    m_context.ring_config->transfer_size = size;
-    m_context.ring_config->transfer_mode = 3;
+        struct address_space_ping_with_data request = {
+            .metadata = ASG_NOTIFY_AVAILABLE_WITH_DATA,
+            .data_size = size,
+            .data_ptr = (uint64_t)(uintptr_t)(buf),
+        };
+        m_ops.ping_with_data(m_handle, &request);
 
-    size_t sent = 0;
-    size_t preferredChunkSize = m_writeBufferSize / 4;
-    size_t chunkSize = size < preferredChunkSize ? size : preferredChunkSize;
-    const uint8_t* bufferBytes = (const uint8_t*)buf;
+        return 0;
+    } else if (m_smallFlushAvailable && size < kRelaxedSmallFlushSize) {
+        uint32_t outstandingSmallFlushes =
+            m_context.ring_config->guest_write_pos -
+            m_context.ring_config->host_consumed_pos;
 
-    bool hostPinged = false;
-    while (sent < size) {
-        size_t remaining = size - sent;
-        size_t sendThisTime = remaining < chunkSize ? remaining : chunkSize;
+        if (outstandingSmallFlushes) {
+            AEMU_SCOPED_TRACE("writeFullyRelaxedSmallFlush");
+            __atomic_fetch_add(
+                &m_context.ring_config->guest_write_pos,
+               1, __ATOMIC_ACQ_REL);
 
-        long sentChunks =
-            ring_buffer_view_write(
-                m_context.to_host_large_xfer.ring,
-                &m_context.to_host_large_xfer.view,
-                bufferBytes + sent, sendThisTime, 1);
+            struct address_space_ping_with_data request = {
+                .metadata = ASG_NOTIFY_AVAILABLE_WITH_DATA,
+                .data_size = size,
+                .data_ptr = (uint64_t)(uintptr_t)(buf),
+            };
+            m_ops.ping_with_data(m_handle, &request);
+            return 0;
+        } else {
+            goto defaultWriteFully;
+        }
 
-        if (!hostPinged && *(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
-            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
+    } else {
+defaultWriteFully:
+
+        AEMU_SCOPED_TRACE("writeFullyDefault");
+        ensureSmallFlushFinished();
+        ensureType3Finished();
+        ensureType1Finished();
+
+        m_context.ring_config->transfer_size = size;
+        m_context.ring_config->transfer_mode = 3;
+
+        size_t sent = 0;
+        size_t preferredChunkSize = m_writeBufferSize / 4;
+        size_t chunkSize = size < preferredChunkSize ? size : preferredChunkSize;
+        const uint8_t* bufferBytes = (const uint8_t*)buf;
+
+        bool hostPinged = false;
+        while (sent < size) {
+            size_t remaining = size - sent;
+            size_t sendThisTime = remaining < chunkSize ? remaining : chunkSize;
+
+            long sentChunks =
+                ring_buffer_view_write(
+                        m_context.to_host_large_xfer.ring,
+                        &m_context.to_host_large_xfer.view,
+                        bufferBytes + sent, sendThisTime, 1);
+
+            if (!hostPinged && *(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
+                    *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
+                notifyAvailable();
+                hostPinged = true;
+            }
+
+            if (sentChunks == 0) {
+                ring_buffer_yield();
+                backoff();
+            }
+
+            sent += sentChunks * sendThisTime;
+
+            if (isInError()) {
+                return -1;
+            }
+        }
+
+        bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
+        if (!isRenderingAfter) {
             notifyAvailable();
-            hostPinged = true;
         }
 
-        if (sentChunks == 0) {
-            ring_buffer_yield();
-            backoff();
+        ensureType3Finished();
+
+        resetBackoff();
+        m_context.ring_config->transfer_mode = 1;
+        m_written += size;
+
+        float mb = (float)m_written / 1048576.0f;
+        if (mb > 100.0f) {
+            ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
+                    mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
+            m_notifs = 0;
+            m_written = 0;
         }
-
-        sent += sentChunks * sendThisTime;
-
-        if (isInError()) {
-            return -1;
-        }
+        return 0;
     }
-
-    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
-
-    if (!isRenderingAfter) {
-        notifyAvailable();
-    }
-
-    ensureType3Finished();
-
-    resetBackoff();
-    m_context.ring_config->transfer_mode = 1;
-    m_written += size;
-
-    float mb = (float)m_written / 1048576.0f;
-    if (mb > 100.0f) {
-        ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
-              mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
-        m_notifs = 0;
-        m_written = 0;
-    }
-    return 0;
 }
 
 int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
 {
     AEMU_SCOPED_TRACE("writeFullyAsync");
+    ensureSmallFlushFinished();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -620,6 +676,7 @@ bool AddressSpaceStream::isInError() const {
 }
 
 ssize_t AddressSpaceStream::speculativeRead(unsigned char* readBuffer, size_t trySize) {
+    ensureSmallFlushFinished();
     ensureType3Finished();
     ensureType1Finished();
 
@@ -737,11 +794,30 @@ void AddressSpaceStream::ensureType3Finished() {
     }
 }
 
+void AddressSpaceStream::ensureSmallFlushFinished() {
+    AEMU_SCOPED_TRACE("ensureSmallFlushFinished");
+    uint32_t outstandingSmallFlushes =
+        m_context.ring_config->guest_write_pos -
+        m_context.ring_config->host_consumed_pos;
+
+    while (outstandingSmallFlushes) {
+        outstandingSmallFlushes =
+            m_context.ring_config->guest_write_pos -
+            m_context.ring_config->host_consumed_pos;
+        ring_buffer_yield();
+        backoff();
+        if (isInError()) {
+            return;
+        }
+    }
+}
+
 int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     AEMU_SCOPED_TRACE("type1Write");
 
     ensureType3Finished();
+    ensureSmallFlushFinished();
 
     size_t sent = 0;
     size_t sizeForRing = sizeof(struct asg_type1_xfer);
@@ -809,6 +885,26 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     }
 
     resetBackoff();
+    return 0;
+}
+
+int AddressSpaceStream::smallFlush(uint32_t offset, size_t size) {
+    AEMU_SCOPED_TRACE("smallFlush");
+
+    ensureType3Finished();
+    ensureType1Finished();
+
+    __atomic_fetch_add(
+        &m_context.ring_config->guest_write_pos,
+       1, __ATOMIC_ACQ_REL);
+
+    struct address_space_ping_with_data request = {
+        .metadata = ASG_NOTIFY_AVAILABLE_WITH_DATA,
+        .data_size = size,
+        .data_ptr = (uint64_t)(uintptr_t)((uint8_t*)m_buf + offset),
+    };
+    m_ops.ping_with_data(m_handle, &request);
+
     return 0;
 }
 
