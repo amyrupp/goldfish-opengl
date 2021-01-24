@@ -148,7 +148,20 @@ struct address_space_ping {
     uint32_t version;
     uint32_t wait_fd;
     uint32_t wait_flags;
+    uint8_t buffer[4048];
+};
+
+// For small deliveries.
+struct address_space_ping_with_data {
+    uint64_t offset;
+    uint64_t size;
+    uint64_t metadata;
+    uint32_t version;
+    uint32_t wait_fd;
+    uint32_t wait_flags;
     uint32_t direction;
+    uint64_t data_size;
+    uint8_t data[4048];
 };
 
 address_space_handle_t goldfish_address_space_open();
@@ -171,6 +184,7 @@ void goldfish_address_space_unmap(void* ptr, uint64_t size);
 
 bool goldfish_address_space_set_subdevice_type(address_space_handle_t, GoldfishAddressSpaceSubdeviceType type, address_space_handle_t*);
 bool goldfish_address_space_ping(address_space_handle_t, struct address_space_ping*);
+bool goldfish_address_space_ping_with_data(address_space_handle_t, struct address_space_ping_with_data*);
 
 // virtio-gpu version
 
@@ -192,6 +206,7 @@ void virtgpu_address_space_close(address_space_handle_t);
 
 // Ping with no response
 bool virtgpu_address_space_ping(address_space_handle_t, struct address_space_ping*);
+bool virtgpu_address_space_ping_with_data(address_space_handle_t, struct address_space_ping_with_data*);
 
 bool virtgpu_address_space_create_context_with_subdevice(
     address_space_handle_t,
@@ -208,6 +223,10 @@ bool virtgpu_address_space_allocate_hostmem(
 bool virtgpu_address_space_ping_with_response(
     struct address_space_virtgpu_info* info,
     struct address_space_ping* ping);
+
+bool virtgpu_address_space_ping_with_data_and_response(
+    struct address_space_virtgpu_info* info,
+    struct address_space_ping_with_data* ping);
 
 // typedef/struct to abstract over goldfish vs virtio-gpu implementations
 typedef address_space_handle_t (*address_space_open_t)(void);

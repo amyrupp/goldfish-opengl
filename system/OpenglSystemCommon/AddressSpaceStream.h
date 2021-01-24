@@ -71,6 +71,7 @@ private:
     void resetBackoff();
 
     bool m_virtioMode;
+    bool m_smallFlushAvailable;
     struct address_space_ops m_ops;
 
     unsigned char* m_tmpBuf;

@@ -272,9 +272,11 @@ AddressSpaceStream::AddressSpaceStream(
     uint64_t ringOffset,
     uint64_t writeBufferOffset,
     bool virtioMode,
-    struct address_space_ops ops) :
+    struct address_space_ops ops,
+    bool smallFlushAvailable) :
     IOStream(context.ring_config->flush_interval),
     m_virtioMode(virtioMode),
+    m_smallFlushAvailable(smallFlushAvailable),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
