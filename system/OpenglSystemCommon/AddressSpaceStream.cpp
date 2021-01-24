@@ -140,7 +140,7 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset, false /* not virtio */, ops);
+            ringOffset, bufferOffset, false /* not virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -258,7 +258,7 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t ignored_bufSize) {
     AddressSpaceStream* res =
         new AddressSpaceStream(
             handle, version, context,
-            0, 0, true /* is virtio */, ops);
+            0, 0, true /* is virtio */, ops, false /* no small flush available */);
 
     return res;
 }
@@ -272,9 +272,11 @@ AddressSpaceStream::AddressSpaceStream(
     uint64_t ringOffset,
     uint64_t writeBufferOffset,
     bool virtioMode,
-    struct address_space_ops ops) :
+    struct address_space_ops ops,
+    bool smallFlushAvailable) :
     IOStream(context.ring_config->flush_interval),
     m_virtioMode(virtioMode),
+    m_smallFlushAvailable(smallFlushAvailable),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
@@ -300,6 +302,8 @@ AddressSpaceStream::AddressSpaceStream(
     // We'll use this in the future, but at the moment,
     // it's a potential compile Werror.
     (void)m_version;
+    ALOGD("%s: New AddressSpaceStream created. virtioMode? %d smallFlushAvailable? %d\n", __func__,
+            m_virtioMode, m_smallFlushAvailable);
 }
 
 AddressSpaceStream::~AddressSpaceStream() {
