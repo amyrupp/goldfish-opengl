@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3024d1_4d5a3417",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-24T10:39:15Z",
+      "side": 1,
+      "message": "I\u0027m fine with this since it does improve the performance by reducing memory loads (https://godbolt.org/z/TGzP7f). Could we make them static (or static inline) members of ResourceTracker::Impl so that they won\u0027t be exposed to the namespace?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 63
+      },
+      "revId": "5cf40eedb9bd9c99793982c697ad98fd756c3016",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
