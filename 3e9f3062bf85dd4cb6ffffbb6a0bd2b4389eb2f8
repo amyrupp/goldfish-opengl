@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b798ea9_a612a979",
+        "filename": "system/vulkan_enc/Resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-24T10:14:00Z",
+      "side": 1,
+      "message": "nit: while(q)",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 17
+      },
+      "revId": "3e9f3062bf85dd4cb6ffffbb6a0bd2b4389eb2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e911f4_ed79368d",
+        "filename": "system/vulkan_enc/Resources.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-24T10:14:00Z",
+      "side": 1,
+      "message": "nit: nullptr? i am not sure if fuchsia\u0027s compiler complains about this",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 209,
+        "endChar": 14
+      },
+      "revId": "3e9f3062bf85dd4cb6ffffbb6a0bd2b4389eb2f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
