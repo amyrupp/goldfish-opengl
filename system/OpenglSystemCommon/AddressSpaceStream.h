@@ -35,7 +35,8 @@ public:
         uint64_t ringOffset,
         uint64_t writeBufferOffset,
         bool virtioMode,
-        struct address_space_ops ops);
+        struct address_space_ops ops,
+        bool smallFlushAvailable);
     ~AddressSpaceStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -71,6 +72,7 @@ private:
     void resetBackoff();
 
     bool m_virtioMode;
+    bool m_smallFlushAvailable;
     struct address_space_ops m_ops;
 
     unsigned char* m_tmpBuf;
