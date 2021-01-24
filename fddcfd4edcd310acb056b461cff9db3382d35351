@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15525dd_240bb78d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5563,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-24T10:44:11Z",
+      "side": 1,
+      "message": "It seems the memory SEQ_CST memory order are too strong... Could we use acquire / release instead?",
+      "range": {
+        "startLine": 5553,
+        "startChar": 9,
+        "endLine": 5563,
+        "endChar": 1
+      },
+      "revId": "fddcfd4edcd310acb056b461cff9db3382d35351",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
