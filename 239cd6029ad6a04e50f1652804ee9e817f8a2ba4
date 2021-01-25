@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67673397_ed2d15e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-25T23:08:54Z",
+      "side": 1,
+      "message": "BUILD.gn needs to be fixed as well.\n\naosp/1559968",
+      "revId": "239cd6029ad6a04e50f1652804ee9e817f8a2ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
