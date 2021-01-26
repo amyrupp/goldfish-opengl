@@ -1,0 +1,8 @@
+Code-Review+2: Yilong Li <liyl@google.com>
+Autosubmit+1: Yilong Li <liyl@google.com>
+Bypass-Presubmit+1: Yilong Li <liyl@google.com>
+Submitted-by: Yilong Li <liyl@google.com>
+Submitted-at: Tue, 26 Jan 2021 00:15:44 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1559679
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
