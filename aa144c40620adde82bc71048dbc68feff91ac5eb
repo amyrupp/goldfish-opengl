@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81a66b3_1e4ed340",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-28T22:46:53Z",
+      "side": 1,
+      "message": "needed? any harm calling erase with a collection not in the map?",
+      "range": {
+        "startLine": 616,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 19
+      },
+      "revId": "aa144c40620adde82bc71048dbc68feff91ac5eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
