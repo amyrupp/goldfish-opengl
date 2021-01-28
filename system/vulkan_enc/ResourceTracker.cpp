@@ -2448,6 +2448,26 @@ public:
         VkDevice device,
         VkBufferCollectionFUCHSIA collection,
         VkBufferCollectionPropertiesFUCHSIA* pProperties) {
+        VkBufferCollectionProperties2FUCHSIA properties2 = {
+            .sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES2_FUCHSIA,
+            .pNext = nullptr};
+        auto result = on_vkGetBufferCollectionProperties2FUCHSIA(
+            nullptr, VK_SUCCESS, device, collection, &properties2);
+        if (result != VK_SUCCESS) {
+            return result;
+        }
+
+        pProperties->count = properties2.bufferCount;
+        pProperties->memoryTypeBits = properties2.memoryTypeBits;
+        return VK_SUCCESS;
+    }
+
+    VkResult on_vkGetBufferCollectionProperties2FUCHSIA(
+        void*,
+        VkResult,
+        VkDevice device,
+        VkBufferCollectionFUCHSIA collection,
+        VkBufferCollectionProperties2FUCHSIA* pProperties) {
         auto sysmem_collection = reinterpret_cast<
             llcpp::fuchsia::sysmem::BufferCollection::SyncClient*>(collection);
 
@@ -2470,28 +2490,78 @@ public:
             return VK_ERROR_INITIALIZATION_FAILED;
         }
 
-        pProperties->count = info.buffer_count;
+        // memory type bits
+        {
+            AutoLock lock(mLock);
+            auto deviceIt = info_VkDevice.find(device);
+            if (deviceIt == info_VkDevice.end()) {
+                return VK_ERROR_INITIALIZATION_FAILED;
+            }
+            auto& deviceInfo = deviceIt->second;
 
-        AutoLock lock(mLock);
-
-        auto deviceIt = info_VkDevice.find(device);
-
-        if (deviceIt == info_VkDevice.end()) {
-            return VK_ERROR_INITIALIZATION_FAILED;
-        }
-
-        auto& deviceInfo = deviceIt->second;
-
-        // Device local memory type supported.
-        pProperties->memoryTypeBits = 0;
-        for (uint32_t i = 0; i < deviceInfo.memProps.memoryTypeCount; ++i) {
-            if ((is_device_local && (deviceInfo.memProps.memoryTypes[i].propertyFlags &
-                                     VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)) ||
-                (is_host_visible && (deviceInfo.memProps.memoryTypes[i].propertyFlags &
-                                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT))) {
-                pProperties->memoryTypeBits |= 1ull << i;
+            // Device local memory type supported.
+            pProperties->memoryTypeBits = 0;
+            for (uint32_t i = 0; i < deviceInfo.memProps.memoryTypeCount; ++i) {
+                if ((is_device_local &&
+                     (deviceInfo.memProps.memoryTypes[i].propertyFlags &
+                      VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)) ||
+                    (is_host_visible &&
+                     (deviceInfo.memProps.memoryTypes[i].propertyFlags &
+                      VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT))) {
+                    pProperties->memoryTypeBits |= 1ull << i;
+                }
             }
         }
+
+        pProperties->bufferCount = info.buffer_count;
+
+        // sysmem format
+        if (!info.settings.has_image_format_constraints) {
+            ALOGE("%s: buffer collection doesn't have image format constraints",
+                  __func__);
+            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        }
+        pProperties->sysmemFormat = static_cast<uint64_t>(
+            info.settings.image_format_constraints.pixel_format.type);
+
+        // color space
+        if (info.settings.image_format_constraints.color_spaces_count == 0) {
+            ALOGE(
+                "%s: color space missing from allocated buffer collection "
+                "constraints",
+                __func__);
+            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        }
+        // Only report first colorspace for now.
+        pProperties->colorSpace.colorSpace = static_cast<uint32_t>(
+            info.settings.image_format_constraints.color_space[0].type);
+
+        // create info index
+        // TODO(liyl): using previously stored constraints.
+
+        // format features
+        // TODO(liyl): set format features based on linear/tiling for goldfish
+        // driver.
+
+        // ycbcr properties
+        // TODO(59804): Implement this when we support YUV pixel formats in
+        // goldfish ICD.
+
+        // store properties to storage
+        AutoLock lock(mLock);
+        if (info_VkBufferCollectionFUCHSIA.find(collection) ==
+            info_VkBufferCollectionFUCHSIA.end()) {
+            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        }
+
+        info_VkBufferCollectionFUCHSIA[collection].properties =
+            android::base::makeOptional(*pProperties);
+
+        // We only do a shallow copy so we should remove all pNext pointers.
+        info_VkBufferCollectionFUCHSIA[collection].properties->pNext = nullptr;
+        info_VkBufferCollectionFUCHSIA[collection]
+            .properties->colorSpace.pNext = nullptr;
+
         return VK_SUCCESS;
     }
 #endif
@@ -6542,6 +6612,16 @@ VkResult ResourceTracker::on_vkGetBufferCollectionPropertiesFUCHSIA(
         VkBufferCollectionFUCHSIA collection,
         VkBufferCollectionPropertiesFUCHSIA* pProperties) {
     return mImpl->on_vkGetBufferCollectionPropertiesFUCHSIA(
+        context, input_result, device, collection, pProperties);
+}
+
+VkResult ResourceTracker::on_vkGetBufferCollectionProperties2FUCHSIA(
+    void* context,
+    VkResult input_result,
+    VkDevice device,
+    VkBufferCollectionFUCHSIA collection,
+    VkBufferCollectionProperties2FUCHSIA* pProperties) {
+    return mImpl->on_vkGetBufferCollectionProperties2FUCHSIA(
         context, input_result, device, collection, pProperties);
 }
 #endif
