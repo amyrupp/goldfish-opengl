@@ -34,6 +34,29 @@
       "parentUuid": "e94f304e_d14e8d7e",
       "revId": "ac20528c41badaa53e389207dc7831046e8adea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5833381d_b9d0fe8e",
+        "filename": "system/codecs/omx/plugin/GoldfishOMXPlugin.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-01-29T00:16:06Z",
+      "side": 1,
+      "message": "Can we do this in Android.bp to fail during build time?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "ac20528c41badaa53e389207dc7831046e8adea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
