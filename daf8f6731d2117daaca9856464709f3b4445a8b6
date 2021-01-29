@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82327249_20b61c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-29T14:35:31Z",
+      "side": 1,
+      "message": "lg % jbauman\u0027s review",
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284c84c2_87194a78",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-29T14:35:31Z",
+      "side": 1,
+      "message": "nit: maxBufferCount to match if-statements below\n\nbut do we need all these if-statements? is 0 not already the default value for these fields and setting them doesn\u0027t do any harm..",
+      "range": {
+        "startLine": 1901,
+        "startChar": 12,
+        "endLine": 1901,
+        "endChar": 30
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03bcf3e_39429939",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-29T14:35:31Z",
+      "side": 1,
+      "message": "are these formats enough? what about _SRGB variants?",
+      "range": {
+        "startLine": 2088,
+        "startChar": 12,
+        "endLine": 2091,
+        "endChar": 14
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1d08f7_01ad3e2a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-29T14:35:31Z",
+      "side": 1,
+      "message": "jbauman@, is this the correct behavior for when implementing this extension?",
+      "range": {
+        "startLine": 2146,
+        "startChar": 8,
+        "endLine": 2182,
+        "endChar": 9
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e23a60_a7ea8f99",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1086713
+      },
+      "writtenOn": "2021-01-29T14:35:31Z",
+      "side": 1,
+      "message": "nit:\n\n```\nimageConstraints.pixel_format.has_format_modifier \u003d true;\nimageConstraints.pixel_format.format_modifier.value \u003d (tiling \u003d\u003d VK_IMAGE_TILING_LINEAR)\n    ? llcpp::fuchsia::sysmem::FORMAT_MODIFIER_LINEAR\n    : llcpp::fuchsia::sysmem::FORMAT_MODIFIER_GOOGLE_GOLDFISH_OPTIMAL;\n```",
+      "range": {
+        "startLine": 2213,
+        "startChar": 8,
+        "endLine": 2221,
+        "endChar": 9
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47a9355_30d059e2",
