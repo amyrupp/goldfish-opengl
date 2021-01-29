@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47a9355_30d059e2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-01-29T08:14:52Z",
+      "side": 1,
+      "message": "John -- One thing I am not sure with the \"flags\" field is how we should use \"flags\" in buffer collection constraints.\n\nMost of the \"flags\" bits matches bits in constraints.usage.cpu; however the usage field is in the BufferCollectionConstraints for all formats, while each formatConstraints could have its own \"flags\".\n\nCould we assume that all the |flags| fields are the same across formats, or we should specify the *union* of all cpu usages when setting buffer collection constraints?",
+      "range": {
+        "startLine": 2300,
+        "startChar": 0,
+        "endLine": 2321,
+        "endChar": 21
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
