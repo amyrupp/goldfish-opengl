@@ -1016,6 +1016,8 @@ bool depthRenderableFormat(GL2Encoder*, GLenum internalformat) {
     case GL_DEPTH24_STENCIL8:
     case GL_DEPTH32F_STENCIL8:
         return true;
+    case GL_DEPTH_COMPONENT32_OES:
+        return ctx->hasExtension("GL_OES_depth32");
     }
     return false;
 }
