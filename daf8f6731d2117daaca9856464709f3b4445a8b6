@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce7e6cb_ea99c2e3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2021-02-04T17:28:41Z",
+      "side": 1,
+      "message": "Yes, this all seems right.",
+      "parentUuid": "d0bd1ff2_ca16285a",
+      "range": {
+        "startLine": 2146,
+        "startChar": 8,
+        "endLine": 2182,
+        "endChar": 9
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e23a60_a7ea8f99",
@@ -219,6 +243,30 @@
       "writtenOn": "2021-01-29T08:14:52Z",
       "side": 1,
       "message": "John -- One thing I am not sure with the \"flags\" field is how we should use \"flags\" in buffer collection constraints.\n\nMost of the \"flags\" bits matches bits in constraints.usage.cpu; however the usage field is in the BufferCollectionConstraints for all formats, while each formatConstraints could have its own \"flags\".\n\nCould we assume that all the |flags| fields are the same across formats, or we should specify the *union* of all cpu usages when setting buffer collection constraints?",
+      "range": {
+        "startLine": 2300,
+        "startChar": 0,
+        "endLine": 2321,
+        "endChar": 21
+      },
+      "revId": "daf8f6731d2117daaca9856464709f3b4445a8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1404671_d1b719e4",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1070575
+      },
+      "writtenOn": "2021-02-04T17:28:41Z",
+      "side": 1,
+      "message": "The newest extension version is now checked in, so you can switch to looking at the single flags value.",
+      "parentUuid": "b47a9355_30d059e2",
       "range": {
         "startLine": 2300,
         "startChar": 0,
