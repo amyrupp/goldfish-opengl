@@ -1,3 +1,10 @@
+package {
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // the below license kinds from "device_generic_goldfish-opengl_license":
+    //   SPDX-license-identifier-BSD
+    default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
+}
+
 cc_binary {
     name: "android.hardware.media.c2@1.0-service-goldfish",
 
