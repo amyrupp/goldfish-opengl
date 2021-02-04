@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e3f1a9_2ffbe90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-02-04T01:11:12Z",
+      "side": 1,
+      "message": "John and David -- I have updated the CL with updated vulkan headers which move the |flags| to VkImageConstraintsInfo. Please take a look.",
+      "revId": "50b5711ddb7051950e67214e6be8ed993f0b59ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
