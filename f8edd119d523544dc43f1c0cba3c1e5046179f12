@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd9773_98819b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-02-04T17:06:17Z",
+      "side": 1,
+      "message": "LGTM after fixing the unused parameter Werror compile error in Android. No dEQP-VK.api.external* regressions.",
+      "revId": "f8edd119d523544dc43f1c0cba3c1e5046179f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
