@@ -33,6 +33,24 @@
       "message": "Werror compile error here",
       "revId": "f8edd119d523544dc43f1c0cba3c1e5046179f12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413da344_c515d3e4",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7210,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-02-04T20:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0562bd0_fbfb1e8e",
+      "revId": "f8edd119d523544dc43f1c0cba3c1e5046179f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
