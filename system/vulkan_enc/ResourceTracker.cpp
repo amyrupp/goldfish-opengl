@@ -2306,7 +2306,7 @@ public:
                     VK_IMAGE_TILING_OPTIMAL, &constraints);
                 if (optimalResult == VK_SUCCESS) {
                     createInfoIndex.push_back(i);
-                    hasOptimalTiling = false;
+                    hasOptimalTiling = true;
                 }
             }
 
