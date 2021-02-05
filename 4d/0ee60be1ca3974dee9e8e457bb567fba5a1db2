@@ -1,0 +1,9 @@
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: John Bauman <jbauman@google.com>
+Presubmit-Verified-Together+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Yilong Li <liyl@google.com>
+Submitted-at: Fri, 05 Feb 2021 03:14:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1564353
+Project: device/generic/goldfish-opengl
+Branch: refs/heads/master
