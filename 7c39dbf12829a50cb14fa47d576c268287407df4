@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca90dd6_97ea4f44",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3020,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-02-05T15:41:58Z",
+      "side": 1,
+      "message": "Can we make the unrestriction of host visible Fuchsia-specific in the short term? This will require some re-testing and stuff on Android guests, and I\u0027ll need to re-evaluate support for external host visible vs just host visible on Windows",
+      "range": {
+        "startLine": 3018,
+        "startChar": 0,
+        "endLine": 3020,
+        "endChar": 64
+      },
+      "revId": "7c39dbf12829a50cb14fa47d576c268287407df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1133b0_9af77332",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-02-05T15:41:58Z",
+      "side": 1,
+      "message": "Also here",
+      "revId": "7c39dbf12829a50cb14fa47d576c268287407df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
