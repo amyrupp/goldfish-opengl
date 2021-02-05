@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd21879_e60e38fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-02-05T21:29:43Z",
+      "side": 1,
+      "message": "Tested on the emulator. fd number is not increasing infinitely over time.",
+      "revId": "228eb13916d5059e3365ca7b29594b7d16a474da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
