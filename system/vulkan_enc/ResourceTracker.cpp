@@ -564,6 +564,13 @@ public:
             zx_handle_close(semInfo.eventHandle);
         }
 
+#ifdef VK_USE_PLATFORM_ANDROID_KHR
+        if (semInfo.syncFd >= 0) {
+            ALOGD("%s: closing semaphore fd %d\n", __func__, semInfo.syncFd);
+            close(semInfo.syncFd);
+        }
+#endif
+
         info_VkSemaphore.erase(sem);
     }
 
