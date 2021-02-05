@@ -16,6 +16,24 @@
       "message": "No dEQP-VK.api.external* regressions.",
       "revId": "506cae6997d5dfcdceae0fac883a950a1c983edd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954807d0_624d5d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-02-05T15:50:05Z",
+      "side": 1,
+      "message": "(Tested just this patch and the one before only)",
+      "parentUuid": "06fb48d2_40a06045",
+      "revId": "506cae6997d5dfcdceae0fac883a950a1c983edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
