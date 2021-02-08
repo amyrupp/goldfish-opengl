@@ -1,0 +1,79 @@
+// Copyright (C) 2021 The Android Open Source Project
+// Copyright (C) 2021 Google Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+#pragma once
+
+#include <vulkan/vulkan.h>
+
+#include <vector>
+
+namespace goldfish_vk {
+
+enum DescriptorWriteType {
+    Empty = 0,
+    ImageInfo = 1,
+    BufferInfo = 2,
+    BufferView = 3,
+    InlineUniformBlock = 4,
+    AccelerationStructure = 5,
+};
+
+struct DescriptorWrite {
+    DescriptorWriteType type;
+
+    uint32_t dstArrayElement; // Only used for inlineUniformBlock and accelerationStructure.
+
+    union {
+        VkDescriptorImageInfo imageInfo;
+        VkDescriptorBufferInfo bufferInfo;
+        VkBufferView bufferView;
+        VkWriteDescriptorSetInlineUniformBlockEXT inlineUniformBlock;
+        VkWriteDescriptorSetAccelerationStructureKHR accelerationStructure;
+    };
+
+    std::vector<uint8_t> inlineUniformBlockBuffer;
+};
+
+using DescriptorWriteTable = std::vector<std::vector<DescriptorWrite>>;
+
+struct DescriptorWriteArrayRange {
+    uint32_t begin;
+    uint32_t count;
+};
+
+using DescriptorWriteDstArrayRangeTable = std::vector<std::vector<DescriptorWriteArrayRange>>;
+
+struct ReifiedDescriptorSet {
+    VkDescriptorPool pool;
+    VkDescriptorSetLayout setLayout;
+    uint32_t poolId;
+    bool allocationPending;
+
+    // Indexed first by binding number
+    DescriptorWriteTable allWrites;
+
+    // Indexed first by binding number
+    DescriptorWriteDstArrayRangeTable pendingWriteArrayRanges;
+};
+
+void clearReifiedDescriptorSet(ReifiedDescriptorSet* set);
+
+void initDescriptorWriteTable(const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, DescriptorWriteTable& table);
+
+void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSetLayout setLayout, const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, ReifiedDescriptorSet* set);
+
+void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescriptorSet* toWrite);
+void doEmulatedDescriptorCopy(const VkCopyDescriptorSet* copy, const ReifiedDescriptorSet* src, ReifiedDescriptorSet* dst);
+
+} // namespace goldfish_vk

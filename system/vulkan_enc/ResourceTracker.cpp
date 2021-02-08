@@ -17,7 +17,9 @@
 
 #include "Resources.h"
 #include "CommandBufferStagingStream.h"
+#include "DescriptorSetVirtualization.h"
 
+#include "android/base/containers/EntityManager.h"
 #include "android/base/Optional.h"
 #include "android/base/threads/AndroidWorkPool.h"
 
@@ -405,11 +407,14 @@ public:
     struct VkDescriptorPool_Info {
         std::unordered_set<VkDescriptorSet> allocedSets;
         VkDescriptorPoolCreateFlags createFlags;
+
+        android::base::EntityManager<32, 16, 16, uint32_t> poolIdAllocator;
     };
 
     struct VkDescriptorSet_Info {
         VkDescriptorPool pool;
         std::vector<bool> bindingIsImmutableSampler;
+        ReifiedDescriptorSet reified;
     };
 
     struct VkDescriptorSetLayout_Info {
