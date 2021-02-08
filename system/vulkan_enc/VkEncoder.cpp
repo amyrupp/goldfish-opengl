@@ -33955,6 +33955,233 @@ void VkEncoder::vkQueueFlushCommandsGOOGLE(
     #include "vkQueueFlushCommandsGOOGLE_encode_impl.cpp.inl"
 }
 
+void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
+    VkQueue queue,
+    uint32_t descriptorPoolCount,
+    const VkDescriptorPool* pDescriptorPools,
+    uint32_t descriptorSetCount,
+    const VkDescriptorSetLayout* pSetLayouts,
+    const uint64_t* pDescriptorSetPoolIds,
+    const uint32_t* pDescriptorSetWhichPool,
+    const uint32_t* pDescriptorSetPendingAllocation,
+    const uint32_t* pDescriptorWriteStartingIndices,
+    uint32_t pendingDescriptorWriteCount,
+    const VkWriteDescriptorSet* pPendingDescriptorWrites,
+    uint32_t doLock)
+{
+    (void)doLock;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    if (!queueSubmitWithCommandsEnabled && doLock) this->lock();
+    auto stream = mImpl->stream();
+    auto pool = mImpl->pool();
+    VkQueue local_queue;
+    uint32_t local_descriptorPoolCount;
+    VkDescriptorPool* local_pDescriptorPools;
+    uint32_t local_descriptorSetCount;
+    VkDescriptorSetLayout* local_pSetLayouts;
+    uint64_t* local_pDescriptorSetPoolIds;
+    uint32_t* local_pDescriptorSetWhichPool;
+    uint32_t* local_pDescriptorSetPendingAllocation;
+    uint32_t* local_pDescriptorWriteStartingIndices;
+    uint32_t local_pendingDescriptorWriteCount;
+    VkWriteDescriptorSet* local_pPendingDescriptorWrites;
+    local_queue = queue;
+    local_descriptorPoolCount = descriptorPoolCount;
+    // Avoiding deepcopy for pDescriptorPools
+    local_pDescriptorPools = (VkDescriptorPool*)pDescriptorPools;
+    local_descriptorSetCount = descriptorSetCount;
+    // Avoiding deepcopy for pSetLayouts
+    local_pSetLayouts = (VkDescriptorSetLayout*)pSetLayouts;
+    // Avoiding deepcopy for pDescriptorSetPoolIds
+    local_pDescriptorSetPoolIds = (uint64_t*)pDescriptorSetPoolIds;
+    // Avoiding deepcopy for pDescriptorSetWhichPool
+    local_pDescriptorSetWhichPool = (uint32_t*)pDescriptorSetWhichPool;
+    // Avoiding deepcopy for pDescriptorSetPendingAllocation
+    local_pDescriptorSetPendingAllocation = (uint32_t*)pDescriptorSetPendingAllocation;
+    // Avoiding deepcopy for pDescriptorWriteStartingIndices
+    local_pDescriptorWriteStartingIndices = (uint32_t*)pDescriptorWriteStartingIndices;
+    local_pendingDescriptorWriteCount = pendingDescriptorWriteCount;
+    local_pPendingDescriptorWrites = nullptr;
+    if (pPendingDescriptorWrites)
+    {
+        local_pPendingDescriptorWrites = (VkWriteDescriptorSet*)pool->alloc(((pendingDescriptorWriteCount)) * sizeof(const VkWriteDescriptorSet));
+        for (uint32_t i = 0; i < (uint32_t)((pendingDescriptorWriteCount)); ++i)
+        {
+            deepcopy_VkWriteDescriptorSet(pool, pPendingDescriptorWrites + i, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i));
+        }
+    }
+    if (local_pPendingDescriptorWrites)
+    {
+        for (uint32_t i = 0; i < (uint32_t)((pendingDescriptorWriteCount)); ++i)
+        {
+            transform_tohost_VkWriteDescriptorSet(sResourceTracker, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i));
+        }
+    }
+    size_t count = 0;
+    size_t* countPtr = &count;
+    {
+        uint64_t cgen_var_0;
+        *countPtr += 1 * 8;
+        *countPtr += sizeof(uint32_t);
+        if (((descriptorPoolCount)))
+        {
+            *countPtr += ((descriptorPoolCount)) * 8;
+        }
+        *countPtr += sizeof(uint32_t);
+        if (((descriptorSetCount)))
+        {
+            *countPtr += ((descriptorSetCount)) * 8;
+        }
+        *countPtr += ((descriptorSetCount)) * sizeof(uint64_t);
+        *countPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+        *countPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+        *countPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+        *countPtr += sizeof(uint32_t);
+        for (uint32_t i = 0; i < (uint32_t)((pendingDescriptorWriteCount)); ++i)
+        {
+            count_VkWriteDescriptorSet(sFeatureBits, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i), countPtr);
+        }
+    }
+    uint32_t packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE);
+    uint8_t** streamPtrPtr = &streamPtr;
+    uint32_t opcode_vkQueueCommitDescriptorSetUpdatesGOOGLE = OP_vkQueueCommitDescriptorSetUpdatesGOOGLE;
+    uint32_t seqno; if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    memcpy(streamPtr, &opcode_vkQueueCommitDescriptorSetUpdatesGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, &packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled) { memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t); }
+    uint64_t cgen_var_0;
+    *&cgen_var_0 = get_host_u64_VkQueue((*&local_queue));
+    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_0, 1 * 8);
+    *streamPtrPtr += 1 * 8;
+    memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorPoolCount, sizeof(uint32_t));
+    *streamPtrPtr += sizeof(uint32_t);
+    if (((descriptorPoolCount)))
+    {
+        uint8_t* cgen_var_1_ptr = (uint8_t*)(*streamPtrPtr);
+        for (uint32_t k = 0; k < ((descriptorPoolCount)); ++k)
+        {
+            uint64_t tmpval = get_host_u64_VkDescriptorPool(local_pDescriptorPools[k]);
+            memcpy(cgen_var_1_ptr + k * 8, &tmpval, sizeof(uint64_t));
+        }
+        *streamPtrPtr += 8 * ((descriptorPoolCount));
+    }
+    memcpy(*streamPtrPtr, (uint32_t*)&local_descriptorSetCount, sizeof(uint32_t));
+    *streamPtrPtr += sizeof(uint32_t);
+    if (((descriptorSetCount)))
+    {
+        uint8_t* cgen_var_2_ptr = (uint8_t*)(*streamPtrPtr);
+        for (uint32_t k = 0; k < ((descriptorSetCount)); ++k)
+        {
+            uint64_t tmpval = get_host_u64_VkDescriptorSetLayout(local_pSetLayouts[k]);
+            memcpy(cgen_var_2_ptr + k * 8, &tmpval, sizeof(uint64_t));
+        }
+        *streamPtrPtr += 8 * ((descriptorSetCount));
+    }
+    memcpy(*streamPtrPtr, (uint64_t*)local_pDescriptorSetPoolIds, ((descriptorSetCount)) * sizeof(uint64_t));
+    *streamPtrPtr += ((descriptorSetCount)) * sizeof(uint64_t);
+    memcpy(*streamPtrPtr, (uint32_t*)local_pDescriptorSetWhichPool, ((descriptorSetCount)) * sizeof(uint32_t));
+    *streamPtrPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+    memcpy(*streamPtrPtr, (uint32_t*)local_pDescriptorSetPendingAllocation, ((descriptorSetCount)) * sizeof(uint32_t));
+    *streamPtrPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+    memcpy(*streamPtrPtr, (uint32_t*)local_pDescriptorWriteStartingIndices, ((descriptorSetCount)) * sizeof(uint32_t));
+    *streamPtrPtr += ((descriptorSetCount)) * sizeof(uint32_t);
+    memcpy(*streamPtrPtr, (uint32_t*)&local_pendingDescriptorWriteCount, sizeof(uint32_t));
+    *streamPtrPtr += sizeof(uint32_t);
+    for (uint32_t i = 0; i < (uint32_t)((pendingDescriptorWriteCount)); ++i)
+    {
+        reservedmarshal_VkWriteDescriptorSet(stream, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i), streamPtrPtr);
+    }
+    stream->flush();
+    ++encodeCount;;
+    if (0 == encodeCount % POOL_CLEAR_INTERVAL)
+    {
+        pool->freeAll();
+        stream->clearPool();
+    }
+    if (!queueSubmitWithCommandsEnabled && doLock) this->unlock();
+}
+
+void VkEncoder::vkCollectDescriptorPoolIdsGOOGLE(
+    VkDevice device,
+    VkDescriptorPool descriptorPool,
+    uint32_t* pPoolIdCount,
+    uint64_t* pPoolIds,
+    uint32_t doLock)
+{
+    (void)doLock;
+    bool queueSubmitWithCommandsEnabled = sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+    if (!queueSubmitWithCommandsEnabled && doLock) this->lock();
+    auto stream = mImpl->stream();
+    auto pool = mImpl->pool();
+    VkDevice local_device;
+    VkDescriptorPool local_descriptorPool;
+    local_device = device;
+    local_descriptorPool = descriptorPool;
+    size_t count = 0;
+    size_t* countPtr = &count;
+    {
+        uint64_t cgen_var_0;
+        *countPtr += 1 * 8;
+        uint64_t cgen_var_1;
+        *countPtr += 1 * 8;
+        *countPtr += sizeof(uint32_t);
+        // WARNING PTR CHECK
+        *countPtr += 8;
+        if (pPoolIds)
+        {
+            *countPtr += (*(pPoolIdCount)) * sizeof(uint64_t);
+        }
+    }
+    uint32_t packetSize_vkCollectDescriptorPoolIdsGOOGLE = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    uint8_t* streamPtr = stream->reserve(packetSize_vkCollectDescriptorPoolIdsGOOGLE);
+    uint8_t** streamPtrPtr = &streamPtr;
+    uint32_t opcode_vkCollectDescriptorPoolIdsGOOGLE = OP_vkCollectDescriptorPoolIdsGOOGLE;
+    uint32_t seqno; if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    memcpy(streamPtr, &opcode_vkCollectDescriptorPoolIdsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    memcpy(streamPtr, &packetSize_vkCollectDescriptorPoolIdsGOOGLE, sizeof(uint32_t)); streamPtr += sizeof(uint32_t);
+    if (queueSubmitWithCommandsEnabled) { memcpy(streamPtr, &seqno, sizeof(uint32_t)); streamPtr += sizeof(uint32_t); }
+    uint64_t cgen_var_0;
+    *&cgen_var_0 = get_host_u64_VkDevice((*&local_device));
+    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_0, 1 * 8);
+    *streamPtrPtr += 1 * 8;
+    uint64_t cgen_var_1;
+    *&cgen_var_1 = get_host_u64_VkDescriptorPool((*&local_descriptorPool));
+    memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_1, 1 * 8);
+    *streamPtrPtr += 1 * 8;
+    memcpy(*streamPtrPtr, (uint32_t*)pPoolIdCount, sizeof(uint32_t));
+    *streamPtrPtr += sizeof(uint32_t);
+    // WARNING PTR CHECK
+    uint64_t cgen_var_2 = (uint64_t)(uintptr_t)pPoolIds;
+    memcpy((*streamPtrPtr), &cgen_var_2, 8);
+    android::base::Stream::toBe64((uint8_t*)(*streamPtrPtr));
+    *streamPtrPtr += 8;
+    if (pPoolIds)
+    {
+        memcpy(*streamPtrPtr, (uint64_t*)pPoolIds, (*(pPoolIdCount)) * sizeof(uint64_t));
+        *streamPtrPtr += (*(pPoolIdCount)) * sizeof(uint64_t);
+    }
+    stream->read((uint32_t*)pPoolIdCount, sizeof(uint32_t));
+    // WARNING PTR CHECK
+    uint64_t* check_pPoolIds;
+    check_pPoolIds = (uint64_t*)(uintptr_t)stream->getBe64();
+    if (pPoolIds)
+    {
+        if (!(check_pPoolIds))
+        {
+            fprintf(stderr, "fatal: pPoolIds inconsistent between guest and host\n");
+        }
+        stream->read((uint64_t*)pPoolIds, (*(pPoolIdCount)) * sizeof(uint64_t));
+    }
+    ++encodeCount;;
+    if (0 == encodeCount % POOL_CLEAR_INTERVAL)
+    {
+        pool->freeAll();
+        stream->clearPool();
+    }
+    if (!queueSubmitWithCommandsEnabled && doLock) this->unlock();
+}
+
 #endif
 #ifdef VK_KHR_acceleration_structure
 VkResult VkEncoder::vkCreateAccelerationStructureKHR(
