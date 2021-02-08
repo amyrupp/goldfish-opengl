@@ -1,0 +1,138 @@
+// Copyright (C) 2021 The Android Open Source Project
+// Copyright (C) 2021 Google Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+#include "DescriptorSetVirtualization.h"
+
+namespace goldfish_vk {
+
+void clearReifiedDescriptorSet(ReifiedDescriptorSet* set) {
+    set->pool = VK_NULL_HANDLE;
+    set->setLayout = VK_NULL_HANDLE;
+    set->poolId = -1;
+    set->allocationPending = false;
+    set->allWrites.clear();
+    set->pendingWriteArrayRanges.clear();
+}
+
+void initDescriptorWriteTable(const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, DescriptorWriteTable& table) {
+    uint32_t highestBindingNumber = 0;
+
+    for (uint32_t i = 0; i < layoutBindings.size(); ++i) {
+        if (layoutBindings[i].binding > highestBindingNumber) {
+            highestBindingNumber = layoutBindings[i].binding;
+        }
+    }
+
+    std::vector<uint32_t> countsEachBinding(highestBindingNumber + 1, 0);
+
+    for (uint32_t i = 0; i < layoutBindings.size(); ++i) {
+        countsEachBinding[layoutBindings[i].binding] =
+            layoutBindings[i].descriptorCount;
+    }
+
+    table.resize(countsEachBinding.size());
+
+    for (uint32_t i = 0; i < table.size(); ++i) {
+        table[i].resize(countsEachBinding[i]);
+
+        for (uint32_t j = 0; j < countsEachBinding[i]; ++j) {
+            table[i][j].type = DescriptorWriteType::Empty;
+            table[i][j].dstArrayElement = 0;
+        }
+    }
+}
+
+void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSetLayout setLayout, const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, ReifiedDescriptorSet* set) {
+    clearReifiedDescriptorSet(set);
+
+    initDescriptorWriteTable(layoutBindings, set->allWrites);
+
+    set->pool = pool;
+    set->setLayout = setLayout;
+}
+
+bool isDescriptorTypeImageInfo(VkDescriptorType descType) {
+    return (descType == VK_DESCRIPTOR_TYPE_SAMPLER) ||
+           (descType == VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) ||
+           (descType == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE) ||
+           (descType == VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) ||
+           (descType == VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT);
+}
+
+bool isDescriptorTypeBufferInfo(VkDescriptorType descType) {
+    return (descType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER) ||
+           (descType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC) ||
+           (descType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) ||
+           (descType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC);
+}
+
+bool isDescriptorTypeBufferView(VkDescriptorType descType) {
+    return (descType == VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER) ||
+           (descType == VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER);
+}
+
+bool isDescriptorTypeInlineUniformBlock(VkDescriptorType descType) {
+    return descType == VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK_EXT;
+}
+
+bool isDescriptorTypeAccelerationStructure(VkDescriptorType descType) {
+    return descType == VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR;
+}
+
+void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescriptorSet* toWrite) {
+    VkDescriptorType descType = write->descriptorType;
+    uint32_t dstBinding = write->dstBinding;
+    uint32_t dstArrayElement = write->dstArrayElement;
+    uint32_t descriptorCount = write->descriptorCount;;
+
+    DescriptorWriteTable& table = toWrite->allWrites;
+    auto& arrayEntries = table[dstBinding];
+
+    if (isDescriptorTypeImageInfo(descType)) {
+        auto& entry = arrayEntries[dstArrayElement];
+        entry.type = DescriptorWriteType::ImageInfo;
+        memcpy(&entry.imageInfo, write->pImageInfo, sizeof(VkDescriptorImageInfo));
+    } else if (isDescriptorTypeBufferInfo(descType)) {
+        auto& entry = arrayEntries[dstArrayElement];
+        entry.type = DescriptorWriteType::BufferInfo;
+        memcpy(&entry.bufferInfo, write->pBufferInfo, sizeof(VkDescriptorBufferInfo));
+    } else if (isDescriptorTypeBufferView(descType)) {
+        auto& entry = arrayEntries[dstArrayElement];
+        entry.type = DescriptorWriteType::BufferView;
+        memcpy(&entry.bufferView, write->pTexelBufferView, sizeof(VkBufferView));
+    } else if (isDescriptorTypeInlineUniformBlock(descType)) {
+        // TODO
+        // Look for pNext inline uniform block
+        // Append new DescriptorWrite entry that holds the buffer
+    } else if (isDescriptorTypeAccelerationStructure(descType)) {
+        // TODO
+        // Look for pNext acceleration structure
+        // Append new DescriptorWrite entry that holds it
+    } else {
+        return;
+    }
+}
+
+void doEmulatedDescriptorCopy(const VkCopyDescriptorSet* copy, const ReifiedDescriptorSet* src, ReifiedDescriptorSet* dst) {
+    const DescriptorWriteTable& srcTable = src->allWrites;
+    DescriptorWriteTable& dstTable = dst->allWrites;
+
+    for (uint32_t i = 0; i < copy->descriptorCount; ++i) {
+        // TODO: Copy subparts of inline uniform blocks and acceleration structures
+        dstTable[copy->dstBinding][copy->dstArrayElement + i] =
+            srcTable[copy->srcBinding][copy->srcArrayElement + i];
+    }
+}
+
+} // namespace goldfish_vk
