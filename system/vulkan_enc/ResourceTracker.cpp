@@ -17,7 +17,9 @@
 
 #include "Resources.h"
 #include "CommandBufferStagingStream.h"
+#include "DescriptorSetVirtualization.h"
 
+#include "android/base/containers/EntityManager.h"
 #include "android/base/Optional.h"
 #include "android/base/threads/AndroidWorkPool.h"
 
@@ -405,11 +407,14 @@ public:
     struct VkDescriptorPool_Info {
         std::unordered_set<VkDescriptorSet> allocedSets;
         VkDescriptorPoolCreateFlags createFlags;
+
+        android::base::EntityManager<32, 16, 16, uint32_t> poolIdAllocator;
     };
 
     struct VkDescriptorSet_Info {
         VkDescriptorPool pool;
         std::vector<bool> bindingIsImmutableSampler;
+        ReifiedDescriptorSet reified;
     };
 
     struct VkDescriptorSetLayout_Info {
@@ -685,6 +690,8 @@ public:
                           VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) &&
                     binding.pImmutableSamplers;
             }
+
+            initializeReifiedDescriptorSet(ci->descriptorPool, setLayout, layoutInfo.bindings, &setInfo.reified);
         }
     }
 
@@ -5585,26 +5592,6 @@ public:
         *pAddress = (uint64_t)(uintptr_t)userPtr;
 
         return input_result;
-    }
-
-    bool isDescriptorTypeImageInfo(VkDescriptorType descType) {
-        return (descType == VK_DESCRIPTOR_TYPE_SAMPLER) ||
-               (descType == VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) ||
-               (descType == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE) ||
-               (descType == VK_DESCRIPTOR_TYPE_STORAGE_IMAGE) ||
-               (descType == VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT);
-    }
-
-    bool isDescriptorTypeBufferInfo(VkDescriptorType descType) {
-        return (descType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER) ||
-               (descType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC) ||
-               (descType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) ||
-               (descType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC);
-    }
-
-    bool isDescriptorTypeBufferView(VkDescriptorType descType) {
-        return (descType == VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER) ||
-               (descType == VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER);
     }
 
     VkResult initDescriptorUpdateTemplateBuffers(
