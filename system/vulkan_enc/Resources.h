@@ -47,6 +47,7 @@ struct goldfish_vk_object_list {
         struct goldfish_vk_object_list* poolObjects; \
         struct goldfish_vk_object_list* subObjects; \
         struct goldfish_vk_object_list* superObjects; \
+        void* userPtr; \
     }; \
 
 #define GOLDFISH_VK_DEFINE_TRIVIAL_NON_DISPATCHABLE_HANDLE_STRUCT(type) \
@@ -55,6 +56,7 @@ struct goldfish_vk_object_list {
         struct goldfish_vk_object_list* poolObjects; \
         struct goldfish_vk_object_list* subObjects; \
         struct goldfish_vk_object_list* superObjects; \
+        void* userPtr; \
     }; \
 
 #define GOLDFISH_VK_NEW_FROM_HOST_DECL(type) \
