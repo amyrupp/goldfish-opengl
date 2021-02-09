@@ -14,6 +14,8 @@
 // limitations under the License.
 #pragma once
 
+#include "android/base/containers/EntityManager.h"
+
 #include <vulkan/vulkan.h>
 
 #include <vector>
@@ -31,6 +33,7 @@ enum DescriptorWriteType {
 
 struct DescriptorWrite {
     DescriptorWriteType type;
+    VkDescriptorType descriptorType;
 
     uint32_t dstArrayElement; // Only used for inlineUniformBlock and accelerationStructure.
 
@@ -65,6 +68,12 @@ struct ReifiedDescriptorSet {
 
     // Indexed first by binding number
     DescriptorWriteDstArrayRangeTable pendingWriteArrayRanges;
+};
+
+using DescriptorPoolIdAllocator = android::base::EntityManager<32, 16, 16, uint32_t>;
+struct DescriptorPoolAllocationInfo {
+    VkDevice device;
+    DescriptorPoolIdAllocator allocator;
 };
 
 void clearReifiedDescriptorSet(ReifiedDescriptorSet* set);

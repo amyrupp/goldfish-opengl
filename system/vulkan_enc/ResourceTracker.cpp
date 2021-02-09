@@ -407,14 +407,11 @@ public:
     struct VkDescriptorPool_Info {
         std::unordered_set<VkDescriptorSet> allocedSets;
         VkDescriptorPoolCreateFlags createFlags;
-
-        android::base::EntityManager<32, 16, 16, uint32_t> poolIdAllocator;
     };
 
     struct VkDescriptorSet_Info {
         VkDescriptorPool pool;
         std::vector<bool> bindingIsImmutableSampler;
-        ReifiedDescriptorSet reified;
     };
 
     struct VkDescriptorSetLayout_Info {
@@ -496,6 +493,11 @@ public:
             eraseObject(&p->subObjects, (void*)cb);
         });
         eraseObjects(&cb->poolObjects);
+
+        if (cb->userPtr) {
+            CommandBufferPendingDescriptorSets* pendingSets = (CommandBufferPendingDescriptorSets*)cb->userPtr;
+            delete pendingSets;
+        }
 
         AutoLock lock(mLock);
         info_VkCommandBuffer.erase(commandBuffer);
@@ -632,6 +634,12 @@ public:
 #endif
 
     void unregister_VkDescriptorSet_locked(VkDescriptorSet set) {
+        struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(set);
+        if (ds->userPtr) {
+            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
+            delete reified;
+        }
+
         auto it = info_VkDescriptorSet.find(set);
         if (it == info_VkDescriptorSet.end()) return;
 
@@ -655,6 +663,37 @@ public:
     void unregister_VkDescriptorSetLayout(VkDescriptorSetLayout setLayout) {
         AutoLock lock(mLock);
         info_VkDescriptorSetLayout.erase(setLayout);
+    }
+
+    VkResult allocAndInitializeEmulatedDescriptorSets(
+        const VkDescriptorSetAllocateInfo* ci,
+        VkDescriptorSet* sets) {
+
+        VkDescriptorPool pool = ci->descriptorPool;
+        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
+        DescriptorPoolAllocationInfo* allocInfo = (DescriptorPoolAllocationInfo*)dp->userPtr;
+        DescriptorPoolIdAllocator* idAlloc = &(allocInfo->allocator);
+
+        // TODO: Validate allocation
+        for (uint32_t i =0 ; i < ci->descriptorSetCount; ++i) {
+            uint32_t id = idAlloc->add(/* value */ 1, /* type */1);
+            VkDescriptorSet newSet = new_from_host_VkDescriptorSet((VkDescriptorSet)id);
+
+            ReifiedDescriptorSet* newReified = new ReifiedDescriptorSet;
+            newReified->poolId = id;
+            newReified->allocationPending = true;
+
+            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(newSet);
+            ds->userPtr = newReified;
+            register_VkDescriptorSet(newSet);
+
+            sets[i] = newSet;
+        }
+
+        AutoLock lock(mLock);
+        initDescriptorSetStateLocked(ci, sets);
+
+        return VK_SUCCESS;
     }
 
     void initDescriptorSetStateLocked(const VkDescriptorSetAllocateInfo* ci, const VkDescriptorSet* sets) {
@@ -691,7 +730,9 @@ public:
                     binding.pImmutableSamplers;
             }
 
-            initializeReifiedDescriptorSet(ci->descriptorPool, setLayout, layoutInfo.bindings, &setInfo.reified);
+            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(sets[i]);
+            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
+            initializeReifiedDescriptorSet(ci->descriptorPool, setLayout, layoutInfo.bindings, reified);
         }
     }
 
@@ -733,9 +774,21 @@ public:
         return res;
     }
 
+    void freeDescriptorSetsIfHostAllocated(VkEncoder* enc, VkDevice device, uint32_t descriptorSetCount, const VkDescriptorSet* sets) {
+        for (uint32_t i = 0; i < descriptorSetCount; ++i) {
+            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(sets[i]);
+            if (ds->userPtr) {
+                ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
+                if (!reified->allocationPending) {
+                    enc->vkFreeDescriptorSets(device, reified->pool, 1, &sets[i], false /* no lock */);
+                }
+            }
+        }
+    }
+
     // Also unregisters underlying descriptor sets
     // and deletes their guest-side wrapped handles.
-    void clearDescriptorPoolLocked(VkDescriptorPool pool) {
+    void clearDescriptorPoolLocked(VkEncoder* enc, VkDevice device, VkDescriptorPool pool) {
         auto it = info_VkDescriptorPool.find(pool);
         if (it == info_VkDescriptorPool.end()) return;
 
@@ -752,7 +805,6 @@ public:
 
     void unregister_VkDescriptorPool(VkDescriptorPool pool) {
         AutoLock lock(mLock);
-        clearDescriptorPoolLocked(pool);
         info_VkDescriptorPool.erase(pool);
     }
 
@@ -4531,6 +4583,13 @@ public:
         if (res != VK_SUCCESS) return res;
 
         AutoLock lock(mLock);
+        VkDescriptorPool pool = *pDescriptorPool;
+
+        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
+        DescriptorPoolAllocationInfo* allocationInfo = new DescriptorPoolAllocationInfo;
+        allocationInfo->device = device;
+        dp->userPtr = allocationInfo;
+
         auto it = info_VkDescriptorPool.find(*pDescriptorPool);
         if (it == info_VkDescriptorPool.end()) return res;
 
@@ -4548,6 +4607,14 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
+        clearDescriptorPoolLocked(enc, device, descriptorPool);
+
+        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(descriptorPool);
+
+        DescriptorPoolAllocationInfo* allocationInfo =
+            (DescriptorPoolAllocationInfo*)dp->userPtr;
+        delete allocationInfo;
+
         enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator, true /* do lock */);
     }
 
@@ -4564,8 +4631,13 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
+        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(descriptorPool);
+        DescriptorPoolAllocationInfo* allocationInfo =
+            (DescriptorPoolAllocationInfo*)dp->userPtr;
+        allocationInfo->allocator.clear();
+
         AutoLock lock(mLock);
-        clearDescriptorPoolLocked(descriptorPool);
+        clearDescriptorPoolLocked(enc, device, descriptorPool);
         return res;
     }
 
@@ -4578,13 +4650,15 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        VkResult res = enc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets, true /* do lock */);
+        return allocAndInitializeEmulatedDescriptorSets(pAllocateInfo, pDescriptorSets);
 
-        if (res != VK_SUCCESS) return res;
+        // VkResult res = enc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets, true /* do lock */);
 
-        AutoLock lock(mLock);
-        initDescriptorSetStateLocked(pAllocateInfo, pDescriptorSets);
-        return res;
+        // if (res != VK_SUCCESS) return res;
+
+        // AutoLock lock(mLock);
+        // initDescriptorSetStateLocked(pAllocateInfo, pDescriptorSets);
+        // return VK_SUCCESS;
     }
 
     VkResult on_vkFreeDescriptorSets(
@@ -4618,10 +4692,24 @@ public:
             if (toActuallyFree.empty()) return VK_SUCCESS;
         }
 
-        return enc->vkFreeDescriptorSets(
-            device, descriptorPool,
-            (uint32_t)toActuallyFree.size(),
-            toActuallyFree.data(), true /* do lock */);
+        VkResult res = VK_SUCCESS;
+
+        // Give their IDs back to the pool
+        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(descriptorPool);
+        DescriptorPoolAllocationInfo* allocationInfo =
+            (DescriptorPoolAllocationInfo*)dp->userPtr;
+        DescriptorPoolIdAllocator* idAlloc = &allocationInfo->allocator;
+        for (uint32_t i = 0; i < descriptorSetCount; ++i) {
+            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(toActuallyFree[i]);
+            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds;
+            uint32_t id = reified->poolId;
+            idAlloc->remove(id);
+        }
+
+        // Did we end up allocating them on the host? Free them if so.
+        // At this point, our descriptor pool can already free individual sets.
+        freeDescriptorSetsIfHostAllocated(enc, device, (uint32_t)toActuallyFree.size(), toActuallyFree.data());
+        return res;
     }
 
     VkResult on_vkCreateDescriptorSetLayout(
@@ -4662,6 +4750,21 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
+        {
+            for (uint32_t i = 0; i < descriptorWriteCount; ++i) {
+                VkDescriptorSet set = pDescriptorWrites[i].dstSet;
+                ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(set)->userPtr;
+                doEmulatedDescriptorWrite(&pDescriptorWrites[i], reified);
+            }
+
+            for (uint32_t i = 0; i < descriptorCopyCount; ++i) {
+                ReifiedDescriptorSet* srcReified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(pDescriptorCopies[i].srcSet)->userPtr;
+                ReifiedDescriptorSet* dstReified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(pDescriptorCopies[i].dstSet)->userPtr;
+
+                doEmulatedDescriptorCopy(&pDescriptorCopies[i], srcReified, dstReified);
+            }
+        }
+
         std::vector<std::vector<VkDescriptorImageInfo>> imageInfosPerWrite(
             descriptorWriteCount);
 
@@ -4677,9 +4780,12 @@ public:
             }
         }
 
-        enc->vkUpdateDescriptorSets(
-            device, descriptorWriteCount, writesWithSuppressedSamplers.data(),
-            descriptorCopyCount, pDescriptorCopies, true /* do lock */);
+        // TODO: Skip driver call if we commit to emulating the operations
+        return;
+
+        // enc->vkUpdateDescriptorSets(
+        //     device, descriptorWriteCount, writesWithSuppressedSamplers.data(),
+        //     descriptorCopyCount, pDescriptorCopies, true /* do lock */);
     }
 
     void on_vkDestroyImage(
@@ -5193,6 +5299,132 @@ public:
 #endif
     }
 
+    struct CommandBufferPendingDescriptorSets {
+        std::unordered_set<VkDescriptorSet> sets;
+    };
+
+    void commitDescriptorSetUpdates(void* context, VkQueue queue, VkCommandBuffer commandBuffer) {
+        VkEncoder* enc = (VkEncoder*)context;
+
+        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+
+        if (!cb->userPtr) return; // No descriptors to update.
+
+        CommandBufferPendingDescriptorSets* pendingDescriptorSets =
+            (CommandBufferPendingDescriptorSets*)(cb->userPtr);
+
+        if (pendingDescriptorSets->sets.empty()) return; // No descriptors to update.
+
+        std::unordered_map<VkDescriptorPool, uint32_t> poolSet;
+        std::vector<VkDescriptorPool> pools;
+        std::vector<VkDescriptorSetLayout> setLayouts;
+        std::vector<uint32_t> poolIds;
+        std::vector<uint32_t> descriptorSetWhichPool;
+        std::vector<uint32_t> pendingAllocations;
+        std::vector<uint32_t> writeStartingIndices;
+        std::vector<VkWriteDescriptorSet> writesForHost;
+
+        uint32_t poolIndex = 0;
+        uint32_t currentWriteIndex = 0;
+        for (auto set : pendingDescriptorSets->sets) {
+            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)(as_goldfish_VkDescriptorSet(set)->userPtr);
+            VkDescriptorPool pool = reified->pool;
+
+            auto it = poolSet.find(pool);
+            if (it == poolSet.end()) {
+                poolSet[pool] = poolIndex;
+                descriptorSetWhichPool.push_back(poolIndex);
+                pools.push_back(pool);
+                ++poolIndex;
+            } else {
+                uint32_t savedPoolIndex = it->second;
+                descriptorSetWhichPool.push_back(savedPoolIndex);
+            }
+
+            poolIds.push_back(reified->poolId);
+            pendingAllocations.push_back(reified->allocationPending ? 1 : 0);
+            writeStartingIndices.push_back(currentWriteIndex);
+
+            // Host should allocate on pending write anyway from here.
+            reified->allocationPending = false;
+
+            auto& writes = reified->allWrites;
+
+            for (int i = 0; i < writes.size(); ++i) {
+                uint32_t binding = i;
+
+                for (int j = 0; j < writes[i].size(); ++j) {
+                    auto& write = writes[i][j];
+
+                    uint32_t dstArrayElement = 0;
+
+                    VkDescriptorImageInfo* imageInfo = nullptr;
+                    VkDescriptorBufferInfo* bufferInfo = nullptr;
+                    VkBufferView* bufferView = nullptr;
+
+                    switch (write.type) {
+                        case DescriptorWriteType::Empty:
+                            break;
+                        case DescriptorWriteType::ImageInfo:
+                            dstArrayElement = j;
+                            imageInfo = &write.imageInfo;
+                            break;
+                        case DescriptorWriteType::BufferInfo:
+                            dstArrayElement = j;
+                            bufferInfo = &write.bufferInfo;
+                            break;
+                        case DescriptorWriteType::BufferView:
+                            dstArrayElement = j;
+                            bufferView = &write.bufferView;
+                            break;
+                        case DescriptorWriteType::InlineUniformBlock:
+                        case DescriptorWriteType::AccelerationStructure:
+                            // TODO
+                            ALOGE("Encountered pending inline uniform block or acceleration structure desc write, abort (NYI)\n");
+                            abort();
+                        default:
+                            break;
+
+                    }
+
+                    VkWriteDescriptorSet forHost = {
+                        VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, 0 /* TODO: inline uniform block */,
+                        set,
+                        binding,
+                        dstArrayElement,
+                        1,
+                        write.descriptorType,
+                        imageInfo,
+                        bufferInfo,
+                        bufferView,
+                    };
+
+                    writesForHost.push_back(forHost);
+                    ++currentWriteIndex;
+
+                    // Set it back to empty.
+                    write.type = DescriptorWriteType::Empty;
+                }
+            }
+
+        }
+
+        enc->vkQueueCommitDescriptorSetUpdatesGOOGLE(
+            queue, 
+            (uint32_t)pools.size(), pools.data(),
+            (uint32_t)pendingDescriptorSets->sets.size(),
+            setLayouts.data(),
+            poolIds.data(),
+            descriptorSetWhichPool.data(),
+            pendingAllocations.data(),
+            writeStartingIndices.data(),
+            (uint32_t)writesForHost.size(),
+            writesForHost.data(),
+            false /* no lock */);
+
+        pendingDescriptorSets->sets.clear();
+    }
+
     void flushCommandBufferPendingCommandsBottomUp(void* context, VkQueue queue, const std::vector<VkCommandBuffer>& workingSet) {
         if (workingSet.empty()) return;
 
@@ -5220,6 +5452,9 @@ public:
             // There's no pending commands here, skip. (case 2, stream created but no new recordings)
             if (!written) continue;
 
+            // Commit descriptor updates here, before recording the commands on the host.
+            commitDescriptorSetUpdates(context, queue, cmdbuf);
+
             // There are pending commands to flush.
             VkEncoder* enc = (VkEncoder*)context;
             enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, written, (const void*)writtenPtr, true /* do lock */);
@@ -5246,6 +5481,7 @@ public:
                 toFlush.push_back(pSubmits[i].pCommandBuffers[j]);
             }
         }
+
         flushCommandBufferPendingCommandsBottomUp(context, queue, toFlush);
         for (auto cb : toFlush) {
             resetCommandBufferPendingTopology(cb);
@@ -5257,7 +5493,6 @@ public:
         VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits, VkFence fence) {
         AEMU_SCOPED_TRACE("on_vkQueueSubmit");
 
-        // Send command buffers to the host here
         flushStagingStreams(context, queue, submitCount, pSubmits);
 
         std::vector<VkSemaphore> pre_signal_semaphores;
@@ -6136,6 +6371,48 @@ public:
         enc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers, true /* do lock */);
     }
 
+    void addPendingDescriptorSets(VkCommandBuffer commandBuffer, uint32_t descriptorSetCount, const VkDescriptorSet* pDescriptorSets) {
+        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+
+        if (!cb->userPtr) {
+            CommandBufferPendingDescriptorSets* newPendingSets =
+                new CommandBufferPendingDescriptorSets;
+            cb->userPtr = newPendingSets;
+        }
+
+        CommandBufferPendingDescriptorSets* pendingSets =
+            (CommandBufferPendingDescriptorSets*)cb->userPtr;
+
+        for (uint32_t i = 0; i < descriptorSetCount; ++i) {
+            pendingSets->sets.insert(pDescriptorSets[i]);
+        }
+    }
+
+    void on_vkCmdBindDescriptorSets(
+        void* context,
+        VkCommandBuffer commandBuffer,
+        VkPipelineBindPoint pipelineBindPoint,
+        VkPipelineLayout layout,
+        uint32_t firstSet,
+        uint32_t descriptorSetCount,
+        const VkDescriptorSet* pDescriptorSets,
+        uint32_t dynamicOffsetCount,
+        const uint32_t* pDynamicOffsets) {
+
+        VkEncoder* enc = (VkEncoder*)context;
+        addPendingDescriptorSets(commandBuffer, descriptorSetCount, pDescriptorSets);
+        enc->vkCmdBindDescriptorSets(
+            commandBuffer,
+            pipelineBindPoint,
+            layout,
+            firstSet,
+            descriptorSetCount,
+            pDescriptorSets,
+            dynamicOffsetCount,
+            pDynamicOffsets,
+            false /* no lock */);
+    }
+
     uint32_t getApiVersionFromInstance(VkInstance instance) const {
         AutoLock lock(mLock);
         uint32_t api = kDefaultApiVersion;
@@ -6192,6 +6469,11 @@ public:
             sStaging.pushStaging((CommandBufferStagingStream*)cb->privateStream, cb->privateEncoder);
             cb->privateEncoder = nullptr;
             cb->privateStream = nullptr;
+        }
+
+        if (cb->userPtr) {
+            CommandBufferPendingDescriptorSets* pendingSets = (CommandBufferPendingDescriptorSets*)cb->userPtr;
+            pendingSets->sets.clear();
         }
 
         if (alsoResetPrimaries) {
@@ -7215,6 +7497,28 @@ void ResourceTracker::on_vkCmdExecuteCommands(
     const VkCommandBuffer* pCommandBuffers) {
     mImpl->on_vkCmdExecuteCommands(
         context, commandBuffer, commandBufferCount, pCommandBuffers);
+}
+
+void ResourceTracker::on_vkCmdBindDescriptorSets(
+    void* context,
+    VkCommandBuffer commandBuffer,
+    VkPipelineBindPoint pipelineBindPoint,
+    VkPipelineLayout layout,
+    uint32_t firstSet,
+    uint32_t descriptorSetCount,
+    const VkDescriptorSet* pDescriptorSets,
+    uint32_t dynamicOffsetCount,
+    const uint32_t* pDynamicOffsets) {
+    mImpl->on_vkCmdBindDescriptorSets(
+        context,
+        commandBuffer,
+        pipelineBindPoint, 
+        layout,
+        firstSet,
+        descriptorSetCount,
+        pDescriptorSets,
+        dynamicOffsetCount,
+        pDynamicOffsets);
 }
 
 void ResourceTracker::deviceMemoryTransform_tohost(
