@@ -54,12 +54,14 @@ void initDescriptorWriteTable(const std::vector<VkDescriptorSetLayoutBinding>& l
 }
 
 void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSetLayout setLayout, const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, ReifiedDescriptorSet* set) {
-    clearReifiedDescriptorSet(set);
+
+    set->pendingWriteArrayRanges.clear();
 
     initDescriptorWriteTable(layoutBindings, set->allWrites);
 
     set->pool = pool;
     set->setLayout = setLayout;
+    set->allocationPending = true;
 }
 
 bool isDescriptorTypeImageInfo(VkDescriptorType descType) {
@@ -94,23 +96,32 @@ void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescrip
     VkDescriptorType descType = write->descriptorType;
     uint32_t dstBinding = write->dstBinding;
     uint32_t dstArrayElement = write->dstArrayElement;
-    uint32_t descriptorCount = write->descriptorCount;;
+    uint32_t descriptorCount = write->descriptorCount;
 
     DescriptorWriteTable& table = toWrite->allWrites;
     auto& arrayEntries = table[dstBinding];
 
     if (isDescriptorTypeImageInfo(descType)) {
-        auto& entry = arrayEntries[dstArrayElement];
-        entry.type = DescriptorWriteType::ImageInfo;
-        memcpy(&entry.imageInfo, write->pImageInfo, sizeof(VkDescriptorImageInfo));
+        for (uint32_t i = 0; i < descriptorCount; ++i) {
+            auto& entry = arrayEntries[dstArrayElement + i];
+            entry.imageInfo = write->pImageInfo[i];
+            entry.type = DescriptorWriteType::ImageInfo;
+            entry.descriptorType = descType;
+        }
     } else if (isDescriptorTypeBufferInfo(descType)) {
-        auto& entry = arrayEntries[dstArrayElement];
-        entry.type = DescriptorWriteType::BufferInfo;
-        memcpy(&entry.bufferInfo, write->pBufferInfo, sizeof(VkDescriptorBufferInfo));
+        for (uint32_t i = 0; i < descriptorCount; ++i) {
+            auto& entry = arrayEntries[dstArrayElement + i];
+            entry.bufferInfo = write->pBufferInfo[i];
+            entry.type = DescriptorWriteType::BufferInfo;
+            entry.descriptorType = descType;
+        }
     } else if (isDescriptorTypeBufferView(descType)) {
-        auto& entry = arrayEntries[dstArrayElement];
-        entry.type = DescriptorWriteType::BufferView;
-        memcpy(&entry.bufferView, write->pTexelBufferView, sizeof(VkBufferView));
+        for (uint32_t i = 0; i < descriptorCount; ++i) {
+            auto& entry = arrayEntries[dstArrayElement + i];
+            entry.bufferView = write->pTexelBufferView[i];
+            entry.type = DescriptorWriteType::BufferView;
+            entry.descriptorType = descType;
+        }
     } else if (isDescriptorTypeInlineUniformBlock(descType)) {
         // TODO
         // Look for pNext inline uniform block
@@ -128,10 +139,18 @@ void doEmulatedDescriptorCopy(const VkCopyDescriptorSet* copy, const ReifiedDesc
     const DescriptorWriteTable& srcTable = src->allWrites;
     DescriptorWriteTable& dstTable = dst->allWrites;
 
+    // src/dst may be the same descriptor set, so we need to create a temporary array for that case.
+    // (TODO: Maybe just notice the pointers are the same? can aliasing in any other way happen?)
+
+    std::vector<DescriptorWrite> toCopy;
     for (uint32_t i = 0; i < copy->descriptorCount; ++i) {
         // TODO: Copy subparts of inline uniform blocks and acceleration structures
+        toCopy.push_back(srcTable[copy->srcBinding][copy->srcArrayElement + i]);
+    }
+
+    for (uint32_t i = 0; i < copy->descriptorCount; ++i) {
         dstTable[copy->dstBinding][copy->dstArrayElement + i] =
-            srcTable[copy->srcBinding][copy->srcArrayElement + i];
+            toCopy[i];
     }
 }
 
