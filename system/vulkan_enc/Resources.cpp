@@ -46,6 +46,7 @@ extern "C" {
         res->poolObjects = 0; \
         res->subObjects = 0; \
         res->superObjects = 0; \
+        res->userPtr = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -57,6 +58,7 @@ extern "C" {
         res->poolObjects = 0; \
         res->subObjects = 0; \
         res->superObjects = 0; \
+        res->userPtr = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -101,6 +103,7 @@ extern "C" {
         res->poolObjects = 0; \
         res->subObjects = 0; \
         res->superObjects = 0; \
+        res->userPtr = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
@@ -113,6 +116,7 @@ extern "C" {
         res->poolObjects = 0; \
         res->subObjects = 0; \
         res->superObjects = 0; \
+        res->userPtr = 0; \
         return reinterpret_cast<type>(res); \
     } \
 
