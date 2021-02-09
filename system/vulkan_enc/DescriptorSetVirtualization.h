@@ -14,8 +14,11 @@
 // limitations under the License.
 #pragma once
 
+#include "android/base/containers/EntityManager.h"
+
 #include <vulkan/vulkan.h>
 
+#include <unordered_set>
 #include <vector>
 
 namespace goldfish_vk {
@@ -31,6 +34,7 @@ enum DescriptorWriteType {
 
 struct DescriptorWrite {
     DescriptorWriteType type;
+    VkDescriptorType descriptorType;
 
     uint32_t dstArrayElement; // Only used for inlineUniformBlock and accelerationStructure.
 
@@ -57,7 +61,7 @@ using DescriptorWriteDstArrayRangeTable = std::vector<std::vector<DescriptorWrit
 struct ReifiedDescriptorSet {
     VkDescriptorPool pool;
     VkDescriptorSetLayout setLayout;
-    uint32_t poolId;
+    uint64_t poolId;
     bool allocationPending;
 
     // Indexed first by binding number
@@ -65,6 +69,16 @@ struct ReifiedDescriptorSet {
 
     // Indexed first by binding number
     DescriptorWriteDstArrayRangeTable pendingWriteArrayRanges;
+};
+
+using DescriptorPoolIdAllocator = android::base::EntityManager<32, 16, 16, uint32_t>;
+struct DescriptorPoolAllocationInfo {
+    VkDevice device;
+
+    DescriptorPoolIdAllocator allocator;
+
+    std::vector<uint64_t> freePoolIds;
+    std::vector<uint64_t> allocedPoolIds;
 };
 
 void clearReifiedDescriptorSet(ReifiedDescriptorSet* set);
@@ -81,5 +95,29 @@ bool isDescriptorTypeAccelerationStructure(VkDescriptorType descType);
 
 void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescriptorSet* toWrite);
 void doEmulatedDescriptorCopy(const VkCopyDescriptorSet* copy, const ReifiedDescriptorSet* src, ReifiedDescriptorSet* dst);
+
+void doEmulatedDescriptorImageInfoWriteFromTemplate(
+    VkDescriptorType descType,
+    uint32_t binding,
+    uint32_t dstArrayElement,
+    uint32_t count,
+    const VkDescriptorImageInfo* imageInfos,
+    ReifiedDescriptorSet* set);
+
+void doEmulatedDescriptorBufferInfoWriteFromTemplate(
+    VkDescriptorType descType,
+    uint32_t binding,
+    uint32_t dstArrayElement,
+    uint32_t count,
+    const VkDescriptorBufferInfo* bufferInfos,
+    ReifiedDescriptorSet* set);
+
+void doEmulatedDescriptorBufferViewWriteFromTemplate(
+    VkDescriptorType descType,
+    uint32_t binding,
+    uint32_t dstArrayElement,
+    uint32_t count,
+    const VkBufferView* bufferViews,
+    ReifiedDescriptorSet* set);
 
 } // namespace goldfish_vk
