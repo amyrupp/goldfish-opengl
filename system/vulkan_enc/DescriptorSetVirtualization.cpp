@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 #include "DescriptorSetVirtualization.h"
+#include "Resources.h"
 
 namespace goldfish_vk {
 
@@ -53,15 +54,33 @@ void initDescriptorWriteTable(const std::vector<VkDescriptorSetLayoutBinding>& l
     }
 }
 
-void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSetLayout setLayout, const std::vector<VkDescriptorSetLayoutBinding>& layoutBindings, ReifiedDescriptorSet* set) {
+static void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSetLayout setLayout, ReifiedDescriptorSet* set) {
 
     set->pendingWriteArrayRanges.clear();
 
-    initDescriptorWriteTable(layoutBindings, set->allWrites);
+    const auto& layoutInfo = *(as_goldfish_VkDescriptorSetLayout(setLayout)->layoutInfo);
+
+    initDescriptorWriteTable(layoutInfo.bindings, set->allWrites);
+
+    for (size_t i = 0; i < layoutInfo.bindings.size(); ++i) {
+        // Bindings can be sparsely defined
+        const auto& binding = layoutInfo.bindings[i];
+        uint32_t bindingIndex = binding.binding;
+        if (set->bindingIsImmutableSampler.size() <= bindingIndex) {
+            set->bindingIsImmutableSampler.resize(bindingIndex + 1, false);
+        }
+        set->bindingIsImmutableSampler[bindingIndex] =
+            binding.descriptorCount > 0 &&
+            (binding.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLER ||
+             binding.descriptorType ==
+             VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) &&
+            binding.pImmutableSamplers;
+    }
 
     set->pool = pool;
     set->setLayout = setLayout;
     set->allocationPending = true;
+    set->bindings = layoutInfo.bindings;
 }
 
 bool isDescriptorTypeImageInfo(VkDescriptorType descType) {
@@ -225,6 +244,224 @@ void doEmulatedDescriptorBufferViewWriteFromTemplate(
         entry.type = DescriptorWriteType::BufferView;
         entry.descriptorType = descType;
     }
+}
+
+static bool isBindingFeasibleForAlloc(
+    const DescriptorPoolAllocationInfo::DescriptorCountInfo& countInfo,
+    const VkDescriptorSetLayoutBinding& binding) {
+
+    if (binding.descriptorCount && (countInfo.type != binding.descriptorType)) {
+        return false;
+    }
+
+    uint32_t availDescriptorCount =
+        countInfo.descriptorCount - countInfo.used;
+
+    if (availDescriptorCount < binding.descriptorCount) {
+        ALOGE("%s: Ran out of descriptors of type 0x%x. "
+              "Wanted %u from layout but "
+              "we only have %u free (total in pool: %u)\n", __func__,
+              binding.descriptorType,
+              binding.descriptorCount,
+              countInfo.descriptorCount - countInfo.used,
+              countInfo.descriptorCount);
+        return false;
+    }
+
+    return true;
+}
+
+static bool isBindingFeasibleForFree(
+    const DescriptorPoolAllocationInfo::DescriptorCountInfo& countInfo,
+    const VkDescriptorSetLayoutBinding& binding) {
+
+    if (countInfo.type != binding.descriptorType) return false;
+    if (countInfo.used < binding.descriptorCount) {
+        ALOGE("%s: Was a descriptor set double freed? "
+              "Ran out of descriptors of type 0x%x. "
+              "Wanted to free %u from layout but "
+              "we only have %u used (total in pool: %u)\n", __func__,
+              binding.descriptorType,
+              binding.descriptorCount,
+              countInfo.used,
+              countInfo.descriptorCount);
+        return false;
+    }
+    return true;
+}
+
+static void allocBindingFeasible(
+    const VkDescriptorSetLayoutBinding& binding,
+    DescriptorPoolAllocationInfo::DescriptorCountInfo& poolState) {
+    poolState.used += binding.descriptorCount;
+}
+
+static void freeBindingFeasible(
+    const VkDescriptorSetLayoutBinding& binding,
+    DescriptorPoolAllocationInfo::DescriptorCountInfo& poolState) {
+    poolState.used -= binding.descriptorCount;
+}
+
+static VkResult validateDescriptorSetAllocation(const VkDescriptorSetAllocateInfo* pAllocateInfo) {
+    VkDescriptorPool pool = pAllocateInfo->descriptorPool;
+    DescriptorPoolAllocationInfo* poolInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
+
+    // Check the number of sets available.
+    auto setsAvailable = poolInfo->maxSets - poolInfo->usedSets;
+
+    if (setsAvailable < pAllocateInfo->descriptorSetCount) {
+        ALOGE("%s: Error: VkDescriptorSetAllocateInfo wants %u sets "
+              "but we only have %u available. "
+              "Bailing with VK_ERROR_OUT_OF_POOL_MEMORY.\n", __func__,
+              pAllocateInfo->descriptorSetCount,
+              setsAvailable);
+        return VK_ERROR_OUT_OF_POOL_MEMORY;
+    }
+
+    // Perform simulated allocation and error out with
+    // VK_ERROR_OUT_OF_POOL_MEMORY if it fails.
+    std::vector<DescriptorPoolAllocationInfo::DescriptorCountInfo> descriptorCountCopy =
+        poolInfo->descriptorCountInfo;
+
+    for (uint32_t i = 0; i < pAllocateInfo->descriptorSetCount; ++i) {
+        if (!pAllocateInfo->pSetLayouts[i]) {
+            ALOGE("%s: Error: Tried to allocate a descriptor set with null set layout.\n", __func__);
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        auto setLayoutInfo = as_goldfish_VkDescriptorSetLayout(pAllocateInfo->pSetLayouts[i])->layoutInfo;
+        if (!setLayoutInfo) {
+            return VK_ERROR_INITIALIZATION_FAILED;
+        }
+
+        for (const auto& binding : setLayoutInfo->bindings) {
+            bool success = false;
+            for (auto& pool : descriptorCountCopy) {
+                if (!isBindingFeasibleForAlloc(pool, binding)) continue;
+
+                success = true;
+                allocBindingFeasible(binding, pool);
+                break;
+            }
+
+            if (!success) {
+                return VK_ERROR_OUT_OF_POOL_MEMORY;
+            }
+        }
+    }
+    return VK_SUCCESS;
+}
+
+static void applyDescriptorSetAllocation(VkDescriptorPool pool, VkDescriptorSetLayout setLayout) {
+    auto allocInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
+    auto setLayoutInfo = as_goldfish_VkDescriptorSetLayout(setLayout)->layoutInfo;
+
+    ++allocInfo->usedSets;
+
+    for (const auto& binding : setLayoutInfo->bindings) {
+        for (auto& countForPool : allocInfo->descriptorCountInfo) {
+            if (!isBindingFeasibleForAlloc(countForPool, binding)) continue;
+            allocBindingFeasible(binding, countForPool);
+            break;
+        }
+    }
+}
+
+void removeDescriptorSetAllocation(VkDescriptorPool pool, const std::vector<VkDescriptorSetLayoutBinding>& bindings) {
+    auto allocInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
+
+    if (0 == allocInfo->usedSets) {
+        ALOGE("%s: Warning: a descriptor set was double freed.\n", __func__);
+        return;
+    }
+
+    --allocInfo->usedSets;
+
+    for (const auto& binding : bindings) {
+        for (auto& countForPool : allocInfo->descriptorCountInfo) {
+            if (!isBindingFeasibleForFree(countForPool, binding)) continue;
+            freeBindingFeasible(binding, countForPool);
+            break;
+        }
+    }
+}
+
+VkResult validateDescriptorSetAllocationAndApplyOnSuccess(const VkDescriptorSetAllocateInfo* pAllocateInfo, VkDescriptorSet* pSets) {
+    VkResult validateRes = validateDescriptorSetAllocation(pAllocateInfo);
+
+    if (validateRes != VK_SUCCESS) return validateRes;
+
+    for (uint32_t i = 0; i < pAllocateInfo->descriptorSetCount; ++i) {
+        applyDescriptorSetAllocation(pAllocateInfo->descriptorPool, pAllocateInfo->pSetLayouts[i]);
+    }
+
+    VkDescriptorPool pool = pAllocateInfo->descriptorPool;
+    DescriptorPoolAllocationInfo* allocInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
+
+    if (allocInfo->freePoolIds.size() < pAllocateInfo->descriptorSetCount) {
+        ALOGE("%s: FATAL: Somehow out of descriptor pool IDs. Wanted %u IDs but only have %u free IDs remaining. The count for maxSets was %u and used was %u\n", __func__,
+                pAllocateInfo->descriptorSetCount,
+                (uint32_t)allocInfo->freePoolIds.size(),
+                allocInfo->maxSets,
+                allocInfo->usedSets);
+        abort();
+    }
+
+    for (uint32_t i = 0 ; i < pAllocateInfo->descriptorSetCount; ++i) {
+        uint64_t id = allocInfo->freePoolIds.back();
+        allocInfo->freePoolIds.pop_back();
+
+        VkDescriptorSet newSet = new_from_host_VkDescriptorSet((VkDescriptorSet)id);
+
+        ReifiedDescriptorSet* newReified = new ReifiedDescriptorSet;
+        newReified->poolId = id;
+        newReified->allocationPending = true;
+
+        as_goldfish_VkDescriptorSet(newSet)->reified = newReified;
+
+        pSets[i] = newSet;
+
+        allocInfo->allocedPoolIds.insert(id);
+        allocInfo->allocedSets.insert(pSets[i]);
+
+        initializeReifiedDescriptorSet(pool, pAllocateInfo->pSetLayouts[i], newReified);
+    }
+
+    return VK_SUCCESS;
+}
+
+bool removeDescriptorSetFromPool(VkDescriptorSet set) {
+    ReifiedDescriptorSet* reified = as_goldfish_VkDescriptorSet(set)->reified;
+
+    VkDescriptorPool pool = reified->pool;
+    DescriptorPoolAllocationInfo* allocInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
+
+    // Look for the set's pool Id in the pool. If not found, then this wasn't really allocated, and bail.
+    if (allocInfo->allocedPoolIds.find(reified->poolId) == allocInfo->allocedPoolIds.end()) {
+        return false;
+    }
+
+    const std::vector<VkDescriptorSetLayoutBinding>& bindings = reified->bindings;
+    removeDescriptorSetAllocation(pool, bindings);
+
+    allocInfo->freePoolIds.push_back(reified->poolId);
+    allocInfo->allocedPoolIds.erase(reified->poolId);
+    allocInfo->allocedSets.erase(set);
+
+    return true;
+}
+
+std::vector<VkDescriptorSet> clearDescriptorPool(VkDescriptorPool pool) {
+    std::vector<VkDescriptorSet> toClear;
+    for (auto set : as_goldfish_VkDescriptorPool(pool)->allocInfo->allocedSets) {
+        toClear.push_back(set);
+    }
+
+    for (auto set: toClear) {
+        removeDescriptorSetFromPool(set);
+    }
+
+    return toClear;
 }
 
 } // namespace goldfish_vk
