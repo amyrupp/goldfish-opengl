@@ -405,17 +405,15 @@ public:
     };
 
     struct VkDescriptorPool_Info {
-        std::unordered_set<VkDescriptorSet> allocedSets;
-        VkDescriptorPoolCreateFlags createFlags;
+        uint32_t unused;
     };
 
     struct VkDescriptorSet_Info {
-        VkDescriptorPool pool;
-        std::vector<bool> bindingIsImmutableSampler;
+        uint32_t unused;
     };
 
     struct VkDescriptorSetLayout_Info {
-        std::vector<VkDescriptorSetLayoutBinding> bindings;
+        uint32_t unused;
     };
 
     struct VkCommandPool_Info {
@@ -635,24 +633,8 @@ public:
 
     void unregister_VkDescriptorSet_locked(VkDescriptorSet set) {
         struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(set);
-        if (ds->userPtr) {
-            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
-            delete reified;
-        }
-
-        auto it = info_VkDescriptorSet.find(set);
-        if (it == info_VkDescriptorSet.end()) return;
-
-        const auto& setInfo = it->second;
-
-        auto poolIt = info_VkDescriptorPool.find(setInfo.pool);
-
+        delete ds->reified;
         info_VkDescriptorSet.erase(set);
-
-        if (poolIt == info_VkDescriptorPool.end()) return;
-
-        auto& poolInfo = poolIt->second;
-        poolInfo.allocedSets.erase(set);
     }
 
     void unregister_VkDescriptorSet(VkDescriptorSet set) {
@@ -662,6 +644,7 @@ public:
 
     void unregister_VkDescriptorSetLayout(VkDescriptorSetLayout setLayout) {
         AutoLock lock(mLock);
+        delete as_goldfish_VkDescriptorSetLayout(setLayout)->layoutInfo;
         info_VkDescriptorSetLayout.erase(setLayout);
     }
 
@@ -669,82 +652,15 @@ public:
         const VkDescriptorSetAllocateInfo* ci,
         VkDescriptorSet* sets) {
 
-        VkDescriptorPool pool = ci->descriptorPool;
-        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
-        DescriptorPoolAllocationInfo* allocInfo = (DescriptorPoolAllocationInfo*)dp->userPtr;
+        VkResult poolAllocResult = validateDescriptorSetAllocationAndApplyOnSuccess(ci, sets);
 
-        if (allocInfo->freePoolIds.size() < ci->descriptorSetCount) {
-            ALOGE("%s: out of descriptor pool memory. Wanted %u sets but only have %u free remaining\n", __func__,
-                    ci->descriptorSetCount,
-                    allocInfo->freePoolIds.size());
+        if (poolAllocResult != VK_SUCCESS) return poolAllocResult;
 
-            return VK_ERROR_OUT_OF_POOL_MEMORY;
-        }
-
-        // TODO: Validate allocation
         for (uint32_t i =0 ; i < ci->descriptorSetCount; ++i) {
-
-            uint64_t id = allocInfo->freePoolIds.back();
-            allocInfo->freePoolIds.pop_back();
-            allocInfo->allocedPoolIds.push_back(id);
-
-            VkDescriptorSet newSet = new_from_host_VkDescriptorSet((VkDescriptorSet)id);
-
-            ReifiedDescriptorSet* newReified = new ReifiedDescriptorSet;
-            newReified->poolId = id;
-            newReified->allocationPending = true;
-
-            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(newSet);
-            ds->userPtr = newReified;
-            register_VkDescriptorSet(newSet);
-
-            sets[i] = newSet;
+            register_VkDescriptorSet(sets[i]);
         }
-
-        AutoLock lock(mLock);
-        initDescriptorSetStateLocked(ci, sets);
 
         return VK_SUCCESS;
-    }
-
-    void initDescriptorSetStateLocked(const VkDescriptorSetAllocateInfo* ci, const VkDescriptorSet* sets) {
-        auto it = info_VkDescriptorPool.find(ci->descriptorPool);
-        if (it == info_VkDescriptorPool.end()) return;
-
-        auto& info = it->second;
-        for (uint32_t i = 0; i < ci->descriptorSetCount; ++i) {
-            info.allocedSets.insert(sets[i]);
-
-            auto setIt = info_VkDescriptorSet.find(sets[i]);
-            if (setIt == info_VkDescriptorSet.end()) continue;
-
-            auto& setInfo = setIt->second;
-            setInfo.pool = ci->descriptorPool;
-
-            VkDescriptorSetLayout setLayout = ci->pSetLayouts[i];
-            auto layoutIt = info_VkDescriptorSetLayout.find(setLayout);
-            if (layoutIt == info_VkDescriptorSetLayout.end()) continue;
-
-            const auto& layoutInfo = layoutIt->second;
-            for (size_t i = 0; i < layoutInfo.bindings.size(); ++i) {
-                // Bindings can be sparsely defined
-                const auto& binding = layoutInfo.bindings[i];
-                uint32_t bindingIndex = binding.binding;
-                if (setInfo.bindingIsImmutableSampler.size() <= bindingIndex) {
-                    setInfo.bindingIsImmutableSampler.resize(bindingIndex + 1, false);
-                }
-                setInfo.bindingIsImmutableSampler[bindingIndex] =
-                    binding.descriptorCount > 0 &&
-                     (binding.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLER ||
-                      binding.descriptorType ==
-                          VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) &&
-                    binding.pImmutableSamplers;
-            }
-
-            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(sets[i]);
-            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
-            initializeReifiedDescriptorSet(ci->descriptorPool, setLayout, layoutInfo.bindings, reified);
-        }
     }
 
     VkDescriptorImageInfo createImmutableSamplersFilteredImageInfo(
@@ -758,16 +674,7 @@ public:
         if (descType != VK_DESCRIPTOR_TYPE_SAMPLER &&
             descType != VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) return res;
 
-        auto descSetIt = info_VkDescriptorSet.find(descSet);
-        if (descSetIt == info_VkDescriptorSet.end()) {
-            ALOGE("%s: error: descriptor set 0x%llx not found\n", __func__,
-                  (unsigned long long)descSet);
-            return res;
-        }
-
-        const auto& descInfo = descSetIt->second;
-
-        bool immutableSampler = descInfo.bindingIsImmutableSampler[binding];
+        bool immutableSampler = as_goldfish_VkDescriptorSet(descSet)->reified->bindingIsImmutableSampler[binding];
 
         if (!immutableSampler) return res;
 
@@ -788,18 +695,8 @@ public:
         if  (descriptorWrite->descriptorType != VK_DESCRIPTOR_TYPE_SAMPLER &&
              descriptorWrite->descriptorType != VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER) return res;
 
-        VkDescriptorSet set = descriptorWrite->dstSet;
-        auto descSetIt = info_VkDescriptorSet.find(set);
-        if (descSetIt == info_VkDescriptorSet.end()) {
-            ALOGE("%s: error: descriptor set 0x%llx not found\n", __func__,
-                  (unsigned long long)set);
-            return res;
-        }
-
-        const auto& descInfo = descSetIt->second;
-        uint32_t binding = descriptorWrite->dstBinding;
-
-        bool immutableSampler = descInfo.bindingIsImmutableSampler[binding];
+        bool immutableSampler =
+            as_goldfish_VkDescriptorSet(descriptorWrite->dstSet)->reified->bindingIsImmutableSampler[descriptorWrite->dstBinding];
 
         if (!immutableSampler) return res;
 
@@ -817,35 +714,21 @@ public:
     void freeDescriptorSetsIfHostAllocated(VkEncoder* enc, VkDevice device, uint32_t descriptorSetCount, const VkDescriptorSet* sets) {
         for (uint32_t i = 0; i < descriptorSetCount; ++i) {
             struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(sets[i]);
-            if (ds->userPtr) {
-                ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
-                if (!reified->allocationPending) {
-                    enc->vkFreeDescriptorSets(device, reified->pool, 1, &sets[i], false /* no lock */);
-                }
+            if (!ds->reified->allocationPending) {
+                enc->vkFreeDescriptorSets(device, ds->reified->pool, 1, &sets[i], false /* no lock */);
             }
         }
     }
 
-    void clearDescriptorPoolLocked(VkDescriptorPool pool) {
-        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
-        DescriptorPoolAllocationInfo* allocationInfo =
-            (DescriptorPoolAllocationInfo*)dp->userPtr;
-        allocationInfo->freePoolIds.insert(allocationInfo->freePoolIds.end(),
-                allocationInfo->allocedPoolIds.begin(),
-                allocationInfo->allocedPoolIds.end());
-        allocationInfo->allocedPoolIds.clear();
+    void clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(VkDescriptorPool pool, bool destroy) {
+        std::vector<VkDescriptorSet> toClear =
+            clearDescriptorPool(pool);
 
-        auto it = info_VkDescriptorPool.find(pool);
-        if (it == info_VkDescriptorPool.end()) return;
-
-        std::vector<VkDescriptorSet> toClear;
-        for (auto set : it->second.allocedSets) {
-            toClear.push_back(set);
-        }
-
-        for (auto set : toClear) {
-            unregister_VkDescriptorSet_locked(set);
-            delete_goldfish_VkDescriptorSet(set);
+        if (destroy) {
+            for (auto set : toClear) {
+                unregister_VkDescriptorSet_locked(set);
+                delete_goldfish_VkDescriptorSet(set);
+            }
         }
     }
 
@@ -853,40 +736,14 @@ public:
         AutoLock lock(mLock);
 
         struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
-        DescriptorPoolAllocationInfo* allocationInfo =
-            (DescriptorPoolAllocationInfo*)dp->userPtr;
-
-        delete allocationInfo;
+        delete dp->allocInfo;
 
         info_VkDescriptorPool.erase(pool);
     }
 
     bool descriptorPoolSupportsIndividualFreeLocked(VkDescriptorPool pool) {
-        auto it = info_VkDescriptorPool.find(pool);
-        if (it == info_VkDescriptorPool.end()) return false;
-
-        const auto& info = it->second;
-
-        return VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT &
-            info.createFlags;
-    }
-
-    bool descriptorSetReallyAllocedFromPoolLocked(VkDescriptorSet set, VkDescriptorPool pool) {
-        auto it = info_VkDescriptorSet.find(set);
-        if (it == info_VkDescriptorSet.end()) return false;
-
-        const auto& info = it->second;
-
-        if (pool != info.pool) return false;
-
-        auto poolIt = info_VkDescriptorPool.find(info.pool);
-        if (poolIt == info_VkDescriptorPool.end()) return false;
-
-        const auto& poolInfo = poolIt->second;
-
-        if (poolInfo.allocedSets.find(set) == poolInfo.allocedSets.end()) return false;
-
-        return true;
+        return as_goldfish_VkDescriptorPool(pool)->allocInfo->createFlags &
+            VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT;
     }
 
     static constexpr uint32_t kDefaultApiVersion = VK_MAKE_VERSION(1, 1, 0);
@@ -4635,13 +4492,22 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
-        AutoLock lock(mLock);
         VkDescriptorPool pool = *pDescriptorPool;
 
         struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(pool);
-        DescriptorPoolAllocationInfo* allocationInfo = new DescriptorPoolAllocationInfo;
-        allocationInfo->device = device;
-        dp->userPtr = allocationInfo;
+        dp->allocInfo = new DescriptorPoolAllocationInfo;
+        dp->allocInfo->device = device;
+        dp->allocInfo->createFlags = pCreateInfo->flags;
+        dp->allocInfo->maxSets = pCreateInfo->maxSets;
+        dp->allocInfo->usedSets = 0;
+
+        for (uint32_t i = 0; i < pCreateInfo->poolSizeCount; ++i) {
+            dp->allocInfo->descriptorCountInfo.push_back({
+                pCreateInfo->pPoolSizes[i].type,
+                pCreateInfo->pPoolSizes[i].descriptorCount,
+                0, /* used */
+            });
+        }
 
         std::vector<uint64_t> poolIds(pCreateInfo->maxSets);
 
@@ -4649,13 +4515,7 @@ public:
         enc->vkCollectDescriptorPoolIdsGOOGLE(
             device, pool, &count, poolIds.data(), true /* do lock */);
 
-        allocationInfo->freePoolIds = poolIds;
-
-        auto it = info_VkDescriptorPool.find(*pDescriptorPool);
-        if (it == info_VkDescriptorPool.end()) return res;
-
-        auto &info = it->second;
-        info.createFlags = pCreateInfo->flags;
+        dp->allocInfo->freePoolIds = poolIds;
 
         return res;
     }
@@ -4668,10 +4528,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        {
-            AutoLock lock(mLock);
-            clearDescriptorPoolLocked(descriptorPool);
-        }
+        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, true /* destroy */);
 
         enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator, true /* do lock */);
     }
@@ -4689,8 +4546,7 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
-        AutoLock lock(mLock);
-        clearDescriptorPoolLocked(descriptorPool);
+        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, false /* not destroy */);
         return res;
     }
 
@@ -4704,14 +4560,6 @@ public:
         VkEncoder* enc = (VkEncoder*)context;
 
         return allocAndInitializeEmulatedDescriptorSets(pAllocateInfo, pDescriptorSets);
-
-        // VkResult res = enc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets, true /* do lock */);
-
-        // if (res != VK_SUCCESS) return res;
-
-        // AutoLock lock(mLock);
-        // initDescriptorSetStateLocked(pAllocateInfo, pDescriptorSets);
-        // return VK_SUCCESS;
     }
 
     VkResult on_vkFreeDescriptorSets(
@@ -4736,8 +4584,7 @@ public:
                 return VK_SUCCESS;
 
             for (uint32_t i = 0; i < descriptorSetCount; ++i) {
-                if (descriptorSetReallyAllocedFromPoolLocked(
-                        pDescriptorSets[i], descriptorPool)) {
+                if (removeDescriptorSetFromPool(pDescriptorSets[i])) {
                     toActuallyFree.push_back(pDescriptorSets[i]);
                 }
             }
@@ -4746,35 +4593,6 @@ public:
         }
 
         VkResult res = VK_SUCCESS;
-
-        // Give their IDs back to the pool
-        struct goldfish_VkDescriptorPool* dp = as_goldfish_VkDescriptorPool(descriptorPool);
-        DescriptorPoolAllocationInfo* allocationInfo =
-            (DescriptorPoolAllocationInfo*)dp->userPtr;
-        for (uint32_t i = 0; i < descriptorSetCount; ++i) {
-            struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(toActuallyFree[i]);
-            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds;
-            uint64_t id = reified->poolId;
-            allocationInfo->freePoolIds.push_back(id);
-        }
-
-        std::vector<uint64_t> allocedPoolIdsAfter;
-
-        for (uint32_t i = 0; i < allocationInfo->allocedPoolIds.size(); ++i) {
-            bool found = false;
-
-            for (uint32_t j = 0; j < allocationInfo->freePoolIds.size(); ++j) {
-                if (allocationInfo->allocedPoolIds[i] == allocationInfo->freePoolIds[j]) {
-                    found = true;
-                }
-            }
-            
-            if (found) continue;
-
-            allocedPoolIdsAfter.push_back(allocationInfo->allocedPoolIds[i]);
-        }
-
-        allocationInfo->allocedPoolIds = allocedPoolIdsAfter;
 
         // Did we end up allocating them on the host? Free them if so.
         // At this point, our descriptor pool can already free individual sets.
@@ -4797,14 +4615,11 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
-        AutoLock lock(mLock);
-
-        auto it = info_VkDescriptorSetLayout.find(*pSetLayout);
-        if (it == info_VkDescriptorSetLayout.end()) return res;
-
-        auto& info = it->second;
+        struct goldfish_VkDescriptorSetLayout* dsl =
+            as_goldfish_VkDescriptorSetLayout(*pSetLayout);
+        dsl->layoutInfo = new DescriptorSetLayoutInfo;
         for (uint32_t i = 0; i < pCreateInfo->bindingCount; ++i) {
-            info.bindings.push_back(pCreateInfo->pBindings[i]);
+            dsl->layoutInfo->bindings.push_back(pCreateInfo->pBindings[i]);
         }
 
         return res;
@@ -4838,15 +4653,14 @@ public:
         {
             for (uint32_t i = 0; i < descriptorWriteCount; ++i) {
                 VkDescriptorSet set = writesWithSuppressedSamplers[i].dstSet;
-                ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(set)->userPtr;
-                doEmulatedDescriptorWrite(&writesWithSuppressedSamplers[i], reified);
+                doEmulatedDescriptorWrite(&writesWithSuppressedSamplers[i],
+                    as_goldfish_VkDescriptorSet(set)->reified);
             }
 
             for (uint32_t i = 0; i < descriptorCopyCount; ++i) {
-                ReifiedDescriptorSet* srcReified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(pDescriptorCopies[i].srcSet)->userPtr;
-                ReifiedDescriptorSet* dstReified = (ReifiedDescriptorSet*)as_goldfish_VkDescriptorSet(pDescriptorCopies[i].dstSet)->userPtr;
-
-                doEmulatedDescriptorCopy(&pDescriptorCopies[i], srcReified, dstReified);
+                doEmulatedDescriptorCopy(&pDescriptorCopies[i],
+                    as_goldfish_VkDescriptorSet(pDescriptorCopies[i].srcSet)->reified,
+                    as_goldfish_VkDescriptorSet(pDescriptorCopies[i].dstSet)->reified);
             }
         }
 
@@ -5419,7 +5233,7 @@ public:
         uint32_t poolIndex = 0;
         uint32_t currentWriteIndex = 0;
         for (auto set : sets) {
-            ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)(as_goldfish_VkDescriptorSet(set)->userPtr);
+            ReifiedDescriptorSet* reified = as_goldfish_VkDescriptorSet(set)->reified;
             VkDescriptorPool pool = reified->pool;
             VkDescriptorSetLayout setLayout = reified->setLayout;
 
@@ -6091,7 +5905,7 @@ public:
         size_t currBufferViewOffset = 0;
 
         struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(descriptorSet);
-        ReifiedDescriptorSet* reified = (ReifiedDescriptorSet*)ds->userPtr;
+        ReifiedDescriptorSet* reified = ds->reified;
 
         for (uint32_t i = 0; i < templateEntryCount; ++i) {
             const auto& entry = templateEntries[i];
