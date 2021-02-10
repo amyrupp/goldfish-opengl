@@ -71,14 +71,28 @@ struct ReifiedDescriptorSet {
     DescriptorWriteDstArrayRangeTable pendingWriteArrayRanges;
 };
 
-using DescriptorPoolIdAllocator = android::base::EntityManager<32, 16, 16, uint32_t>;
 struct DescriptorPoolAllocationInfo {
     VkDevice device;
+    VkDescriptorPoolCreateFlags createFlags;
 
-    DescriptorPoolIdAllocator allocator;
-
+    // TODO: This should be in a single fancy data structure of some kind.
     std::vector<uint64_t> freePoolIds;
-    std::vector<uint64_t> allocedPoolIds;
+    std::unordered_set<uint32_t> allocedPoolIds;
+    std::unordered_set<VkDescriptorSet> allocedSets;
+    uint32_t maxSets;
+    uint32_t usedSets;
+
+    // Fine-grained tracking of descriptor counts in individual pools
+    struct DescriptorCountInfo {
+        VkDescriptorType type;
+        uint32_t descriptorCount;
+        uint32_t used;
+    };
+    std::vector<DescriptorCountInfo> descriptorCountInfo;
+};
+
+struct DescriptorSetLayoutInfo {
+    std::vector<VkDescriptorSetLayoutBinding> bindings;
 };
 
 void clearReifiedDescriptorSet(ReifiedDescriptorSet* set);
@@ -119,5 +133,12 @@ void doEmulatedDescriptorBufferViewWriteFromTemplate(
     uint32_t count,
     const VkBufferView* bufferViews,
     ReifiedDescriptorSet* set);
+
+VkResult validateDescriptorSetAllocationAndApplyOnSuccess(const VkDescriptorSetAllocateInfo* pAllocateInfo, VkDescriptorSet* pSets);
+
+// Returns false if set wasn't found in its pool.
+bool removeDescriptorSetFromPool(VkDescriptorSet set);
+
+void clearDescriptorPool(VkDescriptorPool pool);
 
 } // namespace goldfish_vk
