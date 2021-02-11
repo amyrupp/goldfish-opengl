@@ -72,6 +72,9 @@ struct ReifiedDescriptorSet {
 
     // Indexed by binding number
     std::vector<bool> bindingIsImmutableSampler;
+
+    // Copied from the descriptor set layout
+    std::vector<VkDescriptorSetLayoutBinding> bindings;
 };
 
 struct DescriptorPoolAllocationInfo {
