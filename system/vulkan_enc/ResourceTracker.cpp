@@ -5339,9 +5339,10 @@ public:
             pendingAllocations.push_back(reified->allocationPending ? 1 : 0);
             writeStartingIndices.push_back(currentWriteIndex);
 
-            reified->allocationPending = false;
 
             auto& writes = reified->allWrites;
+
+            ALOGD("%s: begin collecting writes\n", __func__);
 
             for (int i = 0; i < writes.size(); ++i) {
                 uint32_t binding = i;
@@ -5395,6 +5396,8 @@ public:
                         bufferView,
                     };
 
+                    ALOGD("%s: write: set %p binding %d dstArrayElement %u count %u\n", __func__,
+                          set, binding, dstArrayElement, 1);
                     writesForHost.push_back(forHost);
                     ++currentWriteIndex;
 
@@ -5402,6 +5405,16 @@ public:
                     write.type = DescriptorWriteType::Empty;
                 }
             }
+        }
+
+        ALOGD("%s: end collecting writes. Total: %zu\n", __func__, writesForHost.size());
+
+        // Skip out if there's nothing to VkWriteDescriptorSet home about.
+        if (writesForHost.empty()) {
+            ALOGD("%s: Skipping vkQueueCommitDescriptorSetUpdatesGOOGLE on host.\n", __func__);
+            return;
+        } else {
+            ALOGD("%s: Running vkQueueCommitDescriptorSetUpdatesGOOGLE on host.\n", __func__);
         }
 
         enc->vkQueueCommitDescriptorSetUpdatesGOOGLE(
@@ -5416,6 +5429,12 @@ public:
             (uint32_t)writesForHost.size(),
             writesForHost.data(),
             false /* no lock */);
+
+        // If we got here, then we definitely serviced the allocations.
+        for (auto set : sets) {
+            ReifiedDescriptorSet* reified = as_goldfish_VkDescriptorSet(set)->reified;
+            reified->allocationPending = false;
+        }
     }
 
     void flushCommandBufferPendingCommandsBottomUp(void* context, VkQueue queue, const std::vector<VkCommandBuffer>& workingSet) {
@@ -5956,6 +5975,8 @@ public:
         VkDescriptorUpdateTemplate descriptorUpdateTemplate,
         const void* pData) {
 
+        ALOGD("%s: call\n", __func__);
+
         VkEncoder* enc = (VkEncoder*)context;
 
         uint8_t* userBuffer = (uint8_t*)pData;
@@ -5994,6 +6015,7 @@ public:
         ReifiedDescriptorSet* reified = ds->reified;
 
         for (uint32_t i = 0; i < templateEntryCount; ++i) {
+            ALOGD("%s: template entry %d\n", __func__, i);
             const auto& entry = templateEntries[i];
             VkDescriptorType descType = entry.descriptorType;
             uint32_t dstBinding = entry.dstBinding;
@@ -6008,24 +6030,55 @@ public:
 
                 if (!stride) stride = sizeof(VkDescriptorImageInfo);
 
+                const VkDescriptorImageInfo* currImageInfoBegin =
+                    (const VkDescriptorImageInfo*)((uint8_t*)imageInfos + currImageInfoOffset);
+
                 for (uint32_t j = 0; j < descCount; ++j) {
-                    VkDescriptorImageInfo imageInfoFiltered = 
-                        createImmutableSamplersFilteredImageInfo(
-                                descType,
-                                descriptorSet,
-                                dstBinding,
-                                (VkDescriptorImageInfo*)(userBuffer + offset + j * stride));
+                    ALOGD("%s: add image info. binding: %d arrElem %d count %d\n", __func__,
+                            dstBinding, j, descCount);
+                    // VkDescriptorImageInfo imageInfoFiltered = 
+                    //     createImmutableSamplersFilteredImageInfo(
+                    //             descType,
+                    //             descriptorSet,
+                    //             dstBinding,
+                    //             (VkDescriptorImageInfo*)(userBuffer + offset + j * stride));
+                    // memcpy(((uint8_t*)imageInfos) + currImageInfoOffset,
+                    //        &imageInfoFiltered,
+                    //        sizeof(VkDescriptorImageInfo));
+
+                    const VkDescriptorImageInfo* user =
+                        (const VkDescriptorImageInfo*)(userBuffer + offset + j * stride);
+
+                    ALOGD("%s: user: image info: sampler %p view %p layout 0x%x\n", __func__,
+                            user->sampler,
+                            user->imageView,
+                            user->imageLayout);
                     memcpy(((uint8_t*)imageInfos) + currImageInfoOffset,
-                           &imageInfoFiltered,
+                           userBuffer + offset + j * stride,
                            sizeof(VkDescriptorImageInfo));
                     currImageInfoOffset += sizeof(VkDescriptorImageInfo);
                 }
 
                 doEmulatedDescriptorImageInfoWriteFromTemplate(
-                    descType, dstBinding, dstArrayElement, descCount, imageInfos, reified);
+                    descType, dstBinding, dstArrayElement, descCount, currImageInfoBegin, reified);
+
             } else if (isDescriptorTypeBufferInfo(descType)) {
+
+
                 if (!stride) stride = sizeof(VkDescriptorBufferInfo);
+
+                const VkDescriptorBufferInfo* currBufferInfoBegin =
+                    (const VkDescriptorBufferInfo*)((uint8_t*)bufferInfos + currBufferInfoOffset);
+
                 for (uint32_t j = 0; j < descCount; ++j) {
+                    ALOGD("%s: add buffer info. binding: %d arrElem %d\n", __func__, dstBinding, j);
+                    const VkDescriptorBufferInfo* user =
+                        (const VkDescriptorBufferInfo*)(userBuffer + offset + j * stride);
+                    ALOGD("%s: user: buffer info: buffer %p offset 0x%llx range 0x%llx\n", __func__,
+                            user->buffer,
+                            (unsigned long long)user->offset,
+                            (unsigned long long)user->range);
+
                     memcpy(((uint8_t*)bufferInfos) + currBufferInfoOffset,
                            userBuffer + offset + j * stride,
                            sizeof(VkDescriptorBufferInfo));
@@ -6033,11 +6086,16 @@ public:
                 }
 
                 doEmulatedDescriptorBufferInfoWriteFromTemplate(
-                    descType, dstBinding, dstArrayElement, descCount, bufferInfos, reified);
+                    descType, dstBinding, dstArrayElement, descCount, currBufferInfoBegin, reified);
 
             } else if (isDescriptorTypeBufferView(descType)) {
                 if (!stride) stride = sizeof(VkBufferView);
+
+                const VkBufferView* currBufferViewBegin =
+                    (const VkBufferView*)((uint8_t*)bufferViews + currBufferViewOffset);
+
                 for (uint32_t j = 0; j < descCount; ++j) {
+                ALOGD("%s: add buffer view. binding: %d arrElem %d\n", __func__, dstBinding, j);
                     memcpy(((uint8_t*)bufferViews) + currBufferViewOffset,
                            userBuffer + offset + j * stride,
                            sizeof(VkBufferView));
@@ -6045,7 +6103,7 @@ public:
                 }
 
                 doEmulatedDescriptorBufferViewWriteFromTemplate(
-                    descType, dstBinding, dstArrayElement, descCount, bufferViews, reified);
+                    descType, dstBinding, dstArrayElement, descCount, currBufferViewBegin, reified);
             } else {
                 ALOGE("%s: FATAL: Unknown descriptor type %d\n", __func__, descType);
                 abort();

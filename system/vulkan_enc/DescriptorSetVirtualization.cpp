@@ -80,6 +80,7 @@ static void initializeReifiedDescriptorSet(VkDescriptorPool pool, VkDescriptorSe
     set->pool = pool;
     set->setLayout = setLayout;
     set->allocationPending = true;
+    set->bindings = layoutInfo.bindings;
 }
 
 bool isDescriptorTypeImageInfo(VkDescriptorType descType) {
@@ -202,6 +203,11 @@ void doEmulatedDescriptorImageInfoWriteFromTemplate(
     for (uint32_t i = 0; i < count; ++i) {
         auto& entry = arrayEntries[dstArrayElement + i];
         entry.imageInfo = imageInfos[i];
+        const VkDescriptorImageInfo* user = &entry.imageInfo;
+                    ALOGD("%s: image info: sampler %p view %p layout 0x%x\n", __func__,
+                            user->sampler,
+                            user->imageView,
+                            user->imageLayout);
         entry.type = DescriptorWriteType::ImageInfo;
         entry.descriptorType = descType;
     }
@@ -221,6 +227,11 @@ void doEmulatedDescriptorBufferInfoWriteFromTemplate(
     for (uint32_t i = 0; i < count; ++i) {
         auto& entry = arrayEntries[dstArrayElement + i];
         entry.bufferInfo = bufferInfos[i];
+        const VkDescriptorBufferInfo* user = &entry.bufferInfo;
+                    ALOGD("%s: buffer info: buffer %p offset 0x%llx range 0x%llx\n", __func__,
+                            user->buffer,
+                            (unsigned long long)user->offset,
+                            (unsigned long long)user->range);
         entry.type = DescriptorWriteType::BufferInfo;
         entry.descriptorType = descType;
     }
@@ -366,9 +377,8 @@ static void applyDescriptorSetAllocation(VkDescriptorPool pool, VkDescriptorSetL
     }
 }
 
-void removeDescriptorSetAllocation(VkDescriptorPool pool, VkDescriptorSetLayout setLayout) {
+void removeDescriptorSetAllocation(VkDescriptorPool pool, const std::vector<VkDescriptorSetLayoutBinding>& bindings) {
     auto allocInfo = as_goldfish_VkDescriptorPool(pool)->allocInfo;
-    auto setLayoutInfo = as_goldfish_VkDescriptorSetLayout(setLayout)->layoutInfo;
 
     if (0 == allocInfo->usedSets) {
         ALOGE("%s: Warning: a descriptor set was double freed.\n", __func__);
@@ -377,7 +387,7 @@ void removeDescriptorSetAllocation(VkDescriptorPool pool, VkDescriptorSetLayout 
 
     --allocInfo->usedSets;
 
-    for (const auto& binding : setLayoutInfo->bindings) {
+    for (const auto& binding : bindings) {
         for (auto& countForPool : allocInfo->descriptorCountInfo) {
             if (!isBindingFeasibleForFree(countForPool, binding)) continue;
             freeBindingFeasible(binding, countForPool);
@@ -441,10 +451,8 @@ bool removeDescriptorSetFromPool(VkDescriptorSet set) {
         return false;
     }
 
-    VkDescriptorSetLayout setLayout = reified->setLayout;
-    DescriptorSetLayoutInfo* layoutInfo = as_goldfish_VkDescriptorSetLayout(setLayout)->layoutInfo;
-
-    removeDescriptorSetAllocation(pool, setLayout);
+    const std::vector<VkDescriptorSetLayoutBinding>& bindings = reified->bindings;
+    removeDescriptorSetAllocation(pool, bindings);
 
     allocInfo->freePoolIds.push_back(reified->poolId);
     allocInfo->allocedPoolIds.erase(reified->poolId);
