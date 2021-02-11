@@ -202,6 +202,11 @@ void doEmulatedDescriptorImageInfoWriteFromTemplate(
     for (uint32_t i = 0; i < count; ++i) {
         auto& entry = arrayEntries[dstArrayElement + i];
         entry.imageInfo = imageInfos[i];
+        const VkDescriptorImageInfo* user = &entry.imageInfo;
+                    ALOGD("%s: image info: sampler %p view %p layout 0x%x\n", __func__,
+                            user->sampler,
+                            user->imageView,
+                            user->imageLayout);
         entry.type = DescriptorWriteType::ImageInfo;
         entry.descriptorType = descType;
     }
@@ -221,6 +226,11 @@ void doEmulatedDescriptorBufferInfoWriteFromTemplate(
     for (uint32_t i = 0; i < count; ++i) {
         auto& entry = arrayEntries[dstArrayElement + i];
         entry.bufferInfo = bufferInfos[i];
+        const VkDescriptorBufferInfo* user = &entry.bufferInfo;
+                    ALOGD("%s: buffer info: buffer %p offset 0x%llx range 0x%llx\n", __func__,
+                            user->buffer,
+                            (unsigned long long)user->offset,
+                            (unsigned long long)user->range);
         entry.type = DescriptorWriteType::BufferInfo;
         entry.descriptorType = descType;
     }
