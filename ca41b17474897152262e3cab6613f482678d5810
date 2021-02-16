@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f42468a_a6c85e74",
+        "filename": "system/hwc2/EmuHWC2.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-02-16T21:31:55Z",
+      "side": 1,
+      "message": "not used.",
+      "revId": "ca41b17474897152262e3cab6613f482678d5810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
