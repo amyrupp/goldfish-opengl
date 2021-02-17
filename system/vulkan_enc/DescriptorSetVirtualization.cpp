@@ -131,8 +131,6 @@ void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescrip
 
     if (isDescriptorTypeImageInfo(descType)) {
         for (uint32_t i = 0; i < descriptorCount; ++i) {
-            fprintf(stderr, "%s: write image info at binding %d arr %d\n", __func__,
-                    dstBinding, dstArrayElement + i);
             auto& entry = arrayEntries[dstArrayElement + i];
             entry.imageInfo = write->pImageInfo[i];
             entry.type = DescriptorWriteType::ImageInfo;
@@ -140,8 +138,6 @@ void doEmulatedDescriptorWrite(const VkWriteDescriptorSet* write, ReifiedDescrip
         }
     } else if (isDescriptorTypeBufferInfo(descType)) {
         for (uint32_t i = 0; i < descriptorCount; ++i) {
-            fprintf(stderr, "%s: write buffer info at binding %d arr %d\n", __func__,
-                    dstBinding, dstArrayElement + i);
             auto& entry = arrayEntries[dstArrayElement + i];
             entry.bufferInfo = write->pBufferInfo[i];
             entry.type = DescriptorWriteType::BufferInfo;
@@ -181,9 +177,6 @@ void doEmulatedDescriptorCopy(const VkCopyDescriptorSet* copy, const ReifiedDesc
     }
 
     for (uint32_t i = 0; i < copy->descriptorCount; ++i) {
-        // fprintf(stderr, "%s: src binding %d arrelem %d dst binding %d arrElem %d\n", __func__,
-        //         copy->srcBinding, copy->srcArrayElement + i,
-        //         copy->dstBinding, copy->dstArrayElement + i);
         dstTable[copy->dstBinding][copy->dstArrayElement + i] =
             toCopy[i];
     }

@@ -99,6 +99,7 @@ struct DescriptorPoolAllocationInfo {
 
 struct DescriptorSetLayoutInfo {
     std::vector<VkDescriptorSetLayoutBinding> bindings;
+    uint32_t refcount;
 };
 
 void clearReifiedDescriptorSet(ReifiedDescriptorSet* set);
