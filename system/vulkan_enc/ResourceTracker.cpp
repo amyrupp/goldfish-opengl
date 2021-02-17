@@ -724,15 +724,14 @@ public:
         }
     }
 
-    void clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(VkDescriptorPool pool, bool destroy) {
+    void clearDescriptorPoolAndUnregisterDescriptorSets(VkDescriptorPool pool) {
+
         std::vector<VkDescriptorSet> toClear =
             clearDescriptorPool(pool);
 
-        if (destroy) {
-            for (auto set : toClear) {
-                unregister_VkDescriptorSet_locked(set);
-                delete_goldfish_VkDescriptorSet(set);
-            }
+        for (auto set : toClear) {
+            unregister_VkDescriptorSet(set);
+            delete_goldfish_VkDescriptorSet(set);
         }
     }
 
@@ -4604,7 +4603,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, true /* destroy */);
+        clearDescriptorPoolAndUnregisterDescriptorSets(descriptorPool);
 
         enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator, true /* do lock */);
     }
@@ -4624,7 +4623,7 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
-        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, false /* not destroy */);
+        clearDescriptorPoolAndUnregisterDescriptorSets(descriptorPool);
         return res;
     }
 
@@ -4669,11 +4668,16 @@ public:
                 auto allocedSets = as_goldfish_VkDescriptorPool(descriptorPool)->allocInfo->allocedSets;
 
                 for (uint32_t i = 0; i < descriptorSetCount; ++i) {
+
                     if (allocedSets.end() == allocedSets.find(pDescriptorSets[i])) {
                         ALOGE("%s: Warning: descriptor set %p not found in pool. Was this double-freed?\n", __func__,
                               (void*)pDescriptorSets[i]);
                         continue;
                     }
+
+                    auto it = info_VkDescriptorSet.find(pDescriptorSets[i]);
+                    if (it == info_VkDescriptorSet.end())
+                        continue;
 
                     existingDescriptorSets.push_back(pDescriptorSets[i]);
                 }
