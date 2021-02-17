@@ -662,6 +662,9 @@ public:
 
         for (uint32_t i =0 ; i < ci->descriptorSetCount; ++i) {
             register_VkDescriptorSet(sets[i]);
+            VkDescriptorSetLayout setLayout = as_goldfish_VkDescriptorSet(sets[i])->reified->setLayout;
+            struct goldfish_VkDescriptorSetLayout* dsl = as_goldfish_VkDescriptorSetLayout(setLayout);
+            ++dsl->layoutInfo->refcount;
         }
 
         return VK_SUCCESS;
@@ -718,21 +721,25 @@ public:
     void freeDescriptorSetsIfHostAllocated(VkEncoder* enc, VkDevice device, uint32_t descriptorSetCount, const VkDescriptorSet* sets) {
         for (uint32_t i = 0; i < descriptorSetCount; ++i) {
             struct goldfish_VkDescriptorSet* ds = as_goldfish_VkDescriptorSet(sets[i]);
-            if (!ds->reified->allocationPending) {
+            if (ds->reified->allocationPending) {
+                unregister_VkDescriptorSet(sets[i]);
+                delete_goldfish_VkDescriptorSet(sets[i]);
+            } else {
                 enc->vkFreeDescriptorSets(device, ds->reified->pool, 1, &sets[i], false /* no lock */);
             }
         }
     }
 
-    void clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(VkDescriptorPool pool, bool destroy) {
+    void clearDescriptorPoolAndUnregisterDescriptorSets(void* context, VkDevice device, VkDescriptorPool pool) {
+
         std::vector<VkDescriptorSet> toClear =
             clearDescriptorPool(pool);
 
-        if (destroy) {
-            for (auto set : toClear) {
-                unregister_VkDescriptorSet_locked(set);
-                delete_goldfish_VkDescriptorSet(set);
-            }
+        for (auto set : toClear) {
+            VkDescriptorSetLayout setLayout = as_goldfish_VkDescriptorSet(set)->reified->setLayout;
+            decDescriptorSetLayoutRef(context, device, setLayout, nullptr);
+            unregister_VkDescriptorSet(set);
+            delete_goldfish_VkDescriptorSet(set);
         }
     }
 
@@ -4604,7 +4611,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, true /* destroy */);
+        clearDescriptorPoolAndUnregisterDescriptorSets(context, device, descriptorPool);
 
         enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator, true /* do lock */);
     }
@@ -4624,7 +4631,7 @@ public:
 
         if (res != VK_SUCCESS) return res;
 
-        clearDescriptorPoolAndUnregisterDescriptorSetsIfDestroy(descriptorPool, false /* not destroy */);
+        clearDescriptorPoolAndUnregisterDescriptorSets(context, device, descriptorPool);
         return res;
     }
 
@@ -4669,11 +4676,16 @@ public:
                 auto allocedSets = as_goldfish_VkDescriptorPool(descriptorPool)->allocInfo->allocedSets;
 
                 for (uint32_t i = 0; i < descriptorSetCount; ++i) {
+
                     if (allocedSets.end() == allocedSets.find(pDescriptorSets[i])) {
                         ALOGE("%s: Warning: descriptor set %p not found in pool. Was this double-freed?\n", __func__,
                               (void*)pDescriptorSets[i]);
                         continue;
                     }
+
+                    auto it = info_VkDescriptorSet.find(pDescriptorSets[i]);
+                    if (it == info_VkDescriptorSet.end())
+                        continue;
 
                     existingDescriptorSets.push_back(pDescriptorSets[i]);
                 }
@@ -4692,7 +4704,13 @@ public:
 
         // Did we end up allocating them on the host? Free them if so.
         // At this point, our descriptor pool can already free individual sets.
-        freeDescriptorSetsIfHostAllocated(enc, device, (uint32_t)toActuallyFree.size(), toActuallyFree.data());
+        for (uint32_t i = 0; i < toActuallyFree.size(); ++i) {
+            // Decrease refcount of the set layout.
+            VkDescriptorSetLayout setLayout = as_goldfish_VkDescriptorSet(toActuallyFree[i])->reified->setLayout;
+            decDescriptorSetLayoutRef(context, device, setLayout, nullptr);
+        }
+        freeDescriptorSetsIfHostAllocated(
+            enc, device, (uint32_t)toActuallyFree.size(), toActuallyFree.data());
         return res;
     }
 
@@ -4717,6 +4735,7 @@ public:
         for (uint32_t i = 0; i < pCreateInfo->bindingCount; ++i) {
             dsl->layoutInfo->bindings.push_back(pCreateInfo->pBindings[i]);
         }
+        dsl->layoutInfo->refcount = 1;
 
         return res;
     }
@@ -5348,7 +5367,6 @@ public:
             setLayouts.push_back(setLayout);
             pendingAllocations.push_back(reified->allocationPending ? 1 : 0);
             writeStartingIndices.push_back(currentWriteIndex);
-
 
             auto& writes = reified->allWrites;
 
@@ -6478,6 +6496,28 @@ public:
             false /* no lock */);
     }
 
+    void decDescriptorSetLayoutRef(
+        void* context,
+        VkDevice device,
+        VkDescriptorSetLayout descriptorSetLayout,
+        const VkAllocationCallbacks* pAllocator) {
+
+        struct goldfish_VkDescriptorSetLayout* setLayout = as_goldfish_VkDescriptorSetLayout(descriptorSetLayout);
+
+        if (0 == --setLayout->layoutInfo->refcount) {
+            VkEncoder* enc = (VkEncoder*)context;
+            enc->vkDestroyDescriptorSetLayout(device, descriptorSetLayout, pAllocator, true /* do lock */);
+        }
+    }
+
+    void on_vkDestroyDescriptorSetLayout(
+        void* context,
+        VkDevice device,
+        VkDescriptorSetLayout descriptorSetLayout,
+        const VkAllocationCallbacks* pAllocator) {
+        decDescriptorSetLayoutRef(context, device, descriptorSetLayout, pAllocator);
+    }
+
     uint32_t getApiVersionFromInstance(VkInstance instance) const {
         AutoLock lock(mLock);
         uint32_t api = kDefaultApiVersion;
@@ -7584,6 +7624,14 @@ void ResourceTracker::on_vkCmdBindDescriptorSets(
         pDescriptorSets,
         dynamicOffsetCount,
         pDynamicOffsets);
+}
+
+void ResourceTracker::on_vkDestroyDescriptorSetLayout(
+    void* context,
+    VkDevice device,
+    VkDescriptorSetLayout descriptorSetLayout,
+    const VkAllocationCallbacks* pAllocator) {
+    mImpl->on_vkDestroyDescriptorSetLayout(context, device, descriptorSetLayout, pAllocator);
 }
 
 void ResourceTracker::deviceMemoryTransform_tohost(
