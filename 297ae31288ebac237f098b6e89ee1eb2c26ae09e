@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28ac442a_17082fe5",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1850348
+      },
+      "writtenOn": "2021-02-19T20:48:26Z",
+      "side": 1,
+      "message": "Hmm I think I\u0027ll modify the structure to be a state machine, so if it encounters multiple onQueueBufferReturn calls in a row, it\u0027ll reset itself instead of taking a bad, long sample.",
+      "parentUuid": "2619bb6c_51a96ed5",
+      "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45f797b_e5ceec2d",
         "filename": "system/egl/egl.cpp",
         "patchSetId": 1
