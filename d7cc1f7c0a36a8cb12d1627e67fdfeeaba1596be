@@ -16,6 +16,40 @@
       "message": "The logic seems good to me. I\u0027m not sure that the average app time is going to be consistent enough to be informative, but I\u0027m fine with it for now.",
       "revId": "d7cc1f7c0a36a8cb12d1627e67fdfeeaba1596be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7d1c13_7f15b9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-02-19T21:23:55Z",
+      "side": 1,
+      "message": "It would be nice if you keep the indent to be 4-space to align with this file, but I am also Ok with not doing it.\n\nThe logic LGTM.",
+      "revId": "d7cc1f7c0a36a8cb12d1627e67fdfeeaba1596be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d029ea_8647f419",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-02-19T21:23:55Z",
+      "side": 1,
+      "message": "Can we do an early return here to reduce the extra indents to the else clause?",
+      "revId": "d7cc1f7c0a36a8cb12d1627e67fdfeeaba1596be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
