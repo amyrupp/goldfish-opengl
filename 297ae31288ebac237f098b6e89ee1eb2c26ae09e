@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000576ef_8c8e262a",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1850348
+      },
+      "writtenOn": "2021-02-19T21:06:29Z",
+      "side": 1,
+      "message": "Done - PTAL",
+      "parentUuid": "28ac442a_17082fe5",
+      "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c45f797b_e5ceec2d",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-02-19T20:04:05Z",
       "side": 1,
       "message": "SwapBuffers also returns here. See the previous comment.",
+      "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c09f87_b455da42",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1850348
+      },
+      "writtenOn": "2021-02-19T21:06:29Z",
+      "side": 1,
+      "message": "Addressed by making the state machine itself catch errors (ie. two calls to onQueueBufferReturn in a row)",
+      "parentUuid": "c45f797b_e5ceec2d",
       "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
