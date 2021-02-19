@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2619bb6c_51a96ed5",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-02-19T20:04:05Z",
+      "side": 1,
+      "message": "SwapBuffers also returns here. If we miss to call onSwapBuffersReturn() here, onQueueBufferReturn() may report a wrongly long app time when SwapBuffers fails. To make the code cleaner, you can either use a goto statement or RAII.",
+      "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45f797b_e5ceec2d",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-02-19T20:04:05Z",
+      "side": 1,
+      "message": "SwapBuffers also returns here. See the previous comment.",
+      "revId": "297ae31288ebac237f098b6e89ee1eb2c26ae09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
