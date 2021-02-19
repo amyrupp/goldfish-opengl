@@ -39,6 +39,8 @@ using android::base::BumpPool;
 #undef VK_KHR_android_surface
 #undef VK_ANDROID_external_memory_android_hardware_buffer
 
+        #include "vk_util.h"
+
 
 namespace goldfish_vk {
 
