@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d02ad3_bb6902d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2021-02-19T21:20:08Z",
+      "side": 1,
+      "message": "The logic seems good to me. I\u0027m not sure that the average app time is going to be consistent enough to be informative, but I\u0027m fine with it for now.",
+      "revId": "d7cc1f7c0a36a8cb12d1627e67fdfeeaba1596be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
