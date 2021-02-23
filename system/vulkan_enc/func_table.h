@@ -388,7 +388,7 @@ namespace goldfish_vk {
 #endif
 #ifdef VK_EXT_metal_surface
 #endif
-#ifdef VK_GOOGLE_color_buffer
+#ifdef VK_EXT_fragment_density_map
 #endif
 #ifdef VK_EXT_scalar_block_layout
 #endif
@@ -477,6 +477,8 @@ namespace goldfish_vk {
 #ifdef VK_EXT_directfb_surface
 #endif
 #ifdef VK_GOOGLE_gfxstream
+#endif
+#ifdef VK_GOOGLE_color_buffer
 #endif
 #ifdef VK_KHR_acceleration_structure
 #endif
