@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacbd7b0_6c728503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-03-04T01:01:22Z",
+      "side": 1,
+      "message": "No dEQP-VK.binding_model* regressions",
+      "revId": "8803c8c0c026a13902612f200b0fe7a9f6983423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
