@@ -707,16 +707,16 @@ void C2GoldfishAvcDec::copyImageData(uint8_t *pBuffer, h264_image_t &img) {
     if (mEnableAndroidNativeBuffers)
         return;
     int myStride = mWidth;
-    for (int i = 0; i < mHeight; ++i) {
+    for (int i = 0; i < static_cast<ptrdiff_t>(mHeight); ++i) {
         memcpy(pBuffer + i * myStride, img.data + i * mWidth, mWidth);
     }
     int Y = myStride * mHeight;
-    for (int i = 0; i < mHeight / 2; ++i) {
+    for (int i = 0; i < static_cast<ptrdiff_t>(mHeight) / 2; ++i) {
         memcpy(pBuffer + Y + i * myStride / 2,
                img.data + mWidth * mHeight + i * mWidth / 2, mWidth / 2);
     }
     int UV = Y / 4;
-    for (int i = 0; i < mHeight / 2; ++i) {
+    for (int i = 0; i < static_cast<ptrdiff_t>(mHeight) / 2; ++i) {
         memcpy(pBuffer + Y + UV + i * myStride / 2,
                img.data + mWidth * mHeight * 5 / 4 + i * mWidth / 2,
                mWidth / 2);
