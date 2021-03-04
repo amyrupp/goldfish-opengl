@@ -22,6 +22,30 @@
       },
       "revId": "75721053f5a0295feb3eb23b5093b5059311ec4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6867b017_8e663849",
+        "filename": "system/vulkan_enc/DescriptorSetVirtualization.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-03-04T00:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996e4b53_3dae6538",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 75
+      },
+      "revId": "75721053f5a0295feb3eb23b5093b5059311ec4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
