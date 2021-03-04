@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4841f7_8ec9f461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-03-04T10:59:29Z",
+      "side": 1,
+      "message": "chromium Fuchsia SDK tests passed: https://chromium-review.googlesource.com/c/chromium/src/+/2734459",
+      "revId": "fdf321674da2809b2f0c3a9945fe555c10be13d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
