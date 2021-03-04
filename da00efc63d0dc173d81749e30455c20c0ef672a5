@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b326cb5_1d6fc753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-03-04T08:30:52Z",
+      "side": 1,
+      "message": "Change LGTM. Will +2 it once we land the fix to roll goldfish-opengl in Fuchsia repository to the latest version.",
+      "revId": "da00efc63d0dc173d81749e30455c20c0ef672a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
