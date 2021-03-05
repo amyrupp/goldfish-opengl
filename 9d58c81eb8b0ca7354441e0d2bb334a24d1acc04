@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9462756a_5e37d694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-03-05T03:40:35Z",
+      "side": 1,
+      "message": "Warning -Werror needs to be fixed:\n\n````\ndevice/generic/goldfish-opengl/system/vulkan_enc/goldfish_vk_marshaling_guest.cpp:257:21: error: unused parameter \u0027rootType\u0027 [-Werror,-Wunused-parameter]\n    VkStructureType rootType,\n```",
+      "revId": "9d58c81eb8b0ca7354441e0d2bb334a24d1acc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
