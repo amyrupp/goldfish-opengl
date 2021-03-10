@@ -16,6 +16,7 @@
 
 #include "Device.h"
 
+#include "GuestComposer.h"
 #include "HostComposer.h"
 
 namespace android {
@@ -41,11 +42,27 @@ Device::Device() {
   hwc2_device_t::getCapabilities = getCapabilitiesHook;
   hwc2_device_t::getFunction = getFunctionHook;
 
-  mComposer = std::make_unique<HostComposer>();
-  if (!mComposer) {
-    ALOGE("%s failed initialize Composer", __FUNCTION__);
-  }
 }
+
+HWC2::Error Device::init() {
+  DEBUG_LOG("%s", __FUNCTION__);
+
+  mComposer = std::make_unique<GuestComposer>();
+  //mComposer = std::make_unique<HostComposer>();
+  if (!mComposer) {
+    ALOGE("%s failed to allocate Composer", __FUNCTION__);
+    return HWC2::Error::NoResources;
+  }
+
+  HWC2::Error error = mComposer->init();
+  if (error != HWC2::Error::None) {
+    ALOGE("%s failed to initialize Composer", __FUNCTION__);
+    return HWC2::Error::NoResources;
+  }
+
+  return HWC2::Error::None;
+}
+
 
 Device::~Device() {
   DEBUG_LOG("%s", __FUNCTION__);
@@ -473,9 +490,15 @@ static int OpenDevice(const struct hw_module_t* module, const char* name,
     return -ENOMEM;
   }
 
-  HWC2::Error error = device->createDisplays();
+  HWC2::Error error = device->init();
   if (error != HWC2::Error::None) {
-    ALOGE("%s: failed to initialize device with displays.", __FUNCTION__);
+    ALOGE("%s: failed to initialize device", __FUNCTION__);
+    return -EINVAL;
+  }
+
+  error = device->createDisplays();
+  if (error != HWC2::Error::None) {
+    ALOGE("%s: failed to initialize device displays.", __FUNCTION__);
     return -EINVAL;
   }
 
