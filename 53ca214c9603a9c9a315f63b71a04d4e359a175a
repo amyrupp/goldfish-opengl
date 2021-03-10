@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008863871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1626722?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "671532c3_ada733cb",
+          "description": "Change to \"system/hwc2/GuestComposer.cpp\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/GuestComposer.cpp",
+              "range": {
+                "startLine": 224,
+                "startChar": 59,
+                "endLine": 224,
+                "endChar": 68
+              },
+              "replacement": "components"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "92106852_6b683b7d",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-10T21:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"componets\" -- should it be \"components\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 224,
+        "startChar": 59,
+        "endLine": 224,
+        "endChar": 68
+      },
+      "revId": "53ca214c9603a9c9a315f63b71a04d4e359a175a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008863871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1626722?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "32c73c6f_2d2e8659",
+          "description": "Change to \"system/hwc2/GuestComposer.cpp\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/GuestComposer.cpp",
+              "range": {
+                "startLine": 861,
+                "startChar": 52,
+                "endLine": 861,
+                "endChar": 61
+              },
+              "replacement": "guaranteed"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "34da6ab5_3c706611",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-10T21:58:14Z",
+      "side": 1,
+      "message": "Common typo found: \"garanteed\" -- should it be \"guaranteed\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 861,
+        "startChar": 52,
+        "endLine": 861,
+        "endChar": 61
+      },
+      "revId": "53ca214c9603a9c9a315f63b71a04d4e359a175a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
