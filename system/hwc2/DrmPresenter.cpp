@@ -17,6 +17,8 @@
 #include "DrmPresenter.h"
 
 #include <cros_gralloc_handle.h>
+#include <linux/netlink.h>
+#include <sys/socket.h>
 
 namespace android {
 
@@ -56,15 +58,49 @@ bool DrmPresenter::init() {
     return false;
   }
 
-  mCrtcId = res->crtcs[0];
-  mConnectorId = res->connectors[0];
+  ALOGI("drmModeRes count fbs %d crtc %d connector %d encoder %d min w %d max w %d min h %d max h",
+         res->count_fbs, res->count_crtcs, res->count_connectors, res->count_encoders,
+         res->min_width, res->max_width, res->min_height, res->max_height);
+
+  for (int i = 0; i < res->count_connectors; i++) {
+      conn = drmModeGetConnector(mFd, res->connectors[i]);
+      if (!conn) {
+          ALOGE("fail to get connector %d %s", i, strerror(errno));
+          continue;
+      }
+      ALOGD("connector %d %p", res->connectors[i], conn);
+      ALOGD("drmConnectors i %d connector_id %d encoder_id %d connection %d, mmW %d mmH %d",
+            i, conn->connector_id, conn->encoder_id, conn->connection, conn->mmWidth, conn->mmHeight);
+      if (conn->count_modes) {
+          for (int j = 0; j < conn->count_modes; j++) {
+              ALOGD("mode %d w %d h %d", j, conn->modes[j].hdisplay, conn->modes[j].vdisplay);
+          }
+      }
+      drmModeFreeConnector(conn);
+  }
+
+  mConnectorId.insert(mConnectorId.begin(), res->connectors,
+                      res->connectors + res->count_connectors);
+  mCrtcId.insert(mCrtcId.begin(), res->crtcs, res->crtcs + res->count_crtcs);
 
   drmModePlaneResPtr plane_res = drmModeGetPlaneResources(mFd);
   for (uint32_t i = 0; i < plane_res->count_planes; ++i) {
     drmModePlanePtr plane = drmModeGetPlane(mFd, plane_res->planes[i]);
-    ALOGD("%s: plane id: %u crtcid %u fbid %u crtc xy %d %d xy %d %d\n",
+    ALOGI("%s: plane id: %u crtcid %u fbid %u crtc xy %d %d xy %d %d "
+          "possible ctrcs 0x%x",
           __FUNCTION__, plane->plane_id, plane->crtc_id, plane->fb_id,
-          plane->crtc_x, plane->crtc_y, plane->x, plane->y);
+          plane->crtc_x, plane->crtc_y, plane->x, plane->y,
+          plane->possible_crtcs);
+    drmModeFreePlane(plane);
+  }
+
+  for (uint32_t i = 0; i < plane_res->count_planes; ++i) {
+    drmModePlanePtr plane = drmModeGetPlane(mFd, plane_res->planes[i]);
+    ALOGI("%s: plane id: %u crtcid %u fbid %u crtc xy %d %d xy %d %d "
+          "possible ctrcs 0x%x",
+          __FUNCTION__, plane->plane_id, plane->crtc_id, plane->fb_id,
+          plane->crtc_x, plane->crtc_y, plane->x, plane->y,
+          plane->possible_crtcs);
 
     drmModeObjectPropertiesPtr planeProps =
         drmModeObjectGetProperties(mFd, plane->plane_id, DRM_MODE_OBJECT_PLANE);
@@ -139,7 +175,7 @@ bool DrmPresenter::init() {
     if (isPrimaryOrOverlay && ((1 << 0) & plane->possible_crtcs)) {
       mPlaneId = plane->plane_id;
       ALOGD("%s: found plane compatible with crtc id %d: %d\n", __FUNCTION__,
-            mCrtcId, mPlaneId);
+            mCrtcId[0], mPlaneId);
       drmModeFreePlane(plane);
       break;
     }
@@ -148,10 +184,10 @@ bool DrmPresenter::init() {
   }
   drmModeFreePlaneResources(plane_res);
 
-  conn = drmModeGetConnector(mFd, mConnectorId);
+  conn = drmModeGetConnector(mFd, mConnectorId[0]);
   if (conn == nullptr) {
     ALOGE("%s HWC2::Error reading drm connector %d: %d", __FUNCTION__,
-          mConnectorId, errno);
+          mConnectorId[0], errno);
     drmModeFreeResources(res);
     close(mFd);
     mFd = -1;
@@ -172,7 +208,7 @@ bool DrmPresenter::init() {
 
   {
     drmModeObjectPropertiesPtr connectorProps = drmModeObjectGetProperties(
-        mFd, mConnectorId, DRM_MODE_OBJECT_CONNECTOR);
+        mFd, mConnectorId[0], DRM_MODE_OBJECT_CONNECTOR);
     bool found = false;
     for (int i = 0; !found && (size_t)i < connectorProps->count_props; ++i) {
       drmModePropertyPtr p = drmModeGetProperty(mFd, connectorProps->props[i]);
@@ -189,7 +225,7 @@ bool DrmPresenter::init() {
 
   {
     drmModeObjectPropertiesPtr crtcProps =
-        drmModeObjectGetProperties(mFd, mCrtcId, DRM_MODE_OBJECT_CRTC);
+        drmModeObjectGetProperties(mFd, mCrtcId[0], DRM_MODE_OBJECT_CRTC);
     bool found = false;
     for (int i = 0; !found && (size_t)i < crtcProps->count_props; ++i) {
       drmModePropertyPtr p = drmModeGetProperty(mFd, crtcProps->props[i]);
@@ -214,6 +250,9 @@ bool DrmPresenter::init() {
   drmModeFreeConnector(conn);
   drmModeFreeResources(res);
   ALOGD("%s: Successfully initialized DRM backend", __FUNCTION__);
+
+  mDrmEventListner.reset(new DrmEventListener(*this));
+  mDrmEventListner->run("", ANDROID_PRIORITY_URGENT_DISPLAY);;
   return true;
 }
 
@@ -221,7 +260,7 @@ DrmPresenter::~DrmPresenter() { close(mFd); }
 
 int DrmPresenter::setCrtc(hwc_drm_bo_t& bo) {
   int ret =
-      drmModeSetCrtc(mFd, mCrtcId, bo.fb_id, 0, 0, &mConnectorId, 1, &mMode);
+      drmModeSetCrtc(mFd, mCrtcId[0], bo.fb_id, 0, 0, &mConnectorId[0], 1, &mMode);
   ALOGV("%s: drm FB %d", __FUNCTION__, bo.fb_id);
   if (ret) {
     ALOGE("%s: drmModeSetCrtc failed: %s (errno %d)", __FUNCTION__,
@@ -282,17 +321,17 @@ int DrmPresenter::exportSyncFdAndSetCrtc(hwc_drm_bo_t& bo) {
 
   if (!mDidSetCrtc) {
     DEBUG_LOG("%s: Setting crtc.\n", __FUNCTION__);
-    ret = drmModeAtomicAddProperty(pset, mCrtcId, mCrtcActivePropretyId, 1);
+    ret = drmModeAtomicAddProperty(pset, mCrtcId[0], mCrtcActivePropretyId, 1);
     if (ret < 0) {
       ALOGE("%s:%d: failed %d errno %d\n", __FUNCTION__, __LINE__, ret, errno);
     }
-    ret = drmModeAtomicAddProperty(pset, mCrtcId, mCrtcModeIdPropertyId,
+    ret = drmModeAtomicAddProperty(pset, mCrtcId[0], mCrtcModeIdPropertyId,
                                    mModeBlobId);
     if (ret < 0) {
       ALOGE("%s:%d: failed %d errno %d\n", __FUNCTION__, __LINE__, ret, errno);
     }
-    ret = drmModeAtomicAddProperty(pset, mConnectorId, mConnectorCrtcPropertyId,
-                                   mCrtcId);
+    ret = drmModeAtomicAddProperty(pset, mConnectorId[0], mConnectorCrtcPropertyId,
+                                   mCrtcId[0]);
     if (ret < 0) {
       ALOGE("%s:%d: failed %d errno %d\n", __FUNCTION__, __LINE__, ret, errno);
     }
@@ -302,16 +341,16 @@ int DrmPresenter::exportSyncFdAndSetCrtc(hwc_drm_bo_t& bo) {
     DEBUG_LOG("%s: Already set crtc\n", __FUNCTION__);
   }
 
-  ret = drmModeAtomicAddProperty(pset, mCrtcId, mOutFencePtrId,
+  ret = drmModeAtomicAddProperty(pset, mCrtcId[0], mOutFencePtrId,
                                  (uint64_t)(&mOutFence));
   if (ret < 0) {
     ALOGE("%s:%d: failed %d errno %d\n", __FUNCTION__, __LINE__, ret, errno);
   }
 
   DEBUG_LOG("%s: set plane: plane id %d crtcid %d fbid %d bo w h %d %d\n",
-            __FUNCTION__, mPlaneId, mCrtcId, bo.fb_id, bo.width, bo.height);
+            __FUNCTION__, mPlaneId, mCrtcId[0], bo.fb_id, bo.width, bo.height);
 
-  ret = drmModeAtomicAddProperty(pset, mPlaneId, mPlaneCrtcPropertyId, mCrtcId);
+  ret = drmModeAtomicAddProperty(pset, mPlaneId, mPlaneCrtcPropertyId, mCrtcId[0]);
   if (ret < 0) {
     ALOGE("%s:%d: failed %d errno %d\n", __FUNCTION__, __LINE__, ret, errno);
   }
@@ -396,4 +435,96 @@ int DrmBuffer::convertBoInfo(const native_handle_t* handle) {
 
 int DrmBuffer::flush() { return mDrmPresenter.exportSyncFdAndSetCrtc(mBo); }
 
+DrmPresenter::DrmEventListener::DrmEventListener(DrmPresenter& presenter)
+  : mPresenter(presenter) {
+  mEventFd = socket(PF_NETLINK, SOCK_DGRAM, NETLINK_KOBJECT_UEVENT);
+  if (mEventFd < 0) {
+    ALOGE("Failed to open uevent socket: %s", strerror(errno));
+    return;
+  }
+  struct sockaddr_nl addr;
+  memset(&addr, 0, sizeof(addr));
+  addr.nl_family = AF_NETLINK;
+  addr.nl_pid = 0;
+  addr.nl_groups = 0xFFFFFFFF;
+
+  int ret = bind(mEventFd, (struct sockaddr *)&addr, sizeof(addr));
+  if (ret) {
+    ALOGE("Failed to bind uevent socket: %s", strerror(errno));
+    return;
+  }
+
+  FD_ZERO(&mFds);
+  FD_SET(mPresenter.mFd, &mFds);
+  FD_SET(mEventFd, &mFds);
+  mMaxFd = std::max(mPresenter.mFd, mEventFd);
+}
+
+DrmPresenter::DrmEventListener::~DrmEventListener() {
+  if (mEventFd >= 0) {
+    close(mEventFd);
+  }
+}
+
+bool DrmPresenter::DrmEventListener::threadLoop() {
+  int ret;
+  do {
+    ret = select(mMaxFd + 1, &mFds, NULL, NULL, NULL);
+  } while (ret == -1 && errno == EINTR);
+
+  if (FD_ISSET(mPresenter.mFd, &mFds)) {
+//    drmEventContext event_context =
+//        {.version = 2,
+//         .vblank_handler = NULL,
+//         .page_flip_handler = DrmEventListener::FlipHandler};
+//    drmHandleEvent(drm_->fd(), &event_context);
+  }
+
+  if (FD_ISSET(mEventFd, &mFds))
+    UEventHandler();
+  return true;
+}
+
+void DrmPresenter::DrmEventListener::UEventHandler() {
+  char buffer[1024];
+  int ret;
+
+  struct timespec ts;
+  uint64_t timestamp = 0;
+  ret = clock_gettime(CLOCK_MONOTONIC, &ts);
+  if (!ret)
+    timestamp = ts.tv_sec * 1000 * 1000 * 1000 + ts.tv_nsec;
+  else
+    ALOGE("Failed to get monotonic clock on hotplug %d", ret);
+
+  while (true) {
+    ret = read(mEventFd, &buffer, sizeof(buffer));
+    if (ret == 0) {
+      return;
+    } else if (ret < 0) {
+      ALOGE("Got error reading uevent %d", ret);
+      return;
+    }
+
+    bool drm_event = false, hotplug_event = false;
+    for (int i = 0; i < ret;) {
+      char *event = buffer + i;
+      if (strcmp(event, "DEVTYPE=drm_minor"))
+        drm_event = true;
+      else if (strcmp(event, "HOTPLUG=1"))
+        hotplug_event = true;
+
+      i += strlen(event) + 1;
+    }
+
+    if (drm_event && hotplug_event) {
+      processHotPlug(timestamp);
+    }
+  }
+}
+
+void DrmPresenter::DrmEventListener::processHotPlug(uint64_t timeStamp) {
+    //TODO: handle hotplug here
+    ALOGI("hotplug event");
+}
 }  // namespace android
