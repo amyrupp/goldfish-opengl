@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009006701",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1639360?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f6471d44_037eb93a",
+          "description": "Change to \"system/hwc2/DrmPresenter.cpp\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/DrmPresenter.cpp",
+              "range": {
+                "startLine": 254,
+                "startChar": 11,
+                "endLine": 254,
+                "endChar": 18
+              },
+              "replacement": "Listener"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4687c27a_86d36337",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-15T21:51:37Z",
+      "side": 1,
+      "message": "Common typo found: \"Listner\" -- should it be \"Listener\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 254,
+        "startChar": 11,
+        "endLine": 254,
+        "endChar": 18
+      },
+      "revId": "142b9a255a94dad1d9714f232483468c470842e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009006701",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1639360?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c5630e50_f5c14ea5",
+          "description": "Change to \"system/hwc2/DrmPresenter.cpp\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/DrmPresenter.cpp",
+              "range": {
+                "startLine": 255,
+                "startChar": 11,
+                "endLine": 255,
+                "endChar": 18
+              },
+              "replacement": "Listener"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6bb77ab3_007bc71b",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-15T21:51:37Z",
+      "side": 1,
+      "message": "Common typo found: \"Listner\" -- should it be \"Listener\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "142b9a255a94dad1d9714f232483468c470842e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009006701",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1639360?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "21144b70_4bc88799",
+          "description": "Change to \"system/hwc2/DrmPresenter.h\"",
+          "replacements": [
+            {
+              "path": "system/hwc2/DrmPresenter.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 45,
+                "endLine": 124,
+                "endChar": 52
+              },
+              "replacement": "Listener"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2e3055dd_21d9d30b",
+        "filename": "system/hwc2/DrmPresenter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-15T21:51:37Z",
+      "side": 1,
+      "message": "Common typo found: \"Listner\" -- should it be \"Listener\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 124,
+        "startChar": 45,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "142b9a255a94dad1d9714f232483468c470842e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
