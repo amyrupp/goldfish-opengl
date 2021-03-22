@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549a2e7b_14c441a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1850348
+      },
+      "writtenOn": "2021-03-22T13:47:42Z",
+      "side": 1,
+      "message": "Note: This fixes the build error caused by the previous version (revert commit here: https://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1646047)",
+      "revId": "af318d9910ee88edf8b2cb3cd9aa59b42d639979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
