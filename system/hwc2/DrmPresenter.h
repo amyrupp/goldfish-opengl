@@ -18,16 +18,20 @@
 #define ANDROID_HWC_DRMPRESENTER_H
 
 #include <map>
+#include <memory>
 #include <vector>
 
 #include <include/drmhwcgralloc.h>
+#include <utils/Thread.h>
 #include <xf86drm.h>
 #include <xf86drmMode.h>
+#include "android/base/synchronization/AndroidLock.h"
 
 #include "Common.h"
 
 namespace android {
 
+class Composer;
 class DrmBuffer;
 class DrmPresenter;
 
@@ -63,20 +67,23 @@ class DrmPresenter {
   DrmPresenter(DrmPresenter&&) = delete;
   DrmPresenter& operator=(DrmPresenter&&) = delete;
 
-  bool init();
-  void clearDrmElements();
-  bool configDrmElements();
+  bool init(Composer* composer);
+  void clearDrmElementsLocked();
+  bool configDrmElementsLocked();
+  void dumpDrm();
 
   int getDrmFB(hwc_drm_bo_t& bo);
   int clearDrmFB(hwc_drm_bo_t& bo);
   bool supportComposeWithoutPost();
   uint32_t refreshRate() const { return mConnectors[0].mRefreshRateAsInteger; }
+  bool handleHotPlug();
 
   HWC2::Error flushToDisplay(int display, hwc_drm_bo_t& fb, int* outSyncFd);
 
  private:
   // Drm device.
   int32_t mFd = -1;
+  Composer* mComposer = nullptr;
 
   struct DrmPlane {
     uint32_t mId = -1;
@@ -110,13 +117,30 @@ class DrmPresenter {
     uint32_t mId = -1;
     uint32_t mCrtcPropertyId = -1;
     drmModeModeInfo mMode;
-    uint32_t mModeBlobId;
+    int32_t dpiX;
+    int32_t dpiY;
+    drmModeConnection connection;
+    uint32_t mModeBlobId = 0;
     float mRefreshRateAsFloat;
     uint32_t mRefreshRateAsInteger;
   };
   std::vector<DrmConnector> mConnectors;
 
-
+  class DrmEventListener : public Thread {
+    public:
+      DrmEventListener(DrmPresenter& presenter);
+      virtual ~DrmEventListener();
+    private:
+      bool threadLoop() final;
+      void UEventHandler();
+      void processHotPlug(uint64_t timeStamp);
+      DrmPresenter& mPresenter;
+      int mEventFd;
+      int mMaxFd;
+      fd_set mFds;
+  };
+  std::unique_ptr<DrmEventListener> mDrmEventListener;
+  android::base::guest::ReadWriteLock mStateMutex;
 };
 
 }  // namespace android
