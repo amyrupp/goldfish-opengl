@@ -15,16 +15,24 @@
  */
 
 #include "DrmPresenter.h"
+#include "Device.h"
 
 #include <cros_gralloc_handle.h>
+#include <linux/netlink.h>
+#include <sys/socket.h>
+
+using android::base::guest::ReadWriteLock;
+using android::base::guest::AutoReadLock;
+using android::base::guest::AutoWriteLock;
 
 namespace android {
 
 DrmPresenter::DrmPresenter() {}
 
-bool DrmPresenter::init() {
+bool DrmPresenter::init(Composer* composer) {
   DEBUG_LOG("%s", __FUNCTION__);
 
+  mComposer = composer;
   mFd = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
   if (mFd < 0) {
     ALOGE("%s HWC2::Error opening DrmPresenter device: %d", __FUNCTION__,
@@ -44,19 +52,27 @@ bool DrmPresenter::init() {
   }
   ALOGD("%s: Did set universal planes and atomic cap\n", __FUNCTION__);
 
-  configDrmElements();
+  {
+    AutoWriteLock lock(mStateMutex);
+    configDrmElementsLocked();
+  }
   ALOGD("%s: Successfully initialized DRM backend", __FUNCTION__);
+
+  mDrmEventListener.reset(new DrmEventListener(*this));
+  mDrmEventListener->run("", ANDROID_PRIORITY_URGENT_DISPLAY);;
+
   return true;
 }
 
-void DrmPresenter::clearDrmElements() {
+void DrmPresenter::clearDrmElementsLocked() {
   mConnectors.clear();
   mCrtcs.clear();
   mPlanes.clear();
 }
 
-bool DrmPresenter::configDrmElements() {
+bool DrmPresenter::configDrmElementsLocked() {
   drmModeRes* res;
+  static const int32_t kUmPerInch = 25400;
 
   res = drmModeGetResources(mFd);
   if (res == nullptr) {
@@ -232,8 +248,18 @@ bool DrmPresenter::configDrmElements() {
         ALOGE("%s: Failed to get connector %" PRIu32 ": %d", __FUNCTION__, connector.mId, errno);
         return false;
       }
+      connector.connection = c->connection;
+      if (c->count_modes > 0) {
+        memcpy(&connector.mMode, &c->modes[0], sizeof(drmModeModeInfo));
 
-      memcpy(&connector.mMode, &c->modes[0], sizeof(drmModeModeInfo));
+        // Dots per 1000 inches
+        //dpiX = mm_width ? (w * kUmPerInch) / mm_width : -1;
+        connector.dpiX = c->mmWidth ? (c->mmWidth * kUmPerInch * 10) / c->modes[0].hdisplay: -1;
+        // Dots per 1000 inches
+        //dpiY = mm_height ? (h * kUmPerInch) / mm_height : -1;
+        connector.dpiY = c->mmHeight ? (c->mmHeight * kUmPerInch * 10) / c->modes[0].vdisplay : -1;
+      }
+      ALOGD("%s connector %" PRIu32 " dpiX %" PRIi32 " dpiY %" PRIi32 " connection %d", __FUNCTION__, connector.mId, connector.dpiX, connector.dpiY, connector.connection);
 
       drmModeFreeConnector(c);
 
@@ -294,7 +320,47 @@ int DrmPresenter::clearDrmFB(hwc_drm_bo_t& bo) {
 
 bool DrmPresenter::supportComposeWithoutPost() { return true; }
 
+bool DrmPresenter::handleHotPlug() {
+  std::vector<DrmConnector> oldConnectors(mConnectors);
+  {
+    AutoReadLock lock(mStateMutex);
+    oldConnectors.assign(mConnectors.begin(), mConnectors.end());
+  }
+  {
+    AutoWriteLock lock(mStateMutex);
+    clearDrmElementsLocked();
+    configDrmElementsLocked();
+  }
+  /* Ignore the default display 0, which is not not configurable by multidisplay
+   * interface */
+  AutoReadLock lock(mStateMutex);
+  for (int i = 1; i < mConnectors.size(); i++) {
+    bool changed = oldConnectors[i].dpiX != mConnectors[i].dpiX ||
+                   oldConnectors[i].dpiY != mConnectors[i].dpiY ||
+                   oldConnectors[i].connection != mConnectors[i].connection ||
+                   oldConnectors[i].mMode.hdisplay != mConnectors[i].mMode.hdisplay ||
+                   oldConnectors[i].mMode.vdisplay != mConnectors[i].mMode.vdisplay;
+    if (changed) {
+      bool connected = mConnectors[i].connection == DRM_MODE_CONNECTED ? true : false;
+      if (mComposer && mComposer->getDevice()) {
+        mComposer->getDevice()->handleHotPlug(connected, i,
+                                              mConnectors[i].mMode.hdisplay,
+                                              mConnectors[i].mMode.vdisplay,
+                                              mConnectors[i].dpiX,
+                                              mConnectors[i].dpiY,
+                                              mConnectors[i].mRefreshRateAsInteger);
+      }
+    }
+  }
+  return true;
+}
+
 HWC2::Error DrmPresenter::flushToDisplay(int display, hwc_drm_bo_t& bo, int* outSyncFd) {
+  if (display != 0) {
+    return HWC2::Error::None;
+  }
+  AutoReadLock lock(mStateMutex);
+
   DrmConnector& connector = mConnectors[display];
   DrmCrtc& crtc = mCrtcs[display];
 
@@ -431,4 +497,96 @@ HWC2::Error DrmBuffer::flushToDisplay(int display, int* outFlushDoneSyncFd) {
   return mDrmPresenter.flushToDisplay(display, mBo, outFlushDoneSyncFd);
 }
 
+DrmPresenter::DrmEventListener::DrmEventListener(DrmPresenter& presenter)
+  : mPresenter(presenter) {
+  mEventFd = socket(PF_NETLINK, SOCK_DGRAM, NETLINK_KOBJECT_UEVENT);
+  if (mEventFd < 0) {
+    ALOGE("Failed to open uevent socket: %s", strerror(errno));
+    return;
+  }
+  struct sockaddr_nl addr;
+  memset(&addr, 0, sizeof(addr));
+  addr.nl_family = AF_NETLINK;
+  addr.nl_pid = 0;
+  addr.nl_groups = 0xFFFFFFFF;
+
+  int ret = bind(mEventFd, (struct sockaddr *)&addr, sizeof(addr));
+  if (ret) {
+    ALOGE("Failed to bind uevent socket: %s", strerror(errno));
+    return;
+  }
+
+  FD_ZERO(&mFds);
+  FD_SET(mPresenter.mFd, &mFds);
+  FD_SET(mEventFd, &mFds);
+  mMaxFd = std::max(mPresenter.mFd, mEventFd);
+}
+
+DrmPresenter::DrmEventListener::~DrmEventListener() {
+  if (mEventFd >= 0) {
+    close(mEventFd);
+  }
+}
+
+bool DrmPresenter::DrmEventListener::threadLoop() {
+  int ret;
+  do {
+    ret = select(mMaxFd + 1, &mFds, NULL, NULL, NULL);
+  } while (ret == -1 && errno == EINTR);
+
+  if (FD_ISSET(mPresenter.mFd, &mFds)) {
+//    drmEventContext event_context =
+//        {.version = 2,
+//         .vblank_handler = NULL,
+//         .page_flip_handler = DrmEventListener::FlipHandler};
+//    drmHandleEvent(drm_->fd(), &event_context);
+  }
+
+  if (FD_ISSET(mEventFd, &mFds))
+    UEventHandler();
+  return true;
+}
+
+void DrmPresenter::DrmEventListener::UEventHandler() {
+  char buffer[1024];
+  int ret;
+
+  struct timespec ts;
+  uint64_t timestamp = 0;
+  ret = clock_gettime(CLOCK_MONOTONIC, &ts);
+  if (!ret)
+    timestamp = ts.tv_sec * 1000 * 1000 * 1000 + ts.tv_nsec;
+  else
+    ALOGE("Failed to get monotonic clock on hotplug %d", ret);
+
+  while (true) {
+    ret = read(mEventFd, &buffer, sizeof(buffer));
+    if (ret == 0) {
+      return;
+    } else if (ret < 0) {
+      ALOGE("Got error reading uevent %d", ret);
+      return;
+    }
+
+    bool drm_event = false, hotplug_event = false;
+    for (int i = 0; i < ret;) {
+      char *event = buffer + i;
+      if (strcmp(event, "DEVTYPE=drm_minor"))
+        drm_event = true;
+      else if (strcmp(event, "HOTPLUG=1"))
+        hotplug_event = true;
+
+      i += strlen(event) + 1;
+    }
+
+    if (drm_event && hotplug_event) {
+      processHotPlug(timestamp);
+    }
+  }
+}
+
+void DrmPresenter::DrmEventListener::processHotPlug(uint64_t timeStamp) {
+  ALOGI("hotplug event %" PRIu64, timeStamp);
+  mPresenter.handleHotPlug();
+}
 }  // namespace android

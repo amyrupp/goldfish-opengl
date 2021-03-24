@@ -27,7 +27,7 @@ namespace android {
 
 class GuestComposer : public Composer {
  public:
-  GuestComposer() = default;
+  GuestComposer(Device* device) : Composer(device) {}
 
   GuestComposer(const GuestComposer&) = delete;
   GuestComposer& operator=(const GuestComposer&) = delete;
@@ -39,6 +39,11 @@ class GuestComposer : public Composer {
 
   HWC2::Error createDisplays(
       Device* device,
+      const AddDisplayToDeviceFunction& addDisplayToDeviceFn) override;
+
+  HWC2::Error createSecondaryDisplay(
+      Device* device, uint32_t displayId, uint32_t width, uint32_t height,
+      uint32_t dpiX, uint32_t dpiY, uint32_t refreshRateHz,
       const AddDisplayToDeviceFunction& addDisplayToDeviceFn) override;
 
   HWC2::Error onDisplayDestroy(Display*) override;
