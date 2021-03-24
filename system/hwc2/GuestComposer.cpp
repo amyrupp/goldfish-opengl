@@ -383,7 +383,7 @@ std::optional<BufferSpec> GetBufferSpec(GrallocBuffer& buffer,
 HWC2::Error GuestComposer::init() {
   DEBUG_LOG("%s", __FUNCTION__);
 
-  if (!mDrmPresenter.init()) {
+  if (!mDrmPresenter.init(this)) {
     ALOGE("%s: failed to initialize DrmPresenter", __FUNCTION__);
     return HWC2::Error::NoResources;
   }
@@ -410,9 +410,9 @@ HWC2::Error GuestComposer::createDisplays(
     ALOGE("%s failed to get display configs from system prop", __FUNCTION__);
     return error;
   }
-
+  uint32_t id = 0;
   for (const auto& displayConfig : displayConfigs) {
-    auto display = std::make_unique<Display>(*device, this);
+    auto display = std::make_unique<Display>(*device, this, id++);
     if (display == nullptr) {
       ALOGE("%s failed to allocate display", __FUNCTION__);
       return HWC2::Error::NoResources;
@@ -488,6 +488,14 @@ HWC2::Error GuestComposer::createDisplays(
   }
 
   return HWC2::Error::None;
+}
+
+HWC2::Error GuestComposer::createSecondaryDisplay(
+    Device* device, uint32_t displayId, uint32_t width, uint32_t height,
+    uint32_t dpiX, uint32_t dpiY, uint32_t refreshRateHz,
+    const AddDisplayToDeviceFunction& addDisplayToDeviceFn) {
+    //TODO:
+    return HWC2::Error::None;
 }
 
 HWC2::Error GuestComposer::onDisplayDestroy(Display* display) {
