@@ -30,6 +30,7 @@ class Display;
 
 class Composer {
  public:
+  Composer(Device* device) : mDevice(device) {}
   virtual ~Composer() {}
 
   virtual HWC2::Error init() = 0;
@@ -57,6 +58,9 @@ class Composer {
   // to the display.
   virtual HWC2::Error presentDisplay(Display* display,
                                      int32_t* outPresentFence) = 0;
+  Device* getDevice() { return mDevice; }
+ private:
+  Device* mDevice = nullptr;
 };
 
 }  // namespace android

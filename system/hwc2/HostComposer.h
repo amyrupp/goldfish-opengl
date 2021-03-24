@@ -26,7 +26,7 @@ namespace android {
 
 class HostComposer : public Composer {
  public:
-  HostComposer() = default;
+  HostComposer(Device* device) : Composer(device) {}
 
   HostComposer(const HostComposer&) = delete;
   HostComposer& operator=(const HostComposer&) = delete;

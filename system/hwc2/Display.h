@@ -37,7 +37,7 @@ class Device;
 
 class Display {
  public:
-  Display(Device& device, Composer* composer);
+  Display(Device& device, Composer* composer, hwc2_display_t id);
   ~Display();
 
   Display(const Display& display) = delete;

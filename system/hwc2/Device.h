@@ -53,6 +53,8 @@ class Device : public hwc2_device_t {
 
   HWC2::Error createDisplays();
 
+  bool handleHotPlug(bool connected, uint32_t id);
+
  private:
   HWC2::Error destroyDisplays();
 

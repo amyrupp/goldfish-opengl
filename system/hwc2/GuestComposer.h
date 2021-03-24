@@ -27,7 +27,7 @@ namespace android {
 
 class GuestComposer : public Composer {
  public:
-  GuestComposer() = default;
+  GuestComposer(Device* device) : Composer(device) {}
 
   GuestComposer(const GuestComposer&) = delete;
   GuestComposer& operator=(const GuestComposer&) = delete;

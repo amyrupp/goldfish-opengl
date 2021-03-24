@@ -59,10 +59,10 @@ bool isValidPowerMode(HWC2::PowerMode mode) {
 
 }  // namespace
 
-Display::Display(Device& device, Composer* composer)
+Display::Display(Device& device, Composer* composer, hwc2_display_t id)
     : mDevice(device),
       mComposer(composer),
-      mId(sNextDisplayId++),
+      mId(id),
       mVsyncThread(*this) {}
 
 Display::~Display() {}

@@ -56,9 +56,9 @@ HWC2::Error Device::init() {
   DEBUG_LOG("%s", __FUNCTION__);
 
   if (IsCuttlefish()) {
-    mComposer = std::make_unique<GuestComposer>();
+    mComposer = std::make_unique<GuestComposer>(this);
   } else {
-    mComposer = std::make_unique<HostComposer>();
+    mComposer = std::make_unique<HostComposer>(this);
   }
 
   HWC2::Error error = mComposer->init();
@@ -470,6 +470,27 @@ HWC2::Error Device::registerCallback(int32_t desc,
   }
 
   return HWC2::Error::None;
+}
+
+bool Device::handleHotPlug(bool connected, uint32_t id) {
+  std::unique_lock<std::mutex> lock(mStateMutex);
+  if (mCallbacks[HWC2::Callback::Hotplug].pointer == nullptr) {
+    return false;
+  }
+  auto hotplug = reinterpret_cast<HWC2_PFN_HOTPLUG>(mCallbacks[HWC2::Callback::Hotplug].pointer);
+  auto hotplugConnect = static_cast<int32_t>(HWC2::Connection::Connected);
+  auto hotplugDisconnect = static_cast<int32_t>(HWC2::Connection::Disconnected);
+  Display* display = getDisplay(id);
+  if (display) {
+    // if existed, disconnect first
+    hotplug(mCallbacks[HWC2::Callback::Hotplug].data, id, hotplugDisconnect);
+  }
+  if (connected) {
+    //TODO make new display
+    hotplug(mCallbacks[HWC2::Callback::Hotplug].data, id, hotplugConnect);
+  };
+
+  return true;
 }
 
 Display* Device::getDisplay(hwc2_display_t id) {

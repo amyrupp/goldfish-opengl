@@ -178,7 +178,7 @@ HWC2::Error HostComposer::init() {
     mSyncDeviceFd = goldfish_sync_open();
   }
 
-  if (!mDrmPresenter.init()) {
+  if (!mDrmPresenter.init(this)) {
     ALOGE("%s: failed to initialize DrmPresenter", __FUNCTION__);
 
     // Non-fatal for HostComposer.
@@ -221,7 +221,7 @@ HWC2::Error HostComposer::createPrimaryDisplay(
 
   int refreshRateHz = getVsyncHzFromProperty();
 
-  auto display = std::make_unique<Display>(*device, this);
+  auto display = std::make_unique<Display>(*device, this, 0);
   if (display == nullptr) {
     ALOGE("%s failed to allocate display", __FUNCTION__);
     return HWC2::Error::NoResources;
@@ -286,7 +286,7 @@ HWC2::Error HostComposer::createSecondaryDisplays(
 
   static constexpr const uint32_t kHostDisplayIdStart = 6;
 
-  uint32_t secondaryDisplayIndex = 0;
+  uint32_t secondaryDisplayIndex = 1;
   while (!propIntParts.empty()) {
     int width = propIntParts[1];
     int height = propIntParts[2];
@@ -297,7 +297,7 @@ HWC2::Error HostComposer::createSecondaryDisplays(
     propIntParts.erase(propIntParts.begin(), propIntParts.begin() + 5);
 
     uint32_t expectedHostDisplayId =
-        kHostDisplayIdStart + secondaryDisplayIndex;
+        kHostDisplayIdStart + secondaryDisplayIndex - 1;
     uint32_t actualHostDisplayId = 0;
 
     DEFINE_AND_VALIDATE_HOST_CONNECTION
@@ -314,7 +314,7 @@ HWC2::Error HostComposer::createSecondaryDisplays(
           expectedHostDisplayId, actualHostDisplayId);
     }
 
-    auto display = std::make_unique<Display>(*device, this);
+    auto display = std::make_unique<Display>(*device, this, secondaryDisplayIndex++);
     if (display == nullptr) {
       ALOGE("%s failed to allocate display", __FUNCTION__);
       return HWC2::Error::NoResources;
