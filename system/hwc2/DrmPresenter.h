@@ -18,9 +18,11 @@
 #define ANDROID_HWC_DRMPRESENTER_H
 
 #include <map>
+#include <memory>
 #include <vector>
 
 #include <include/drmhwcgralloc.h>
+#include <utils/Thread.h>
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 
@@ -110,13 +112,29 @@ class DrmPresenter {
     uint32_t mId = -1;
     uint32_t mCrtcPropertyId = -1;
     drmModeModeInfo mMode;
+    int32_t dpiX;
+    int32_t dpiY;
+    drmModeConnection connection;
     uint32_t mModeBlobId;
     float mRefreshRateAsFloat;
     uint32_t mRefreshRateAsInteger;
   };
   std::vector<DrmConnector> mConnectors;
 
-
+  class DrmEventListener : public Thread {
+    public:
+      DrmEventListener(DrmPresenter& presenter);
+      virtual ~DrmEventListener();
+    private:
+      bool threadLoop() final;
+      void UEventHandler();
+      void processHotPlug(uint64_t timeStamp);
+      DrmPresenter& mPresenter;
+      int mEventFd;
+      int mMaxFd;
+      fd_set mFds;
+  };
+  std::unique_ptr<DrmEventListener> mDrmEventListener;
 };
 
 }  // namespace android
