@@ -26,7 +26,7 @@ namespace android {
 
 class HostComposer : public Composer {
  public:
-  HostComposer() = default;
+  HostComposer(Device* device) : Composer(device) {}
 
   HostComposer(const HostComposer&) = delete;
   HostComposer& operator=(const HostComposer&) = delete;
@@ -38,6 +38,11 @@ class HostComposer : public Composer {
 
   HWC2::Error createDisplays(
       Device* device,
+      const AddDisplayToDeviceFunction& addDisplayToDeviceFn) override;
+
+  HWC2::Error createSecondaryDisplay(
+      Device* device, uint32_t displayId, uint32_t width, uint32_t height,
+      uint32_t dpiX, uint32_t dpiY, uint32_t refreshRateHz,
       const AddDisplayToDeviceFunction& addDisplayToDeviceFn) override;
 
   HWC2::Error onDisplayDestroy(Display* display) override;

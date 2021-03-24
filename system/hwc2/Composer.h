@@ -30,6 +30,7 @@ class Display;
 
 class Composer {
  public:
+  Composer(Device* device) : mDevice(device) {}
   virtual ~Composer() {}
 
   virtual HWC2::Error init() = 0;
@@ -41,6 +42,11 @@ class Composer {
   // for the given Device.
   virtual HWC2::Error createDisplays(
       Device* device,
+      const AddDisplayToDeviceFunction& addDisplayToDeviceFn) = 0;
+
+  virtual HWC2::Error createSecondaryDisplay(
+      Device* device, uint32_t displayId, uint32_t width, uint32_t height,
+      uint32_t dpiX, uint32_t dpiY, uint32_t refreshRateHz,
       const AddDisplayToDeviceFunction& addDisplayToDeviceFn) = 0;
 
   virtual HWC2::Error onDisplayDestroy(Display* display) = 0;
@@ -57,6 +63,9 @@ class Composer {
   // to the display.
   virtual HWC2::Error presentDisplay(Display* display,
                                      int32_t* outPresentFence) = 0;
+  Device* getDevice() { return mDevice; }
+ private:
+  Device* mDevice = nullptr;
 };
 
 }  // namespace android
