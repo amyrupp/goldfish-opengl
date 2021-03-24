@@ -59,13 +59,15 @@ bool isValidPowerMode(HWC2::PowerMode mode) {
 
 }  // namespace
 
-Display::Display(Device& device, Composer* composer)
+Display::Display(Device& device, Composer* composer, hwc2_display_t id)
     : mDevice(device),
       mComposer(composer),
-      mId(sNextDisplayId++),
+      mId(id),
       mVsyncThread(*this) {}
 
-Display::~Display() {}
+Display::~Display() {
+  mVsyncThread.join();
+}
 
 HWC2::Error Display::init(uint32_t width, uint32_t height, uint32_t dpiX,
                           uint32_t dpiY, uint32_t refreshRateHz) {
@@ -91,6 +93,30 @@ HWC2::Error Display::init(uint32_t width, uint32_t height, uint32_t dpiX,
   mActiveConfigId = configId;
   mActiveColorMode = HAL_COLOR_MODE_NATIVE;
   mColorModes.emplace((android_color_mode_t)HAL_COLOR_MODE_NATIVE);
+
+  return HWC2::Error::None;
+}
+
+HWC2::Error Display::updateParameters(uint32_t width, uint32_t height, uint32_t dpiX,
+                                      uint32_t dpiY, uint32_t refreshRateHz) {
+  DEBUG_LOG("%s updating display:%" PRIu64
+            " width:%d height:%d dpiX:%d dpiY:%d refreshRateHz:%d",
+            __FUNCTION__, mId, width, height, dpiX, dpiY, refreshRateHz);
+
+  std::unique_lock<std::recursive_mutex> lock(mStateMutex);
+
+  mVsyncPeriod = 1000 * 1000 * 1000 / refreshRateHz;
+
+  auto it = mConfigs.find(*mActiveConfigId);
+  if (it == mConfigs.end()) {
+    ALOGE("%s: failed to find config %" PRIu32, __func__, *mActiveConfigId);
+    return HWC2::Error::NoResources;
+  }
+  it->second.setAttribute(HWC2::Attribute::VsyncPeriod, mVsyncPeriod);
+  it->second.setAttribute(HWC2::Attribute::Width, width);
+  it->second.setAttribute(HWC2::Attribute::Height, height);
+  it->second.setAttribute(HWC2::Attribute::DpiX, dpiX * 1000);
+  it->second.setAttribute(HWC2::Attribute::DpiY, dpiY * 1000);
 
   return HWC2::Error::None;
 }
@@ -199,6 +225,7 @@ HWC2::Error Display::getDisplayAttributeEnum(hwc2_config_t configId,
 
   const Config& config = it->second;
   *outValue = config.getAttribute(attribute);
+  DEBUG_LOG("value is %" PRIi32, *outValue);
   return HWC2::Error::None;
 }
 
