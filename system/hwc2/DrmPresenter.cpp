@@ -17,6 +17,8 @@
 #include "DrmPresenter.h"
 
 #include <cros_gralloc_handle.h>
+#include <linux/netlink.h>
+#include <sys/socket.h>
 
 namespace android {
 
@@ -46,6 +48,10 @@ bool DrmPresenter::init() {
 
   configDrmElements();
   ALOGD("%s: Successfully initialized DRM backend", __FUNCTION__);
+
+  mDrmEventListener.reset(new DrmEventListener(*this));
+  mDrmEventListener->run("", ANDROID_PRIORITY_URGENT_DISPLAY);;
+
   return true;
 }
 
@@ -431,4 +437,140 @@ HWC2::Error DrmBuffer::flushToDisplay(int display, int* outFlushDoneSyncFd) {
   return mDrmPresenter.flushToDisplay(display, mBo, outFlushDoneSyncFd);
 }
 
+DrmPresenter::DrmEventListener::DrmEventListener(DrmPresenter& presenter)
+  : mPresenter(presenter) {
+  mEventFd = socket(PF_NETLINK, SOCK_DGRAM, NETLINK_KOBJECT_UEVENT);
+  if (mEventFd < 0) {
+    ALOGE("Failed to open uevent socket: %s", strerror(errno));
+    return;
+  }
+  struct sockaddr_nl addr;
+  memset(&addr, 0, sizeof(addr));
+  addr.nl_family = AF_NETLINK;
+  addr.nl_pid = 0;
+  addr.nl_groups = 0xFFFFFFFF;
+
+  int ret = bind(mEventFd, (struct sockaddr *)&addr, sizeof(addr));
+  if (ret) {
+    ALOGE("Failed to bind uevent socket: %s", strerror(errno));
+    return;
+  }
+
+  FD_ZERO(&mFds);
+  FD_SET(mPresenter.mFd, &mFds);
+  FD_SET(mEventFd, &mFds);
+  mMaxFd = std::max(mPresenter.mFd, mEventFd);
+}
+
+DrmPresenter::DrmEventListener::~DrmEventListener() {
+  if (mEventFd >= 0) {
+    close(mEventFd);
+  }
+}
+
+bool DrmPresenter::DrmEventListener::threadLoop() {
+  int ret;
+  do {
+    ret = select(mMaxFd + 1, &mFds, NULL, NULL, NULL);
+  } while (ret == -1 && errno == EINTR);
+
+  if (FD_ISSET(mPresenter.mFd, &mFds)) {
+//    drmEventContext event_context =
+//        {.version = 2,
+//         .vblank_handler = NULL,
+//         .page_flip_handler = DrmEventListener::FlipHandler};
+//    drmHandleEvent(drm_->fd(), &event_context);
+  }
+
+  if (FD_ISSET(mEventFd, &mFds))
+    UEventHandler();
+  return true;
+}
+
+void DrmPresenter::DrmEventListener::UEventHandler() {
+  char buffer[1024];
+  int ret;
+
+  struct timespec ts;
+  uint64_t timestamp = 0;
+  ret = clock_gettime(CLOCK_MONOTONIC, &ts);
+  if (!ret)
+    timestamp = ts.tv_sec * 1000 * 1000 * 1000 + ts.tv_nsec;
+  else
+    ALOGE("Failed to get monotonic clock on hotplug %d", ret);
+
+  while (true) {
+    ret = read(mEventFd, &buffer, sizeof(buffer));
+    if (ret == 0) {
+      return;
+    } else if (ret < 0) {
+      ALOGE("Got error reading uevent %d", ret);
+      return;
+    }
+
+    bool drm_event = false, hotplug_event = false;
+    for (int i = 0; i < ret;) {
+      char *event = buffer + i;
+      if (strcmp(event, "DEVTYPE=drm_minor"))
+        drm_event = true;
+      else if (strcmp(event, "HOTPLUG=1"))
+        hotplug_event = true;
+
+      i += strlen(event) + 1;
+    }
+
+    if (drm_event && hotplug_event) {
+      processHotPlug(timestamp);
+    }
+  }
+}
+
+void DrmPresenter::DrmEventListener::processHotPlug(uint64_t timeStamp) {
+  //TODO: handle hotplug here
+  ALOGI("hotplug event");
+  drmModeRes* res;
+  drmModeConnector* conn;
+
+  res = drmModeGetResources(mPresenter.mFd);
+  if (res == nullptr) {
+    ALOGE("%s HWC2::Error reading drm resources: %d", __FUNCTION__, errno);
+    return;
+  }
+
+  ALOGI("drmModeRes count fbs %d crtc %d connector %d encoder %d min w %d max w %d min h %d max h",
+         res->count_fbs, res->count_crtcs, res->count_connectors, res->count_encoders,
+         res->min_width, res->max_width, res->min_height, res->max_height);
+
+  static const int32_t kUmPerInch = 25400;
+  for (int i = 0; i < res->count_connectors; i++) {
+      conn = drmModeGetConnector(mPresenter.mFd, res->connectors[i]);
+      if (!conn) {
+          ALOGE("fail to get connector %d %s", i, strerror(errno));
+          continue;
+      }
+      ALOGD("connector %d %p", res->connectors[i], conn);
+          if (conn->count_modes) {
+          int32_t dpiX, dpiY, w, h, mm_width, mm_height;
+          w = conn->modes[0].hdisplay;
+          h = conn->modes[0].vdisplay;
+          mm_width = conn->mmWidth;
+          mm_height = conn->mmHeight;
+          // Dots per 1000 inches
+          //dpiX = mm_width ? (w * kUmPerInch) / mm_width : -1;
+          dpiX = mm_width ? (mm_width * kUmPerInch * 10) / w: -1;
+          // Dots per 1000 inches
+          //dpiY = mm_height ? (h * kUmPerInch) / mm_height : -1;
+          dpiY = mm_height ? (mm_height * kUmPerInch * 10) / h : -1;
+          ALOGD("drmConnectors i %d connector_id %d encoder_id %d connection %d, mmW %d mmH %d dpiX %d dpiY %d",
+                i, conn->connector_id, conn->encoder_id, conn->connection, conn->mmWidth, conn->mmHeight, dpiX, dpiY);
+      }
+      if (conn->count_modes) {
+          for (int j = 0; j < conn->count_modes; j++) {
+              ALOGD("mode %d w %d h %d mm %d %d", j, conn->modes[j].hdisplay, conn->modes[j].vdisplay, conn->modes[j].htotal, conn->modes[j].vtotal
+                  );
+          }
+      }
+      drmModeFreeConnector(conn);
+  }
+}
 }  // namespace android
