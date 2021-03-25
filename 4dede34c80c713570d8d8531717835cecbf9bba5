@@ -16,6 +16,23 @@
       "message": "This one doesn\u0027t seem to need a host side change",
       "revId": "4dede34c80c713570d8d8531717835cecbf9bba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9069799_f695d7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-03-25T19:01:19Z",
+      "side": 1,
+      "message": "VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_TEMP_ZIRCON_EVENT_BIT_FUCHSIA is not used in platform/external/qemu. We can land this change directly.",
+      "revId": "4dede34c80c713570d8d8531717835cecbf9bba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
