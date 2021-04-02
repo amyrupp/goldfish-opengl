@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0a7a54_c56942aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041835
+      },
+      "writtenOn": "2021-04-02T21:46:05Z",
+      "side": 1,
+      "message": "Another FIDL API update.",
+      "revId": "e2fbec65f4b35cc90737e4008670ce6e22c7b3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
