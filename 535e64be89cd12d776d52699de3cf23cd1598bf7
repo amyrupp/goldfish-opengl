@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3184bf9a_97306a13",
+        "filename": "system/hwc2/Composer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc29200b_8efe856d",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81c700ab_f1ebfbb4",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6257ff5_bee37e6a",
+        "filename": "system/hwc2/Device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c700ab_f1ebfbb4",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d158c69_97bca8b9",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "The existing weirdness with having Composer responsible for creating displays with\n\n```\nmComposer-\u003ecreateDisplays(this, addDisplayLockedFn);\n```\n\nwas just because Cuttlefish and Goldfish had different ways for specifying the displays configs. \n\n- With Goldfish, it would do `rcEnc-\u003ercGetFBParam` for the primary and read the `hwservicemanager.external.displays` prop for the secondary.\n\n- With Cuttlefish, it would do `cuttlefish::GetDeviceConfig()` for some displays and then read the `hwservicemanager.external.displays` prop for additional displays.  \n\nIdeally, composer shouldn\u0027t handle display creation and should only be responsbile for actually composing! With the multi-display handling from aosp/1652813 and this change, I think we can eliminate having the two different paths for getting display configuration (both GuestComposer and HostComposer get configuration through drm) and have just \"Device\" own display creation. I am imaging something like \n\n```\nDevice::createDisplays() {\n  std::vector\u003cDisplayConfig\u003e displayConfigs;\n\n  error \u003d mComposer-\u003eGetDrmPresenter()-\u003eGetDisplayConfigs(\u0026displayConfigs);\n  if (error !\u003d NONE) {\n    ... handle error ... \n  }\n\n  for (const DisplayConfig\u0026 displayConfig : displayConfig) {\n    error \u003d createDisplay(displayConfig.id,\n                          displayConfig.width,\n                          displayConfig.height,\n                          ...\n                          );\n    if (error !\u003d NONE) {\n       ... handle error ...\n    }\n  }\n}\n```\n\nWhat do you think? This might be big enough to do in a separate change but just wanted to get your thoughts since we\u0027re adding more non-composing functionality to Composer.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 76
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13ee24d_413e5536",
+        "filename": "system/hwc2/Device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Yes, thanks for the valuable input. The proposal is wonderful. Some background: \"hwservicemanager.external.displays\" was introduced for Android Auto emulation and integrated with their environment. We can make this neat change another CL after discussing with Auto team.",
+      "parentUuid": "1d158c69_97bca8b9",
       "range": {
         "startLine": 123,
         "startChar": 2,
@@ -133,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c751c96d_50539ab3",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373ed481_01626bac",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "736870c3_9392da47",
@@ -146,6 +242,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "nit: extra ;",
+      "range": {
+        "startLine": 62,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca104597_83e5ef34",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736870c3_9392da47",
       "range": {
         "startLine": 62,
         "startChar": 62,
@@ -202,6 +322,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d82b6a3_1e45b258",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Agree that lock-and-rebuild the whole drm structure is overly satisfying the hotplug changes. Put it here so far, just want to make sure the drm related structures are correct after hotplug.\nLet\u0027s make this optimization in a next CL after observing the drm changes in detail.",
+      "parentUuid": "56011b93_3c33a80f",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 3
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab40bd5_29aa0cc5",
@@ -215,6 +359,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "If this is a disconnect, will `mConnectors[i]` be an out-of-bounds access?",
+      "range": {
+        "startLine": 350,
+        "startChar": 46,
+        "endLine": 350,
+        "endChar": 60
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0965b6a2_02232379",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Virtiogpu starts with max scannout(e.g. 11 as our multi-display currently supports up to 11 displays), each of which corresponds to a connector, with connector 0 is CONNECTED by default. If a hotplug connector is unplugged, the connector is still there, marked as UNCONNECTED.",
+      "parentUuid": "bab40bd5_29aa0cc5",
       "range": {
         "startLine": 350,
         "startChar": 46,
@@ -248,6 +416,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe5aff1_6e76a4a7",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d4d623_519fc50b",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 3
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ef7235_0fea573f",
@@ -261,6 +453,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "nit: add { }",
+      "range": {
+        "startLine": 545,
+        "startChar": 31,
+        "endLine": 545,
+        "endChar": 32
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c06a73_6d035c80",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ef7235_0fea573f",
       "range": {
         "startLine": 545,
         "startChar": 31,
@@ -294,6 +510,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb9a7b7_1d2aecdf",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa26593a_c6236709",
+      "range": {
+        "startLine": 557,
+        "startChar": 10,
+        "endLine": 557,
+        "endChar": 11
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8b8c31_9025ced6",
@@ -307,6 +547,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "nit: add { }",
+      "range": {
+        "startLine": 559,
+        "startChar": 5,
+        "endLine": 559,
+        "endChar": 6
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423af1b3_e2ff1fc1",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d8b8c31_9025ced6",
       "range": {
         "startLine": 559,
         "startChar": 5,
@@ -340,6 +604,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3673733_372e0e5e",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7038257e_86f34bd2",
+      "range": {
+        "startLine": 571,
+        "startChar": 9,
+        "endLine": 571,
+        "endChar": 18
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85442ea3_3bd3c470",
@@ -353,6 +641,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "nit: add { }",
+      "range": {
+        "startLine": 574,
+        "startChar": 44,
+        "endLine": 574,
+        "endChar": 45
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12a1ce2_30bfa516",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85442ea3_3bd3c470",
       "range": {
         "startLine": 574,
         "startChar": 44,
@@ -386,6 +698,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "115656e5_6a5258e9",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4311d3b4_17ab1c24",
+      "range": {
+        "startLine": 576,
+        "startChar": 41,
+        "endLine": 576,
+        "endChar": 42
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ed0240_ff1bcd06",
@@ -409,6 +745,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab85a93_89de77d8",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6ed0240_ff1bcd06",
+      "range": {
+        "startLine": 583,
+        "startChar": 13,
+        "endLine": 583,
+        "endChar": 20
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afcb5a10_11429ac2",
@@ -422,6 +782,30 @@
       "writtenOn": "2021-04-08T18:22:06Z",
       "side": 1,
       "message": "nit: either \"timestamp\" here or \"timeStamp\" on line 583",
+      "range": {
+        "startLine": 588,
+        "startChar": 61,
+        "endLine": 588,
+        "endChar": 70
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86780a9b_a3a4a22b",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T23:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcb5a10_11429ac2",
       "range": {
         "startLine": 588,
         "startChar": 61,
