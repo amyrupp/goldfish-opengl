@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed29f0bc_d21b12a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "Awesome work! Mostly nitty comments",
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc29200b_8efe856d",
+        "filename": "system/hwc2/Composer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "What do you think about having Composer and DrmPresent having\n\n```\nusing HotplugCallback \u003d\n  std::function\u003cvoid(bool /*disconnect*/,\n                     uint32_t /*id*/,\n                     uint32_t /*width*/,\n                     uint32_t /*height*/,\n                     uint32_t /*dpiX*/,\n                     uint32_t /*dpiY*/,\n                     uint32_t /*refreshRateHz*/)\u003e;\n\nvoid SetHotplugCallback(HotplugCallback callback);\n```\n\nand then inside of Device::init()\n\n```\nmComposer-\u003esetHotplugCallback(\n  [this](bool connected,\n         uint32_t id,\n         uint32_t width,\n         uint32_t height,\n         uint32_t dpiX,\n         uint32_t dpiY,\n         uint32_t refreshRateHz) {\n     handleHotplug(connected, id, width, height, dpiX, dpiY, refreshRateHz);\n   });\n```\n\nto help avoid having every object keep a reference to every other object? This way, DrmPresent doesn\u0027t need to save Composer and Composer doesn\u0027t need to save Device. This helps reason about lifetimes and destruction order.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c700ab_f1ebfbb4",
+        "filename": "system/hwc2/Device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "Is there actually any difference between the \"primary\" display and \"secondary\" displays? If possible, could this function just be createDisplay()?",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d158c69_97bca8b9",
+        "filename": "system/hwc2/Device.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "The existing weirdness with having Composer responsible for creating displays with\n\n```\nmComposer-\u003ecreateDisplays(this, addDisplayLockedFn);\n```\n\nwas just because Cuttlefish and Goldfish had different ways for specifying the displays configs. \n\n- With Goldfish, it would do `rcEnc-\u003ercGetFBParam` for the primary and read the `hwservicemanager.external.displays` prop for the secondary.\n\n- With Cuttlefish, it would do `cuttlefish::GetDeviceConfig()` for some displays and then read the `hwservicemanager.external.displays` prop for additional displays.  \n\nIdeally, composer shouldn\u0027t handle display creation and should only be responsbile for actually composing! With the multi-display handling from aosp/1652813 and this change, I think we can eliminate having the two different paths for getting display configuration (both GuestComposer and HostComposer get configuration through drm) and have just \"Device\" own display creation. I am imaging something like \n\n```\nDevice::createDisplays() {\n  std::vector\u003cDisplayConfig\u003e displayConfigs;\n\n  error \u003d mComposer-\u003eGetDrmPresenter()-\u003eGetDisplayConfigs(\u0026displayConfigs);\n  if (error !\u003d NONE) {\n    ... handle error ... \n  }\n\n  for (const DisplayConfig\u0026 displayConfig : displayConfig) {\n    error \u003d createDisplay(displayConfig.id,\n                          displayConfig.width,\n                          displayConfig.height,\n                          ...\n                          );\n    if (error !\u003d NONE) {\n       ... handle error ...\n    }\n  }\n}\n```\n\nWhat do you think? This might be big enough to do in a separate change but just wanted to get your thoughts since we\u0027re adding more non-composing functionality to Composer.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 76
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfff6c64_81a813ca",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "optional: maybe we could re-use `init()` and have init do a `reset()` first?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373ed481_01626bac",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit:\n\nDEBUG_LOG(\"%s: display:%\" PRIu64 \" attribute:%s value is %\" PRIi32,\n          __FUNCTION__, mId, attributeString.c_str(), outValue);\n\njust so that it clear what value is being logged.",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 44
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736870c3_9392da47",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: extra ;",
+      "range": {
+        "startLine": 62,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 63
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b627253_3cc2ee6e",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "optional: maybe we should make DrmConnector a proper class with a destructor that handles this",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56011b93_3c33a80f",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "Can this just go inside of the write-locked section?",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 3
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab40bd5_29aa0cc5",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "If this is a disconnect, will `mConnectors[i]` be an out-of-bounds access?",
+      "range": {
+        "startLine": 350,
+        "startChar": 46,
+        "endLine": 350,
+        "endChar": 60
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d4d623_519fc50b",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 3
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ef7235_0fea573f",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: add { }",
+      "range": {
+        "startLine": 545,
+        "startChar": 31,
+        "endLine": 545,
+        "endChar": 32
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa26593a_c6236709",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: add { }",
+      "range": {
+        "startLine": 557,
+        "startChar": 10,
+        "endLine": 557,
+        "endChar": 11
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8b8c31_9025ced6",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: add { }",
+      "range": {
+        "startLine": 559,
+        "startChar": 5,
+        "endLine": 559,
+        "endChar": 6
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7038257e_86f34bd2",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: `drmEvent` and `hotplugEvent` to be consistent with style",
+      "range": {
+        "startLine": 571,
+        "startChar": 9,
+        "endLine": 571,
+        "endChar": 18
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85442ea3_3bd3c470",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: add { }",
+      "range": {
+        "startLine": 574,
+        "startChar": 44,
+        "endLine": 574,
+        "endChar": 45
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4311d3b4_17ab1c24",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: add { }",
+      "range": {
+        "startLine": 576,
+        "startChar": 41,
+        "endLine": 576,
+        "endChar": 42
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ed0240_ff1bcd06",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: we should settle on either \"hotPlug\" or \"hotplug\" for the function names and variable names",
+      "range": {
+        "startLine": 583,
+        "startChar": 13,
+        "endLine": 583,
+        "endChar": 20
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcb5a10_11429ac2",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-08T18:22:06Z",
+      "side": 1,
+      "message": "nit: either \"timestamp\" here or \"timeStamp\" on line 583",
+      "range": {
+        "startLine": 588,
+        "startChar": 61,
+        "endLine": 588,
+        "endChar": 70
+      },
+      "revId": "535e64be89cd12d776d52699de3cf23cd1598bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
