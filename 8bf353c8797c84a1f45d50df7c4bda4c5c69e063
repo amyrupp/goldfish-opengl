@@ -16,6 +16,24 @@
       "message": "(one small change to use the status of the new `configDrmElements` function)",
       "revId": "8bf353c8797c84a1f45d50df7c4bda4c5c69e063",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe88ed99_40c73f9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-08T17:00:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "21392fbc_18b6aa72",
+      "revId": "8bf353c8797c84a1f45d50df7c4bda4c5c69e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
