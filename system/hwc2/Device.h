@@ -29,6 +29,7 @@
 #include "Common.h"
 #include "Composer.h"
 #include "Display.h"
+#include "DrmPresenter.h"
 #include "Layer.h"
 
 namespace android {
@@ -51,7 +52,7 @@ class Device : public hwc2_device_t {
 
   HWC2::Error init();
 
-  HWC2::Error createDisplays();
+  HWC2::Error initDisplays();
 
   HWC2::Error createDisplay(uint32_t displayId, uint32_t width, uint32_t height,
                             uint32_t dpiX, uint32_t dpiY, uint32_t refreshRate);
@@ -132,6 +133,8 @@ class Device : public hwc2_device_t {
   std::mutex mStateMutex;
 
   std::unique_ptr<Composer> mComposer;
+
+  std::unique_ptr<DrmPresenter> mPresenter;
 
   std::unordered_set<HWC2::Capability> mCapabilities;
 
