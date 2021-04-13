@@ -35,22 +35,6 @@
 namespace android {
 namespace {
 
-static int getVsyncHzFromProperty() {
-  static constexpr const auto kVsyncProp = "ro.boot.qemu.vsync";
-
-  const auto vsyncProp = android::base::GetProperty(kVsyncProp, "");
-  DEBUG_LOG("%s: prop value is: %s", __FUNCTION__, vsyncProp.c_str());
-
-  uint64_t vsyncPeriod;
-  if (!android::base::ParseUint(vsyncProp, &vsyncPeriod)) {
-    ALOGE("%s: failed to parse vsync period '%s', returning default 60",
-          __FUNCTION__, vsyncProp.c_str());
-    return 60;
-  }
-
-  return static_cast<int>(vsyncPeriod);
-}
-
 static bool isMinigbmFromProperty() {
   static constexpr const auto kGrallocProp = "ro.hardware.gralloc";
 
@@ -172,251 +156,13 @@ void FreeDisplayColorBuffer(const native_handle_t* h) {
 
 }  // namespace
 
-HWC2::Error HostComposer::init(const HotplugCallback& cb) {
+HWC2::Error HostComposer::init(DrmPresenter* drmPresenter) {
   mIsMinigbm = isMinigbmFromProperty();
   if (!mIsMinigbm) {
     mSyncDeviceFd = goldfish_sync_open();
   }
 
-  if (!mDrmPresenter.init(cb)) {
-    ALOGE("%s: failed to initialize DrmPresenter", __FUNCTION__);
-
-    // Non-fatal for HostComposer.
-    // return HWC2::Error::NoResources;
-  }
-
-  return HWC2::Error::None;
-}
-
-HWC2::Error HostComposer::createDisplays(
-    Device* device, const AddDisplayToDeviceFunction& addDisplayToDeviceFn) {
-  HWC2::Error error = HWC2::Error::None;
-
-  error = createPrimaryDisplay(device, addDisplayToDeviceFn);
-  if (error != HWC2::Error::None) {
-    ALOGE("%s failed to create primary display", __FUNCTION__);
-    return error;
-  }
-
-  error = createSecondaryDisplays(device, addDisplayToDeviceFn);
-  if (error != HWC2::Error::None) {
-    ALOGE("%s failed to create secondary displays", __FUNCTION__);
-    return error;
-  }
-
-  return HWC2::Error::None;
-}
-
-HWC2::Error HostComposer::createPrimaryDisplay(
-    Device* device, const AddDisplayToDeviceFunction& addDisplayToDeviceFn) {
-  HWC2::Error error = HWC2::Error::None;
-
-  DEFINE_AND_VALIDATE_HOST_CONNECTION
-  hostCon->lock();
-  int width = rcEnc->rcGetFBParam(rcEnc, FB_WIDTH);
-  int height = rcEnc->rcGetFBParam(rcEnc, FB_HEIGHT);
-  int dpiX = rcEnc->rcGetFBParam(rcEnc, FB_XDPI);
-  int dpiY = rcEnc->rcGetFBParam(rcEnc, FB_YDPI);
-  hostCon->unlock();
-
-  int refreshRateHz = getVsyncHzFromProperty();
-
-  auto display = std::make_unique<Display>(*device, this, 0);
-  if (display == nullptr) {
-    ALOGE("%s failed to allocate display", __FUNCTION__);
-    return HWC2::Error::NoResources;
-  }
-
-  auto displayId = display->getId();
-
-  error = display->init(width, height, dpiX, dpiY, refreshRateHz);
-  if (error != HWC2::Error::None) {
-    ALOGE("%s failed to initialize display:%" PRIu64, __FUNCTION__, displayId);
-    return error;
-  }
-
-  error = createHostComposerDisplayInfo(display.get(), /*hostDisplayId=*/0);
-  if (error != HWC2::Error::None) {
-    ALOGE("%s failed to initialize host info for display:%" PRIu64,
-          __FUNCTION__, displayId);
-    return error;
-  }
-
-  error = addDisplayToDeviceFn(std::move(display));
-  if (error != HWC2::Error::None) {
-    ALOGE("%s failed to add display:%" PRIu64, __FUNCTION__, displayId);
-    return error;
-  }
-
-  return HWC2::Error::None;
-}
-
-HWC2::Error HostComposer::createDisplay(
-    Device* device, uint32_t displayId, uint32_t width, uint32_t height,
-    uint32_t dpiX, uint32_t dpiY, uint32_t refreshRateHz,
-    const AddDisplayToDeviceFunction& addDisplayToDeviceFn) {
-  HWC2::Error error;
-  Display* display = device->getDisplay(displayId);
-  if (display) {
-    ALOGD("%s display %d already existed, then update", __func__, displayId);
-  }
-
-  uint32_t actualHostDisplayId = displayId;
-  DEFINE_AND_VALIDATE_HOST_CONNECTION
-  hostCon->lock();
-  rcEnc->rcCreateDisplay(rcEnc, &actualHostDisplayId);
-  rcEnc->rcSetDisplayPose(rcEnc, actualHostDisplayId, -1, -1, width, height);
-  hostCon->unlock();
-
-  if (actualHostDisplayId != displayId) {
-    ALOGW(
-        "Something wrong with host displayId allocation, expected %d "
-        "but received %d",
-        displayId, actualHostDisplayId);
-  }
-
-  if (!display) {
-    auto newDisplay = std::make_unique<Display>(*device, this, displayId);
-    if (newDisplay == nullptr) {
-      ALOGE("%s failed to allocate display", __FUNCTION__);
-      return HWC2::Error::NoResources;
-    }
-
-    error = newDisplay->init(width, height, dpiX, dpiY, refreshRateHz);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to initialize display:%" PRIu32, __FUNCTION__,
-            displayId);
-      return error;
-    }
-
-    error =
-        createHostComposerDisplayInfo(newDisplay.get(), actualHostDisplayId);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to initialize host info for display:%" PRIu32,
-            __FUNCTION__, displayId);
-      return error;
-    }
-
-    error = addDisplayToDeviceFn(std::move(newDisplay));
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to add display:%" PRIu32, __FUNCTION__, displayId);
-      return error;
-    }
-  } else {
-    display->lock();
-    // update display parameters
-    error = display->updateParameters(width, height, dpiX, dpiY, refreshRateHz);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to update display:%" PRIu32, __FUNCTION__, displayId);
-      display->unlock();
-      return error;
-    }
-
-    error = createHostComposerDisplayInfo(display, actualHostDisplayId);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to initialize host info for display:%" PRIu32,
-            __FUNCTION__, displayId);
-      display->unlock();
-      return error;
-    }
-    display->unlock();
-  }
-
-  return HWC2::Error::None;
-}
-
-HWC2::Error HostComposer::createSecondaryDisplays(
-    Device* device, const AddDisplayToDeviceFunction& addDisplayToDeviceFn) {
-  HWC2::Error error = HWC2::Error::None;
-
-  static constexpr const char kExternalDisplayProp[] =
-      "hwservicemanager.external.displays";
-
-  const auto propString = android::base::GetProperty(kExternalDisplayProp, "");
-  DEBUG_LOG("%s: prop value is: %s", __FUNCTION__, propString.c_str());
-
-  if (propString.empty()) {
-    return HWC2::Error::None;
-  }
-
-  const std::vector<std::string> propStringParts =
-      android::base::Split(propString, ",");
-  if (propStringParts.size() % 5 != 0) {
-    ALOGE("%s: Invalid syntax for system prop %s which is %s", __FUNCTION__,
-          kExternalDisplayProp, propString.c_str());
-    return HWC2::Error::BadParameter;
-  }
-
-  std::vector<int> propIntParts;
-  for (const std::string& propStringPart : propStringParts) {
-    uint64_t propUintPart;
-    if (!android::base::ParseUint(propStringPart, &propUintPart)) {
-      ALOGE("%s: Invalid syntax for system prop %s which is %s", __FUNCTION__,
-            kExternalDisplayProp, propString.c_str());
-      return HWC2::Error::BadParameter;
-    }
-    propIntParts.push_back(static_cast<int>(propUintPart));
-  }
-
-  static constexpr const uint32_t kHostDisplayIdStart = 6;
-
-  uint32_t secondaryDisplayIndex = 1;
-  while (!propIntParts.empty()) {
-    int width = propIntParts[1];
-    int height = propIntParts[2];
-    int dpiX = propIntParts[3];
-    int dpiY = propIntParts[3];
-    int refreshRateHz = 160;
-
-    propIntParts.erase(propIntParts.begin(), propIntParts.begin() + 5);
-
-    uint32_t expectedHostDisplayId =
-        kHostDisplayIdStart + secondaryDisplayIndex - 1;
-    uint32_t actualHostDisplayId = 0;
-
-    DEFINE_AND_VALIDATE_HOST_CONNECTION
-    hostCon->lock();
-    rcEnc->rcDestroyDisplay(rcEnc, expectedHostDisplayId);
-    rcEnc->rcCreateDisplay(rcEnc, &actualHostDisplayId);
-    rcEnc->rcSetDisplayPose(rcEnc, actualHostDisplayId, -1, -1, width, height);
-    hostCon->unlock();
-
-    if (actualHostDisplayId != expectedHostDisplayId) {
-      ALOGE(
-          "Something wrong with host displayId allocation, expected %d "
-          "but received %d",
-          expectedHostDisplayId, actualHostDisplayId);
-    }
-
-    auto display =
-        std::make_unique<Display>(*device, this, secondaryDisplayIndex++);
-    if (display == nullptr) {
-      ALOGE("%s failed to allocate display", __FUNCTION__);
-      return HWC2::Error::NoResources;
-    }
-
-    auto displayId = display->getId();
-
-    error = display->init(width, height, dpiX, dpiY, refreshRateHz);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to initialize display:%" PRIu64, __FUNCTION__,
-            displayId);
-      return error;
-    }
-
-    error = createHostComposerDisplayInfo(display.get(), actualHostDisplayId);
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to initialize host info for display:%" PRIu64,
-            __FUNCTION__, displayId);
-      return error;
-    }
-
-    error = addDisplayToDeviceFn(std::move(display));
-    if (error != HWC2::Error::None) {
-      ALOGE("%s failed to add display:%" PRIu64, __FUNCTION__, displayId);
-      return error;
-    }
-  }
+  mDrmPresenter = drmPresenter;
 
   return HWC2::Error::None;
 }
@@ -472,9 +218,9 @@ HWC2::Error HostComposer::createHostComposerDisplayInfo(
 
   if (mIsMinigbm) {
     displayInfo.compositionResultDrmBuffer.reset(
-        new DrmBuffer(displayInfo.compositionResultBuffer, mDrmPresenter));
+        new DrmBuffer(displayInfo.compositionResultBuffer, *mDrmPresenter));
 
-    uint32_t vsyncPeriod = 1000 * 1000 * 1000 / mDrmPresenter.refreshRate();
+    uint32_t vsyncPeriod = 1000 * 1000 * 1000 / mDrmPresenter->refreshRate();
     error = display->setVsyncPeriod(vsyncPeriod);
     if (error != HWC2::Error::None) {
       ALOGE("%s: display:%" PRIu64 " failed to set vsync height", __FUNCTION__,
@@ -484,6 +230,10 @@ HWC2::Error HostComposer::createHostComposerDisplayInfo(
   }
 
   return HWC2::Error::None;
+}
+
+HWC2::Error HostComposer::onDisplayCreate(Display* display) {
+  return createHostComposerDisplayInfo(display, display->getId());
 }
 
 HWC2::Error HostComposer::onDisplayDestroy(Display* display) {
@@ -528,7 +278,7 @@ HWC2::Error HostComposer::onDisplayClientTargetSet(Display* display) {
     FencedBuffer& clientTargetFencedBuffer = display->getClientTarget();
 
     displayInfo.clientTargetDrmBuffer.reset(
-        new DrmBuffer(clientTargetFencedBuffer.getBuffer(), mDrmPresenter));
+        new DrmBuffer(clientTargetFencedBuffer.getBuffer(), *mDrmPresenter));
   }
 
   return HWC2::Error::None;
