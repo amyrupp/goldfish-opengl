@@ -63,7 +63,7 @@ bool DrmPresenter::init(const HotplugCallback& cb) {
     }
   }
 
-  mDrmEventListener.reset(new DrmEventListener(*this));
+  mDrmEventListener = sp<DrmEventListener>::make(*this));
   mDrmEventListener->run("", ANDROID_PRIORITY_URGENT_DISPLAY);
 
   return true;

@@ -143,7 +143,7 @@ class DrmPresenter {
       int mMaxFd;
       fd_set mFds;
   };
-  std::unique_ptr<DrmEventListener> mDrmEventListener;
+  android::sp<DrmEventListener> mDrmEventListener;
   android::base::guest::ReadWriteLock mStateMutex;
 };
 
