@@ -55,18 +55,38 @@ Device::Device() {
 HWC2::Error Device::init() {
   DEBUG_LOG("%s", __FUNCTION__);
 
+  HWC2::Error error = HWC2::Error::None;
+
+  mPresenter = std::make_unique<DrmPresenter>();
+
+  const auto hotplugCallback = [this](bool connected,   //
+                                      uint32_t id,      //
+                                      uint32_t width,   //
+                                      uint32_t height,  //
+                                      uint32_t dpiX,    //
+                                      uint32_t dpiY,    //
+                                      uint32_t refreshRate) {
+    DEBUG_LOG("Device handleHotplugCallback");
+    handleHotplug(connected, id, width, height, dpiX, dpiY, refreshRate);
+  };
+
+  error = mPresenter->init(hotplugCallback);
+  if (error != HWC2::Error::None) {
+    ALOGE("%s failed to initialize DrmPresenter", __FUNCTION__);
+    if (IsCuttlefish()) {
+      return HWC2::Error::NoResources;
+    } else {
+      // Non-fatal with HostComposer on Goldfish.
+    }
+  }
+
   if (IsCuttlefish()) {
     mComposer = std::make_unique<GuestComposer>();
   } else {
     mComposer = std::make_unique<HostComposer>();
   }
 
-  HWC2::Error error = mComposer->init(
-      [this](bool connected, uint32_t id, uint32_t width, uint32_t height,
-             uint32_t dpiX, uint32_t dpiY, uint32_t refreshRate) {
-        handleHotplug(connected, id, width, height, dpiX, dpiY, refreshRate);
-      });
-
+  error = mComposer->init(mPresenter.get());
   if (error != HWC2::Error::None) {
     ALOGE("%s failed to initialize Composer", __FUNCTION__);
     return HWC2::Error::NoResources;
@@ -86,54 +106,71 @@ Device::~Device() {
   }
 }
 
-HWC2::Error Device::createDisplays() {
+HWC2::Error Device::initDisplays() {
   DEBUG_LOG("%s", __FUNCTION__);
 
-  std::unique_lock<std::mutex> lock(mStateMutex);
-
-  if (!mComposer) {
-    ALOGE("%s composer not initialized!", __FUNCTION__);
+  if (!mPresenter) {
+    ALOGE("%s drm presenter not initialized!", __FUNCTION__);
     return HWC2::Error::NoResources;
   }
 
-  auto addDisplayLockedFn = [this](std::unique_ptr<Display> display) {
-    auto displayId = display->getId();
-    DEBUG_LOG("%s: adding display:%" PRIu64, __FUNCTION__, displayId);
-    mDisplays.emplace(displayId, std::move(display));
-    return HWC2::Error::None;
-  };
-
-  HWC2::Error error = mComposer->createDisplays(this, addDisplayLockedFn);
+  std::vector<DrmPresenter::DisplayConfig> displayConfigs;
+  HWC2::Error error = mPresenter->getDisplayConfigs(&displayConfigs);
   if (error != HWC2::Error::None) {
-    ALOGE("%s composer failed to create displays", __FUNCTION__);
+    ALOGE("%s drm presenter failed to query displays", __FUNCTION__);
     return error;
+  }
+
+  for (const DrmPresenter::DisplayConfig& displayConfig : displayConfigs) {
+    error = createDisplay(displayConfig.id,      //
+                          displayConfig.width,   //
+                          displayConfig.height,  //
+                          displayConfig.dpiX,    //
+                          displayConfig.dpiY,    //
+                          displayConfig.refreshRateHz);
+    if (error != HWC2::Error::None) {
+      ALOGE("%s failed to create display", __FUNCTION__);
+      return error;
+    }
   }
 
   return HWC2::Error::None;
 }
 
-HWC2::Error Device::createDisplay(uint32_t displayId, uint32_t width,
-                                  uint32_t height, uint32_t dpiX, uint32_t dpiY,
-                                  uint32_t refreshRate) {
+HWC2::Error Device::createDisplay(uint32_t id, uint32_t width, uint32_t height,
+                                  uint32_t dpiX, uint32_t dpiY,
+                                  uint32_t refreshRateHz) {
+  DEBUG_LOG("%s", __FUNCTION__);
+
   if (!mComposer) {
     ALOGE("%s composer not initialized!", __FUNCTION__);
     return HWC2::Error::NoResources;
   }
 
-  auto addDisplayLockedFn = [this](std::unique_ptr<Display> display) {
-    auto displayId = display->getId();
-    DEBUG_LOG("%s: adding display:%" PRIu64, __FUNCTION__, displayId);
-    mDisplays.emplace(displayId, std::move(display));
-    return HWC2::Error::None;
-  };
+  auto display = std::make_unique<Display>(*this, mComposer.get(), id);
+  if (display == nullptr) {
+    ALOGE("%s failed to allocate display", __FUNCTION__);
+    return HWC2::Error::NoResources;
+  }
 
-  HWC2::Error error =
-      mComposer->createDisplay(this, displayId, width, height, dpiX, dpiY,
-                               refreshRate, addDisplayLockedFn);
+  auto displayId = display->getId();
+
+  HWC2::Error error = display->init(width, height, dpiX, dpiY, refreshRateHz);
   if (error != HWC2::Error::None) {
-    ALOGE("%s composer failed to create displays", __FUNCTION__);
+    ALOGE("%s failed to initialize display:%" PRIu64, __FUNCTION__, displayId);
     return error;
   }
+
+  error = mComposer->onDisplayCreate(display.get());
+  if (error != HWC2::Error::None) {
+    ALOGE("%s failed to initialize display:%" PRIu64 " with composer",
+          __FUNCTION__, displayId);
+    return error;
+  }
+
+  std::unique_lock<std::mutex> lock(mStateMutex);
+
+  mDisplays[displayId] = std::move(display);
 
   return HWC2::Error::None;
 }
@@ -557,7 +594,7 @@ static int OpenDevice(const struct hw_module_t* module, const char* name,
     return -EINVAL;
   }
 
-  error = device->createDisplays();
+  error = device->initDisplays();
   if (error != HWC2::Error::None) {
     ALOGE("%s: failed to initialize device displays.", __FUNCTION__);
     return -EINVAL;

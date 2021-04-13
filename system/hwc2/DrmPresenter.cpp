@@ -26,7 +26,7 @@ using android::base::guest::ReadWriteLock;
 
 namespace android {
 
-bool DrmPresenter::init(const HotplugCallback& cb) {
+HWC2::Error DrmPresenter::init(const HotplugCallback& cb) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   mHotplugCallback = cb;
@@ -34,20 +34,20 @@ bool DrmPresenter::init(const HotplugCallback& cb) {
   if (mFd < 0) {
     ALOGE("%s HWC2::Error opening DrmPresenter device: %d", __FUNCTION__,
           errno);
-    return false;
+    return HWC2::Error::NoResources;
   }
 
   int univRet = drmSetClientCap(mFd.get(), DRM_CLIENT_CAP_UNIVERSAL_PLANES, 1);
   if (univRet) {
     ALOGE("%s: fail to set universal plane %d\n", __FUNCTION__, univRet);
-    return false;
+    return HWC2::Error::NoResources;
   }
 
   int atomicRet = drmSetClientCap(mFd.get(), DRM_CLIENT_CAP_ATOMIC, 1);
   if (atomicRet) {
     ALOGE("%s: fail to set atomic operation %d, %d\n", __FUNCTION__, atomicRet,
           errno);
-    return false;
+    return HWC2::Error::NoResources;
   }
 
   {
@@ -57,19 +57,48 @@ bool DrmPresenter::init(const HotplugCallback& cb) {
       ALOGD("%s: Successfully initialized DRM backend", __FUNCTION__);
     } else {
       ALOGE("%s: Failed to initialize DRM backend", __FUNCTION__);
-      return false;
+      return HWC2::Error::NoResources;
     }
   }
 
   mDrmEventListener.reset(new DrmEventListener(*this));
-  if (mDrmEventListener->init()) {
+
+  HWC2::Error error = mDrmEventListener->init();
+  if (error != HWC2::Error::None) {
     ALOGD("%s: Successfully initialized DRM event listener", __FUNCTION__);
   } else {
     ALOGE("%s: Failed to initialize DRM event listener", __FUNCTION__);
+    return error;
   }
   mDrmEventListener->run("", ANDROID_PRIORITY_URGENT_DISPLAY);
 
-  return true;
+  return HWC2::Error::None;
+}
+
+HWC2::Error DrmPresenter::getDisplayConfigs(
+    std::vector<DisplayConfig>* configs) {
+  AutoReadLock lock(mStateMutex);
+
+  configs->clear();
+
+  for (uint32_t i = 0; i < mConnectors.size(); i++) {
+    const auto& connector = mConnectors[i];
+
+    if (connector.connection != DRM_MODE_CONNECTED) {
+      continue;
+    }
+
+    configs->emplace_back(DisplayConfig{
+        .id = i,
+        .width = connector.mMode.hdisplay,
+        .height = connector.mMode.vdisplay,
+        .dpiX = static_cast<uint32_t>(connector.dpiX),
+        .dpiY = static_cast<uint32_t>(connector.dpiY),
+        .refreshRateHz = 160,
+    });
+  }
+
+  return HWC2::Error::None;
 }
 
 bool DrmPresenter::initDrmElementsLocked() {
@@ -351,23 +380,17 @@ bool DrmPresenter::handleHotplug() {
         oldConnectors[i].connection != mConnectors[i].connection ||
         oldConnectors[i].mMode.hdisplay != mConnectors[i].mMode.hdisplay ||
         oldConnectors[i].mMode.vdisplay != mConnectors[i].mMode.vdisplay;
-    if (changed) {
-      if (i == 0) {
-        ALOGE(
-            "%s: Ignoring changes to display:0 which is not configurable by "
-            "multi-display interface.",
-            __FUNCTION__);
-        continue;
-      }
+    if (!changed) {
+      continue;
+    }
 
-      bool connected =
-          mConnectors[i].connection == DRM_MODE_CONNECTED ? true : false;
-      if (mHotplugCallback) {
-        mHotplugCallback(connected, i, mConnectors[i].mMode.hdisplay,
-                         mConnectors[i].mMode.vdisplay, mConnectors[i].dpiX,
-                         mConnectors[i].dpiY,
-                         mConnectors[i].mRefreshRateAsInteger);
-      }
+    bool connected = mConnectors[i].connection == DRM_MODE_CONNECTED;
+
+    if (mHotplugCallback) {
+      mHotplugCallback(connected, i, mConnectors[i].mMode.hdisplay,
+                       mConnectors[i].mMode.vdisplay, mConnectors[i].dpiX,
+                       mConnectors[i].dpiY,
+                       mConnectors[i].mRefreshRateAsInteger);
     }
   }
   return true;
@@ -526,12 +549,12 @@ DrmPresenter::DrmEventListener::DrmEventListener(DrmPresenter& presenter)
 
 DrmPresenter::DrmEventListener::~DrmEventListener() {}
 
-bool DrmPresenter::DrmEventListener::init() {
+HWC2::Error DrmPresenter::DrmEventListener::init() {
   mEventFd = android::base::unique_fd(
       socket(PF_NETLINK, SOCK_DGRAM, NETLINK_KOBJECT_UEVENT));
   if (!mEventFd.ok()) {
     ALOGE("Failed to open uevent socket: %s", strerror(errno));
-    return false;
+    return HWC2::Error::NoResources;
   }
   struct sockaddr_nl addr;
   memset(&addr, 0, sizeof(addr));
@@ -542,7 +565,7 @@ bool DrmPresenter::DrmEventListener::init() {
   int ret = bind(mEventFd, (struct sockaddr*)&addr, sizeof(addr));
   if (ret) {
     ALOGE("Failed to bind uevent socket: %s", strerror(errno));
-    return false;
+    return HWC2::Error::NoResources;
   }
 
   FD_ZERO(&mMonitoredFds);
@@ -550,7 +573,7 @@ bool DrmPresenter::DrmEventListener::init() {
   FD_SET(mEventFd.get(), &mMonitoredFds);
   mMaxFd = std::max(mPresenter.mFd.get(), mEventFd.get());
 
-  return true;
+  return HWC2::Error::NoResources;
 }
 
 bool DrmPresenter::DrmEventListener::threadLoop() {

@@ -72,7 +72,18 @@ class DrmPresenter {
       uint32_t /*height*/, uint32_t /*dpiX*/, uint32_t /*dpiY*/,
       uint32_t /*refreshRate*/)>;
 
-  bool init(const HotplugCallback& cb);
+  HWC2::Error init(const HotplugCallback& cb);
+
+  struct DisplayConfig {
+    uint32_t id;
+    uint32_t width;
+    uint32_t height;
+    uint32_t dpiX;
+    uint32_t dpiY;
+    uint32_t refreshRateHz;
+  };
+
+  HWC2::Error getDisplayConfigs(std::vector<DisplayConfig>* configs);
 
   uint32_t refreshRate() const { return mConnectors[0].mRefreshRateAsInteger; }
 
@@ -144,7 +155,7 @@ class DrmPresenter {
     DrmEventListener(DrmPresenter& presenter);
     virtual ~DrmEventListener();
 
-    bool init();
+    HWC2::Error init();
 
    private:
     bool threadLoop() final;
