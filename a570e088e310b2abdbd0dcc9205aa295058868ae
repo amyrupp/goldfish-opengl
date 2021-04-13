@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0427eb4c_bba2b73a",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-13T23:09:44Z",
+      "side": 1,
+      "message": "One extra paren",
+      "range": {
+        "startLine": 64,
+        "startChar": 55,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "a570e088e310b2abdbd0dcc9205aa295058868ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
