@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d29d84_1b132672",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-14T19:19:19Z",
+      "side": 1,
+      "message": "optional: maybe flip the condition to avoid the double-negative\n\nif (mIsMinigbm) {\n  if (!mDrmPresenter.init(cb)) {\n     ...\n  }\n} else {\n  mSyncDeviceFd \u003d goldfish_sync_open();\n}",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 39
+      },
+      "revId": "f1c2ee4fa3a575ffa816eb27836eb892e678436b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
