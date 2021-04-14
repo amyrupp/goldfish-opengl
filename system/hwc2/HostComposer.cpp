@@ -176,13 +176,9 @@ HWC2::Error HostComposer::init(const HotplugCallback& cb) {
   mIsMinigbm = isMinigbmFromProperty();
   if (!mIsMinigbm) {
     mSyncDeviceFd = goldfish_sync_open();
-  }
-
-  if (!mDrmPresenter.init(cb)) {
+  } else if (!mDrmPresenter.init(cb)) {
     ALOGE("%s: failed to initialize DrmPresenter", __FUNCTION__);
-
-    // Non-fatal for HostComposer.
-    // return HWC2::Error::NoResources;
+    return HWC2::Error::NoResources;
   }
 
   return HWC2::Error::None;
