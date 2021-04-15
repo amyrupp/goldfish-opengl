@@ -183,6 +183,14 @@ int ring_buffer_copy_contents(
     uint32_t wanted_bytes,
     uint8_t* res);
 
+// Similar to ring_buffer_available_read, but returns a pointer and size where
+// we can inspect readable contents.  Not safe if the remote mutates the data
+// for 'reading'. If we have wraparound, then two pointers are returned.
+void ring_buffer_get_read_ptrs(
+    const struct ring_buffer* r,
+    const struct ring_buffer_view* v,
+    uint8_t** avail1, uint32_t* size1, uint8_t** avail2, uint32_t* size2);
+
 // Lockless synchronization where the consumer is allowed to hang up and go to
 // sleep. This can be considered a sort of asymmetric lock for two threads,
 // where the consumer can be more sleepy. It captures the pattern we usually use

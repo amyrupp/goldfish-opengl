@@ -93,6 +93,7 @@ private:
     uint32_t m_writeBufferMask;
     unsigned char* m_buf;
     unsigned char* m_writeStart;
+    uint32_t m_currOutstanding;
     uint32_t m_writeStep;
 
     uint32_t m_notifs;

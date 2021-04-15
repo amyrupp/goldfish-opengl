@@ -753,15 +753,21 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     uint8_t* writeBufferBytes = (uint8_t*)(&xfer);
 
-    uint32_t maxOutstanding = 1;
-    uint32_t maxSteps = m_context.ring_config->buffer_size /
-            m_context.ring_config->flush_interval;
-
-    if (maxSteps > 1) maxOutstanding = maxSteps - 1;
+    uint32_t outstanding =
+        __atomic_load_n(&m_context.ring_config->guest_write_pos, __ATOMIC_ACQUIRE) -
+        __atomic_load_n(&m_context.ring_config->host_consumed_pos, __ATOMIC_ACQUIRE);
 
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
+    uint32_t maxSteps = m_context.ring_config->buffer_size / m_context.ring_config->flush_interval - 1;
 
-    while (ringAvailReadNow >= maxOutstanding * sizeForRing) {
+    // Limit both the outstanding bytes and ring steps.
+    while (outstanding > m_context.ring_config->buffer_size - size) {
+        outstanding =
+            __atomic_load_n(&m_context.ring_config->guest_write_pos, __ATOMIC_ACQUIRE) -
+            __atomic_load_n(&m_context.ring_config->host_consumed_pos, __ATOMIC_ACQUIRE);
+    }
+
+    while (ringAvailReadNow >= maxSteps) {
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
@@ -792,6 +798,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         }
     }
 
+    __atomic_fetch_add(&m_context.ring_config->guest_write_pos, size, __ATOMIC_RELEASE);
+
     bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
     if (!isRenderingAfter) {
@@ -801,7 +809,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
-    if (mb > 100.0f) {
+    if (mb > 1.0f) {
         ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
               mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
         m_notifs = 0;

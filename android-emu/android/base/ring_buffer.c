@@ -323,6 +323,55 @@ int ring_buffer_copy_contents(
     return 0;
 }
 
+void ring_buffer_get_read_ptrs(const struct ring_buffer* r, const struct ring_buffer_view* v, uint8_t** avail1, uint32_t* size1, uint8_t** avail2, uint32_t* size2) {
+    uint32_t pos;
+    uint32_t size;
+    uint32_t available_at_end;
+    uint32_t split = 0;
+    uint32_t write_view;
+    uint32_t read_view;
+    __atomic_load(&r->write_pos, &write_view, __ATOMIC_SEQ_CST);
+    __atomic_load(&r->read_pos, &read_view, __ATOMIC_SEQ_CST);
+
+
+    if (v) {
+        pos = ring_buffer_view_get_ring_pos(v, write_view - read_view);
+        size = pos;
+        available_at_end = v->size - ring_buffer_view_get_ring_pos(v, read_view);
+        split = available_at_end < size;
+
+        *avail1 = &v->buf[pos];
+
+        if (split) {
+            *size1 = available_at_end;
+            *avail2 = &v->buf[0];
+            *size2 = size - available_at_end;
+        } else {
+            *size1 = size;
+            *avail2 = 0;
+            *size2 = 0;
+        }
+    } else {
+        pos = get_ring_pos(write_view - read_view);
+        size = pos;
+        available_at_end =
+            RING_BUFFER_SIZE - get_ring_pos(write_view);
+        split = available_at_end < size;
+
+        *avail1 = &r->buf[pos];
+
+        if (split) {
+            *size1 = available_at_end;
+            *avail2 = &r->buf[0];
+            *size2 = size - available_at_end;
+        } else {
+            *size1 = size;
+            *avail2 = 0;
+            *size2 = 0;
+        }
+    }
+}
+
 long ring_buffer_view_write(
     struct ring_buffer* r,
     struct ring_buffer_view* v,
