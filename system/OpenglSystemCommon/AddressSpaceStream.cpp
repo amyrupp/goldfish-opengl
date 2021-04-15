@@ -372,9 +372,7 @@ int AddressSpaceStream::commitBuffer(size_t size)
         m_usingTmpBuf = false;
         return 0;
     } else {
-        int res = type1Write(m_writeStart - m_buf, size);
-        advanceWrite();
-        return res;
+        return type1Write(m_writeStart - m_buf, size);
     }
 }
 
@@ -670,11 +668,6 @@ uint32_t AddressSpaceStream::getRelativeBufferPos(uint32_t pos) {
 }
 
 void AddressSpaceStream::advanceWrite() {
-    m_writeStart += m_context.ring_config->flush_interval;
-
-    if (m_writeStart == m_buf + m_context.ring_config->buffer_size) {
-        m_writeStart = m_buf;
-    }
 }
 
 void AddressSpaceStream::ensureConsumerFinishing() {
@@ -817,6 +810,13 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     }
 
     resetBackoff();
+
+    m_writeStart += m_context.ring_config->flush_interval;
+
+    if (m_writeStart == m_buf + m_context.ring_config->buffer_size) {
+        m_writeStart = m_buf;
+    }
+
     return 0;
 }
 
