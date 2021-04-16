@@ -330,36 +330,70 @@ void *AddressSpaceStream::allocBuffer(size_t minSize) {
         m_readBuf = (unsigned char*)malloc(kReadSize);
     }
 
-    size_t allocSize =
-        (m_writeStep < minSize ? minSize : m_writeStep);
+    size_t remaining =
+        m_writeBufferSize - size_t(m_writeStart - m_buf);
 
-    if (m_writeStep < allocSize) {
-        if (!m_tmpBuf) {
-            m_tmpBufSize = allocSize * 2;
-            m_tmpBuf = (unsigned char*)malloc(m_tmpBufSize);
-        }
+    bool fits =
+        minSize <= remaining;
 
-        if (m_tmpBufSize < allocSize) {
-            m_tmpBufSize = allocSize * 2;
-            m_tmpBuf = (unsigned char*)realloc(m_tmpBuf, m_tmpBufSize);
-        }
-
-        if (!m_usingTmpBuf) {
-            flush();
-        }
-
-        m_usingTmpBuf = true;
-        m_tmpBufXferSize = allocSize;
-        return m_tmpBuf;
-    } else {
+    if (fits) {
         if (m_usingTmpBuf) {
             writeFully(m_tmpBuf, m_tmpBufXferSize);
             m_usingTmpBuf = false;
             m_tmpBufXferSize = 0;
+            m_writeStart = m_buf;
         }
-
         return m_writeStart;
     }
+
+    if (!m_tmpBuf) {
+        m_tmpBufSize = minSize * 2;
+        m_tmpBuf = (unsigned char*)malloc(m_tmpBufSize);
+    }
+
+    if (m_tmpBufSize < minSize) {
+        m_tmpBufSize = minSize * 2;
+        m_tmpBuf = (unsigned char*)realloc(m_tmpBuf, m_tmpBufSize);
+    }
+
+    if (!m_usingTmpBuf) {
+        flush();
+    }
+
+    m_usingTmpBuf = true;
+    m_tmpBufXferSize = minSize;
+    return m_tmpBuf;
+
+    // size_t allocSize =
+    //     (m_writeStep < minSize ? minSize : m_writeStep);
+
+    // if (m_writeStep < allocSize) {
+    //     if (!m_tmpBuf) {
+    //         m_tmpBufSize = allocSize * 2;
+    //         m_tmpBuf = (unsigned char*)malloc(m_tmpBufSize);
+    //     }
+
+    //     if (m_tmpBufSize < allocSize) {
+    //         m_tmpBufSize = allocSize * 2;
+    //         m_tmpBuf = (unsigned char*)realloc(m_tmpBuf, m_tmpBufSize);
+    //     }
+
+    //     if (!m_usingTmpBuf) {
+    //         flush();
+    //     }
+
+    //     m_usingTmpBuf = true;
+    //     m_tmpBufXferSize = allocSize;
+    //     return m_tmpBuf;
+    // } else {
+    //     if (m_usingTmpBuf) {
+    //         writeFully(m_tmpBuf, m_tmpBufXferSize);
+    //         m_usingTmpBuf = false;
+    //         m_tmpBufXferSize = 0;
+    //     }
+
+    //     return m_writeStart;
+    // }
 };
 
 int AddressSpaceStream::commitBuffer(size_t size)
@@ -749,6 +783,9 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     uint32_t outstanding =
         __atomic_load_n(&m_context.ring_config->guest_write_pos, __ATOMIC_ACQUIRE) -
         __atomic_load_n(&m_context.ring_config->host_consumed_pos, __ATOMIC_ACQUIRE);
+    //fprintf(stderr, "%s: outs %u guest %u host %u\n", __func__, outstanding,
+    //        m_context.ring_config->guest_write_pos,
+    //        m_context.ring_config->host_consumed_pos);
 
     uint32_t ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     uint32_t maxSteps = m_context.ring_config->buffer_size / m_context.ring_config->flush_interval - 1;
@@ -802,7 +839,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
     m_written += size;
 
     float mb = (float)m_written / 1048576.0f;
-    if (mb > 1.0f) {
+    if (mb > 10.0f) {
         ALOGD("%s: %f mb in %d notifs. %f mb/notif\n", __func__,
               mb, m_notifs, m_notifs ? mb / (float)m_notifs : 0.0f);
         m_notifs = 0;
@@ -811,10 +848,29 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     resetBackoff();
 
-    m_writeStart += m_context.ring_config->flush_interval;
+    uint32_t remaining;
 
-    if (m_writeStart == m_buf + m_context.ring_config->buffer_size) {
-        m_writeStart = m_buf;
+retry:
+    remaining = m_writeBufferSize - (uint32_t)(m_writeStart + size - m_buf);
+
+    outstanding =
+        __atomic_load_n(&m_context.ring_config->guest_write_pos, __ATOMIC_ACQUIRE) -
+        __atomic_load_n(&m_context.ring_config->host_consumed_pos, __ATOMIC_ACQUIRE);
+
+    // Check if we can rewind to beginning. We can do so if the distance from the first flush interval
+    // to where we are now is greater than outstanding.
+    if (remaining <= m_context.ring_config->flush_interval) {
+        uint32_t firstFlushToHere = (uint32_t)(m_writeStart + size - (m_buf + m_context.ring_config->flush_interval));
+
+        if (outstanding <= firstFlushToHere) {
+            m_writeStart = m_buf;
+        } else {
+            // Backpressure
+            goto retry;
+        }
+
+    } else {
+        m_writeStart += size;
     }
 
     return 0;
