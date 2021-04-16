@@ -579,13 +579,12 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
 
 int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
 {
-    // if (type1Feasible(size)) {
-    //     fprintf(stderr, "%s: type3->1\n", __func__);
-    //     void* iobuf = allocBuffer(size);
-    //     memcpy(iobuf, buf, size);
-    //     flush();
-    //     return 0;
-    // }
+    if (type1Feasible(size)) {
+        void* iobuf = alloc(size);
+        memcpy(iobuf, buf, size);
+        flush();
+        return 0;
+    }
 
     AEMU_SCOPED_TRACE("writeFullyAsync");
     ensureType3Finished();
