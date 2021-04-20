@@ -34,6 +34,24 @@
       "parentUuid": "7d32228d_7b3184a1",
       "revId": "89de67322803aa94663b7c0a100f504fe63682f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebfc646_d462eb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-20T17:44:45Z",
+      "side": 1,
+      "message": "Just talked with lishoulong@. The next g3 AEMU update is expected to land on Wednesday or Thursday if everything goes well.",
+      "parentUuid": "b1032a47_42c4bd1e",
+      "revId": "89de67322803aa94663b7c0a100f504fe63682f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
