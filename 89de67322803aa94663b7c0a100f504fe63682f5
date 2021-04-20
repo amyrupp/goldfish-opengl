@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d32228d_7b3184a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-20T05:43:30Z",
+      "side": 1,
+      "message": "Currently goldfish-opengl roll is blocked by AEMU update in g3; Let\u0027s wait until next AEMU update in g3 (so that current goldfish-opengl \"master\" branch rolls successfully) before we land this change.",
+      "revId": "89de67322803aa94663b7c0a100f504fe63682f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
