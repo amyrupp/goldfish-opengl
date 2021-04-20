@@ -16,6 +16,24 @@
       "message": "Currently goldfish-opengl roll is blocked by AEMU update in g3; Let\u0027s wait until next AEMU update in g3 (so that current goldfish-opengl \"master\" branch rolls successfully) before we land this change.",
       "revId": "89de67322803aa94663b7c0a100f504fe63682f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1032a47_42c4bd1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041835
+      },
+      "writtenOn": "2021-04-20T16:41:11Z",
+      "side": 1,
+      "message": "Ok. The dependent change in fuchsia.git has landed so from my perspective this is ready to land and roll. Once this and a couple of other CLs (that are in CQ right now) have landed and rolled I have a CL ready to revert my transitional backwards-compatibility hacks: https://fuchsia-review.googlesource.com/c/fuchsia/+/517681\n\nWhen do you expect the next g3 AEMU update to land?",
+      "parentUuid": "7d32228d_7b3184a1",
+      "revId": "89de67322803aa94663b7c0a100f504fe63682f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
