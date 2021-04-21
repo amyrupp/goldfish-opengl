@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "252c2a88_c6fecbfd",
+        "filename": "system/hwc2/Composer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-21T18:18:51Z",
+      "side": 1,
+      "message": "optional: Everything seems reasonable as is but just wanted to offer another possibility. We could avoid having \"Composer\" know about EDID (since it is not composition related) by having Display take a \"std::optional\u003cstd::vector\u003cuint8_t\u003e\u003e\" in its constructor and having GuestComposer/HostComposer call mDrmPresent-\u003egetEdid() once in the \"createDisplay()\" functions. This let\u0027s us call  \"drmModeGetPropertyBlob()\" once construction and save the results to avoid having to fetch the property everytime. I think it also moves us closer to what it will look like when GuestComposer/HostComposer stop creating displays and \"Device\" just creates the displays. WDYT?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "5089477dfbf78c2910843e975d8eeafb864da0e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06f1911_16ff571b",
+        "filename": "system/hwc2/DrmPresenter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-21T18:18:51Z",
+      "side": 1,
+      "message": "I think we need to do a drmModeFreePropertyBlob() to delete the blob here.",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 26
+      },
+      "revId": "5089477dfbf78c2910843e975d8eeafb864da0e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
