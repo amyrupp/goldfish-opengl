@@ -60,6 +60,10 @@ class HostComposer : public Composer {
   HWC2::Error presentDisplay(Display* display,
                              int32_t* outPresentFence) override;
 
+  HWC2::Error getDisplayIdentificationData(uint32_t displayId,
+                                           uint8_t* outPort,
+                                           uint32_t* outDataSize,
+                                           uint8_t* outData) override;
  private:
   HWC2::Error createPrimaryDisplay(
       Device* device, const AddDisplayToDeviceFunction& addDisplayToDeviceFn);

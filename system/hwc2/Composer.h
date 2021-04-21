@@ -66,6 +66,11 @@ class Composer {
   // to the display.
   virtual HWC2::Error presentDisplay(Display* display,
                                      int32_t* outPresentFence) = 0;
+
+  virtual HWC2::Error getDisplayIdentificationData(uint32_t displayId,
+                                                   uint8_t* outPort,
+                                                   uint32_t* outDataSize,
+                                                   uint8_t* outData) = 0;
 };
 
 }  // namespace android

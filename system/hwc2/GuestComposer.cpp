@@ -849,6 +849,14 @@ HWC2::Error GuestComposer::presentDisplay(Display* display,
   return error;
 }
 
+HWC2::Error GuestComposer::getDisplayIdentificationData(uint32_t displayId,
+                                                        uint8_t* outPort,
+                                                        uint32_t* outDataSize,
+                                                        uint8_t* outData) {
+  return HWC2::Error::Unsupported;
+}
+
+
 bool GuestComposer::canComposeLayer(Layer* layer) {
   buffer_handle_t bufferHandle = layer->getBuffer().getBuffer();
   if (bufferHandle == nullptr) {
