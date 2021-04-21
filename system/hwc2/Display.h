@@ -226,6 +226,10 @@ class Display {
   std::set<android_color_mode_t> mColorModes;
   android_color_mode_t mActiveColorMode;
   bool mSetColorTransform = false;
+  std::optional<std::vector<uint8_t>> mEdid;
+
+ private:
+  HWC2::Error updateEdid();
 };
 
 }  // namespace android
