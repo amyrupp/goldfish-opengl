@@ -70,9 +70,9 @@ Display::~Display() {}
 
 HWC2::Error Display::init(uint32_t width, uint32_t height, uint32_t dpiX,
                           uint32_t dpiY, uint32_t refreshRateHz) {
-  DEBUG_LOG("%s initializing display:%" PRIu64
-            " width:%d height:%d dpiX:%d dpiY:%d refreshRateHz:%d",
-            __FUNCTION__, mId, width, height, dpiX, dpiY, refreshRateHz);
+  ALOGD("%s initializing display:%" PRIu64
+        " width:%d height:%d dpiX:%d dpiY:%d refreshRateHz:%d",
+        __FUNCTION__, mId, width, height, dpiX, dpiY, refreshRateHz);
 
   std::unique_lock<std::recursive_mutex> lock(mStateMutex);
 
@@ -92,6 +92,7 @@ HWC2::Error Display::init(uint32_t width, uint32_t height, uint32_t dpiX,
   mActiveConfigId = configId;
   mActiveColorMode = HAL_COLOR_MODE_NATIVE;
   mColorModes.emplace((android_color_mode_t)HAL_COLOR_MODE_NATIVE);
+  updateEdid();
 
   return HWC2::Error::None;
 }
@@ -118,7 +119,22 @@ HWC2::Error Display::updateParameters(uint32_t width, uint32_t height,
   it->second.setAttribute(HWC2::Attribute::DpiX, dpiX * 1000);
   it->second.setAttribute(HWC2::Attribute::DpiY, dpiY * 1000);
 
+  updateEdid();
+
   return HWC2::Error::None;
+}
+
+HWC2::Error Display::updateEdid() {
+  std::vector<uint8_t> edid;
+  HWC2::Error ret = mComposer->getEdid(mId, edid);
+
+  if (ret == HWC2::Error::None) {
+    mEdid.emplace(edid);
+  } else {
+    mEdid.reset();
+  }
+
+  return ret;
 }
 
 Layer* Display::getLayer(hwc2_layer_t layerId) {
@@ -760,6 +776,19 @@ HWC2::Error Display::getDisplayIdentificationData(uint8_t* outPort,
     return HWC2::Error::BadParameter;
   }
 
+  if (mEdid) {
+    if (outData) {
+      *outDataSize = std::min(*outDataSize, (*mEdid).size());
+      memcpy(outData, (*mEdid).data(), *outDataSize);
+    } else {
+      *outDataSize = (*mEdid).size();
+    }
+    *outPort = mId;
+    return HWC2::Error::None;
+  }
+
+
+  // fallback to legacy EDID implementation
   uint32_t len = std::min(*outDataSize, (uint32_t)ARRAY_SIZE(sEDID0));
   if (outData != nullptr && len < (uint32_t)ARRAY_SIZE(sEDID0)) {
     ALOGW("%s: display:%" PRIu64 " small buffer size: %u is specified",

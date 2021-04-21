@@ -63,6 +63,8 @@ class GuestComposer : public Composer {
   HWC2::Error presentDisplay(Display* display,
                              int32_t* outPresentFence) override;
 
+  HWC2::Error getEdid(uint32_t displayId,
+                     std::vector<uint8_t>& edid) override;
  private:
   struct DisplayConfig {
     int width;

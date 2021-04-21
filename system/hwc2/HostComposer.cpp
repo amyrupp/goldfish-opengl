@@ -152,7 +152,6 @@ class ComposeMsg_v2 {
 const native_handle_t* AllocateDisplayColorBuffer(int width, int height) {
   const uint32_t layerCount = 1;
   const uint64_t graphicBufferId = 0;  // not used
-
   buffer_handle_t h;
   uint32_t stride;
 
@@ -266,7 +265,7 @@ HWC2::Error HostComposer::createDisplay(
     hostCon->unlock();
     return HWC2::Error::NoResources;
   }
-  if (rcEnc->rcSetDisplayPose(rcEnc, displayId, -1, -1, width, height)) {
+  if (rcEnc->rcSetDisplayPoseDpi(rcEnc, displayId, -1, -1, width, height, dpiX/1000)) {
     ALOGE("%s host failed to set display %" PRIu32, __func__, displayId);
     hostCon->unlock();
     return HWC2::Error::NoResources;
@@ -568,6 +567,7 @@ HWC2::Error HostComposer::validateDisplay(
     if (display->hasColorTransform()) {
       fallBack = true;
     }
+
     if (fallBack) {
       for (auto& layer : layers) {
         if (layer->getCompositionType() == HWC2::Composition::Invalid) {
@@ -838,6 +838,16 @@ HWC2::Error HostComposer::presentDisplay(Display* display,
 
   return HWC2::Error::None;
 }
+
+HWC2::Error HostComposer::getEdid(uint32_t displayId,
+                                  std::vector<uint8_t>& edid) {
+  if (!mIsMinigbm) {
+    return HWC2::Error::Unsupported;
+  }
+
+  return mDrmPresenter.getEdid(displayId, edid);
+}
+
 
 void HostComposer::post(HostConnection* hostCon,
                         ExtendedRCEncoderContext* rcEnc, buffer_handle_t h) {

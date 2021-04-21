@@ -849,6 +849,12 @@ HWC2::Error GuestComposer::presentDisplay(Display* display,
   return error;
 }
 
+HWC2::Error GuestComposer::getEdid(uint32_t displayId,
+                                   std::vector<uint8_t>& edid) {
+  return HWC2::Error::Unsupported;
+}
+
+
 bool GuestComposer::canComposeLayer(Layer* layer) {
   buffer_handle_t bufferHandle = layer->getBuffer().getBuffer();
   if (bufferHandle == nullptr) {
