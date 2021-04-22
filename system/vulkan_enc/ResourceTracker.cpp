@@ -6440,6 +6440,19 @@ public:
         struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
         cb->flags = pBeginInfo->flags;
 
+        VkCommandBufferBeginInfo modifiedBeginInfo;
+        VkCommandBufferInheritanceInfo modifiedInheritanceInfo;
+
+        if (pBeginInfo->pInheritanceInfo) {
+            modifiedBeginInfo = *pBeginInfo;
+            modifiedInheritanceInfo = *(pBeginInfo->pInheritanceInfo);
+
+            if (VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_INFO != modifiedInheritanceInfo.sType) {
+                modifiedBeginInfo.pInheritanceInfo = nullptr;
+                pBeginInfo = &modifiedBeginInfo;
+            }
+        }
+
         if (!supportsDeferredCommands()) {
             return enc->vkBeginCommandBuffer(commandBuffer, pBeginInfo, true /* do lock */);
         }
