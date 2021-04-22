@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b176d38_ececab22",
+        "filename": "system/codecs/c2/decoders/vpxdec/C2GoldfishVpxDec.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2021-04-22T18:37:56Z",
+      "side": 1,
+      "message": "Remove |bad| var? Seems unused/redundant.",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 270,
+        "endChar": 9
+      },
+      "revId": "0428194e500d2608b3f7b63518605dc92b46f633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
