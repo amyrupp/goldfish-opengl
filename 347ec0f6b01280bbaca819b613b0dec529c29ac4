@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93058505_c9c56490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-22T02:34:40Z",
+      "side": 1,
+      "message": "Thanks for the feedback. New patch uploaded.",
+      "revId": "347ec0f6b01280bbaca819b613b0dec529c29ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
