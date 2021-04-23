@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd8cbcf_a3f1434d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-23T17:56:22Z",
+      "side": 1,
+      "message": "goldfish-opengl is successfully rolled to latest in Fuchsia; let\u0027s land this change.",
+      "revId": "34ff1e1804d1f454079336428e4f5370534006d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
