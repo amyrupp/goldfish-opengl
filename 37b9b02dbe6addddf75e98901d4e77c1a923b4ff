@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3632bd_8cce9f49",
+        "filename": "system/hwc2/Composer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-04-23T15:04:33Z",
+      "side": 1,
+      "message": "I think we can avoid having this pass-through function entirely by updating Display\u0027s init() function from\n\nHWC2::Error init(uint32_t width,\n                 uint32_t height,\n                 uint32_t dpiX,\n                 uint32_t dpiY,\n                 uint32_t refreshRateHz);\n\nto\n\nHWC2::Error init(uint32_t width,\n                 uint32_t height,\n                 uint32_t dpiX,\n                 uint32_t dpiY,\n                 uint32_t refreshRateHz,\n                 std::optional\u003cstd::vector\u003cuint8_t\u003e\u003e \u003d {});\n\n\nThen, we can delete this getEdid() function in Composer.h, GuestComposer.h, GuestComposer.cpp, HostComposer.h, and HostComposer.cpp.\n\nThen in HostComposer.cpp in HostComposer::createPrimaryDisplay(), you can do a \n\nstd::optional\u003cstd::vector\u003cstd::uint8_t\u003e\u003e edid;\nif (mIsMinigbm) {\n  error \u003d mDrmPresenter.getEdid(displayId, \u0026edid.emplace());\n  if (error !\u003d HWC2::Error::None) {\n     ...\n  }\n}\n\nThen in Display.h and Display.cpp, you can delete updateEdid() functions.\n\nWDYT?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "37b9b02dbe6addddf75e98901d4e77c1a923b4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
