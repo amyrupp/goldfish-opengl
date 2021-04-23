@@ -22,6 +22,30 @@
       },
       "revId": "37b9b02dbe6addddf75e98901d4e77c1a923b4ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cd165c_75b5327d",
+        "filename": "system/hwc2/Composer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-04-23T17:37:19Z",
+      "side": 1,
+      "message": "Yes, the new approach is more neat!\nPatch uploaded. Thanks!",
+      "parentUuid": "7a3632bd_8cce9f49",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "37b9b02dbe6addddf75e98901d4e77c1a923b4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
