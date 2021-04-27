@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c084d8_8c99967a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-27T21:00:04Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 3089,
+        "startChar": 77,
+        "endLine": 3091,
+        "endChar": 75
+      },
+      "revId": "d096a440543e13dba0e10ecea84e862ca4ca857f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aff8736_6f55f72d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-27T21:00:04Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 3910,
+        "startChar": 73,
+        "endLine": 3912,
+        "endChar": 70
+      },
+      "revId": "d096a440543e13dba0e10ecea84e862ca4ca857f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
