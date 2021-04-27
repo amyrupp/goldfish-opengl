@@ -36,6 +36,16 @@ emulator_hwcomposer_cflags += \
     -DANDROID_BASE_UNIQUE_FD_DISABLE_IMPLICIT_CONVERSION
 
 emulator_hwcomposer_c_includes += \
+<<<<<<< HEAD   (694f88 Snap for 7196367 from 3a5284e119a65b85b879740efa028c8f3b4ec3)
+=======
+    device/generic/goldfish-opengl/host/include/libOpenglRender \
+    device/generic/goldfish-opengl/android-emu \
+    device/generic/goldfish-opengl/shared/OpenglCodecCommon \
+    device/generic/goldfish-opengl/system/OpenglSystemCommon \
+    device/generic/goldfish-opengl/system/include \
+    device/generic/goldfish-opengl/system/renderControl_enc \
+    external/libdrm \
+>>>>>>> BRANCH (f11577 Use std::shared_ptr to store GLSharedGroup)
     system/core/libsync \
     system/core/libsync/include \
     device/generic/goldfish-opengl/system/include \
@@ -82,4 +92,7 @@ LOCAL_C_INCLUDES += external/libdrm
 LOCAL_C_INCLUDES += external/drm_hwcomposer
 LOCAL_C_INCLUDES += external/minigbm/cros_gralloc
 LOCAL_MODULE := emulatorDrmTest
+LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0
+LOCAL_LICENSE_CONDITIONS := notice
+LOCAL_NOTICE_FILE := $(LOCAL_PATH)/../../LICENSE
 include $(BUILD_EXECUTABLE)
