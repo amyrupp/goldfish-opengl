@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf522d4_c1e6b73e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T14:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c75c486f_8bf767a5",
+      "range": {
+        "startLine": 350,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 85
+      },
+      "revId": "22290903f53bb4c32a6179a4cd41aa5359e3d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82d3ef67_9dd5f4ae",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-28T06:00:05Z",
       "side": 1,
       "message": "If we have multiple external semaphores to wait, is a single event thread sufficient?",
+      "revId": "22290903f53bb4c32a6179a4cd41aa5359e3d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0862612_d2b88c80",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T14:01:59Z",
+      "side": 1,
+      "message": "Fuchsia\u0027s async loop uses zx_object_wait_async() which works well for a single-threaded event handler (as long as the event handler callback won\u0027t block the whole event thread, which is fine in our case).",
+      "parentUuid": "82d3ef67_9dd5f4ae",
       "revId": "22290903f53bb4c32a6179a4cd41aa5359e3d648",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
