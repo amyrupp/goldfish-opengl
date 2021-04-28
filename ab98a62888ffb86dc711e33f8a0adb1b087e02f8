@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd0195c_09b4ab36",
+        "filename": "android-emu/android/base/synchronization/AndroidObjectPool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-04-28T06:03:51Z",
+      "side": 1,
+      "message": "Cool concept! This seems useful for other things as well. However, should we make it so the create/destroy/release callbacks are part of the construction? That way we don\u0027t have to worry about intermediate states where the callback behavior changes.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
