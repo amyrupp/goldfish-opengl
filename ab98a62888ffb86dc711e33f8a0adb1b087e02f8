@@ -22,6 +22,23 @@
       },
       "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef2ce81_77cf65b6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-04-28T06:06:08Z",
+      "side": 1,
+      "message": "Need #ifdef VK_USE_PLATFORM_FUCHSIA here",
+      "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
