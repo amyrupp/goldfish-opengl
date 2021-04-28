@@ -81,6 +81,24 @@
       "parentUuid": "82d3ef67_9dd5f4ae",
       "revId": "22290903f53bb4c32a6179a4cd41aa5359e3d648",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032fc884_c8a61e7a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-04-28T16:00:03Z",
+      "side": 1,
+      "message": "gotcha, thanks!",
+      "parentUuid": "d0862612_d2b88c80",
+      "revId": "22290903f53bb4c32a6179a4cd41aa5359e3d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
