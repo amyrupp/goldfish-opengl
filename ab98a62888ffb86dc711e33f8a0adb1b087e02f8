@@ -24,6 +24,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713276a5_ad4540d9",
+        "filename": "android-emu/android/base/synchronization/AndroidObjectPool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T14:01:59Z",
+      "side": 1,
+      "message": "Done; I also kept the setter functions in case the derived pool class needs to initialize it later (e.g. if it needs to initialize some member variables first)",
+      "parentUuid": "1fd0195c_09b4ab36",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab027ebd_08cf6444",
+        "filename": "android-emu/android/base/synchronization/AndroidObjectPool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T14:01:59Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nDone",
+      "parentUuid": "de0feecc_1d1a511e",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef2ce81_77cf65b6",
@@ -37,6 +85,24 @@
       "writtenOn": "2021-04-28T06:06:08Z",
       "side": 1,
       "message": "Need #ifdef VK_USE_PLATFORM_FUCHSIA here",
+      "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee073ebc_6508bc3a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T14:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef2ce81_77cf65b6",
       "revId": "ab98a62888ffb86dc711e33f8a0adb1b087e02f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
