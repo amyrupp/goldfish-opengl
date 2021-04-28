@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fa21f5_4fd7e2d1",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-28T23:48:55Z",
+      "side": 1,
+      "message": "Please change this to zirconHandle, otherwise it won\u0027t compile if we use old Vulkan headers.",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 51
+      },
+      "revId": "d68e3108b6517b50ed498343bb7cae0df7112bdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
