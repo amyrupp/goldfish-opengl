@@ -22,6 +22,30 @@
       },
       "revId": "d68e3108b6517b50ed498343bb7cae0df7112bdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1c900a_663c4f7a",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-04-29T00:04:14Z",
+      "side": 1,
+      "message": "Done. Talked with rosasco@ offline and we decided to make it a conditional logic based on Vulkan header version (so that it could compile for both header versions for both Fuchsia and Android).",
+      "parentUuid": "a1fa21f5_4fd7e2d1",
+      "range": {
+        "startLine": 564,
+        "startChar": 45,
+        "endLine": 564,
+        "endChar": 51
+      },
+      "revId": "d68e3108b6517b50ed498343bb7cae0df7112bdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
