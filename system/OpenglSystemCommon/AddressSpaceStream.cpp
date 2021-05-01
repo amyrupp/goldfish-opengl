@@ -514,14 +514,6 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
-    if (type1Feasible(size)) {
-        void* iobuf = alloc(size);
-        memcpy(iobuf, buf, size);
-        flush();
-        ensureType1Finished();
-        return 0;
-    }
-
     AEMU_SCOPED_TRACE("writeFully");
     ensureType3Finished();
     ensureType1Finished();
@@ -587,13 +579,6 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
 
 int AddressSpaceStream::writeFullyAsync(const void *buf, size_t size)
 {
-    if (type1Feasible(size)) {
-        void* iobuf = alloc(size);
-        memcpy(iobuf, buf, size);
-        flush();
-        return 0;
-    }
-
     AEMU_SCOPED_TRACE("writeFullyAsync");
     ensureType3Finished();
     ensureType1Finished();
