@@ -106,7 +106,7 @@ static HostConnectionType getConnectionTypeFromProperty() {
     return HOST_CONNECTION_ADDRESS_SPACE;
 #else
     char transportValue[PROPERTY_VALUE_MAX] = "";
-    property_get("ro.boot.qemu.gltransport", transportValue, "");
+    property_get("ro.boot.qemu.gltransport.name", transportValue, "");
 
     if (!transportValue[0]) {
         property_get("ro.boot.hardware.gltransport", transportValue, "");
