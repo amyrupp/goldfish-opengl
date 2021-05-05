@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a322d9_d44321df",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-05-05T14:40:24Z",
+      "side": 1,
+      "message": "Can we check for the older case too in case we\u0027re booting from an older host or the feature flag is turned off?",
+      "revId": "3ef6afa5c43156b1be3ce702d01ce76b37e63ac6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
