@@ -66,6 +66,7 @@ private:
     void ensureType1Finished();
     void ensureType3Finished();
     int type1Write(uint32_t offset, size_t size);
+    bool type1Feasible(size_t size);
 
     void backoff();
     void resetBackoff();
