@@ -470,7 +470,17 @@ const unsigned char *AddressSpaceStream::read(void *buf, size_t *inout_len) {
 
 int AddressSpaceStream::writeFully(const void *buf, size_t size)
 {
+
+    if (type1Feasible(size)) {
+        AEMU_SCOPED_TRACE("writeFully-type1");
+        void* iobuf = alloc(size);
+        memcpy(iobuf, buf, size);
+        flush();
+        return 0;
+    }
+
     AEMU_SCOPED_TRACE("writeFully");
+
     ensureType3Finished();
     ensureType1Finished();
 
@@ -773,16 +783,11 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
             writeBufferBytes + sent,
             sizeForRing - sent, 1);
 
-        if (!hostPinged &&
-            *(m_context.host_state) != ASG_HOST_STATE_CAN_CONSUME &&
-            *(m_context.host_state) != ASG_HOST_STATE_RENDERING) {
-            notifyAvailable();
-            hostPinged = true;
-        }
-
         if (sentChunks == 0) {
+            notifyAvailable();
             ring_buffer_yield();
             backoff();
+            hostPinged = true;
         }
 
         sent += sentChunks * (sizeForRing - sent);
@@ -794,7 +799,7 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
-    if (!isRenderingAfter) {
+    if (!isRenderingAfter && !hostPinged) {
         notifyAvailable();
     }
 
@@ -810,6 +815,12 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 
     resetBackoff();
     return 0;
+}
+
+bool AddressSpaceStream::type1Feasible(size_t size) {
+    if (m_usingTmpBuf) return false;
+    if (size > m_writeStep) return false;
+    return true;
 }
 
 void AddressSpaceStream::backoff() {
