@@ -1,5 +1,5 @@
 /*
-* Copyright (C) 2011 The Android Open Source Project
+ Copyright (C) 2011 The Android Open Source Project
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -102,6 +102,7 @@ void GLClientState::init() {
     m_activeTexture = 0;
     m_currentProgram = 0;
     m_currentShaderProgram = 0;
+    m_defaultFboSamples = 0;
 
     m_pixelStore.unpack_alignment = 4;
     m_pixelStore.pack_alignment = 4;
@@ -1846,6 +1847,22 @@ GLenum GLClientState::checkFramebufferCompleteness(GLenum target) {
     return GL_FRAMEBUFFER_COMPLETE;
 }
 
+int GLClientState::getFramebufferAttachmentSamples(GLenum target, GLenum attachment) const {
+    // At this point, it's assumed that framebuffer is complete
+    FboFormatInfo fbo_format_info;
+    getBoundFramebufferFormat(target, attachment, &fbo_format_info);
+
+    switch (fbo_format_info.type) {
+    case FBO_ATTACHMENT_RENDERBUFFER:
+        return fbo_format_info.rb_multisamples;
+    case FBO_ATTACHMENT_TEXTURE:
+        return fbo_format_info.tex_multisamples;
+        break;
+    default:
+        return 0;
+    }
+}
+
 GLenum GLClientState::checkFramebufferAttachmentCompleteness(GLenum target, GLenum attachment, int* currentSamples) const {
     FboFormatInfo fbo_format_info;
     getBoundFramebufferFormat(target, attachment, &fbo_format_info);
@@ -2395,6 +2412,69 @@ int GLClientState::getMaxDrawBuffers() const {
     return m_hostDriverCaps.max_draw_buffers;
 }
 
+void GLClientState::setReadBuffer(GLenum src) {
+    FboProps& props = boundFboProps(GL_READ_FRAMEBUFFER);
+    props.readBuffer = src;
+}
+
+GLenum GLClientState::getReadBuffer() const {
+    const FboProps& props = boundFboProps_const(GL_READ_FRAMEBUFFER);
+    return props.readBuffer;
+}
+
+int GLClientState::getSamples() {
+    if (0 == boundFramebuffer(GL_DRAW_FRAMEBUFFER)) return m_defaultFboSamples;
+
+    if (GL_FRAMEBUFFER_COMPLETE != checkFramebufferCompleteness(GL_DRAW_FRAMEBUFFER)) return 0;
+
+    FboProps& props = boundFboProps(GL_DRAW_FRAMEBUFFER);
+
+    if (!props.samplesDirty) {
+        return props.cachedSamples;
+    }
+
+    int samples = 0;
+
+    bool gotSamples = false;
+
+    // Usually we expect samples == 0 for everyone, because that's the result
+    // from missing attachments or default settings.  If they aren't, then
+    // according to completeness rules and the assumption of framebuffer
+    // completeness, once it's not 0 that should be the samples every
+    // attachment is using. So early-out once that's detected (gotSamples)
+    for (int i = 0; i < getMaxColorAttachments(); i++) {
+        int samplesThisAttachment = getFramebufferAttachmentSamples(GL_DRAW_FRAMEBUFFER, glUtilsColorAttachmentName(i));
+        if (samples != samplesThisAttachment) {
+            samples = samplesThisAttachment;
+            gotSamples = true;
+            break;
+        }
+    }
+
+    bool hasDepth = (props.depthAttachment_hasTexObj || props.depthAttachment_hasRbo || props.depthstencilAttachment_hasTexObj || props.depthstencilAttachment_hasRbo);
+    bool hasStencil = (props.stencilAttachment_hasTexObj || props.stencilAttachment_hasRbo || props.depthstencilAttachment_hasTexObj || props.depthstencilAttachment_hasRbo);
+
+    if (hasDepth && !gotSamples) {
+        int samplesThisAttachment = getFramebufferAttachmentSamples(GL_DRAW_FRAMEBUFFER, GL_DEPTH_ATTACHMENT);
+        if (samples != samplesThisAttachment) {
+            samples = samplesThisAttachment;
+            gotSamples = true;
+        }
+    }
+
+    if (hasStencil && !gotSamples) {
+        int samplesThisAttachment = getFramebufferAttachmentSamples(GL_DRAW_FRAMEBUFFER, GL_STENCIL_ATTACHMENT);
+        if (samples != samplesThisAttachment) {
+            samples = samplesThisAttachment;
+            gotSamples = true;
+        }
+    }
+
+    props.samplesDirty = false;
+    props.cachedSamples = samples;
+    return samples;
+}
+
 #define UNIFORM_VALIDATION_ERR_COND(cond, code) if (cond) { *err = code; return; }
 
 #define UNIFORM_VALIDATION_INFO_VAR_NAME info
@@ -2440,7 +2520,7 @@ void GLClientState::addFreshFramebuffer(GLuint name) {
     props.name = name;
     props.previouslyBound = false;
 
-    props.completenessDirty = true;
+    props.setDirty();
 
     props.colorAttachmenti_textures.resize(m_hostDriverCaps.max_color_attachments, 0);
     props.colorAttachmenti_texture_levels.resize(m_hostDriverCaps.max_color_attachments, 0);
@@ -2469,6 +2549,12 @@ void GLClientState::addFreshFramebuffer(GLuint name) {
     props.depthAttachment_hasRbo = false;
     props.stencilAttachment_hasRbo = false;
     props.depthstencilAttachment_hasRbo = false;
+
+    if (name == 0) {
+        props.readBuffer = GL_BACK;
+    } else {
+        props.readBuffer = GL_COLOR_ATTACHMENT0;
+    }
     mFboState.fboData[name] = props;
 }
 
@@ -2558,11 +2644,11 @@ void GLClientState::setFramebufferParameter(GLenum target, GLenum pname, GLint p
     switch (pname) {
         case GL_FRAMEBUFFER_DEFAULT_WIDTH:
             boundFboProps(target).defaultWidth = param;
-            boundFboProps(target).completenessDirty = true;
+            boundFboProps(target).setDirty();
             break;
         case GL_FRAMEBUFFER_DEFAULT_HEIGHT:
             boundFboProps(target).defaultHeight = param;
-            boundFboProps(target).completenessDirty = true;
+            boundFboProps(target).setDirty();
             break;
     }
 }
@@ -2594,7 +2680,7 @@ void GLClientState::attachTextureObject(
     int colorAttachmentIndex =
         glUtilsColorAttachmentIndex(attachment);
 
-    boundFboProps(target).completenessDirty = true;
+    boundFboProps(target).setDirty();
 
     if (colorAttachmentIndex != -1) {
         boundFboProps(target).colorAttachmenti_textures[colorAttachmentIndex] = texture;
@@ -2677,7 +2763,7 @@ void GLClientState::detachRboFromFbo(GLenum target, GLenum attachment, GLuint re
     int colorAttachmentIndex =
         glUtilsColorAttachmentIndex(attachment);
 
-    boundFboProps(target).completenessDirty = true;
+    boundFboProps(target).setDirty();
 
     if (colorAttachmentIndex != -1) {
         if (boundFboProps(target).colorAttachmenti_hasRbo[colorAttachmentIndex] &&
@@ -2729,7 +2815,7 @@ void GLClientState::attachRbo(GLenum target, GLenum attachment, GLuint renderbuf
     int colorAttachmentIndex =
         glUtilsColorAttachmentIndex(attachment);
 
-    boundFboProps(target).completenessDirty = true;
+    boundFboProps(target).setDirty();
 
     if (colorAttachmentIndex != -1) {
         boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] = renderbuffer;
@@ -2787,7 +2873,7 @@ void GLClientState::setFboCompletenessDirtyForTexture(GLuint texture) {
         for (int i = 0; i < m_hostDriverCaps.max_color_attachments; ++i) {
             if (props.colorAttachmenti_hasTex[i]) {
                 if (texture == props.colorAttachmenti_textures[i]) {
-                    props.completenessDirty = true;
+                    props.setDirty();
                     return;
                 }
             }
@@ -2795,21 +2881,21 @@ void GLClientState::setFboCompletenessDirtyForTexture(GLuint texture) {
 
         if (props.depthAttachment_hasTexObj) {
             if (texture == props.depthAttachment_texture) {
-                    props.completenessDirty = true;
-                    return;
+                props.setDirty();
+                return;
             }
         }
 
         if (props.stencilAttachment_hasTexObj) {
             if (texture == props.stencilAttachment_texture) {
-                props.completenessDirty = true;
+                props.setDirty();
                 return;
             }
         }
 
         if (props.depthstencilAttachment_hasTexObj) {
             if (texture == props.depthstencilAttachment_texture) {
-                props.completenessDirty = true;
+                props.setDirty();
                 return;
             }
         }
@@ -2824,7 +2910,7 @@ void GLClientState::setFboCompletenessDirtyForRbo(GLuint rbo) {
         for (int i = 0; i < m_hostDriverCaps.max_color_attachments; ++i) {
             if (props.colorAttachmenti_hasTex[i]) {
                 if (rbo == props.colorAttachmenti_rbos[i]) {
-                    props.completenessDirty = true;
+                    props.setDirty();
                     return;
                 }
             }
@@ -2832,21 +2918,21 @@ void GLClientState::setFboCompletenessDirtyForRbo(GLuint rbo) {
 
         if (props.depthAttachment_hasTexObj) {
             if (rbo == props.depthAttachment_rbo) {
-                    props.completenessDirty = true;
-                    return;
+                props.setDirty();
+                return;
             }
         }
 
         if (props.stencilAttachment_hasTexObj) {
             if (rbo == props.stencilAttachment_rbo) {
-                props.completenessDirty = true;
+                props.setDirty();
                 return;
             }
         }
 
         if (props.depthstencilAttachment_hasRbo) {
             if (rbo == props.depthstencilAttachment_rbo) {
-                props.completenessDirty = true;
+                props.setDirty();
                 return;
             }
         }
