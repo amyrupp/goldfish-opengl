@@ -80,7 +80,13 @@ struct FboProps {
     GLuint name;
     bool previouslyBound;
     bool completenessDirty;
+    bool samplesDirty;
+    void setDirty() {
+        completenessDirty = true;
+        samplesDirty = true;
+    }
     GLenum cachedCompleteness;
+    int cachedSamples;
     std::vector<GLuint> colorAttachmenti_textures;
     std::vector<GLint> colorAttachmenti_texture_levels;
     std::vector<GLint> colorAttachmenti_texture_layers;
@@ -111,6 +117,8 @@ struct FboProps {
 
     GLuint defaultWidth;
     GLuint defaultHeight;
+
+    GLenum readBuffer;
 };
 
 // Enum for describing whether a framebuffer attachment
@@ -421,8 +429,10 @@ public:
     // Return bound framebuffer for target
     GLuint getBoundFramebuffer(GLenum target) const;
 
-    // Check framebuffer completeness
+    // Check framebuffer completeness using only client state in the guest
     GLenum checkFramebufferCompleteness(GLenum target);
+    // Compute number of multisamples for the framebuffer target and attachment
+    int getFramebufferAttachmentSamples(GLenum target, GLenum attachment) const;
     // |currentSamples|: threads through the current sample count of attachments so far,
     // for validating consistent number of samples across attachments
     GLenum checkFramebufferAttachmentCompleteness(GLenum target, GLenum attachment, int* currentSamples) const;
@@ -549,6 +559,9 @@ public:
             GLenum attachment) const;
     int getMaxColorAttachments() const;
     int getMaxDrawBuffers() const;
+    void setReadBuffer(GLenum src);
+    GLenum getReadBuffer() const;
+    int getSamples();
 
     // Uniform/attribute validation info
     UniformValidationInfo currentUniformValidationInfo;
@@ -661,6 +674,7 @@ private:
     GLint m_currentProgram;
     GLint m_currentShaderProgram;
     ProgramPipelineMap m_programPipelines;
+    int m_defaultFboSamples;
 
     enum TextureTarget {
         TEXTURE_2D = 0,

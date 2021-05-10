@@ -31,6 +31,8 @@
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 
+#include "android/base/Tracing.h"
+
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
@@ -553,36 +555,50 @@ private:
 };
 
 void GL2Encoder::safe_glGetBooleanv(GLenum param, GLboolean* val) {
+    AEMU_SCOPED_TRACE("safe_glGetBooleanv");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLboolean> query(this, glUtilsParamSize(param) * sizeof(GLboolean), val);
     m_glGetBooleanv_enc(this, param, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetFloatv(GLenum param, GLfloat* val) {
+    AEMU_SCOPED_TRACE("safe_glGetFloatv");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLfloat> query(this, glUtilsParamSize(param) * sizeof(GLfloat), val);
     m_glGetFloatv_enc(this, param, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetIntegerv(GLenum param, GLint* val) {
+    AEMU_SCOPED_TRACE("safe_glGetIntegerv");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLint> query(this, glUtilsParamSize(param) * sizeof(GLint), val);
     m_glGetIntegerv_enc(this, param, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetInteger64v(GLenum param, GLint64* val) {
+    AEMU_SCOPED_TRACE("safe_glGetInteger64v");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLint64> query(this, glUtilsParamSize(param) * sizeof(GLint64), val);
     m_glGetInteger64v_enc(this, param, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetIntegeri_v(GLenum param, GLuint index, GLint* val) {
+    AEMU_SCOPED_TRACE("safe_glGetIntegeri_v");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLint> query(this, sizeof(GLint), val);
     m_glGetIntegeri_v_enc(this, param, index, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetInteger64i_v(GLenum param, GLuint index, GLint64* val) {
+    AEMU_SCOPED_TRACE("safe_glGetInteger64i_v");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLint64> query(this, sizeof(GLint64), val);
     m_glGetInteger64i_v_enc(this, param, index, query.hostStagingBuffer());
 }
 
 void GL2Encoder::safe_glGetBooleani_v(GLenum param, GLuint index, GLboolean* val) {
+    AEMU_SCOPED_TRACE("safe_glGetBooleani_v");
+    ALOGD("%s: param: 0x%x\n", __func__, param);
     ScopedQueryUpdate<GLboolean> query(this, sizeof(GLboolean), val);
     m_glGetBooleani_v_enc(this, param, index, query.hostStagingBuffer());
 }
@@ -978,6 +994,14 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
     case GL_RESET_NOTIFICATION_STRATEGY_EXT:
         // BUG: 121414786
         *ptr = GL_LOSE_CONTEXT_ON_RESET_EXT;
+        break;
+    case GL_READ_BUFFER:
+        if (!state) return;
+        *ptr = state->getReadBuffer();
+        break;
+    case GL_SAMPLES:
+        if (!state) return;
+        *ptr = state->getSamples();
         break;
     default:
         if (!state) return;
@@ -2365,8 +2389,12 @@ void GL2Encoder::s_glUniform4f(void *self , GLint location, GLfloat x, GLfloat y
 
 void GL2Encoder::s_glUniform4fv(void *self , GLint location, GLsizei count, const GLfloat* v)
 {
+    AEMU_SCOPED_TRACE("s_glUniform4fv");
     GL2Encoder *ctx = (GL2Encoder*)self;
+    {
+    AEMU_SCOPED_TRACE("validateUniform");
     ctx->m_state->validateUniform(true /* is float? */, false /* is unsigned? */, 4 /* columns */, 1 /* rows */, location, count /* count */, ctx->getErrorPtr());
+    }
     ctx->m_glUniform4fv_enc(self, location, count, v);
 }
 
@@ -4096,6 +4124,7 @@ void GL2Encoder::s_glReadBuffer(void* self, GLenum src) {
         glUtilsColorAttachmentIndex(src) == -1,
         GL_INVALID_OPERATION);
 
+    ctx->m_state->setReadBuffer(src);
     ctx->m_glReadBuffer_enc(ctx, src);
 }
 
