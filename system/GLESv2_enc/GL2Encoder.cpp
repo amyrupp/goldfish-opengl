@@ -979,6 +979,14 @@ void GL2Encoder::s_glGetIntegerv(void *self, GLenum param, GLint *ptr)
         // BUG: 121414786
         *ptr = GL_LOSE_CONTEXT_ON_RESET_EXT;
         break;
+    case GL_READ_BUFFER:
+        if (!state) return;
+        *ptr = state->getReadBuffer();
+        break;
+    case GL_SAMPLES:
+        if (!state) return;
+        *ptr = state->getSamples();
+        break;
     default:
         if (!state) return;
         if (!state->getClientStateParameter<GLint>(param, ptr)) {
@@ -4096,6 +4104,7 @@ void GL2Encoder::s_glReadBuffer(void* self, GLenum src) {
         glUtilsColorAttachmentIndex(src) == -1,
         GL_INVALID_OPERATION);
 
+    ctx->m_state->setReadBuffer(src);
     ctx->m_glReadBuffer_enc(ctx, src);
 }
 
