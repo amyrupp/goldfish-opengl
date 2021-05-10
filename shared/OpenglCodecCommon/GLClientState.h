@@ -111,6 +111,8 @@ struct FboProps {
 
     GLuint defaultWidth;
     GLuint defaultHeight;
+
+    GLenum readBuffer;
 };
 
 // Enum for describing whether a framebuffer attachment
@@ -549,6 +551,9 @@ public:
             GLenum attachment) const;
     int getMaxColorAttachments() const;
     int getMaxDrawBuffers() const;
+    void setReadBuffer(GLenum src);
+    GLenum getReadBuffer() const;
+    int getSamples() const;
 
     // Uniform/attribute validation info
     UniformValidationInfo currentUniformValidationInfo;
