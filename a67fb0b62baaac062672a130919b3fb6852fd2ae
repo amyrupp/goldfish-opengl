@@ -63,6 +63,30 @@
       },
       "revId": "a67fb0b62baaac062672a130919b3fb6852fd2ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff189af4_042a4631",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-05-11T23:05:49Z",
+      "side": 1,
+      "message": "ah\n\nif ((usage \u0026 (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK)) \u0026\u0026\n    (0 \u003d\u003d usage \u0026 ~(BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK))) {\n    return false;\n}",
+      "parentUuid": "8af48b31_d9411c05",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 9
+      },
+      "revId": "a67fb0b62baaac062672a130919b3fb6852fd2ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
