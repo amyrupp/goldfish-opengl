@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50c4a13_bbbb692b",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-05-11T22:57:59Z",
+      "side": 1,
+      "message": "maybe this?\n\nif (((usage \u0026 BufferUsage::CPU_READ_MASK) \u003d\u003d BufferUsage::CPU_READ_MASK) ||\n    ((usage \u0026 BufferUsage::CPU_WRITE_MASK) \u003d\u003d BufferUsage::CPU_WRITE_MASK)) {\n  return false;\n}",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 9
+      },
+      "revId": "a67fb0b62baaac062672a130919b3fb6852fd2ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
