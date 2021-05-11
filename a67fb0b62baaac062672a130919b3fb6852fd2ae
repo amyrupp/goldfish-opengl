@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56de5050_87f6b711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-05-11T23:02:11Z",
+      "side": 1,
+      "message": "\u003e unlock operation is not always guaranteed\n\nCan we have a confirmation from the graphics folks about this?",
+      "revId": "a67fb0b62baaac062672a130919b3fb6852fd2ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50c4a13_bbbb692b",
