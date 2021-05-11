@@ -323,6 +323,13 @@ private:
             return false;
         }
 
+        // b/186585177
+        if ( (usage & BufferUsage::CPU_READ_MASK)
+                && (0 == (usage & (~(BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK))))
+                && (usage & BufferUsage::CPU_READ_MASK) ) {
+            ALOGV("buffer usage %" PRIu32 " is cpu read and write only, do not create host color buffer", usage);
+            return false;
+        }
         return ((usage & BufferUsage::GPU_DATA_BUFFER)
                    || (format != PixelFormat::BLOB &&
                        format != PixelFormat::RAW16 &&
