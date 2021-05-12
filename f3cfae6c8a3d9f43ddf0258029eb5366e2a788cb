@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a38bfc_fb80e72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-05-12T04:15:45Z",
+      "side": 1,
+      "message": "tested with google camera hal and virtualscene hal, not affected.",
+      "revId": "f3cfae6c8a3d9f43ddf0258029eb5366e2a788cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
