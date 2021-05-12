@@ -16,6 +16,24 @@
       "message": "tested with google camera hal and virtualscene hal, not affected.",
       "revId": "f3cfae6c8a3d9f43ddf0258029eb5366e2a788cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb95127_4a3d51c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2021-05-12T18:25:15Z",
+      "side": 1,
+      "message": "thanks for checking Huan,\nlets see if it breaks any other tests.",
+      "parentUuid": "01a38bfc_fb80e72a",
+      "revId": "f3cfae6c8a3d9f43ddf0258029eb5366e2a788cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
