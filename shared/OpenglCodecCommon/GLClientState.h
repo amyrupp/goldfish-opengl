@@ -155,6 +155,7 @@ public:
         Query,
     } ObjectType;
 
+    // StateLocation for GLES1 must be < CODEC_MAX_VERTEX_ATTRIBUTES
     typedef enum {
         VERTEX_LOCATION = 0,
         NORMAL_LOCATION = 1,
@@ -204,34 +205,15 @@ public:
     typedef std::vector<BufferBinding> VertexAttribBindingVector;
 
     struct VAOState {
-        VAOState(GLuint ibo, int nLoc, int nBindings) :
-            attribState(nLoc),
-            bindingState(nBindings),
-            element_array_buffer_binding(ibo),
-            element_array_buffer_binding_lastEncode(ibo) { }
-        VertexAttribStateVector attribState;
-        VertexAttribBindingVector bindingState;
         GLuint element_array_buffer_binding;
         GLuint element_array_buffer_binding_lastEncode;
-        int attributesNeedingUpdateForDraw[CODEC_MAX_VERTEX_ATTRIBUTES];
         int numAttributesNeedingUpdateForDraw;
+        int attributesNeedingUpdateForDraw[CODEC_MAX_VERTEX_ATTRIBUTES];
+        VertexAttribState attribState[CODEC_MAX_VERTEX_ATTRIBUTES];
+        BufferBinding bindingState[CODEC_MAX_VERTEX_ATTRIBUTES];
     };
 
-    typedef std::map<GLuint, VAOState> VAOStateMap;
-    struct VAOStateRef {
-        VAOStateRef() { }
-        VAOStateRef(
-                VAOStateMap::iterator iter) : it(iter) { }
-        VAOState& vaoState() { return it->second; }
-        VertexAttribState& operator[](size_t k) { return it->second.attribState[k]; }
-        BufferBinding& bufferBinding(size_t k) { return it->second.bindingState[k]; }
-        VertexAttribBindingVector& bufferBindings() { return it->second.bindingState; }
-        const VertexAttribBindingVector& bufferBindings_const() const { return it->second.bindingState; }
-        GLuint vaoId() const { return it->first; }
-        GLuint& iboId() { return it->second.element_array_buffer_binding; }
-        GLuint& iboIdLastEncode() { return it->second.element_array_buffer_binding_lastEncode; }
-        VAOStateMap::iterator it;
-    };
+    typedef android::base::HybridComponentManager<1000, uint32_t, VAOState> VAOStateMap;
 
     typedef struct {
         int unpack_alignment;
@@ -260,13 +242,13 @@ public:
     int nLocations() { return CODEC_MAX_VERTEX_ATTRIBUTES; }
     const PixelStoreState *pixelStoreState() { return &m_pixelStore; }
     int setPixelStore(GLenum param, GLint value);
-    GLuint currentVertexArrayObject() const { return m_currVaoState.vaoId(); }
-    const VertexAttribBindingVector& currentVertexBufferBindings() const {
-        return m_currVaoState.bufferBindings_const();
+    GLuint currentVertexArrayObject() const { return m_currVao; }
+    const BufferBinding* currentVertexBufferBindings() const {
+        return m_vaoMap.get_const(m_currVao)->bindingState;
     }
 
     GLuint currentArrayVbo() { return m_arrayBuffer; }
-    GLuint currentIndexVbo() { return m_currVaoState.iboId(); }
+    GLuint currentIndexVbo() { return m_vaoMap.get(m_currVao)->element_array_buffer_binding; }
     void enable(int location, int state);
     // Vertex array objects and vertex attributes
     void addVertexArrayObjects(GLsizei n, GLuint* arrays);
@@ -284,7 +266,7 @@ public:
     const VertexAttribState& getState(int location);
     const VertexAttribState& getStateAndEnableDirty(int location, bool *enableChanged);
     void updateEnableDirtyArrayForDraw();
-    VAOState& currentVaoState();
+    VAOState* currentVaoState();
     int getLocation(GLenum loc);
     void setActiveTexture(int texUnit) {m_activeTexture = texUnit; };
     int getActiveTexture() const { return m_activeTexture; }
@@ -630,7 +612,7 @@ private:
     GLuint m_arrayBuffer;
     GLuint m_arrayBuffer_lastEncode;
     VAOStateMap m_vaoMap;
-    VAOStateRef m_currVaoState;
+    GLuint m_currVao;
 
     uint16_t m_attribEnableCache;
     uint16_t m_vaoAttribBindingCacheInvalid;
@@ -776,7 +758,7 @@ public:
         bool handled = true;
         const VertexAttribState& vertexAttrib = getState(index);
         const BufferBinding& vertexAttribBufferBinding =
-            m_currVaoState.bufferBindings_const()[vertexAttrib.bindingindex];
+            m_vaoMap.get(m_currVao)->bindingState[vertexAttrib.bindingindex];
 
         switch(param) {
 #define GL_VERTEX_ATTRIB_BINDING 0x82D4

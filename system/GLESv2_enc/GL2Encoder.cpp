@@ -1300,12 +1300,12 @@ void GL2Encoder::sendVertexAttributes(GLint first, GLsizei count, bool hasClient
     m_state->updateEnableDirtyArrayForDraw();
 
     GLuint lastBoundVbo = m_state->currentArrayVbo();
-    const GLClientState::VAOState& vaoState = m_state->currentVaoState();
+    const GLClientState::VAOState* vaoState = m_state->currentVaoState();
 
-    for (int k = 0; k < vaoState.numAttributesNeedingUpdateForDraw; k++) {
-        int i = vaoState.attributesNeedingUpdateForDraw[k];
+    for (int k = 0; k < vaoState->numAttributesNeedingUpdateForDraw; k++) {
+        int i = vaoState->attributesNeedingUpdateForDraw[k];
 
-        const GLClientState::VertexAttribState& state = vaoState.attribState[i];
+        const GLClientState::VertexAttribState& state = vaoState->attribState[i];
 
         if (state.enabled) {
             const GLClientState::BufferBinding& curr_binding = m_state->getCurrAttributeBindingInfo(i);
@@ -5262,7 +5262,7 @@ void GL2Encoder::s_glGetIntegeri_v(void* self, GLenum target, GLuint index, GLin
         break;
     }
 
-    const GLClientState::VertexAttribBindingVector& currBindings =
+    const GLClientState::BufferBinding* currBindings =
         state->currentVertexBufferBindings();
 
     switch (target) {
@@ -5270,7 +5270,7 @@ void GL2Encoder::s_glGetIntegeri_v(void* self, GLenum target, GLuint index, GLin
     case GL_VERTEX_BINDING_OFFSET:
     case GL_VERTEX_BINDING_STRIDE:
     case GL_VERTEX_BINDING_BUFFER:
-        SET_ERROR_IF(index < 0 || index > currBindings.size(), GL_INVALID_VALUE);
+        SET_ERROR_IF(index < 0 || index > CODEC_MAX_VERTEX_ATTRIBUTES, GL_INVALID_VALUE);
         break;
     default:
         break;
@@ -5311,7 +5311,7 @@ void GL2Encoder::s_glGetInteger64i_v(void* self, GLenum target, GLuint index, GL
         break;
     }
 
-    const GLClientState::VertexAttribBindingVector& currBindings =
+    const GLClientState::BufferBinding* currBindings =
         state->currentVertexBufferBindings();
 
     switch (target) {
@@ -5319,7 +5319,7 @@ void GL2Encoder::s_glGetInteger64i_v(void* self, GLenum target, GLuint index, GL
     case GL_VERTEX_BINDING_OFFSET:
     case GL_VERTEX_BINDING_STRIDE:
     case GL_VERTEX_BINDING_BUFFER:
-        SET_ERROR_IF(index < 0 || index > currBindings.size(), GL_INVALID_VALUE);
+        SET_ERROR_IF(index < 0 || index > CODEC_MAX_VERTEX_ATTRIBUTES, GL_INVALID_VALUE);
         break;
     default:
         break;
