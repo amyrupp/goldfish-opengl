@@ -30,6 +30,7 @@
 #include "ResourceTracker.h"
 
 #include "goldfish_vk_private_defs.h"
+#include "vk_util.h"
 
 #include <log/log.h>
 
@@ -1751,6 +1752,13 @@ static void entry_vkGetPhysicalDeviceFeatures2(
     VkPhysicalDeviceFeatures2* pFeatures)
 {
     AEMU_SCOPED_TRACE("vkGetPhysicalDeviceFeatures2");
+    const auto mem = vk_find_struct<VkPhysicalDeviceVulkanMemoryModelFeaturesKHR>(pFeatures);
+    if (mem) {
+        ALOGD("%s: has mem\n", __func__);
+    } else {
+        ALOGD("%s: doesn't has mem\n", __func__);
+    }
+
     auto vkEnc = ResourceTracker::getThreadLocalEncoder();
     vkEnc->vkGetPhysicalDeviceFeatures2(physicalDevice, pFeatures, true /* do lock */);
 }
