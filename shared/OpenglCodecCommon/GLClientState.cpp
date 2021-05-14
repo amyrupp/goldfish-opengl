@@ -69,20 +69,21 @@ void GLClientState::init() {
     addVertexArrayObject(0);
     setVertexArrayObject(0);
     // init gl constans;
-    m_currVaoState[VERTEX_LOCATION].glConst = GL_VERTEX_ARRAY;
-    m_currVaoState[NORMAL_LOCATION].glConst = GL_NORMAL_ARRAY;
-    m_currVaoState[COLOR_LOCATION].glConst = GL_COLOR_ARRAY;
-    m_currVaoState[POINTSIZE_LOCATION].glConst = GL_POINT_SIZE_ARRAY_OES;
-    m_currVaoState[TEXCOORD0_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD1_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD2_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD3_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD4_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD5_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD6_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[TEXCOORD7_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
-    m_currVaoState[MATRIXINDEX_LOCATION].glConst = GL_MATRIX_INDEX_ARRAY_OES;
-    m_currVaoState[WEIGHT_LOCATION].glConst = GL_WEIGHT_ARRAY_OES;
+    VAOState* vaoState = m_vaoMap.get(0);
+    vaoState->attribState[VERTEX_LOCATION].glConst = GL_VERTEX_ARRAY;
+    vaoState->attribState[NORMAL_LOCATION].glConst = GL_NORMAL_ARRAY;
+    vaoState->attribState[COLOR_LOCATION].glConst = GL_COLOR_ARRAY;
+    vaoState->attribState[POINTSIZE_LOCATION].glConst = GL_POINT_SIZE_ARRAY_OES;
+    vaoState->attribState[TEXCOORD0_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD1_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD2_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD3_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD4_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD5_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD6_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[TEXCOORD7_LOCATION].glConst = GL_TEXTURE_COORD_ARRAY;
+    vaoState->attribState[MATRIXINDEX_LOCATION].glConst = GL_MATRIX_INDEX_ARRAY_OES;
+    vaoState->attribState[WEIGHT_LOCATION].glConst = GL_WEIGHT_ARRAY_OES;
 
     m_copyReadBuffer = 0;
     m_copyWriteBuffer = 0;
@@ -163,8 +164,9 @@ GLClientState::~GLClientState()
 
 void GLClientState::enable(int location, int state)
 {
-    m_currVaoState[location].enableDirty |= (state != m_currVaoState[location].enabled);
-    m_currVaoState[location].enabled = state;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    vaoState->attribState[location].enableDirty |= (state != vaoState->attribState[location].enabled);
+    vaoState->attribState[location].enabled = state;
     if (state) {
         m_attribEnableCache |= (1 << location);
         m_noClientArraysCache = 0;
@@ -175,56 +177,61 @@ void GLClientState::enable(int location, int state)
 
 void GLClientState::setVertexAttribState(int location, int size, GLenum type, GLboolean normalized, GLsizei stride, const void *data, bool isInt)
 {
-    m_currVaoState[location].size = size;
-    m_currVaoState[location].type = type;
-    m_currVaoState[location].stride = stride;
-    m_currVaoState[location].data = (void*)data;
-    m_currVaoState[location].bufferObject = m_arrayBuffer;
-    m_currVaoState[location].elementSize = size ? (glSizeof(type) * size) : 0;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    vaoState->attribState[location].size = size;
+    vaoState->attribState[location].type = type;
+    vaoState->attribState[location].stride = stride;
+    vaoState->attribState[location].data = (void*)data;
+    vaoState->attribState[location].bufferObject = m_arrayBuffer;
+    vaoState->attribState[location].elementSize = size ? (glSizeof(type) * size) : 0;
     switch (type) {
         case GL_INT_2_10_10_10_REV:
         case GL_UNSIGNED_INT_2_10_10_10_REV:
-            m_currVaoState[location].elementSize =
-                m_currVaoState[location].elementSize / 4;
+            vaoState->attribState[location].elementSize =
+                vaoState->attribState[location].elementSize / 4;
             break;
         default:
             break;
     }
-    m_currVaoState[location].normalized = normalized;
-    m_currVaoState[location].isInt = isInt;
+    vaoState->attribState[location].normalized = normalized;
+    vaoState->attribState[location].isInt = isInt;
 }
 
 void GLClientState::setVertexBindingDivisor(int bindingindex, GLuint divisor) {
-    m_currVaoState.bufferBinding(bindingindex).divisor = divisor;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    vaoState->bindingState[bindingindex].divisor = divisor;
 }
 
 const GLClientState::BufferBinding& GLClientState::getCurrAttributeBindingInfo(int attribindex) {
-    return m_currVaoState.bufferBindings_const()[m_currVaoState[attribindex].bindingindex];
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    return vaoState->bindingState[vaoState->attribState[attribindex].bindingindex];
 }
 
 void GLClientState::setVertexAttribBinding(int attribindex, int bindingindex) {
-    m_currVaoState[attribindex].bindingindex = bindingindex;
-    m_currVaoState.bufferBinding(bindingindex).vertexAttribLoc = attribindex;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    vaoState->attribState[attribindex].bindingindex = bindingindex;
+    vaoState->bindingState[bindingindex].vertexAttribLoc = attribindex;
     m_vaoAttribBindingCacheInvalid |= (1 << attribindex);
     m_noClientArraysCache = 0;
 }
 
 void GLClientState::setVertexAttribFormat(int location, int size, GLenum type, GLboolean normalized, GLuint reloffset, bool isInt) {
-    m_currVaoState[location].size = size;
-    m_currVaoState[location].type = type;
-    m_currVaoState[location].normalized = normalized;
-    m_currVaoState[location].reloffset = reloffset;
-    m_currVaoState[location].elementSize = size ? (glSizeof(type) * size) : 0;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    vaoState->attribState[location].size = size;
+    vaoState->attribState[location].type = type;
+    vaoState->attribState[location].normalized = normalized;
+    vaoState->attribState[location].reloffset = reloffset;
+    vaoState->attribState[location].elementSize = size ? (glSizeof(type) * size) : 0;
     switch (type) {
         case GL_INT_2_10_10_10_REV:
         case GL_UNSIGNED_INT_2_10_10_10_REV:
-            m_currVaoState[location].elementSize =
-                m_currVaoState[location].elementSize / 4;
+            vaoState->attribState[location].elementSize =
+                vaoState->attribState[location].elementSize / 4;
             break;
         default:
             break;
     }
-    m_currVaoState[location].isInt = isInt;
+    vaoState->attribState[location].isInt = isInt;
 }
 
 void GLClientState::addVertexArrayObjects(GLsizei n, GLuint* arrays) {
@@ -235,7 +242,7 @@ void GLClientState::addVertexArrayObjects(GLsizei n, GLuint* arrays) {
 
 void GLClientState::removeVertexArrayObjects(GLsizei n, const GLuint* arrays) {
     for (GLsizei i = 0; i < n; i++) {
-        if (arrays[i] && m_currVaoState.vaoId() == arrays[i]) {
+        if (arrays[i] && m_currVao == arrays[i]) {
             setVertexArrayObject(0);
         }
         removeVertexArrayObject(arrays[i]);
@@ -243,20 +250,22 @@ void GLClientState::removeVertexArrayObjects(GLsizei n, const GLuint* arrays) {
 }
 
 void GLClientState::addVertexArrayObject(GLuint name) {
-    if (m_vaoMap.find(name) !=
-        m_vaoMap.end()) {
+    if (m_vaoMap.get(name)) {
         ALOGE("%s: ERROR: %u already part of current VAO state!",
               __FUNCTION__, name);
         return;
     }
 
-    m_vaoMap.insert(
-            VAOStateMap::value_type(
-                name,
-                VAOState(0, CODEC_MAX_VERTEX_ATTRIBUTES, CODEC_MAX_VERTEX_ATTRIBUTES)));
-    VertexAttribStateVector& attribState =
-        m_vaoMap.find(name)->second.attribState;
-    for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; i++) {
+    VAOState initialVaoState;
+    VertexAttribState* attribState = initialVaoState.attribState;
+    memset(attribState, 0, sizeof(initialVaoState.attribState));
+    BufferBinding* bindingState = initialVaoState.bindingState;
+    memset(bindingState, 0, sizeof(initialVaoState.bindingState));
+
+    initialVaoState.element_array_buffer_binding = 0;
+    initialVaoState.element_array_buffer_binding_lastEncode = 0;
+
+    for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; ++i) {
         attribState[i].enabled = 0;
         attribState[i].enableDirty = false;
         attribState[i].data = 0;
@@ -267,11 +276,11 @@ void GLClientState::addVertexArrayObject(GLuint name) {
         attribState[i].type = GL_FLOAT; // GL_FLOAT is the default type
     }
 
-    VertexAttribBindingVector& bindingState =
-        m_vaoMap.find(name)->second.bindingState;
-    for (int i = 0; i < bindingState.size(); i++) {
+    for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; ++i) {
         bindingState[i].effectiveStride = 16;
     }
+
+    m_vaoMap.add(name, initialVaoState);
 }
 
 void GLClientState::removeVertexArrayObject(GLuint name) {
@@ -280,35 +289,33 @@ void GLClientState::removeVertexArrayObject(GLuint name) {
               __FUNCTION__);
         return;
     }
-    if (m_vaoMap.find(name) ==
-        m_vaoMap.end()) {
+    if (!m_vaoMap.get(name)) {
         ALOGE("%s: ERROR: %u not found in VAO state!",
               __FUNCTION__, name);
         return;
     }
-    m_vaoMap.erase(name);
+    m_vaoMap.remove(name);
 }
 
 void GLClientState::setVertexArrayObject(GLuint name) {
-    if (m_vaoMap.find(name) ==
-        m_vaoMap.end()) {
+    if (!m_vaoMap.get(name)) {
         ALOGE("%s: ERROR: %u not found in VAO state!",
               __FUNCTION__, name);
         return;
     }
 
-    if (name && m_currVaoState.vaoId() == name) {
+
+    if (name && m_currVao == name) {
         ALOGV("%s: set vao to self, no-op (%u)",
               __FUNCTION__, name);
         return;
     }
 
-    m_currVaoState =
-        VAOStateRef(m_vaoMap.find(name));
+    m_currVao = name;
 }
 
 bool GLClientState::isVertexArrayObject(GLuint vao) const {
-    return m_vaoMap.find(vao) != m_vaoMap.end();
+    return NULL != m_vaoMap.get_const(vao);
 }
 
 void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
@@ -344,11 +351,12 @@ void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
         m_noClientArraysCache = 1;
     }
 
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+
     for (int k = 0; k < todo_count; ++k) {
         int i = todo[k];
         const GLClientState::BufferBinding& curr_binding =
-            m_currVaoState.bufferBindings_const()[
-                m_currVaoState[i].bindingindex];
+            vaoState->bindingState[vaoState->attribState[i].bindingindex];
         GLuint bufferObject = curr_binding.buffer;
         if (bufferObject == 0 && curr_binding.offset && hasClientArrays) {
             *hasClientArrays = true;
@@ -373,36 +381,39 @@ void GLClientState::getVBOUsage(bool* hasClientArrays, bool* hasVBOs) {
 }
 
 const GLClientState::VertexAttribState& GLClientState::getState(int location) {
-    return m_currVaoState[location];
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+    return vaoState->attribState[location];
 }
 
 const GLClientState::VertexAttribState& GLClientState::getStateAndEnableDirty(int location, bool *enableChanged)
 {
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+
     if (enableChanged) {
-        *enableChanged = m_currVaoState[location].enableDirty;
+        *enableChanged = vaoState->attribState[location].enableDirty;
     }
 
-    m_currVaoState[location].enableDirty = false;
-    return m_currVaoState[location];
+    vaoState->attribState[location].enableDirty = false;
+    return vaoState->attribState[location];
 }
 
 void GLClientState::updateEnableDirtyArrayForDraw() {
     bool enableChanged;
-    VAOState& vaoState = m_currVaoState.vaoState();
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
 
     int k = 0;
     for (int i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; ++i) {
         const VertexAttribState &state = getStateAndEnableDirty(i, &enableChanged);
         if (enableChanged || state.enabled) {
-            vaoState.attributesNeedingUpdateForDraw[k] = i;
+            vaoState->attributesNeedingUpdateForDraw[k] = i;
             ++k;
         }
     }
-    vaoState.numAttributesNeedingUpdateForDraw = k;
+    vaoState->numAttributesNeedingUpdateForDraw = k;
 }
 
-GLClientState::VAOState& GLClientState::currentVaoState() {
-    return m_currVaoState.vaoState();
+GLClientState::VAOState* GLClientState::currentVaoState() {
+    return m_vaoMap.get(m_currVao);
 }
 
 int GLClientState::getLocation(GLenum loc)
@@ -747,9 +758,11 @@ void GLClientState::unBindBuffer(GLuint id) {
         m_arrayBuffer_lastEncode = 0;
     }
 
-    if (m_currVaoState.iboId() == id) {
-        m_currVaoState.iboId() = 0;
-        m_currVaoState.iboIdLastEncode() = 0;
+    VAOState* vaoState = m_vaoMap.get(m_currVao);
+
+    if (vaoState->element_array_buffer_binding == id) {
+        vaoState->element_array_buffer_binding = 0;
+        vaoState->element_array_buffer_binding_lastEncode = 0;
     }
 
     if (m_copyReadBuffer == id)
@@ -777,7 +790,17 @@ void GLClientState::unBindBuffer(GLuint id) {
     sClearIndexedBufferBinding(id, m_indexedUniformBuffers);
     sClearIndexedBufferBinding(id, m_indexedAtomicCounterBuffers);
     sClearIndexedBufferBinding(id, m_indexedShaderStorageBuffers);
-    sClearIndexedBufferBinding(id, m_currVaoState.bufferBindings());
+
+    for (size_t i = 0; i < CODEC_MAX_VERTEX_ATTRIBUTES; ++i) {
+        if (vaoState->bindingState[i].buffer == id) {
+            vaoState->bindingState[i].offset = 0;
+            vaoState->bindingState[i].stride = 0;
+            vaoState->bindingState[i].effectiveStride = 16;
+            vaoState->bindingState[i].size = 0;
+            vaoState->bindingState[i].buffer = 0;
+        }
+    }
+
     m_vaoAttribBindingCacheInvalid = 0xffff;
     m_noClientArraysCache = 0;
 }
@@ -790,7 +813,7 @@ int GLClientState::bindBuffer(GLenum target, GLuint id)
         m_arrayBuffer = id;
         break;
     case GL_ELEMENT_ARRAY_BUFFER:
-        m_currVaoState.iboId() = id;
+        m_vaoMap.get(m_currVao)->element_array_buffer_binding = id;
         break;
     case GL_COPY_READ_BUFFER:
         m_copyReadBuffer = id;
@@ -854,13 +877,15 @@ void GLClientState::bindIndexedBuffer(GLenum target, GLuint index, GLuint buffer
         m_indexedShaderStorageBuffers[index].size = size;
         m_indexedShaderStorageBuffers[index].stride = stride;
         break;
-    default:
-        m_currVaoState.bufferBinding(index).buffer = buffer;
-        m_currVaoState.bufferBinding(index).offset = offset;
-        m_currVaoState.bufferBinding(index).size = size;
-        m_currVaoState.bufferBinding(index).stride = stride;
-        m_currVaoState.bufferBinding(index).effectiveStride = effectiveStride;
-        m_vaoAttribBindingCacheInvalid |= (1 << m_currVaoState.bufferBinding(index).vertexAttribLoc);
+    default: {
+        VAOState* vaoState = m_vaoMap.get(m_currVao);
+        vaoState->bindingState[index].buffer = buffer;
+        vaoState->bindingState[index].offset = offset;
+        vaoState->bindingState[index].size = size;
+        vaoState->bindingState[index].stride = stride;
+        vaoState->bindingState[index].effectiveStride = effectiveStride;
+        m_vaoAttribBindingCacheInvalid |= (1 << vaoState->bindingState[index].vertexAttribLoc);
+             }
         return;
     }
 }
@@ -876,7 +901,7 @@ int GLClientState::getMaxIndexedBufferBindings(GLenum target) const {
     case GL_SHADER_STORAGE_BUFFER:
         return m_indexedShaderStorageBuffers.size();
     default:
-        return m_currVaoState.bufferBindings_const().size();
+        return CODEC_MAX_VERTEX_ATTRIBUTES;
     }
 }
 
@@ -918,12 +943,14 @@ bool GLClientState::isIndexedBindNoOp(GLenum target, GLuint index, GLuint buffer
                m_indexedShaderStorageBuffers[index].offset == offset &&
                m_indexedShaderStorageBuffers[index].size == size &&
                m_indexedShaderStorageBuffers[index].stride == stride;
-    default:
-        return m_currVaoState.bufferBinding(index).buffer == buffer &&
-               m_currVaoState.bufferBinding(index).offset == offset &&
-               m_currVaoState.bufferBinding(index).size == size &&
-               m_currVaoState.bufferBinding(index).stride == stride &&
-               m_currVaoState.bufferBinding(index).effectiveStride == effectiveStride;
+    default: {
+                 VAOState* vaoState = m_vaoMap.get(m_currVao);
+        return vaoState->bindingState[index].buffer == buffer &&
+               vaoState->bindingState[index].offset == offset &&
+               vaoState->bindingState[index].size == size &&
+               vaoState->bindingState[index].stride == stride &&
+               vaoState->bindingState[index].effectiveStride == effectiveStride;
+             }
     }
 }
 
@@ -975,7 +1002,7 @@ int GLClientState::getBuffer(GLenum target) {
             ret = m_arrayBuffer;
             break;
         case GL_ELEMENT_ARRAY_BUFFER:
-            ret = m_currVaoState.iboId();
+            ret = m_vaoMap.get(m_currVao)->element_array_buffer_binding;
             break;
         case GL_COPY_READ_BUFFER:
             ret = m_copyReadBuffer;
@@ -1021,7 +1048,7 @@ GLuint GLClientState::getLastEncodedBufferBind(GLenum target) {
         ret = m_arrayBuffer_lastEncode;
         break;
     case GL_ELEMENT_ARRAY_BUFFER:
-        ret = m_currVaoState.iboIdLastEncode();
+        ret = m_vaoMap.get(m_currVao)->element_array_buffer_binding_lastEncode;
         break;
     default:
     {
@@ -1041,7 +1068,7 @@ void GLClientState::setLastEncodedBufferBind(GLenum target, GLuint id)
         m_arrayBuffer_lastEncode = id;
         break;
     case GL_ELEMENT_ARRAY_BUFFER:
-        m_currVaoState.iboIdLastEncode() = id;
+        m_vaoMap.get(m_currVao)->element_array_buffer_binding_lastEncode = id;
         break;
     default:
         break;
@@ -1125,8 +1152,9 @@ void GLClientState::getClientStatePointer(GLenum pname, GLvoid** params)
         break;
         }
     }
-    if (which_state != -1)
-        *params = m_currVaoState[which_state].data;
+    if (which_state != -1) {
+        *params = m_vaoMap.get(m_currVao)->attribState[which_state].data;
+    }
 }
 
 int GLClientState::setPixelStore(GLenum param, GLint value)
