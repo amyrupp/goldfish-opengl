@@ -27,7 +27,7 @@
 
 #include "goldfish_vk_extension_structs_guest.h"
 #include "goldfish_vk_private_defs.h"
-
+#include "log/log.h"
 
 namespace goldfish_vk {
 
@@ -8618,6 +8618,7 @@ void unmarshal_VkPhysicalDeviceVulkanMemoryModelFeatures(
     VkStructureType rootType,
     VkPhysicalDeviceVulkanMemoryModelFeatures* forUnmarshaling)
 {
+    ALOGD("%s: call\n", __func__);
     (void)rootType;
     vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
     if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM)
