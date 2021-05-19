@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce24fd51_ffbed9ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-05-19T02:37:54Z",
+      "side": 1,
+      "message": "i\u0027m not a fan of the rationale that this hides the stretching behavior.\nThat\u0027s deliberately masking something else that is broken.",
+      "revId": "131e57fa83f91f5c1ac6e2bdf09b20ada424911d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
