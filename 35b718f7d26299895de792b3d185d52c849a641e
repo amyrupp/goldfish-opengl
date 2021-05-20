@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5974391_292c7cbc",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2021-05-20T17:56:21Z",
+      "side": 1,
+      "message": "may be better to store wView in the class and access this in copyImageData",
+      "range": {
+        "startLine": 661,
+        "startChar": 26,
+        "endLine": 661,
+        "endChar": 31
+      },
+      "revId": "35b718f7d26299895de792b3d185d52c849a641e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c8e592a_bc9abd4d",
         "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
         "patchSetId": 1
@@ -43,6 +66,52 @@
         "startChar": 50,
         "endLine": 687,
         "endChar": 67
+      },
+      "revId": "35b718f7d26299895de792b3d185d52c849a641e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ebc9ae_73ca4a3a",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2021-05-20T17:56:21Z",
+      "side": 1,
+      "message": "Here, I was suggesting to change this to ALIGN16(mWidth), so that all places where width is aligned is being done consistencly (Makes it easier to change if ever required).",
+      "range": {
+        "startLine": 687,
+        "startChar": 50,
+        "endLine": 687,
+        "endChar": 67
+      },
+      "revId": "35b718f7d26299895de792b3d185d52c849a641e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc1b70e_2268569c",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2021-05-20T17:56:21Z",
+      "side": 1,
+      "message": "Looking at the vpx plugin, it may be worth trying to use the returned stride instead of aligning width.\n\ni.e. copyImageData() gets wView and uses the returned stride to copy destination",
+      "range": {
+        "startLine": 744,
+        "startChar": 19,
+        "endLine": 744,
+        "endChar": 35
       },
       "revId": "35b718f7d26299895de792b3d185d52c849a641e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
