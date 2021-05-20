@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8e592a_bc9abd4d",
+        "filename": "system/codecs/c2/decoders/avcdec/C2GoldfishAvcDec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2021-05-20T17:37:24Z",
+      "side": 1,
+      "message": "not related to the current CL, \nbut can this also be ALIGN16() for consistency with others?",
+      "range": {
+        "startLine": 687,
+        "startChar": 50,
+        "endLine": 687,
+        "endChar": 67
+      },
+      "revId": "35b718f7d26299895de792b3d185d52c849a641e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
