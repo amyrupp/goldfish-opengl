@@ -741,7 +741,7 @@ void C2GoldfishAvcDec::copyImageData(uint8_t *pBuffer, h264_image_t &img) {
     getVuiParams(img);
     if (mEnableAndroidNativeBuffers)
         return;
-    int myStride = mWidth;
+    int myStride = ALIGN16(mWidth);
     for (int i = 0; i < mHeight; ++i) {
         memcpy(pBuffer + i * myStride, img.data + i * mWidth, mWidth);
     }
