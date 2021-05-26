@@ -33,6 +33,24 @@
       "message": "This seems f",
       "revId": "61d0241ce58cf937bb930a3b64abbe606d41a1c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422272fd_ea6afa0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-05-26T23:15:24Z",
+      "side": 1,
+      "message": "ine according to the spec. For the bug itself, I think we dont actually provide any multisample configs but its probably OK to at least return EGL_TRUE here.",
+      "parentUuid": "29f11ac6_d3819103",
+      "revId": "61d0241ce58cf937bb930a3b64abbe606d41a1c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
