@@ -544,7 +544,7 @@ HWC2::Error Display::setColorMode(int32_t intMode) {
   return HWC2::Error::None;
 }
 
-HWC2::Error Display::setColorTransform(const float* /*matrix*/, int32_t hint) {
+HWC2::Error Display::setColorTransform(const float* matrix, int32_t hint) {
   DEBUG_LOG("%s: display:%" PRIu64 " setting hint to %d", __FUNCTION__, mId,
             hint);
 
@@ -555,6 +555,11 @@ HWC2::Error Display::setColorTransform(const float* /*matrix*/, int32_t hint) {
   } else {
     mSetColorTransform = true;
   }
+
+  if (matrix != nullptr) {
+    mColorTransform.emplace(matrix);
+  }
+
   return HWC2::Error::None;
 }
 

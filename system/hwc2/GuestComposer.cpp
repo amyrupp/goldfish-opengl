@@ -631,10 +631,6 @@ HWC2::Error GuestComposer::validateDisplay(
     }
   }
 
-  if (display->hasColorTransform()) {
-    fallbackToClientComposition = true;
-  }
-
   if (fallbackToClientComposition) {
     for (Layer* layer : layers) {
       const auto layerId = layer->getId();
@@ -837,6 +833,20 @@ HWC2::Error GuestComposer::presentDisplay(Display* display,
         ALOGE("%s: display:%" PRIu64 " failed to compose layer:%" PRIu64,
               __FUNCTION__, displayId, layerId);
         return error;
+      }
+    }
+  }
+
+  if (display->hasColorTransform()) {
+    ALOGE("jasonjason applying color transform!");
+    Matrix4x4 colorTransform = display->getColorTransform();
+
+    for (uint32_t y = 0; y < compositionResultBufferHeight; y++) {
+      uint8_t* pixel = compositionResultBufferData + (y * compositionResultBufferStride);
+
+      for (uint32_t x = 0; x < compositionResultBufferWidth; x++) {
+        colorTransform.ApplyColorTransformToRGBA8888(pixel);
+        pixel += 4;
       }
     }
   }

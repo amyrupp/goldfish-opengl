@@ -35,6 +35,52 @@ namespace android {
 class Composer;
 class Device;
 
+class Matrix4x4 {
+ public:
+
+  Matrix4x4() {}
+  Matrix4x4(const float* m) {
+    mData[0][0] = m[0];
+    mData[0][1] = m[1];
+    mData[0][2] = m[2];
+    mData[0][3] = m[3];
+    mData[1][0] = m[4];
+    mData[1][1] = m[5];
+    mData[1][2] = m[6];
+    mData[1][3] = m[7];
+    mData[2][0] = m[8];
+    mData[2][1] = m[9];
+    mData[2][2] = m[10];
+    mData[2][3] = m[11];
+    mData[3][0] = m[12];
+    mData[3][1] = m[13];
+    mData[3][2] = m[14];
+    mData[3][3] = m[15];
+  }
+
+  void ApplyColorTransformToRGBA8888(uint8_t* rgba) {
+    //R_out = R_in * r.r + G_in * g.r + B_in * b.r + Tr
+    //G_out = R_in * r.g + G_in * g.g + B_in * b.g + Tg
+    //B_out = R_in * r.b + G_in * g.b + B_in * b.b + Tb
+
+    float rIn = static_cast<float>(rgba[0]) / 255.0f;
+    float gIn = static_cast<float>(rgba[0]) / 255.0f;
+    float bIn = static_cast<float>(rgba[0]) / 255.0f;
+
+    float rOut = (rIn * mData[0][0]) + (gIn * mData[1][0]) + (bIn * mData[2][0]) + mData[3][0];
+    float gOut = (rIn * mData[0][1]) + (gIn * mData[1][1]) + (bIn * mData[2][1]) + mData[3][1];
+    float bOut = (rIn * mData[0][2]) + (gIn * mData[1][2]) + (bIn * mData[2][2]) + mData[3][2];
+
+    rgba[0] = static_cast<uint8_t>(rOut * 255.0);
+    rgba[1] = static_cast<uint8_t>(gOut * 255.0);
+    rgba[2] = static_cast<uint8_t>(bOut * 255.0);
+  }
+
+ private:
+  // Row major
+  float mData[4][4];
+};
+
 class Display {
  public:
   Display(Device& device, Composer* composer, hwc2_display_t id);
@@ -98,7 +144,9 @@ class Display {
                               int32_t dataspace, hwc_region_t damage);
   HWC2::Error setColorMode(int32_t mode);
   HWC2::Error setColorTransform(const float* matrix, int32_t hint);
-  bool hasColorTransform() const { return mSetColorTransform; }
+  bool hasColorTransform() const { return mColorTransform.has_value(); }
+  Matrix4x4 getColorTransform() const { return *mColorTransform; }
+
   HWC2::Error setOutputBuffer(buffer_handle_t buffer, int32_t releaseFence);
   HWC2::Error setPowerMode(int32_t mode);
   HWC2::Error setVsyncEnabled(int32_t enabled);
@@ -229,6 +277,7 @@ class Display {
   std::set<android_color_mode_t> mColorModes;
   android_color_mode_t mActiveColorMode;
   bool mSetColorTransform = false;
+  std::optional<Matrix4x4> mColorTransform;
   std::optional<std::vector<uint8_t>> mEdid;
 };
 
