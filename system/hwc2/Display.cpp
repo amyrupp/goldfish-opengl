@@ -544,17 +544,38 @@ HWC2::Error Display::setColorMode(int32_t intMode) {
   return HWC2::Error::None;
 }
 
-HWC2::Error Display::setColorTransform(const float* /*matrix*/, int32_t hint) {
+HWC2::Error Display::setColorTransform(const float* transformMatrix,
+                                       int transformTypeRaw) {
+  android_color_transform_t transformType =
+      static_cast<android_color_transform_t>(transformTypeRaw);
+  return setColorTransformEnum(transformMatrix, transformType);
+}
+
+HWC2::Error Display::setColorTransformEnum(
+    const float* transformMatrix, android_color_transform_t transformType) {
   DEBUG_LOG("%s: display:%" PRIu64 " setting hint to %d", __FUNCTION__, mId,
             hint);
 
-  std::unique_lock<std::recursive_mutex> lock(mStateMutex);
-  // we force client composition if this is set
-  if (hint == 0) {
-    mSetColorTransform = false;
-  } else {
-    mSetColorTransform = true;
+  if (transformType == HAL_COLOR_TRANSFORM_ARBITRARY_MATRIX &&
+      transformMatrix == nullptr) {
+    return HWC2::Error::BadParameter;
   }
+
+  std::unique_lock<std::recursive_mutex> lock(mStateMutex);
+
+  if (transformType == HAL_COLOR_TRANSFORM_IDENTITY) {
+    mColorTransform.reset();
+  } else {
+    ColorTransform& colorTransform = mColorTransform.emplace();
+    colorTransform.transformType = transformType;
+
+    if (transformType == HAL_COLOR_TRANSFORM_ARBITRARY_MATRIX) {
+      auto& colorTransformMatrix = colorTransform.transformMatrixOpt.emplace();
+      std::copy_n(transformMatrix, colorTransformMatrix.size(),
+                  colorTransformMatrix.begin());
+    }
+  }
+
   return HWC2::Error::None;
 }
 
