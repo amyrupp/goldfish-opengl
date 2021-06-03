@@ -109,6 +109,12 @@ class GuestComposer : public Composer {
                                     std::uint32_t order);
   uint8_t* getSpecialScratchBuffer(std::size_t neededSize);
 
+  HWC2::Error applyColorTransformToRGBA(
+      android_color_transform_t transform,
+      std::optional<std::array<float, 16>> transformMatrix,
+      std::uint8_t* buffer, std::uint32_t bufferWidth,
+      std::uint32_t bufferHeight, std::uint32_t bufferStrideBytes);
+
   std::vector<uint8_t> mScratchBuffer;
   std::vector<uint8_t> mSpecialScratchBuffer;
 };
