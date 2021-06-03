@@ -631,10 +631,6 @@ HWC2::Error GuestComposer::validateDisplay(
     }
   }
 
-  if (display->hasColorTransform()) {
-    fallbackToClientComposition = true;
-  }
-
   if (fallbackToClientComposition) {
     for (Layer* layer : layers) {
       const auto layerId = layer->getId();
@@ -838,6 +834,23 @@ HWC2::Error GuestComposer::presentDisplay(Display* display,
               __FUNCTION__, displayId, layerId);
         return error;
       }
+    }
+  }
+
+  if (display->hasColorTransform()) {
+    ColorTransform colorTransform = display->getColorTransform();
+
+    HWC2::Error error =
+        applyColorTransformToRGBA(colorTransform.transformType,       //
+                                  colorTransform.transformMatrixOpt,  //
+                                  compositionResultBufferData,        //
+                                  compositionResultBufferWidth,       //
+                                  compositionResultBufferHeight,      //
+                                  compositionResultBufferStride);
+    if (error != HWC2::Error::None) {
+      ALOGE("%s: display:%" PRIu64 " failed to apply color transform",
+            __FUNCTION__, displayId);
+      return error;
     }
   }
 
@@ -1067,6 +1080,40 @@ HWC2::Error GuestComposer::composeLayerInto(
     }
     // Don't need to assign destination to source in the last one
     dstBufferStack.pop_back();
+  }
+
+  return HWC2::Error::None;
+}
+
+HWC2::Error GuestComposer::applyColorTransformToRGBA(
+    android_color_transform_t transform,                      //
+    std::optional<std::array<float, 16>> transformMatrixOpt,  //
+    std::uint8_t* buffer,                                     //
+    std::uint32_t bufferWidth,                                //
+    std::uint32_t bufferHeight,                               //
+    std::uint32_t bufferStrideBytes) {
+  if (transform == HAL_COLOR_TRANSFORM_ARBITRARY_MATRIX) {
+    if (!transformMatrixOpt.has_value()) {
+      ALOGE("%s: color transform matrix missing", __FUNCTION__);
+      return HWC2::Error::BadParameter;
+    }
+    auto& transformMatrix = *transformMatrixOpt;
+
+    std::vector<std::int8_t> transformMatrixInt(16);
+    for (int i = 0; i < 16; i++) {
+      transformMatrixInt[i] = std::max(
+          -128,
+          std::min(127, static_cast<int>(transformMatrix[i] * 64.0f + 0.5f)));
+    }
+
+    libyuv::ARGBColorMatrix(buffer, bufferStrideBytes,  // in buffer params
+                            buffer, bufferStrideBytes,  // out buffer params
+                            transformMatrixInt.data(),  //
+                            bufferWidth,                //
+                            bufferHeight);
+  } else {
+    ALOGE("%s: unhandled color transform %d", __FUNCTION__, transform);
+    return HWC2::Error::BadParameter;
   }
 
   return HWC2::Error::None;
