@@ -797,16 +797,15 @@ HWC2::Error HostComposer::presentDisplay(Display* display,
     uint64_t sync_handle, thread_handle;
     int retire_fd;
 
-    hostCon->lock();
-    rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs,
-                           2 * sizeof(EGLint), true /* destroy when signaled */,
-                           &sync_handle, &thread_handle);
-    hostCon->unlock();
-
     if (mIsMinigbm) {
       displayInfo.compositionResultDrmBuffer->flushToDisplay(display->getId(),
                                                              &retire_fd);
     } else {
+      hostCon->lock();
+      rcEnc->rcCreateSyncKHR(rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs,
+                             2 * sizeof(EGLint), true /* destroy when signaled */,
+                             &sync_handle, &thread_handle);
+      hostCon->unlock();
       goldfish_sync_queue_work(mSyncDeviceFd, sync_handle, thread_handle,
                                &retire_fd);
     }
@@ -817,13 +816,15 @@ HWC2::Error HostComposer::presentDisplay(Display* display,
 
     *outRetireFence = dup(retire_fd);
     close(retire_fd);
-    hostCon->lock();
-    if (rcEnc->hasAsyncFrameCommands()) {
-      rcEnc->rcDestroySyncKHRAsync(rcEnc, sync_handle);
-    } else {
-      rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
+    if (!mIsMinigbm) {
+      hostCon->lock();
+      if (rcEnc->hasAsyncFrameCommands()) {
+        rcEnc->rcDestroySyncKHRAsync(rcEnc, sync_handle);
+      } else {
+        rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
+      }
+      hostCon->unlock();
     }
-    hostCon->unlock();
 
   } else {
     // we set all layers Composition::Client, so do nothing.
