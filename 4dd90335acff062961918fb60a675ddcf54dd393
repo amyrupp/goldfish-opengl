@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d624313c_b4003b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-06-17T15:53:04Z",
+      "side": 1,
+      "message": "LGTM modulo the build errors:\n\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3637:13: error: use of undeclared identifier \u0027AHardwareBuffer_getId\u0027; did you mean \u0027AHardwareBuffer_unlock\u0027?\n            _RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT;\n            ^\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3110:17: note: expanded from macro \u0027_RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT\u0027\n                AHardwareBuffer_getId(ahw, \u0026memoryObjectId); \\\n                ^\nframeworks/native/libs/nativewindow/include/android/hardware_buffer.h:480:5: note: \u0027AHardwareBuffer_unlock\u0027 declared here\nint AHardwareBuffer_unlock(AHardwareBuffer* buffer, int32_t* fence) __INTRODUCED_IN(26);\n    ^\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3637:13: error: cannot initialize a parameter of type \u0027int32_t *\u0027 (aka \u0027int *\u0027) with an rvalue of type \u0027uint64_t *\u0027 (aka \u0027unsigned long *\u0027)\n            _RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT;\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3110:44: note: expanded from macro \u0027_RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT\u0027\n                AHardwareBuffer_getId(ahw, \u0026memoryObjectId); \\\n                                           ^~~~~~~~~~~~~~~\nframeworks/native/libs/nativewindow/include/android/hardware_buffer.h:480:62: note: passing argument to parameter \u0027fence\u0027 here\nint AHardwareBuffer_unlock(AHardwareBuffer* buffer, int32_t* fence) __INTRODUCED_IN(26);\n                                                             ^\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3711:13: error: use of undeclared identifier \u0027AHardwareBuffer_getId\u0027; did you mean \u0027AHardwareBuffer_unlock\u0027?\n            _RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT;\n            ^\ndevice/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp:3110:17: note: expanded from macro \u0027_RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT\u0027",
+      "revId": "4dd90335acff062961918fb60a675ddcf54dd393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
