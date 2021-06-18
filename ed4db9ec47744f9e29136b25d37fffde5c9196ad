@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db0c7d9_a3e45a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-06-18T17:31:51Z",
+      "side": 1,
+      "message": "I am not familiar enough with the goldfish media HAL to do a code review here.",
+      "revId": "ed4db9ec47744f9e29136b25d37fffde5c9196ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
