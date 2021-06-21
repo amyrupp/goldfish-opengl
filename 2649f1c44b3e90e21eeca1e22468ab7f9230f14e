@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6af3dc0_1d9b5bac",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-21T20:46:24Z",
+      "side": 1,
+      "message": "modify this to \n\n  status \u003d zxio_close(...)",
+      "range": {
+        "startLine": 867,
+        "startChar": 8,
+        "endLine": 867,
+        "endChar": 18
+      },
+      "revId": "2649f1c44b3e90e21eeca1e22468ab7f9230f14e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
