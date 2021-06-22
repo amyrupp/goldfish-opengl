@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9913e1_cb71f212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-22T23:18:21Z",
+      "side": 1,
+      "message": "The modified code in the CL is under \"#ifdef VK_USE_PLATFORM_FUCHSIA\" and doesn\u0027t run on Android. If it *does* break any presubmit tests let me know and I will revert it.",
+      "revId": "3650d00f229ee2f53a891a2179b89c57459f0bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
