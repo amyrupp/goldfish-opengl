@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700c6f7a_f655b3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-23T20:46:43Z",
+      "side": 1,
+      "message": "The original change was reverted due to some unrelated tests that doesn\u0027t contain goldfish-opengl (see aosp/1743119); also the modified code is not running on Android at all. Thus relanded the change.\n\n",
+      "revId": "92cde4263694593cf55908654c2a2ea9b45effda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
