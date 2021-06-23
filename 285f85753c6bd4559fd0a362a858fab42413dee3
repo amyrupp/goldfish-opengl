@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cf5de4_264989fa",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-23T19:47:00Z",
+      "side": 1,
+      "message": "any reason the driver needs to add a struct in the pNext chain? the specs don\u0027t allow us to do this and it\u0027s clearly a memory leak.\n\nI just put up a fix in aosp/1745193; could you please test it against the android tests and dEQP-vk? thanks!",
+      "revId": "285f85753c6bd4559fd0a362a858fab42413dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
