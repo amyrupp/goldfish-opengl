@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bde5dd_68ed1741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-23T19:51:19Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Code-Review+2\n\u003e \n\u003e By voting Code-Review+2 the following files are now code-owner approved by \u003cGERRIT_ACCOUNT_1082465\u003e:\n\u003e * system/vulkan_enc/ResourceTracker.cpp\n\u003e * system/vulkan_enc/vk_struct_id.h\n\u003e \n\ncould you please run the following tests to ensure that it doesn\u0027t regress?\n\nTest: com.google.android.graphics.gts.VulkanTest#checkVulkanDeviceMemoryReportSupport, dEQP-VK.memory.device_memory_report.*\n",
+      "revId": "a731dda5b229f216356c9c2961fbd2ac7759ca87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "793190d4_1e35c19c",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-06-23T19:48:06Z",
       "side": 1,
       "message": "Should we also leave it as VK_TRUE if the user doesnt have a ext struct?",
+      "revId": "a731dda5b229f216356c9c2961fbd2ac7759ca87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cf6cd4_c076ddd1",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-23T19:51:19Z",
+      "side": 1,
+      "message": "The pProperties chain should be allocated by the caller. If the user doesn\u0027t have the ext struct attached, we just don\u0027t report it to the caller.",
+      "parentUuid": "793190d4_1e35c19c",
       "revId": "a731dda5b229f216356c9c2961fbd2ac7759ca87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
