@@ -181,4 +181,8 @@ shared_library("libvulkan_goldfish") {
       "GOLDFISH_ADDRESS_SPACE_DEVICE_NAME=\"/dev/class/goldfish-address-space/000\"",
     ]
   }
+
+  # Suppress warnings the goldfish-opengl code doesn't comply with.
+  configs += [ "//build/config:Wno-unused-but-set-variable" ]
+  configs += [ "//build/config:Wno-unused-but-set-parameter" ]
 }
