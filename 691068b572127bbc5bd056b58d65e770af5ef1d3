@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9654dbbf_7d97b6fa",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-24T23:34:34Z",
+      "side": 1,
+      "message": "Instead of adding new \"configs\", could we just add \"-Wno-unused-but-set-variable\" and \"-Wno-unused-but-set-parameter\" to \"cflags_cc\" and \"cflags_c\"? This could better support out-of-tree building.",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "691068b572127bbc5bd056b58d65e770af5ef1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
