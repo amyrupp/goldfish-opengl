@@ -46,6 +46,30 @@
       },
       "revId": "691068b572127bbc5bd056b58d65e770af5ef1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89c2f39_2218c7f9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-06-25T18:29:24Z",
+      "side": 1,
+      "message": "The only concern I have is that the current BUILD rules (L186-187) depend on //build/config and can only be done in tree, while we hope to minimize the references to in-tree build targets to better support out-of-tree building. Thus we have all the \"-Wno\" arguments in \"cflags\".\n\nIf we want these Wno flags processed at the end, we could move them to a separated config as well.",
+      "parentUuid": "d5a74fd7_400b6863",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "691068b572127bbc5bd056b58d65e770af5ef1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
