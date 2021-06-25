@@ -22,6 +22,30 @@
       },
       "revId": "691068b572127bbc5bd056b58d65e770af5ef1d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a74fd7_400b6863",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1884720
+      },
+      "writtenOn": "2021-06-25T18:02:48Z",
+      "side": 1,
+      "message": "We could also use \"cflags\". AFAIK, \"cflags\" are processed first, and then \"configs\". For the kind of warnings that turns off something with \"-Wno\" like in this case, we want to make sure that it is processed at the end. Is there any specific reason that you prefer \"cflags\"?",
+      "parentUuid": "9654dbbf_7d97b6fa",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "691068b572127bbc5bd056b58d65e770af5ef1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
