@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d66e7e8_3484aa84",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6313,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-07-20T20:43:18Z",
+      "side": 1,
+      "message": "I may be missing something, but it seems that we should calculate currImageInfoBegin before we copy in the loop - because the loop modify the currImageInfoOffset, and imageInfos + currImageInfoOffset actually points to where the previous copy of VkDescriptorImageInfo ends.\n\nThe same applies to the following VkBuffer case and the VkBufferView case.",
+      "revId": "dc4281f07c2caba051efded69b9bb04b8b44002d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
