@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de9f243_c80fe463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-07-20T21:07:46Z",
+      "side": 1,
+      "message": "I am not 100% sure about removing clear from dtor, but it seems to be correct to me.",
+      "revId": "b0485868db527e71d485d9bd85b050ee506210d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
