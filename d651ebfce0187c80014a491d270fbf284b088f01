@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fa2a77_753cee54",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-07-22T00:23:37Z",
+      "side": 1,
+      "message": "You want to update GoldfishMapper::isSupportedImpl to match allocator and mapper.",
+      "range": {
+        "startLine": 304,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 41
+      },
+      "revId": "d651ebfce0187c80014a491d270fbf284b088f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
