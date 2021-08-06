@@ -445,11 +445,16 @@ private:  // **** impl ****
                     }
                 }
             } else {
-                rcEnc->rcReadColorBuffer(rcEnc,
+                {
+                    AEMU_SCOPED_TRACE("bindDmaDirectly");
+                    rcEnc->bindDmaDirectly(bufferBits,
+                            getMmapedPhysAddr(cb.getMmapedOffset()));
+                }
+                rcEnc->rcReadColorBufferDMA(rcEnc,
                                          cb.hostHandle,
                                          0, 0, cb.width, cb.height,
                                          cb.glFormat, cb.glType,
-                                         bufferBits);
+                                         bufferBits, cb.width * cb.height * cb.bytesPerPixel);
             }
         }
 
