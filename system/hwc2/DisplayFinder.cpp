@@ -19,7 +19,7 @@
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
-#include <device_config_shared.h>
+// #include <device_config_shared.h>
 
 #include "HostUtils.h"
 
@@ -34,6 +34,7 @@ HWC2::Error findCuttlefishDisplayConfigs(std::vector<DisplayConfig>* configs) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   // TODO: replace with initializing directly from DRM info.
+  /*
   const auto deviceConfig = cuttlefish::GetDeviceConfig();
 
   int displayId = 0;
@@ -51,6 +52,7 @@ HWC2::Error findCuttlefishDisplayConfigs(std::vector<DisplayConfig>* configs) {
 
     configs->push_back(displayConfig);
   }
+  */
 
   return HWC2::Error::None;
 }

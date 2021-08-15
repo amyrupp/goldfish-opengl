@@ -28,7 +28,7 @@ LOCAL_C_INCLUDES += \
 
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
-    vulkan_headers \
+    vulkan_headers_latest \
 
 LOCAL_SHARED_LIBRARIES += libdrm
 
