@@ -25,7 +25,6 @@ emulator_hwcomposer_shared_libraries := \
     libEGL \
     libcutils \
     libcuttlefish_device_config \
-    libcuttlefish_device_config_proto \
     libcuttlefish_utils \
     libcuttlefish_fs \
     libdrm \
