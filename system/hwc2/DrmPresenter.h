@@ -159,7 +159,7 @@ class DrmPresenter {
     int mMaxFd;
     fd_set mMonitoredFds;
   };
-  android::sp<DrmEventListener> mDrmEventListener;
+  std::shared_ptr<DrmEventListener> mDrmEventListener;
 };
 
 }  // namespace android
