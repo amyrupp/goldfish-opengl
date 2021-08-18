@@ -15,6 +15,8 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
+#include "vk_platform_compat.h"
+#include "goldfish_vk_private_defs.h"
 
 #define GOLDFISH_VK_LIST_TRIVIAL_DISPATCHABLE_HANDLE_TYPES(f) \
     f(VkPhysicalDevice) \

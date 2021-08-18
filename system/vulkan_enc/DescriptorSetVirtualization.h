@@ -17,6 +17,7 @@
 #include "android/base/containers/EntityManager.h"
 
 #include <vulkan/vulkan.h>
+#include "vk_platform_compat.h"
 
 #include <unordered_set>
 #include <vector>
