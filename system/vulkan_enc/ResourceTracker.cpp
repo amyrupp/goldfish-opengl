@@ -317,7 +317,9 @@ public:
         std::vector<HostMemBlocks> hostMemBlocks { VK_MAX_MEMORY_TYPES };
         uint32_t apiVersion;
         std::set<std::string> enabledExtensions;
+#ifdef VK_EXT_device_memory_report
         std::vector<std::pair<PFN_vkDeviceMemoryReportCallbackEXT, void *>> deviceMemoryReportCallbacks;
+#endif // VK_EXT_device_memory_report
     };
 
     struct VirtioGpuHostmemResourceInfo {
@@ -835,6 +837,7 @@ public:
         const VkBaseInStructure *extensionCreateInfo =
             reinterpret_cast<const VkBaseInStructure *>(pNext);
         while(extensionCreateInfo) {
+#ifdef VK_EXT_device_memory_report
             if(extensionCreateInfo->sType
                 == VK_STRUCTURE_TYPE_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT) {
                 auto deviceMemoryReportCreateInfo =
@@ -846,6 +849,7 @@ public:
                         deviceMemoryReportCreateInfo->pUserData);
                 }
             }
+#endif // VK_EXT_device_memory_report
             extensionCreateInfo = extensionCreateInfo->pNext;
         }
 
@@ -856,6 +860,7 @@ public:
         }
     }
 
+#ifdef VK_EXT_device_memory_report
     void emitDeviceMemoryReport(VkDevice_Info info,
                                 VkDeviceMemoryReportEventTypeEXT type,
                                 uint64_t memoryObjectId,
@@ -880,6 +885,7 @@ public:
             callback.first(&callbackData, callback.second);
         }
     }
+#endif // VK_EXT_device_memory_report
 
     void setDeviceMemoryInfo(VkDevice device,
                              VkDeviceMemory memory,
@@ -1369,7 +1375,9 @@ public:
             "VK_KHR_external_memory",
             "VK_KHR_external_fence",
             "VK_KHR_external_fence_fd",
+#ifdef VK_EXT_device_memory_report
             "VK_EXT_device_memory_report",
+#endif // VK_EXT_device_memory_report
 #endif
         };
 
@@ -1634,11 +1642,13 @@ public:
             pProperties->properties.deviceType =
                 VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU;
 
+#ifdef VK_EXT_device_memory_report
             VkPhysicalDeviceDeviceMemoryReportFeaturesEXT* memoryReportFeaturesEXT =
                 vk_find_struct<VkPhysicalDeviceDeviceMemoryReportFeaturesEXT>(pProperties);
             if (memoryReportFeaturesEXT) {
                 memoryReportFeaturesEXT->deviceMemoryReport = VK_TRUE;
             }
+#endif // VK_EXT_device_memory_report
         }
     }
 
@@ -3133,6 +3143,7 @@ public:
         const VkAllocationCallbacks* pAllocator,
         VkDeviceMemory* pMemory) {
 
+#ifdef VK_EXT_device_memory_report
 #define _RETURN_FAILURE_WITH_DEVICE_MEMORY_REPORT(result) \
         { \
             auto it = info_VkDevice.find(device); \
@@ -3164,7 +3175,10 @@ public:
                 pAllocateInfo->memoryTypeIndex); \
             return VK_SUCCESS; \
         }
-
+#else // VK_EXT_device_memory_report
+#define _RETURN_FAILURE_WITH_DEVICE_MEMORY_REPORT(result) do { return result; } while (0);
+#define _RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT do { return VK_SUCCESS; } while (0);
+#endif // VK_EXT_device_memory_report
 
         if (input_result != VK_SUCCESS) _RETURN_FAILURE_WITH_DEVICE_MEMORY_REPORT(input_result);
 
