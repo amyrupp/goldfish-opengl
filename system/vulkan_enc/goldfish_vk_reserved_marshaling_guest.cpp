@@ -45,7 +45,8 @@ void reservedunmarshal_extension_struct(
     void* structExtension_out,
     uint8_t** ptr);
 
-#ifdef VK_VERSION_1_0
+#if 1
+#ifdef GFXSTREAM_VK_EXTENT2_D_ENABLED
 void reservedmarshal_VkExtent2D(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -60,6 +61,8 @@ void reservedmarshal_VkExtent2D(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_EXTENT2_D_ENABLED
+#ifdef GFXSTREAM_VK_EXTENT3_D_ENABLED
 void reservedmarshal_VkExtent3D(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -76,6 +79,8 @@ void reservedmarshal_VkExtent3D(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_EXTENT3_D_ENABLED
+#ifdef GFXSTREAM_VK_OFFSET2_D_ENABLED
 void reservedmarshal_VkOffset2D(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -90,6 +95,8 @@ void reservedmarshal_VkOffset2D(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_OFFSET2_D_ENABLED
+#ifdef GFXSTREAM_VK_OFFSET3_D_ENABLED
 void reservedmarshal_VkOffset3D(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -106,6 +113,8 @@ void reservedmarshal_VkOffset3D(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_OFFSET3_D_ENABLED
+#ifdef GFXSTREAM_VK_RECT2_D_ENABLED
 void reservedmarshal_VkRect2D(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -118,6 +127,8 @@ void reservedmarshal_VkRect2D(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->extent), ptr);
 }
 
+#endif // GFXSTREAM_VK_RECT2_D_ENABLED
+#ifdef GFXSTREAM_VK_BASE_IN_STRUCTURE_ENABLED
 void reservedmarshal_VkBaseInStructure(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -135,6 +146,8 @@ void reservedmarshal_VkBaseInStructure(
     reservedmarshal_extension_struct(vkStream, rootType, forMarshaling->pNext, ptr);
 }
 
+#endif // GFXSTREAM_VK_BASE_IN_STRUCTURE_ENABLED
+#ifdef GFXSTREAM_VK_BASE_OUT_STRUCTURE_ENABLED
 void reservedmarshal_VkBaseOutStructure(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -152,6 +165,8 @@ void reservedmarshal_VkBaseOutStructure(
     reservedmarshal_extension_struct(vkStream, rootType, forMarshaling->pNext, ptr);
 }
 
+#endif // GFXSTREAM_VK_BASE_OUT_STRUCTURE_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_BARRIER_ENABLED
 void reservedmarshal_VkBufferMemoryBarrier(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -185,6 +200,8 @@ void reservedmarshal_VkBufferMemoryBarrier(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_DISPATCH_INDIRECT_COMMAND_ENABLED
 void reservedmarshal_VkDispatchIndirectCommand(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -201,6 +218,8 @@ void reservedmarshal_VkDispatchIndirectCommand(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DISPATCH_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_INDEXED_INDIRECT_COMMAND_ENABLED
 void reservedmarshal_VkDrawIndexedIndirectCommand(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -221,6 +240,8 @@ void reservedmarshal_VkDrawIndexedIndirectCommand(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DRAW_INDEXED_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_INDIRECT_COMMAND_ENABLED
 void reservedmarshal_VkDrawIndirectCommand(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -239,6 +260,8 @@ void reservedmarshal_VkDrawIndirectCommand(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DRAW_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_RANGE_ENABLED
 void reservedmarshal_VkImageSubresourceRange(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -259,6 +282,8 @@ void reservedmarshal_VkImageSubresourceRange(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_BARRIER_ENABLED
 void reservedmarshal_VkImageMemoryBarrier(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -293,6 +318,8 @@ void reservedmarshal_VkImageMemoryBarrier(
     reservedmarshal_VkImageSubresourceRange(vkStream, rootType, (VkImageSubresourceRange*)(&forMarshaling->subresourceRange), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_BARRIER_ENABLED
 void reservedmarshal_VkMemoryBarrier(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -314,6 +341,8 @@ void reservedmarshal_VkMemoryBarrier(
     *ptr += sizeof(VkAccessFlags);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_ALLOCATION_CALLBACKS_ENABLED
 void reservedmarshal_VkAllocationCallbacks(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -354,6 +383,8 @@ void reservedmarshal_VkAllocationCallbacks(
     *ptr += 8;
 }
 
+#endif // GFXSTREAM_VK_ALLOCATION_CALLBACKS_ENABLED
+#ifdef GFXSTREAM_VK_APPLICATION_INFO_ENABLED
 void reservedmarshal_VkApplicationInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -437,6 +468,8 @@ void reservedmarshal_VkApplicationInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_APPLICATION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES_ENABLED
 void reservedmarshal_VkFormatProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -453,6 +486,8 @@ void reservedmarshal_VkFormatProperties(
     *ptr += sizeof(VkFormatFeatureFlags);
 }
 
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES_ENABLED
 void reservedmarshal_VkImageFormatProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -472,6 +507,8 @@ void reservedmarshal_VkImageFormatProperties(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_INSTANCE_CREATE_INFO_ENABLED
 void reservedmarshal_VkInstanceCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -548,6 +585,8 @@ void reservedmarshal_VkInstanceCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_INSTANCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_HEAP_ENABLED
 void reservedmarshal_VkMemoryHeap(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -562,6 +601,8 @@ void reservedmarshal_VkMemoryHeap(
     *ptr += sizeof(VkMemoryHeapFlags);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_HEAP_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_TYPE_ENABLED
 void reservedmarshal_VkMemoryType(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -576,6 +617,8 @@ void reservedmarshal_VkMemoryType(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_TYPE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -696,6 +739,8 @@ void reservedmarshal_VkPhysicalDeviceFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LIMITS_ENABLED
 void reservedmarshal_VkPhysicalDeviceLimits(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -920,6 +965,8 @@ void reservedmarshal_VkPhysicalDeviceLimits(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LIMITS_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceMemoryProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -942,6 +989,8 @@ void reservedmarshal_VkPhysicalDeviceMemoryProperties(
     }
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceSparseProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -962,6 +1011,8 @@ void reservedmarshal_VkPhysicalDeviceSparseProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -988,6 +1039,8 @@ void reservedmarshal_VkPhysicalDeviceProperties(
     reservedmarshal_VkPhysicalDeviceSparseProperties(vkStream, rootType, (VkPhysicalDeviceSparseProperties*)(&forMarshaling->sparseProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES_ENABLED
 void reservedmarshal_VkQueueFamilyProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1005,6 +1058,8 @@ void reservedmarshal_VkQueueFamilyProperties(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->minImageTransferGranularity), ptr);
 }
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_CREATE_INFO_ENABLED
 void reservedmarshal_VkDeviceQueueCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1030,6 +1085,8 @@ void reservedmarshal_VkDeviceQueueCreateInfo(
     *ptr += forMarshaling->queueCount * sizeof(const float);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_CREATE_INFO_ENABLED
 void reservedmarshal_VkDeviceCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1112,6 +1169,8 @@ void reservedmarshal_VkDeviceCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DEVICE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTENSION_PROPERTIES_ENABLED
 void reservedmarshal_VkExtensionProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1126,6 +1185,8 @@ void reservedmarshal_VkExtensionProperties(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_EXTENSION_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_LAYER_PROPERTIES_ENABLED
 void reservedmarshal_VkLayerProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1144,6 +1205,8 @@ void reservedmarshal_VkLayerProperties(
     *ptr += VK_MAX_DESCRIPTION_SIZE * sizeof(char);
 }
 
+#endif // GFXSTREAM_VK_LAYER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SUBMIT_INFO_ENABLED
 void reservedmarshal_VkSubmitInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1208,6 +1271,8 @@ void reservedmarshal_VkSubmitInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MAPPED_MEMORY_RANGE_ENABLED
 void reservedmarshal_VkMappedMemoryRange(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1233,6 +1298,8 @@ void reservedmarshal_VkMappedMemoryRange(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_MAPPED_MEMORY_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkMemoryAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1254,6 +1321,8 @@ void reservedmarshal_VkMemoryAllocateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS_ENABLED
 void reservedmarshal_VkMemoryRequirements(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1270,6 +1339,8 @@ void reservedmarshal_VkMemoryRequirements(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_MEMORY_BIND_ENABLED
 void reservedmarshal_VkSparseMemoryBind(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1292,6 +1363,8 @@ void reservedmarshal_VkSparseMemoryBind(
     *ptr += sizeof(VkSparseMemoryBindFlags);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_MEMORY_BIND_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_BUFFER_MEMORY_BIND_INFO_ENABLED
 void reservedmarshal_VkSparseBufferMemoryBindInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1312,6 +1385,8 @@ void reservedmarshal_VkSparseBufferMemoryBindInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_SPARSE_BUFFER_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_OPAQUE_MEMORY_BIND_INFO_ENABLED
 void reservedmarshal_VkSparseImageOpaqueMemoryBindInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1332,6 +1407,8 @@ void reservedmarshal_VkSparseImageOpaqueMemoryBindInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_OPAQUE_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_ENABLED
 void reservedmarshal_VkImageSubresource(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1348,6 +1425,8 @@ void reservedmarshal_VkImageSubresource(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_ENABLED
 void reservedmarshal_VkSparseImageMemoryBind(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1369,6 +1448,8 @@ void reservedmarshal_VkSparseImageMemoryBind(
     *ptr += sizeof(VkSparseMemoryBindFlags);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_INFO_ENABLED
 void reservedmarshal_VkSparseImageMemoryBindInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1389,6 +1470,8 @@ void reservedmarshal_VkSparseImageMemoryBindInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_SPARSE_INFO_ENABLED
 void reservedmarshal_VkBindSparseInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1454,6 +1537,8 @@ void reservedmarshal_VkBindSparseInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES_ENABLED
 void reservedmarshal_VkSparseImageFormatProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1469,6 +1554,8 @@ void reservedmarshal_VkSparseImageFormatProperties(
     *ptr += sizeof(VkSparseImageFormatFlags);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS_ENABLED
 void reservedmarshal_VkSparseImageMemoryRequirements(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1488,6 +1575,8 @@ void reservedmarshal_VkSparseImageMemoryRequirements(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_CREATE_INFO_ENABLED
 void reservedmarshal_VkFenceCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1507,6 +1596,8 @@ void reservedmarshal_VkFenceCreateInfo(
     *ptr += sizeof(VkFenceCreateFlags);
 }
 
+#endif // GFXSTREAM_VK_FENCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_CREATE_INFO_ENABLED
 void reservedmarshal_VkSemaphoreCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1526,6 +1617,8 @@ void reservedmarshal_VkSemaphoreCreateInfo(
     *ptr += sizeof(VkSemaphoreCreateFlags);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EVENT_CREATE_INFO_ENABLED
 void reservedmarshal_VkEventCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1545,6 +1638,8 @@ void reservedmarshal_VkEventCreateInfo(
     *ptr += sizeof(VkEventCreateFlags);
 }
 
+#endif // GFXSTREAM_VK_EVENT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_CREATE_INFO_ENABLED
 void reservedmarshal_VkQueryPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1570,6 +1665,8 @@ void reservedmarshal_VkQueryPoolCreateInfo(
     *ptr += sizeof(VkQueryPipelineStatisticFlags);
 }
 
+#endif // GFXSTREAM_VK_QUERY_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_CREATE_INFO_ENABLED
 void reservedmarshal_VkBufferCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1607,6 +1704,8 @@ void reservedmarshal_VkBufferCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_VIEW_CREATE_INFO_ENABLED
 void reservedmarshal_VkBufferViewCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1636,6 +1735,8 @@ void reservedmarshal_VkBufferViewCreateInfo(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_VIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_CREATE_INFO_ENABLED
 void reservedmarshal_VkImageCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1686,6 +1787,8 @@ void reservedmarshal_VkImageCreateInfo(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBRESOURCE_LAYOUT_ENABLED
 void reservedmarshal_VkSubresourceLayout(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1706,6 +1809,8 @@ void reservedmarshal_VkSubresourceLayout(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_SUBRESOURCE_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_COMPONENT_MAPPING_ENABLED
 void reservedmarshal_VkComponentMapping(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1724,6 +1829,8 @@ void reservedmarshal_VkComponentMapping(
     *ptr += sizeof(VkComponentSwizzle);
 }
 
+#endif // GFXSTREAM_VK_COMPONENT_MAPPING_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_CREATE_INFO_ENABLED
 void reservedmarshal_VkImageViewCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1753,6 +1860,8 @@ void reservedmarshal_VkImageViewCreateInfo(
     reservedmarshal_VkImageSubresourceRange(vkStream, rootType, (VkImageSubresourceRange*)(&forMarshaling->subresourceRange), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_MODULE_CREATE_INFO_ENABLED
 void reservedmarshal_VkShaderModuleCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1778,6 +1887,8 @@ void reservedmarshal_VkShaderModuleCreateInfo(
     *ptr += (forMarshaling->codeSize / 4) * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SHADER_MODULE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_CACHE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineCacheCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1803,6 +1914,8 @@ void reservedmarshal_VkPipelineCacheCreateInfo(
     *ptr += forMarshaling->initialDataSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_CACHE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPECIALIZATION_MAP_ENTRY_ENABLED
 void reservedmarshal_VkSpecializationMapEntry(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1821,6 +1934,8 @@ void reservedmarshal_VkSpecializationMapEntry(
     *ptr += 8;
 }
 
+#endif // GFXSTREAM_VK_SPECIALIZATION_MAP_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_SPECIALIZATION_INFO_ENABLED
 void reservedmarshal_VkSpecializationInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1843,6 +1958,8 @@ void reservedmarshal_VkSpecializationInfo(
     *ptr += forMarshaling->dataSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_SPECIALIZATION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SHADER_STAGE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineShaderStageCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1885,6 +2002,8 @@ void reservedmarshal_VkPipelineShaderStageCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_SHADER_STAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMPUTE_PIPELINE_CREATE_INFO_ENABLED
 void reservedmarshal_VkComputePipelineCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1915,6 +2034,8 @@ void reservedmarshal_VkComputePipelineCreateInfo(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_COMPUTE_PIPELINE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_BINDING_DESCRIPTION_ENABLED
 void reservedmarshal_VkVertexInputBindingDescription(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1931,6 +2052,8 @@ void reservedmarshal_VkVertexInputBindingDescription(
     *ptr += sizeof(VkVertexInputRate);
 }
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_BINDING_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_ENABLED
 void reservedmarshal_VkVertexInputAttributeDescription(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1949,6 +2072,8 @@ void reservedmarshal_VkVertexInputAttributeDescription(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineVertexInputStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -1980,6 +2105,8 @@ void reservedmarshal_VkPipelineVertexInputStateCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2003,6 +2130,8 @@ void reservedmarshal_VkPipelineInputAssemblyStateCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineTessellationStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2024,6 +2153,8 @@ void reservedmarshal_VkPipelineTessellationStateCreateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_VIEWPORT_ENABLED
 void reservedmarshal_VkViewport(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2046,6 +2177,8 @@ void reservedmarshal_VkViewport(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_VIEWPORT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineViewportStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2093,6 +2226,8 @@ void reservedmarshal_VkPipelineViewportStateCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineRasterizationStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2132,6 +2267,8 @@ void reservedmarshal_VkPipelineRasterizationStateCreateInfo(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2171,6 +2308,8 @@ void reservedmarshal_VkPipelineMultisampleStateCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_STENCIL_OP_STATE_ENABLED
 void reservedmarshal_VkStencilOpState(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2195,6 +2334,8 @@ void reservedmarshal_VkStencilOpState(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_STENCIL_OP_STATE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineDepthStencilStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2230,6 +2371,8 @@ void reservedmarshal_VkPipelineDepthStencilStateCreateInfo(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ATTACHMENT_STATE_ENABLED
 void reservedmarshal_VkPipelineColorBlendAttachmentState(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2256,6 +2399,8 @@ void reservedmarshal_VkPipelineColorBlendAttachmentState(
     *ptr += sizeof(VkColorComponentFlags);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ATTACHMENT_STATE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineColorBlendStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2287,6 +2432,8 @@ void reservedmarshal_VkPipelineColorBlendStateCreateInfo(
     *ptr += 4 * sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DYNAMIC_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineDynamicStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2310,6 +2457,8 @@ void reservedmarshal_VkPipelineDynamicStateCreateInfo(
     *ptr += forMarshaling->dynamicStateCount * sizeof(const VkDynamicState);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_DYNAMIC_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_PIPELINE_CREATE_INFO_ENABLED
 void reservedmarshal_VkGraphicsPipelineCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2474,6 +2623,8 @@ void reservedmarshal_VkGraphicsPipelineCreateInfo(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_GRAPHICS_PIPELINE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PUSH_CONSTANT_RANGE_ENABLED
 void reservedmarshal_VkPushConstantRange(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2490,6 +2641,8 @@ void reservedmarshal_VkPushConstantRange(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PUSH_CONSTANT_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_LAYOUT_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineLayoutCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2530,6 +2683,8 @@ void reservedmarshal_VkPipelineLayoutCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_LAYOUT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_CREATE_INFO_ENABLED
 void reservedmarshal_VkSamplerCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2579,6 +2734,8 @@ void reservedmarshal_VkSamplerCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COPY_DESCRIPTOR_SET_ENABLED
 void reservedmarshal_VkCopyDescriptorSet(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2614,6 +2771,8 @@ void reservedmarshal_VkCopyDescriptorSet(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_COPY_DESCRIPTOR_SET_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_BUFFER_INFO_ENABLED
 void reservedmarshal_VkDescriptorBufferInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2632,6 +2791,8 @@ void reservedmarshal_VkDescriptorBufferInfo(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_IMAGE_INFO_ENABLED
 void reservedmarshal_VkDescriptorImageInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2652,6 +2813,8 @@ void reservedmarshal_VkDescriptorImageInfo(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_SIZE_ENABLED
 void reservedmarshal_VkDescriptorPoolSize(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2666,6 +2829,8 @@ void reservedmarshal_VkDescriptorPoolSize(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_SIZE_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_CREATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2693,6 +2858,8 @@ void reservedmarshal_VkDescriptorPoolCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorSetAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2729,6 +2896,8 @@ void reservedmarshal_VkDescriptorSetAllocateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_ENABLED
 void reservedmarshal_VkDescriptorSetLayoutBinding(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2768,6 +2937,8 @@ void reservedmarshal_VkDescriptorSetLayoutBinding(
     }
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_CREATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorSetLayoutCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2793,6 +2964,8 @@ void reservedmarshal_VkDescriptorSetLayoutCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ENABLED
 void reservedmarshal_VkWriteDescriptorSet(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2876,6 +3049,8 @@ void reservedmarshal_VkWriteDescriptorSet(
     }
 }
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_ENABLED
 void reservedmarshal_VkAttachmentDescription(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2904,6 +3079,8 @@ void reservedmarshal_VkAttachmentDescription(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_ENABLED
 void reservedmarshal_VkAttachmentReference(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2918,6 +3095,8 @@ void reservedmarshal_VkAttachmentReference(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_CREATE_INFO_ENABLED
 void reservedmarshal_VkFramebufferCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -2962,6 +3141,8 @@ void reservedmarshal_VkFramebufferCreateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_ENABLED
 void reservedmarshal_VkSubpassDescription(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3013,6 +3194,8 @@ void reservedmarshal_VkSubpassDescription(
     *ptr += forMarshaling->preserveAttachmentCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY_ENABLED
 void reservedmarshal_VkSubpassDependency(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3037,6 +3220,8 @@ void reservedmarshal_VkSubpassDependency(
     *ptr += sizeof(VkDependencyFlags);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO_ENABLED
 void reservedmarshal_VkRenderPassCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3074,6 +3259,8 @@ void reservedmarshal_VkRenderPassCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_POOL_CREATE_INFO_ENABLED
 void reservedmarshal_VkCommandPoolCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3095,6 +3282,8 @@ void reservedmarshal_VkCommandPoolCreateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_COMMAND_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkCommandBufferAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3120,6 +3309,8 @@ void reservedmarshal_VkCommandBufferAllocateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_INFO_ENABLED
 void reservedmarshal_VkCommandBufferInheritanceInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3153,6 +3344,8 @@ void reservedmarshal_VkCommandBufferInheritanceInfo(
     *ptr += sizeof(VkQueryPipelineStatisticFlags);
 }
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_BEGIN_INFO_ENABLED
 void reservedmarshal_VkCommandBufferBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3181,6 +3374,8 @@ void reservedmarshal_VkCommandBufferBeginInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_COPY_ENABLED
 void reservedmarshal_VkBufferCopy(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3197,6 +3392,8 @@ void reservedmarshal_VkBufferCopy(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_COPY_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_LAYERS_ENABLED
 void reservedmarshal_VkImageSubresourceLayers(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3215,6 +3412,8 @@ void reservedmarshal_VkImageSubresourceLayers(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_LAYERS_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_IMAGE_COPY_ENABLED
 void reservedmarshal_VkBufferImageCopy(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3234,6 +3433,8 @@ void reservedmarshal_VkBufferImageCopy(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->imageExtent), ptr);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_IMAGE_COPY_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_COLOR_VALUE_ENABLED
 void reservedmarshal_VkClearColorValue(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3246,6 +3447,8 @@ void reservedmarshal_VkClearColorValue(
     *ptr += 4 * sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_CLEAR_COLOR_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_DEPTH_STENCIL_VALUE_ENABLED
 void reservedmarshal_VkClearDepthStencilValue(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3260,6 +3463,8 @@ void reservedmarshal_VkClearDepthStencilValue(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_CLEAR_DEPTH_STENCIL_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_VALUE_ENABLED
 void reservedmarshal_VkClearValue(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3271,6 +3476,8 @@ void reservedmarshal_VkClearValue(
     reservedmarshal_VkClearColorValue(vkStream, rootType, (VkClearColorValue*)(&forMarshaling->color), ptr);
 }
 
+#endif // GFXSTREAM_VK_CLEAR_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_ATTACHMENT_ENABLED
 void reservedmarshal_VkClearAttachment(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3286,6 +3493,8 @@ void reservedmarshal_VkClearAttachment(
     reservedmarshal_VkClearValue(vkStream, rootType, (VkClearValue*)(&forMarshaling->clearValue), ptr);
 }
 
+#endif // GFXSTREAM_VK_CLEAR_ATTACHMENT_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_RECT_ENABLED
 void reservedmarshal_VkClearRect(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3301,6 +3510,8 @@ void reservedmarshal_VkClearRect(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_CLEAR_RECT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_BLIT_ENABLED
 void reservedmarshal_VkImageBlit(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3321,6 +3532,8 @@ void reservedmarshal_VkImageBlit(
     }
 }
 
+#endif // GFXSTREAM_VK_IMAGE_BLIT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_COPY_ENABLED
 void reservedmarshal_VkImageCopy(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3336,6 +3549,8 @@ void reservedmarshal_VkImageCopy(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->extent), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_COPY_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_RESOLVE_ENABLED
 void reservedmarshal_VkImageResolve(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3351,6 +3566,8 @@ void reservedmarshal_VkImageResolve(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->extent), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_BEGIN_INFO_ENABLED
 void reservedmarshal_VkRenderPassBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3391,8 +3608,10 @@ void reservedmarshal_VkRenderPassBeginInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_BEGIN_INFO_ENABLED
 #endif
-#ifdef VK_VERSION_1_1
+#if 1
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceSubgroupProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3418,6 +3637,8 @@ void reservedmarshal_VkPhysicalDeviceSubgroupProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
 void reservedmarshal_VkBindBufferMemoryInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3445,6 +3666,8 @@ void reservedmarshal_VkBindBufferMemoryInfo(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
 void reservedmarshal_VkBindImageMemoryInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3472,6 +3695,8 @@ void reservedmarshal_VkBindImageMemoryInfo(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDevice16BitStorageFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3497,6 +3722,8 @@ void reservedmarshal_VkPhysicalDevice16BitStorageFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
 void reservedmarshal_VkMemoryDedicatedRequirements(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3518,6 +3745,8 @@ void reservedmarshal_VkMemoryDedicatedRequirements(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkMemoryDedicatedAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3543,6 +3772,8 @@ void reservedmarshal_VkMemoryDedicatedAllocateInfo(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
 void reservedmarshal_VkMemoryAllocateFlagsInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3564,6 +3795,8 @@ void reservedmarshal_VkMemoryAllocateFlagsInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
 void reservedmarshal_VkDeviceGroupRenderPassBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3589,6 +3822,8 @@ void reservedmarshal_VkDeviceGroupRenderPassBeginInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
 void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3608,6 +3843,8 @@ void reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
 void reservedmarshal_VkDeviceGroupSubmitInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3637,6 +3874,8 @@ void reservedmarshal_VkDeviceGroupSubmitInfo(
     *ptr += forMarshaling->signalSemaphoreCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
 void reservedmarshal_VkDeviceGroupBindSparseInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3658,6 +3897,8 @@ void reservedmarshal_VkDeviceGroupBindSparseInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
 void reservedmarshal_VkBindBufferMemoryDeviceGroupInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3679,6 +3920,8 @@ void reservedmarshal_VkBindBufferMemoryDeviceGroupInfo(
     *ptr += forMarshaling->deviceIndexCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
 void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3706,6 +3949,8 @@ void reservedmarshal_VkBindImageMemoryDeviceGroupInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceGroupProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3729,6 +3974,8 @@ void reservedmarshal_VkPhysicalDeviceGroupProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
 void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3761,6 +4008,8 @@ void reservedmarshal_VkDeviceGroupDeviceCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void reservedmarshal_VkBufferMemoryRequirementsInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3782,6 +4031,8 @@ void reservedmarshal_VkBufferMemoryRequirementsInfo2(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void reservedmarshal_VkImageMemoryRequirementsInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3803,6 +4054,8 @@ void reservedmarshal_VkImageMemoryRequirementsInfo2(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void reservedmarshal_VkImageSparseMemoryRequirementsInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3824,6 +4077,8 @@ void reservedmarshal_VkImageSparseMemoryRequirementsInfo2(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
 void reservedmarshal_VkMemoryRequirements2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3842,6 +4097,8 @@ void reservedmarshal_VkMemoryRequirements2(
     reservedmarshal_VkMemoryRequirements(vkStream, rootType, (VkMemoryRequirements*)(&forMarshaling->memoryRequirements), ptr);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
 void reservedmarshal_VkSparseImageMemoryRequirements2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3860,6 +4117,8 @@ void reservedmarshal_VkSparseImageMemoryRequirements2(
     reservedmarshal_VkSparseImageMemoryRequirements(vkStream, rootType, (VkSparseImageMemoryRequirements*)(&forMarshaling->memoryRequirements), ptr);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
 void reservedmarshal_VkPhysicalDeviceFeatures2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3878,6 +4137,8 @@ void reservedmarshal_VkPhysicalDeviceFeatures2(
     reservedmarshal_VkPhysicalDeviceFeatures(vkStream, rootType, (VkPhysicalDeviceFeatures*)(&forMarshaling->features), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
 void reservedmarshal_VkPhysicalDeviceProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3896,6 +4157,8 @@ void reservedmarshal_VkPhysicalDeviceProperties2(
     reservedmarshal_VkPhysicalDeviceProperties(vkStream, rootType, (VkPhysicalDeviceProperties*)(&forMarshaling->properties), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
 void reservedmarshal_VkFormatProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3914,6 +4177,8 @@ void reservedmarshal_VkFormatProperties2(
     reservedmarshal_VkFormatProperties(vkStream, rootType, (VkFormatProperties*)(&forMarshaling->formatProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
 void reservedmarshal_VkImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3932,6 +4197,8 @@ void reservedmarshal_VkImageFormatProperties2(
     reservedmarshal_VkImageFormatProperties(vkStream, rootType, (VkImageFormatProperties*)(&forMarshaling->imageFormatProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
 void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3959,6 +4226,8 @@ void reservedmarshal_VkPhysicalDeviceImageFormatInfo2(
     *ptr += sizeof(VkImageCreateFlags);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
 void reservedmarshal_VkQueueFamilyProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3977,6 +4246,8 @@ void reservedmarshal_VkQueueFamilyProperties2(
     reservedmarshal_VkQueueFamilyProperties(vkStream, rootType, (VkQueueFamilyProperties*)(&forMarshaling->queueFamilyProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
 void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -3995,6 +4266,8 @@ void reservedmarshal_VkPhysicalDeviceMemoryProperties2(
     reservedmarshal_VkPhysicalDeviceMemoryProperties(vkStream, rootType, (VkPhysicalDeviceMemoryProperties*)(&forMarshaling->memoryProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
 void reservedmarshal_VkSparseImageFormatProperties2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4013,6 +4286,8 @@ void reservedmarshal_VkSparseImageFormatProperties2(
     reservedmarshal_VkSparseImageFormatProperties(vkStream, rootType, (VkSparseImageFormatProperties*)(&forMarshaling->properties), ptr);
 }
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
 void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4040,6 +4315,8 @@ void reservedmarshal_VkPhysicalDeviceSparseImageFormatInfo2(
     *ptr += sizeof(VkImageTiling);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDevicePointClippingProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4059,6 +4336,8 @@ void reservedmarshal_VkPhysicalDevicePointClippingProperties(
     *ptr += sizeof(VkPointClippingBehavior);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
 void reservedmarshal_VkInputAttachmentAspectReference(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4075,6 +4354,8 @@ void reservedmarshal_VkInputAttachmentAspectReference(
     *ptr += sizeof(VkImageAspectFlags);
 }
 
+#endif // GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
 void reservedmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4098,6 +4379,8 @@ void reservedmarshal_VkRenderPassInputAttachmentAspectCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
 void reservedmarshal_VkImageViewUsageCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4117,6 +4400,8 @@ void reservedmarshal_VkImageViewUsageCreateInfo(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4136,6 +4421,8 @@ void reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(
     *ptr += sizeof(VkTessellationDomainOrigin);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
 void reservedmarshal_VkRenderPassMultiviewCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4165,6 +4452,8 @@ void reservedmarshal_VkRenderPassMultiviewCreateInfo(
     *ptr += forMarshaling->correlationMaskCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceMultiviewFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4188,6 +4477,8 @@ void reservedmarshal_VkPhysicalDeviceMultiviewFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceMultiviewProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4209,6 +4500,8 @@ void reservedmarshal_VkPhysicalDeviceMultiviewProperties(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVariablePointersFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4230,6 +4523,10 @@ void reservedmarshal_VkPhysicalDeviceVariablePointersFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4249,6 +4546,8 @@ void reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4268,6 +4567,8 @@ void reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_INFO2_ENABLED
 void reservedmarshal_VkDeviceQueueInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4291,6 +4592,8 @@ void reservedmarshal_VkDeviceQueueInfo2(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
 void reservedmarshal_VkProtectedSubmitInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4310,6 +4613,8 @@ void reservedmarshal_VkProtectedSubmitInfo(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
 void reservedmarshal_VkSamplerYcbcrConversionCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4342,6 +4647,8 @@ void reservedmarshal_VkSamplerYcbcrConversionCreateInfo(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
 void reservedmarshal_VkSamplerYcbcrConversionInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4363,6 +4670,8 @@ void reservedmarshal_VkSamplerYcbcrConversionInfo(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
 void reservedmarshal_VkBindImagePlaneMemoryInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4382,6 +4691,8 @@ void reservedmarshal_VkBindImagePlaneMemoryInfo(
     *ptr += sizeof(VkImageAspectFlagBits);
 }
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
 void reservedmarshal_VkImagePlaneMemoryRequirementsInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4401,6 +4712,8 @@ void reservedmarshal_VkImagePlaneMemoryRequirementsInfo(
     *ptr += sizeof(VkImageAspectFlagBits);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4420,6 +4733,8 @@ void reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
 void reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4439,6 +4754,8 @@ void reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
 void reservedmarshal_VkDescriptorUpdateTemplateEntry(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4465,6 +4782,8 @@ void reservedmarshal_VkDescriptorUpdateTemplateEntry(
     *ptr += 8;
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorUpdateTemplateCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4504,6 +4823,8 @@ void reservedmarshal_VkDescriptorUpdateTemplateCreateInfo(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
 void reservedmarshal_VkExternalMemoryProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4520,6 +4841,8 @@ void reservedmarshal_VkExternalMemoryProperties(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
 void reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4539,6 +4862,8 @@ void reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
 void reservedmarshal_VkExternalImageFormatProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4557,6 +4882,8 @@ void reservedmarshal_VkExternalImageFormatProperties(
     reservedmarshal_VkExternalMemoryProperties(vkStream, rootType, (VkExternalMemoryProperties*)(&forMarshaling->externalMemoryProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
 void reservedmarshal_VkPhysicalDeviceExternalBufferInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4580,6 +4907,8 @@ void reservedmarshal_VkPhysicalDeviceExternalBufferInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
 void reservedmarshal_VkExternalBufferProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4598,6 +4927,8 @@ void reservedmarshal_VkExternalBufferProperties(
     reservedmarshal_VkExternalMemoryProperties(vkStream, rootType, (VkExternalMemoryProperties*)(&forMarshaling->externalMemoryProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceIDProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4625,6 +4956,8 @@ void reservedmarshal_VkPhysicalDeviceIDProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
 void reservedmarshal_VkExternalMemoryImageCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4644,6 +4977,8 @@ void reservedmarshal_VkExternalMemoryImageCreateInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
 void reservedmarshal_VkExternalMemoryBufferCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4663,6 +4998,8 @@ void reservedmarshal_VkExternalMemoryBufferCreateInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkExportMemoryAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4682,6 +5019,8 @@ void reservedmarshal_VkExportMemoryAllocateInfo(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
 void reservedmarshal_VkPhysicalDeviceExternalFenceInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4701,6 +5040,8 @@ void reservedmarshal_VkPhysicalDeviceExternalFenceInfo(
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
 void reservedmarshal_VkExternalFenceProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4724,6 +5065,8 @@ void reservedmarshal_VkExternalFenceProperties(
     *ptr += sizeof(VkExternalFenceFeatureFlags);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
 void reservedmarshal_VkExportFenceCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4743,6 +5086,8 @@ void reservedmarshal_VkExportFenceCreateInfo(
     *ptr += sizeof(VkExternalFenceHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
 void reservedmarshal_VkExportSemaphoreCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4762,6 +5107,8 @@ void reservedmarshal_VkExportSemaphoreCreateInfo(
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlags);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
 void reservedmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4781,6 +5128,8 @@ void reservedmarshal_VkPhysicalDeviceExternalSemaphoreInfo(
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
 void reservedmarshal_VkExternalSemaphoreProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4804,6 +5153,8 @@ void reservedmarshal_VkExternalSemaphoreProperties(
     *ptr += sizeof(VkExternalSemaphoreFeatureFlags);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceMaintenance3Properties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4825,6 +5176,8 @@ void reservedmarshal_VkPhysicalDeviceMaintenance3Properties(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
 void reservedmarshal_VkDescriptorSetLayoutSupport(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4844,6 +5197,8 @@ void reservedmarshal_VkDescriptorSetLayoutSupport(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderDrawParametersFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4863,8 +5218,12 @@ void reservedmarshal_VkPhysicalDeviceShaderDrawParametersFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
 #endif
-#ifdef VK_VERSION_1_2
+#if 1
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVulkan11Features(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4906,6 +5265,8 @@ void reservedmarshal_VkPhysicalDeviceVulkan11Features(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVulkan11Properties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -4953,6 +5314,8 @@ void reservedmarshal_VkPhysicalDeviceVulkan11Properties(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVulkan12Features(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5064,6 +5427,8 @@ void reservedmarshal_VkPhysicalDeviceVulkan12Features(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
 void reservedmarshal_VkConformanceVersion(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5082,6 +5447,8 @@ void reservedmarshal_VkConformanceVersion(
     *ptr += sizeof(uint8_t);
 }
 
+#endif // GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVulkan12Properties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5202,6 +5569,8 @@ void reservedmarshal_VkPhysicalDeviceVulkan12Properties(
     *ptr += sizeof(VkSampleCountFlags);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
 void reservedmarshal_VkImageFormatListCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5223,6 +5592,8 @@ void reservedmarshal_VkImageFormatListCreateInfo(
     *ptr += forMarshaling->viewFormatCount * sizeof(const VkFormat);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
 void reservedmarshal_VkAttachmentDescription2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5258,6 +5629,8 @@ void reservedmarshal_VkAttachmentDescription2(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
 void reservedmarshal_VkAttachmentReference2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5281,6 +5654,8 @@ void reservedmarshal_VkAttachmentReference2(
     *ptr += sizeof(VkImageAspectFlags);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
 void reservedmarshal_VkSubpassDescription2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5341,6 +5716,8 @@ void reservedmarshal_VkSubpassDescription2(
     *ptr += forMarshaling->preserveAttachmentCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
 void reservedmarshal_VkSubpassDependency2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5374,6 +5751,8 @@ void reservedmarshal_VkSubpassDependency2(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
 void reservedmarshal_VkRenderPassCreateInfo2(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5415,6 +5794,8 @@ void reservedmarshal_VkRenderPassCreateInfo2(
     *ptr += forMarshaling->correlatedViewMaskCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
 void reservedmarshal_VkSubpassBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5434,6 +5815,8 @@ void reservedmarshal_VkSubpassBeginInfo(
     *ptr += sizeof(VkSubpassContents);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
 void reservedmarshal_VkSubpassEndInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5451,6 +5834,8 @@ void reservedmarshal_VkSubpassEndInfo(
     reservedmarshal_extension_struct(vkStream, rootType, forMarshaling->pNext, ptr);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDevice8BitStorageFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5474,6 +5859,8 @@ void reservedmarshal_VkPhysicalDevice8BitStorageFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceDriverProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5498,6 +5885,8 @@ void reservedmarshal_VkPhysicalDeviceDriverProperties(
     reservedmarshal_VkConformanceVersion(vkStream, rootType, (VkConformanceVersion*)(&forMarshaling->conformanceVersion), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderAtomicInt64Features(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5519,6 +5908,8 @@ void reservedmarshal_VkPhysicalDeviceShaderAtomicInt64Features(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5540,6 +5931,8 @@ void reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceFloatControlsProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5591,6 +5984,8 @@ void reservedmarshal_VkPhysicalDeviceFloatControlsProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5620,6 +6015,8 @@ void reservedmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5677,6 +6074,8 @@ void reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceDescriptorIndexingProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5740,6 +6139,8 @@ void reservedmarshal_VkPhysicalDeviceDescriptorIndexingProperties(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5761,6 +6162,8 @@ void reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfo(
     *ptr += forMarshaling->descriptorSetCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
 void reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupport(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5780,6 +6183,8 @@ void reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupport(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
 void reservedmarshal_VkSubpassDescriptionDepthStencilResolve(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5810,6 +6215,8 @@ void reservedmarshal_VkSubpassDescriptionDepthStencilResolve(
     }
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceDepthStencilResolveProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5835,6 +6242,8 @@ void reservedmarshal_VkPhysicalDeviceDepthStencilResolveProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceScalarBlockLayoutFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5854,6 +6263,8 @@ void reservedmarshal_VkPhysicalDeviceScalarBlockLayoutFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
 void reservedmarshal_VkImageStencilUsageCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5873,6 +6284,8 @@ void reservedmarshal_VkImageStencilUsageCreateInfo(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
 void reservedmarshal_VkSamplerReductionModeCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5892,6 +6305,8 @@ void reservedmarshal_VkSamplerReductionModeCreateInfo(
     *ptr += sizeof(VkSamplerReductionMode);
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5913,6 +6328,8 @@ void reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxProperties(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceVulkanMemoryModelFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5936,6 +6353,8 @@ void reservedmarshal_VkPhysicalDeviceVulkanMemoryModelFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceImagelessFramebufferFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5955,6 +6374,8 @@ void reservedmarshal_VkPhysicalDeviceImagelessFramebufferFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
 void reservedmarshal_VkFramebufferAttachmentImageInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -5986,6 +6407,8 @@ void reservedmarshal_VkFramebufferAttachmentImageInfo(
     *ptr += forMarshaling->viewFormatCount * sizeof(const VkFormat);
 }
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
 void reservedmarshal_VkFramebufferAttachmentsCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6009,6 +6432,8 @@ void reservedmarshal_VkFramebufferAttachmentsCreateInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
 void reservedmarshal_VkRenderPassAttachmentBeginInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6041,6 +6466,8 @@ void reservedmarshal_VkRenderPassAttachmentBeginInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6060,6 +6487,8 @@ void reservedmarshal_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6079,6 +6508,8 @@ void reservedmarshal_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6098,6 +6529,8 @@ void reservedmarshal_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
 void reservedmarshal_VkAttachmentReferenceStencilLayout(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6117,6 +6550,8 @@ void reservedmarshal_VkAttachmentReferenceStencilLayout(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
 void reservedmarshal_VkAttachmentDescriptionStencilLayout(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6138,6 +6573,8 @@ void reservedmarshal_VkAttachmentDescriptionStencilLayout(
     *ptr += sizeof(VkImageLayout);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceHostQueryResetFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6157,6 +6594,8 @@ void reservedmarshal_VkPhysicalDeviceHostQueryResetFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceTimelineSemaphoreFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6176,6 +6615,8 @@ void reservedmarshal_VkPhysicalDeviceTimelineSemaphoreFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
 void reservedmarshal_VkPhysicalDeviceTimelineSemaphoreProperties(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6195,6 +6636,8 @@ void reservedmarshal_VkPhysicalDeviceTimelineSemaphoreProperties(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
 void reservedmarshal_VkSemaphoreTypeCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6216,6 +6659,8 @@ void reservedmarshal_VkSemaphoreTypeCreateInfo(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
 void reservedmarshal_VkTimelineSemaphoreSubmitInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6257,6 +6702,8 @@ void reservedmarshal_VkTimelineSemaphoreSubmitInfo(
     }
 }
 
+#endif // GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
 void reservedmarshal_VkSemaphoreWaitInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6293,6 +6740,8 @@ void reservedmarshal_VkSemaphoreWaitInfo(
     *ptr += forMarshaling->semaphoreCount * sizeof(const uint64_t);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
 void reservedmarshal_VkSemaphoreSignalInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6316,6 +6765,8 @@ void reservedmarshal_VkSemaphoreSignalInfo(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
 void reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeatures(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6339,6 +6790,8 @@ void reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeatures(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
 void reservedmarshal_VkBufferDeviceAddressInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6360,6 +6813,8 @@ void reservedmarshal_VkBufferDeviceAddressInfo(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
 void reservedmarshal_VkBufferOpaqueCaptureAddressCreateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6379,6 +6834,8 @@ void reservedmarshal_VkBufferOpaqueCaptureAddressCreateInfo(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
 void reservedmarshal_VkMemoryOpaqueCaptureAddressAllocateInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6398,6 +6855,8 @@ void reservedmarshal_VkMemoryOpaqueCaptureAddressAllocateInfo(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 void reservedmarshal_VkDeviceMemoryOpaqueCaptureAddressInfo(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6419,8 +6878,10 @@ void reservedmarshal_VkDeviceMemoryOpaqueCaptureAddressInfo(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 #endif
 #ifdef VK_KHR_surface
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES_KHR_ENABLED
 void reservedmarshal_VkSurfaceCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6448,6 +6909,8 @@ void reservedmarshal_VkSurfaceCapabilitiesKHR(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FORMAT_KHR_ENABLED
 void reservedmarshal_VkSurfaceFormatKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6462,8 +6925,10 @@ void reservedmarshal_VkSurfaceFormatKHR(
     *ptr += sizeof(VkColorSpaceKHR);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_FORMAT_KHR_ENABLED
 #endif
 #ifdef VK_KHR_swapchain
+#ifdef GFXSTREAM_VK_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkSwapchainCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6524,6 +6989,8 @@ void reservedmarshal_VkSwapchainCreateInfoKHR(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_INFO_KHR_ENABLED
 void reservedmarshal_VkPresentInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6583,6 +7050,8 @@ void reservedmarshal_VkPresentInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkImageSwapchainCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6604,6 +7073,8 @@ void reservedmarshal_VkImageSwapchainCreateInfoKHR(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
 void reservedmarshal_VkBindImageMemorySwapchainInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6627,6 +7098,8 @@ void reservedmarshal_VkBindImageMemorySwapchainInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACQUIRE_NEXT_IMAGE_INFO_KHR_ENABLED
 void reservedmarshal_VkAcquireNextImageInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6660,6 +7133,8 @@ void reservedmarshal_VkAcquireNextImageInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_ACQUIRE_NEXT_IMAGE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR_ENABLED
 void reservedmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6681,6 +7156,8 @@ void reservedmarshal_VkDeviceGroupPresentCapabilitiesKHR(
     *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
 void reservedmarshal_VkDeviceGroupPresentInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6704,6 +7181,8 @@ void reservedmarshal_VkDeviceGroupPresentInfoKHR(
     *ptr += sizeof(VkDeviceGroupPresentModeFlagBitsKHR);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6723,8 +7202,10 @@ void reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(
     *ptr += sizeof(VkDeviceGroupPresentModeFlagsKHR);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_display
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PARAMETERS_KHR_ENABLED
 void reservedmarshal_VkDisplayModeParametersKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6738,6 +7219,8 @@ void reservedmarshal_VkDisplayModeParametersKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PARAMETERS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkDisplayModeCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6758,6 +7241,8 @@ void reservedmarshal_VkDisplayModeCreateInfoKHR(
     reservedmarshal_VkDisplayModeParametersKHR(vkStream, rootType, (VkDisplayModeParametersKHR*)(&forMarshaling->parameters), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkDisplayModePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6773,6 +7258,8 @@ void reservedmarshal_VkDisplayModePropertiesKHR(
     reservedmarshal_VkDisplayModeParametersKHR(vkStream, rootType, (VkDisplayModeParametersKHR*)(&forMarshaling->parameters), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES_KHR_ENABLED
 void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6793,6 +7280,8 @@ void reservedmarshal_VkDisplayPlaneCapabilitiesKHR(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->maxDstExtent), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkDisplayPlanePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6809,6 +7298,8 @@ void reservedmarshal_VkDisplayPlanePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkDisplayPropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6839,6 +7330,8 @@ void reservedmarshal_VkDisplayPropertiesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkDisplaySurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6873,8 +7366,10 @@ void reservedmarshal_VkDisplaySurfaceCreateInfoKHR(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->imageExtent), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_display_swapchain
+#ifdef GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
 void reservedmarshal_VkDisplayPresentInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6896,8 +7391,10 @@ void reservedmarshal_VkDisplayPresentInfoKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_xlib_surface
+#ifdef GFXSTREAM_VK_XLIB_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6929,8 +7426,10 @@ void reservedmarshal_VkXlibSurfaceCreateInfoKHR(
     *ptr += sizeof(Window);
 }
 
+#endif // GFXSTREAM_VK_XLIB_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_xcb_surface
+#ifdef GFXSTREAM_VK_XCB_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkXcbSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -6962,8 +7461,10 @@ void reservedmarshal_VkXcbSurfaceCreateInfoKHR(
     *ptr += sizeof(xcb_window_t);
 }
 
+#endif // GFXSTREAM_VK_XCB_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_wayland_surface
+#ifdef GFXSTREAM_VK_WAYLAND_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkWaylandSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7003,8 +7504,10 @@ void reservedmarshal_VkWaylandSurfaceCreateInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_WAYLAND_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_android_surface
+#ifdef GFXSTREAM_VK_ANDROID_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkAndroidSurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7034,8 +7537,10 @@ void reservedmarshal_VkAndroidSurfaceCreateInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_ANDROID_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_win32_surface
+#ifdef GFXSTREAM_VK_WIN32_SURFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkWin32SurfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7059,26 +7564,88 @@ void reservedmarshal_VkWin32SurfaceCreateInfoKHR(
     *ptr += sizeof(HWND);
 }
 
+#endif // GFXSTREAM_VK_WIN32_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_sampler_mirror_clamp_to_edge
 #endif
 #ifdef VK_KHR_multiview
+#ifdef GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_get_physical_device_properties2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
 #endif
 #ifdef VK_KHR_device_group
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
 #endif
 #ifdef VK_KHR_shader_draw_parameters
 #endif
 #ifdef VK_KHR_maintenance1
 #endif
 #ifdef VK_KHR_device_group_creation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_capabilities
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_memory
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_win32
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkImportMemoryWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7102,6 +7669,8 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7133,6 +7702,8 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_WIN32_HANDLE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkMemoryWin32HandlePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7152,6 +7723,8 @@ void reservedmarshal_VkMemoryWin32HandlePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_WIN32_HANDLE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkMemoryGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7175,8 +7748,10 @@ void reservedmarshal_VkMemoryGetWin32HandleInfoKHR(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_fd
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkImportMemoryFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7198,6 +7773,8 @@ void reservedmarshal_VkImportMemoryFdInfoKHR(
     *ptr += sizeof(int);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_FD_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkMemoryFdPropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7217,6 +7794,8 @@ void reservedmarshal_VkMemoryFdPropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_FD_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkMemoryGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7240,8 +7819,10 @@ void reservedmarshal_VkMemoryGetFdInfoKHR(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_win32_keyed_mutex
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
 void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7295,12 +7876,20 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     *ptr += forMarshaling->releaseCount * sizeof(const uint64_t);
 }
 
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_capabilities
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_win32
+#ifdef GFXSTREAM_VK_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7330,6 +7919,8 @@ void reservedmarshal_VkImportSemaphoreWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7361,6 +7952,8 @@ void reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
 void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7402,6 +7995,8 @@ void reservedmarshal_VkD3D12FenceSubmitInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7425,8 +8020,10 @@ void reservedmarshal_VkSemaphoreGetWin32HandleInfoKHR(
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_fd
+#ifdef GFXSTREAM_VK_IMPORT_SEMAPHORE_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkImportSemaphoreFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7454,6 +8051,8 @@ void reservedmarshal_VkImportSemaphoreFdInfoKHR(
     *ptr += sizeof(int);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_SEMAPHORE_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_GET_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkSemaphoreGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7477,8 +8076,10 @@ void reservedmarshal_VkSemaphoreGetFdInfoKHR(
     *ptr += sizeof(VkExternalSemaphoreHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_SEMAPHORE_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_push_descriptor
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7498,12 +8099,20 @@ void reservedmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_shader_float16_int8
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_16bit_storage
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_incremental_present
+#ifdef GFXSTREAM_VK_RECT_LAYER_KHR_ENABLED
 void reservedmarshal_VkRectLayerKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7518,6 +8127,8 @@ void reservedmarshal_VkRectLayerKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_RECT_LAYER_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_REGION_KHR_ENABLED
 void reservedmarshal_VkPresentRegionKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7542,6 +8153,8 @@ void reservedmarshal_VkPresentRegionKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_PRESENT_REGION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
 void reservedmarshal_VkPresentRegionsKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7573,14 +8186,42 @@ void reservedmarshal_VkPresentRegionsKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
 #endif
 #ifdef VK_KHR_descriptor_update_template
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_imageless_framebuffer
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
+#endif // GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
 #endif
 #ifdef VK_KHR_create_renderpass2
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
+#endif // GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
+#endif // GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
 #endif
 #ifdef VK_KHR_shared_presentable_image
+#ifdef GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
 void reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7600,12 +8241,20 @@ void reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(
     *ptr += sizeof(VkImageUsageFlags);
 }
 
+#endif // GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_capabilities
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_fence
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_win32
+#ifdef GFXSTREAM_VK_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkImportFenceWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7635,6 +8284,8 @@ void reservedmarshal_VkImportFenceWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkExportFenceWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7666,6 +8317,8 @@ void reservedmarshal_VkExportFenceWin32HandleInfoKHR(
     *ptr += sizeof(LPCWSTR);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void reservedmarshal_VkFenceGetWin32HandleInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7689,8 +8342,10 @@ void reservedmarshal_VkFenceGetWin32HandleInfoKHR(
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_FENCE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_fd
+#ifdef GFXSTREAM_VK_IMPORT_FENCE_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkImportFenceFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7718,6 +8373,8 @@ void reservedmarshal_VkImportFenceFdInfoKHR(
     *ptr += sizeof(int);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_FENCE_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_GET_FD_INFO_KHR_ENABLED
 void reservedmarshal_VkFenceGetFdInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7741,8 +8398,10 @@ void reservedmarshal_VkFenceGetFdInfoKHR(
     *ptr += sizeof(VkExternalFenceHandleTypeFlagBits);
 }
 
+#endif // GFXSTREAM_VK_FENCE_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_performance_query
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePerformanceQueryFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7764,6 +8423,8 @@ void reservedmarshal_VkPhysicalDevicePerformanceQueryFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePerformanceQueryPropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7783,6 +8444,8 @@ void reservedmarshal_VkPhysicalDevicePerformanceQueryPropertiesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_KHR_ENABLED
 void reservedmarshal_VkPerformanceCounterKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7808,6 +8471,8 @@ void reservedmarshal_VkPerformanceCounterKHR(
     *ptr += VK_UUID_SIZE * sizeof(uint8_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_DESCRIPTION_KHR_ENABLED
 void reservedmarshal_VkPerformanceCounterDescriptionKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7833,6 +8498,8 @@ void reservedmarshal_VkPerformanceCounterDescriptionKHR(
     *ptr += VK_MAX_DESCRIPTION_SIZE * sizeof(char);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_DESCRIPTION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkQueryPoolPerformanceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7856,6 +8523,8 @@ void reservedmarshal_VkQueryPoolPerformanceCreateInfoKHR(
     *ptr += forMarshaling->counterIndexCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_RESULT_KHR_ENABLED
 void reservedmarshal_VkPerformanceCounterResultKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7868,6 +8537,8 @@ void reservedmarshal_VkPerformanceCounterResultKHR(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_RESULT_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACQUIRE_PROFILING_LOCK_INFO_KHR_ENABLED
 void reservedmarshal_VkAcquireProfilingLockInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7889,6 +8560,8 @@ void reservedmarshal_VkAcquireProfilingLockInfoKHR(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_ACQUIRE_PROFILING_LOCK_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
 void reservedmarshal_VkPerformanceQuerySubmitInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7908,10 +8581,22 @@ void reservedmarshal_VkPerformanceQuerySubmitInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_maintenance2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
+#endif // GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_get_surface_capabilities2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SURFACE_INFO2_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7933,6 +8618,8 @@ void reservedmarshal_VkPhysicalDeviceSurfaceInfo2KHR(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SURFACE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES2_KHR_ENABLED
 void reservedmarshal_VkSurfaceCapabilities2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7951,6 +8638,8 @@ void reservedmarshal_VkSurfaceCapabilities2KHR(
     reservedmarshal_VkSurfaceCapabilitiesKHR(vkStream, rootType, (VkSurfaceCapabilitiesKHR*)(&forMarshaling->surfaceCapabilities), ptr);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FORMAT2_KHR_ENABLED
 void reservedmarshal_VkSurfaceFormat2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7969,10 +8658,16 @@ void reservedmarshal_VkSurfaceFormat2KHR(
     reservedmarshal_VkSurfaceFormatKHR(vkStream, rootType, (VkSurfaceFormatKHR*)(&forMarshaling->surfaceFormat), ptr);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_FORMAT2_KHR_ENABLED
 #endif
 #ifdef VK_KHR_variable_pointers
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_get_display_properties2
+#ifdef GFXSTREAM_VK_DISPLAY_PROPERTIES2_KHR_ENABLED
 void reservedmarshal_VkDisplayProperties2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -7991,6 +8686,8 @@ void reservedmarshal_VkDisplayProperties2KHR(
     reservedmarshal_VkDisplayPropertiesKHR(vkStream, rootType, (VkDisplayPropertiesKHR*)(&forMarshaling->displayProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES2_KHR_ENABLED
 void reservedmarshal_VkDisplayPlaneProperties2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8009,6 +8706,8 @@ void reservedmarshal_VkDisplayPlaneProperties2KHR(
     reservedmarshal_VkDisplayPlanePropertiesKHR(vkStream, rootType, (VkDisplayPlanePropertiesKHR*)(&forMarshaling->displayPlaneProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES2_KHR_ENABLED
 void reservedmarshal_VkDisplayModeProperties2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8027,6 +8726,8 @@ void reservedmarshal_VkDisplayModeProperties2KHR(
     reservedmarshal_VkDisplayModePropertiesKHR(vkStream, rootType, (VkDisplayModePropertiesKHR*)(&forMarshaling->displayModeProperties), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_INFO2_KHR_ENABLED
 void reservedmarshal_VkDisplayPlaneInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8050,6 +8751,8 @@ void reservedmarshal_VkDisplayPlaneInfo2KHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES2_KHR_ENABLED
 void reservedmarshal_VkDisplayPlaneCapabilities2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8068,22 +8771,56 @@ void reservedmarshal_VkDisplayPlaneCapabilities2KHR(
     reservedmarshal_VkDisplayPlaneCapabilitiesKHR(vkStream, rootType, (VkDisplayPlaneCapabilitiesKHR*)(&forMarshaling->capabilities), ptr);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES2_KHR_ENABLED
 #endif
 #ifdef VK_KHR_dedicated_allocation
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_storage_buffer_storage_class
 #endif
 #ifdef VK_KHR_relaxed_block_layout
 #endif
 #ifdef VK_KHR_get_memory_requirements2
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
 #endif
 #ifdef VK_KHR_image_format_list
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_sampler_ycbcr_conversion
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#endif // GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_bind_memory2
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
 #endif
 #ifdef VK_KHR_portability_subset
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8131,6 +8868,8 @@ void reservedmarshal_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8150,18 +8889,30 @@ void reservedmarshal_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_maintenance3
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
 #endif
 #ifdef VK_KHR_draw_indirect_count
 #endif
 #ifdef VK_KHR_shader_subgroup_extended_types
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_8bit_storage
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_atomic_int64
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_clock
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderClockFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8183,20 +8934,46 @@ void reservedmarshal_VkPhysicalDeviceShaderClockFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_driver_properties
+#ifdef GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
+#endif // GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_shader_float_controls
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_depth_stencil_resolve
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_swapchain_mutable_format
 #endif
 #ifdef VK_KHR_timeline_semaphore
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#endif // GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
+#endif // GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
+#endif // GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
 #endif
 #ifdef VK_KHR_vulkan_memory_model
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_terminate_invocation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8216,8 +8993,10 @@ void reservedmarshal_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_fragment_shading_rate
+#ifdef GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
 void reservedmarshal_VkFragmentShadingRateAttachmentInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8237,6 +9016,8 @@ void reservedmarshal_VkFragmentShadingRateAttachmentInfoKHR(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->shadingRateAttachmentTexelSize), ptr);
 }
 
+#endif // GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkPipelineFragmentShadingRateStateCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8257,6 +9038,8 @@ void reservedmarshal_VkPipelineFragmentShadingRateStateCreateInfoKHR(
     *ptr += 2 * sizeof(VkFragmentShadingRateCombinerOpKHR);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8280,6 +9063,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8328,6 +9113,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShadingRateKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8348,10 +9135,12 @@ void reservedmarshal_VkPhysicalDeviceFragmentShadingRateKHR(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->fragmentSize), ptr);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR_ENABLED
 #endif
 #ifdef VK_KHR_spirv_1_4
 #endif
 #ifdef VK_KHR_surface_protected_capabilities
+#ifdef GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
 void reservedmarshal_VkSurfaceProtectedCapabilitiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8371,16 +9160,36 @@ void reservedmarshal_VkSurfaceProtectedCapabilitiesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_separate_depth_stencil_layouts
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
 #endif
 #ifdef VK_KHR_uniform_buffer_standard_layout
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_buffer_device_address
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 #endif
 #ifdef VK_KHR_deferred_host_operations
 #endif
 #ifdef VK_KHR_pipeline_executable_properties
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8400,6 +9209,8 @@ void reservedmarshal_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_INFO_KHR_ENABLED
 void reservedmarshal_VkPipelineInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8421,6 +9232,8 @@ void reservedmarshal_VkPipelineInfoKHR(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPipelineExecutablePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8446,6 +9259,8 @@ void reservedmarshal_VkPipelineExecutablePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_INFO_KHR_ENABLED
 void reservedmarshal_VkPipelineExecutableInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8469,6 +9284,8 @@ void reservedmarshal_VkPipelineExecutableInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_VALUE_KHR_ENABLED
 void reservedmarshal_VkPipelineExecutableStatisticValueKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8481,6 +9298,8 @@ void reservedmarshal_VkPipelineExecutableStatisticValueKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_VALUE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_KHR_ENABLED
 void reservedmarshal_VkPipelineExecutableStatisticKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8505,6 +9324,8 @@ void reservedmarshal_VkPipelineExecutableStatisticKHR(
     reservedmarshal_VkPipelineExecutableStatisticValueKHR(vkStream, rootType, (VkPipelineExecutableStatisticValueKHR*)(&forMarshaling->value), ptr);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR_ENABLED
 void reservedmarshal_VkPipelineExecutableInternalRepresentationKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8542,8 +9363,10 @@ void reservedmarshal_VkPipelineExecutableInternalRepresentationKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR_ENABLED
 #endif
 #ifdef VK_KHR_pipeline_library
+#ifdef GFXSTREAM_VK_PIPELINE_LIBRARY_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkPipelineLibraryCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8576,10 +9399,12 @@ void reservedmarshal_VkPipelineLibraryCreateInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_LIBRARY_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_shader_non_semantic_info
 #endif
 #ifdef VK_KHR_copy_commands2
+#ifdef GFXSTREAM_VK_BUFFER_COPY2_KHR_ENABLED
 void reservedmarshal_VkBufferCopy2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8603,6 +9428,8 @@ void reservedmarshal_VkBufferCopy2KHR(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_BUFFER_INFO2_KHR_ENABLED
 void reservedmarshal_VkCopyBufferInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8634,6 +9461,8 @@ void reservedmarshal_VkCopyBufferInfo2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_COPY_BUFFER_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_COPY2_KHR_ENABLED
 void reservedmarshal_VkImageCopy2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8656,6 +9485,8 @@ void reservedmarshal_VkImageCopy2KHR(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->extent), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_IMAGE_INFO2_KHR_ENABLED
 void reservedmarshal_VkCopyImageInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8691,6 +9522,8 @@ void reservedmarshal_VkCopyImageInfo2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_COPY_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_IMAGE_COPY2_KHR_ENABLED
 void reservedmarshal_VkBufferImageCopy2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8717,6 +9550,8 @@ void reservedmarshal_VkBufferImageCopy2KHR(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->imageExtent), ptr);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_IMAGE_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_BUFFER_TO_IMAGE_INFO2_KHR_ENABLED
 void reservedmarshal_VkCopyBufferToImageInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8750,6 +9585,8 @@ void reservedmarshal_VkCopyBufferToImageInfo2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_COPY_BUFFER_TO_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_IMAGE_TO_BUFFER_INFO2_KHR_ENABLED
 void reservedmarshal_VkCopyImageToBufferInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8783,6 +9620,8 @@ void reservedmarshal_VkCopyImageToBufferInfo2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_COPY_IMAGE_TO_BUFFER_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_BLIT2_KHR_ENABLED
 void reservedmarshal_VkImageBlit2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8810,6 +9649,8 @@ void reservedmarshal_VkImageBlit2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_IMAGE_BLIT2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BLIT_IMAGE_INFO2_KHR_ENABLED
 void reservedmarshal_VkBlitImageInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8847,6 +9688,8 @@ void reservedmarshal_VkBlitImageInfo2KHR(
     *ptr += sizeof(VkFilter);
 }
 
+#endif // GFXSTREAM_VK_BLIT_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_RESOLVE2_KHR_ENABLED
 void reservedmarshal_VkImageResolve2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8869,6 +9712,8 @@ void reservedmarshal_VkImageResolve2KHR(
     reservedmarshal_VkExtent3D(vkStream, rootType, (VkExtent3D*)(&forMarshaling->extent), ptr);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_RESOLVE2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RESOLVE_IMAGE_INFO2_KHR_ENABLED
 void reservedmarshal_VkResolveImageInfo2KHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8904,8 +9749,10 @@ void reservedmarshal_VkResolveImageInfo2KHR(
     }
 }
 
+#endif // GFXSTREAM_VK_RESOLVE_IMAGE_INFO2_KHR_ENABLED
 #endif
 #ifdef VK_ANDROID_native_buffer
+#ifdef GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
 void reservedmarshal_VkNativeBufferANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8943,8 +9790,10 @@ void reservedmarshal_VkNativeBufferANDROID(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
 #endif
 #ifdef VK_EXT_debug_report
+#ifdef GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -8978,6 +9827,7 @@ void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_glsl_shader
 #endif
@@ -8986,6 +9836,7 @@ void reservedmarshal_VkDebugReportCallbackCreateInfoEXT(
 #ifdef VK_IMG_filter_cubic
 #endif
 #ifdef VK_AMD_rasterization_order
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
 void reservedmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9005,12 +9856,14 @@ void reservedmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(
     *ptr += sizeof(VkRasterizationOrderAMD);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_trinary_minmax
 #endif
 #ifdef VK_AMD_shader_explicit_vertex_parameter
 #endif
 #ifdef VK_EXT_debug_marker
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_OBJECT_NAME_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugMarkerObjectNameInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9040,6 +9893,8 @@ void reservedmarshal_VkDebugMarkerObjectNameInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_OBJECT_NAME_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_OBJECT_TAG_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9069,6 +9924,8 @@ void reservedmarshal_VkDebugMarkerObjectTagInfoEXT(
     *ptr += forMarshaling->tagSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_OBJECT_TAG_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_MARKER_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugMarkerMarkerInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9096,10 +9953,12 @@ void reservedmarshal_VkDebugMarkerMarkerInfoEXT(
     *ptr += 4 * sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_MARKER_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_gcn_shader
 #endif
 #ifdef VK_NV_dedicated_allocation
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkDedicatedAllocationImageCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9119,6 +9978,8 @@ void reservedmarshal_VkDedicatedAllocationImageCreateInfoNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9138,6 +9999,8 @@ void reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
 void reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9163,8 +10026,10 @@ void reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_transform_feedback
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceTransformFeedbackFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9186,6 +10051,8 @@ void reservedmarshal_VkPhysicalDeviceTransformFeedbackFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceTransformFeedbackPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9223,6 +10090,8 @@ void reservedmarshal_VkPhysicalDeviceTransformFeedbackPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineRasterizationStateStreamCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9244,8 +10113,10 @@ void reservedmarshal_VkPipelineRasterizationStateStreamCreateInfoEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NVX_image_view_handle
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_HANDLE_INFO_NVX_ENABLED
 void reservedmarshal_VkImageViewHandleInfoNVX(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9273,6 +10144,8 @@ void reservedmarshal_VkImageViewHandleInfoNVX(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_HANDLE_INFO_NVX_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_ADDRESS_PROPERTIES_NVX_ENABLED
 void reservedmarshal_VkImageViewAddressPropertiesNVX(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9294,6 +10167,7 @@ void reservedmarshal_VkImageViewAddressPropertiesNVX(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_ADDRESS_PROPERTIES_NVX_ENABLED
 #endif
 #ifdef VK_AMD_draw_indirect_count
 #endif
@@ -9304,6 +10178,7 @@ void reservedmarshal_VkImageViewAddressPropertiesNVX(
 #ifdef VK_AMD_shader_ballot
 #endif
 #ifdef VK_AMD_texture_gather_bias_lod
+#ifdef GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
 void reservedmarshal_VkTextureLODGatherFormatPropertiesAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9323,8 +10198,10 @@ void reservedmarshal_VkTextureLODGatherFormatPropertiesAMD(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_info
+#ifdef GFXSTREAM_VK_SHADER_RESOURCE_USAGE_AMD_ENABLED
 void reservedmarshal_VkShaderResourceUsageAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9349,6 +10226,8 @@ void reservedmarshal_VkShaderResourceUsageAMD(
     *ptr += 8;
 }
 
+#endif // GFXSTREAM_VK_SHADER_RESOURCE_USAGE_AMD_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_STATISTICS_INFO_AMD_ENABLED
 void reservedmarshal_VkShaderStatisticsInfoAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9372,10 +10251,12 @@ void reservedmarshal_VkShaderStatisticsInfoAMD(
     *ptr += 3 * sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SHADER_STATISTICS_INFO_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_image_load_store_lod
 #endif
 #ifdef VK_GGP_stream_descriptor_surface
+#ifdef GFXSTREAM_VK_STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP_ENABLED
 void reservedmarshal_VkStreamDescriptorSurfaceCreateInfoGGP(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9397,8 +10278,10 @@ void reservedmarshal_VkStreamDescriptorSurfaceCreateInfoGGP(
     *ptr += sizeof(GgpStreamDescriptor);
 }
 
+#endif // GFXSTREAM_VK_STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP_ENABLED
 #endif
 #ifdef VK_NV_corner_sampled_image
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceCornerSampledImageFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9418,10 +10301,12 @@ void reservedmarshal_VkPhysicalDeviceCornerSampledImageFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_IMG_format_pvrtc
 #endif
 #ifdef VK_NV_external_memory_capabilities
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkExternalImageFormatPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9439,8 +10324,10 @@ void reservedmarshal_VkExternalImageFormatPropertiesNV(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_NV_ENABLED
 #endif
 #ifdef VK_NV_external_memory
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9460,6 +10347,8 @@ void reservedmarshal_VkExternalMemoryImageCreateInfoNV(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
 void reservedmarshal_VkExportMemoryAllocateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9479,8 +10368,10 @@ void reservedmarshal_VkExportMemoryAllocateInfoNV(
     *ptr += sizeof(VkExternalMemoryHandleTypeFlagsNV);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_external_memory_win32
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 void reservedmarshal_VkImportMemoryWin32HandleInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9502,6 +10393,8 @@ void reservedmarshal_VkImportMemoryWin32HandleInfoNV(
     *ptr += sizeof(HANDLE);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9531,8 +10424,10 @@ void reservedmarshal_VkExportMemoryWin32HandleInfoNV(
     *ptr += sizeof(DWORD);
 }
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_win32_keyed_mutex
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
 void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9586,8 +10481,10 @@ void reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(
     *ptr += forMarshaling->releaseCount * sizeof(const uint64_t);
 }
 
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_validation_flags
+#ifdef GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
 void reservedmarshal_VkValidationFlagsEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9609,8 +10506,10 @@ void reservedmarshal_VkValidationFlagsEXT(
     *ptr += forMarshaling->disabledValidationCheckCount * sizeof(const VkValidationCheckEXT);
 }
 
+#endif // GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
 #endif
 #ifdef VK_NN_vi_surface
+#ifdef GFXSTREAM_VK_VI_SURFACE_CREATE_INFO_NN_ENABLED
 void reservedmarshal_VkViSurfaceCreateInfoNN(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9640,12 +10539,14 @@ void reservedmarshal_VkViSurfaceCreateInfoNN(
     }
 }
 
+#endif // GFXSTREAM_VK_VI_SURFACE_CREATE_INFO_NN_ENABLED
 #endif
 #ifdef VK_EXT_shader_subgroup_ballot
 #endif
 #ifdef VK_EXT_shader_subgroup_vote
 #endif
 #ifdef VK_EXT_texture_compression_astc_hdr
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9665,8 +10566,10 @@ void reservedmarshal_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_astc_decode_mode
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
 void reservedmarshal_VkImageViewASTCDecodeModeEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9686,6 +10589,8 @@ void reservedmarshal_VkImageViewASTCDecodeModeEXT(
     *ptr += sizeof(VkFormat);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceASTCDecodeFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9705,8 +10610,10 @@ void reservedmarshal_VkPhysicalDeviceASTCDecodeFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_conditional_rendering
+#ifdef GFXSTREAM_VK_CONDITIONAL_RENDERING_BEGIN_INFO_EXT_ENABLED
 void reservedmarshal_VkConditionalRenderingBeginInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9732,6 +10639,8 @@ void reservedmarshal_VkConditionalRenderingBeginInfoEXT(
     *ptr += sizeof(VkConditionalRenderingFlagsEXT);
 }
 
+#endif // GFXSTREAM_VK_CONDITIONAL_RENDERING_BEGIN_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9753,6 +10662,8 @@ void reservedmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
 void reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9772,8 +10683,10 @@ void reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_clip_space_w_scaling
+#ifdef GFXSTREAM_VK_VIEWPORT_WSCALING_NV_ENABLED
 void reservedmarshal_VkViewportWScalingNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9788,6 +10701,8 @@ void reservedmarshal_VkViewportWScalingNV(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_VIEWPORT_WSCALING_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9821,12 +10736,14 @@ void reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_direct_mode_display
 #endif
 #ifdef VK_EXT_acquire_xlib_display
 #endif
 #ifdef VK_EXT_display_surface_counter
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES2_EXT_ENABLED
 void reservedmarshal_VkSurfaceCapabilities2EXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9863,8 +10780,10 @@ void reservedmarshal_VkSurfaceCapabilities2EXT(
     *ptr += sizeof(VkSurfaceCounterFlagsEXT);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES2_EXT_ENABLED
 #endif
 #ifdef VK_EXT_display_control
+#ifdef GFXSTREAM_VK_DISPLAY_POWER_INFO_EXT_ENABLED
 void reservedmarshal_VkDisplayPowerInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9884,6 +10803,8 @@ void reservedmarshal_VkDisplayPowerInfoEXT(
     *ptr += sizeof(VkDisplayPowerStateEXT);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_POWER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_EVENT_INFO_EXT_ENABLED
 void reservedmarshal_VkDeviceEventInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9903,6 +10824,8 @@ void reservedmarshal_VkDeviceEventInfoEXT(
     *ptr += sizeof(VkDeviceEventTypeEXT);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_EVENT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_EVENT_INFO_EXT_ENABLED
 void reservedmarshal_VkDisplayEventInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9922,6 +10845,8 @@ void reservedmarshal_VkDisplayEventInfoEXT(
     *ptr += sizeof(VkDisplayEventTypeEXT);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_EVENT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkSwapchainCounterCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9941,8 +10866,10 @@ void reservedmarshal_VkSwapchainCounterCreateInfoEXT(
     *ptr += sizeof(VkSurfaceCounterFlagsEXT);
 }
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_display_timing
+#ifdef GFXSTREAM_VK_REFRESH_CYCLE_DURATION_GOOGLE_ENABLED
 void reservedmarshal_VkRefreshCycleDurationGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9955,6 +10882,8 @@ void reservedmarshal_VkRefreshCycleDurationGOOGLE(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_REFRESH_CYCLE_DURATION_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PAST_PRESENTATION_TIMING_GOOGLE_ENABLED
 void reservedmarshal_VkPastPresentationTimingGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9975,6 +10904,8 @@ void reservedmarshal_VkPastPresentationTimingGOOGLE(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PAST_PRESENTATION_TIMING_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_TIME_GOOGLE_ENABLED
 void reservedmarshal_VkPresentTimeGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -9989,6 +10920,8 @@ void reservedmarshal_VkPresentTimeGOOGLE(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PRESENT_TIME_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
 void reservedmarshal_VkPresentTimesInfoGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10020,6 +10953,7 @@ void reservedmarshal_VkPresentTimesInfoGOOGLE(
     }
 }
 
+#endif // GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
 #endif
 #ifdef VK_NV_sample_mask_override_coverage
 #endif
@@ -10028,6 +10962,7 @@ void reservedmarshal_VkPresentTimesInfoGOOGLE(
 #ifdef VK_NV_viewport_array2
 #endif
 #ifdef VK_NVX_multiview_per_view_attributes
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
 void reservedmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10047,8 +10982,10 @@ void reservedmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
 #endif
 #ifdef VK_NV_viewport_swizzle
+#ifdef GFXSTREAM_VK_VIEWPORT_SWIZZLE_NV_ENABLED
 void reservedmarshal_VkViewportSwizzleNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10067,6 +11004,8 @@ void reservedmarshal_VkViewportSwizzleNV(
     *ptr += sizeof(VkViewportCoordinateSwizzleNV);
 }
 
+#endif // GFXSTREAM_VK_VIEWPORT_SWIZZLE_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10100,8 +11039,10 @@ void reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_discard_rectangles
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10121,6 +11062,8 @@ void reservedmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10156,8 +11099,10 @@ void reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_conservative_rasterization
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10193,6 +11138,8 @@ void reservedmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10216,8 +11163,10 @@ void reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_depth_clip_enable
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceDepthClipEnableFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10237,6 +11186,8 @@ void reservedmarshal_VkPhysicalDeviceDepthClipEnableFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10258,10 +11209,12 @@ void reservedmarshal_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_swapchain_colorspace
 #endif
 #ifdef VK_EXT_hdr_metadata
+#ifdef GFXSTREAM_VK_XYCOLOR_EXT_ENABLED
 void reservedmarshal_VkXYColorEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10276,6 +11229,8 @@ void reservedmarshal_VkXYColorEXT(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_XYCOLOR_EXT_ENABLED
+#ifdef GFXSTREAM_VK_HDR_METADATA_EXT_ENABLED
 void reservedmarshal_VkHdrMetadataEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10305,8 +11260,10 @@ void reservedmarshal_VkHdrMetadataEXT(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_HDR_METADATA_EXT_ENABLED
 #endif
 #ifdef VK_MVK_ios_surface
+#ifdef GFXSTREAM_VK_IOSSURFACE_CREATE_INFO_MVK_ENABLED
 void reservedmarshal_VkIOSSurfaceCreateInfoMVK(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10336,8 +11293,10 @@ void reservedmarshal_VkIOSSurfaceCreateInfoMVK(
     }
 }
 
+#endif // GFXSTREAM_VK_IOSSURFACE_CREATE_INFO_MVK_ENABLED
 #endif
 #ifdef VK_MVK_macos_surface
+#ifdef GFXSTREAM_VK_MAC_OSSURFACE_CREATE_INFO_MVK_ENABLED
 void reservedmarshal_VkMacOSSurfaceCreateInfoMVK(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10367,6 +11326,7 @@ void reservedmarshal_VkMacOSSurfaceCreateInfoMVK(
     }
 }
 
+#endif // GFXSTREAM_VK_MAC_OSSURFACE_CREATE_INFO_MVK_ENABLED
 #endif
 #ifdef VK_MVK_moltenvk
 #endif
@@ -10375,6 +11335,7 @@ void reservedmarshal_VkMacOSSurfaceCreateInfoMVK(
 #ifdef VK_EXT_queue_family_foreign
 #endif
 #ifdef VK_EXT_debug_utils
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_LABEL_EXT_ENABLED
 void reservedmarshal_VkDebugUtilsLabelEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10402,6 +11363,8 @@ void reservedmarshal_VkDebugUtilsLabelEXT(
     *ptr += 4 * sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_LABEL_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_OBJECT_NAME_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugUtilsObjectNameInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10453,6 +11416,8 @@ void reservedmarshal_VkDebugUtilsObjectNameInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_OBJECT_NAME_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT_ENABLED
 void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10554,6 +11519,8 @@ void reservedmarshal_VkDebugUtilsMessengerCallbackDataEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10591,6 +11558,8 @@ void reservedmarshal_VkDebugUtilsMessengerCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_OBJECT_TAG_INFO_EXT_ENABLED
 void reservedmarshal_VkDebugUtilsObjectTagInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10620,8 +11589,10 @@ void reservedmarshal_VkDebugUtilsObjectTagInfoEXT(
     *ptr += forMarshaling->tagSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_OBJECT_TAG_INFO_EXT_ENABLED
 #endif
 #ifdef VK_ANDROID_external_memory_android_hardware_buffer
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
 void reservedmarshal_VkAndroidHardwareBufferUsageANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10641,6 +11612,8 @@ void reservedmarshal_VkAndroidHardwareBufferUsageANDROID(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID_ENABLED
 void reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10662,6 +11635,8 @@ void reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
 void reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10694,6 +11669,8 @@ void reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(
     *ptr += sizeof(VkChromaLocation);
 }
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
 void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10713,6 +11690,8 @@ void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
     *ptr += sizeof(AHardwareBuffer);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
 void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10734,6 +11713,8 @@ void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
 void reservedmarshal_VkExternalFormatANDROID(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10753,8 +11734,13 @@ void reservedmarshal_VkExternalFormatANDROID(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
 #endif
 #ifdef VK_EXT_sampler_filter_minmax
+#ifdef GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
 #endif
 #ifdef VK_AMD_gpu_shader_int16
 #endif
@@ -10763,6 +11749,7 @@ void reservedmarshal_VkExternalFormatANDROID(
 #ifdef VK_AMD_shader_fragment_mask
 #endif
 #ifdef VK_EXT_inline_uniform_block
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10784,6 +11771,8 @@ void reservedmarshal_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10811,6 +11800,8 @@ void reservedmarshal_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
 void reservedmarshal_VkWriteDescriptorSetInlineUniformBlockEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10832,6 +11823,8 @@ void reservedmarshal_VkWriteDescriptorSetInlineUniformBlockEXT(
     *ptr += forMarshaling->dataSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10851,10 +11844,12 @@ void reservedmarshal_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_stencil_export
 #endif
 #ifdef VK_EXT_sample_locations
+#ifdef GFXSTREAM_VK_SAMPLE_LOCATION_EXT_ENABLED
 void reservedmarshal_VkSampleLocationEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10869,6 +11864,8 @@ void reservedmarshal_VkSampleLocationEXT(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_SAMPLE_LOCATION_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
 void reservedmarshal_VkSampleLocationsInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10895,6 +11892,8 @@ void reservedmarshal_VkSampleLocationsInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_SAMPLE_LOCATIONS_EXT_ENABLED
 void reservedmarshal_VkAttachmentSampleLocationsEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10908,6 +11907,8 @@ void reservedmarshal_VkAttachmentSampleLocationsEXT(
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, rootType, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
 }
 
+#endif // GFXSTREAM_VK_ATTACHMENT_SAMPLE_LOCATIONS_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_SAMPLE_LOCATIONS_EXT_ENABLED
 void reservedmarshal_VkSubpassSampleLocationsEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10921,6 +11922,8 @@ void reservedmarshal_VkSubpassSampleLocationsEXT(
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, rootType, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
 }
 
+#endif // GFXSTREAM_VK_SUBPASS_SAMPLE_LOCATIONS_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
 void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10950,6 +11953,8 @@ void reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10970,6 +11975,8 @@ void reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(
     reservedmarshal_VkSampleLocationsInfoEXT(vkStream, rootType, (VkSampleLocationsInfoEXT*)(&forMarshaling->sampleLocationsInfo), ptr);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -10996,6 +12003,8 @@ void reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MULTISAMPLE_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkMultisamplePropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11014,8 +12023,10 @@ void reservedmarshal_VkMultisamplePropertiesEXT(
     reservedmarshal_VkExtent2D(vkStream, rootType, (VkExtent2D*)(&forMarshaling->maxSampleLocationGridSize), ptr);
 }
 
+#endif // GFXSTREAM_VK_MULTISAMPLE_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_blend_operation_advanced
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11035,6 +12046,8 @@ void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11064,6 +12077,8 @@ void reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11087,8 +12102,10 @@ void reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     *ptr += sizeof(VkBlendOverlapEXT);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_fragment_coverage_to_color
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11112,8 +12129,10 @@ void reservedmarshal_VkPipelineCoverageToColorStateCreateInfoNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_framebuffer_mixed_samples
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11149,10 +12168,12 @@ void reservedmarshal_VkPipelineCoverageModulationStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_fill_rectangle
 #endif
 #ifdef VK_NV_shader_sm_builtins
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11174,6 +12195,8 @@ void reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11193,10 +12216,12 @@ void reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_EXT_post_depth_coverage
 #endif
 #ifdef VK_EXT_image_drm_format_modifier
+#ifdef GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkDrmFormatModifierPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11213,6 +12238,8 @@ void reservedmarshal_VkDrmFormatModifierPropertiesEXT(
     *ptr += sizeof(VkFormatFeatureFlags);
 }
 
+#endif // GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
 void reservedmarshal_VkDrmFormatModifierPropertiesListEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11244,6 +12271,8 @@ void reservedmarshal_VkDrmFormatModifierPropertiesListEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11277,6 +12306,8 @@ void reservedmarshal_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkImageDrmFormatModifierListCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11298,6 +12329,8 @@ void reservedmarshal_VkImageDrmFormatModifierListCreateInfoEXT(
     *ptr += forMarshaling->drmFormatModifierCount * sizeof(const uint64_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkImageDrmFormatModifierExplicitCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11323,6 +12356,8 @@ void reservedmarshal_VkImageDrmFormatModifierExplicitCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkImageDrmFormatModifierPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11342,8 +12377,10 @@ void reservedmarshal_VkImageDrmFormatModifierPropertiesEXT(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_validation_cache
+#ifdef GFXSTREAM_VK_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkValidationCacheCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11369,6 +12406,8 @@ void reservedmarshal_VkValidationCacheCreateInfoEXT(
     *ptr += forMarshaling->initialDataSize * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11390,12 +12429,24 @@ void reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_descriptor_indexing
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
 #endif
 #ifdef VK_EXT_shader_viewport_index_layer
 #endif
 #ifdef VK_NV_shading_rate_image
+#ifdef GFXSTREAM_VK_SHADING_RATE_PALETTE_NV_ENABLED
 void reservedmarshal_VkShadingRatePaletteNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11410,6 +12461,8 @@ void reservedmarshal_VkShadingRatePaletteNV(
     *ptr += forMarshaling->shadingRatePaletteEntryCount * sizeof(const VkShadingRatePaletteEntryNV);
 }
 
+#endif // GFXSTREAM_VK_SHADING_RATE_PALETTE_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineViewportShadingRateImageStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11443,6 +12496,8 @@ void reservedmarshal_VkPipelineViewportShadingRateImageStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceShadingRateImageFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11464,6 +12519,8 @@ void reservedmarshal_VkPhysicalDeviceShadingRateImageFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceShadingRateImagePropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11486,6 +12543,8 @@ void reservedmarshal_VkPhysicalDeviceShadingRateImagePropertiesNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_COARSE_SAMPLE_LOCATION_NV_ENABLED
 void reservedmarshal_VkCoarseSampleLocationNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11502,6 +12561,8 @@ void reservedmarshal_VkCoarseSampleLocationNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_COARSE_SAMPLE_LOCATION_NV_ENABLED
+#ifdef GFXSTREAM_VK_COARSE_SAMPLE_ORDER_CUSTOM_NV_ENABLED
 void reservedmarshal_VkCoarseSampleOrderCustomNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11522,6 +12583,8 @@ void reservedmarshal_VkCoarseSampleOrderCustomNV(
     }
 }
 
+#endif // GFXSTREAM_VK_COARSE_SAMPLE_ORDER_CUSTOM_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11547,8 +12610,10 @@ void reservedmarshal_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_ray_tracing
+#ifdef GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkRayTracingShaderGroupCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11576,6 +12641,8 @@ void reservedmarshal_VkRayTracingShaderGroupCreateInfoNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkRayTracingPipelineCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11619,6 +12686,8 @@ void reservedmarshal_VkRayTracingPipelineCreateInfoNV(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_TRIANGLES_NV_ENABLED
 void reservedmarshal_VkGeometryTrianglesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11664,6 +12733,8 @@ void reservedmarshal_VkGeometryTrianglesNV(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_GEOMETRY_TRIANGLES_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_AABBNV_ENABLED
 void reservedmarshal_VkGeometryAABBNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11691,6 +12762,8 @@ void reservedmarshal_VkGeometryAABBNV(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_GEOMETRY_AABBNV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_DATA_NV_ENABLED
 void reservedmarshal_VkGeometryDataNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11703,6 +12776,8 @@ void reservedmarshal_VkGeometryDataNV(
     reservedmarshal_VkGeometryAABBNV(vkStream, rootType, (VkGeometryAABBNV*)(&forMarshaling->aabbs), ptr);
 }
 
+#endif // GFXSTREAM_VK_GEOMETRY_DATA_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_NV_ENABLED
 void reservedmarshal_VkGeometryNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11725,6 +12800,8 @@ void reservedmarshal_VkGeometryNV(
     *ptr += sizeof(VkGeometryFlagsKHR);
 }
 
+#endif // GFXSTREAM_VK_GEOMETRY_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INFO_NV_ENABLED
 void reservedmarshal_VkAccelerationStructureInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11754,6 +12831,8 @@ void reservedmarshal_VkAccelerationStructureInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkAccelerationStructureCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11774,6 +12853,8 @@ void reservedmarshal_VkAccelerationStructureCreateInfoNV(
     reservedmarshal_VkAccelerationStructureInfoNV(vkStream, rootType, (VkAccelerationStructureInfoNV*)(&forMarshaling->info), ptr);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV_ENABLED
 void reservedmarshal_VkBindAccelerationStructureMemoryInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11805,6 +12886,8 @@ void reservedmarshal_VkBindAccelerationStructureMemoryInfoNV(
     *ptr += forMarshaling->deviceIndexCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
 void reservedmarshal_VkWriteDescriptorSetAccelerationStructureNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11845,6 +12928,8 @@ void reservedmarshal_VkWriteDescriptorSetAccelerationStructureNV(
     }
 }
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 void reservedmarshal_VkAccelerationStructureMemoryRequirementsInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11868,6 +12953,8 @@ void reservedmarshal_VkAccelerationStructureMemoryRequirementsInfoNV(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceRayTracingPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11901,6 +12988,8 @@ void reservedmarshal_VkPhysicalDeviceRayTracingPropertiesNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
 void reservedmarshal_VkTransformMatrixKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11913,6 +13002,10 @@ void reservedmarshal_VkTransformMatrixKHR(
     *ptr += ((3)*(4)) * sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
+#ifdef GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
+#endif // GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
+#ifdef GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
 void reservedmarshal_VkAabbPositionsKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11935,6 +13028,10 @@ void reservedmarshal_VkAabbPositionsKHR(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
+#endif // GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureInstanceKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11960,8 +13057,12 @@ void reservedmarshal_VkAccelerationStructureInstanceKHR(
     
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
 #endif
 #ifdef VK_NV_representative_fragment_test
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -11981,6 +13082,8 @@ void reservedmarshal_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12000,8 +13103,10 @@ void reservedmarshal_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_filter_cubic
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceImageViewImageFormatInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12021,6 +13126,8 @@ void reservedmarshal_VkPhysicalDeviceImageViewImageFormatInfoEXT(
     *ptr += sizeof(VkImageViewType);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkFilterCubicImageViewImageFormatPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12042,10 +13149,12 @@ void reservedmarshal_VkFilterCubicImageViewImageFormatPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_shader_resolve
 #endif
 #ifdef VK_EXT_global_priority
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12065,8 +13174,10 @@ void reservedmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     *ptr += sizeof(VkQueueGlobalPriorityEXT);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_external_memory_host
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
 void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12096,6 +13207,8 @@ void reservedmarshal_VkImportMemoryHostPointerInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_HOST_POINTER_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkMemoryHostPointerPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12115,6 +13228,8 @@ void reservedmarshal_VkMemoryHostPointerPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_HOST_POINTER_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12134,10 +13249,12 @@ void reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_AMD_buffer_marker
 #endif
 #ifdef VK_AMD_pipeline_compiler_control
+#ifdef GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
 void reservedmarshal_VkPipelineCompilerControlCreateInfoAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12157,8 +13274,10 @@ void reservedmarshal_VkPipelineCompilerControlCreateInfoAMD(
     *ptr += sizeof(VkPipelineCompilerControlFlagsAMD);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_EXT_calibrated_timestamps
+#ifdef GFXSTREAM_VK_CALIBRATED_TIMESTAMP_INFO_EXT_ENABLED
 void reservedmarshal_VkCalibratedTimestampInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12178,8 +13297,10 @@ void reservedmarshal_VkCalibratedTimestampInfoEXT(
     *ptr += sizeof(VkTimeDomainEXT);
 }
 
+#endif // GFXSTREAM_VK_CALIBRATED_TIMESTAMP_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_shader_core_properties
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12225,8 +13346,10 @@ void reservedmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
 #endif
 #ifdef VK_AMD_memory_overallocation_behavior
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
 void reservedmarshal_VkDeviceMemoryOverallocationCreateInfoAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12246,8 +13369,10 @@ void reservedmarshal_VkDeviceMemoryOverallocationCreateInfoAMD(
     *ptr += sizeof(VkMemoryOverallocationBehaviorAMD);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_EXT_vertex_attribute_divisor
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12267,6 +13392,8 @@ void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_BINDING_DIVISOR_DESCRIPTION_EXT_ENABLED
 void reservedmarshal_VkVertexInputBindingDivisorDescriptionEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12281,6 +13408,8 @@ void reservedmarshal_VkVertexInputBindingDivisorDescriptionEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_BINDING_DIVISOR_DESCRIPTION_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12304,6 +13433,8 @@ void reservedmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12325,8 +13456,10 @@ void reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_GGP_frame_token
+#ifdef GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
 void reservedmarshal_VkPresentFrameTokenGGP(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12346,8 +13479,10 @@ void reservedmarshal_VkPresentFrameTokenGGP(
     *ptr += sizeof(GgpFrameToken);
 }
 
+#endif // GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
 #endif
 #ifdef VK_EXT_pipeline_creation_feedback
+#ifdef GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_EXT_ENABLED
 void reservedmarshal_VkPipelineCreationFeedbackEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12362,6 +13497,8 @@ void reservedmarshal_VkPipelineCreationFeedbackEXT(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineCreationFeedbackCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12386,10 +13523,12 @@ void reservedmarshal_VkPipelineCreationFeedbackCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_shader_subgroup_partitioned
 #endif
 #ifdef VK_NV_compute_shader_derivatives
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12411,8 +13550,10 @@ void reservedmarshal_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_mesh_shader
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceMeshShaderFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12434,6 +13575,8 @@ void reservedmarshal_VkPhysicalDeviceMeshShaderFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceMeshShaderPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12477,6 +13620,8 @@ void reservedmarshal_VkPhysicalDeviceMeshShaderPropertiesNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_MESH_TASKS_INDIRECT_COMMAND_NV_ENABLED
 void reservedmarshal_VkDrawMeshTasksIndirectCommandNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12491,8 +13636,10 @@ void reservedmarshal_VkDrawMeshTasksIndirectCommandNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DRAW_MESH_TASKS_INDIRECT_COMMAND_NV_ENABLED
 #endif
 #ifdef VK_NV_fragment_shader_barycentric
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12512,8 +13659,10 @@ void reservedmarshal_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_shader_image_footprint
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderImageFootprintFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12533,8 +13682,10 @@ void reservedmarshal_VkPhysicalDeviceShaderImageFootprintFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_scissor_exclusive
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineViewportExclusiveScissorStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12566,6 +13717,8 @@ void reservedmarshal_VkPipelineViewportExclusiveScissorStateCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceExclusiveScissorFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12585,8 +13738,10 @@ void reservedmarshal_VkPhysicalDeviceExclusiveScissorFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_device_diagnostic_checkpoints
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkQueueFamilyCheckpointPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12606,6 +13761,8 @@ void reservedmarshal_VkQueueFamilyCheckpointPropertiesNV(
     *ptr += sizeof(VkPipelineStageFlags);
 }
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_CHECKPOINT_DATA_NV_ENABLED
 void reservedmarshal_VkCheckpointDataNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12635,8 +13792,10 @@ void reservedmarshal_VkCheckpointDataNV(
     }
 }
 
+#endif // GFXSTREAM_VK_CHECKPOINT_DATA_NV_ENABLED
 #endif
 #ifdef VK_INTEL_shader_integer_functions2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12656,8 +13815,10 @@ void reservedmarshal_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
 #endif
 #ifdef VK_INTEL_performance_query
+#ifdef GFXSTREAM_VK_PERFORMANCE_VALUE_DATA_INTEL_ENABLED
 void reservedmarshal_VkPerformanceValueDataINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12670,6 +13831,8 @@ void reservedmarshal_VkPerformanceValueDataINTEL(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_VALUE_DATA_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_VALUE_INTEL_ENABLED
 void reservedmarshal_VkPerformanceValueINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12683,6 +13846,8 @@ void reservedmarshal_VkPerformanceValueINTEL(
     reservedmarshal_VkPerformanceValueDataINTEL(vkStream, rootType, (VkPerformanceValueDataINTEL*)(&forMarshaling->data), ptr);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_VALUE_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_INITIALIZE_PERFORMANCE_API_INFO_INTEL_ENABLED
 void reservedmarshal_VkInitializePerformanceApiInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12710,6 +13875,8 @@ void reservedmarshal_VkInitializePerformanceApiInfoINTEL(
     }
 }
 
+#endif // GFXSTREAM_VK_INITIALIZE_PERFORMANCE_API_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
 void reservedmarshal_VkQueryPoolPerformanceQueryCreateInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12729,6 +13896,10 @@ void reservedmarshal_VkQueryPoolPerformanceQueryCreateInfoINTEL(
     *ptr += sizeof(VkQueryPoolSamplingModeINTEL);
 }
 
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_MARKER_INFO_INTEL_ENABLED
 void reservedmarshal_VkPerformanceMarkerInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12748,6 +13919,8 @@ void reservedmarshal_VkPerformanceMarkerInfoINTEL(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_MARKER_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_STREAM_MARKER_INFO_INTEL_ENABLED
 void reservedmarshal_VkPerformanceStreamMarkerInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12767,6 +13940,8 @@ void reservedmarshal_VkPerformanceStreamMarkerInfoINTEL(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_STREAM_MARKER_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_OVERRIDE_INFO_INTEL_ENABLED
 void reservedmarshal_VkPerformanceOverrideInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12790,6 +13965,8 @@ void reservedmarshal_VkPerformanceOverrideInfoINTEL(
     *ptr += sizeof(uint64_t);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_OVERRIDE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL_ENABLED
 void reservedmarshal_VkPerformanceConfigurationAcquireInfoINTEL(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12809,8 +13986,10 @@ void reservedmarshal_VkPerformanceConfigurationAcquireInfoINTEL(
     *ptr += sizeof(VkPerformanceConfigurationTypeINTEL);
 }
 
+#endif // GFXSTREAM_VK_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL_ENABLED
 #endif
 #ifdef VK_EXT_pci_bus_info
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDevicePCIBusInfoPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12836,8 +14015,10 @@ void reservedmarshal_VkPhysicalDevicePCIBusInfoPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_AMD_display_native_hdr
+#ifdef GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
 void reservedmarshal_VkDisplayNativeHdrSurfaceCapabilitiesAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12857,6 +14038,8 @@ void reservedmarshal_VkDisplayNativeHdrSurfaceCapabilitiesAMD(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
 void reservedmarshal_VkSwapchainDisplayNativeHdrCreateInfoAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12876,8 +14059,10 @@ void reservedmarshal_VkSwapchainDisplayNativeHdrCreateInfoAMD(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_FUCHSIA_imagepipe_surface
+#ifdef GFXSTREAM_VK_IMAGE_PIPE_SURFACE_CREATE_INFO_FUCHSIA_ENABLED
 void reservedmarshal_VkImagePipeSurfaceCreateInfoFUCHSIA(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12899,8 +14084,10 @@ void reservedmarshal_VkImagePipeSurfaceCreateInfoFUCHSIA(
     *ptr += sizeof(zx_handle_t);
 }
 
+#endif // GFXSTREAM_VK_IMAGE_PIPE_SURFACE_CREATE_INFO_FUCHSIA_ENABLED
 #endif
 #ifdef VK_EXT_metal_surface
+#ifdef GFXSTREAM_VK_METAL_SURFACE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkMetalSurfaceCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12930,8 +14117,10 @@ void reservedmarshal_VkMetalSurfaceCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_METAL_SURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_fragment_density_map
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentDensityMapFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12955,6 +14144,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentDensityMapFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentDensityMapPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12976,6 +14167,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentDensityMapPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkRenderPassFragmentDensityMapCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -12994,14 +14187,18 @@ void reservedmarshal_VkRenderPassFragmentDensityMapCreateInfoEXT(
     reservedmarshal_VkAttachmentReference(vkStream, rootType, (VkAttachmentReference*)(&forMarshaling->fragmentDensityMapAttachment), ptr);
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_scalar_block_layout
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
 #endif
 #ifdef VK_GOOGLE_hlsl_functionality1
 #endif
 #ifdef VK_GOOGLE_decorate_string
 #endif
 #ifdef VK_EXT_subgroup_size_control
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13023,6 +14220,8 @@ void reservedmarshal_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13048,6 +14247,8 @@ void reservedmarshal_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(
     *ptr += sizeof(VkShaderStageFlags);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13067,8 +14268,10 @@ void reservedmarshal_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_shader_core_properties2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderCoreProperties2AMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13090,8 +14293,10 @@ void reservedmarshal_VkPhysicalDeviceShaderCoreProperties2AMD(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
 #endif
 #ifdef VK_AMD_device_coherent_memory
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
 void reservedmarshal_VkPhysicalDeviceCoherentMemoryFeaturesAMD(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13111,8 +14316,10 @@ void reservedmarshal_VkPhysicalDeviceCoherentMemoryFeaturesAMD(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
 #endif
 #ifdef VK_EXT_shader_image_atomic_int64
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13134,8 +14341,10 @@ void reservedmarshal_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_memory_budget
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceMemoryBudgetPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13157,8 +14366,10 @@ void reservedmarshal_VkPhysicalDeviceMemoryBudgetPropertiesEXT(
     *ptr += VK_MAX_MEMORY_HEAPS * sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_memory_priority
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceMemoryPriorityFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13178,6 +14389,8 @@ void reservedmarshal_VkPhysicalDeviceMemoryPriorityFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
 void reservedmarshal_VkMemoryPriorityAllocateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13197,8 +14410,10 @@ void reservedmarshal_VkMemoryPriorityAllocateInfoEXT(
     *ptr += sizeof(float);
 }
 
+#endif // GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_dedicated_allocation_image_aliasing
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13218,8 +14433,10 @@ void reservedmarshal_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_EXT_buffer_device_address
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13243,6 +14460,12 @@ void reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkBufferDeviceAddressCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13262,8 +14485,10 @@ void reservedmarshal_VkBufferDeviceAddressCreateInfoEXT(
     *ptr += sizeof(VkDeviceAddress);
 }
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_tooling_info
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TOOL_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceToolPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13291,10 +14516,14 @@ void reservedmarshal_VkPhysicalDeviceToolPropertiesEXT(
     *ptr += VK_MAX_EXTENSION_NAME_SIZE * sizeof(char);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TOOL_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_separate_stencil_usage
+#ifdef GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
+#endif // GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_EXT_validation_features
+#ifdef GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
 void reservedmarshal_VkValidationFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13320,8 +14549,10 @@ void reservedmarshal_VkValidationFeaturesEXT(
     *ptr += forMarshaling->disabledValidationFeatureCount * sizeof(const VkValidationFeatureDisableEXT);
 }
 
+#endif // GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_cooperative_matrix
+#ifdef GFXSTREAM_VK_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkCooperativeMatrixPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13355,6 +14586,8 @@ void reservedmarshal_VkCooperativeMatrixPropertiesNV(
     *ptr += sizeof(VkScopeNV);
 }
 
+#endif // GFXSTREAM_VK_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceCooperativeMatrixFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13376,6 +14609,8 @@ void reservedmarshal_VkPhysicalDeviceCooperativeMatrixFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13395,8 +14630,10 @@ void reservedmarshal_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     *ptr += sizeof(VkShaderStageFlags);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 #endif
 #ifdef VK_NV_coverage_reduction_mode
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceCoverageReductionModeFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13416,6 +14653,8 @@ void reservedmarshal_VkPhysicalDeviceCoverageReductionModeFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineCoverageReductionStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13437,6 +14676,8 @@ void reservedmarshal_VkPipelineCoverageReductionStateCreateInfoNV(
     *ptr += sizeof(VkCoverageReductionModeNV);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV_ENABLED
 void reservedmarshal_VkFramebufferMixedSamplesCombinationNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13462,8 +14703,10 @@ void reservedmarshal_VkFramebufferMixedSamplesCombinationNV(
     *ptr += sizeof(VkSampleCountFlags);
 }
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV_ENABLED
 #endif
 #ifdef VK_EXT_fragment_shader_interlock
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13487,8 +14730,10 @@ void reservedmarshal_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_ycbcr_image_arrays
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13508,8 +14753,10 @@ void reservedmarshal_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_full_screen_exclusive
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
 void reservedmarshal_VkSurfaceFullScreenExclusiveInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13529,6 +14776,8 @@ void reservedmarshal_VkSurfaceFullScreenExclusiveInfoEXT(
     *ptr += sizeof(VkFullScreenExclusiveEXT);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
 void reservedmarshal_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13548,6 +14797,8 @@ void reservedmarshal_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
 void reservedmarshal_VkSurfaceFullScreenExclusiveWin32InfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13567,8 +14818,10 @@ void reservedmarshal_VkSurfaceFullScreenExclusiveWin32InfoEXT(
     *ptr += sizeof(HMONITOR);
 }
 
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_headless_surface
+#ifdef GFXSTREAM_VK_HEADLESS_SURFACE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkHeadlessSurfaceCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13588,8 +14841,10 @@ void reservedmarshal_VkHeadlessSurfaceCreateInfoEXT(
     *ptr += sizeof(VkHeadlessSurfaceCreateFlagsEXT);
 }
 
+#endif // GFXSTREAM_VK_HEADLESS_SURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_line_rasterization
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceLineRasterizationFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13619,6 +14874,8 @@ void reservedmarshal_VkPhysicalDeviceLineRasterizationFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceLineRasterizationPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13638,6 +14895,8 @@ void reservedmarshal_VkPhysicalDeviceLineRasterizationPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPipelineRasterizationLineStateCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13663,8 +14922,10 @@ void reservedmarshal_VkPipelineRasterizationLineStateCreateInfoEXT(
     *ptr += sizeof(uint16_t);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_atomic_float
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13706,10 +14967,14 @@ void reservedmarshal_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_host_query_reset
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
 #endif
 #ifdef VK_EXT_index_type_uint8
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13729,8 +14994,10 @@ void reservedmarshal_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_extended_dynamic_state
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13750,8 +15017,10 @@ void reservedmarshal_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_demote_to_helper_invocation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13771,8 +15040,10 @@ void reservedmarshal_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_device_generated_commands
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13808,6 +15079,8 @@ void reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13827,6 +15100,8 @@ void reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_SHADER_GROUP_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkGraphicsShaderGroupCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13868,6 +15143,8 @@ void reservedmarshal_VkGraphicsShaderGroupCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_GRAPHICS_SHADER_GROUP_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkGraphicsPipelineShaderGroupsCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13906,6 +15183,8 @@ void reservedmarshal_VkGraphicsPipelineShaderGroupsCreateInfoNV(
     }
 }
 
+#endif // GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_SHADER_GROUP_INDIRECT_COMMAND_NV_ENABLED
 void reservedmarshal_VkBindShaderGroupIndirectCommandNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13918,6 +15197,8 @@ void reservedmarshal_VkBindShaderGroupIndirectCommandNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_BIND_SHADER_GROUP_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_INDEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
 void reservedmarshal_VkBindIndexBufferIndirectCommandNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13934,6 +15215,8 @@ void reservedmarshal_VkBindIndexBufferIndirectCommandNV(
     *ptr += sizeof(VkIndexType);
 }
 
+#endif // GFXSTREAM_VK_BIND_INDEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_VERTEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
 void reservedmarshal_VkBindVertexBufferIndirectCommandNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13950,6 +15233,8 @@ void reservedmarshal_VkBindVertexBufferIndirectCommandNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_BIND_VERTEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_SET_STATE_FLAGS_INDIRECT_COMMAND_NV_ENABLED
 void reservedmarshal_VkSetStateFlagsIndirectCommandNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13962,6 +15247,8 @@ void reservedmarshal_VkSetStateFlagsIndirectCommandNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_SET_STATE_FLAGS_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_STREAM_NV_ENABLED
 void reservedmarshal_VkIndirectCommandsStreamNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -13978,6 +15265,8 @@ void reservedmarshal_VkIndirectCommandsStreamNV(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_STREAM_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_TOKEN_NV_ENABLED
 void reservedmarshal_VkIndirectCommandsLayoutTokenNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14023,6 +15312,8 @@ void reservedmarshal_VkIndirectCommandsLayoutTokenNV(
     *ptr += forMarshaling->indexTypeCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_TOKEN_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkIndirectCommandsLayoutCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14054,6 +15345,8 @@ void reservedmarshal_VkIndirectCommandsLayoutCreateInfoNV(
     *ptr += forMarshaling->streamCount * sizeof(const uint32_t);
 }
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GENERATED_COMMANDS_INFO_NV_ENABLED
 void reservedmarshal_VkGeneratedCommandsInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14109,6 +15402,8 @@ void reservedmarshal_VkGeneratedCommandsInfoNV(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_GENERATED_COMMANDS_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 void reservedmarshal_VkGeneratedCommandsMemoryRequirementsInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14138,8 +15433,10 @@ void reservedmarshal_VkGeneratedCommandsMemoryRequirementsInfoNV(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_texel_buffer_alignment
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14159,6 +15456,8 @@ void reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14184,8 +15483,10 @@ void reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_transform
+#ifdef GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
 void reservedmarshal_VkRenderPassTransformBeginInfoQCOM(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14205,6 +15506,8 @@ void reservedmarshal_VkRenderPassTransformBeginInfoQCOM(
     *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
 }
 
+#endif // GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
 void reservedmarshal_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14225,8 +15528,10 @@ void reservedmarshal_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(
     reservedmarshal_VkRect2D(vkStream, rootType, (VkRect2D*)(&forMarshaling->renderArea), ptr);
 }
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
 #endif
 #ifdef VK_EXT_device_memory_report
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14246,6 +15551,8 @@ void reservedmarshal_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT_ENABLED
 void reservedmarshal_VkDeviceMemoryReportCallbackDataEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14277,6 +15584,8 @@ void reservedmarshal_VkDeviceMemoryReportCallbackDataEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDeviceDeviceMemoryReportCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14302,8 +15611,10 @@ void reservedmarshal_VkDeviceDeviceMemoryReportCreateInfoEXT(
     *ptr += sizeof(uint8_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_robustness2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceRobustness2FeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14327,6 +15638,8 @@ void reservedmarshal_VkPhysicalDeviceRobustness2FeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceRobustness2PropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14348,8 +15661,10 @@ void reservedmarshal_VkPhysicalDeviceRobustness2PropertiesEXT(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_custom_border_color
+#ifdef GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkSamplerCustomBorderColorCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14370,6 +15685,8 @@ void reservedmarshal_VkSamplerCustomBorderColorCreateInfoEXT(
     *ptr += sizeof(VkFormat);
 }
 
+#endif // GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceCustomBorderColorPropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14389,6 +15706,8 @@ void reservedmarshal_VkPhysicalDeviceCustomBorderColorPropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14410,10 +15729,12 @@ void reservedmarshal_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_user_type
 #endif
 #ifdef VK_EXT_private_data
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDevicePrivateDataFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14433,6 +15754,8 @@ void reservedmarshal_VkPhysicalDevicePrivateDataFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDevicePrivateDataCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14452,6 +15775,8 @@ void reservedmarshal_VkDevicePrivateDataCreateInfoEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PRIVATE_DATA_SLOT_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkPrivateDataSlotCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14471,8 +15796,10 @@ void reservedmarshal_VkPrivateDataSlotCreateInfoEXT(
     *ptr += sizeof(VkPrivateDataSlotCreateFlagsEXT);
 }
 
+#endif // GFXSTREAM_VK_PRIVATE_DATA_SLOT_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_pipeline_creation_cache_control
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14492,8 +15819,10 @@ void reservedmarshal_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_device_diagnostics_config
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14513,6 +15842,8 @@ void reservedmarshal_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkDeviceDiagnosticsConfigCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14532,10 +15863,12 @@ void reservedmarshal_VkDeviceDiagnosticsConfigCreateInfoNV(
     *ptr += sizeof(VkDeviceDiagnosticsConfigFlagsNV);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_store_ops
 #endif
 #ifdef VK_NV_fragment_shading_rate_enums
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14559,6 +15892,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14578,6 +15913,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(
     *ptr += sizeof(VkSampleCountFlagBits);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
 void reservedmarshal_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14601,8 +15938,10 @@ void reservedmarshal_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(
     *ptr += 2 * sizeof(VkFragmentShadingRateCombinerOpKHR);
 }
 
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_fragment_density_map2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14622,6 +15961,8 @@ void reservedmarshal_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14647,8 +15988,10 @@ void reservedmarshal_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_rotated_copy_commands
+#ifdef GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
 void reservedmarshal_VkCopyCommandTransformInfoQCOM(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14668,8 +16011,10 @@ void reservedmarshal_VkCopyCommandTransformInfoQCOM(
     *ptr += sizeof(VkSurfaceTransformFlagBitsKHR);
 }
 
+#endif // GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
 #endif
 #ifdef VK_EXT_image_robustness
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDeviceImageRobustnessFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14689,8 +16034,10 @@ void reservedmarshal_VkPhysicalDeviceImageRobustnessFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_4444_formats
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
 void reservedmarshal_VkPhysicalDevice4444FormatsFeaturesEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14712,8 +16059,10 @@ void reservedmarshal_VkPhysicalDevice4444FormatsFeaturesEXT(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_directfb_surface
+#ifdef GFXSTREAM_VK_DIRECT_FBSURFACE_CREATE_INFO_EXT_ENABLED
 void reservedmarshal_VkDirectFBSurfaceCreateInfoEXT(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14753,8 +16102,10 @@ void reservedmarshal_VkDirectFBSurfaceCreateInfoEXT(
     }
 }
 
+#endif // GFXSTREAM_VK_DIRECT_FBSURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_gfxstream
+#ifdef GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
 void reservedmarshal_VkImportColorBufferGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14774,6 +16125,8 @@ void reservedmarshal_VkImportColorBufferGOOGLE(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
 void reservedmarshal_VkImportBufferGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14793,6 +16146,8 @@ void reservedmarshal_VkImportBufferGOOGLE(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
 void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14820,8 +16175,10 @@ void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
 #endif
 #ifdef VK_KHR_acceleration_structure
+#ifdef GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_KHR_ENABLED
 void reservedmarshal_VkDeviceOrHostAddressKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14834,6 +16191,8 @@ void reservedmarshal_VkDeviceOrHostAddressKHR(
     *ptr += sizeof(VkDeviceAddress);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_CONST_KHR_ENABLED
 void reservedmarshal_VkDeviceOrHostAddressConstKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14846,6 +16205,8 @@ void reservedmarshal_VkDeviceOrHostAddressConstKHR(
     *ptr += sizeof(VkDeviceAddress);
 }
 
+#endif // GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_CONST_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_RANGE_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureBuildRangeInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14864,6 +16225,8 @@ void reservedmarshal_VkAccelerationStructureBuildRangeInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_RANGE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureGeometryTrianglesDataKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14892,6 +16255,8 @@ void reservedmarshal_VkAccelerationStructureGeometryTrianglesDataKHR(
     reservedmarshal_VkDeviceOrHostAddressConstKHR(vkStream, rootType, (VkDeviceOrHostAddressConstKHR*)(&forMarshaling->transformData), ptr);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureGeometryAabbsDataKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14912,6 +16277,8 @@ void reservedmarshal_VkAccelerationStructureGeometryAabbsDataKHR(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureGeometryInstancesDataKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14932,6 +16299,8 @@ void reservedmarshal_VkAccelerationStructureGeometryInstancesDataKHR(
     reservedmarshal_VkDeviceOrHostAddressConstKHR(vkStream, rootType, (VkDeviceOrHostAddressConstKHR*)(&forMarshaling->data), ptr);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_DATA_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureGeometryDataKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14943,6 +16312,8 @@ void reservedmarshal_VkAccelerationStructureGeometryDataKHR(
     reservedmarshal_VkAccelerationStructureGeometryTrianglesDataKHR(vkStream, rootType, (VkAccelerationStructureGeometryTrianglesDataKHR*)(&forMarshaling->triangles), ptr);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureGeometryKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -14965,6 +16336,8 @@ void reservedmarshal_VkAccelerationStructureGeometryKHR(
     *ptr += sizeof(VkGeometryFlagsKHR);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureBuildGeometryInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15011,6 +16384,8 @@ void reservedmarshal_VkAccelerationStructureBuildGeometryInfoKHR(
     reservedmarshal_VkDeviceOrHostAddressKHR(vkStream, rootType, (VkDeviceOrHostAddressKHR*)(&forMarshaling->scratchData), ptr);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15042,6 +16417,8 @@ void reservedmarshal_VkAccelerationStructureCreateInfoKHR(
     *ptr += sizeof(VkDeviceAddress);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
 void reservedmarshal_VkWriteDescriptorSetAccelerationStructureKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15082,6 +16459,8 @@ void reservedmarshal_VkWriteDescriptorSetAccelerationStructureKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceAccelerationStructureFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15109,6 +16488,8 @@ void reservedmarshal_VkPhysicalDeviceAccelerationStructureFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceAccelerationStructurePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15142,6 +16523,8 @@ void reservedmarshal_VkPhysicalDeviceAccelerationStructurePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureDeviceAddressInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15163,6 +16546,8 @@ void reservedmarshal_VkAccelerationStructureDeviceAddressInfoKHR(
     *ptr += 1 * 8;
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_VERSION_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureVersionInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15182,6 +16567,8 @@ void reservedmarshal_VkAccelerationStructureVersionInfoKHR(
     *ptr += 2*VK_UUID_SIZE * sizeof(const uint8_t);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_VERSION_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR_ENABLED
 void reservedmarshal_VkCopyAccelerationStructureToMemoryInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15206,6 +16593,8 @@ void reservedmarshal_VkCopyAccelerationStructureToMemoryInfoKHR(
     *ptr += sizeof(VkCopyAccelerationStructureModeKHR);
 }
 
+#endif // GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
 void reservedmarshal_VkCopyMemoryToAccelerationStructureInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15230,6 +16619,8 @@ void reservedmarshal_VkCopyMemoryToAccelerationStructureInfoKHR(
     *ptr += sizeof(VkCopyAccelerationStructureModeKHR);
 }
 
+#endif // GFXSTREAM_VK_COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
 void reservedmarshal_VkCopyAccelerationStructureInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15257,6 +16648,8 @@ void reservedmarshal_VkCopyAccelerationStructureInfoKHR(
     *ptr += sizeof(VkCopyAccelerationStructureModeKHR);
 }
 
+#endif // GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR_ENABLED
 void reservedmarshal_VkAccelerationStructureBuildSizesInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15280,8 +16673,10 @@ void reservedmarshal_VkAccelerationStructureBuildSizesInfoKHR(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_ray_tracing_pipeline
+#ifdef GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkRayTracingShaderGroupCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15319,6 +16714,8 @@ void reservedmarshal_VkRayTracingShaderGroupCreateInfoKHR(
     }
 }
 
+#endif // GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkRayTracingPipelineInterfaceCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15340,6 +16737,8 @@ void reservedmarshal_VkRayTracingPipelineInterfaceCreateInfoKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_KHR_ENABLED
 void reservedmarshal_VkRayTracingPipelineCreateInfoKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15410,6 +16809,8 @@ void reservedmarshal_VkRayTracingPipelineCreateInfoKHR(
     *ptr += sizeof(int32_t);
 }
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15437,6 +16838,8 @@ void reservedmarshal_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15470,6 +16873,8 @@ void reservedmarshal_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_STRIDED_DEVICE_ADDRESS_REGION_KHR_ENABLED
 void reservedmarshal_VkStridedDeviceAddressRegionKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15486,6 +16891,8 @@ void reservedmarshal_VkStridedDeviceAddressRegionKHR(
     *ptr += sizeof(VkDeviceSize);
 }
 
+#endif // GFXSTREAM_VK_STRIDED_DEVICE_ADDRESS_REGION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_TRACE_RAYS_INDIRECT_COMMAND_KHR_ENABLED
 void reservedmarshal_VkTraceRaysIndirectCommandKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15502,8 +16909,10 @@ void reservedmarshal_VkTraceRaysIndirectCommandKHR(
     *ptr += sizeof(uint32_t);
 }
 
+#endif // GFXSTREAM_VK_TRACE_RAYS_INDIRECT_COMMAND_KHR_ENABLED
 #endif
 #ifdef VK_KHR_ray_query
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
 void reservedmarshal_VkPhysicalDeviceRayQueryFeaturesKHR(
     VulkanStreamGuest* vkStream,
     VkStructureType rootType,
@@ -15523,6 +16932,7 @@ void reservedmarshal_VkPhysicalDeviceRayQueryFeaturesKHR(
     *ptr += sizeof(VkBool32);
 }
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
 #endif
 void reservedmarshal_extension_struct(
     VulkanStreamGuest* vkStream,
@@ -15557,1143 +16967,1393 @@ void reservedmarshal_extension_struct(
     uint32_t structType = (uint32_t)goldfish_vk_struct_type(structExtension);
     switch(structType)
     {
-#ifdef VK_VERSION_1_1
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceSubgroupProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSubgroupProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES:
         {
             reservedmarshal_VkPhysicalDevice16BitStorageFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDevice16BitStorageFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
         case VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS:
         {
             reservedmarshal_VkMemoryDedicatedRequirements(vkStream, rootType, reinterpret_cast<const VkMemoryDedicatedRequirements*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO:
         {
             reservedmarshal_VkMemoryDedicatedAllocateInfo(vkStream, rootType, reinterpret_cast<const VkMemoryDedicatedAllocateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
         case VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO:
         {
             reservedmarshal_VkMemoryAllocateFlagsInfo(vkStream, rootType, reinterpret_cast<const VkMemoryAllocateFlagsInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO:
         {
             reservedmarshal_VkDeviceGroupRenderPassBeginInfo(vkStream, rootType, reinterpret_cast<const VkDeviceGroupRenderPassBeginInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO:
         {
             reservedmarshal_VkDeviceGroupCommandBufferBeginInfo(vkStream, rootType, reinterpret_cast<const VkDeviceGroupCommandBufferBeginInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_SUBMIT_INFO:
         {
             reservedmarshal_VkDeviceGroupSubmitInfo(vkStream, rootType, reinterpret_cast<const VkDeviceGroupSubmitInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO:
         {
             reservedmarshal_VkDeviceGroupBindSparseInfo(vkStream, rootType, reinterpret_cast<const VkDeviceGroupBindSparseInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
         case VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO:
         {
             reservedmarshal_VkBindBufferMemoryDeviceGroupInfo(vkStream, rootType, reinterpret_cast<const VkBindBufferMemoryDeviceGroupInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
         case VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO:
         {
             reservedmarshal_VkBindImageMemoryDeviceGroupInfo(vkStream, rootType, reinterpret_cast<const VkBindImageMemoryDeviceGroupInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO:
         {
             reservedmarshal_VkDeviceGroupDeviceCreateInfo(vkStream, rootType, reinterpret_cast<const VkDeviceGroupDeviceCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2:
         {
             reservedmarshal_VkPhysicalDeviceFeatures2(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFeatures2*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDevicePointClippingProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePointClippingProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO:
         {
             reservedmarshal_VkRenderPassInputAttachmentAspectCreateInfo(vkStream, rootType, reinterpret_cast<const VkRenderPassInputAttachmentAspectCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO:
         {
             reservedmarshal_VkImageViewUsageCreateInfo(vkStream, rootType, reinterpret_cast<const VkImageViewUsageCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO:
         {
             reservedmarshal_VkPipelineTessellationDomainOriginStateCreateInfo(vkStream, rootType, reinterpret_cast<const VkPipelineTessellationDomainOriginStateCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO:
         {
             reservedmarshal_VkRenderPassMultiviewCreateInfo(vkStream, rootType, reinterpret_cast<const VkRenderPassMultiviewCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceMultiviewFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMultiviewFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceMultiviewProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMultiviewProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceVariablePointersFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVariablePointersFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceProtectedMemoryFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceProtectedMemoryFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceProtectedMemoryProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceProtectedMemoryProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
         case VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO:
         {
             reservedmarshal_VkProtectedSubmitInfo(vkStream, rootType, reinterpret_cast<const VkProtectedSubmitInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
         case VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_INFO:
         {
             reservedmarshal_VkSamplerYcbcrConversionInfo(vkStream, rootType, reinterpret_cast<const VkSamplerYcbcrConversionInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
         case VK_STRUCTURE_TYPE_BIND_IMAGE_PLANE_MEMORY_INFO:
         {
             reservedmarshal_VkBindImagePlaneMemoryInfo(vkStream, rootType, reinterpret_cast<const VkBindImagePlaneMemoryInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO:
         {
             reservedmarshal_VkImagePlaneMemoryRequirementsInfo(vkStream, rootType, reinterpret_cast<const VkImagePlaneMemoryRequirementsInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceSamplerYcbcrConversionFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSamplerYcbcrConversionFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES:
         {
             reservedmarshal_VkSamplerYcbcrConversionImageFormatProperties(vkStream, rootType, reinterpret_cast<const VkSamplerYcbcrConversionImageFormatProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO:
         {
             reservedmarshal_VkPhysicalDeviceExternalImageFormatInfo(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceExternalImageFormatInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_EXTERNAL_IMAGE_FORMAT_PROPERTIES:
         {
             reservedmarshal_VkExternalImageFormatProperties(vkStream, rootType, reinterpret_cast<const VkExternalImageFormatProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceIDProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceIDProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO:
         {
             reservedmarshal_VkExternalMemoryImageCreateInfo(vkStream, rootType, reinterpret_cast<const VkExternalMemoryImageCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO:
         {
             reservedmarshal_VkExternalMemoryBufferCreateInfo(vkStream, rootType, reinterpret_cast<const VkExternalMemoryBufferCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO:
         {
             reservedmarshal_VkExportMemoryAllocateInfo(vkStream, rootType, reinterpret_cast<const VkExportMemoryAllocateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO:
         {
             reservedmarshal_VkExportFenceCreateInfo(vkStream, rootType, reinterpret_cast<const VkExportFenceCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO:
         {
             reservedmarshal_VkExportSemaphoreCreateInfo(vkStream, rootType, reinterpret_cast<const VkExportSemaphoreCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceMaintenance3Properties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMaintenance3Properties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceShaderDrawParametersFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderDrawParametersFeatures*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_VERSION_1_2
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceVulkan11Features(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVulkan11Features*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceVulkan11Properties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVulkan11Properties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceVulkan12Features(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVulkan12Features*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceVulkan12Properties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVulkan12Properties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO:
         {
             reservedmarshal_VkImageFormatListCreateInfo(vkStream, rootType, reinterpret_cast<const VkImageFormatListCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES:
         {
             reservedmarshal_VkPhysicalDevice8BitStorageFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDevice8BitStorageFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceDriverProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDriverProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceShaderAtomicInt64Features(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderAtomicInt64Features*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceShaderFloat16Int8Features(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderFloat16Int8Features*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceFloatControlsProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFloatControlsProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO:
         {
             reservedmarshal_VkDescriptorSetLayoutBindingFlagsCreateInfo(vkStream, rootType, reinterpret_cast<const VkDescriptorSetLayoutBindingFlagsCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceDescriptorIndexingFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDescriptorIndexingFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceDescriptorIndexingProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDescriptorIndexingProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO:
         {
             reservedmarshal_VkDescriptorSetVariableDescriptorCountAllocateInfo(vkStream, rootType, reinterpret_cast<const VkDescriptorSetVariableDescriptorCountAllocateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
         case VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT:
         {
             reservedmarshal_VkDescriptorSetVariableDescriptorCountLayoutSupport(vkStream, rootType, reinterpret_cast<const VkDescriptorSetVariableDescriptorCountLayoutSupport*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
         case VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE:
         {
             reservedmarshal_VkSubpassDescriptionDepthStencilResolve(vkStream, rootType, reinterpret_cast<const VkSubpassDescriptionDepthStencilResolve*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceDepthStencilResolveProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDepthStencilResolveProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceScalarBlockLayoutFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceScalarBlockLayoutFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_CREATE_INFO:
         {
             reservedmarshal_VkImageStencilUsageCreateInfo(vkStream, rootType, reinterpret_cast<const VkImageStencilUsageCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO:
         {
             reservedmarshal_VkSamplerReductionModeCreateInfo(vkStream, rootType, reinterpret_cast<const VkSamplerReductionModeCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceSamplerFilterMinmaxProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSamplerFilterMinmaxProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceVulkanMemoryModelFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVulkanMemoryModelFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceImagelessFramebufferFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceImagelessFramebufferFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO:
         {
             reservedmarshal_VkFramebufferAttachmentsCreateInfo(vkStream, rootType, reinterpret_cast<const VkFramebufferAttachmentsCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_ATTACHMENT_BEGIN_INFO:
         {
             reservedmarshal_VkRenderPassAttachmentBeginInfo(vkStream, rootType, reinterpret_cast<const VkRenderPassAttachmentBeginInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceUniformBufferStandardLayoutFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
         case VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_STENCIL_LAYOUT:
         {
             reservedmarshal_VkAttachmentReferenceStencilLayout(vkStream, rootType, reinterpret_cast<const VkAttachmentReferenceStencilLayout*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
         case VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT:
         {
             reservedmarshal_VkAttachmentDescriptionStencilLayout(vkStream, rootType, reinterpret_cast<const VkAttachmentDescriptionStencilLayout*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceHostQueryResetFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceHostQueryResetFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceTimelineSemaphoreFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTimelineSemaphoreFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES:
         {
             reservedmarshal_VkPhysicalDeviceTimelineSemaphoreProperties(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTimelineSemaphoreProperties*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_SEMAPHORE_TYPE_CREATE_INFO:
         {
             reservedmarshal_VkSemaphoreTypeCreateInfo(vkStream, rootType, reinterpret_cast<const VkSemaphoreTypeCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
         case VK_STRUCTURE_TYPE_TIMELINE_SEMAPHORE_SUBMIT_INFO:
         {
             reservedmarshal_VkTimelineSemaphoreSubmitInfo(vkStream, rootType, reinterpret_cast<const VkTimelineSemaphoreSubmitInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES:
         {
             reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeatures(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceBufferDeviceAddressFeatures*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO:
         {
             reservedmarshal_VkBufferOpaqueCaptureAddressCreateInfo(vkStream, rootType, reinterpret_cast<const VkBufferOpaqueCaptureAddressCreateInfo*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
         case VK_STRUCTURE_TYPE_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO:
         {
             reservedmarshal_VkMemoryOpaqueCaptureAddressAllocateInfo(vkStream, rootType, reinterpret_cast<const VkMemoryOpaqueCaptureAddressAllocateInfo*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_swapchain
+#endif // GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_SWAPCHAIN_CREATE_INFO_KHR:
         {
             reservedmarshal_VkImageSwapchainCreateInfoKHR(vkStream, rootType, reinterpret_cast<const VkImageSwapchainCreateInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR:
         {
             reservedmarshal_VkBindImageMemorySwapchainInfoKHR(vkStream, rootType, reinterpret_cast<const VkBindImageMemorySwapchainInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_INFO_KHR:
         {
             reservedmarshal_VkDeviceGroupPresentInfoKHR(vkStream, rootType, reinterpret_cast<const VkDeviceGroupPresentInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR:
         {
             reservedmarshal_VkDeviceGroupSwapchainCreateInfoKHR(vkStream, rootType, reinterpret_cast<const VkDeviceGroupSwapchainCreateInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_display_swapchain
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_DISPLAY_PRESENT_INFO_KHR:
         {
             reservedmarshal_VkDisplayPresentInfoKHR(vkStream, rootType, reinterpret_cast<const VkDisplayPresentInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_external_memory_win32
+#endif // GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR:
         {
             reservedmarshal_VkImportMemoryWin32HandleInfoKHR(vkStream, rootType, reinterpret_cast<const VkImportMemoryWin32HandleInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR:
         {
             reservedmarshal_VkExportMemoryWin32HandleInfoKHR(vkStream, rootType, reinterpret_cast<const VkExportMemoryWin32HandleInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_external_memory_fd
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR:
         {
             reservedmarshal_VkImportMemoryFdInfoKHR(vkStream, rootType, reinterpret_cast<const VkImportMemoryFdInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_win32_keyed_mutex
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR:
         {
             reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoKHR(vkStream, rootType, reinterpret_cast<const VkWin32KeyedMutexAcquireReleaseInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_external_semaphore_win32
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR:
         {
             reservedmarshal_VkExportSemaphoreWin32HandleInfoKHR(vkStream, rootType, reinterpret_cast<const VkExportSemaphoreWin32HandleInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR:
         {
             reservedmarshal_VkD3D12FenceSubmitInfoKHR(vkStream, rootType, reinterpret_cast<const VkD3D12FenceSubmitInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_push_descriptor
+#endif // GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePushDescriptorPropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePushDescriptorPropertiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_incremental_present
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PRESENT_REGIONS_KHR:
         {
             reservedmarshal_VkPresentRegionsKHR(vkStream, rootType, reinterpret_cast<const VkPresentRegionsKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_shared_presentable_image
+#endif // GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR:
         {
             reservedmarshal_VkSharedPresentSurfaceCapabilitiesKHR(vkStream, rootType, reinterpret_cast<const VkSharedPresentSurfaceCapabilitiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_external_fence_win32
+#endif // GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR:
         {
             reservedmarshal_VkExportFenceWin32HandleInfoKHR(vkStream, rootType, reinterpret_cast<const VkExportFenceWin32HandleInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_performance_query
+#endif // GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePerformanceQueryFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePerformanceQueryFeaturesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePerformanceQueryPropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePerformanceQueryPropertiesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR:
         {
             reservedmarshal_VkQueryPoolPerformanceCreateInfoKHR(vkStream, rootType, reinterpret_cast<const VkQueryPoolPerformanceCreateInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PERFORMANCE_QUERY_SUBMIT_INFO_KHR:
         {
             reservedmarshal_VkPerformanceQuerySubmitInfoKHR(vkStream, rootType, reinterpret_cast<const VkPerformanceQuerySubmitInfoKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_portability_subset
+#endif // GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePortabilitySubsetFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePortabilitySubsetFeaturesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePortabilitySubsetPropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePortabilitySubsetPropertiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_shader_clock
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceShaderClockFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderClockFeaturesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_shader_terminate_invocation
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_fragment_shading_rate
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR:
         {
             reservedmarshal_VkFragmentShadingRateAttachmentInfoKHR(vkStream, rootType, reinterpret_cast<const VkFragmentShadingRateAttachmentInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR:
         {
             reservedmarshal_VkPipelineFragmentShadingRateStateCreateInfoKHR(vkStream, rootType, reinterpret_cast<const VkPipelineFragmentShadingRateStateCreateInfoKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShadingRateFeaturesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShadingRatePropertiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_surface_protected_capabilities
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_SURFACE_PROTECTED_CAPABILITIES_KHR:
         {
             reservedmarshal_VkSurfaceProtectedCapabilitiesKHR(vkStream, rootType, reinterpret_cast<const VkSurfaceProtectedCapabilitiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_pipeline_executable_properties
+#endif // GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_ANDROID_native_buffer
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
         case VK_STRUCTURE_TYPE_NATIVE_BUFFER_ANDROID:
         {
             reservedmarshal_VkNativeBufferANDROID(vkStream, rootType, reinterpret_cast<const VkNativeBufferANDROID*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_debug_report
+#endif // GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDebugReportCallbackCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDebugReportCallbackCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_rasterization_order
+#endif // GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD:
         {
             reservedmarshal_VkPipelineRasterizationStateRasterizationOrderAMD(vkStream, rootType, reinterpret_cast<const VkPipelineRasterizationStateRasterizationOrderAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_dedicated_allocation
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV:
         {
             reservedmarshal_VkDedicatedAllocationImageCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkDedicatedAllocationImageCreateInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV:
         {
             reservedmarshal_VkDedicatedAllocationBufferCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkDedicatedAllocationBufferCreateInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV:
         {
             reservedmarshal_VkDedicatedAllocationMemoryAllocateInfoNV(vkStream, rootType, reinterpret_cast<const VkDedicatedAllocationMemoryAllocateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_transform_feedback
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceTransformFeedbackFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTransformFeedbackFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceTransformFeedbackPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTransformFeedbackPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineRasterizationStateStreamCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineRasterizationStateStreamCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_texture_gather_bias_lod
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
         case VK_STRUCTURE_TYPE_TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD:
         {
             reservedmarshal_VkTextureLODGatherFormatPropertiesAMD(vkStream, rootType, reinterpret_cast<const VkTextureLODGatherFormatPropertiesAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_corner_sampled_image
+#endif // GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceCornerSampledImageFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCornerSampledImageFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_external_memory
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV:
         {
             reservedmarshal_VkExternalMemoryImageCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkExternalMemoryImageCreateInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO_NV:
         {
             reservedmarshal_VkExportMemoryAllocateInfoNV(vkStream, rootType, reinterpret_cast<const VkExportMemoryAllocateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_external_memory_win32
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV:
         {
             reservedmarshal_VkImportMemoryWin32HandleInfoNV(vkStream, rootType, reinterpret_cast<const VkImportMemoryWin32HandleInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV:
         {
             reservedmarshal_VkExportMemoryWin32HandleInfoNV(vkStream, rootType, reinterpret_cast<const VkExportMemoryWin32HandleInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_win32_keyed_mutex
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV:
         {
             reservedmarshal_VkWin32KeyedMutexAcquireReleaseInfoNV(vkStream, rootType, reinterpret_cast<const VkWin32KeyedMutexAcquireReleaseInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_validation_flags
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
         case VK_STRUCTURE_TYPE_VALIDATION_FLAGS_EXT:
         {
             reservedmarshal_VkValidationFlagsEXT(vkStream, rootType, reinterpret_cast<const VkValidationFlagsEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_texture_compression_astc_hdr
+#endif // GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_astc_decode_mode
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_VIEW_ASTC_DECODE_MODE_EXT:
         {
             reservedmarshal_VkImageViewASTCDecodeModeEXT(vkStream, rootType, reinterpret_cast<const VkImageViewASTCDecodeModeEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceASTCDecodeFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceASTCDecodeFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_conditional_rendering
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceConditionalRenderingFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceConditionalRenderingFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT:
         {
             reservedmarshal_VkCommandBufferInheritanceConditionalRenderingInfoEXT(vkStream, rootType, reinterpret_cast<const VkCommandBufferInheritanceConditionalRenderingInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_clip_space_w_scaling
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineViewportWScalingStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineViewportWScalingStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_display_control
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SWAPCHAIN_COUNTER_CREATE_INFO_EXT:
         {
             reservedmarshal_VkSwapchainCounterCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkSwapchainCounterCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_GOOGLE_display_timing
+#endif // GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
         case VK_STRUCTURE_TYPE_PRESENT_TIMES_INFO_GOOGLE:
         {
             reservedmarshal_VkPresentTimesInfoGOOGLE(vkStream, rootType, reinterpret_cast<const VkPresentTimesInfoGOOGLE*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NVX_multiview_per_view_attributes
+#endif // GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX:
         {
             reservedmarshal_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_viewport_swizzle
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineViewportSwizzleStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineViewportSwizzleStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_discard_rectangles
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceDiscardRectanglePropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDiscardRectanglePropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineDiscardRectangleStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineDiscardRectangleStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_conservative_rasterization
+#endif // GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceConservativeRasterizationPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineRasterizationConservativeStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineRasterizationConservativeStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_depth_clip_enable
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceDepthClipEnableFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDepthClipEnableFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineRasterizationDepthClipStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineRasterizationDepthClipStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_debug_utils
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDebugUtilsMessengerCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDebugUtilsMessengerCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_ANDROID_external_memory_android_hardware_buffer
+#endif // GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
         case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID:
         {
             reservedmarshal_VkAndroidHardwareBufferUsageANDROID(vkStream, rootType, reinterpret_cast<const VkAndroidHardwareBufferUsageANDROID*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
         case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID:
         {
             reservedmarshal_VkAndroidHardwareBufferFormatPropertiesANDROID(vkStream, rootType, reinterpret_cast<const VkAndroidHardwareBufferFormatPropertiesANDROID*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID:
         {
             reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(vkStream, rootType, reinterpret_cast<const VkImportAndroidHardwareBufferInfoANDROID*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
         case VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID:
         {
             reservedmarshal_VkExternalFormatANDROID(vkStream, rootType, reinterpret_cast<const VkExternalFormatANDROID*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_inline_uniform_block
+#endif // GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceInlineUniformBlockFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceInlineUniformBlockPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
         case VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT:
         {
             reservedmarshal_VkWriteDescriptorSetInlineUniformBlockEXT(vkStream, rootType, reinterpret_cast<const VkWriteDescriptorSetInlineUniformBlockEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDescriptorPoolInlineUniformBlockCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_sample_locations
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SAMPLE_LOCATIONS_INFO_EXT:
         {
             reservedmarshal_VkSampleLocationsInfoEXT(vkStream, rootType, reinterpret_cast<const VkSampleLocationsInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT:
         {
             reservedmarshal_VkRenderPassSampleLocationsBeginInfoEXT(vkStream, rootType, reinterpret_cast<const VkRenderPassSampleLocationsBeginInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineSampleLocationsStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineSampleLocationsStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceSampleLocationsPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSampleLocationsPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_blend_operation_advanced
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineColorBlendAdvancedStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineColorBlendAdvancedStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_fragment_coverage_to_color
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineCoverageToColorStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineCoverageToColorStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_framebuffer_mixed_samples
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineCoverageModulationStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineCoverageModulationStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_shader_sm_builtins
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderSMBuiltinsPropertiesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderSMBuiltinsFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_image_drm_format_modifier
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT:
         {
             reservedmarshal_VkDrmFormatModifierPropertiesListEXT(vkStream, rootType, reinterpret_cast<const VkDrmFormatModifierPropertiesListEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT:
         {
             reservedmarshal_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceImageDrmFormatModifierInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT:
         {
             reservedmarshal_VkImageDrmFormatModifierListCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkImageDrmFormatModifierListCreateInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT:
         {
             reservedmarshal_VkImageDrmFormatModifierExplicitCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkImageDrmFormatModifierExplicitCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_validation_cache
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkShaderModuleValidationCacheCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkShaderModuleValidationCacheCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_shading_rate_image
+#endif // GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineViewportShadingRateImageStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineViewportShadingRateImageStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceShadingRateImageFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShadingRateImageFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceShadingRateImagePropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShadingRateImagePropertiesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineViewportCoarseSampleOrderStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_ray_tracing
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
         case VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV:
         {
             reservedmarshal_VkWriteDescriptorSetAccelerationStructureNV(vkStream, rootType, reinterpret_cast<const VkWriteDescriptorSetAccelerationStructureNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceRayTracingPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRayTracingPropertiesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_representative_fragment_test
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineRepresentativeFragmentTestStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_filter_cubic
+#endif // GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT:
         {
             reservedmarshal_VkPhysicalDeviceImageViewImageFormatInfoEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceImageViewImageFormatInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT:
         {
             reservedmarshal_VkFilterCubicImageViewImageFormatPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkFilterCubicImageViewImageFormatPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_global_priority
+#endif // GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDeviceQueueGlobalPriorityCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDeviceQueueGlobalPriorityCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_external_memory_host
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT:
         {
             reservedmarshal_VkImportMemoryHostPointerInfoEXT(vkStream, rootType, reinterpret_cast<const VkImportMemoryHostPointerInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceExternalMemoryHostPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_pipeline_compiler_control
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD:
         {
             reservedmarshal_VkPipelineCompilerControlCreateInfoAMD(vkStream, rootType, reinterpret_cast<const VkPipelineCompilerControlCreateInfoAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_shader_core_properties
+#endif // GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD:
         {
             reservedmarshal_VkPhysicalDeviceShaderCorePropertiesAMD(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderCorePropertiesAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_memory_overallocation_behavior
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD:
         {
             reservedmarshal_VkDeviceMemoryOverallocationCreateInfoAMD(vkStream, rootType, reinterpret_cast<const VkDeviceMemoryOverallocationCreateInfoAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_vertex_attribute_divisor
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineVertexInputDivisorStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineVertexInputDivisorStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_GGP_frame_token
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
         case VK_STRUCTURE_TYPE_PRESENT_FRAME_TOKEN_GGP:
         {
             reservedmarshal_VkPresentFrameTokenGGP(vkStream, rootType, reinterpret_cast<const VkPresentFrameTokenGGP*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_pipeline_creation_feedback
+#endif // GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineCreationFeedbackCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineCreationFeedbackCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_compute_shader_derivatives
+#endif // GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceComputeShaderDerivativesFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_mesh_shader
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceMeshShaderFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMeshShaderFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceMeshShaderPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMeshShaderPropertiesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_fragment_shader_barycentric
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_shader_image_footprint
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceShaderImageFootprintFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderImageFootprintFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_scissor_exclusive
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineViewportExclusiveScissorStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineViewportExclusiveScissorStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceExclusiveScissorFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceExclusiveScissorFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_device_diagnostic_checkpoints
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV:
         {
             reservedmarshal_VkQueueFamilyCheckpointPropertiesNV(vkStream, rootType, reinterpret_cast<const VkQueueFamilyCheckpointPropertiesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_INTEL_shader_integer_functions2
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL:
         {
             reservedmarshal_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_INTEL_performance_query
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
         case VK_STRUCTURE_TYPE_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL:
         {
             reservedmarshal_VkQueryPoolPerformanceQueryCreateInfoINTEL(vkStream, rootType, reinterpret_cast<const VkQueryPoolPerformanceQueryCreateInfoINTEL*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_pci_bus_info
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDevicePCIBusInfoPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePCIBusInfoPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_display_native_hdr
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
         case VK_STRUCTURE_TYPE_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD:
         {
             reservedmarshal_VkDisplayNativeHdrSurfaceCapabilitiesAMD(vkStream, rootType, reinterpret_cast<const VkDisplayNativeHdrSurfaceCapabilitiesAMD*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
         case VK_STRUCTURE_TYPE_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD:
         {
             reservedmarshal_VkSwapchainDisplayNativeHdrCreateInfoAMD(vkStream, rootType, reinterpret_cast<const VkSwapchainDisplayNativeHdrCreateInfoAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_fragment_density_map
+#endif // GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT:
         {
             switch(rootType)
@@ -16721,6 +18381,8 @@ void reservedmarshal_extension_struct(
             }
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT:
         {
             switch(rootType)
@@ -16743,6 +18405,8 @@ void reservedmarshal_extension_struct(
             }
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT:
         {
             switch(rootType)
@@ -16770,406 +18434,462 @@ void reservedmarshal_extension_struct(
             }
             break;
         }
-#endif
-#ifdef VK_EXT_subgroup_size_control
+#endif // GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSubgroupSizeControlFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceSubgroupSizeControlPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_shader_core_properties2
+#endif // GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD:
         {
             reservedmarshal_VkPhysicalDeviceShaderCoreProperties2AMD(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderCoreProperties2AMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_AMD_device_coherent_memory
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD:
         {
             reservedmarshal_VkPhysicalDeviceCoherentMemoryFeaturesAMD(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCoherentMemoryFeaturesAMD*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_shader_image_atomic_int64
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_memory_budget
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceMemoryBudgetPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMemoryBudgetPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_memory_priority
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceMemoryPriorityFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceMemoryPriorityFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_MEMORY_PRIORITY_ALLOCATE_INFO_EXT:
         {
             reservedmarshal_VkMemoryPriorityAllocateInfoEXT(vkStream, rootType, reinterpret_cast<const VkMemoryPriorityAllocateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_dedicated_allocation_image_aliasing
+#endif // GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_buffer_device_address
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceBufferDeviceAddressFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT:
         {
             reservedmarshal_VkBufferDeviceAddressCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkBufferDeviceAddressCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_validation_features
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_VALIDATION_FEATURES_EXT:
         {
             reservedmarshal_VkValidationFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkValidationFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_cooperative_matrix
+#endif // GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceCooperativeMatrixFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceCooperativeMatrixPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixPropertiesNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_coverage_reduction_mode
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceCoverageReductionModeFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCoverageReductionModeFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineCoverageReductionStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineCoverageReductionStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_fragment_shader_interlock
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_ycbcr_image_arrays
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceYcbcrImageArraysFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_full_screen_exclusive
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT:
         {
             reservedmarshal_VkSurfaceFullScreenExclusiveInfoEXT(vkStream, rootType, reinterpret_cast<const VkSurfaceFullScreenExclusiveInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT:
         {
             reservedmarshal_VkSurfaceCapabilitiesFullScreenExclusiveEXT(vkStream, rootType, reinterpret_cast<const VkSurfaceCapabilitiesFullScreenExclusiveEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT:
         {
             reservedmarshal_VkSurfaceFullScreenExclusiveWin32InfoEXT(vkStream, rootType, reinterpret_cast<const VkSurfaceFullScreenExclusiveWin32InfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_line_rasterization
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceLineRasterizationFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceLineRasterizationFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceLineRasterizationPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceLineRasterizationPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT:
         {
             reservedmarshal_VkPipelineRasterizationLineStateCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkPipelineRasterizationLineStateCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_shader_atomic_float
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderAtomicFloatFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_index_type_uint8
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceIndexTypeUint8FeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_extended_dynamic_state
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceExtendedDynamicStateFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_shader_demote_to_helper_invocation
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_device_generated_commands
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV:
         {
             reservedmarshal_VkGraphicsPipelineShaderGroupsCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkGraphicsPipelineShaderGroupsCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_texel_buffer_alignment
+#endif // GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_QCOM_render_pass_transform
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
         case VK_STRUCTURE_TYPE_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM:
         {
             reservedmarshal_VkRenderPassTransformBeginInfoQCOM(vkStream, rootType, reinterpret_cast<const VkRenderPassTransformBeginInfoQCOM*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
         case VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM:
         {
             reservedmarshal_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(vkStream, rootType, reinterpret_cast<const VkCommandBufferInheritanceRenderPassTransformInfoQCOM*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_device_memory_report
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDeviceMemoryReportFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDeviceDeviceMemoryReportCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDeviceDeviceMemoryReportCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_robustness2
+#endif // GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceRobustness2FeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRobustness2FeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceRobustness2PropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRobustness2PropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_custom_border_color
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT:
         {
             reservedmarshal_VkSamplerCustomBorderColorCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkSamplerCustomBorderColorCreateInfoEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceCustomBorderColorPropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCustomBorderColorPropertiesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceCustomBorderColorFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceCustomBorderColorFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_private_data
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDevicePrivateDataFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePrivateDataFeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT:
         {
             reservedmarshal_VkDevicePrivateDataCreateInfoEXT(vkStream, rootType, reinterpret_cast<const VkDevicePrivateDataCreateInfoEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_pipeline_creation_cache_control
+#endif // GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_device_diagnostics_config
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceDiagnosticsConfigFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV:
         {
             reservedmarshal_VkDeviceDiagnosticsConfigCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkDeviceDiagnosticsConfigCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_NV_fragment_shading_rate_enums
+#endif // GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV:
         {
             reservedmarshal_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
         case VK_STRUCTURE_TYPE_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV:
         {
             reservedmarshal_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(vkStream, rootType, reinterpret_cast<const VkPipelineFragmentShadingRateEnumStateCreateInfoNV*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_fragment_density_map2
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentDensityMap2FeaturesEXT*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceFragmentDensityMap2PropertiesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_QCOM_rotated_copy_commands
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
         case VK_STRUCTURE_TYPE_COPY_COMMAND_TRANSFORM_INFO_QCOM:
         {
             reservedmarshal_VkCopyCommandTransformInfoQCOM(vkStream, rootType, reinterpret_cast<const VkCopyCommandTransformInfoQCOM*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_image_robustness
+#endif // GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDeviceImageRobustnessFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceImageRobustnessFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_EXT_4444_formats
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT:
         {
             reservedmarshal_VkPhysicalDevice4444FormatsFeaturesEXT(vkStream, rootType, reinterpret_cast<const VkPhysicalDevice4444FormatsFeaturesEXT*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_GOOGLE_gfxstream
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_COLOR_BUFFER_GOOGLE:
         {
             reservedmarshal_VkImportColorBufferGOOGLE(vkStream, rootType, reinterpret_cast<const VkImportColorBufferGOOGLE*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_BUFFER_GOOGLE:
         {
             reservedmarshal_VkImportBufferGOOGLE(vkStream, rootType, reinterpret_cast<const VkImportBufferGOOGLE*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
         case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE:
         {
             reservedmarshal_VkImportPhysicalAddressGOOGLE(vkStream, rootType, reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_acceleration_structure
+#endif // GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
         case VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR:
         {
             reservedmarshal_VkWriteDescriptorSetAccelerationStructureKHR(vkStream, rootType, reinterpret_cast<const VkWriteDescriptorSetAccelerationStructureKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceAccelerationStructureFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceAccelerationStructureFeaturesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceAccelerationStructurePropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceAccelerationStructurePropertiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_ray_tracing_pipeline
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRayTracingPipelineFeaturesKHR*>(structExtension), ptr);
             break;
         }
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRayTracingPipelinePropertiesKHR*>(structExtension), ptr);
             break;
         }
-#endif
-#ifdef VK_KHR_ray_query
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR:
         {
             reservedmarshal_VkPhysicalDeviceRayQueryFeaturesKHR(vkStream, rootType, reinterpret_cast<const VkPhysicalDeviceRayQueryFeaturesKHR*>(structExtension), ptr);
             break;
         }
-#endif
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
         default:
         {
             // fatal; the switch is only taken if the extension struct is known

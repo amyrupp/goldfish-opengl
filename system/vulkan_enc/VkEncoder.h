@@ -28,6 +28,7 @@
 
 
 #include "goldfish_vk_private_defs.h"
+#include "goldfish_vk_enabled_features_guest.h"
 #include <memory>
 class IOStream;
 

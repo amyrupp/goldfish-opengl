@@ -36,6 +36,8 @@
 #undef VK_KHR_android_surface
 #undef VK_ANDROID_external_memory_android_hardware_buffer
 
+#include "goldfish_vk_enabled_features_guest.h"
+
 
 namespace goldfish_vk {
 
@@ -51,11 +53,11 @@ size_t goldfish_vk_extension_struct_size_with_stream_features(
     VkStructureType rootType,
     const void* structExtension);
 
-#ifdef VK_VERSION_1_0
+#if 1
 #endif
-#ifdef VK_VERSION_1_1
+#if 1
 #endif
-#ifdef VK_VERSION_1_2
+#if 1
 #endif
 #ifdef VK_KHR_surface
 #endif

@@ -43,6 +43,7 @@
 #include "goldfish_vk_counting_guest.h"
 #include "goldfish_vk_handlemap_guest.h"
 #include "goldfish_vk_private_defs.h"
+#include "goldfish_vk_enabled_features_guest.h"
 #include "goldfish_vk_transform_guest.h"
 
 #include <unordered_map>

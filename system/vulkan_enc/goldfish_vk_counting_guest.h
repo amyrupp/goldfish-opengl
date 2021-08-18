@@ -30,2304 +30,3163 @@
 #include "vk_platform_compat.h"
 #include "goldfish_vk_private_defs.h"
 
+// Stuff we are not going to use but if included,
+// will cause compile errors. These are Android Vulkan
+// required extensions, but the approach will be to
+// implement them completely on the guest side.
+#undef VK_KHR_android_surface
+#undef VK_ANDROID_external_memory_android_hardware_buffer
+
+#include "goldfish_vk_enabled_features_guest.h"
+
 
 namespace goldfish_vk {
 
-#ifdef VK_VERSION_1_0
+#if 1
+#ifdef GFXSTREAM_VK_EXTENT2_D_ENABLED
 void count_VkExtent2D(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExtent2D* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTENT2_D_ENABLED
+#ifdef GFXSTREAM_VK_EXTENT3_D_ENABLED
 void count_VkExtent3D(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExtent3D* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTENT3_D_ENABLED
+#ifdef GFXSTREAM_VK_OFFSET2_D_ENABLED
 void count_VkOffset2D(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkOffset2D* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_OFFSET2_D_ENABLED
+#ifdef GFXSTREAM_VK_OFFSET3_D_ENABLED
 void count_VkOffset3D(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkOffset3D* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_OFFSET3_D_ENABLED
+#ifdef GFXSTREAM_VK_RECT2_D_ENABLED
 void count_VkRect2D(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRect2D* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RECT2_D_ENABLED
+#ifdef GFXSTREAM_VK_BASE_IN_STRUCTURE_ENABLED
 void count_VkBaseInStructure(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBaseInStructure* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BASE_IN_STRUCTURE_ENABLED
+#ifdef GFXSTREAM_VK_BASE_OUT_STRUCTURE_ENABLED
 void count_VkBaseOutStructure(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBaseOutStructure* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BASE_OUT_STRUCTURE_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_BARRIER_ENABLED
 void count_VkBufferMemoryBarrier(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferMemoryBarrier* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_DISPATCH_INDIRECT_COMMAND_ENABLED
 void count_VkDispatchIndirectCommand(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDispatchIndirectCommand* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPATCH_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_INDEXED_INDIRECT_COMMAND_ENABLED
 void count_VkDrawIndexedIndirectCommand(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDrawIndexedIndirectCommand* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DRAW_INDEXED_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_INDIRECT_COMMAND_ENABLED
 void count_VkDrawIndirectCommand(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDrawIndirectCommand* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DRAW_INDIRECT_COMMAND_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_RANGE_ENABLED
 void count_VkImageSubresourceRange(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageSubresourceRange* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_BARRIER_ENABLED
 void count_VkImageMemoryBarrier(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageMemoryBarrier* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_BARRIER_ENABLED
 void count_VkMemoryBarrier(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryBarrier* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_BARRIER_ENABLED
+#ifdef GFXSTREAM_VK_ALLOCATION_CALLBACKS_ENABLED
 void count_VkAllocationCallbacks(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAllocationCallbacks* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ALLOCATION_CALLBACKS_ENABLED
+#ifdef GFXSTREAM_VK_APPLICATION_INFO_ENABLED
 void count_VkApplicationInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkApplicationInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_APPLICATION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES_ENABLED
 void count_VkFormatProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFormatProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES_ENABLED
 void count_VkImageFormatProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageFormatProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_INSTANCE_CREATE_INFO_ENABLED
 void count_VkInstanceCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkInstanceCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INSTANCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_HEAP_ENABLED
 void count_VkMemoryHeap(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryHeap* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_HEAP_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_TYPE_ENABLED
 void count_VkMemoryType(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryType* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_TYPE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES_ENABLED
 void count_VkPhysicalDeviceFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LIMITS_ENABLED
 void count_VkPhysicalDeviceLimits(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceLimits* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LIMITS_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceMemoryProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMemoryProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceSparseProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSparseProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES_ENABLED
 void count_VkQueueFamilyProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueueFamilyProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_CREATE_INFO_ENABLED
 void count_VkDeviceQueueCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceQueueCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_CREATE_INFO_ENABLED
 void count_VkDeviceCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTENSION_PROPERTIES_ENABLED
 void count_VkExtensionProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExtensionProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTENSION_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_LAYER_PROPERTIES_ENABLED
 void count_VkLayerProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkLayerProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_LAYER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SUBMIT_INFO_ENABLED
 void count_VkSubmitInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubmitInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MAPPED_MEMORY_RANGE_ENABLED
 void count_VkMappedMemoryRange(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMappedMemoryRange* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MAPPED_MEMORY_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_INFO_ENABLED
 void count_VkMemoryAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS_ENABLED
 void count_VkMemoryRequirements(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryRequirements* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_MEMORY_BIND_ENABLED
 void count_VkSparseMemoryBind(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseMemoryBind* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_MEMORY_BIND_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_BUFFER_MEMORY_BIND_INFO_ENABLED
 void count_VkSparseBufferMemoryBindInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseBufferMemoryBindInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_BUFFER_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_OPAQUE_MEMORY_BIND_INFO_ENABLED
 void count_VkSparseImageOpaqueMemoryBindInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageOpaqueMemoryBindInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_OPAQUE_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_ENABLED
 void count_VkImageSubresource(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageSubresource* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_ENABLED
 void count_VkSparseImageMemoryBind(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageMemoryBind* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_INFO_ENABLED
 void count_VkSparseImageMemoryBindInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageMemoryBindInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_BIND_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_SPARSE_INFO_ENABLED
 void count_VkBindSparseInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindSparseInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES_ENABLED
 void count_VkSparseImageFormatProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageFormatProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS_ENABLED
 void count_VkSparseImageMemoryRequirements(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageMemoryRequirements* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_CREATE_INFO_ENABLED
 void count_VkFenceCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFenceCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FENCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_CREATE_INFO_ENABLED
 void count_VkSemaphoreCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EVENT_CREATE_INFO_ENABLED
 void count_VkEventCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkEventCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EVENT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_CREATE_INFO_ENABLED
 void count_VkQueryPoolCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueryPoolCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUERY_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_CREATE_INFO_ENABLED
 void count_VkBufferCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_VIEW_CREATE_INFO_ENABLED
 void count_VkBufferViewCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferViewCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_VIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_CREATE_INFO_ENABLED
 void count_VkImageCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBRESOURCE_LAYOUT_ENABLED
 void count_VkSubresourceLayout(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubresourceLayout* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBRESOURCE_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_COMPONENT_MAPPING_ENABLED
 void count_VkComponentMapping(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkComponentMapping* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMPONENT_MAPPING_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_CREATE_INFO_ENABLED
 void count_VkImageViewCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageViewCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_MODULE_CREATE_INFO_ENABLED
 void count_VkShaderModuleCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkShaderModuleCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHADER_MODULE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_CACHE_CREATE_INFO_ENABLED
 void count_VkPipelineCacheCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCacheCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_CACHE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SPECIALIZATION_MAP_ENTRY_ENABLED
 void count_VkSpecializationMapEntry(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSpecializationMapEntry* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPECIALIZATION_MAP_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_SPECIALIZATION_INFO_ENABLED
 void count_VkSpecializationInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSpecializationInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPECIALIZATION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SHADER_STAGE_CREATE_INFO_ENABLED
 void count_VkPipelineShaderStageCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineShaderStageCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_SHADER_STAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMPUTE_PIPELINE_CREATE_INFO_ENABLED
 void count_VkComputePipelineCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkComputePipelineCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMPUTE_PIPELINE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_BINDING_DESCRIPTION_ENABLED
 void count_VkVertexInputBindingDescription(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkVertexInputBindingDescription* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_BINDING_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_ENABLED
 void count_VkVertexInputAttributeDescription(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkVertexInputAttributeDescription* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineVertexInputStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineVertexInputStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineInputAssemblyStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineInputAssemblyStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineTessellationStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineTessellationStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_VIEWPORT_ENABLED
 void count_VkViewport(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkViewport* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VIEWPORT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineViewportStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineRasterizationStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineMultisampleStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineMultisampleStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_STENCIL_OP_STATE_ENABLED
 void count_VkStencilOpState(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkStencilOpState* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_STENCIL_OP_STATE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineDepthStencilStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineDepthStencilStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ATTACHMENT_STATE_ENABLED
 void count_VkPipelineColorBlendAttachmentState(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineColorBlendAttachmentState* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ATTACHMENT_STATE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineColorBlendStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineColorBlendStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DYNAMIC_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineDynamicStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineDynamicStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_DYNAMIC_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_PIPELINE_CREATE_INFO_ENABLED
 void count_VkGraphicsPipelineCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGraphicsPipelineCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GRAPHICS_PIPELINE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PUSH_CONSTANT_RANGE_ENABLED
 void count_VkPushConstantRange(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPushConstantRange* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PUSH_CONSTANT_RANGE_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_LAYOUT_CREATE_INFO_ENABLED
 void count_VkPipelineLayoutCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineLayoutCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_LAYOUT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_CREATE_INFO_ENABLED
 void count_VkSamplerCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COPY_DESCRIPTOR_SET_ENABLED
 void count_VkCopyDescriptorSet(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyDescriptorSet* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_DESCRIPTOR_SET_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_BUFFER_INFO_ENABLED
 void count_VkDescriptorBufferInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorBufferInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_IMAGE_INFO_ENABLED
 void count_VkDescriptorImageInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorImageInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_SIZE_ENABLED
 void count_VkDescriptorPoolSize(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorPoolSize* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_SIZE_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_CREATE_INFO_ENABLED
 void count_VkDescriptorPoolCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorPoolCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_ALLOCATE_INFO_ENABLED
 void count_VkDescriptorSetAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_ENABLED
 void count_VkDescriptorSetLayoutBinding(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetLayoutBinding* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_CREATE_INFO_ENABLED
 void count_VkDescriptorSetLayoutCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetLayoutCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ENABLED
 void count_VkWriteDescriptorSet(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWriteDescriptorSet* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_ENABLED
 void count_VkAttachmentDescription(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentDescription* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_ENABLED
 void count_VkAttachmentReference(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentReference* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_CREATE_INFO_ENABLED
 void count_VkFramebufferCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFramebufferCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_ENABLED
 void count_VkSubpassDescription(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassDescription* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY_ENABLED
 void count_VkSubpassDependency(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassDependency* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO_ENABLED
 void count_VkRenderPassCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_POOL_CREATE_INFO_ENABLED
 void count_VkCommandPoolCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandPoolCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_POOL_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_ALLOCATE_INFO_ENABLED
 void count_VkCommandBufferAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandBufferAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_INFO_ENABLED
 void count_VkCommandBufferInheritanceInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandBufferInheritanceInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_BEGIN_INFO_ENABLED
 void count_VkCommandBufferBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandBufferBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_COPY_ENABLED
 void count_VkBufferCopy(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferCopy* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_COPY_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SUBRESOURCE_LAYERS_ENABLED
 void count_VkImageSubresourceLayers(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageSubresourceLayers* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_SUBRESOURCE_LAYERS_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_IMAGE_COPY_ENABLED
 void count_VkBufferImageCopy(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferImageCopy* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_IMAGE_COPY_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_COLOR_VALUE_ENABLED
 void count_VkClearColorValue(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkClearColorValue* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CLEAR_COLOR_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_DEPTH_STENCIL_VALUE_ENABLED
 void count_VkClearDepthStencilValue(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkClearDepthStencilValue* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CLEAR_DEPTH_STENCIL_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_VALUE_ENABLED
 void count_VkClearValue(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkClearValue* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CLEAR_VALUE_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_ATTACHMENT_ENABLED
 void count_VkClearAttachment(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkClearAttachment* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CLEAR_ATTACHMENT_ENABLED
+#ifdef GFXSTREAM_VK_CLEAR_RECT_ENABLED
 void count_VkClearRect(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkClearRect* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CLEAR_RECT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_BLIT_ENABLED
 void count_VkImageBlit(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageBlit* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_BLIT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_COPY_ENABLED
 void count_VkImageCopy(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageCopy* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_COPY_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_RESOLVE_ENABLED
 void count_VkImageResolve(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageResolve* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_BEGIN_INFO_ENABLED
 void count_VkRenderPassBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_BEGIN_INFO_ENABLED
 #endif
-#ifdef VK_VERSION_1_1
+#if 1
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceSubgroupProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSubgroupProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
 void count_VkBindBufferMemoryInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindBufferMemoryInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
 void count_VkBindImageMemoryInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindImageMemoryInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
 void count_VkPhysicalDevice16BitStorageFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevice16BitStorageFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
 void count_VkMemoryDedicatedRequirements(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryDedicatedRequirements* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
 void count_VkMemoryDedicatedAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryDedicatedAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
 void count_VkMemoryAllocateFlagsInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryAllocateFlagsInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
 void count_VkDeviceGroupRenderPassBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupRenderPassBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
 void count_VkDeviceGroupCommandBufferBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupCommandBufferBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
 void count_VkDeviceGroupSubmitInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupSubmitInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
 void count_VkDeviceGroupBindSparseInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupBindSparseInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
 void count_VkBindBufferMemoryDeviceGroupInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindBufferMemoryDeviceGroupInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
 void count_VkBindImageMemoryDeviceGroupInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindImageMemoryDeviceGroupInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceGroupProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceGroupProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
 void count_VkDeviceGroupDeviceCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupDeviceCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void count_VkBufferMemoryRequirementsInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferMemoryRequirementsInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void count_VkImageMemoryRequirementsInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageMemoryRequirementsInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 void count_VkImageSparseMemoryRequirementsInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageSparseMemoryRequirementsInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
 void count_VkMemoryRequirements2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryRequirements2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
 void count_VkSparseImageMemoryRequirements2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageMemoryRequirements2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
 void count_VkPhysicalDeviceFeatures2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFeatures2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
 void count_VkPhysicalDeviceProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
 void count_VkFormatProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFormatProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
 void count_VkImageFormatProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageFormatProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
 void count_VkPhysicalDeviceImageFormatInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceImageFormatInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
 void count_VkQueueFamilyProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueueFamilyProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
 void count_VkPhysicalDeviceMemoryProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMemoryProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
 void count_VkSparseImageFormatProperties2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSparseImageFormatProperties2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
 void count_VkPhysicalDeviceSparseImageFormatInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSparseImageFormatInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
 void count_VkPhysicalDevicePointClippingProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePointClippingProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
 void count_VkInputAttachmentAspectReference(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkInputAttachmentAspectReference* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
 void count_VkRenderPassInputAttachmentAspectCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassInputAttachmentAspectCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
 void count_VkImageViewUsageCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageViewUsageCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
 void count_VkPipelineTessellationDomainOriginStateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineTessellationDomainOriginStateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
 void count_VkRenderPassMultiviewCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassMultiviewCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
 void count_VkPhysicalDeviceMultiviewFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMultiviewFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceMultiviewProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMultiviewProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 void count_VkPhysicalDeviceVariablePointersFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVariablePointersFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceVariablePointersFeatures, count_VkPhysicalDeviceVariablePointerFeatures);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
 void count_VkPhysicalDeviceProtectedMemoryFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceProtectedMemoryFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceProtectedMemoryProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceProtectedMemoryProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_INFO2_ENABLED
 void count_VkDeviceQueueInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceQueueInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
 void count_VkProtectedSubmitInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkProtectedSubmitInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PROTECTED_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
 void count_VkSamplerYcbcrConversionCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerYcbcrConversionCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
 void count_VkSamplerYcbcrConversionInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerYcbcrConversionInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
 void count_VkBindImagePlaneMemoryInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindImagePlaneMemoryInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
 void count_VkImagePlaneMemoryRequirementsInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImagePlaneMemoryRequirementsInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
 void count_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSamplerYcbcrConversionFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
 void count_VkSamplerYcbcrConversionImageFormatProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerYcbcrConversionImageFormatProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
 void count_VkDescriptorUpdateTemplateEntry(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorUpdateTemplateEntry* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
 void count_VkDescriptorUpdateTemplateCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorUpdateTemplateCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
 void count_VkExternalMemoryProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalMemoryProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
 void count_VkPhysicalDeviceExternalImageFormatInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExternalImageFormatInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
 void count_VkExternalImageFormatProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalImageFormatProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
 void count_VkPhysicalDeviceExternalBufferInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExternalBufferInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
 void count_VkExternalBufferProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalBufferProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
 void count_VkPhysicalDeviceIDProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceIDProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
 void count_VkExternalMemoryImageCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalMemoryImageCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
 void count_VkExternalMemoryBufferCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalMemoryBufferCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
 void count_VkExportMemoryAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportMemoryAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
 void count_VkPhysicalDeviceExternalFenceInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExternalFenceInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
 void count_VkExternalFenceProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalFenceProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
 void count_VkExportFenceCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportFenceCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
 void count_VkExportSemaphoreCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportSemaphoreCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
 void count_VkPhysicalDeviceExternalSemaphoreInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExternalSemaphoreInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
 void count_VkExternalSemaphoreProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalSemaphoreProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceMaintenance3Properties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMaintenance3Properties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
 void count_VkDescriptorSetLayoutSupport(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetLayoutSupport* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
 void count_VkPhysicalDeviceShaderDrawParametersFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderDrawParametersFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceShaderDrawParametersFeatures, count_VkPhysicalDeviceShaderDrawParameterFeatures);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES_ENABLED
 #endif
-#ifdef VK_VERSION_1_2
+#if 1
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
 void count_VkPhysicalDeviceVulkan11Features(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVulkan11Features* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceVulkan11Properties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVulkan11Properties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN11_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
 void count_VkPhysicalDeviceVulkan12Features(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVulkan12Features* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
 void count_VkConformanceVersion(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkConformanceVersion* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceVulkan12Properties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVulkan12Properties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN12_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
 void count_VkImageFormatListCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageFormatListCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
 void count_VkAttachmentDescription2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentDescription2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
 void count_VkAttachmentReference2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentReference2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
 void count_VkSubpassDescription2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassDescription2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
 void count_VkSubpassDependency2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassDependency2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
 void count_VkRenderPassCreateInfo2(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassCreateInfo2* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
 void count_VkSubpassBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
 void count_VkSubpassEndInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassEndInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
 void count_VkPhysicalDevice8BitStorageFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevice8BitStorageFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceDriverProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDriverProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
 void count_VkPhysicalDeviceShaderAtomicInt64Features(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderAtomicInt64Features* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 void count_VkPhysicalDeviceShaderFloat16Int8Features(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderFloat16Int8Features* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceFloatControlsProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFloatControlsProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
 void count_VkDescriptorSetLayoutBindingFlagsCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetLayoutBindingFlagsCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
 void count_VkPhysicalDeviceDescriptorIndexingFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDescriptorIndexingFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceDescriptorIndexingProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDescriptorIndexingProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
 void count_VkDescriptorSetVariableDescriptorCountAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetVariableDescriptorCountAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
 void count_VkDescriptorSetVariableDescriptorCountLayoutSupport(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorSetVariableDescriptorCountLayoutSupport* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
 void count_VkSubpassDescriptionDepthStencilResolve(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassDescriptionDepthStencilResolve* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceDepthStencilResolveProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDepthStencilResolveProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
 void count_VkPhysicalDeviceScalarBlockLayoutFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceScalarBlockLayoutFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
 void count_VkImageStencilUsageCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageStencilUsageCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
 void count_VkSamplerReductionModeCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerReductionModeCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceSamplerFilterMinmaxProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSamplerFilterMinmaxProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
 void count_VkPhysicalDeviceVulkanMemoryModelFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVulkanMemoryModelFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
 void count_VkPhysicalDeviceImagelessFramebufferFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceImagelessFramebufferFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
 void count_VkFramebufferAttachmentImageInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFramebufferAttachmentImageInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
 void count_VkFramebufferAttachmentsCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFramebufferAttachmentsCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
 void count_VkRenderPassAttachmentBeginInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassAttachmentBeginInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
 void count_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceUniformBufferStandardLayoutFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
 void count_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
 void count_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
 void count_VkAttachmentReferenceStencilLayout(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentReferenceStencilLayout* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
 void count_VkAttachmentDescriptionStencilLayout(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentDescriptionStencilLayout* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
 void count_VkPhysicalDeviceHostQueryResetFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceHostQueryResetFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
 void count_VkPhysicalDeviceTimelineSemaphoreFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTimelineSemaphoreFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
 void count_VkPhysicalDeviceTimelineSemaphoreProperties(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTimelineSemaphoreProperties* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
 void count_VkSemaphoreTypeCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreTypeCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
 void count_VkTimelineSemaphoreSubmitInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkTimelineSemaphoreSubmitInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
 void count_VkSemaphoreWaitInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreWaitInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
 void count_VkSemaphoreSignalInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreSignalInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
 void count_VkPhysicalDeviceBufferDeviceAddressFeatures(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceBufferDeviceAddressFeatures* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
 void count_VkBufferDeviceAddressInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferDeviceAddressInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
 void count_VkBufferOpaqueCaptureAddressCreateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferOpaqueCaptureAddressCreateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
 void count_VkMemoryOpaqueCaptureAddressAllocateInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryOpaqueCaptureAddressAllocateInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 void count_VkDeviceMemoryOpaqueCaptureAddressInfo(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceMemoryOpaqueCaptureAddressInfo* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 #endif
 #ifdef VK_KHR_surface
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES_KHR_ENABLED
 void count_VkSurfaceCapabilitiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceCapabilitiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FORMAT_KHR_ENABLED
 void count_VkSurfaceFormatKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceFormatKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_FORMAT_KHR_ENABLED
 #endif
 #ifdef VK_KHR_swapchain
+#ifdef GFXSTREAM_VK_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void count_VkSwapchainCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSwapchainCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_INFO_KHR_ENABLED
 void count_VkPresentInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void count_VkImageSwapchainCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageSwapchainCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
 void count_VkBindImageMemorySwapchainInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindImageMemorySwapchainInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACQUIRE_NEXT_IMAGE_INFO_KHR_ENABLED
 void count_VkAcquireNextImageInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAcquireNextImageInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACQUIRE_NEXT_IMAGE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR_ENABLED
 void count_VkDeviceGroupPresentCapabilitiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupPresentCapabilitiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
 void count_VkDeviceGroupPresentInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupPresentInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_PRESENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 void count_VkDeviceGroupSwapchainCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceGroupSwapchainCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_display
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PARAMETERS_KHR_ENABLED
 void count_VkDisplayModeParametersKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayModeParametersKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PARAMETERS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_CREATE_INFO_KHR_ENABLED
 void count_VkDisplayModeCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayModeCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES_KHR_ENABLED
 void count_VkDisplayModePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayModePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES_KHR_ENABLED
 void count_VkDisplayPlaneCapabilitiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPlaneCapabilitiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES_KHR_ENABLED
 void count_VkDisplayPlanePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPlanePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PROPERTIES_KHR_ENABLED
 void count_VkDisplayPropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkDisplaySurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplaySurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_display_swapchain
+#ifdef GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
 void count_VkDisplayPresentInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPresentInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PRESENT_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_xlib_surface
+#ifdef GFXSTREAM_VK_XLIB_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkXlibSurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkXlibSurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_XLIB_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_xcb_surface
+#ifdef GFXSTREAM_VK_XCB_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkXcbSurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkXcbSurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_XCB_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_wayland_surface
+#ifdef GFXSTREAM_VK_WAYLAND_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkWaylandSurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWaylandSurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WAYLAND_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_android_surface
+#ifdef GFXSTREAM_VK_ANDROID_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkAndroidSurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAndroidSurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ANDROID_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_win32_surface
+#ifdef GFXSTREAM_VK_WIN32_SURFACE_CREATE_INFO_KHR_ENABLED
 void count_VkWin32SurfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWin32SurfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WIN32_SURFACE_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_sampler_mirror_clamp_to_edge
 #endif
 #ifdef VK_KHR_multiview
+#ifdef GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkRenderPassMultiviewCreateInfo, count_VkRenderPassMultiviewCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_MULTIVIEW_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceMultiviewFeatures, count_VkPhysicalDeviceMultiviewFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceMultiviewProperties, count_VkPhysicalDeviceMultiviewPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_get_physical_device_properties2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceFeatures2, count_VkPhysicalDeviceFeatures2KHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FEATURES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceProperties2, count_VkPhysicalDeviceProperties2KHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkFormatProperties2, count_VkFormatProperties2KHR);
 
+#endif // GFXSTREAM_VK_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageFormatProperties2, count_VkImageFormatProperties2KHR);
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceImageFormatInfo2, count_VkPhysicalDeviceImageFormatInfo2KHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkQueueFamilyProperties2, count_VkQueueFamilyProperties2KHR);
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceMemoryProperties2, count_VkPhysicalDeviceMemoryProperties2KHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSparseImageFormatProperties2, count_VkSparseImageFormatProperties2KHR);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_FORMAT_PROPERTIES2_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceSparseImageFormatInfo2, count_VkPhysicalDeviceSparseImageFormatInfo2KHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO2_ENABLED
 #endif
 #ifdef VK_KHR_device_group
+#ifdef GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkMemoryAllocateFlagsInfo, count_VkMemoryAllocateFlagsInfoKHR);
 
+#endif // GFXSTREAM_VK_MEMORY_ALLOCATE_FLAGS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceGroupRenderPassBeginInfo, count_VkDeviceGroupRenderPassBeginInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceGroupCommandBufferBeginInfo, count_VkDeviceGroupCommandBufferBeginInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceGroupSubmitInfo, count_VkDeviceGroupSubmitInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceGroupBindSparseInfo, count_VkDeviceGroupBindSparseInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_BIND_SPARSE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBindBufferMemoryDeviceGroupInfo, count_VkBindBufferMemoryDeviceGroupInfoKHR);
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBindImageMemoryDeviceGroupInfo, count_VkBindImageMemoryDeviceGroupInfoKHR);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO_ENABLED
 #endif
 #ifdef VK_KHR_shader_draw_parameters
 #endif
 #ifdef VK_KHR_maintenance1
 #endif
 #ifdef VK_KHR_device_group_creation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceGroupProperties, count_VkPhysicalDeviceGroupPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_GROUP_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceGroupDeviceCreateInfo, count_VkDeviceGroupDeviceCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_GROUP_DEVICE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_capabilities
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalMemoryProperties, count_VkExternalMemoryPropertiesKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceExternalImageFormatInfo, count_VkPhysicalDeviceExternalImageFormatInfoKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalImageFormatProperties, count_VkExternalImageFormatPropertiesKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceExternalBufferInfo, count_VkPhysicalDeviceExternalBufferInfoKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalBufferProperties, count_VkExternalBufferPropertiesKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_BUFFER_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceIDProperties, count_VkPhysicalDeviceIDPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IDPROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_memory
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalMemoryImageCreateInfo, count_VkExternalMemoryImageCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalMemoryBufferCreateInfo, count_VkExternalMemoryBufferCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_BUFFER_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExportMemoryAllocateInfo, count_VkExportMemoryAllocateInfoKHR);
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_win32
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkImportMemoryWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportMemoryWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkExportMemoryWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportMemoryWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_WIN32_HANDLE_PROPERTIES_KHR_ENABLED
 void count_VkMemoryWin32HandlePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryWin32HandlePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_WIN32_HANDLE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkMemoryGetWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryGetWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_memory_fd
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
 void count_VkImportMemoryFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportMemoryFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_FD_PROPERTIES_KHR_ENABLED
 void count_VkMemoryFdPropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryFdPropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_FD_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_FD_INFO_KHR_ENABLED
 void count_VkMemoryGetFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryGetFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_win32_keyed_mutex
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
 void count_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWin32KeyedMutexAcquireReleaseInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_capabilities
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceExternalSemaphoreInfo, count_VkPhysicalDeviceExternalSemaphoreInfoKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalSemaphoreProperties, count_VkExternalSemaphorePropertiesKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_SEMAPHORE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExportSemaphoreCreateInfo, count_VkExportSemaphoreCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_win32
+#ifdef GFXSTREAM_VK_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkImportSemaphoreWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportSemaphoreWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkExportSemaphoreWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportSemaphoreWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
 void count_VkD3D12FenceSubmitInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkD3D12FenceSubmitInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_D3_D12_FENCE_SUBMIT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkSemaphoreGetWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreGetWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_semaphore_fd
+#ifdef GFXSTREAM_VK_IMPORT_SEMAPHORE_FD_INFO_KHR_ENABLED
 void count_VkImportSemaphoreFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportSemaphoreFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_SEMAPHORE_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_GET_FD_INFO_KHR_ENABLED
 void count_VkSemaphoreGetFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSemaphoreGetFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_push_descriptor
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDevicePushDescriptorPropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePushDescriptorPropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_shader_float16_int8
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceShaderFloat16Int8Features, count_VkPhysicalDeviceShaderFloat16Int8FeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceShaderFloat16Int8Features, count_VkPhysicalDeviceFloat16Int8FeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_16bit_storage
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDevice16BitStorageFeatures, count_VkPhysicalDevice16BitStorageFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE16_BIT_STORAGE_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_incremental_present
+#ifdef GFXSTREAM_VK_RECT_LAYER_KHR_ENABLED
 void count_VkRectLayerKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRectLayerKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RECT_LAYER_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_REGION_KHR_ENABLED
 void count_VkPresentRegionKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentRegionKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_REGION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
 void count_VkPresentRegionsKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentRegionsKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_REGIONS_KHR_ENABLED
 #endif
 #ifdef VK_KHR_descriptor_update_template
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorUpdateTemplateEntry, count_VkDescriptorUpdateTemplateEntryKHR);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_ENTRY_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorUpdateTemplateCreateInfo, count_VkDescriptorUpdateTemplateCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_imageless_framebuffer
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceImagelessFramebufferFeatures, count_VkPhysicalDeviceImagelessFramebufferFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkFramebufferAttachmentsCreateInfo, count_VkFramebufferAttachmentsCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkFramebufferAttachmentImageInfo, count_VkFramebufferAttachmentImageInfoKHR);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkRenderPassAttachmentBeginInfo, count_VkRenderPassAttachmentBeginInfoKHR);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_ATTACHMENT_BEGIN_INFO_ENABLED
 #endif
 #ifdef VK_KHR_create_renderpass2
+#ifdef GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkRenderPassCreateInfo2, count_VkRenderPassCreateInfo2KHR);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_CREATE_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAttachmentDescription2, count_VkAttachmentDescription2KHR);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAttachmentReference2, count_VkAttachmentReference2KHR);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSubpassDescription2, count_VkSubpassDescription2KHR);
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSubpassDependency2, count_VkSubpassDependency2KHR);
 
+#endif // GFXSTREAM_VK_SUBPASS_DEPENDENCY2_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSubpassBeginInfo, count_VkSubpassBeginInfoKHR);
 
+#endif // GFXSTREAM_VK_SUBPASS_BEGIN_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSubpassEndInfo, count_VkSubpassEndInfoKHR);
 
+#endif // GFXSTREAM_VK_SUBPASS_END_INFO_ENABLED
 #endif
 #ifdef VK_KHR_shared_presentable_image
+#ifdef GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
 void count_VkSharedPresentSurfaceCapabilitiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSharedPresentSurfaceCapabilitiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_capabilities
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceExternalFenceInfo, count_VkPhysicalDeviceExternalFenceInfoKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExternalFenceProperties, count_VkExternalFencePropertiesKHR);
 
+#endif // GFXSTREAM_VK_EXTERNAL_FENCE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_external_fence
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkExportFenceCreateInfo, count_VkExportFenceCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_EXPORT_FENCE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_win32
+#ifdef GFXSTREAM_VK_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkImportFenceWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportFenceWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkExportFenceWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportFenceWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 void count_VkFenceGetWin32HandleInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFenceGetWin32HandleInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FENCE_GET_WIN32_HANDLE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_external_fence_fd
+#ifdef GFXSTREAM_VK_IMPORT_FENCE_FD_INFO_KHR_ENABLED
 void count_VkImportFenceFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportFenceFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_FENCE_FD_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_FENCE_GET_FD_INFO_KHR_ENABLED
 void count_VkFenceGetFdInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFenceGetFdInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FENCE_GET_FD_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_performance_query
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
 void count_VkPhysicalDevicePerformanceQueryFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePerformanceQueryFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDevicePerformanceQueryPropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePerformanceQueryPropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_KHR_ENABLED
 void count_VkPerformanceCounterKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceCounterKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_DESCRIPTION_KHR_ENABLED
 void count_VkPerformanceCounterDescriptionKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceCounterDescriptionKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_DESCRIPTION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
 void count_VkQueryPoolPerformanceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueryPoolPerformanceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_COUNTER_RESULT_KHR_ENABLED
 void count_VkPerformanceCounterResultKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceCounterResultKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_COUNTER_RESULT_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACQUIRE_PROFILING_LOCK_INFO_KHR_ENABLED
 void count_VkAcquireProfilingLockInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAcquireProfilingLockInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACQUIRE_PROFILING_LOCK_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
 void count_VkPerformanceQuerySubmitInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceQuerySubmitInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_QUERY_SUBMIT_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_maintenance2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDevicePointClippingProperties, count_VkPhysicalDevicePointClippingPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkRenderPassInputAttachmentAspectCreateInfo, count_VkRenderPassInputAttachmentAspectCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkInputAttachmentAspectReference, count_VkInputAttachmentAspectReferenceKHR);
 
+#endif // GFXSTREAM_VK_INPUT_ATTACHMENT_ASPECT_REFERENCE_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageViewUsageCreateInfo, count_VkImageViewUsageCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_USAGE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPipelineTessellationDomainOriginStateCreateInfo, count_VkPipelineTessellationDomainOriginStateCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_get_surface_capabilities2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SURFACE_INFO2_KHR_ENABLED
 void count_VkPhysicalDeviceSurfaceInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSurfaceInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SURFACE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES2_KHR_ENABLED
 void count_VkSurfaceCapabilities2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceCapabilities2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FORMAT2_KHR_ENABLED
 void count_VkSurfaceFormat2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceFormat2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_FORMAT2_KHR_ENABLED
 #endif
 #ifdef VK_KHR_variable_pointers
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceVariablePointersFeatures, count_VkPhysicalDeviceVariablePointerFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceVariablePointersFeatures, count_VkPhysicalDeviceVariablePointersFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_get_display_properties2
+#ifdef GFXSTREAM_VK_DISPLAY_PROPERTIES2_KHR_ENABLED
 void count_VkDisplayProperties2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayProperties2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES2_KHR_ENABLED
 void count_VkDisplayPlaneProperties2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPlaneProperties2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES2_KHR_ENABLED
 void count_VkDisplayModeProperties2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayModeProperties2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_MODE_PROPERTIES2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_INFO2_KHR_ENABLED
 void count_VkDisplayPlaneInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPlaneInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES2_KHR_ENABLED
 void count_VkDisplayPlaneCapabilities2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPlaneCapabilities2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_PLANE_CAPABILITIES2_KHR_ENABLED
 #endif
 #ifdef VK_KHR_dedicated_allocation
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkMemoryDedicatedRequirements, count_VkMemoryDedicatedRequirementsKHR);
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_REQUIREMENTS_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkMemoryDedicatedAllocateInfo, count_VkMemoryDedicatedAllocateInfoKHR);
 
+#endif // GFXSTREAM_VK_MEMORY_DEDICATED_ALLOCATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_storage_buffer_storage_class
 #endif
 #ifdef VK_KHR_relaxed_block_layout
 #endif
 #ifdef VK_KHR_get_memory_requirements2
+#ifdef GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBufferMemoryRequirementsInfo2, count_VkBufferMemoryRequirementsInfo2KHR);
 
+#endif // GFXSTREAM_VK_BUFFER_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageMemoryRequirementsInfo2, count_VkImageMemoryRequirementsInfo2KHR);
 
+#endif // GFXSTREAM_VK_IMAGE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageSparseMemoryRequirementsInfo2, count_VkImageSparseMemoryRequirementsInfo2KHR);
 
+#endif // GFXSTREAM_VK_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO2_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkMemoryRequirements2, count_VkMemoryRequirements2KHR);
 
+#endif // GFXSTREAM_VK_MEMORY_REQUIREMENTS2_ENABLED
+#ifdef GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSparseImageMemoryRequirements2, count_VkSparseImageMemoryRequirements2KHR);
 
+#endif // GFXSTREAM_VK_SPARSE_IMAGE_MEMORY_REQUIREMENTS2_ENABLED
 #endif
 #ifdef VK_KHR_image_format_list
+#ifdef GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageFormatListCreateInfo, count_VkImageFormatListCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_IMAGE_FORMAT_LIST_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_KHR_sampler_ycbcr_conversion
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSamplerYcbcrConversionCreateInfo, count_VkSamplerYcbcrConversionCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSamplerYcbcrConversionInfo, count_VkSamplerYcbcrConversionInfoKHR);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBindImagePlaneMemoryInfo, count_VkBindImagePlaneMemoryInfoKHR);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_PLANE_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImagePlaneMemoryRequirementsInfo, count_VkImagePlaneMemoryRequirementsInfoKHR);
 
+#endif // GFXSTREAM_VK_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceSamplerYcbcrConversionFeatures, count_VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSamplerYcbcrConversionImageFormatProperties, count_VkSamplerYcbcrConversionImageFormatPropertiesKHR);
 
+#endif // GFXSTREAM_VK_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_bind_memory2
+#ifdef GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBindBufferMemoryInfo, count_VkBindBufferMemoryInfoKHR);
 
+#endif // GFXSTREAM_VK_BIND_BUFFER_MEMORY_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBindImageMemoryInfo, count_VkBindImageMemoryInfoKHR);
 
+#endif // GFXSTREAM_VK_BIND_IMAGE_MEMORY_INFO_ENABLED
 #endif
 #ifdef VK_KHR_portability_subset
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
 void count_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePortabilitySubsetFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePortabilitySubsetPropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_maintenance3
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceMaintenance3Properties, count_VkPhysicalDeviceMaintenance3PropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorSetLayoutSupport, count_VkDescriptorSetLayoutSupportKHR);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_SUPPORT_ENABLED
 #endif
 #ifdef VK_KHR_draw_indirect_count
 #endif
 #ifdef VK_KHR_shader_subgroup_extended_types
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures, count_VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_8bit_storage
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDevice8BitStorageFeatures, count_VkPhysicalDevice8BitStorageFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE8_BIT_STORAGE_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_atomic_int64
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceShaderAtomicInt64Features, count_VkPhysicalDeviceShaderAtomicInt64FeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_clock
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceShaderClockFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderClockFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_driver_properties
+#ifdef GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkConformanceVersion, count_VkConformanceVersionKHR);
 
+#endif // GFXSTREAM_VK_CONFORMANCE_VERSION_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceDriverProperties, count_VkPhysicalDeviceDriverPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DRIVER_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_shader_float_controls
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceFloatControlsProperties, count_VkPhysicalDeviceFloatControlsPropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_depth_stencil_resolve
+#ifdef GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSubpassDescriptionDepthStencilResolve, count_VkSubpassDescriptionDepthStencilResolveKHR);
 
+#endif // GFXSTREAM_VK_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceDepthStencilResolveProperties, count_VkPhysicalDeviceDepthStencilResolvePropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES_ENABLED
 #endif
 #ifdef VK_KHR_swapchain_mutable_format
 #endif
 #ifdef VK_KHR_timeline_semaphore
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceTimelineSemaphoreFeatures, count_VkPhysicalDeviceTimelineSemaphoreFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceTimelineSemaphoreProperties, count_VkPhysicalDeviceTimelineSemaphorePropertiesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSemaphoreTypeCreateInfo, count_VkSemaphoreTypeCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_TYPE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkTimelineSemaphoreSubmitInfo, count_VkTimelineSemaphoreSubmitInfoKHR);
 
+#endif // GFXSTREAM_VK_TIMELINE_SEMAPHORE_SUBMIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSemaphoreWaitInfo, count_VkSemaphoreWaitInfoKHR);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_WAIT_INFO_ENABLED
+#ifdef GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSemaphoreSignalInfo, count_VkSemaphoreSignalInfoKHR);
 
+#endif // GFXSTREAM_VK_SEMAPHORE_SIGNAL_INFO_ENABLED
 #endif
 #ifdef VK_KHR_vulkan_memory_model
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceVulkanMemoryModelFeatures, count_VkPhysicalDeviceVulkanMemoryModelFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_shader_terminate_invocation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_fragment_shading_rate
+#ifdef GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
 void count_VkFragmentShadingRateAttachmentInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFragmentShadingRateAttachmentInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
 void count_VkPipelineFragmentShadingRateStateCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineFragmentShadingRateStateCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShadingRateFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShadingRatePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR_ENABLED
 void count_VkPhysicalDeviceFragmentShadingRateKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShadingRateKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR_ENABLED
 #endif
 #ifdef VK_KHR_spirv_1_4
 #endif
 #ifdef VK_KHR_surface_protected_capabilities
+#ifdef GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
 void count_VkSurfaceProtectedCapabilitiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceProtectedCapabilitiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_PROTECTED_CAPABILITIES_KHR_ENABLED
 #endif
 #ifdef VK_KHR_separate_depth_stencil_layouts
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures, count_VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAttachmentReferenceStencilLayout, count_VkAttachmentReferenceStencilLayoutKHR);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_REFERENCE_STENCIL_LAYOUT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAttachmentDescriptionStencilLayout, count_VkAttachmentDescriptionStencilLayoutKHR);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT_ENABLED
 #endif
 #ifdef VK_KHR_uniform_buffer_standard_layout
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceUniformBufferStandardLayoutFeatures, count_VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES_ENABLED
 #endif
 #ifdef VK_KHR_buffer_device_address
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceBufferDeviceAddressFeatures, count_VkPhysicalDeviceBufferDeviceAddressFeaturesKHR);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBufferDeviceAddressInfo, count_VkBufferDeviceAddressInfoKHR);
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBufferOpaqueCaptureAddressCreateInfo, count_VkBufferOpaqueCaptureAddressCreateInfoKHR);
 
+#endif // GFXSTREAM_VK_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkMemoryOpaqueCaptureAddressAllocateInfo, count_VkMemoryOpaqueCaptureAddressAllocateInfoKHR);
 
+#endif // GFXSTREAM_VK_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDeviceMemoryOpaqueCaptureAddressInfo, count_VkDeviceMemoryOpaqueCaptureAddressInfoKHR);
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO_ENABLED
 #endif
 #ifdef VK_KHR_deferred_host_operations
 #endif
 #ifdef VK_KHR_pipeline_executable_properties
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
 void count_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_INFO_KHR_ENABLED
 void count_VkPipelineInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_PROPERTIES_KHR_ENABLED
 void count_VkPipelineExecutablePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineExecutablePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_INFO_KHR_ENABLED
 void count_VkPipelineExecutableInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineExecutableInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_VALUE_KHR_ENABLED
 void count_VkPipelineExecutableStatisticValueKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineExecutableStatisticValueKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_VALUE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_KHR_ENABLED
 void count_VkPipelineExecutableStatisticKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineExecutableStatisticKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_STATISTIC_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR_ENABLED
 void count_VkPipelineExecutableInternalRepresentationKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineExecutableInternalRepresentationKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR_ENABLED
 #endif
 #ifdef VK_KHR_pipeline_library
+#ifdef GFXSTREAM_VK_PIPELINE_LIBRARY_CREATE_INFO_KHR_ENABLED
 void count_VkPipelineLibraryCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineLibraryCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_LIBRARY_CREATE_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_shader_non_semantic_info
 #endif
 #ifdef VK_KHR_copy_commands2
+#ifdef GFXSTREAM_VK_BUFFER_COPY2_KHR_ENABLED
 void count_VkBufferCopy2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferCopy2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_BUFFER_INFO2_KHR_ENABLED
 void count_VkCopyBufferInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyBufferInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_BUFFER_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_COPY2_KHR_ENABLED
 void count_VkImageCopy2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageCopy2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_IMAGE_INFO2_KHR_ENABLED
 void count_VkCopyImageInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyImageInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_IMAGE_COPY2_KHR_ENABLED
 void count_VkBufferImageCopy2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferImageCopy2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_IMAGE_COPY2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_BUFFER_TO_IMAGE_INFO2_KHR_ENABLED
 void count_VkCopyBufferToImageInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyBufferToImageInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_BUFFER_TO_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_IMAGE_TO_BUFFER_INFO2_KHR_ENABLED
 void count_VkCopyImageToBufferInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyImageToBufferInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_IMAGE_TO_BUFFER_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_BLIT2_KHR_ENABLED
 void count_VkImageBlit2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageBlit2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_BLIT2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_BLIT_IMAGE_INFO2_KHR_ENABLED
 void count_VkBlitImageInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBlitImageInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BLIT_IMAGE_INFO2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_RESOLVE2_KHR_ENABLED
 void count_VkImageResolve2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageResolve2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_RESOLVE2_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RESOLVE_IMAGE_INFO2_KHR_ENABLED
 void count_VkResolveImageInfo2KHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkResolveImageInfo2KHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RESOLVE_IMAGE_INFO2_KHR_ENABLED
 #endif
 #ifdef VK_ANDROID_native_buffer
+#ifdef GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
 void count_VkNativeBufferANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkNativeBufferANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_NATIVE_BUFFER_ANDROID_ENABLED
 #endif
 #ifdef VK_EXT_debug_report
+#ifdef GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
 void count_VkDebugReportCallbackCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugReportCallbackCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_glsl_shader
 #endif
@@ -2336,92 +3195,116 @@ void count_VkDebugReportCallbackCreateInfoEXT(
 #ifdef VK_IMG_filter_cubic
 #endif
 #ifdef VK_AMD_rasterization_order
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
 void count_VkPipelineRasterizationStateRasterizationOrderAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationStateRasterizationOrderAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_trinary_minmax
 #endif
 #ifdef VK_AMD_shader_explicit_vertex_parameter
 #endif
 #ifdef VK_EXT_debug_marker
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_OBJECT_NAME_INFO_EXT_ENABLED
 void count_VkDebugMarkerObjectNameInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugMarkerObjectNameInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_OBJECT_NAME_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_OBJECT_TAG_INFO_EXT_ENABLED
 void count_VkDebugMarkerObjectTagInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugMarkerObjectTagInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_OBJECT_TAG_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_MARKER_MARKER_INFO_EXT_ENABLED
 void count_VkDebugMarkerMarkerInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugMarkerMarkerInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_MARKER_MARKER_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_gcn_shader
 #endif
 #ifdef VK_NV_dedicated_allocation
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
 void count_VkDedicatedAllocationImageCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDedicatedAllocationImageCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
 void count_VkDedicatedAllocationBufferCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDedicatedAllocationBufferCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
 void count_VkDedicatedAllocationMemoryAllocateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDedicatedAllocationMemoryAllocateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_transform_feedback
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceTransformFeedbackFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTransformFeedbackFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceTransformFeedbackPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTransformFeedbackPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineRasterizationStateStreamCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationStateStreamCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NVX_image_view_handle
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_HANDLE_INFO_NVX_ENABLED
 void count_VkImageViewHandleInfoNVX(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageViewHandleInfoNVX* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_HANDLE_INFO_NVX_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_ADDRESS_PROPERTIES_NVX_ENABLED
 void count_VkImageViewAddressPropertiesNVX(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageViewAddressPropertiesNVX* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_ADDRESS_PROPERTIES_NVX_ENABLED
 #endif
 #ifdef VK_AMD_draw_indirect_count
 #endif
@@ -2432,230 +3315,290 @@ void count_VkImageViewAddressPropertiesNVX(
 #ifdef VK_AMD_shader_ballot
 #endif
 #ifdef VK_AMD_texture_gather_bias_lod
+#ifdef GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
 void count_VkTextureLODGatherFormatPropertiesAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkTextureLODGatherFormatPropertiesAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_TEXTURE_LODGATHER_FORMAT_PROPERTIES_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_info
+#ifdef GFXSTREAM_VK_SHADER_RESOURCE_USAGE_AMD_ENABLED
 void count_VkShaderResourceUsageAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkShaderResourceUsageAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHADER_RESOURCE_USAGE_AMD_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_STATISTICS_INFO_AMD_ENABLED
 void count_VkShaderStatisticsInfoAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkShaderStatisticsInfoAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHADER_STATISTICS_INFO_AMD_ENABLED
 #endif
 #ifdef VK_AMD_shader_image_load_store_lod
 #endif
 #ifdef VK_GGP_stream_descriptor_surface
+#ifdef GFXSTREAM_VK_STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP_ENABLED
 void count_VkStreamDescriptorSurfaceCreateInfoGGP(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkStreamDescriptorSurfaceCreateInfoGGP* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP_ENABLED
 #endif
 #ifdef VK_NV_corner_sampled_image
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceCornerSampledImageFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCornerSampledImageFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_IMG_format_pvrtc
 #endif
 #ifdef VK_NV_external_memory_capabilities
+#ifdef GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_NV_ENABLED
 void count_VkExternalImageFormatPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalImageFormatPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_IMAGE_FORMAT_PROPERTIES_NV_ENABLED
 #endif
 #ifdef VK_NV_external_memory
+#ifdef GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
 void count_VkExternalMemoryImageCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalMemoryImageCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
 void count_VkExportMemoryAllocateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportMemoryAllocateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_ALLOCATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_external_memory_win32
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 void count_VkImportMemoryWin32HandleInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportMemoryWin32HandleInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 void count_VkExportMemoryWin32HandleInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExportMemoryWin32HandleInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_win32_keyed_mutex
+#ifdef GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
 void count_VkWin32KeyedMutexAcquireReleaseInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWin32KeyedMutexAcquireReleaseInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_validation_flags
+#ifdef GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
 void count_VkValidationFlagsEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkValidationFlagsEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VALIDATION_FLAGS_EXT_ENABLED
 #endif
 #ifdef VK_NN_vi_surface
+#ifdef GFXSTREAM_VK_VI_SURFACE_CREATE_INFO_NN_ENABLED
 void count_VkViSurfaceCreateInfoNN(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkViSurfaceCreateInfoNN* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VI_SURFACE_CREATE_INFO_NN_ENABLED
 #endif
 #ifdef VK_EXT_shader_subgroup_ballot
 #endif
 #ifdef VK_EXT_shader_subgroup_vote
 #endif
 #ifdef VK_EXT_texture_compression_astc_hdr
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTCHDRFEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_astc_decode_mode
+#ifdef GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
 void count_VkImageViewASTCDecodeModeEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageViewASTCDecodeModeEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_VIEW_ASTCDECODE_MODE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceASTCDecodeFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceASTCDecodeFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ASTCDECODE_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_conditional_rendering
+#ifdef GFXSTREAM_VK_CONDITIONAL_RENDERING_BEGIN_INFO_EXT_ENABLED
 void count_VkConditionalRenderingBeginInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkConditionalRenderingBeginInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CONDITIONAL_RENDERING_BEGIN_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceConditionalRenderingFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
 void count_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandBufferInheritanceConditionalRenderingInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_clip_space_w_scaling
+#ifdef GFXSTREAM_VK_VIEWPORT_WSCALING_NV_ENABLED
 void count_VkViewportWScalingNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkViewportWScalingNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VIEWPORT_WSCALING_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineViewportWScalingStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportWScalingStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_WSCALING_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_direct_mode_display
 #endif
 #ifdef VK_EXT_acquire_xlib_display
 #endif
 #ifdef VK_EXT_display_surface_counter
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES2_EXT_ENABLED
 void count_VkSurfaceCapabilities2EXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceCapabilities2EXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES2_EXT_ENABLED
 #endif
 #ifdef VK_EXT_display_control
+#ifdef GFXSTREAM_VK_DISPLAY_POWER_INFO_EXT_ENABLED
 void count_VkDisplayPowerInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayPowerInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_POWER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_EVENT_INFO_EXT_ENABLED
 void count_VkDeviceEventInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceEventInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_EVENT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DISPLAY_EVENT_INFO_EXT_ENABLED
 void count_VkDisplayEventInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayEventInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_EVENT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
 void count_VkSwapchainCounterCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSwapchainCounterCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_COUNTER_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_display_timing
+#ifdef GFXSTREAM_VK_REFRESH_CYCLE_DURATION_GOOGLE_ENABLED
 void count_VkRefreshCycleDurationGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRefreshCycleDurationGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_REFRESH_CYCLE_DURATION_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PAST_PRESENTATION_TIMING_GOOGLE_ENABLED
 void count_VkPastPresentationTimingGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPastPresentationTimingGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PAST_PRESENTATION_TIMING_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_TIME_GOOGLE_ENABLED
 void count_VkPresentTimeGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentTimeGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_TIME_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
 void count_VkPresentTimesInfoGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentTimesInfoGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_TIMES_INFO_GOOGLE_ENABLED
 #endif
 #ifdef VK_NV_sample_mask_override_coverage
 #endif
@@ -2664,100 +3607,126 @@ void count_VkPresentTimesInfoGOOGLE(
 #ifdef VK_NV_viewport_array2
 #endif
 #ifdef VK_NVX_multiview_per_view_attributes
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
 void count_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX_ENABLED
 #endif
 #ifdef VK_NV_viewport_swizzle
+#ifdef GFXSTREAM_VK_VIEWPORT_SWIZZLE_NV_ENABLED
 void count_VkViewportSwizzleNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkViewportSwizzleNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VIEWPORT_SWIZZLE_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineViewportSwizzleStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportSwizzleStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_discard_rectangles
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDiscardRectanglePropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineDiscardRectangleStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineDiscardRectangleStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_conservative_rasterization
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceConservativeRasterizationPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationConservativeStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_depth_clip_enable
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceDepthClipEnableFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDepthClipEnableFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationDepthClipStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_swapchain_colorspace
 #endif
 #ifdef VK_EXT_hdr_metadata
+#ifdef GFXSTREAM_VK_XYCOLOR_EXT_ENABLED
 void count_VkXYColorEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkXYColorEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_XYCOLOR_EXT_ENABLED
+#ifdef GFXSTREAM_VK_HDR_METADATA_EXT_ENABLED
 void count_VkHdrMetadataEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkHdrMetadataEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_HDR_METADATA_EXT_ENABLED
 #endif
 #ifdef VK_MVK_ios_surface
+#ifdef GFXSTREAM_VK_IOSSURFACE_CREATE_INFO_MVK_ENABLED
 void count_VkIOSSurfaceCreateInfoMVK(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkIOSSurfaceCreateInfoMVK* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IOSSURFACE_CREATE_INFO_MVK_ENABLED
 #endif
 #ifdef VK_MVK_macos_surface
+#ifdef GFXSTREAM_VK_MAC_OSSURFACE_CREATE_INFO_MVK_ENABLED
 void count_VkMacOSSurfaceCreateInfoMVK(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMacOSSurfaceCreateInfoMVK* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MAC_OSSURFACE_CREATE_INFO_MVK_ENABLED
 #endif
 #ifdef VK_MVK_moltenvk
 #endif
@@ -2766,80 +3735,106 @@ void count_VkMacOSSurfaceCreateInfoMVK(
 #ifdef VK_EXT_queue_family_foreign
 #endif
 #ifdef VK_EXT_debug_utils
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_LABEL_EXT_ENABLED
 void count_VkDebugUtilsLabelEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugUtilsLabelEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_LABEL_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_OBJECT_NAME_INFO_EXT_ENABLED
 void count_VkDebugUtilsObjectNameInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugUtilsObjectNameInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_OBJECT_NAME_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT_ENABLED
 void count_VkDebugUtilsMessengerCallbackDataEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugUtilsMessengerCallbackDataEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
 void count_VkDebugUtilsMessengerCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugUtilsMessengerCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEBUG_UTILS_OBJECT_TAG_INFO_EXT_ENABLED
 void count_VkDebugUtilsObjectTagInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDebugUtilsObjectTagInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEBUG_UTILS_OBJECT_TAG_INFO_EXT_ENABLED
 #endif
 #ifdef VK_ANDROID_external_memory_android_hardware_buffer
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
 void count_VkAndroidHardwareBufferUsageANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAndroidHardwareBufferUsageANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID_ENABLED
 void count_VkAndroidHardwareBufferPropertiesANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAndroidHardwareBufferPropertiesANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
 void count_VkAndroidHardwareBufferFormatPropertiesANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAndroidHardwareBufferFormatPropertiesANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
 void count_VkImportAndroidHardwareBufferInfoANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportAndroidHardwareBufferInfoANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
 void count_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryGetAndroidHardwareBufferInfoANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID_ENABLED
+#ifdef GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
 void count_VkExternalFormatANDROID(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkExternalFormatANDROID* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_EXTERNAL_FORMAT_ANDROID_ENABLED
 #endif
 #ifdef VK_EXT_sampler_filter_minmax
+#ifdef GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkSamplerReductionModeCreateInfo, count_VkSamplerReductionModeCreateInfoEXT);
 
+#endif // GFXSTREAM_VK_SAMPLER_REDUCTION_MODE_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceSamplerFilterMinmaxProperties, count_VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES_ENABLED
 #endif
 #ifdef VK_AMD_gpu_shader_int16
 #endif
@@ -2848,1398 +3843,1822 @@ DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceSamplerFilterMinmaxProperties, count
 #ifdef VK_AMD_shader_fragment_mask
 #endif
 #ifdef VK_EXT_inline_uniform_block
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceInlineUniformBlockFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceInlineUniformBlockPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
 void count_VkWriteDescriptorSetInlineUniformBlockEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWriteDescriptorSetInlineUniformBlockEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
 void count_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDescriptorPoolInlineUniformBlockCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_stencil_export
 #endif
 #ifdef VK_EXT_sample_locations
+#ifdef GFXSTREAM_VK_SAMPLE_LOCATION_EXT_ENABLED
 void count_VkSampleLocationEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSampleLocationEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLE_LOCATION_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
 void count_VkSampleLocationsInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSampleLocationsInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLE_LOCATIONS_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_ATTACHMENT_SAMPLE_LOCATIONS_EXT_ENABLED
 void count_VkAttachmentSampleLocationsEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAttachmentSampleLocationsEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ATTACHMENT_SAMPLE_LOCATIONS_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SUBPASS_SAMPLE_LOCATIONS_EXT_ENABLED
 void count_VkSubpassSampleLocationsEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSubpassSampleLocationsEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SUBPASS_SAMPLE_LOCATIONS_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
 void count_VkRenderPassSampleLocationsBeginInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassSampleLocationsBeginInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineSampleLocationsStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineSampleLocationsStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSampleLocationsPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MULTISAMPLE_PROPERTIES_EXT_ENABLED
 void count_VkMultisamplePropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMultisamplePropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MULTISAMPLE_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_blend_operation_advanced
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineColorBlendAdvancedStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_fragment_coverage_to_color
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineCoverageToColorStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCoverageToColorStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_framebuffer_mixed_samples
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineCoverageModulationStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCoverageModulationStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_fill_rectangle
 #endif
 #ifdef VK_NV_shader_sm_builtins
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderSMBuiltinsPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderSMBuiltinsFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_SMBUILTINS_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_EXT_post_depth_coverage
 #endif
 #ifdef VK_EXT_image_drm_format_modifier
+#ifdef GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 void count_VkDrmFormatModifierPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDrmFormatModifierPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
 void count_VkDrmFormatModifierPropertiesListEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDrmFormatModifierPropertiesListEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
 void count_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceImageDrmFormatModifierInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
 void count_VkImageDrmFormatModifierListCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageDrmFormatModifierListCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
 void count_VkImageDrmFormatModifierExplicitCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageDrmFormatModifierExplicitCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 void count_VkImageDrmFormatModifierPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImageDrmFormatModifierPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_validation_cache
+#ifdef GFXSTREAM_VK_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 void count_VkValidationCacheCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkValidationCacheCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 void count_VkShaderModuleValidationCacheCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkShaderModuleValidationCacheCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_descriptor_indexing
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorSetLayoutBindingFlagsCreateInfo, count_VkDescriptorSetLayoutBindingFlagsCreateInfoEXT);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceDescriptorIndexingFeatures, count_VkPhysicalDeviceDescriptorIndexingFeaturesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceDescriptorIndexingProperties, count_VkPhysicalDeviceDescriptorIndexingPropertiesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorSetVariableDescriptorCountAllocateInfo, count_VkDescriptorSetVariableDescriptorCountAllocateInfoEXT);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO_ENABLED
+#ifdef GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkDescriptorSetVariableDescriptorCountLayoutSupport, count_VkDescriptorSetVariableDescriptorCountLayoutSupportEXT);
 
+#endif // GFXSTREAM_VK_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT_ENABLED
 #endif
 #ifdef VK_EXT_shader_viewport_index_layer
 #endif
 #ifdef VK_NV_shading_rate_image
+#ifdef GFXSTREAM_VK_SHADING_RATE_PALETTE_NV_ENABLED
 void count_VkShadingRatePaletteNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkShadingRatePaletteNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SHADING_RATE_PALETTE_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineViewportShadingRateImageStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportShadingRateImageStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceShadingRateImageFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShadingRateImageFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceShadingRateImagePropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShadingRateImagePropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_COARSE_SAMPLE_LOCATION_NV_ENABLED
 void count_VkCoarseSampleLocationNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCoarseSampleLocationNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COARSE_SAMPLE_LOCATION_NV_ENABLED
+#ifdef GFXSTREAM_VK_COARSE_SAMPLE_ORDER_CUSTOM_NV_ENABLED
 void count_VkCoarseSampleOrderCustomNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCoarseSampleOrderCustomNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COARSE_SAMPLE_ORDER_CUSTOM_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportCoarseSampleOrderStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_NV_ray_tracing
+#ifdef GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV_ENABLED
 void count_VkRayTracingShaderGroupCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRayTracingShaderGroupCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_NV_ENABLED
 void count_VkRayTracingPipelineCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRayTracingPipelineCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_TRIANGLES_NV_ENABLED
 void count_VkGeometryTrianglesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeometryTrianglesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GEOMETRY_TRIANGLES_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_AABBNV_ENABLED
 void count_VkGeometryAABBNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeometryAABBNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GEOMETRY_AABBNV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_DATA_NV_ENABLED
 void count_VkGeometryDataNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeometryDataNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GEOMETRY_DATA_NV_ENABLED
+#ifdef GFXSTREAM_VK_GEOMETRY_NV_ENABLED
 void count_VkGeometryNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeometryNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GEOMETRY_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INFO_NV_ENABLED
 void count_VkAccelerationStructureInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_NV_ENABLED
 void count_VkAccelerationStructureCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV_ENABLED
 void count_VkBindAccelerationStructureMemoryInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindAccelerationStructureMemoryInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
 void count_VkWriteDescriptorSetAccelerationStructureNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWriteDescriptorSetAccelerationStructureNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 void count_VkAccelerationStructureMemoryRequirementsInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureMemoryRequirementsInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceRayTracingPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRayTracingPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
 void count_VkTransformMatrixKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkTransformMatrixKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
+#ifdef GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkTransformMatrixKHR, count_VkTransformMatrixNV);
 
+#endif // GFXSTREAM_VK_TRANSFORM_MATRIX_KHR_ENABLED
+#ifdef GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
 void count_VkAabbPositionsKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAabbPositionsKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAabbPositionsKHR, count_VkAabbPositionsNV);
 
+#endif // GFXSTREAM_VK_AABB_POSITIONS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
 void count_VkAccelerationStructureInstanceKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureInstanceKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkAccelerationStructureInstanceKHR, count_VkAccelerationStructureInstanceNV);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_INSTANCE_KHR_ENABLED
 #endif
 #ifdef VK_NV_representative_fragment_test
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRepresentativeFragmentTestStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_filter_cubic
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
 void count_VkPhysicalDeviceImageViewImageFormatInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceImageViewImageFormatInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
 void count_VkFilterCubicImageViewImageFormatPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFilterCubicImageViewImageFormatPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_shader_resolve
 #endif
 #ifdef VK_EXT_global_priority
+#ifdef GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
 void count_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceQueueGlobalPriorityCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_external_memory_host
+#ifdef GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
 void count_VkImportMemoryHostPointerInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportMemoryHostPointerInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_MEMORY_HOST_POINTER_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_HOST_POINTER_PROPERTIES_EXT_ENABLED
 void count_VkMemoryHostPointerPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryHostPointerPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_HOST_POINTER_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExternalMemoryHostPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_AMD_buffer_marker
 #endif
 #ifdef VK_AMD_pipeline_compiler_control
+#ifdef GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
 void count_VkPipelineCompilerControlCreateInfoAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCompilerControlCreateInfoAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_EXT_calibrated_timestamps
+#ifdef GFXSTREAM_VK_CALIBRATED_TIMESTAMP_INFO_EXT_ENABLED
 void count_VkCalibratedTimestampInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCalibratedTimestampInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CALIBRATED_TIMESTAMP_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_shader_core_properties
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
 void count_VkPhysicalDeviceShaderCorePropertiesAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderCorePropertiesAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD_ENABLED
 #endif
 #ifdef VK_AMD_memory_overallocation_behavior
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
 void count_VkDeviceMemoryOverallocationCreateInfoAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceMemoryOverallocationCreateInfoAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_EXT_vertex_attribute_divisor
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_VERTEX_INPUT_BINDING_DIVISOR_DESCRIPTION_EXT_ENABLED
 void count_VkVertexInputBindingDivisorDescriptionEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkVertexInputBindingDivisorDescriptionEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VERTEX_INPUT_BINDING_DIVISOR_DESCRIPTION_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineVertexInputDivisorStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_GGP_frame_token
+#ifdef GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
 void count_VkPresentFrameTokenGGP(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPresentFrameTokenGGP* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRESENT_FRAME_TOKEN_GGP_ENABLED
 #endif
 #ifdef VK_EXT_pipeline_creation_feedback
+#ifdef GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_EXT_ENABLED
 void count_VkPipelineCreationFeedbackEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCreationFeedbackEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineCreationFeedbackCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCreationFeedbackCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_CREATION_FEEDBACK_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_shader_subgroup_partitioned
 #endif
 #ifdef VK_NV_compute_shader_derivatives
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceComputeShaderDerivativesFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_mesh_shader
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceMeshShaderFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMeshShaderFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceMeshShaderPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMeshShaderPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DRAW_MESH_TASKS_INDIRECT_COMMAND_NV_ENABLED
 void count_VkDrawMeshTasksIndirectCommandNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDrawMeshTasksIndirectCommandNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DRAW_MESH_TASKS_INDIRECT_COMMAND_NV_ENABLED
 #endif
 #ifdef VK_NV_fragment_shader_barycentric
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_shader_image_footprint
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceShaderImageFootprintFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderImageFootprintFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_FOOTPRINT_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_scissor_exclusive
+#ifdef GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineViewportExclusiveScissorStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineViewportExclusiveScissorStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceExclusiveScissorFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExclusiveScissorFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_NV_device_diagnostic_checkpoints
+#ifdef GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
 void count_VkQueueFamilyCheckpointPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueueFamilyCheckpointPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_CHECKPOINT_DATA_NV_ENABLED
 void count_VkCheckpointDataNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCheckpointDataNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_CHECKPOINT_DATA_NV_ENABLED
 #endif
 #ifdef VK_INTEL_shader_integer_functions2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
 void count_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS2_FEATURES_INTEL_ENABLED
 #endif
 #ifdef VK_INTEL_performance_query
+#ifdef GFXSTREAM_VK_PERFORMANCE_VALUE_DATA_INTEL_ENABLED
 void count_VkPerformanceValueDataINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceValueDataINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_VALUE_DATA_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_VALUE_INTEL_ENABLED
 void count_VkPerformanceValueINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceValueINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_VALUE_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_INITIALIZE_PERFORMANCE_API_INFO_INTEL_ENABLED
 void count_VkInitializePerformanceApiInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkInitializePerformanceApiInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INITIALIZE_PERFORMANCE_API_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
 void count_VkQueryPoolPerformanceQueryCreateInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkQueryPoolPerformanceQueryCreateInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkQueryPoolPerformanceQueryCreateInfoINTEL, count_VkQueryPoolCreateInfoINTEL);
 
+#endif // GFXSTREAM_VK_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_MARKER_INFO_INTEL_ENABLED
 void count_VkPerformanceMarkerInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceMarkerInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_MARKER_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_STREAM_MARKER_INFO_INTEL_ENABLED
 void count_VkPerformanceStreamMarkerInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceStreamMarkerInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_STREAM_MARKER_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_OVERRIDE_INFO_INTEL_ENABLED
 void count_VkPerformanceOverrideInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceOverrideInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_OVERRIDE_INFO_INTEL_ENABLED
+#ifdef GFXSTREAM_VK_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL_ENABLED
 void count_VkPerformanceConfigurationAcquireInfoINTEL(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPerformanceConfigurationAcquireInfoINTEL* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL_ENABLED
 #endif
 #ifdef VK_EXT_pci_bus_info
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDevicePCIBusInfoPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePCIBusInfoPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PCIBUS_INFO_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_AMD_display_native_hdr
+#ifdef GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
 void count_VkDisplayNativeHdrSurfaceCapabilitiesAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDisplayNativeHdrSurfaceCapabilitiesAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD_ENABLED
+#ifdef GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
 void count_VkSwapchainDisplayNativeHdrCreateInfoAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSwapchainDisplayNativeHdrCreateInfoAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD_ENABLED
 #endif
 #ifdef VK_FUCHSIA_imagepipe_surface
+#ifdef GFXSTREAM_VK_IMAGE_PIPE_SURFACE_CREATE_INFO_FUCHSIA_ENABLED
 void count_VkImagePipeSurfaceCreateInfoFUCHSIA(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImagePipeSurfaceCreateInfoFUCHSIA* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMAGE_PIPE_SURFACE_CREATE_INFO_FUCHSIA_ENABLED
 #endif
 #ifdef VK_EXT_metal_surface
+#ifdef GFXSTREAM_VK_METAL_SURFACE_CREATE_INFO_EXT_ENABLED
 void count_VkMetalSurfaceCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMetalSurfaceCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_METAL_SURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_fragment_density_map
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceFragmentDensityMapFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentDensityMapFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceFragmentDensityMapPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentDensityMapPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
 void count_VkRenderPassFragmentDensityMapCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassFragmentDensityMapCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_scalar_block_layout
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceScalarBlockLayoutFeatures, count_VkPhysicalDeviceScalarBlockLayoutFeaturesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_ENABLED
 #endif
 #ifdef VK_GOOGLE_hlsl_functionality1
 #endif
 #ifdef VK_GOOGLE_decorate_string
 #endif
 #ifdef VK_EXT_subgroup_size_control
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSubgroupSizeControlFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceSubgroupSizeControlPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_AMD_shader_core_properties2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
 void count_VkPhysicalDeviceShaderCoreProperties2AMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderCoreProperties2AMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES2_AMD_ENABLED
 #endif
 #ifdef VK_AMD_device_coherent_memory
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
 void count_VkPhysicalDeviceCoherentMemoryFeaturesAMD(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCoherentMemoryFeaturesAMD* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COHERENT_MEMORY_FEATURES_AMD_ENABLED
 #endif
 #ifdef VK_EXT_shader_image_atomic_int64
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_IMAGE_ATOMIC_INT64_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_memory_budget
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceMemoryBudgetPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMemoryBudgetPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_memory_priority
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceMemoryPriorityFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceMemoryPriorityFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
 void count_VkMemoryPriorityAllocateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkMemoryPriorityAllocateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_MEMORY_PRIORITY_ALLOCATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_NV_dedicated_allocation_image_aliasing
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV_ENABLED
 #endif
 #ifdef VK_EXT_buffer_device_address
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceBufferDeviceAddressFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT, count_VkPhysicalDeviceBufferAddressFeaturesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkBufferDeviceAddressInfo, count_VkBufferDeviceAddressInfoEXT);
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_INFO_ENABLED
+#ifdef GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
 void count_VkBufferDeviceAddressCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBufferDeviceAddressCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_tooling_info
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TOOL_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceToolPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceToolPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TOOL_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_separate_stencil_usage
+#ifdef GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkImageStencilUsageCreateInfo, count_VkImageStencilUsageCreateInfoEXT);
 
+#endif // GFXSTREAM_VK_IMAGE_STENCIL_USAGE_CREATE_INFO_ENABLED
 #endif
 #ifdef VK_EXT_validation_features
+#ifdef GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
 void count_VkValidationFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkValidationFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_VALIDATION_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_cooperative_matrix
+#ifdef GFXSTREAM_VK_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 void count_VkCooperativeMatrixPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCooperativeMatrixPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceCooperativeMatrixFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCooperativeMatrixFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCooperativeMatrixPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV_ENABLED
 #endif
 #ifdef VK_NV_coverage_reduction_mode
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceCoverageReductionModeFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCoverageReductionModeFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineCoverageReductionStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineCoverageReductionStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV_ENABLED
 void count_VkFramebufferMixedSamplesCombinationNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkFramebufferMixedSamplesCombinationNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV_ENABLED
 #endif
 #ifdef VK_EXT_fragment_shader_interlock
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_ycbcr_image_arrays
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceYcbcrImageArraysFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_full_screen_exclusive
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
 void count_VkSurfaceFullScreenExclusiveInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceFullScreenExclusiveInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
 void count_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceCapabilitiesFullScreenExclusiveEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT_ENABLED
+#ifdef GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
 void count_VkSurfaceFullScreenExclusiveWin32InfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSurfaceFullScreenExclusiveWin32InfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_headless_surface
+#ifdef GFXSTREAM_VK_HEADLESS_SURFACE_CREATE_INFO_EXT_ENABLED
 void count_VkHeadlessSurfaceCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkHeadlessSurfaceCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_HEADLESS_SURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_line_rasterization
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceLineRasterizationFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceLineRasterizationFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceLineRasterizationPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceLineRasterizationPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
 void count_VkPipelineRasterizationLineStateCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineRasterizationLineStateCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_atomic_float
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderAtomicFloatFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_host_query_reset
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
 DEFINE_ALIAS_FUNCTION(count_VkPhysicalDeviceHostQueryResetFeatures, count_VkPhysicalDeviceHostQueryResetFeaturesEXT);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_ENABLED
 #endif
 #ifdef VK_EXT_index_type_uint8
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceIndexTypeUint8FeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_extended_dynamic_state
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceExtendedDynamicStateFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_shader_demote_to_helper_invocation
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_device_generated_commands
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_SHADER_GROUP_CREATE_INFO_NV_ENABLED
 void count_VkGraphicsShaderGroupCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGraphicsShaderGroupCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GRAPHICS_SHADER_GROUP_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
 void count_VkGraphicsPipelineShaderGroupsCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGraphicsPipelineShaderGroupsCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_SHADER_GROUP_INDIRECT_COMMAND_NV_ENABLED
 void count_VkBindShaderGroupIndirectCommandNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindShaderGroupIndirectCommandNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_SHADER_GROUP_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_INDEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
 void count_VkBindIndexBufferIndirectCommandNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindIndexBufferIndirectCommandNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_INDEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_BIND_VERTEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
 void count_VkBindVertexBufferIndirectCommandNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkBindVertexBufferIndirectCommandNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_BIND_VERTEX_BUFFER_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_SET_STATE_FLAGS_INDIRECT_COMMAND_NV_ENABLED
 void count_VkSetStateFlagsIndirectCommandNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSetStateFlagsIndirectCommandNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SET_STATE_FLAGS_INDIRECT_COMMAND_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_STREAM_NV_ENABLED
 void count_VkIndirectCommandsStreamNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkIndirectCommandsStreamNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_STREAM_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_TOKEN_NV_ENABLED
 void count_VkIndirectCommandsLayoutTokenNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkIndirectCommandsLayoutTokenNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_TOKEN_NV_ENABLED
+#ifdef GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV_ENABLED
 void count_VkIndirectCommandsLayoutCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkIndirectCommandsLayoutCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GENERATED_COMMANDS_INFO_NV_ENABLED
 void count_VkGeneratedCommandsInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeneratedCommandsInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GENERATED_COMMANDS_INFO_NV_ENABLED
+#ifdef GFXSTREAM_VK_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 void count_VkGeneratedCommandsMemoryRequirementsInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkGeneratedCommandsMemoryRequirementsInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_texel_buffer_alignment
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_transform
+#ifdef GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
 void count_VkRenderPassTransformBeginInfoQCOM(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRenderPassTransformBeginInfoQCOM* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM_ENABLED
+#ifdef GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
 void count_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCommandBufferInheritanceRenderPassTransformInfoQCOM* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM_ENABLED
 #endif
 #ifdef VK_EXT_device_memory_report
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDeviceMemoryReportFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT_ENABLED
 void count_VkDeviceMemoryReportCallbackDataEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceMemoryReportCallbackDataEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
 void count_VkDeviceDeviceMemoryReportCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceDeviceMemoryReportCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_robustness2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceRobustness2FeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRobustness2FeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceRobustness2PropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRobustness2PropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ROBUSTNESS2_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_custom_border_color
+#ifdef GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
 void count_VkSamplerCustomBorderColorCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkSamplerCustomBorderColorCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceCustomBorderColorPropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCustomBorderColorPropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceCustomBorderColorFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_user_type
 #endif
 #ifdef VK_EXT_private_data
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
 void count_VkPhysicalDevicePrivateDataFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePrivateDataFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
 void count_VkDevicePrivateDataCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDevicePrivateDataCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PRIVATE_DATA_SLOT_CREATE_INFO_EXT_ENABLED
 void count_VkPrivateDataSlotCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPrivateDataSlotCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PRIVATE_DATA_SLOT_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_EXT_pipeline_creation_cache_control
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
 void count_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_NV_device_diagnostics_config
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceDiagnosticsConfigFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
 void count_VkDeviceDiagnosticsConfigCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceDiagnosticsConfigCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_QCOM_render_pass_store_ops
 #endif
 #ifdef VK_NV_fragment_shading_rate_enums
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
 void count_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
 void count_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV_ENABLED
+#ifdef GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
 void count_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPipelineFragmentShadingRateEnumStateCreateInfoNV* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV_ENABLED
 #endif
 #ifdef VK_EXT_fragment_density_map2
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentDensityMap2FeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_FEATURES_EXT_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
 void count_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceFragmentDensityMap2PropertiesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP2_PROPERTIES_EXT_ENABLED
 #endif
 #ifdef VK_QCOM_rotated_copy_commands
+#ifdef GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
 void count_VkCopyCommandTransformInfoQCOM(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyCommandTransformInfoQCOM* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_COMMAND_TRANSFORM_INFO_QCOM_ENABLED
 #endif
 #ifdef VK_EXT_image_robustness
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
 void count_VkPhysicalDeviceImageRobustnessFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceImageRobustnessFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_4444_formats
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
 void count_VkPhysicalDevice4444FormatsFeaturesEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDevice4444FormatsFeaturesEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE4444_FORMATS_FEATURES_EXT_ENABLED
 #endif
 #ifdef VK_EXT_directfb_surface
+#ifdef GFXSTREAM_VK_DIRECT_FBSURFACE_CREATE_INFO_EXT_ENABLED
 void count_VkDirectFBSurfaceCreateInfoEXT(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDirectFBSurfaceCreateInfoEXT* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DIRECT_FBSURFACE_CREATE_INFO_EXT_ENABLED
 #endif
 #ifdef VK_GOOGLE_gfxstream
+#ifdef GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
 void count_VkImportColorBufferGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportColorBufferGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_COLOR_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
 void count_VkImportBufferGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportBufferGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_BUFFER_GOOGLE_ENABLED
+#ifdef GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
 void count_VkImportPhysicalAddressGOOGLE(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkImportPhysicalAddressGOOGLE* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_IMPORT_PHYSICAL_ADDRESS_GOOGLE_ENABLED
 #endif
 #ifdef VK_KHR_acceleration_structure
+#ifdef GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_KHR_ENABLED
 void count_VkDeviceOrHostAddressKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceOrHostAddressKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_KHR_ENABLED
+#ifdef GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_CONST_KHR_ENABLED
 void count_VkDeviceOrHostAddressConstKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkDeviceOrHostAddressConstKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_DEVICE_OR_HOST_ADDRESS_CONST_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_RANGE_INFO_KHR_ENABLED
 void count_VkAccelerationStructureBuildRangeInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureBuildRangeInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_RANGE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR_ENABLED
 void count_VkAccelerationStructureGeometryTrianglesDataKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureGeometryTrianglesDataKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR_ENABLED
 void count_VkAccelerationStructureGeometryAabbsDataKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureGeometryAabbsDataKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR_ENABLED
 void count_VkAccelerationStructureGeometryInstancesDataKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureGeometryInstancesDataKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_DATA_KHR_ENABLED
 void count_VkAccelerationStructureGeometryDataKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureGeometryDataKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_DATA_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_KHR_ENABLED
 void count_VkAccelerationStructureGeometryKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureGeometryKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_GEOMETRY_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR_ENABLED
 void count_VkAccelerationStructureBuildGeometryInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureBuildGeometryInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_KHR_ENABLED
 void count_VkAccelerationStructureCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
 void count_VkWriteDescriptorSetAccelerationStructureKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkWriteDescriptorSetAccelerationStructureKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceAccelerationStructureFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceAccelerationStructureFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDeviceAccelerationStructurePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceAccelerationStructurePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR_ENABLED
 void count_VkAccelerationStructureDeviceAddressInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureDeviceAddressInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_VERSION_INFO_KHR_ENABLED
 void count_VkAccelerationStructureVersionInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureVersionInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_VERSION_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR_ENABLED
 void count_VkCopyAccelerationStructureToMemoryInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyAccelerationStructureToMemoryInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
 void count_VkCopyMemoryToAccelerationStructureInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyMemoryToAccelerationStructureInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
 void count_VkCopyAccelerationStructureInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkCopyAccelerationStructureInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_COPY_ACCELERATION_STRUCTURE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR_ENABLED
 void count_VkAccelerationStructureBuildSizesInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkAccelerationStructureBuildSizesInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR_ENABLED
 #endif
 #ifdef VK_KHR_ray_tracing_pipeline
+#ifdef GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR_ENABLED
 void count_VkRayTracingShaderGroupCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRayTracingShaderGroupCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR_ENABLED
 void count_VkRayTracingPipelineInterfaceCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRayTracingPipelineInterfaceCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_KHR_ENABLED
 void count_VkRayTracingPipelineCreateInfoKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkRayTracingPipelineCreateInfoKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_RAY_TRACING_PIPELINE_CREATE_INFO_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRayTracingPipelineFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
 void count_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRayTracingPipelinePropertiesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR_ENABLED
+#ifdef GFXSTREAM_VK_STRIDED_DEVICE_ADDRESS_REGION_KHR_ENABLED
 void count_VkStridedDeviceAddressRegionKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkStridedDeviceAddressRegionKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_STRIDED_DEVICE_ADDRESS_REGION_KHR_ENABLED
+#ifdef GFXSTREAM_VK_TRACE_RAYS_INDIRECT_COMMAND_KHR_ENABLED
 void count_VkTraceRaysIndirectCommandKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkTraceRaysIndirectCommandKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_TRACE_RAYS_INDIRECT_COMMAND_KHR_ENABLED
 #endif
 #ifdef VK_KHR_ray_query
+#ifdef GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
 void count_VkPhysicalDeviceRayQueryFeaturesKHR(
     uint32_t featureBits,
     VkStructureType rootType,
     const VkPhysicalDeviceRayQueryFeaturesKHR* toCount,
     size_t* count);
 
+#endif // GFXSTREAM_VK_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR_ENABLED
 #endif
 
 } // namespace goldfish_vk
