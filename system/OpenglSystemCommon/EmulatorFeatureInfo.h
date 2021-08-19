@@ -135,9 +135,6 @@ static const char kVulkanBatchedDescriptorSetUpdate[] = "ANDROID_EMU_vulkan_batc
 // Async QSRI
 static const char kVulkanAsyncQsri[] = "ANDROID_EMU_vulkan_async_qsri";
 
-// DMA for readback
-static const char kReadColorBufferDma[] = "ANDROID_EMU_read_color_buffer_dma";
-
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -165,8 +162,7 @@ struct EmulatorFeatureInfo {
         hasVulkanQueueSubmitWithCommands(false),
         hasVulkanBatchedDescriptorSetUpdate(false),
         hasSyncBufferData(false),
-        hasVulkanAsyncQsri(false),
-        hasReadColorBufferDma(false)
+        hasVulkanAsyncQsri(false)
     { }
 
     SyncImpl syncImpl;
@@ -193,7 +189,6 @@ struct EmulatorFeatureInfo {
     bool hasVulkanBatchedDescriptorSetUpdate;
     bool hasSyncBufferData;
     bool hasVulkanAsyncQsri;
-    bool hasReadColorBufferDma;
 };
 
 enum HostConnectionType {
