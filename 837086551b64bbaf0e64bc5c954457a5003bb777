@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014838215",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1811361?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "926217cf_dd64ef20",
+          "description": "Change to \"android-emu/android/utils/log_severity.h\"",
+          "replacements": [
+            {
+              "path": "android-emu/android/utils/log_severity.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 15,
+                "endLine": 23,
+                "endChar": 23
+              },
+              "replacement": "available"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9b4ffab6_64ed07a1",
+        "filename": "android-emu/android/utils/log_severity.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-27T18:34:29Z",
+      "side": 1,
+      "message": "Common typo found: \"avaiable\" -- should it be \"available\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "837086551b64bbaf0e64bc5c954457a5003bb777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
