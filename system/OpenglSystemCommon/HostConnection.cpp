@@ -743,6 +743,7 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanAsyncQsri(rcEnc);
         queryAndSetReadColorBufferDma(rcEnc);
         queryAndSetHWCMultiConfigs(rcEnc);
+        queryAndSetVirtioGpuCompose(rcEnc);
         queryVersion(rcEnc);
         if (m_processPipe) {
             auto fd = (m_connectionType == HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE) ? m_rendernodeFd : -1;
@@ -1029,6 +1030,13 @@ void HostConnection::queryAndSetHWCMultiConfigs(ExtendedRCEncoderContext* rcEnc)
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kHWCMultiConfigs) != std::string::npos) {
         rcEnc->featureInfo()->hasHWCMultiConfigs = true;
+    }
+}
+
+void HostConnection::queryAndSetVirtioGpuCompose(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kVirtioGpuCompose) != std::string::npos) {
+        rcEnc->featureInfo()->hasVirtioGpuCompose = true;
     }
 }
 

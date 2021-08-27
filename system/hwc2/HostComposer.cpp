@@ -715,7 +715,8 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
       buffer = (void*)p2;
     }
 
-    bool hostSupportsVirtioGpuCompose = false;
+    bool hostSupportsVirtioGpuCompose =
+        rcEnc->featureInfo_const()->hasVirtioGpuCompose;
     base::unique_fd retire_fd(-1);
     if (mIsMinigbm && hostSupportsVirtioGpuCompose) {
       const uint8_t ringIdx = 0;
