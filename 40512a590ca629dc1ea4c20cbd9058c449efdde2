@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76c9fc5_159d8436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-08-27T19:26:33Z",
+      "side": 1,
+      "message": "Here\u0027s an initial pass at resolving the build issue when updating drm_hwcomposer. It seems ranchu is using a header from drm_hwcomposer so the recent changes cause trouble. The header just defines a structure that doesn\u0027t seem to actually be shared between components, but seems to just be re-used out of convenience, so I\u0027ve created a local copy to break the cross project dependency.\n\nLet me know if you have any concerns with this approach that I might have missed!",
+      "revId": "40512a590ca629dc1ea4c20cbd9058c449efdde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
