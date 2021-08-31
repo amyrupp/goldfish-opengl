@@ -34,6 +34,23 @@
       "parentUuid": "c76c9fc5_159d8436",
       "revId": "40512a590ca629dc1ea4c20cbd9058c449efdde2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5103e78f_bb5b28bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-08-31T00:42:26Z",
+      "side": 1,
+      "message": "Just a minor nudge on this while the presubmit is still valid.",
+      "revId": "40512a590ca629dc1ea4c20cbd9058c449efdde2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
