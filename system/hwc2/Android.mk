@@ -25,7 +25,6 @@ emulator_hwcomposer_shared_libraries := \
     libEGL \
     libcutils \
     libcuttlefish_device_config \
-    libcuttlefish_device_config_proto \
     libcuttlefish_utils \
     libcuttlefish_fs \
     libdrm \
@@ -77,6 +76,8 @@ LOCAL_SHARED_LIBRARIES := $(emulator_hwcomposer_shared_libraries)
 LOCAL_SHARED_LIBRARIES += libOpenglSystemCommon lib_renderControl_enc
 LOCAL_SHARED_LIBRARIES += libui
 LOCAL_SRC_FILES := $(emulator_hwcomposer2_src_files)
+# TODO(kaiyili, b/197010860): find a way to upstream this change
+LOCAL_CFLAGS += -DNO_CUTTLEFISH
 LOCAL_C_INCLUDES := $(emulator_hwcomposer_c_includes)
 LOCAL_C_INCLUDES += external/minigbm/cros_gralloc
 LOCAL_MODULE_RELATIVE_PATH := $(emulator_hwcomposer_relative_path)

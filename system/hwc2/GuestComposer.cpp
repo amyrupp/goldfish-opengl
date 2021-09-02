@@ -20,7 +20,9 @@
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android/hardware/graphics/common/1.0/types.h>
+#ifndef NO_CUTTLEFISH
 #include <device_config_shared.h>
+#endif
 #include <drm_fourcc.h>
 #include <libyuv.h>
 #include <ui/GraphicBuffer.h>
@@ -497,6 +499,7 @@ HWC2::Error GuestComposer::getDisplayConfigsFromDeviceConfig(
     std::vector<GuestComposer::DisplayConfig>* configs) {
   DEBUG_LOG("%s", __FUNCTION__);
 
+#ifndef NO_CUTTLEFISH
   const auto deviceConfig = cuttlefish::GetDeviceConfig();
   for (const auto& deviceDisplayConfig : deviceConfig.display_config()) {
     DisplayConfig displayConfig = {
@@ -509,6 +512,7 @@ HWC2::Error GuestComposer::getDisplayConfigsFromDeviceConfig(
 
     configs->push_back(displayConfig);
   }
+#endif
 
   return HWC2::Error::None;
 }

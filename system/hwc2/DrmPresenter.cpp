@@ -61,7 +61,7 @@ bool DrmPresenter::init(const HotplugCallback& cb) {
     }
   }
 
-  mDrmEventListener = sp<DrmEventListener>::make(*this);
+  mDrmEventListener = sp<DrmEventListener>(new DrmEventListener(*this));
   if (mDrmEventListener->init()) {
     ALOGD("%s: Successfully initialized DRM event listener", __FUNCTION__);
   } else {

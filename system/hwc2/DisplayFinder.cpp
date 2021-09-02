@@ -19,7 +19,9 @@
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
+#ifndef NO_CUTTLEFISH
 #include <device_config_shared.h>
+#endif
 
 #include "HostUtils.h"
 
@@ -31,6 +33,7 @@ bool IsCuttlefish() {
 }
 
 HWC2::Error findCuttlefishDisplayConfigs(std::vector<DisplayConfig>* configs) {
+#ifndef NO_CUTTLEFISH
   DEBUG_LOG("%s", __FUNCTION__);
 
   // TODO: replace with initializing directly from DRM info.
@@ -51,6 +54,7 @@ HWC2::Error findCuttlefishDisplayConfigs(std::vector<DisplayConfig>* configs) {
 
     configs->push_back(displayConfig);
   }
+#endif
 
   return HWC2::Error::None;
 }

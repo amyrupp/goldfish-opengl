@@ -20,15 +20,17 @@ LOCAL_C_INCLUDES += \
 endif
 
 ifneq (true,$(GOLDFISH_OPENGL_BUILD_FOR_HOST))
+# TODO(kaiyili, b/197010860): Revert this change when upstream fixes the
+# compaibility issue.
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH) \
     $(LOCAL_PATH)/../vulkan_enc \
     external/libdrm \
     external/minigbm/cros_gralloc \
+    device/generic/goldfish-opengl/vulkan-headers/include
 
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
-    vulkan_headers \
 
 LOCAL_SHARED_LIBRARIES += libdrm
 

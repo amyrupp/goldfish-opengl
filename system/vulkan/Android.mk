@@ -21,7 +21,10 @@ $(call emugl-export,SHARED_LIBRARIES,libandroidemu)
 
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
-    vulkan_headers \
+
+# TODO(kaiyili, b/197010860): Revert this change when upstream fixes the
+# compaibility issue.
+LOCAL_C_INCLUDES += device/generic/goldfish-opengl/vulkan-headers/include
 
 endif
 
