@@ -138,6 +138,9 @@ static const char kVulkanAsyncQsri[] = "ANDROID_EMU_vulkan_async_qsri";
 // DMA for readback
 static const char kReadColorBufferDma[] = "ANDROID_EMU_read_color_buffer_dma";
 
+// Process name
+static const char kStreamProcessName[] = "ANDROID_EMU_stream_process_name";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -166,7 +169,8 @@ struct EmulatorFeatureInfo {
         hasVulkanBatchedDescriptorSetUpdate(false),
         hasSyncBufferData(false),
         hasVulkanAsyncQsri(false),
-        hasReadColorBufferDma(false)
+        hasReadColorBufferDma(false),
+        hasStreamProcessName(false)
     { }
 
     SyncImpl syncImpl;
@@ -194,6 +198,7 @@ struct EmulatorFeatureInfo {
     bool hasSyncBufferData;
     bool hasVulkanAsyncQsri;
     bool hasReadColorBufferDma;
+    bool hasStreamProcessName;
 };
 
 enum HostConnectionType {

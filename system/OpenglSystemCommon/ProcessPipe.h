@@ -31,9 +31,9 @@
 //
 // This is called when creating rcEncoder.
 
-struct renderControl_encoder_context_t;
+class ExtendedRCEncoderContext;
 
-extern bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc);
+extern bool processPipeInit(HostConnectionType connType, ExtendedRCEncoderContext *rcEnc);
 extern uint64_t getPuid();
 
 // For testing purposes; this will close the current process pipe if opened, reset the state to initial,

@@ -52,7 +52,7 @@ struct VirtioGpuCmd {
     unsigned char buf[0];
 } __attribute__((packed));
 
-bool VirtioGpuProcessPipe::processPipeInit(HostConnectionType, renderControl_encoder_context_t *rcEnc)
+bool VirtioGpuProcessPipe::processPipeInit(HostConnectionType, ExtendedRCEncoderContext *rcEnc)
 {
   union {
       uint64_t proto;

@@ -30,7 +30,7 @@ struct VirtioGpuCmd;
 class VirtioGpuProcessPipe : public ProcessPipe
 {
 public:
-    virtual bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc);
+    virtual bool processPipeInit(HostConnectionType connType, ExtendedRCEncoderContext *rcEnc);
 };
 
 class VirtioGpuStream : public IOStream

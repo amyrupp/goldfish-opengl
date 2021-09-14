@@ -20,6 +20,9 @@
 
 #include <qemu_pipe_bp.h>
 
+#include <string>
+#include <vector>
+
 #if PLATFORM_SDK_VERSION < 26
 #include <cutils/log.h>
 #else
@@ -63,6 +66,9 @@ static void initSeqno() {
     sSeqnoPtr = new uint32_t;
     *sSeqnoPtr = 0;
 }
+
+static std::string sProcessName = "unknown";
+static bool sSentProcessName = false;
 
 // processPipeInitOnce is used to generate a process unique ID (puid).
 // processPipeInitOnce will only be called at most once per process.
@@ -177,7 +183,48 @@ static void sQemuPipeInit() {
     }
 }
 
+// Linux only
+#ifdef HOST_BUILD
+static std::string getProcessName() {
+    return "host";
+}
+#else // !HOST_BUILD
+static std::string getProcessName() {
+
+    FILE* f = fopen("/proc/self/cmdline", "r");
+
+    if (!f) {
+        ALOGD("%s: Could not open proc self cmdline\n", __func__);
+        return "";
+    }
+
+    size_t maxSize = 1024;
+    bool done = false;
+    std::string res(maxSize + 1, '\0');
+    const int maxAttempts = 100;
+    int attempts = 0;
+
+    while (!done) {
+        ++attempts;
+        size_t readThisTime = fread(res.data(), 1, maxSize, f);
+        ALOGD("%s: read %zu\n", __func__, readThisTime);
+        if (readThisTime || attempts >= maxAttempts) done = true;
+    }
+
+    return res;
+}
+
+#endif
+
 static void processPipeInitOnce() {
+    std::string processName = getProcessName();
+    ALOGD("%s: processName: [%s]\n", __func__, processName.c_str());
+
+    if (!processName.empty()) {
+        sProcessName = processName;
+        ALOGD("%s: Set sProcessName\n", __func__);
+    }
+
     initSeqno();
 
 #if defined(HOST_BUILD) || !defined(GFXSTREAM)
@@ -202,7 +249,7 @@ static void processPipeInitOnce() {
 }
 #endif // !__Fuchsia__
 
-bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc) {
+bool processPipeInit(HostConnectionType connType, ExtendedRCEncoderContext *rcEnc) {
     sConnType = connType;
     pthread_once(&sProcPipeOnce, processPipeInitOnce);
     bool pipeHandleInvalid = !sProcPipe;
@@ -211,6 +258,13 @@ bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_
 #endif // !__Fuchsia__
     if (pipeHandleInvalid) return false;
     rcEnc->rcSetPuid(rcEnc, sProcUID);
+    if (rcEnc->featureInfo()->hasStreamProcessName && !sSentProcessName) {
+        ALOGD("%s: Encoding rcSetPuidProcessName with [%s]\n", __func__, sProcessName.c_str());
+        std::vector<char> nameToSend(sProcessName.size() + 1, '\0');
+        memcpy(nameToSend.data(), sProcessName.data(), sProcessName.size());
+        rcEnc->rcSetPuidProcessName(rcEnc, sProcUID, nameToSend.data(), nameToSend.size());
+        sSentProcessName = true;
+    }
     return true;
 }
 
