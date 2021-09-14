@@ -345,7 +345,7 @@ private:
 class GoldfishProcessPipe : public ProcessPipe
 {
 public:
-    bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc)
+    bool processPipeInit(HostConnectionType connType, ExtendedRCEncoderContext *rcEnc)
     {
         return ::processPipeInit(connType, rcEnc);
     }
@@ -675,6 +675,7 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanAsyncQsri(rcEnc);
         queryAndSetReadColorBufferDma(rcEnc);
         queryAndSetHWCMultiConfigs(rcEnc);
+        queryAndSetStreamProcessName(rcEnc);
         queryVersion(rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_connectionType, rcEnc);
@@ -992,6 +993,13 @@ void HostConnection::queryAndSetHWCMultiConfigs(ExtendedRCEncoderContext* rcEnc)
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kHWCMultiConfigs) != std::string::npos) {
         rcEnc->featureInfo()->hasHWCMultiConfigs = true;
+    }
+}
+
+void HostConnection::queryAndSetStreamProcessName(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kStreamProcessName) != std::string::npos) {
+        rcEnc->featureInfo()->hasStreamProcessName = true;
     }
 }
 
