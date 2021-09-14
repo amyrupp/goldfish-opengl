@@ -75,6 +75,7 @@ int renderControl_client_context_t::initDispatchByName(void *(*getProc)(const ch
 	rcCreateDisplayById = (rcCreateDisplayById_client_proc_t) getProc("rcCreateDisplayById", userData);
 	rcSetDisplayPoseDpi = (rcSetDisplayPoseDpi_client_proc_t) getProc("rcSetDisplayPoseDpi", userData);
 	rcReadColorBufferDMA = (rcReadColorBufferDMA_client_proc_t) getProc("rcReadColorBufferDMA", userData);
+	rcSetPuidProcessName = (rcSetPuidProcessName_client_proc_t) getProc("rcSetPuidProcessName", userData);
 	return 0;
 }
 
