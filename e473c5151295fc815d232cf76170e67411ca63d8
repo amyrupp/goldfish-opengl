@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "890d433f_4289a3c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T18:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70fde4da_c558999f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "e473c5151295fc815d232cf76170e67411ca63d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b71b05cd_cd27d7ea",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T17:13:31Z",
       "side": 1,
       "message": "The recommendation is to avoid pairs/tuples whenever possible and to use structs which have names (https://google.github.io/styleguide/cppguide.html#Structs_vs._Tuples). Can we update this to:\n\nstruct DisplayConfig {\n  int id;\n  int width;\n  int height;\n  int dpiX;\n  int dpiY;\n  int refreshRateHz;\n};\n\nstruct DisplayWithConfigs {\n  int id;\n  // Modes that this display can be configured to use.\n  std::vector\u003cDisplayConfigs\u003e configs;\n}\n\nHWC2::Error findDisplays(std::vector\u003cDisplayWithConfigs\u003e* displays);",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 81
+      },
+      "revId": "e473c5151295fc815d232cf76170e67411ca63d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01a066f_39b7d930",
+        "filename": "system/hwc2/DisplayFinder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T18:18:16Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "b71b05cd_cd27d7ea",
       "range": {
         "startLine": 27,
         "startChar": 0,
