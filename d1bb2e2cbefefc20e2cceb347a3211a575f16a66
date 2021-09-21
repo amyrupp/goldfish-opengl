@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4493e3f0_b528e4b5",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59af11c4_f375b87f",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73e8557_2d12c5f8",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23d1940_dabb6b93",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Yes, this is for primary display only.",
+      "parentUuid": "f73e8557_2d12c5f8",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ecc0f5_45150742",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-09-21T18:31:31Z",
       "side": 1,
       "message": "nit: `config` -\u003e `display`",
+      "range": {
+        "startLine": 155,
+        "startChar": 24,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3b4363_c141e41a",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ecc0f5_45150742",
       "range": {
         "startLine": 155,
         "startChar": 24,
@@ -133,6 +205,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6253ba34_578a1367",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b74d635a_f6aefd37",
+      "range": {
+        "startLine": 176,
+        "startChar": 55,
+        "endLine": 176,
+        "endChar": 62
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f7151f_1c9dd6c0",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599a5760_753464c8",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c1cc5f_ce82e129",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-09-21T18:31:31Z",
       "side": 1,
       "message": "nit: can we rename this to `findGoldfishPrimaryDisplay()`",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1136107b_86714613",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c1cc5f_ce82e129",
       "range": {
         "startLine": 177,
         "startChar": 22,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bff42c_e6356f59",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54096f18_16e5f9cf",
+      "range": {
+        "startLine": 183,
+        "startChar": 10,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fd885d_6003aac3",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c4b4a7_1e32cb34",
+        "filename": "system/hwc2/DisplayFinder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fd885d_6003aac3",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d83b2362_b8d96c64",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-09-21T18:31:31Z",
       "side": 1,
       "message": "nit: Can we drop the typedef and name this function as `\n\n`findDisplays(std::vector\u003cDisplayMultiConfigs\u003e\u0026 displays)`?\n\nAs it is worded right now,\n\n`findDisplayConfigs(DisplayConfigs\u0026 configs);`\n\nsounds like we are getting the configs for a single display.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5412b4d3_b7572d05",
+        "filename": "system/hwc2/DisplayFinder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-21T21:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83b2362_b8d96c64",
       "range": {
         "startLine": 42,
         "startChar": 0,
