@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7004b5e_feadb6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "A few rename suggestions now that each display can have multiple configs... sorry for being nitty!",
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59af11c4_f375b87f",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: can we rename this to findCuttlefishDisplays()",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73e8557_2d12c5f8",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: config -\u003e display\n\njust to make it clear that line 82 is `display.id \u003d 0;`",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ecc0f5_45150742",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: `config` -\u003e `display`",
+      "range": {
+        "startLine": 155,
+        "startChar": 24,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74d635a_f6aefd37",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: configs -\u003e displays",
+      "range": {
+        "startLine": 176,
+        "startChar": 55,
+        "endLine": 176,
+        "endChar": 62
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599a5760_753464c8",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: can we rename this to `findGoldfishDisplays()` ?",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c1cc5f_ce82e129",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: can we rename this to `findGoldfishPrimaryDisplay()`",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54096f18_16e5f9cf",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: can we rename this to `findGoldfishSecondaryDisplays()`",
+      "range": {
+        "startLine": 183,
+        "startChar": 10,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fd885d_6003aac3",
+        "filename": "system/hwc2/DisplayFinder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: Can we rename this activeConfigIndex to either activeConfigId? It looks like currently the index is the same as the id but it would be nice to be explicit.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83b2362_b8d96c64",
+        "filename": "system/hwc2/DisplayFinder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T18:31:31Z",
+      "side": 1,
+      "message": "nit: Can we drop the typedef and name this function as `\n\n`findDisplays(std::vector\u003cDisplayMultiConfigs\u003e\u0026 displays)`?\n\nAs it is worded right now,\n\n`findDisplayConfigs(DisplayConfigs\u0026 configs);`\n\nsounds like we are getting the configs for a single display.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "d1bb2e2cbefefc20e2cceb347a3211a575f16a66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
