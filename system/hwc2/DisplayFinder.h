@@ -18,6 +18,7 @@
 #define ANDROID_HWC_DISPLAYFINDER_H
 
 #include <vector>
+#include <map>
 
 #include "Common.h"
 
@@ -32,7 +33,8 @@ struct DisplayConfig {
   int refreshRateHz;
 };
 
-HWC2::Error findDisplayConfigs(std::vector<DisplayConfig>* configs);
+typedef std::map<std::pair<int, int>, std::vector<DisplayConfig>> DisplayConfigs;
+HWC2::Error findDisplayConfigs(DisplayConfigs& configs);
 
 }  // namespace android
 
