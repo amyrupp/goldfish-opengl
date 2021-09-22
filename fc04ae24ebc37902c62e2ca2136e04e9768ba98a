@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d8546e_d0d5f549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2021-09-22T05:49:12Z",
+      "side": 1,
+      "message": "fix at\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1832961",
+      "revId": "fc04ae24ebc37902c62e2ca2136e04e9768ba98a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
