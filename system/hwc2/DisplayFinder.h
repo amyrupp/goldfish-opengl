@@ -32,14 +32,7 @@ struct DisplayConfig {
   int refreshRateHz;
 };
 
-struct DisplayMultiConfigs {
-  int id;
-  int activeConfigId;
-  // Modes that this display can be configured to use.
-  std::vector<DisplayConfig> configs;
-};
-
-HWC2::Error findDisplays(std::vector<DisplayMultiConfigs>& displays);
+HWC2::Error findDisplayConfigs(std::vector<DisplayConfig>* configs);
 
 }  // namespace android
 
