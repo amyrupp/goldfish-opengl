@@ -52,6 +52,24 @@
       "parentUuid": "4b67f502_e14967f9",
       "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ec539e_f3e1eb3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-09-25T21:03:47Z",
+      "side": 1,
+      "message": "We only do a pre submit for darwin cross build. The real macs are only post submit (we only have a few physical macs). I\u0027m not sure how to make your branch build as part of presubmit. Maybe the build team knows?",
+      "parentUuid": "0b374266_f55aaf94",
+      "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
