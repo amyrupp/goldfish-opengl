@@ -16,6 +16,24 @@
       "message": "Sorry for the churn. What was the nature of the breakage?",
       "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b67f502_e14967f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-09-25T17:31:17Z",
+      "side": 1,
+      "message": "From https://android-build.googleplex.com/builds/branch-dashboard/aosp-emu-master-dev?build_id\u003d7767744\n\nOn mac:\n\n```\n00:02:24(09:52.42) rel | /Volumes/Android/buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/HostVisibleMemoryVirtualization.cpp:31:10: fatal error: \u0027drm/drm.h\u0027 file not found\n00:02:24(09:52.49) rel | #include \u003cdrm/drm.h\u003e\n```\nOn linux:\n\n```\n05:38:22(04:13.66) rel | In file included from /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/HostVisibleMemoryVirtualization.cpp:31:\n05:38:22(04:13.75) rel | /buildbot/src/android/emu-master-dev/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/drm/drm.h:376:8: error: expected member name or \u0027;\u0027 after declaration specifiers\n05:38:22(04:13.44) rel | void *virtual;          /**\u003c Mmap\u0027d area in user-virtual */\n05:38:22(04:13.31) rel | ~~~~  ^\n05:38:22(04:13.82) rel | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/HostVisibleMemoryVirtualization.cpp:283:23: error: use of undeclared identifier \u0027ioctl\u0027\n05:38:22(04:13.31) rel | int ret \u003d ioctl(rendernodeFd, DRM_IOCTL_GEM_CLOSE, \u0026drmGemClose);\n```\n\nOn windows:\n\n```\n05:39:02(04:35.93) rel | In file included from /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/HostVisibleMemoryVirtualization.cpp:31:\n05:39:02(04:35.18) rel | /buildbot/src/android/emu-master-dev/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/drm/drm.h:376:8: error: expected member name or \u0027;\u0027 after declaration specifiers\n05:39:02(04:35.2 ) rel | void *virtual;          /**\u003c Mmap\u0027d area in user-virtual */\n05:39:02(04:35.5 ) rel | ~~~~  ^\n05:39:02(04:35.57) rel | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/HostVisibleMemoryVirtualization.cpp:283:23: error: use of undeclared identifier \u0027ioctl\u0027\n05:39:02(04:35.21) rel | int ret \u003d ioctl(rendernodeFd, DRM_IOCTL_GEM_CLOSE, \u0026drmGemClose);\n```",
+      "parentUuid": "c3bf4a5b_bccc18ee",
+      "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
