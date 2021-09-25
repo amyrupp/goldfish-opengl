@@ -34,6 +34,24 @@
       "parentUuid": "c3bf4a5b_bccc18ee",
       "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b374266_f55aaf94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2021-09-25T17:36:45Z",
+      "side": 1,
+      "message": "Thank you. I did not realize there were many additional targets that were not built as part of presubmit. What\u0027s the right way to test these changes to ensure they build on all three platforms? We can run the sdk_tools_* target(s) on the platforms we have access to, but for example Mac would be difficult.",
+      "parentUuid": "4b67f502_e14967f9",
+      "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
