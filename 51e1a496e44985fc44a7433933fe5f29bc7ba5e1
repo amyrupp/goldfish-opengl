@@ -70,6 +70,24 @@
       "parentUuid": "0b374266_f55aaf94",
       "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966f8f90_5f382694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-09-27T17:39:17Z",
+      "side": 1,
+      "message": "You can use forest. Click \"checks\" on this gerrit page (the button is hidden in plain sight, just ctrl+f \"checks\") -\u003e \"run more builds\" -\u003e \"build only\" -\u003e branch \"aosp-emu-master-dev\" target \"sdk_tools_mac\" (or win, linux) -\u003e \"run\"",
+      "parentUuid": "c0ec539e_f3e1eb3b",
+      "revId": "51e1a496e44985fc44a7433933fe5f29bc7ba5e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
