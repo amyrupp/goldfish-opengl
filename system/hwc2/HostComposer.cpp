@@ -16,8 +16,7 @@
 
 #include "HostComposer.h"
 
-#include <EGL/egl.h>
-#include <EGL/eglext.h>
+
 #include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
@@ -609,8 +608,7 @@ HWC2::Error HostComposer::presentDisplay(Display* display,
 
     // Send a retire fence and use it as the release fence for all layers,
     // since media expects it
-    EGLint attribs[] = {EGL_SYNC_NATIVE_FENCE_ANDROID,
-                        EGL_NO_NATIVE_FENCE_FD_ANDROID};
+
 
     uint64_t sync_handle, thread_handle;
 
@@ -620,9 +618,6 @@ HWC2::Error HostComposer::presentDisplay(Display* display,
 
     if (useRcCommandToSync) {
       hostCon->lock();
-      rcEnc->rcCreateSyncKHR(
-          rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs, 2 * sizeof(EGLint),
-          true /* destroy when signaled */, &sync_handle, &thread_handle);
       hostCon->unlock();
     }
 

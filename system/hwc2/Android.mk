@@ -22,7 +22,6 @@ emulator_hwcomposer_shared_libraries := \
     android.hardware.graphics.mapper@2.0 \
     android.hardware.graphics.mapper@4.0 \
     libbase \
-    libEGL \
     libcutils \
     libcuttlefish_device_config \
     libcuttlefish_device_config_proto \
