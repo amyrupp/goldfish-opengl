@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c888a759_2ea26f93",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-01T18:46:33Z",
+      "side": 1,
+      "message": "I was actually thinking we may want to only force this for mId 0 and 1 (the two internal displays), then 2+ would be EXTERNAL.\n\nThat way we still support CF foldable + external (HDMI) display.",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 982,
+        "endChar": 53
+      },
+      "revId": "d467c00077a6bae781c9fa3365c13025ce97fcda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
