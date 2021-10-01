@@ -41,10 +41,8 @@ HWC2::Error findCuttlefishDisplays(std::vector<DisplayMultiConfigs>& displays) {
     DisplayMultiConfigs display = {
         .id = displayId,
         .activeConfigId = 0,
-        .configs = {{displayId,
-                     deviceDisplayConfig.width(),
-                     deviceDisplayConfig.height(),
-                     deviceDisplayConfig.dpi(),
+        .configs = {{displayId, deviceDisplayConfig.width(),
+                     deviceDisplayConfig.height(), deviceDisplayConfig.dpi(),
                      deviceDisplayConfig.dpi(),
                      deviceDisplayConfig.refresh_rate_hz()}},
     };
@@ -71,7 +69,8 @@ static int getVsyncHzFromProperty() {
   return static_cast<int>(vsyncPeriod);
 }
 
-HWC2::Error findGoldfishPrimaryDisplay(std::vector<DisplayMultiConfigs>& displays) {
+HWC2::Error findGoldfishPrimaryDisplay(
+    std::vector<DisplayMultiConfigs>& displays) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   DEFINE_AND_VALIDATE_HOST_CONNECTION
@@ -81,35 +80,30 @@ HWC2::Error findGoldfishPrimaryDisplay(std::vector<DisplayMultiConfigs>& display
   DisplayMultiConfigs display;
   display.id = 0;
   if (rcEnc->hasHWCMultiConfigs()) {
-    int count= rcEnc->rcGetFBDisplayConfigsCount(rcEnc);
+    int count = rcEnc->rcGetFBDisplayConfigsCount(rcEnc);
     if (count <= 0) {
-      ALOGE("%s failed to allocate primary display, config count %d", __func__, count);
+      ALOGE("%s failed to allocate primary display, config count %d", __func__,
+            count);
       return HWC2::Error::NoResources;
     }
     display.activeConfigId = rcEnc->rcGetFBDisplayActiveConfig(rcEnc);
-    for(int configId = 0; configId < count; configId++) {
+    for (int configId = 0; configId < count; configId++) {
       display.configs.push_back({
-                                0,
-                                rcEnc->rcGetFBDisplayConfigsParam(
-                                    rcEnc, configId, FB_WIDTH),
-                                rcEnc->rcGetFBDisplayConfigsParam(
-                                    rcEnc, configId, FB_HEIGHT),
-                                rcEnc->rcGetFBDisplayConfigsParam(
-                                    rcEnc, configId, FB_XDPI),
-                                rcEnc->rcGetFBDisplayConfigsParam(
-                                    rcEnc, configId, FB_YDPI),
-                                refreshRateHz,
-                                });
+          0,
+          rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_WIDTH),
+          rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_HEIGHT),
+          rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_XDPI),
+          rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_YDPI),
+          refreshRateHz,
+      });
     }
   } else {
     display.activeConfigId = 0;
-    display.configs.push_back({
-                              0,
-                              rcEnc->rcGetFBParam(rcEnc, FB_WIDTH),
-                              rcEnc->rcGetFBParam(rcEnc, FB_HEIGHT),
-                              rcEnc->rcGetFBParam(rcEnc, FB_XDPI),
-                              rcEnc->rcGetFBParam(rcEnc, FB_YDPI),
-                              refreshRateHz});
+    display.configs.push_back({0, rcEnc->rcGetFBParam(rcEnc, FB_WIDTH),
+                               rcEnc->rcGetFBParam(rcEnc, FB_HEIGHT),
+                               rcEnc->rcGetFBParam(rcEnc, FB_XDPI),
+                               rcEnc->rcGetFBParam(rcEnc, FB_YDPI),
+                               refreshRateHz});
   }
   hostCon->unlock();
 
@@ -118,7 +112,8 @@ HWC2::Error findGoldfishPrimaryDisplay(std::vector<DisplayMultiConfigs>& display
   return HWC2::Error::None;
 }
 
-HWC2::Error findGoldfishSecondaryDisplays(std::vector<DisplayMultiConfigs>& displays) {
+HWC2::Error findGoldfishSecondaryDisplays(
+    std::vector<DisplayMultiConfigs>& displays) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   static constexpr const char kExternalDisplayProp[] =

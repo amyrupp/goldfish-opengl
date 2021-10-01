@@ -18,9 +18,9 @@
 #define ANDROID_HWC_DISPLAY_H
 
 #include <android/hardware/graphics/common/1.0/types.h>
-#include <utils/Thread.h>
 
 #include <array>
+#include <mutex>
 #include <optional>
 #include <set>
 #include <thread>
@@ -32,6 +32,7 @@
 #include "DisplayFinder.h"
 #include "FencedBuffer.h"
 #include "Layer.h"
+#include "VsyncThread.h"
 
 namespace android {
 
@@ -45,7 +46,7 @@ struct ColorTransformWithMatrix {
 
 class Display {
  public:
-  Display(Device& device, Composer* composer, hwc2_display_t id);
+  Display(Composer* composer, hwc2_display_t id);
   ~Display();
 
   Display(const Display& display) = delete;
@@ -54,7 +55,8 @@ class Display {
   Display(Display&& display) = delete;
   Display& operator=(Display&& display) = delete;
 
-  HWC2::Error init(const std::vector<DisplayConfig>& configs, int activeConfig,
+  HWC2::Error init(
+      const std::vector<DisplayConfig>& configs, int activeConfig,
       const std::optional<std::vector<uint8_t>>& edid = std::nullopt);
 
   HWC2::Error updateParameters(
@@ -116,6 +118,17 @@ class Display {
   HWC2::Error setOutputBuffer(buffer_handle_t buffer, int32_t releaseFence);
   HWC2::Error setPowerMode(int32_t mode);
   HWC2::Error setVsyncEnabled(int32_t enabled);
+  HWC2::Error setVsyncCallback(HWC2_PFN_VSYNC callback,
+                               hwc2_callback_data_t data);
+  HWC2::Error setVsync24Callback(HWC2_PFN_VSYNC_2_4 callback,
+                                 hwc2_callback_data_t data);
+  HWC2::Error getDisplayVsyncPeriod(hwc2_vsync_period_t* outVsyncPeriod);
+  HWC2::Error setActiveConfigWithConstraints(
+      hwc2_config_t config,
+      hwc_vsync_period_change_constraints_t* vsyncPeriodChangeConstraints,
+      hwc_vsync_period_change_timeline_t* timeline);
+  HWC2::Error getDisplayConnectionType(uint32_t* outType);
+
   HWC2::Error validate(uint32_t* outNumTypes, uint32_t* outNumRequests);
   HWC2::Error updateLayerZ(hwc2_layer_t layerId, uint32_t z);
   HWC2::Error getClientTargetSupport(uint32_t width, uint32_t height,
@@ -128,6 +141,11 @@ class Display {
                                      uint32_t* outCapabilities);
   HWC2::Error getDisplayBrightnessSupport(bool* out_support);
   HWC2::Error setDisplayBrightness(float brightness);
+  HWC2::Error setAutoLowLatencyMode(bool on);
+  HWC2::Error getSupportedContentTypes(
+      uint32_t* outNumSupportedContentTypes,
+      const uint32_t* outSupportedContentTypes);
+  HWC2::Error setContentType(int32_t contentType);
   void lock() { mStateMutex.lock(); }
   void unlock() { mStateMutex.unlock(); }
 
@@ -194,23 +212,6 @@ class Display {
     std::unordered_map<hwc2_layer_t, HWC2::LayerRequest> mLayerRequests;
   };
 
-  // Generate sw vsync signal
-  class VsyncThread : public Thread {
-   public:
-    VsyncThread(Display& display) : mDisplay(display) {}
-    virtual ~VsyncThread() {}
-
-    VsyncThread(const VsyncThread&) = default;
-    VsyncThread& operator=(const VsyncThread&) = default;
-
-    VsyncThread(VsyncThread&&) = default;
-    VsyncThread& operator=(VsyncThread&&) = default;
-
-   private:
-    Display& mDisplay;
-    bool threadLoop() final;
-  };
-
  private:
   // The state of this display should only be modified from
   // SurfaceFlinger's main loop, with the exception of when dump is
@@ -218,14 +219,11 @@ class Display {
   // call, all public calls into Display must acquire this mutex.
   mutable std::recursive_mutex mStateMutex;
 
-  Device& mDevice;
   Composer* mComposer = nullptr;
   const hwc2_display_t mId;
   std::string mName;
   HWC2::DisplayType mType = HWC2::DisplayType::Physical;
   HWC2::PowerMode mPowerMode = HWC2::PowerMode::Off;
-  HWC2::Vsync mVsyncEnabled = HWC2::Vsync::Invalid;
-  uint32_t mVsyncPeriod;
   sp<VsyncThread> mVsyncThread;
   FencedBuffer mClientTarget;
   // Will only be non-null after the Display has been validated and
