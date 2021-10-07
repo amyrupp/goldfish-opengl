@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "11761830_c5306be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-10-07T18:59:16Z",
+      "side": 1,
+      "message": "Discussed offline. Will try to see if we can cherry-pick header update changes in libdrm back to older external/libdrm branches.",
+      "parentUuid": "2a2eb332_f6c7644f",
+      "revId": "fcf2ce2f4b175127bd03dacab12f5f1b4d9094c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61b56de9_a45e23b8",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
