@@ -162,7 +162,7 @@ HWC2::Error findGoldfishSecondaryDisplays(
   while (!propIntParts.empty()) {
     DisplayMultiConfigs display;
     display.displayId = secondaryDisplayId;
-    display.activeConfigId = 0;
+    display.activeConfigId = secondaryConfigId;
     display.configs.push_back(DisplayConfig(
         secondaryConfigId,                       //
         /*width=*/propIntParts[1],               //
