@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b56de9_a45e23b8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-10-07T18:43:55Z",
+      "side": 1,
+      "message": "externa/libdrm/Android.bp has\n\n  export_include_dirs: [\"include/drm\", \"android\"],\n  \nso the \"drm\" is effectively stripped and includes should be relative to the \"drm\" subdirectory. I think without this, it was including virtgpu_drm from somewhere else.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "fcf2ce2f4b175127bd03dacab12f5f1b4d9094c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
