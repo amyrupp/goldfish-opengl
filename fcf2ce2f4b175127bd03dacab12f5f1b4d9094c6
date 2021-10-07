@@ -57,6 +57,30 @@
       },
       "revId": "fcf2ce2f4b175127bd03dacab12f5f1b4d9094c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d60d1b_91893ffd",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-10-07T19:00:41Z",
+      "side": 1,
+      "message": "Thanks, works with the libdrm change.  We can land this after that change lands.",
+      "parentUuid": "61b56de9_a45e23b8",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "fcf2ce2f4b175127bd03dacab12f5f1b4d9094c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
