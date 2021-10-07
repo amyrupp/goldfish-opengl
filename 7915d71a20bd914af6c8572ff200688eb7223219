@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6980941_c4a592be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-10-07T18:18:02Z",
+      "side": 1,
+      "message": "any idea why this not working with:\n\nhttps://android-review.googlesource.com/c/platform/external/libdrm/+/1849794\n\n??\n\nsystem/vulkan_enc/Android.mk seems to have the revelant include",
+      "revId": "7915d71a20bd914af6c8572ff200688eb7223219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
