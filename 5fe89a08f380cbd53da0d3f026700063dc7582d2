@@ -33,6 +33,24 @@
       "message": "I assume you have addressed the concern from Kaiyi, right?",
       "revId": "5fe89a08f380cbd53da0d3f026700063dc7582d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c804b2_9f79add1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-10-08T23:30:25Z",
+      "side": 1,
+      "message": "Yes, we no longer require libdrm.  It\u0027s better for externalization too, since libdrm is infrequently updated upstream.",
+      "parentUuid": "dd1919bc_8917b4be",
+      "revId": "5fe89a08f380cbd53da0d3f026700063dc7582d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
