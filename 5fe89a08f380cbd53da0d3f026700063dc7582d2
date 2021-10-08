@@ -16,6 +16,23 @@
       "message": "Changed it up a little bit, but still an improvement I think.",
       "revId": "5fe89a08f380cbd53da0d3f026700063dc7582d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1919bc_8917b4be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-10-08T23:29:21Z",
+      "side": 1,
+      "message": "I assume you have addressed the concern from Kaiyi, right?",
+      "revId": "5fe89a08f380cbd53da0d3f026700063dc7582d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
