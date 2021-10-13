@@ -73,6 +73,7 @@ extern "C" {
 	int rcGetFBDisplayConfigsCount();
 	int rcGetFBDisplayConfigsParam(int configId, EGLint param);
 	int rcGetFBDisplayActiveConfig();
+	int rcSetPuidProcessName(uint64_t puid, void* data, uint32_t data_size);
 };
 
 #ifndef GET_CONTEXT
@@ -487,5 +488,11 @@ int rcGetFBDisplayActiveConfig()
 {
 	GET_CONTEXT;
 	return ctx->rcGetFBDisplayActiveConfig(ctx);
+}
+
+int rcSetPuidProcessName(uint64_t puid, void* data, uint32_t data_size)
+{
+	GET_CONTEXT;
+	return ctx->rcSetPuidProcessName(ctx, puid, data, data_size);
 }
 
