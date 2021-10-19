@@ -626,10 +626,11 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
 
     if (mIsMinigbm) {
-      int fd;
-      displayInfo.compositionResultDrmBuffer->flushToDisplay(display->getId(),
-                                                             &fd);
-      retire_fd = base::unique_fd(fd);
+      base::unique_fd fd;
+      std::tie(std::ignore, fd) =
+          displayInfo.compositionResultDrmBuffer->flushToDisplay(
+              display->getId(), retire_fd);
+      retire_fd = std::move(fd);
     } else {
       int fd;
       goldfish_sync_queue_work(mSyncDeviceFd, sync_handle, thread_handle, &fd);
