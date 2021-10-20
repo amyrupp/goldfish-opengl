@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958aae91_128e1a46",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-10-20T22:05:21Z",
+      "side": 1,
+      "message": "Instead of dup\u0027ing the release fence, can we just do\n\noutFences[index] \u003d p.second.release()\n\n?\n\nThe getReleaseFences() call transfers ownership of the fence to the caller and ranchu hwcomposer won\u0027t ever use the fence again so there is not a need to keep an extra reference to the fence inside of ranchu hwcomposer.",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 41
+      },
+      "revId": "771f7f00da589f6220083c149bf33789ef22bbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
