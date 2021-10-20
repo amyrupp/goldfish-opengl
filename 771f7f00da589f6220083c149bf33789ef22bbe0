@@ -22,6 +22,30 @@
       },
       "revId": "771f7f00da589f6220083c149bf33789ef22bbe0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891e1c0d_82b9bf5c",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-10-20T22:09:50Z",
+      "side": 1,
+      "message": "I am just not sure if getReleaseFences will be called a second time before another call to presentDisplay to populate mReleaseFences again.\n\nIf it\u0027s guaranteed that getReleaseFences won\u0027t be called twice or more between two neighboring presentDisplay\u0027s, I think it will be fine to call release here.",
+      "parentUuid": "958aae91_128e1a46",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 41
+      },
+      "revId": "771f7f00da589f6220083c149bf33789ef22bbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
