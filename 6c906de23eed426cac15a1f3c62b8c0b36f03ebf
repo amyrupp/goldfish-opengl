@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22a722b_d012c9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-10-25T17:57:17Z",
+      "side": 1,
+      "message": "side question: is there any particular we to upstream changes to base?  or is it something owned by gfxstream?  look here:\n\nhttps://android.googlesource.com/platform/frameworks/base/",
+      "revId": "6c906de23eed426cac15a1f3c62b8c0b36f03ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
