@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6cb00e_8a89e1bd",
+        "filename": "system/vulkan_enc/ResourceTracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-10-26T19:01:50Z",
+      "side": 1,
+      "message": "Could we put those back to the cpp? It looks like implementation details and does not need to be exposed in the header.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "0042646945686a50748b30e8737bf0a9c5184acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
