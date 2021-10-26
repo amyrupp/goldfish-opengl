@@ -476,6 +476,12 @@ std::unique_ptr<HostConnection> HostConnection::connect() {
             MinigbmGralloc* m = new MinigbmGralloc;
             m->setFd(rendernodeFd);
             con->m_grallocHelper = m;
+
+            struct drm_virtgpu_resource_create_blob drm_rc_blob = { 0 };
+            drm_rc_blob.blob_mem = VIRTGPU_BLOB_MEM_HOST3D;
+            drm_rc_blob.blob_flags = VIRTGPU_BLOB_FLAG_USE_MAPPABLE;
+            drm_rc_blob.size = PAGE_SIZE * 24;
+            drm_rc_blob.blob_id = 9999;
             break;
         }
         case HOST_CONNECTION_VIRTIO_GPU_PIPE: {
