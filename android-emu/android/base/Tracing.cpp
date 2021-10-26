@@ -40,7 +40,7 @@ void ScopedTraceGuest::endTraceImpl(const char*) {
 } // namespace base
 } // namespace android
 
-#elif __Fuchsia__
+#else
 
 #ifndef FUCHSIA_NO_TRACE
 #include <lib/trace/event.h>
