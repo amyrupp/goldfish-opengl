@@ -476,6 +476,35 @@ std::unique_ptr<HostConnection> HostConnection::connect() {
             MinigbmGralloc* m = new MinigbmGralloc;
             m->setFd(rendernodeFd);
             con->m_grallocHelper = m;
+
+            struct drm_virtgpu_resource_create_blob drm_rc_blob = { 0 };
+            struct drm_virtgpu_map map = { 0 };
+            int ret;
+
+            drm_rc_blob.blob_mem = VIRTGPU_BLOB_MEM_HOST3D;
+            drm_rc_blob.blob_flags = VIRTGPU_BLOB_FLAG_USE_MAPPABLE;
+            drm_rc_blob.size = PAGE_SIZE * 24;
+            drm_rc_blob.blob_id = 9999;
+
+	    ret = drmIoctl(rendernodeFd, DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_BLOB,
+                           &drm_rc_blob);
+            if (ret < 0) {
+               ALOGE("DRM_VIRTGPU_RESOURCE_CREATE_BLOB failed with %s\n", strerror(errno));
+            }
+
+            ret = drmIoctl(rendernodeFd, DRM_IOCTL_VIRTGPU_MAP, &map);
+            if (ret < 0) {
+               ALOGE("DRM_IOCTL_VIRTGPU_MAP failed with %s\n", strerror(errno));
+            }
+
+            void *addr = mmap(0, PAGE_SIZE * 24, PROT_READ | PROT_WRITE, MAP_SHARED,
+                              rendernodeFd, map.offset);
+            if (addr == MAP_FAILED) {
+               ALOGE("mmap failed with %s\n", strerror(errno));
+            }
+
+            uint8_t *bytes = (uint8_t*)addr;
+            ALOGE("bytes[1000] is %u", bytes[1000]);
             break;
         }
         case HOST_CONNECTION_VIRTIO_GPU_PIPE: {
