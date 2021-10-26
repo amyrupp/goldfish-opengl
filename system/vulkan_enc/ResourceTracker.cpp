@@ -15,8 +15,6 @@
 
 #include "ResourceTracker.h"
 
-#include "Resources.h"
-#include "CommandBufferStagingStream.h"
 #include "DescriptorSetVirtualization.h"
 
 #include "android/base/Optional.h"
@@ -125,10 +123,8 @@ VkResult getMemoryAndroidHardwareBufferANDROID(struct AHardwareBuffer **) { retu
 
 #include "HostVisibleMemoryVirtualization.h"
 #include "Resources.h"
-#include "VkEncoder.h"
 
 #include "android/base/AlignedBuf.h"
-#include "android/base/synchronization/AndroidLock.h"
 
 #include "goldfish_address_space.h"
 #include "goldfish_vk_private_defs.h"
@@ -182,9 +178,7 @@ inline_memfd_create(const char *name, unsigned int flags) {
 using android::aligned_buf_alloc;
 using android::aligned_buf_free;
 using android::base::Optional;
-using android::base::guest::AutoLock;
 using android::base::guest::RecursiveLock;
-using android::base::guest::Lock;
 using android::base::guest::WorkPool;
 
 namespace goldfish_vk {
@@ -235,53 +229,9 @@ DEFINE_RESOURCE_TRACKING_CLASS(CreateMapping, CREATE_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(UnwrapMapping, UNWRAP_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(DestroyMapping, DESTROY_MAPPING_IMPL_FOR_TYPE)
 
-static uint32_t* sSeqnoPtr = nullptr;
-
 // static
 uint32_t ResourceTracker::streamFeatureBits = 0;
 ResourceTracker::ThreadingCallbacks ResourceTracker::threadingCallbacks;
-
-struct StagingInfo {
-    Lock mLock;
-    std::vector<CommandBufferStagingStream*> streams;
-    std::vector<VkEncoder*> encoders;
-
-    ~StagingInfo() {
-        for (auto stream : streams) {
-            delete stream;
-        }
-
-        for (auto encoder : encoders) {
-            delete encoder;
-        }
-    }
-
-    void pushStaging(CommandBufferStagingStream* stream, VkEncoder* encoder) {
-        AutoLock<Lock> lock(mLock);
-        stream->reset();
-        streams.push_back(stream);
-        encoders.push_back(encoder);
-    }
-
-    void popStaging(CommandBufferStagingStream** streamOut, VkEncoder** encoderOut) {
-        AutoLock<Lock> lock(mLock);
-        CommandBufferStagingStream* stream;
-        VkEncoder* encoder;
-        if (streams.empty()) {
-            stream = new CommandBufferStagingStream;
-            encoder = new VkEncoder(stream);
-        } else {
-            stream = streams.back();
-            encoder = encoders.back();
-            streams.pop_back();
-            encoders.pop_back();
-        }
-        *streamOut = stream;
-        *encoderOut = encoder;
-    }
-};
-
-static StagingInfo sStaging;
 
 class ResourceTracker::Impl {
 public:
@@ -7386,55 +7336,9 @@ void ResourceTracker::resetCommandPoolStagingInfo(VkCommandPool commandPool) {
     mImpl->resetCommandPoolStagingInfo(commandPool);
 }
 
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
-    if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
-        auto enc = ResourceTracker::getThreadLocalEncoder();
-        ResourceTracker::get()->syncEncodersForCommandBuffer(commandBuffer, enc);
-        return enc;
-    }
-
-    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-    if (!cb->privateEncoder) {
-        sStaging.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
-    }
-    uint8_t* writtenPtr; size_t written;
-    ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
-    return cb->privateEncoder;
-}
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getQueueEncoder(VkQueue queue) {
-    auto enc = ResourceTracker::getThreadLocalEncoder();
-    if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
-        ResourceTracker::get()->syncEncodersForQueue(queue, enc);
-    }
-    return enc;
-}
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getThreadLocalEncoder() {
-    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
-    return vkEncoder;
-}
-
 // static
 void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
     sSeqnoPtr = seqnoptr;
-}
-
-// static
-__attribute__((always_inline)) uint32_t ResourceTracker::nextSeqno() {
-    uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
-    return res;
-}
-
-// static
-__attribute__((always_inline)) uint32_t ResourceTracker::getSeqno() {
-    uint32_t res = __atomic_load_n(sSeqnoPtr, __ATOMIC_SEQ_CST);
-    return res;
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(

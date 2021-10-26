@@ -18,10 +18,17 @@
 
 #include <vulkan/vulkan.h>
 
+#include "android/base/synchronization/AndroidLock.h"
+
+#include "CommandBufferStagingStream.h"
+#include "Resources.h"
 #include "VulkanHandleMapping.h"
 #include "VulkanHandles.h"
+#include "VkEncoder.h"
+
 #include <functional>
 #include <memory>
+#include <vector>
 
 #include "goldfish_vk_transform_guest.h"
 
@@ -29,9 +36,53 @@ struct EmulatorFeatureInfo;
 
 class HostConnection;
 
+using android::base::guest::AutoLock;
+using android::base::guest::Lock;
+
 namespace goldfish_vk {
 
-class VkEncoder;
+struct StagingInfo {
+    Lock mLock;
+    std::vector<CommandBufferStagingStream*> streams;
+    std::vector<VkEncoder*> encoders;
+
+    ~StagingInfo() {
+        for (auto stream : streams) {
+            delete stream;
+        }
+
+        for (auto encoder : encoders) {
+            delete encoder;
+        }
+    }
+
+    void pushStaging(CommandBufferStagingStream* stream, VkEncoder* encoder) {
+        AutoLock<Lock> lock(mLock);
+        stream->reset();
+        streams.push_back(stream);
+        encoders.push_back(encoder);
+    }
+
+    void popStaging(CommandBufferStagingStream** streamOut, VkEncoder** encoderOut) {
+        AutoLock<Lock> lock(mLock);
+        CommandBufferStagingStream* stream;
+        VkEncoder* encoder;
+        if (streams.empty()) {
+            stream = new CommandBufferStagingStream;
+            encoder = new VkEncoder(stream);
+        } else {
+            stream = streams.back();
+            encoder = encoders.back();
+            streams.pop_back();
+            encoders.pop_back();
+        }
+        *streamOut = stream;
+        *encoderOut = encoder;
+    }
+};
+
+static StagingInfo sStaging;
+static uint32_t* sSeqnoPtr = nullptr;
 
 class ResourceTracker {
 public:
@@ -648,14 +699,47 @@ public:
                           VkCommandBuffer* pCommandBuffers);
     void resetCommandPoolStagingInfo(VkCommandPool commandPool);
 
+    static __attribute__((always_inline)) VkEncoder* getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
+        if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
+            auto enc = ResourceTracker::getThreadLocalEncoder();
+            ResourceTracker::get()->syncEncodersForCommandBuffer(commandBuffer, enc);
+            return enc;
+        }
 
-    static VkEncoder* getCommandBufferEncoder(VkCommandBuffer commandBuffer);
-    static VkEncoder* getQueueEncoder(VkQueue queue);
-    static VkEncoder* getThreadLocalEncoder();
+        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+        if (!cb->privateEncoder) {
+            sStaging.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
+        }
+        uint8_t* writtenPtr; size_t written;
+        ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
+        return cb->privateEncoder;
+    }
+
+    static __attribute__((always_inline)) VkEncoder* getQueueEncoder(VkQueue queue) {
+        auto enc = ResourceTracker::getThreadLocalEncoder();
+        if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
+            ResourceTracker::get()->syncEncodersForQueue(queue, enc);
+        }
+        return enc;
+    }
+
+    static __attribute__((always_inline)) VkEncoder* getThreadLocalEncoder() {
+        auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
+        auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+        return vkEncoder;
+    }
 
     static void setSeqnoPtr(uint32_t* seqnoptr);
-    static __attribute__((always_inline)) uint32_t nextSeqno();
-    static __attribute__((always_inline)) uint32_t getSeqno();
+
+    static __attribute__((always_inline)) uint32_t nextSeqno() {
+        uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
+        return res;
+    }
+
+    static __attribute__((always_inline)) uint32_t getSeqno() {
+        uint32_t res = __atomic_load_n(sSeqnoPtr, __ATOMIC_SEQ_CST);
+        return res;
+    }
 
     // Transforms
     void deviceMemoryTransform_tohost(
