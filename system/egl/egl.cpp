@@ -523,6 +523,14 @@ EGLBoolean egl_window_surface_t::init()
         ALOGE("rcCreateWindowSurface returned 0");
         return EGL_FALSE;
     }
+
+    if (!grallocHelper->importBuffer(buffer->handle)) {
+        ALOGE("%s:%d failed to imported buffer\n", __func__, __LINE__);
+        setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
+    }
+
+    ALOGE("jasonjason egl_window_surface_t::init() using virtio gpu resource %d", grallocHelper->getHostHandle(buffer->handle));
+
     rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
             grallocHelper->getHostHandle(buffer->handle));
 
@@ -548,9 +556,13 @@ egl_window_surface_t::~egl_window_surface_t() {
         rcEnc->rcDestroyWindowSurface(rcEnc, rcSurface);
     }
 
+    hostCon->grallocHelper()->releaseBuffer(buffer->handle);
+
     if (buffer) {
         nativeWindow->cancelBuffer_DEPRECATED(nativeWindow, buffer);
+        buffer = nullptr;
     }
+
     nativeWindow->common.decRef(&nativeWindow->common);
 }
 
@@ -828,6 +840,13 @@ EGLBoolean egl_window_surface_t::swapBuffers()
     }
 #endif
 
+    if (!grallocHelper->importBuffer(buffer->handle)) {
+        ALOGE("%s:%d failed to import buffer", __func__, __LINE__);
+        setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
+    }
+
+    ALOGE("jasonjason egl_window_surface_t::swapBuffers() using virtio gpu resource %d", grallocHelper->getHostHandle(buffer->handle));
+
     rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
             grallocHelper->getHostHandle(buffer->handle));
 
@@ -940,6 +959,7 @@ EGLBoolean egl_pbuffer_surface_t::init(GLenum pixelFormat)
             qemu_pipe_write(refcountPipeFd, &rcColorBuffer, 4);
         }
     }
+    ALOGE("jasonjason egl_pbuffer_surface_t::init() created virtio gpu resource: %d", rcColorBuffer);
 
     rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface, rcColorBuffer);
 
@@ -2262,6 +2282,12 @@ EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EG
             setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
 
         DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
+
+        if (!grallocHelper->importBuffer(native_buffer->handle)) {
+            ALOGE("%s:%d failed to import buffer\n", __func__, __LINE__);
+            setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
+        }
+
         int format = grallocHelper->getFormat(native_buffer->handle);
         switch (format) {
             case HAL_PIXEL_FORMAT_RGBA_8888:
@@ -2338,6 +2364,14 @@ EGLBoolean eglDestroyImageKHR(EGLDisplay dpy, EGLImageKHR img)
             setErrorReturn(EGL_BAD_PARAMETER, EGL_FALSE);
 
         native_buffer->common.decRef(&native_buffer->common);
+
+        DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
+
+        if (!grallocHelper->releaseBuffer(native_buffer->handle)) {
+            ALOGE("%s:%d failed to release buffer\n", __func__, __LINE__);
+            setErrorReturn(EGL_BAD_PARAMETER, EGL_FALSE);
+        }
+
         delete image;
 
         return EGL_TRUE;
