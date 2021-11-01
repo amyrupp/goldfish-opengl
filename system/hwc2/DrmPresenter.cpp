@@ -553,6 +553,11 @@ int DrmBuffer::convertBoInfo(const native_handle_t* handle) {
   mBo.usage = gr_handle->usage;
   mBo.prime_fds[0] = gr_handle->fds[0];
   mBo.pitches[0] = gr_handle->strides[0];
+
+  if (mBo.pitches[0] == 0) {
+    mBo.pitches[0] = mBo.width * 4;
+  }
+
   return 0;
 }
 

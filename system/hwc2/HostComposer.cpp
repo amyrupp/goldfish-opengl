@@ -102,26 +102,6 @@ class ComposeMsg_v2 {
   ComposeDevice_v2* mComposeDevice;
 };
 
-const native_handle_t* AllocateDisplayColorBuffer(int width, int height) {
-  const uint32_t layerCount = 1;
-  const uint64_t graphicBufferId = 0;  // not used
-  buffer_handle_t h;
-  uint32_t stride;
-
-  if (GraphicBufferAllocator::get().allocate(
-          width, height, PIXEL_FORMAT_RGBA_8888, layerCount,
-          (GraphicBuffer::USAGE_HW_COMPOSER | GraphicBuffer::USAGE_HW_RENDER),
-          &h, &stride, graphicBufferId, "EmuHWC2") == OK) {
-    return static_cast<const native_handle_t*>(h);
-  } else {
-    return nullptr;
-  }
-}
-
-void FreeDisplayColorBuffer(const native_handle_t* h) {
-  GraphicBufferAllocator::get().free(h);
-}
-
 }  // namespace
 
 HostComposer::HostComposer(DrmPresenter* drmPresenter,
@@ -134,6 +114,40 @@ HWC2::Error HostComposer::init() {
     mSyncDeviceFd = goldfish_sync_open();
   }
 
+  mHostConnection = createOrGetHostConnection();
+  if (mHostConnection == nullptr) {
+    ALOGE("%s: Failed to get host connection", __FUNCTION__);
+    return HWC2::Error::NoResources;
+  } 
+
+  mHostEncoder = mHostConnection->rcEncoder();
+  if (mHostEncoder == nullptr) {
+    ALOGE("%s: Failed to get host encoder", __FUNCTION__);
+    return HWC2::Error::NoResources;
+  }
+
+  return HWC2::Error::None;
+}
+
+HWC2::Error HostComposer::allocateDisplayColorBuffer(int width, int height, buffer_handle_t* outHandle) {
+  const uint32_t layerCount = 1;
+  const uint64_t graphicBufferId = 0;  // not used
+  uint32_t stride;
+
+  if (GraphicBufferAllocator::get().allocate(
+          width, height, PIXEL_FORMAT_RGBA_8888, layerCount,
+          (GraphicBuffer::USAGE_HW_COMPOSER | GraphicBuffer::USAGE_HW_RENDER),
+          outHandle, &stride, graphicBufferId, "EmuHWC2") != OK) {
+    return HWC2::Error::NoResources; 
+  }
+
+  mHostConnection->grallocHelper()->importBuffer(*outHandle);
+  return HWC2::Error::None;
+}
+
+HWC2::Error HostComposer::freeDisplayColorBuffer(buffer_handle_t h) {
+  mHostConnection->grallocHelper()->releaseBuffer(h);
+  GraphicBufferAllocator::get().free(h);
   return HWC2::Error::None;
 }
 
@@ -174,11 +188,14 @@ HWC2::Error HostComposer::createHostComposerDisplayInfo(
   displayInfo.hostDisplayId = hostDisplayId;
 
   if (displayInfo.compositionResultBuffer) {
-    FreeDisplayColorBuffer(displayInfo.compositionResultBuffer);
+    error = freeDisplayColorBuffer(displayInfo.compositionResultBuffer);
+    if (error != HWC2::Error::None) {
+      ALOGE("%s: display:%" PRIu64 " failed to free target buffer", __FUNCTION__, displayId);
+    }
   }
-  displayInfo.compositionResultBuffer =
-      AllocateDisplayColorBuffer(displayWidth, displayHeight);
-  if (displayInfo.compositionResultBuffer == nullptr) {
+
+  error = allocateDisplayColorBuffer(displayWidth, displayHeight, &displayInfo.compositionResultBuffer);
+  if (error != HWC2::Error::None) {
     ALOGE("%s: display:%" PRIu64 " failed to create target buffer",
           __FUNCTION__, displayId);
     return HWC2::Error::NoResources;
@@ -234,22 +251,21 @@ HWC2::Error HostComposer::onDisplayCreate(Display* display) {
 
   uint32_t hostDisplayId = 0;
 
-  DEFINE_AND_VALIDATE_HOST_CONNECTION
   if (displayId == 0) {
     // Primary display:
-    hostCon->lock();
-    if (rcEnc->rcCreateDisplayById(rcEnc, displayId)) {
+    mHostConnection->lock();
+    if (mHostEncoder->rcCreateDisplayById(mHostEncoder, displayId)) {
       ALOGE("%s host failed to create display %" PRIu64, __func__, displayId);
-      hostCon->unlock();
+      mHostConnection->unlock();
       return HWC2::Error::NoResources;
     }
-    if (rcEnc->rcSetDisplayPoseDpi(rcEnc, displayId, -1, -1, displayWidth,
+    if (mHostEncoder->rcSetDisplayPoseDpi(mHostEncoder, displayId, -1, -1, displayWidth,
                                    displayHeight, displayDpiX / 1000)) {
       ALOGE("%s host failed to set display %" PRIu64, __func__, displayId);
-      hostCon->unlock();
+      mHostConnection->unlock();
       return HWC2::Error::NoResources;
     }
-    hostCon->unlock();
+    mHostConnection->unlock();
   } else {
     // Secondary display:
     static constexpr const uint32_t kHostDisplayIdStart = 6;
@@ -257,12 +273,12 @@ HWC2::Error HostComposer::onDisplayCreate(Display* display) {
     uint32_t expectedHostDisplayId = kHostDisplayIdStart + displayId - 1;
     uint32_t actualHostDisplayId = 0;
 
-    hostCon->lock();
-    rcEnc->rcDestroyDisplay(rcEnc, expectedHostDisplayId);
-    rcEnc->rcCreateDisplay(rcEnc, &actualHostDisplayId);
-    rcEnc->rcSetDisplayPose(rcEnc, actualHostDisplayId, -1, -1, displayWidth,
+    mHostConnection->lock();
+    mHostEncoder->rcDestroyDisplay(mHostEncoder, expectedHostDisplayId);
+    mHostEncoder->rcCreateDisplay(mHostEncoder, &actualHostDisplayId);
+    mHostEncoder->rcSetDisplayPose(mHostEncoder, actualHostDisplayId, -1, -1, displayWidth,
                             displayHeight);
-    hostCon->unlock();
+    mHostConnection->unlock();
 
     if (actualHostDisplayId != expectedHostDisplayId) {
       ALOGE(
@@ -297,21 +313,19 @@ HWC2::Error HostComposer::onDisplayDestroy(Display* display) {
 
   auto it = mDisplayInfos.find(displayId);
   if (it == mDisplayInfos.end()) {
-    ALOGE("%s: display:%" PRIu64 " missing display buffers?", __FUNCTION__,
-          displayId);
+    ALOGE("%s: display:%" PRIu64 " missing display buffers?", __FUNCTION__, displayId);
     return HWC2::Error::BadDisplay;
   }
 
   HostComposerDisplayInfo& displayInfo = mDisplayInfos[displayId];
 
   if (displayId != 0) {
-    DEFINE_AND_VALIDATE_HOST_CONNECTION
-    hostCon->lock();
-    rcEnc->rcDestroyDisplay(rcEnc, displayInfo.hostDisplayId);
-    hostCon->unlock();
+    mHostConnection->lock();
+    mHostEncoder->rcDestroyDisplay(mHostEncoder, displayInfo.hostDisplayId);
+    mHostConnection->unlock();
   }
 
-  FreeDisplayColorBuffer(displayInfo.compositionResultBuffer);
+  freeDisplayColorBuffer(displayInfo.compositionResultBuffer);
 
   mDisplayInfos.erase(it);
 
@@ -343,11 +357,10 @@ HWC2::Error HostComposer::onDisplayClientTargetSet(Display* display) {
 HWC2::Error HostComposer::validateDisplay(
     Display* display, std::unordered_map<hwc2_layer_t, HWC2::Composition>*
                           layerCompositionChanges) {
-  DEFINE_AND_VALIDATE_HOST_CONNECTION
-  hostCon->lock();
-  bool hostCompositionV1 = rcEnc->hasHostCompositionV1();
-  bool hostCompositionV2 = rcEnc->hasHostCompositionV2();
-  hostCon->unlock();
+  mHostConnection->lock();
+  bool hostCompositionV1 = mHostEncoder->hasHostCompositionV1();
+  bool hostCompositionV2 = mHostEncoder->hasHostCompositionV2();
+  mHostConnection->unlock();
 
   const std::vector<Layer*> layers = display->getOrderedLayers();
   for (const auto& layer : layers) {
@@ -430,16 +443,10 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
 
   HostComposerDisplayInfo& displayInfo = it->second;
 
-  HostConnection* hostCon;
-  ExtendedRCEncoderContext* rcEnc;
-  HWC2::Error res = getAndValidateHostConnection(&hostCon, &rcEnc);
-  if (res != HWC2::Error::None) {
-    return std::make_tuple(res, base::unique_fd());
-  }
-  hostCon->lock();
-  bool hostCompositionV1 = rcEnc->hasHostCompositionV1();
-  bool hostCompositionV2 = rcEnc->hasHostCompositionV2();
-  hostCon->unlock();
+  mHostConnection->lock();
+  bool hostCompositionV1 = mHostEncoder->hasHostCompositionV1();
+  bool hostCompositionV2 = mHostEncoder->hasHostCompositionV2();
+  mHostConnection->unlock();
 
   // Ff we supports v2, then discard v1
   if (hostCompositionV2) {
@@ -475,7 +482,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
                   display->getId(), fence);
           outRetireFence = std::move(flushCompleteFence);
         } else {
-          post(hostCon, rcEnc, displayClientTarget.getBuffer());
+          post(displayClientTarget.getBuffer());
           outRetireFence = std::move(fence);
         }
       }
@@ -505,6 +512,8 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
 
     std::vector<hwc2_layer_t> releaseLayerIds;
+    std::vector<buffer_handle_t> imported;
+
     for (auto layer : layers) {
       // TODO: use local var composisitonType to store getCompositionType()
       if (layer->getCompositionType() != HWC2::Composition::Device &&
@@ -530,7 +539,10 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
         }
         const native_handle_t* cb = layer->getBuffer().getBuffer();
         if (cb != nullptr) {
-          l->cbHandle = hostCon->grallocHelper()->getHostHandle(cb);
+          ALOGE("jasonjason checking layer buffer handle\n");
+          mHostConnection->grallocHelper()->importBuffer(cb);
+          imported.push_back(cb);
+          l->cbHandle = mHostConnection->grallocHelper()->getHostHandle(cb);
         } else {
           ALOGE("%s null buffer for layer %d", __FUNCTION__,
                 (uint32_t)layer->getId());
@@ -556,13 +568,13 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
     if (hostCompositionV1) {
       p->version = 1;
-      p->targetHandle = hostCon->grallocHelper()->getHostHandle(
+      p->targetHandle = mHostConnection->grallocHelper()->getHostHandle(
           displayInfo.compositionResultBuffer);
       p->numLayers = numLayer;
     } else {
       p2->version = 2;
       p2->displayId = displayInfo.hostDisplayId;
-      p2->targetHandle = hostCon->grallocHelper()->getHostHandle(
+      p2->targetHandle = mHostConnection->grallocHelper()->getHostHandle(
           displayInfo.compositionResultBuffer);
       p2->numLayers = numLayer;
     }
@@ -578,21 +590,21 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
 
     base::unique_fd retire_fd;
-    hostCon->lock();
-    if (rcEnc->hasAsyncFrameCommands()) {
+    mHostConnection->lock();
+    if (mHostEncoder->hasAsyncFrameCommands()) {
       if (mIsMinigbm) {
-        rcEnc->rcComposeAsyncWithoutPost(rcEnc, bufferSize, buffer);
+        mHostEncoder->rcComposeAsyncWithoutPost(mHostEncoder, bufferSize, buffer);
       } else {
-        rcEnc->rcComposeAsync(rcEnc, bufferSize, buffer);
+        mHostEncoder->rcComposeAsync(mHostEncoder, bufferSize, buffer);
       }
     } else {
       if (mIsMinigbm) {
-        rcEnc->rcComposeWithoutPost(rcEnc, bufferSize, buffer);
+        mHostEncoder->rcComposeWithoutPost(mHostEncoder, bufferSize, buffer);
       } else {
-        rcEnc->rcCompose(rcEnc, bufferSize, buffer);
+        mHostEncoder->rcCompose(mHostEncoder, bufferSize, buffer);
       }
     }
-    hostCon->unlock();
+    mHostConnection->unlock();
 
     // Send a retire fence and use it as the release fence for all layers,
     // since media expects it
@@ -606,11 +618,11 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     bool useRcCommandToSync = !mIsMinigbm;
 
     if (useRcCommandToSync) {
-      hostCon->lock();
-      rcEnc->rcCreateSyncKHR(
-          rcEnc, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs, 2 * sizeof(EGLint),
+      mHostConnection->lock();
+      mHostEncoder->rcCreateSyncKHR(
+          mHostEncoder, EGL_SYNC_NATIVE_FENCE_ANDROID, attribs, 2 * sizeof(EGLint),
           true /* destroy when signaled */, &sync_handle, &thread_handle);
-      hostCon->unlock();
+      mHostConnection->unlock();
     }
 
     if (mIsMinigbm) {
@@ -629,14 +641,19 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
 
     outRetireFence = base::unique_fd(dup(retire_fd.get()));
+
+    for (auto* p : imported) {
+      mHostConnection->grallocHelper()->releaseBuffer(p);
+    }
+
     if (useRcCommandToSync) {
-      hostCon->lock();
-      if (rcEnc->hasAsyncFrameCommands()) {
-        rcEnc->rcDestroySyncKHRAsync(rcEnc, sync_handle);
+      mHostConnection->lock();
+      if (mHostEncoder->hasAsyncFrameCommands()) {
+        mHostEncoder->rcDestroySyncKHRAsync(mHostEncoder, sync_handle);
       } else {
-        rcEnc->rcDestroySyncKHR(rcEnc, sync_handle);
+        mHostEncoder->rcDestroySyncKHR(mHostEncoder, sync_handle);
       }
-      hostCon->unlock();
+      mHostConnection->unlock();
     }
 
   } else {
@@ -649,7 +666,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
                                                             fence);
       outRetireFence = std::move(fence);
     } else {
-      post(hostCon, rcEnc, displayClientTarget.getBuffer());
+      post(displayClientTarget.getBuffer());
       outRetireFence = std::move(fence);
     }
     ALOGV("%s fallback to post, returns outRetireFence %d", __FUNCTION__,
@@ -659,14 +676,13 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
   return std::make_tuple(HWC2::Error::None, std::move(outRetireFence));
 }
 
-void HostComposer::post(HostConnection* hostCon,
-                        ExtendedRCEncoderContext* rcEnc, buffer_handle_t h) {
+void HostComposer::post(buffer_handle_t h) {
   assert(cb && "native_handle_t::from(h) failed");
 
-  hostCon->lock();
-  rcEnc->rcFBPost(rcEnc, hostCon->grallocHelper()->getHostHandle(h));
-  hostCon->flush();
-  hostCon->unlock();
+  mHostConnection->lock();
+  mHostEncoder->rcFBPost(mHostEncoder, mHostConnection->grallocHelper()->getHostHandle(h));
+  mHostConnection->flush();
+  mHostConnection->unlock();
 }
 
 HWC2::Error HostComposer::onActiveConfigChange(Display* display) {

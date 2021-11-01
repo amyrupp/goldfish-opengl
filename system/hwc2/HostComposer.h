@@ -59,11 +59,16 @@ class HostComposer : public Composer {
   HWC2::Error onActiveConfigChange(Display* display) override;
 
  private:
+  HWC2::Error allocateDisplayColorBuffer(int width, int height, buffer_handle_t* outHandle);
+  HWC2::Error freeDisplayColorBuffer(buffer_handle_t outHandle);
+
   HWC2::Error createHostComposerDisplayInfo(Display* display,
                                             uint32_t hostDisplayId);
 
-  void post(HostConnection* hostCon, ExtendedRCEncoderContext* rcEnc,
-            buffer_handle_t h);
+  void post(buffer_handle_t h);
+
+  HostConnection* mHostConnection = nullptr;
+  ExtendedRCEncoderContext* mHostEncoder = nullptr;
 
   bool mIsMinigbm = false;
 
