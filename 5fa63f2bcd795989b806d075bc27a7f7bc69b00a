@@ -22,6 +22,30 @@
       },
       "revId": "5fa63f2bcd795989b806d075bc27a7f7bc69b00a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d132d8_fbec8d29",
+        "filename": "android-emu/android/base/Tracing.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-11-01T20:53:52Z",
+      "side": 1,
+      "message": "Makes sense to differentiate Fuchsia/Linux cases.  Current implementation is slightly dfifferent since combining isTracingEnabled()/beginTraceImpl()/endTraceImpl lead to less code.\n\nPTAL!",
+      "parentUuid": "871f5fff_1fade9c2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "5fa63f2bcd795989b806d075bc27a7f7bc69b00a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
