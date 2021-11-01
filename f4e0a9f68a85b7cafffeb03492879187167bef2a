@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e235c1_e14cca53",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-01T20:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a9ea39_e602cbe6",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 56
+      },
+      "revId": "f4e0a9f68a85b7cafffeb03492879187167bef2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabc293d_ab0b41a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-01T17:10:15Z",
       "side": 1,
       "message": "Can we use structured bindings to get rid of some of the .first/.second? \n\nfor (auto\u0026 [layerId, layerFence] : mReleaseFences)",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 76
+      },
+      "revId": "f4e0a9f68a85b7cafffeb03492879187167bef2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8355b42_a827554f",
+        "filename": "system/hwc2/Display.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-01T20:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cabc293d_ab0b41a2",
       "range": {
         "startLine": 407,
         "startChar": 2,
