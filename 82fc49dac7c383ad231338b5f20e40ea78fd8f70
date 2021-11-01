@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec06a6e_63bf6cf9",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "Can we use structured bindings to avoid the awkward std::tie?\n\nauto [flushError, flushSyncFd] \u003d displayInfo.compositionResultDrmBuffer-\u003eflushToDisplay();",
+      "range": {
+        "startLine": 459,
+        "startChar": 4,
+        "endLine": 461,
+        "endChar": 39
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e464b05_47e71921",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "optional: you can probably just ignore waiting for this first flush to finish as we\u0027re not flushing any real contents and are just using it to check if we\u0027re running with Crosvm/Qemu",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 476,
+        "endChar": 5
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6604b4_7e39daf5",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "Can remove extra ;",
+      "range": {
+        "startLine": 683,
+        "startChar": 4,
+        "endLine": 683,
+        "endChar": 5
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097872d4_4314008f",
+        "filename": "system/hwc2/GuestComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "Can we use structured bindings to avoid the awkward std::tie?\n\nauto [flushError, flushSyncFd] \u003d displayInfo.compositionResultDrmBuffer-\u003eflushToDisplay();",
+      "range": {
+        "startLine": 836,
+        "startChar": 2,
+        "endLine": 836,
+        "endChar": 35
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e5453e_ca3f3d8c",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "optional: maybe\n\n[_, fence] \u003d displayInfo.clientTargetDrmBuffer-\u003eflushToDisplay();\noutRetireFence \u003d std::move(fence)\n\njust to be consistent with the else and avoid the std::tie?",
+      "range": {
+        "startLine": 486,
+        "startChar": 10,
+        "endLine": 488,
+        "endChar": 43
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46635612_c0617ab1",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "optional: maybe\n\n[_, fence] \u003d displayInfo.clientTargetDrmBuffer-\u003eflushToDisplay();\nretire_fd \u003d std::move(fence)\n\njust to be consistent with the else and avoid the std::tie?",
+      "range": {
+        "startLine": 629,
+        "startChar": 6,
+        "endLine": 629,
+        "endChar": 40
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4d7b48_58f2009f",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T17:21:47Z",
+      "side": 1,
+      "message": "optional: maybe\n\n[_, fence] \u003d displayInfo.clientTargetDrmBuffer-\u003eflushToDisplay();\noutRetireFence \u003d std::move(fence)\n\njust to be consistent with the else and avoid the std::tie?",
+      "range": {
+        "startLine": 659,
+        "startChar": 6,
+        "endLine": 659,
+        "endChar": 45
+      },
+      "revId": "82fc49dac7c383ad231338b5f20e40ea78fd8f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
