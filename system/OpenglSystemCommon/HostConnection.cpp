@@ -17,6 +17,12 @@
 
 #include "cutils/properties.h"
 
+/*
+#include <android/hardware/graphics/allocator/4.0/IAllocator.h>
+*/
+#include <android/hardware/graphics/mapper/4.0/IMapper.h>
+#include <utils/StrongPointer.h>
+
 #ifdef HOST_BUILD
 #include "android/base/Tracing.h"
 #endif
@@ -178,6 +184,14 @@ public:
     {
         return static_cast<size_t>(cb_handle_t::from(handle)->allocatedSize());
     }
+
+    virtual bool importBuffer(buffer_handle_t handle) {
+        return true;
+    }
+
+    virtual bool releaseBuffer(buffer_handle_t handle) {
+        return true;
+    }
 };
 
 static inline uint32_t align_up(uint32_t n, uint32_t a) {
@@ -189,9 +203,8 @@ static inline uint32_t align_up(uint32_t n, uint32_t a) {
 class MinigbmGralloc : public Gralloc {
 public:
     virtual uint32_t createColorBuffer(
-        ExtendedRCEncoderContext*,
-        int width, int height, uint32_t glformat) {
-
+            ExtendedRCEncoderContext*,
+            int width, int height, uint32_t glformat) {
         // Only supported format for pbuffers in gfxstream
         // should be RGBA8
         const uint32_t kGlRGB = 0x1907;
@@ -242,13 +255,17 @@ public:
     }
 
     virtual uint32_t getHostHandle(native_handle_t const* handle) {
-        struct drm_virtgpu_resource_info info;
-        if (!getResInfo(handle, &info)) {
-            ALOGE("%s: failed to get resource info\n", __func__);
+        std::lock_guard<std::mutex> lock(m_importedBufferInfosMutex);
+
+        auto it = m_importedBufferInfos.find(handle);
+        if (it == m_importedBufferInfos.end()) {
+            ALOGE("%s: Failed to find virtgpu info for handle %p in gralloc %p", __FUNCTION__, handle, this);
+            abort();
             return 0;
         }
 
-        return info.res_handle;
+        const ImportedBufferInfo& info = it->second;
+        return info.virtgpuInfo.res_handle;
     }
 
     virtual int getFormat(native_handle_t const* handle) {
@@ -256,58 +273,106 @@ public:
     }
 
     virtual size_t getAllocatedSize(native_handle_t const* handle) {
-        struct drm_virtgpu_resource_info info;
-        if (!getResInfo(handle, &info)) {
-            ALOGE("%s: failed to get resource info\n", __func__);
+        std::lock_guard<std::mutex> lock(m_importedBufferInfosMutex);
+
+        auto it = m_importedBufferInfos.find(handle);
+        if (it == m_importedBufferInfos.end()) {
+            ALOGE("%s: Failed to find virtgpu info for handle %p in gralloc %p", __FUNCTION__, handle, this);
+            abort();
             return 0;
         }
 
-        return info.size;
+        const ImportedBufferInfo& info = it->second;
+        return info.virtgpuInfo.size;
     }
 
-    void setFd(int fd) { m_fd = fd; }
-
-private:
-
-    bool getResInfo(native_handle_t const* handle,
-                    struct drm_virtgpu_resource_info* info) {
-        memset(info, 0x0, sizeof(*info));
+    virtual bool importBuffer(buffer_handle_t handle) {
         if (m_fd < 0) {
             ALOGE("%s: Error, rendernode fd missing\n", __func__);
             return false;
         }
 
-        struct drm_gem_close gem_close;
-        memset(&gem_close, 0x0, sizeof(gem_close));
+        std::lock_guard<std::mutex> lock(m_importedBufferInfosMutex);
 
-        cros_gralloc_handle const* cros_handle =
-            reinterpret_cast<cros_gralloc_handle const*>(handle);
+        auto [it, inserted] = m_importedBufferInfos.try_emplace(handle);
 
-        uint32_t prime_handle;
-        int ret = drmPrimeFDToHandle(m_fd, cros_handle->fds[0], &prime_handle);
+        ImportedBufferInfo& info = it->second;
+        if (!inserted) {
+            info.references++;
+            return true;
+        }
+
+        info.references = 1;
+
+        struct drm_virtgpu_resource_info* virtgpuInfo = &info.virtgpuInfo;
+        memset(virtgpuInfo, 0x0, sizeof(*virtgpuInfo));
+
+        uint32_t gem_handle;
+        int ret = drmPrimeFDToHandle(m_fd, handle->data[0], &gem_handle);
         if (ret) {
             ALOGE("%s: DRM_IOCTL_PRIME_FD_TO_HANDLE failed: %s (errno %d)\n",
                   __func__, strerror(errno), errno);
             return false;
         }
 
-        info->bo_handle = prime_handle;
-        gem_close.handle = prime_handle;
+        virtgpuInfo->bo_handle = gem_handle;
 
-        ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_INFO, info);
+        ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_INFO, virtgpuInfo);
         if (ret) {
             ALOGE("%s: DRM_IOCTL_VIRTGPU_RESOURCE_INFO failed: %s (errno %d)\n",
                   __func__, strerror(errno), errno);
-            drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
             return false;
         }
 
-        drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
+        ALOGE("%s jasonjason imported %p for virtio gpu resource %d into gralloc %p", __FUNCTION__, handle, virtgpuInfo->res_handle, this);
+
         return true;
     }
 
+    virtual bool releaseBuffer(buffer_handle_t handle) {
+        std::lock_guard<std::mutex> lock(m_importedBufferInfosMutex);
+
+        auto it = m_importedBufferInfos.find(handle);
+        if (it == m_importedBufferInfos.end()) {
+            ALOGE("%s: Failed to find virtgpu info for handle %p", __FUNCTION__, handle);
+            return false;
+        }
+
+        ImportedBufferInfo& info = it->second;
+        ALOGE("%s jasonjason releaseBuffer on virtio gpu resource %d", __FUNCTION__, info.virtgpuInfo.res_handle);
+
+        info.references--;
+
+        if (info.references == 0) {
+
+            
+            struct drm_gem_close gem_close;
+            memset(&gem_close, 0x0, sizeof(gem_close));
+            gem_close.handle = info.virtgpuInfo.bo_handle;
+            drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
+
+            m_importedBufferInfos.erase(it);
+        }
+
+        return true;
+    }
+
+    void setFd(int fd) { m_fd = fd; }
+
+private:
     int m_fd = -1;
+
+    struct ImportedBufferInfo {
+        struct drm_virtgpu_resource_info virtgpuInfo;
+        uint32_t references = 0;
+    };
+
+    static std::mutex m_importedBufferInfosMutex;
+    static std::unordered_map<buffer_handle_t, ImportedBufferInfo> m_importedBufferInfos;
 };
+
+/*static*/ std::mutex MinigbmGralloc::m_importedBufferInfosMutex;
+/*static*/ std::unordered_map<buffer_handle_t, MinigbmGralloc::ImportedBufferInfo> MinigbmGralloc::m_importedBufferInfos;
 
 #else
 
@@ -333,6 +398,16 @@ public:
     virtual size_t getAllocatedSize(native_handle_t const* handle) {
         ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
         return 0;
+    }
+
+    virtual bool importBuffer(buffer_handle_t handle) {
+        ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
+        return false;
+    }
+
+    virtual bool releaseBuffer(buffer_handle_t handle) {
+        ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
+        return false;
     }
 
     void setFd(int fd) { m_fd = fd; }
