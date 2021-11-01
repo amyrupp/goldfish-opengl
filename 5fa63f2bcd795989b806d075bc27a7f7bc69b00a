@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871f5fff_1fade9c2",
+        "filename": "android-emu/android/base/Tracing.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-11-01T19:48:42Z",
+      "side": 1,
+      "message": "Could we do\n\n\n  #elif defined(__Fuchsia__)\n  ....\n  #else // Linux\n\n  namespace android::base {\n\n  bool isTracingEnabled() { return false; }\n  void ScopedTraceGuest::beginTraceImpl(...) {}\n  void ScopedTraceGuest::endTraceImpl(...) {}\n\n  } // namespace android::base\n\ninstead to differentiate Fuchsia and Linux cases?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "5fa63f2bcd795989b806d075bc27a7f7bc69b00a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
