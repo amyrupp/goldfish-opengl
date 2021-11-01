@@ -42,7 +42,10 @@ LOCAL_SRC_FILES += \
     VirtioGpuPipeStream.cpp \
 
 LOCAL_C_INCLUDES += external/libdrm external/minigbm/cros_gralloc
-LOCAL_SHARED_LIBRARIES += libdrm
+LOCAL_SHARED_LIBRARIES += \
+    android.hardware.graphics.mapper@4.0 \
+    libdrm \
+    libhidlbase \
 
 endif
 
