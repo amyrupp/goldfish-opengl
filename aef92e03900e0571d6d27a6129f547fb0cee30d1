@@ -16,6 +16,24 @@
       "message": "Can we move \"int fd;\" and \"retire_fd \u003d base::unique_fd(fd);\" out of the if .. else .. ?",
       "revId": "aef92e03900e0571d6d27a6129f547fb0cee30d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4e3355_010d07ff",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-02T16:50:48Z",
+      "side": 0,
+      "message": "In the next following CL, I will change the signature of flushToDisplay to return a unique_fd, so this piece of code changes to:\n\n    if (mIsMinigbm) {\n      auto [_, fence] \u003d displayInfo.compositionResultDrmBuffer-\u003eflushToDisplay(\n          display-\u003egetId(), -1);\n      retire_fd \u003d std::move(fence);\n    } else {\n      int fd;\n      goldfish_sync_queue_work(mSyncDeviceFd, sync_handle, thread_handle, \u0026fd);\n      retire_fd \u003d base::unique_fd(fd);\n    }\n    \nand we need to move the int fd line back to the else branch, so I think it\u0027s worth modifying these lines in this CL, WDYT?",
+      "parentUuid": "34876111_ed74e11b",
+      "revId": "aef92e03900e0571d6d27a6129f547fb0cee30d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
