@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee41fc1_e61a5c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1815489
+      },
+      "writtenOn": "2021-11-02T23:46:14Z",
+      "side": 1,
+      "message": "PTAL - I\u0027ve replaced some `std::unique_ptr\u003cfidl::WireSyncClient\u003cP\u003e\u003e` with just `fidl::WireSyncClient\u003cP\u003e` where it seemed straightforward to do, but there are a few others that were less easy, since the code really likes to treat a client as a pointer. For those cases, I\u0027ve kept the existing pointer and tweak the reinterpret_cast such that they\u0027re turned into a reference for the duration of a function.",
+      "revId": "b6ae6e0174082bfc3129e367b45f5d7eab959c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
