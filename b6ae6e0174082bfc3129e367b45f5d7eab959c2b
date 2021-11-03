@@ -33,6 +33,24 @@
       "message": "This caused some failures in Fuchsia GI. Investigating.",
       "revId": "b6ae6e0174082bfc3129e367b45f5d7eab959c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29302bf8_62a342cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1815489
+      },
+      "writtenOn": "2021-11-03T03:22:19Z",
+      "side": 1,
+      "message": "Ok, fixed in latest",
+      "parentUuid": "f490db0e_aebd13ac",
+      "revId": "b6ae6e0174082bfc3129e367b45f5d7eab959c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
