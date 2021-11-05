@@ -119,9 +119,12 @@ shared_library("libvulkan_goldfish") {
     "PAGE_SIZE=4096",
   ]
 
+  cflags = [ "-Wno-extra-semi" ]
+
   cflags_c = [
     "-Wno-missing-field-initializers",
     "-Wno-newline-eof",
+    "-Wno-strict-prototypes",
     "-Wno-unused-function",
     "-Wno-unused-value",
     "-Wno-unused-variable",
