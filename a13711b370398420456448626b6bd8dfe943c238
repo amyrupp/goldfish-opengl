@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67f6ff6_6071e360",
+        "filename": "system/renderControl_enc/renderControl_client_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-11-05T20:13:59Z",
+      "side": 0,
+      "message": "this is auto-generated code. please change the code generator as well, if you don\u0027t want your change to be overwritten in future:\n\nhttps://source.corp.google.com/android/external/qemu/android/android-emugl/host/tools/emugen/ApiGen.cpp;rcl\u003d428b40fc595f9ee44727d4bf6739b38b251c5f90;l\u003d216\n\nhttps://source.corp.google.com/android/device/generic/vulkan-cereal/protocols/generic-apigen/ApiGen.cpp;rcl\u003d428b40fc595f9ee44727d4bf6739b38b251c5f90;l\u003d216",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 46
+      },
+      "revId": "a13711b370398420456448626b6bd8dfe943c238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
