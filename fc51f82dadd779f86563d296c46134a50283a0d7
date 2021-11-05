@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfdb5f1_a33e0dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1891965
+      },
+      "writtenOn": "2021-11-05T17:21:38Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this repo. Can you add some words to explain why we can\u0027t fix rather than suppress these warnings?",
+      "revId": "fc51f82dadd779f86563d296c46134a50283a0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
