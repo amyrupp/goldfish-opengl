@@ -39,6 +39,30 @@
       },
       "revId": "9a2879e07a66495dc155570737f3cd05605b5967",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4ddfd9_c4cedd42",
+        "filename": "system/vulkan_enc/goldfish_vk_counting_guest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2021-11-05T21:42:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f11e386_1a0735cb",
+      "range": {
+        "startLine": 1103,
+        "startChar": 0,
+        "endLine": 1103,
+        "endChar": 124
+      },
+      "revId": "9a2879e07a66495dc155570737f3cd05605b5967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
