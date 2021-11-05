@@ -16,6 +16,24 @@
       "message": "I\u0027m not familiar with this repo. Can you add some words to explain why we can\u0027t fix rather than suppress these warnings?",
       "revId": "fc51f82dadd779f86563d296c46134a50283a0d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976eaa6b_1fc4250d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2021-11-05T17:55:17Z",
+      "side": 1,
+      "message": "Done. Now I\u0027m touching almost 1k LOC but the diff is probably not controversial.\nIf presubmit is happy then I\u0027ll add a project owner to the reviewers.",
+      "parentUuid": "ddfdb5f1_a33e0dff",
+      "revId": "fc51f82dadd779f86563d296c46134a50283a0d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
