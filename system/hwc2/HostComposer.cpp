@@ -141,12 +141,12 @@ HWC2::Error HostComposer::allocateDisplayColorBuffer(int width, int height, buff
     return HWC2::Error::NoResources; 
   }
 
-  mHostConnection->grallocHelper()->importBuffer(*outHandle);
+  mHostConnection->grallocHelper()->importBuffer(mHostEncoder, *outHandle);
   return HWC2::Error::None;
 }
 
 HWC2::Error HostComposer::freeDisplayColorBuffer(buffer_handle_t h) {
-  mHostConnection->grallocHelper()->releaseBuffer(h);
+  mHostConnection->grallocHelper()->releaseBuffer(mHostEncoder, h);
   GraphicBufferAllocator::get().free(h);
   return HWC2::Error::None;
 }
@@ -474,6 +474,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
           __FUNCTION__);
 
       FencedBuffer& displayClientTarget = display->getClientTarget();
+      
       if (displayClientTarget.getBuffer() != nullptr) {
         base::unique_fd fence = displayClientTarget.getFence();
         if (mIsMinigbm) {
@@ -539,8 +540,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
         }
         const native_handle_t* cb = layer->getBuffer().getBuffer();
         if (cb != nullptr) {
-          ALOGE("jasonjason checking layer buffer handle\n");
-          mHostConnection->grallocHelper()->importBuffer(cb);
+          mHostConnection->grallocHelper()->importBuffer(mHostEncoder, cb);
           imported.push_back(cb);
           l->cbHandle = mHostConnection->grallocHelper()->getHostHandle(cb);
         } else {
@@ -643,7 +643,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     outRetireFence = base::unique_fd(dup(retire_fd.get()));
 
     for (auto* p : imported) {
-      mHostConnection->grallocHelper()->releaseBuffer(p);
+      mHostConnection->grallocHelper()->releaseBuffer(mHostEncoder, p);
     }
 
     if (useRcCommandToSync) {

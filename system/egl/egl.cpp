@@ -507,7 +507,7 @@ EGLBoolean egl_window_surface_t::init()
         return EGL_FALSE;
     }
 
-    if (!grallocHelper->importBuffer(buffer->handle)) {
+    if (!grallocHelper->importBuffer(rcEnc, buffer->handle)) {
         ALOGE("%s:%d failed to imported buffer\n", __func__, __LINE__);
         setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
     }
@@ -539,7 +539,7 @@ egl_window_surface_t::~egl_window_surface_t() {
         rcEnc->rcDestroyWindowSurface(rcEnc, rcSurface);
     }
 
-    hostCon->grallocHelper()->releaseBuffer(buffer->handle);
+    hostCon->grallocHelper()->releaseBuffer(rcEnc, buffer->handle);
 
     if (buffer) {
         nativeWindow->cancelBuffer_DEPRECATED(nativeWindow, buffer);
@@ -736,11 +736,11 @@ static void sFlushBufferAndCreateFence(
     atrace_int(ATRACE_TAG_GRAPHICS, "gfxstreamFrameNumber", (int32_t)frameNumber);
 
     if (rcEnc->hasHostSideTracing()) {
-        rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
         //rcEnc->rcFlushWindowColorBufferAsyncWithFrameNumber(rcEnc, rcSurface, frameNumber);
     } else {
         rcEnc->rcFlushWindowColorBufferAsync(rcEnc, rcSurface);
     }
+    rcEnc->rcFlushWindowColorBuffer(rcEnc, rcSurface);
 
     if (rcEnc->hasVirtioGpuNativeSync()) {
         createNativeSync_virtioGpu(EGL_SYNC_NATIVE_FENCE_ANDROID,
@@ -796,7 +796,7 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         sFrameTracingState.frameNumber, &presentFenceFd);
 #endif
 
-    if (!grallocHelper->releaseBuffer(buffer->handle)) {
+    if (!grallocHelper->releaseBuffer(rcEnc, buffer->handle)) {
         ALOGE("%s:%d failed to import buffer", __func__, __LINE__);
         setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
@@ -824,7 +824,7 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         close(acquireFenceFd);
     }
 
-    if (!grallocHelper->importBuffer(buffer->handle)) {
+    if (!grallocHelper->importBuffer(rcEnc, buffer->handle)) {
         ALOGE("%s:%d failed to import buffer", __func__, __LINE__);
         setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
@@ -2249,10 +2249,12 @@ EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EG
 
         DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
 
-        if (!grallocHelper->importBuffer(native_buffer->handle)) {
+        if (!grallocHelper->importBuffer(rcEnc, native_buffer->handle)) {
             ALOGE("%s:%d failed to import buffer\n", __func__, __LINE__);
             setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
         }
+
+        ALOGE("%s:%d imported virtio gpu resource %d", __func__, __LINE__, grallocHelper->getHostHandle(native_buffer->handle));
 
         int format = grallocHelper->getFormat(native_buffer->handle);
         switch (format) {
@@ -2333,7 +2335,7 @@ EGLBoolean eglDestroyImageKHR(EGLDisplay dpy, EGLImageKHR img)
 
         DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
 
-        if (!grallocHelper->releaseBuffer(native_buffer->handle)) {
+        if (!grallocHelper->releaseBuffer(rcEnc, native_buffer->handle)) {
             ALOGE("%s:%d failed to release buffer\n", __func__, __LINE__);
             setErrorReturn(EGL_BAD_PARAMETER, EGL_FALSE);
         }

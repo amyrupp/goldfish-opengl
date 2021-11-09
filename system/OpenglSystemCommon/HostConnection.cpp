@@ -185,11 +185,11 @@ public:
         return static_cast<size_t>(cb_handle_t::from(handle)->allocatedSize());
     }
 
-    virtual bool importBuffer(buffer_handle_t handle) {
+    virtual bool importBuffer(ExtendedRCEncoderContext*, buffer_handle_t) {
         return true;
     }
 
-    virtual bool releaseBuffer(buffer_handle_t handle) {
+    virtual bool releaseBuffer(ExtendedRCEncoderContext*, buffer_handle_t) {
         return true;
     }
 };
@@ -286,7 +286,7 @@ public:
         return info.virtgpuInfo.size;
     }
 
-    virtual bool importBuffer(buffer_handle_t handle) {
+    virtual bool importBuffer(ExtendedRCEncoderContext* rcEnc, buffer_handle_t handle) {
         if (m_fd < 0) {
             ALOGE("%s: Error, rendernode fd missing\n", __func__);
             return false;
@@ -314,7 +314,6 @@ public:
                   __func__, strerror(errno), errno);
             return false;
         }
-
         virtgpuInfo->bo_handle = gem_handle;
 
         ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_INFO, virtgpuInfo);
@@ -324,12 +323,31 @@ public:
             return false;
         }
 
+        /*
+        struct drm_virtgpu_3d_wait virtgpuWait;
+        memset(&virtgpuWait, 0x0, sizeof(virtgpuWait));
+
+        virtgpuWait.handle = gem_handle;
+	    ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_WAIT, &virtgpuWait);
+        if (ret) {
+            ALOGE("%s: DRM_IOCTL_VIRTGPU_WAIT failed: %s (errno %d)\n",
+                  __func__, strerror(errno), errno);
+            return false; 
+        }
+        */
+
+        // If Gfxstream is not the allocator of Virtio GPU resources on the host
+        // (as is the case with cross domain contexts), we need to synchronize the
+        // Gfxstream command stream with the Virtio GPU command stream to ensure
+        // that the Virtio GPU resource has been imported on the host.
+        rcEnc->rcWaitAndOpenColorBuffer(rcEnc, virtgpuInfo->res_handle);
+
         ALOGE("%s jasonjason imported %p for virtio gpu resource %d into gralloc %p", __FUNCTION__, handle, virtgpuInfo->res_handle, this);
 
         return true;
     }
 
-    virtual bool releaseBuffer(buffer_handle_t handle) {
+    virtual bool releaseBuffer(ExtendedRCEncoderContext* rcEnc, buffer_handle_t handle) {
         std::lock_guard<std::mutex> lock(m_importedBufferInfosMutex);
 
         auto it = m_importedBufferInfos.find(handle);
@@ -344,12 +362,12 @@ public:
         info.references--;
 
         if (info.references == 0) {
-
-            
             struct drm_gem_close gem_close;
             memset(&gem_close, 0x0, sizeof(gem_close));
             gem_close.handle = info.virtgpuInfo.bo_handle;
             drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
+
+            rcEnc->rcCloseColorBuffer(rcEnc, info.virtgpuInfo.res_handle);
 
             m_importedBufferInfos.erase(it);
         }
@@ -400,12 +418,12 @@ public:
         return 0;
     }
 
-    virtual bool importBuffer(buffer_handle_t handle) {
+    virtual bool importBuffer(ExtendedRCEncoderContext*, buffer_handle_t) {
         ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
         return false;
     }
 
-    virtual bool releaseBuffer(buffer_handle_t handle) {
+    virtual bool releaseBuffer(ExtendedRCEncoderContext*, buffer_handle_t) {
         ALOGE("%s: Error: using minigbm without -DVIRTIO_GPU\n", __func__);
         return false;
     }
