@@ -22,6 +22,30 @@
       },
       "revId": "0042646945686a50748b30e8737bf0a9c5184acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceca04bf_5db84246",
+        "filename": "system/vulkan_enc/ResourceTracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-11-09T18:17:38Z",
+      "side": 1,
+      "message": "Added an ifdef __GNUC__ fix that turns off the inlining optimization in that case.",
+      "parentUuid": "fb6cb00e_8a89e1bd",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "0042646945686a50748b30e8737bf0a9c5184acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
