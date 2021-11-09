@@ -1,0 +1,134 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017072965",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1877097?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c60581a1_321f8b5e",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-09T18:20:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 12
+      },
+      "revId": "c74418e75a154ec8cd4522e589fd0c808af6261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017072965",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1877097?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "deaa155a_479913cb",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-09T18:20:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 4
+      },
+      "revId": "c74418e75a154ec8cd4522e589fd0c808af6261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017072965",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1877097?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44cdf9b6_6a46812b",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-09T18:20:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 810,
+        "startChar": 20,
+        "endLine": 810,
+        "endChar": 21
+      },
+      "revId": "c74418e75a154ec8cd4522e589fd0c808af6261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017072965",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1877097?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fbf40eeb_4e6b4cbc",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-09T18:20:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "c74418e75a154ec8cd4522e589fd0c808af6261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017072965",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1877097?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e5000302_210ce67c",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-09T18:20:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 173,
+        "startChar": 36,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "c74418e75a154ec8cd4522e589fd0c808af6261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
