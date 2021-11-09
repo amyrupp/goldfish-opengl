@@ -144,8 +144,10 @@ public:
     virtual int getFormat(native_handle_t const* handle) = 0;
     virtual size_t getAllocatedSize(native_handle_t const* handle) = 0;
 
-    virtual bool importBuffer(buffer_handle_t handle) = 0;
-    virtual bool releaseBuffer(buffer_handle_t handle) = 0;
+    virtual bool importBuffer(
+        ExtendedRCEncoderContext* rcEnc, buffer_handle_t handle) = 0;
+    virtual bool releaseBuffer(
+        ExtendedRCEncoderContext* rcEnc, buffer_handle_t handle) = 0;
     
     virtual ~Gralloc() {}
 };
