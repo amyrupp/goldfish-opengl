@@ -16,6 +16,23 @@
       "message": "We are running out of the resources needed for presubmit:\n\nINSTANCES_PER_NETWORK_WITH_PEERING_LIMITS_EXCEEDED",
       "revId": "b5f00433f64773762f600a577f892dc57983cf9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471eac44_6dcb4c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-10T23:26:48Z",
+      "side": 1,
+      "message": "Presubmit running out of test resources:\n\ncom.android.tradefed.targetprep.TargetSetupError[ACLOUD_UNRECOGNIZED_ERROR_TYPE|505003|DEPENDENCY_ISSUE]: acloud errors: Get operation state failed, errors: [{\u0027code\u0027: \u0027INSTANCES_PER_NETWORK_WITH_PEERING_LIMITS_EXCEEDED\u0027, \u0027message\u0027: \"You cannot create any more instances in the network, as the limit of \u002715500.0\u0027 for network peering group is reached for the network \u0027GLOBAL:global/COMPUTE/PROJECT:182625393597/NETWORK:cloud-tf-vpc\u0027.\"}]",
+      "revId": "b5f00433f64773762f600a577f892dc57983cf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
