@@ -16,6 +16,24 @@
       "message": "How do you test the cursor scenario?",
       "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2aca9ce_c789c1aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-10T19:03:41Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "585e9c71_a3a40da7",
+      "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
