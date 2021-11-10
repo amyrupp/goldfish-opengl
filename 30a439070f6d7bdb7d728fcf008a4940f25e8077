@@ -57,6 +57,30 @@
       },
       "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a454155a_2e4e0595",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2021-11-10T21:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58b991e_9b52ab32",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 3
+      },
+      "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
