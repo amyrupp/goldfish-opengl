@@ -34,6 +34,29 @@
       "parentUuid": "585e9c71_a3a40da7",
       "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58b991e_9b52ab32",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-11-10T20:47:00Z",
+      "side": 1,
+      "message": "nit: could we do it like \"fallBackToClient \u003d (!hostCompositionV1 \u0026\u0026 !hostCompositionV2) || display-\u003ehasColorTransform();\"",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 3
+      },
+      "revId": "30a439070f6d7bdb7d728fcf008a4940f25e8077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
