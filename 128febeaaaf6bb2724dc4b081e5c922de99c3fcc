@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4e1e78_0e5745a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-12-06T17:58:42Z",
+      "side": 1,
+      "message": "related question: what\u0027s the minimum API version that needs to be supported?  there\u0027s other ifdefs out there",
+      "revId": "128febeaaaf6bb2724dc4b081e5c922de99c3fcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
