@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becd2648_a0a1b08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-12-06T19:28:55Z",
+      "side": 1,
+      "message": "Once upon a time, we don\u0027t support gles2 lol",
+      "revId": "cb7908891ff75f78ad84095bbb83f080be8f9cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
