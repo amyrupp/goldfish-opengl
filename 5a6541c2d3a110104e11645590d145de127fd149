@@ -46,6 +46,30 @@
       },
       "revId": "5a6541c2d3a110104e11645590d145de127fd149",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18878b5e_529eb610",
+        "filename": "android-emu/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2021-12-07T20:28:34Z",
+      "side": 1,
+      "message": "ack, sg",
+      "parentUuid": "83dec062_23747184",
+      "range": {
+        "startLine": 8,
+        "startChar": 180,
+        "endLine": 8,
+        "endChar": 200
+      },
+      "revId": "5a6541c2d3a110104e11645590d145de127fd149",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
