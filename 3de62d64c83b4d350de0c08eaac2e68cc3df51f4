@@ -16,6 +16,24 @@
       "message": "Bo, do we still build and release images before OC?",
       "revId": "3de62d64c83b4d350de0c08eaac2e68cc3df51f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeabb8b6_ee344c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-12-08T19:17:28Z",
+      "side": 1,
+      "message": "is oc still sharing master branch for this project?",
+      "parentUuid": "2e5f6a0f_706de2d2",
+      "revId": "3de62d64c83b4d350de0c08eaac2e68cc3df51f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
