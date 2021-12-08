@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5f6a0f_706de2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2021-12-08T19:09:26Z",
+      "side": 1,
+      "message": "Bo, do we still build and release images before OC?",
+      "revId": "3de62d64c83b4d350de0c08eaac2e68cc3df51f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
