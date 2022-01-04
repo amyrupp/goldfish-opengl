@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92d1c89_c44f32e1",
+        "filename": "system/vulkan_enc/goldfish_vk_private_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1876790
+      },
+      "writtenOn": "2022-01-04T20:52:19Z",
+      "side": 1,
+      "message": "fix ?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 35
+      },
+      "revId": "d5a6c1690480851c12aaaf5789f636df92d29c32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
