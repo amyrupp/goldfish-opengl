@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a0d682_560e9f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-05T20:12:36Z",
+      "side": 1,
+      "message": "I am not sure if we should copy all the latest headers from Android all at once, or just pick the functions needed on an ad-hoc basis. One of my concerns is that there\u0027s no presubmit check for Fuchsia build in goldfish-opengl repository; I am a bit concerned that introducing the android headers could make it easier to break Fuchsia builds.\n\nIs there any other reason we want to use the full android base headers?\n\nAlso though I understand that we may would like to keep the headers synchronized with upstream Android headers, removing file and line fields will greatly impact the log readability and debugability negatively.\n\n",
+      "revId": "7dd337395d00a62755ece2749af973a016f78711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
