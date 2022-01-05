@@ -3,6 +3,7 @@
 
 enum {
     GRALLOC_USAGE_HW_FB = 0x00001000U,
+    GRALLOC_USAGE_HW_RENDER = 0x00000200U,
 };
 
 #endif
