@@ -22,13 +22,13 @@
 extern "C" {
 
 #if !defined(__Fuchsia__)
-static void linux_log_prefix(const char *prefix, const char *file, int line, const char *format,
-                             va_list ap, ...)
+static void linux_log_prefix(const char *prefix, const char *file, int line,
+                             const char *fmt, va_list ap, ...)
 {
   char buf[50];
-  snprintf(buf, sizeof(buf), "[%s:%s(%d)]", prefix, basename(file), line);
+  snprintf(buf, sizeof(buf), "[%s:%s(%d)]", prefix, file, line);
   fprintf(stderr, "%s ", buf);
-  vfprintf(stderr, format, ap);
+  vfprintf(stderr, fmt, ap);
 }
 #endif
 
@@ -36,54 +36,58 @@ int property_get(const char* key, char* value, const char* default_value) {
   return 0;
 }
 
-int __android_log_print(int priority, const char* tag, const char* file,
-                        int line, const char* format, ...) {
+
+int __android_log_print(int prio, const char* tag, const char* file,
+                        int line, const char* fmt, ...)
+{
   const char* local_tag = tag;
   if (!local_tag) {
     local_tag = "<NO_TAG>";
   }
 
   va_list ap;
-  va_start(ap, format);
+  va_start(ap, fmt);
 #if defined(__Fuchsia__)
-  switch (priority) {
+  switch (prio) {
     case ANDROID_LOG_VERBOSE:
     case ANDROID_LOG_DEBUG:
-      FX_LOGVF(DEBUG, local_tag, file, line, format, ap);
+      FX_LOGVF(DEBUG, local_tag, file, line, fmt, ap);
       break;
     case ANDROID_LOG_WARN:
-      FX_LOGVF(WARNING, local_tag, file, line, format, ap);
+      FX_LOGVF(WARNING, local_tag, file, line, fmt, ap);
       break;
     case ANDROID_LOG_ERROR:
-      FX_LOGVF(ERROR, local_tag, file, line, format, ap);
+      FX_LOGVF(ERROR, local_tag, file, line, fmt, ap);
       break;
     case ANDROID_LOG_FATAL:
-      FX_LOGVF(FATAL, local_tag, file, line, format, ap);
+      FX_LOGVF(FATAL, local_tag, file, line, fmt, ap);
       break;
     case ANDROID_LOG_INFO:
     default:
-      FX_LOGVF(INFO, local_tag, file, line, format, ap);
+      FX_LOGVF(INFO, local_tag, file, line, fmt, ap);
       break;
   }
 #else
-  linux_log_prefix(local_tag, file, line, format, ap);
+  linux_log_prefix(local_tag, file, line, fmt, ap);
 #endif
 
   return 1;
 }
 
-void __android_log_assert(const char* condition, const char* tag,
-                          const char* file, int line, const char* format, ...) {
+void __android_log_assert(const char* cond, const char* tag,
+                          const char* file, int line, const char* fmt, ...)
+{
   const char* local_tag = tag;
   if (!local_tag) {
     local_tag = "<NO_TAG>";
   }
+
   va_list ap;
-  va_start(ap, format);
+  va_start(ap, fmt);
 #if defined(__Fuchsia__)
-  FX_LOGVF(ERROR, local_tag, file, line, format, ap);
+  FX_LOGVF(ERROR, local_tag, file, line, fmt, ap);
 #else
-  linux_log_prefix(local_tag, file, line, format, ap);
+  linux_log_prefix(local_tag, file, line, fmt, ap);
 #endif
 
   va_end(ap);
@@ -103,5 +107,4 @@ pid_t gettid() {
   }
   return id;
 }
-
 }
