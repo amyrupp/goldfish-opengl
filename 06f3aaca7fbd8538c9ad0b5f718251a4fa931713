@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34d7013_5c0cd6eb",
+        "filename": "fuchsia/include/services/service_connector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-05T23:30:27Z",
+      "side": 0,
+      "message": "Please keep this file. This file is required for Fuchsia build.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "06f3aaca7fbd8538c9ad0b5f718251a4fa931713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
