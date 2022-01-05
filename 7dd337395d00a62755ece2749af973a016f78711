@@ -34,6 +34,24 @@
       "parentUuid": "a4a0d682_560e9f75",
       "revId": "7dd337395d00a62755ece2749af973a016f78711",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f69ce4_64f9f2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-05T23:08:34Z",
+      "side": 1,
+      "message": "Okay, I removed the stuff that\u0027s not used, but the added files/changed files do match the AOSP headers fairly closely.",
+      "parentUuid": "5a8ad760_25106a61",
+      "revId": "7dd337395d00a62755ece2749af973a016f78711",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
