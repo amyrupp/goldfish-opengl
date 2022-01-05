@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018916861",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1936978?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "892cb7f2_ebc684b9",
+        "filename": "fuchsia/include/log/log_main.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-05T21:23:19Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "755da218a07bcaf732d28eb5449c0280b2955456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018916863",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1936978?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "db21cc93_84d2761e",
+          "description": "Change to \"fuchsia/include/system/window.h\"",
+          "replacements": [
+            {
+              "path": "fuchsia/include/system/window.h",
+              "range": {
+                "startLine": 299,
+                "startChar": 62,
+                "endLine": 299,
+                "endChar": 72
+              },
+              "replacement": "superseded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "12e3e21a_70da4d79",
+        "filename": "fuchsia/include/system/window.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-05T21:23:19Z",
+      "side": 1,
+      "message": "Common typo found: \"superceded\" -- should it be \"superseded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 299,
+        "startChar": 62,
+        "endLine": 299,
+        "endChar": 72
+      },
+      "revId": "755da218a07bcaf732d28eb5449c0280b2955456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018916863",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1936978?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "f69620a5_f1d7671a",
+          "description": "Change to \"fuchsia/include/system/window.h\"",
+          "replacements": [
+            {
+              "path": "fuchsia/include/system/window.h",
+              "range": {
+                "startLine": 349,
+                "startChar": 33,
+                "endLine": 349,
+                "endChar": 40
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2da076cf_370a0df2",
+        "filename": "fuchsia/include/system/window.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-05T21:23:19Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 349,
+        "startChar": 33,
+        "endLine": 349,
+        "endChar": 40
+      },
+      "revId": "755da218a07bcaf732d28eb5449c0280b2955456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
