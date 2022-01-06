@@ -22,6 +22,30 @@
       },
       "revId": "9c3e864103fada0cb4b20849fbf2132f8240a935",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3be674b_c7bb2e21",
+        "filename": "fuchsia/meson.build",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-06T18:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9dcd11_0d3021e6",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "9c3e864103fada0cb4b20849fbf2132f8240a935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
