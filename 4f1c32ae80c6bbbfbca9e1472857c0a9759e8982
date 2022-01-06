@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b61d67_981f0ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-06T00:02:20Z",
+      "side": 1,
+      "message": "Tested against Fuchsia build (internal-review 466615)",
+      "revId": "4f1c32ae80c6bbbfbca9e1472857c0a9759e8982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
