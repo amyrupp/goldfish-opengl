@@ -46,6 +46,30 @@
       },
       "revId": "06f3aaca7fbd8538c9ad0b5f718251a4fa931713",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7548ec0_08ab50a6",
+        "filename": "fuchsia/include/services/service_connector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-06T03:19:50Z",
+      "side": 0,
+      "message": "I tried out fx build, it turns of sys/cdefs.h is not available in Fuchsia.  As such, I simplified just to AHB changes, and it should build on Fuchsia now.",
+      "parentUuid": "f06679e0_d373866d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "06f3aaca7fbd8538c9ad0b5f718251a4fa931713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
