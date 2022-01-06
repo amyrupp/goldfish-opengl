@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5982834_f6dd913c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-06T07:32:25Z",
+      "side": 1,
+      "message": "Thanks! Verified that it builds on Fuchsia.",
+      "revId": "ffc8b540fd359068de298fa27f90a9f1741f0c67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
