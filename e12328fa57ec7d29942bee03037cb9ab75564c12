@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565553e2_30fec5e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-07T08:53:16Z",
+      "side": 1,
+      "message": "This change has passed the vkext_buffer_collection test and Fuchsia integration tests (see Fuchsia internal-review 467358).",
+      "revId": "e12328fa57ec7d29942bee03037cb9ab75564c12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
