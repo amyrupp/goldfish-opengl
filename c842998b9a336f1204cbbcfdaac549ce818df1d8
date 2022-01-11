@@ -16,6 +16,23 @@
       "message": "hi All\nplease help to review the changes for upstream.\n\nthanks\n\nhailin ",
       "revId": "c842998b9a336f1204cbbcfdaac549ce818df1d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51c34bd_0765c8fb",
+        "filename": "system/include/GLES2/gl2ext.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-01-11T23:56:42Z",
+      "side": 1,
+      "message": "If we are updating the header, is it possible to use the most up to date version?\n\nThe latest headers seem to be generated on 2021/11/15:\n\nhttps://www.khronos.org/registry/OpenGL/api/GLES2/gl2ext.h\nhttps://www.khronos.org/registry/OpenGL/api/GLES2/gl2.h",
+      "revId": "c842998b9a336f1204cbbcfdaac549ce818df1d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
