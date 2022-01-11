@@ -52,6 +52,10 @@
 extern "C" {
 #endif
 
+#define GL_COMPRESSED_RED_RGTC1_EXT                       0x8DBB
+#define GL_COMPRESSED_SIGNED_RED_RGTC1_EXT                0x8DBC
+#define GL_COMPRESSED_RED_GREEN_RGTC2_EXT                 0x8DBD
+#define GL_COMPRESSED_SIGNED_RED_GREEN_RGTC2_EXT          0x8DBE
 typedef enum {
     INDIRECT_COMMAND_DRAWARRAYS = 0,
     INDIRECT_COMMAND_DRAWELEMENTS = 1,
