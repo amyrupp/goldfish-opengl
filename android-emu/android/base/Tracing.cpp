@@ -17,6 +17,7 @@
 #if defined(__ANDROID__) || defined(HOST_BUILD)
 
 #include <cutils/trace.h>
+#include <log/log.h>
 #define TRACE_TAG ATRACE_TAG_GRAPHICS
 
 #elif defined(__Fuchsia__) && !defined(FUCHSIA_NO_TRACE)

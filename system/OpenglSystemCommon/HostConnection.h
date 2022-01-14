@@ -165,6 +165,7 @@ public:
     static void exitUnclean(); // for testing purposes
 
     static std::unique_ptr<HostConnection> createUnique();
+    static HostConnection* createUniqueRawPtr();
     HostConnection(const HostConnection&) = delete;
 
     ~HostConnection();
@@ -250,6 +251,7 @@ private:
     void queryAndSetVulkanAsyncQsri(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetReadColorBufferDma(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetHWCMultiConfigs(ExtendedRCEncoderContext* rcEnc);
+    void queryAndSetVulkanCommandBufferDedicatedStream(ExtendedRCEncoderContext *rcEnc);
     GLint queryVersion(ExtendedRCEncoderContext* rcEnc);
 
 private:

@@ -603,6 +603,12 @@ std::unique_ptr<HostConnection> HostConnection::createUnique() {
     return connect();
 }
 
+// static
+HostConnection* HostConnection::createUniqueRawPtr() {
+    auto wrapped = createUnique();
+    return wrapped.release();
+}
+
 GLEncoder *HostConnection::glEncoder()
 {
     if (!m_glEnc) {
@@ -675,6 +681,7 @@ ExtendedRCEncoderContext *HostConnection::rcEncoder()
         queryAndSetVulkanAsyncQsri(rcEnc);
         queryAndSetReadColorBufferDma(rcEnc);
         queryAndSetHWCMultiConfigs(rcEnc);
+        queryAndSetVulkanCommandBufferDedicatedStream(rcEnc);
         queryVersion(rcEnc);
         if (m_processPipe) {
             m_processPipe->processPipeInit(m_connectionType, rcEnc);
@@ -992,6 +999,13 @@ void HostConnection::queryAndSetHWCMultiConfigs(ExtendedRCEncoderContext* rcEnc)
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kHWCMultiConfigs) != std::string::npos) {
         rcEnc->featureInfo()->hasHWCMultiConfigs = true;
+    }
+}
+
+void HostConnection::queryAndSetVulkanCommandBufferDedicatedStream(ExtendedRCEncoderContext* rcEnc) {
+    std::string glExtensions = queryGLExtensions(rcEnc);
+    if (glExtensions.find(kVulkanCommandBufferDedicatedStream) != std::string::npos) {
+        rcEnc->featureInfo()->hasVulkanCommandBufferDedicatedStream = true;
     }
 }
 

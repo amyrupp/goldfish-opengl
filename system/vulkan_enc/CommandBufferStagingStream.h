@@ -32,7 +32,7 @@ public:
     virtual const unsigned char *commitBufferAndReadFully(size_t size, void *buf, size_t len);
 
     void getWritten(unsigned char** bufOut, size_t* sizeOut);
-    void reset();
+    int reset() override;
 
 private:
     unsigned char* m_buf;

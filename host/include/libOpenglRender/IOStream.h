@@ -101,6 +101,10 @@ public:
         return stat;
     }
 
+    virtual int reset() {
+        return flush();
+    }
+
     const unsigned char *readback(void *buf, size_t len) {
         if (m_iostreamBuf && m_free != m_bufsize) {
             size_t size = m_bufsize - m_free;

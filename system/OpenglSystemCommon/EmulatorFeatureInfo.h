@@ -141,6 +141,9 @@ static const char kReadColorBufferDma[] = "ANDROID_EMU_read_color_buffer_dma";
 // HWC multiple display configs
 static const char kHWCMultiConfigs[] = "ANDROID_EMU_hwc_multi_configs";
 
+// Command buffer dedicated stream
+static const char kVulkanCommandBufferDedicatedStream[] = "ANDROID_EMU_vulkan_command_buffer_dedicated_stream";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -170,7 +173,8 @@ struct EmulatorFeatureInfo {
         hasSyncBufferData(false),
         hasVulkanAsyncQsri(false),
         hasReadColorBufferDma(false),
-        hasHWCMultiConfigs(false)
+        hasHWCMultiConfigs(false),
+        hasVulkanCommandBufferDedicatedStream(false)
     { }
 
     SyncImpl syncImpl;
@@ -199,6 +203,7 @@ struct EmulatorFeatureInfo {
     bool hasVulkanAsyncQsri;
     bool hasReadColorBufferDma;
     bool hasHWCMultiConfigs;
+    bool hasVulkanCommandBufferDedicatedStream;
 };
 
 enum HostConnectionType {

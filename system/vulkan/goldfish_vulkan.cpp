@@ -449,6 +449,14 @@ int CloseDevice(struct hw_device_t* /*device*/) {
     goldfish_vk::ResourceTracker::get()->setSeqnoPtr(getSeqnoPtrForProcess()); \
     goldfish_vk::ResourceTracker::ThreadingCallbacks threadingCallbacks = { \
         [] { \
+          auto hostCon = HostConnection::createUniqueRawPtr(); \
+          hostCon->rcEncoder(); \
+          return hostCon; \
+        }, \
+        [](HostConnection* hostCon) { \
+          delete hostCon; \
+        }, \
+        [] { \
           auto hostCon = HostConnection::get(); \
           hostCon->rcEncoder(); \
           return hostCon; \

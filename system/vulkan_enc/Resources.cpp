@@ -41,6 +41,7 @@ extern "C" {
         res->lastUsedEncoder = nullptr; \
         res->sequenceNumber = 0; \
         res->privateEncoder = 0; \
+        res->directEncoder = 0; \
         res->privateStream = 0; \
         res->flags = 0; \
         res->poolObjects = 0; \
@@ -98,6 +99,7 @@ extern "C" {
         res->lastUsedEncoder = nullptr; \
         res->sequenceNumber = 0; \
         res->privateEncoder = 0; \
+        res->directEncoder = 0; \
         res->privateStream = 0; \
         res->flags = 0; \
         res->poolObjects = 0; \
