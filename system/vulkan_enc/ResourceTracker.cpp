@@ -239,12 +239,19 @@ static uint32_t* sSeqnoPtr = nullptr;
 uint32_t ResourceTracker::streamFeatureBits = 0;
 ResourceTracker::ThreadingCallbacks ResourceTracker::threadingCallbacks;
 
-struct StagingInfo {
+enum CommandBufferStreamingType {
+    Staged = 0,
+    DedicatedStream = 1,
+};
+
+static CommandBufferStreamingType sCommandBufferStreamingType = CommandBufferStreamingType::Staged;
+
+struct CommandBufferStagingInfo {
     Lock mLock;
     std::vector<CommandBufferStagingStream*> streams;
     std::vector<VkEncoder*> encoders;
 
-    ~StagingInfo() {
+    ~CommandBufferStagingInfo() {
         for (auto stream : streams) {
             delete stream;
         }
@@ -279,7 +286,52 @@ struct StagingInfo {
     }
 };
 
-static StagingInfo sStaging;
+struct CommandBufferDirectStreamingInfo {
+    Lock mLock;
+    std::unordered_map<VkEncoder*, HostConnection*> freeEncoders;
+    std::unordered_map<VkEncoder*, HostConnection*> usedEncoders;
+
+    ~CommandBufferDirectStreamingInfo() {
+        for (auto it : usedEncoders) {
+            ResourceTracker::threadingCallbacks.hostConnectionDestroyFunc(it.second);
+        }
+        for (auto it : freeEncoders) {
+            ResourceTracker::threadingCallbacks.hostConnectionDestroyFunc(it.second);
+        }
+    }
+
+    void pushStaging(VkEncoder* encoder) {
+        AutoLock<Lock> lock(mLock);
+
+        auto it = usedEncoders.find(encoder);
+        if (it == usedEncoders.end()) {
+            ALOGE("Fatal, encoder %p not found\n", encoder);
+            abort();
+        }
+
+        encoder->flush();
+        freeEncoders[it->first] = it->second;
+        usedEncoders.erase(it);
+    }
+
+    void popStaging(VkEncoder** encoderOut) {
+        AutoLock<Lock> lock(mLock);
+        if (freeEncoders.empty()) {
+            auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionCreateFunc();
+            auto encoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+            usedEncoders[encoder] = hostConn;
+            *encoderOut = encoder;
+        } else {
+            auto it = freeEncoders.begin();
+            usedEncoders[it->first] = it->second;
+            *encoderOut = it->first;
+            freeEncoders.erase(it);
+        }
+    }
+};
+
+static CommandBufferStagingInfo sCommandBufferStagingInfo;
+static CommandBufferDirectStreamingInfo sCommandBufferDirectStreamingInfo;
 
 class ResourceTracker::Impl {
 public:
@@ -1047,6 +1099,9 @@ public:
         }
         if (mFeatureInfo->hasVulkanQueueSubmitWithCommands) {
             ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
+        }
+        if (mFeatureInfo->hasVulkanCommandBufferDedicatedStream) {
+            ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_COMMAND_BUFFER_DEDICATED_STREAM_BIT;
         }
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
         if (mFeatureInfo->hasVirtioGpuNext) {
@@ -6566,8 +6621,21 @@ public:
         for (auto cmdbuf : workingSet) {
             struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(cmdbuf);
 
+            // Queue submit with commands, dedicated stream:
+            if (cb->directEncoder) {
+                ALOGD("%s: direct encoder flush\n", __func__);
+                cb->directEncoder->flush();
+                // still send a flush command on host so we can ensure those flushes are finished recording
+                VkEncoder* enc = (VkEncoder*)context;
+                enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, 0, nullptr, true /* do lock */);
+                ALOGD("%s: direct encoder flush (done)\n", __func__);
+                continue;
+            }
+
+            // Queue submit with commands, classic:
+
             // There's no pending commands here, skip. (case 1)
-            if (!cb->privateStream) continue;
+            if (!cb->privateEncoder) continue;
 
             unsigned char* writtenPtr = 0;
             size_t written = 0;
@@ -7478,6 +7546,7 @@ public:
         void* context, VkResult input_result,
         VkCommandBuffer commandBuffer,
         const VkCommandBufferBeginInfo* pBeginInfo) {
+        ALOGD("%s: call\n", __func__);
 
         (void)context;
 
@@ -7518,7 +7587,6 @@ public:
         }
 
         enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer, true /* do lock */);
-
         return VK_SUCCESS;
     }
 
@@ -7825,10 +7893,14 @@ public:
             return;
         }
         if (cb->privateEncoder) {
-            sStaging.pushStaging((CommandBufferStagingStream*)cb->privateStream, cb->privateEncoder);
+            sCommandBufferStagingInfo.pushStaging((CommandBufferStagingStream*)cb->privateStream, cb->privateEncoder);
             cb->privateEncoder = nullptr;
             cb->privateStream = nullptr;
+        } else if (cb->directEncoder) {
+            sCommandBufferDirectStreamingInfo.pushStaging(cb->directEncoder);
+            cb->directEncoder = nullptr;
         }
+
 
         if (alsoClearPendingDescriptorSets && cb->userPtr) {
             CommandBufferPendingDescriptorSets* pendingSets = (CommandBufferPendingDescriptorSets*)cb->userPtr;
@@ -8020,13 +8092,26 @@ ALWAYS_INLINE VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffe
         return enc;
     }
 
-    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-    if (!cb->privateEncoder) {
-        sStaging.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
+    if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_COMMAND_BUFFER_DEDICATED_STREAM_BIT)) {
+        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+        if (!cb->privateEncoder) {
+            sCommandBufferStagingInfo.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
+        }
+        uint8_t* writtenPtr; size_t written;
+        ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
+        return cb->privateEncoder;
     }
-    uint8_t* writtenPtr; size_t written;
-    ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
-    return cb->privateEncoder;
+
+    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
+    if (!cb->directEncoder) {
+        sCommandBufferDirectStreamingInfo.popStaging(&cb->directEncoder);
+        ALOGD("%s: setting direct encoder for cb %p\n",  __func__, commandBuffer);
+        cb->directEncoder->vkSetCommandBufferDedicatedStreamGOOGLE(commandBuffer, true /* do lock */);
+        cb->directEncoder->flush();
+    } else {
+        ALOGD("%s: has direct encoder %p\n", __func__, cb->directEncoder);
+    }
+    return cb->directEncoder;
 }
 
 // static

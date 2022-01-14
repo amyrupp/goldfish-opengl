@@ -108,7 +108,8 @@ void CommandBufferStagingStream::getWritten(unsigned char** bufOut, size_t* size
     *sizeOut = m_writePos;
 }
 
-void CommandBufferStagingStream::reset() {
+int CommandBufferStagingStream::reset() {
     m_writePos = 0;
     IOStream::rewind();
+    return 0;
 }

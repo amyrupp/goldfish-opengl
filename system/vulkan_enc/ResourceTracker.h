@@ -44,11 +44,15 @@ public:
     VulkanHandleMapping* destroyMapping();
     VulkanHandleMapping* defaultMapping();
 
+    using HostConnectionCreateFunc = HostConnection* (*)();
+    using HostConnectionDestroyFunc = void (*)(HostConnection*);
     using HostConnectionGetFunc = HostConnection* (*)();
     using VkEncoderGetFunc = VkEncoder* (*)(HostConnection*);
     using CleanupCallback = std::function<void()>;
 
     struct ThreadingCallbacks {
+        HostConnectionCreateFunc hostConnectionCreateFunc = 0;
+        HostConnectionDestroyFunc hostConnectionDestroyFunc = 0;
         HostConnectionGetFunc hostConnectionGetFunc = 0;
         VkEncoderGetFunc vkEncoderGetFunc = 0;
     };

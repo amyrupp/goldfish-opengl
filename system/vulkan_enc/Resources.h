@@ -45,6 +45,7 @@ struct goldfish_vk_object_list {
         goldfish_vk::VkEncoder* lastUsedEncoder; \
         uint32_t sequenceNumber; \
         goldfish_vk::VkEncoder* privateEncoder; \
+        goldfish_vk::VkEncoder* directEncoder; \
         IOStream* privateStream; \
         uint32_t flags; \
         struct goldfish_vk_object_list* poolObjects; \
@@ -122,6 +123,7 @@ struct goldfish_VkCommandBuffer {
     goldfish_vk::VkEncoder* lastUsedEncoder;
     uint32_t sequenceNumber;
     goldfish_vk::VkEncoder* privateEncoder;
+    goldfish_vk::VkEncoder* directEncoder;
     IOStream* privateStream;
     uint32_t flags;
     struct goldfish_vk_object_list* poolObjects;

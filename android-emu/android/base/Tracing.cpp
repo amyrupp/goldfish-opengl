@@ -17,6 +17,7 @@
 #if defined(__ANDROID__) || defined(HOST_BUILD)
 
 #include <cutils/trace.h>
+#include <log/log.h>
 #define TRACE_TAG ATRACE_TAG_GRAPHICS
 
 #elif defined(__Fuchsia__) && !defined(FUCHSIA_NO_TRACE)
@@ -41,6 +42,7 @@ bool isTracingEnabled() {
 
 void ScopedTraceGuest::beginTraceImpl(const char* name) {
 #if defined(__ANDROID__) || defined(HOST_BUILD)
+    ALOGD("%s: %s\n", __func__, name);
     atrace_begin(TRACE_TAG, name);
 #elif defined(__Fuchsia__) && !defined(FUCHSIA_NO_TRACE)
     TRACE_DURATION_BEGIN(TRACE_TAG, name);
@@ -51,6 +53,7 @@ void ScopedTraceGuest::beginTraceImpl(const char* name) {
 
 void ScopedTraceGuest::endTraceImpl(const char* name) {
 #if defined(__ANDROID__) || defined(HOST_BUILD)
+    ALOGD("%s: %s (end)\n", __func__, name);
     atrace_end(TRACE_TAG);
 #elif defined(__Fuchsia__) && !defined(FUCHSIA_NO_TRACE)
     TRACE_DURATION_END(TRACE_TAG, name);
