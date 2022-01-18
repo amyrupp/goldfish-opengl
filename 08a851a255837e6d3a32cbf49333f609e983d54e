@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e3b95d_0675197c",
+        "filename": "system/vulkan/vk.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-18T22:33:55Z",
+      "side": 1,
+      "message": "I am not sure if we should add a new vulkan registry in goldfish-opengl. We already have too many of them across our repositories and getting them synchronized is already a problem. Could we consider using the registry directly from AEMU or vulkan-cereal? FYI I have a proposal about resolving the issue in go/aemu-vk-headers.\n\nThat being said, if we do need to add a new registry file, please use the vk.xml from platform/external/qemu/android/android-emugl/host/libs/libOpenglRender/vulkan-registry/xml/vk.xml. The current vulkan-cereal is generated from that registry file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "08a851a255837e6d3a32cbf49333f609e983d54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
