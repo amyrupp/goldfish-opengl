@@ -22,6 +22,30 @@
       },
       "revId": "08a851a255837e6d3a32cbf49333f609e983d54e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f0d703_91f1c2bc",
+        "filename": "system/vulkan/vk.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-19T00:29:50Z",
+      "side": 1,
+      "message": "Done by copying the latest header from AEMU.\n\nI like the go/aemu-vk-headers idea.  It should be pretty easy to do in Meson, once that change is complete.",
+      "parentUuid": "10e3b95d_0675197c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "08a851a255837e6d3a32cbf49333f609e983d54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
