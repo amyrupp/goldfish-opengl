@@ -28,7 +28,7 @@ namespace android {
 
 class GuestComposer : public Composer {
  public:
-  GuestComposer() = default;
+  GuestComposer(DrmPresenter* drmPresenter);
 
   GuestComposer(const GuestComposer&) = delete;
   GuestComposer& operator=(const GuestComposer&) = delete;
@@ -97,7 +97,7 @@ class GuestComposer : public Composer {
 
   Gralloc mGralloc;
 
-  DrmPresenter mDrmPresenter;
+  DrmPresenter* mDrmPresenter;
 
   // Cuttlefish on QEMU does not have a display. Disable presenting to avoid
   // spamming logcat with DRM commit failures.

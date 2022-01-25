@@ -29,7 +29,7 @@ namespace android {
 
 class HostComposer : public Composer {
  public:
-  HostComposer() = default;
+  HostComposer(DrmPresenter* drmPresenter);
 
   HostComposer(const HostComposer&) = delete;
   HostComposer& operator=(const HostComposer&) = delete;
@@ -83,8 +83,7 @@ class HostComposer : public Composer {
   };
 
   std::unordered_map<hwc2_display_t, HostComposerDisplayInfo> mDisplayInfos;
-
-  DrmPresenter mDrmPresenter;
+  DrmPresenter* mDrmPresenter;
 };
 
 }  // namespace android
