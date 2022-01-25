@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ca10cad_8db8f81e",
+        "filename": "system/hwc2/Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-01-25T04:09:32Z",
+      "side": 1,
+      "message": "I am reconsidering the ownership model for DrmPresenter: I am wondering if we can use std::unique_ptr\u003cDrmPresenter\u003e type for Device::mDrmPresenter, and (const) DrmPresenter \u0026 or (const) DrmPresenter * for all the rest of the place.\n\nFrom the type of Device::{mDisplays,mComposer}, it seems to me that the Device does own those types, and the mDrmPresenter of Device definitely outlives mDrmPresenter in Display and {Host,Guest}Composer. As of DrmBuffer, it doesn\u0027t own DrmPresenter at the first place, so we can also safely use (const) DrmPresenter \u0026 as is.\n\nTo make the initialization of DrmPresenter clearer, I would suggest to move the call of DrmPresenter::init from {Guest,Host}Composer::init to Device::init. e.g.\n\n  if (isMinigbmFromProperty()) {\n    mDrmPresenter \u003d std::make_unique\u003cDrmPresenter\u003e();\n  }\n  if (ShouldUseGuestComposer()) {\n    mComposer \u003d std::make_unique\u003cGuestComposer\u003e(mDrmPresenter.get());\n  } else {\n    mComposer \u003d std::make_unique\u003cHostComposer\u003e(mDrmPresenter.get());\n  }\n\n  auto res \u003d mDrmPresenter-\u003einit([this](...) { ... });\n  if (!res) {\n    ...\n  }\n  HWC2::Error error \u003d mComposer-\u003einit();\n  \nAFAIK, GuestComposer always assumes minigbm is being used and HostComposer may be used without minigbm, so the DrmPresenter * type is better than the DrmPresenter \u0026 for HostComposer.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "6ec1512b5990973f5e3378abdf98913b6c0ddc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f47ef51a_4e03238c",
         "filename": "system/hwc2/Display.cpp",
         "patchSetId": 1
