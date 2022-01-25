@@ -31,6 +31,14 @@ constexpr int32_t HertzToPeriodNanos(uint32_t hertz) {
   return 1000 * 1000 * 1000 / hertz;
 }
 
+int32_t getVsyncForDisplay(std::shared_ptr<DrmPresenter> drmPresenter,
+                           uint32_t displayId) {
+    const int32_t vsyncPeriodForDisplay = drmPresenter->refreshRate(configId);
+    return vsyncPeriodForDisplay < 0 ?
+            HertzToPeriodNanos(getVsyncHzFromProperty()) :
+            HertzToPeriodNanos(vsyncPeriodForDisplay);
+}
+
 HWC2::Error findCuttlefishDisplays(std::vector<DisplayMultiConfigs>& displays) {
   DEBUG_LOG("%s", __FUNCTION__);
 
@@ -79,12 +87,12 @@ static int getVsyncHzFromProperty() {
 }
 
 HWC2::Error findGoldfishPrimaryDisplay(
+    std::shared_ptr<DrmPresenter> drmPresenter,
     std::vector<DisplayMultiConfigs>& displays) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   DEFINE_AND_VALIDATE_HOST_CONNECTION
   hostCon->lock();
-  const int32_t vsyncPeriodNanos = HertzToPeriodNanos(getVsyncHzFromProperty());
   DisplayMultiConfigs display;
   display.displayId = 0;
   if (rcEnc->hasHWCMultiConfigs()) {
@@ -102,7 +110,7 @@ HWC2::Error findGoldfishPrimaryDisplay(
           rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_HEIGHT),  //
           rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_XDPI),    //
           rcEnc->rcGetFBDisplayConfigsParam(rcEnc, configId, FB_YDPI),    //
-          vsyncPeriodNanos                                                //
+          getVsyncForDisplay(drmPresenter, configId)                      //
           ));
     }
   } else {
@@ -113,7 +121,7 @@ HWC2::Error findGoldfishPrimaryDisplay(
         rcEnc->rcGetFBParam(rcEnc, FB_HEIGHT),  //
         rcEnc->rcGetFBParam(rcEnc, FB_XDPI),    //
         rcEnc->rcGetFBParam(rcEnc, FB_YDPI),    //
-        vsyncPeriodNanos                        //
+        getVsyncForDisplay(drmPresenter, 0),    //
         ));
   }
   hostCon->unlock();
@@ -179,8 +187,9 @@ HWC2::Error findGoldfishSecondaryDisplays(
   return HWC2::Error::None;
 }
 
-HWC2::Error findGoldfishDisplays(std::vector<DisplayMultiConfigs>& displays) {
-  HWC2::Error error = findGoldfishPrimaryDisplay(displays);
+HWC2::Error findGoldfishDisplays(std::shared_ptr<DrmPresenter> drmPresenter,
+                                 std::vector<DisplayMultiConfigs>& displays) {
+  HWC2::Error error = findGoldfishPrimaryDisplay(drmPresenter, displays);
   if (error != HWC2::Error::None) {
     ALOGE("%s failed to find Goldfish primary display", __FUNCTION__);
     return error;
@@ -196,12 +205,13 @@ HWC2::Error findGoldfishDisplays(std::vector<DisplayMultiConfigs>& displays) {
 
 }  // namespace
 
-HWC2::Error findDisplays(std::vector<DisplayMultiConfigs>& displays) {
+HWC2::Error findDisplays(std::shared_ptr<DrmPresenter> drmPresenter,
+                         std::vector<DisplayMultiConfigs>& displays) {
   HWC2::Error error = HWC2::Error::None;
   if (IsCuttlefish()) {
     error = findCuttlefishDisplays(displays);
   } else {
-    error = findGoldfishDisplays(displays);
+    error = findGoldfishDisplays(drmPresenter, displays);
   }
 
   if (error != HWC2::Error::None) {

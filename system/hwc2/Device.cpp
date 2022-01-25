@@ -51,15 +51,16 @@ Device::Device() {
   common.close = CloseHook;
   hwc2_device_t::getCapabilities = getCapabilitiesHook;
   hwc2_device_t::getFunction = getFunctionHook;
+
+  mDrmPresenter = std::make_shared<DrmPresenter>();
 }
 
 HWC2::Error Device::init() {
   DEBUG_LOG("%s", __FUNCTION__);
-
   if (ShouldUseGuestComposer()) {
-    mComposer = std::make_unique<GuestComposer>();
+    mComposer = std::make_unique<GuestComposer>(mDrmPresenter);
   } else {
-    mComposer = std::make_unique<HostComposer>();
+    mComposer = std::make_unique<HostComposer>(mDrmPresenter);
   }
 
   HWC2::Error error = mComposer->init(
@@ -99,7 +100,7 @@ HWC2::Error Device::createDisplays() {
 
   std::vector<DisplayMultiConfigs> displays;
 
-  HWC2::Error error = findDisplays(displays);
+  HWC2::Error error = findDisplays(mDrmPresenter, displays);
   if (error != HWC2::Error::None) {
     ALOGE("%s failed to find display configs", __FUNCTION__);
     return error;

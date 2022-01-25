@@ -92,6 +92,9 @@ HWC2::Error Display::init(const std::vector<DisplayConfig>& configs,
   ALOGD("%s initializing display:%" PRIu64 " with config:%s", __FUNCTION__, mId,
         activeConfigString.c_str());
 
+  ALOGE("doughorn: Init display %d\n", mActiveConfigId);
+  ALOGE("doughorn: Config shows refresh rate %d\n", activeConfig.getVsyncPeriod());
+
   mVsyncThread->start(activeConfig.getVsyncPeriod());
 
   return HWC2::Error::None;

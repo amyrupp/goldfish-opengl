@@ -139,11 +139,14 @@ void FreeDisplayColorBuffer(const native_handle_t* h) {
 
 }  // namespace
 
+HostComposer::HostComposer(std::shared_ptr<DrmPresenter> drmPresenter) :
+        mDrmPresenter(drmPresenter) {}
+
 HWC2::Error HostComposer::init(const HotplugCallback& cb) {
   mIsMinigbm = isMinigbmFromProperty();
 
   if (mIsMinigbm) {
-    if (!mDrmPresenter.init(cb)) {
+    if (!mDrmPresenter->init(cb)) {
       ALOGE("%s: failed to initialize DrmPresenter", __FUNCTION__);
       return HWC2::Error::NoResources;
     }
@@ -300,7 +303,7 @@ HWC2::Error HostComposer::onDisplayCreate(Display* display) {
 
   std::optional<std::vector<uint8_t>> edid;
   if (mIsMinigbm) {
-    edid = mDrmPresenter.getEdid(displayId);
+    edid = mDrmPresenter->getEdid(displayId);
     if (edid) {
       display->setEdid(*edid);
     }
