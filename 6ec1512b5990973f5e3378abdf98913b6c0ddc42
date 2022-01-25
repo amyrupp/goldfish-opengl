@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f540f7a2_789321f2",
+        "filename": "system/hwc2/Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-01-25T19:20:30Z",
+      "side": 1,
+      "message": "I left the init where it was due to the need for HostComposer to not init the presenter if not in minigbm mode. I can move this logic to Device if y\u0027all prefer, but it would require Device knowing about the underlying gralloc impl.",
+      "parentUuid": "fa40531a_f76ae3a9",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "6ec1512b5990973f5e3378abdf98913b6c0ddc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47ef51a_4e03238c",
@@ -119,6 +143,30 @@
       "writtenOn": "2022-01-25T18:24:24Z",
       "side": 1,
       "message": "Maybe worth adding a note around here to say that crosvm doesn\u0027t fully support setting vsync via EDID yet just to compare with the `findGoldfishDisplays`",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "6ec1512b5990973f5e3378abdf98913b6c0ddc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a4a22f_37bbe081",
+        "filename": "system/hwc2/DisplayFinder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-01-25T19:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "679688a7_3f9178c5",
       "range": {
         "startLine": 50,
         "startChar": 4,
