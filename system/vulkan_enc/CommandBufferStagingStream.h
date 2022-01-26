@@ -18,8 +18,13 @@
 
 #include "IOStream.h"
 
+#include <functional>
+
 class CommandBufferStagingStream : public IOStream {
 public:
+    using AllocCallback = std::function<void*(size_t)>;
+    using FreeCallback = std::function<void(void*)>;
+
     explicit CommandBufferStagingStream();
     ~CommandBufferStagingStream();
 
@@ -34,10 +39,28 @@ public:
     void getWritten(unsigned char** bufOut, size_t* sizeOut);
     void reset();
 
+    void setAllocFree(AllocCallback allocFunc, FreeCallback freeFunc) {
+        m_alloc = allocFunc;
+        m_free = freeFunc;
+        m_isUsingCustomAlloc = true;
+    }
+
+    void clearAllocFree();
+
+    bool isUsingCustomAlloc() const {
+        return m_isUsingCustomAlloc;
+    }
+
+    void markFlushing();
+
+    void* auxMemory = nullptr;
 private:
-    unsigned char* m_buf;
     size_t m_size;
+    unsigned char* m_buf;
     uint32_t m_writePos;
+    AllocCallback m_alloc;
+    FreeCallback m_free;
+    bool m_isUsingCustomAlloc = false;
 };
 
 #endif
