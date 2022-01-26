@@ -281,9 +281,15 @@ struct StagingInfo {
 
 static StagingInfo sStaging;
 
+using HostMemBlocks = std::vector<HostMemAlloc>;
+static HostMemBlocks sAuxiliaryHostMemBlocks;
+
+
+static ResourceTracker::Impl* sImpl = nullptr;
+
 class ResourceTracker::Impl {
 public:
-    Impl() = default;
+    Impl() { sImpl = this; }
     CreateMapping createMapping;
     UnwrapMapping unwrapMapping;
     DestroyMapping destroyMapping;
@@ -303,7 +309,6 @@ public:
         std::vector<VkPhysicalDevice> physicalDevices;
     };
 
-    using HostMemBlocks = std::vector<HostMemAlloc>;
     using HostMemBlockIndex = size_t;
 
 #define INVALID_HOST_MEM_BLOCK (-1)
@@ -1186,8 +1191,11 @@ public:
         }
 
         for (uint32_t i = 0; i < typeIndexCount; ++i) {
-            typeIndex[i] =
-                hostVirt.memoryTypeIndexMappingToHost[typeIndex[i]];
+            // VK_MAX_MEMORY_TYPES / VK_MAX_MEMORY_HEAPS and onward are private memory types
+            if (typeIndex[i] < VK_MAX_MEMORY_TYPES) {
+                typeIndex[i] =
+                    hostVirt.memoryTypeIndexMappingToHost[typeIndex[i]];
+            }
         }
 
         for (uint32_t i = 0; i < typeBitsCount; ++i) {
@@ -3664,14 +3672,12 @@ public:
                 }
             }
 
-            mLock.unlock();
             VkResult host_res =
                 enc->vkAllocateMemory(
                     device,
                     &allocInfoForHost,
                     nullptr,
                     &hostMemAlloc.memory, true /* do lock */);
-            mLock.lock();
 
             if (host_res != VK_SUCCESS) {
                 ALOGE("Could not allocate backing for virtual host visible memory: %d",
@@ -3694,13 +3700,11 @@ public:
 
             VkResult directMapResult = VK_SUCCESS;
             if (mFeatureInfo->hasDirectMem) {
-                mLock.unlock();
                 directMapResult =
                     enc->vkMapMemoryIntoAddressSpaceGOOGLE(
                             device, hostMemAlloc.memory, &directMappedAddr, true /* do lock */);
                 ALOGV("%s: direct mapped addr 0x%llx\n", __func__,
                       (unsigned long long)directMappedAddr);
-                mLock.lock();
             } else if (mFeatureInfo->hasVirtioGpuNext) {
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
                 uint64_t hvaSizeId[3];
@@ -3708,7 +3712,6 @@ public:
                 int rendernodeFdForMem = drmOpenRender(128 /* RENDERNODE_MINOR */);
                 ALOGE("%s: render fd = %d\n", __func__, rendernodeFdForMem);
 
-                mLock.unlock();
                 enc->vkGetMemoryHostAddressInfoGOOGLE(
                         device, hostMemAlloc.memory,
                         &hvaSizeId[0], &hvaSizeId[1], &hvaSizeId[2], true /* do lock */);
@@ -3716,7 +3719,6 @@ public:
                         (unsigned long long)hvaSizeId[0],
                         (unsigned long long)hvaSizeId[1],
                         (unsigned long long)hvaSizeId[2]);
-                mLock.lock();
 
                 struct drm_virtgpu_resource_create_blob drm_rc_blob = { 0 };
                 drm_rc_blob.blob_mem = VIRTGPU_BLOB_MEM_HOST3D;
@@ -3767,9 +3769,7 @@ public:
                 ALOGE("%s: error: directMapResult != VK_SUCCESS\n", __func__);
                 hostMemAlloc.initialized = true;
                 hostMemAlloc.initResult = directMapResult;
-                mLock.unlock();
                 enc->vkFreeMemory(device, hostMemAlloc.memory, nullptr, true /* do lock */);
-                mLock.lock();
                 return INVALID_HOST_MEM_BLOCK;
             }
 
@@ -3801,6 +3801,142 @@ public:
 
         // unreacheable, but we need to make Werror happy
         return INVALID_HOST_MEM_BLOCK;
+    }
+
+    bool getOrAllocateAuxiliaryHostMemLocked(
+        VkEncoder* enc,
+        VkDeviceSize wantedSize,
+        VkDeviceMemory* pMemory,
+        void** pMappedPtr) {
+
+        auto& hostMemBlocksForTypeIndex =
+            sAuxiliaryHostMemBlocks;
+
+        VkMemoryAllocateInfo finalAllocInfo = {
+            VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, 0,
+            wantedSize, VK_MAX_MEMORY_TYPES,
+        };
+
+        VkDevice device = VK_NULL_HANDLE;
+        VkDevice_Info deviceInfo;
+        deviceInfo.props.limits.nonCoherentAtomSize = 1;
+
+        HostMemBlockIndex blockIndex =
+            getOrAllocateHostMemBlockLocked(
+                hostMemBlocksForTypeIndex,
+                &finalAllocInfo,
+                enc,
+                device,
+                deviceInfo);
+
+        if (blockIndex == (HostMemBlockIndex) INVALID_HOST_MEM_BLOCK) {
+            return false;
+        }
+
+        VkDeviceMemory_Info virtualMemInfo;
+
+        subAllocHostMemory(
+            &hostMemBlocksForTypeIndex[blockIndex],
+            &finalAllocInfo,
+            &virtualMemInfo.subAlloc);
+
+        virtualMemInfo.allocationSize = virtualMemInfo.subAlloc.subAllocSize;
+        virtualMemInfo.mappedSize = virtualMemInfo.subAlloc.subMappedSize;
+        virtualMemInfo.mappedPtr = virtualMemInfo.subAlloc.mappedPtr;
+        virtualMemInfo.memoryTypeIndex = finalAllocInfo.memoryTypeIndex;
+        virtualMemInfo.directMapped = true;
+
+        D("host visible alloc (auxiliary): "
+          "size 0x%llx ptr %p mapped size 0x%llx",
+          (unsigned long long)virtualMemInfo.allocationSize, virtualMemInfo.mappedPtr,
+          (unsigned long long)virtualMemInfo.mappedSize);
+
+        info_VkDeviceMemory[
+            virtualMemInfo.subAlloc.subMemory] = virtualMemInfo;
+
+        *pMemory = virtualMemInfo.subAlloc.subMemory;
+        *pMappedPtr = virtualMemInfo.mappedPtr;
+
+        return true;
+    }
+
+    void freeAuxiliaryHostMemLocked(
+        void* context,
+        VkDeviceMemory memory) {
+
+        VkDevice device = VK_NULL_HANDLE;
+
+        auto it = info_VkDeviceMemory.find(memory);
+        if (it == info_VkDeviceMemory.end()) return;
+        auto& info = it->second;
+        uint64_t memoryObjectId = (uint64_t)(void*)memory;
+        if (info.ahw) {
+            memoryObjectId = getAHardwareBufferId(info.ahw);
+        }
+
+#ifdef VK_USE_PLATFORM_FUCHSIA
+        if (info.vmoHandle && info.mappedPtr) {
+            zx_status_t status = zx_vmar_unmap(
+                zx_vmar_root_self(), reinterpret_cast<zx_paddr_t>(info.mappedPtr), info.mappedSize);
+            if (status != ZX_OK) {
+                ALOGE("%s: Cannot unmap mappedPtr: status %d", status);
+            }
+            info.mappedPtr = nullptr;
+        }
+#endif
+
+        if (!info.directMapped) {
+            VkEncoder* enc = (VkEncoder*)context;
+            enc->vkFreeMemory(device, memory, nullptr, true /* do lock */);
+            return;
+        }
+
+        VkDeviceMemory baseMemory = info.subAlloc.baseMemory;
+        uint32_t memoryTypeIndex = info.subAlloc.memoryTypeIndex;
+        bool isDeviceAddressMemoryAllocation = info.subAlloc.isDeviceAddressMemoryAllocation;
+        // If this was a device address memory allocation,
+        // free it right away.
+        // TODO: Retest with eagerly freeing other kinds of host visible
+        // allocs as well
+        if (subFreeHostMemory(&info.subAlloc) && isDeviceAddressMemoryAllocation) {
+            ALOGV("%s: Last free for this device-address block, "
+                  "free on host and clear block contents\n", __func__);
+            ALOGV("%s: baseMem 0x%llx this mem 0x%llx\n", __func__,
+                    (unsigned long long)baseMemory,
+                    (unsigned long long)memory);
+            VkEncoder* enc = (VkEncoder*)context;
+            bool freeMemorySyncSupported =
+                mFeatureInfo->hasVulkanFreeMemorySync;
+
+            auto& hostMemBlocksForTypeIndex =
+                sAuxiliaryHostMemBlocks;
+
+            size_t indexToRemove = 0;
+            bool found = false;
+            for (const auto& allocInfo : hostMemBlocksForTypeIndex) {
+                if (baseMemory == allocInfo.memory) {
+                    found = true;
+                    break;
+                }
+                ++indexToRemove;
+            }
+
+            if (!found) {
+                ALOGE("%s: Last free: could not find original block\n", __func__);
+                return;
+            }
+
+            ALOGV("%s: Destroying host mem alloc block at index %zu\n", __func__, indexToRemove);
+
+            destroyHostMemAlloc(
+                freeMemorySyncSupported,
+                enc, device,
+                hostMemBlocksForTypeIndex.data() + indexToRemove);
+
+            ALOGV("%s: Destroying host mem alloc block at index %zu (done)\n", __func__, indexToRemove);
+
+            hostMemBlocksForTypeIndex.erase(hostMemBlocksForTypeIndex.begin() + indexToRemove);
+        }
     }
 
     uint64_t getAHardwareBufferId(AHardwareBuffer* ahw) {
@@ -6578,9 +6714,25 @@ public:
             // There's no pending commands here, skip. (case 2, stream created but no new recordings)
             if (!written) continue;
 
-            // There are pending commands to flush.
             VkEncoder* enc = (VkEncoder*)context;
-            enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, written, (const void*)writtenPtr, true /* do lock */);
+            if (mFeatureInfo->hasVulkanAuxCommandMemory) {
+                CommandBufferStagingStream* stagingStream = (CommandBufferStagingStream*)cb->privateStream;
+                VkDeviceMemory auxMemory = (VkDeviceMemory)stagingStream->auxMemory;
+
+                auto it = info_VkDeviceMemory.find(auxMemory);
+                if (it == info_VkDeviceMemory.end()) continue;
+
+                auto& memInfo = it->second;
+                VkDeviceMemory baseMemory = memInfo.subAlloc.baseMemory;
+                VkDeviceSize baseOffset = memInfo.subAlloc.baseOffset;
+
+                // There are pending commands to flush.
+                enc->vkQueueFlushCommandsFromAuxMemoryGOOGLE(
+                    queue, cmdbuf, baseMemory, baseOffset, written, true /* do lock*/);
+            } else {
+                // There are pending commands to flush.
+                enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, written, (const void*)writtenPtr, true /* do lock */);
+            }
 
             // Reset this stream.
             ((CommandBufferStagingStream*)cb->privateStream)->reset();
@@ -7887,6 +8039,7 @@ public:
         eraseObjects(&p->subObjects);
     }
 
+    friend class ResourceTracker;
 private:
     mutable RecursiveLock mLock;
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
@@ -8025,6 +8178,24 @@ ALWAYS_INLINE VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffe
     struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
     if (!cb->privateEncoder) {
         sStaging.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
+        CommandBufferStagingStream* stagingStream = (CommandBufferStagingStream*)(cb->privateStream);
+        if (sImpl->mFeatureInfo->hasVulkanAuxCommandMemory && !stagingStream->isUsingCustomAlloc()) {
+            stagingStream->setAllocFree(
+                [stagingStream](size_t size) {
+                    AutoLock<RecursiveLock> lock(sImpl->mLock);
+                    auto enc = ResourceTracker::getThreadLocalEncoder();
+                    void* mappedPtr;
+                    sImpl->getOrAllocateAuxiliaryHostMemLocked(
+                            enc, (VkDeviceSize)size, (VkDeviceMemory*)&stagingStream->auxMemory, &mappedPtr);
+                    return mappedPtr;
+                },
+                [stagingStream](void* toFree) {
+                    (void)toFree;
+                    AutoLock<RecursiveLock> lock(sImpl->mLock);
+                    auto enc = ResourceTracker::getThreadLocalEncoder();
+                    sImpl->freeAuxiliaryHostMemLocked(enc, (VkDeviceMemory)stagingStream->auxMemory);
+                });
+        }
     }
     uint8_t* writtenPtr; size_t written;
     ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);

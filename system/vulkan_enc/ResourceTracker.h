@@ -681,8 +681,8 @@ public:
 
     LIST_TRIVIAL_TRANSFORMED_TYPES(DEFINE_TRANSFORMED_TYPE_PROTOTYPE)
 
-private:
     class Impl;
+private:
     std::unique_ptr<Impl> mImpl;
 };
 
