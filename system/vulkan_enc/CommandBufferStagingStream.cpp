@@ -27,13 +27,26 @@
 #include <unistd.h>
 #include <string.h>
 
+#include <vector>
+
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
-CommandBufferStagingStream::CommandBufferStagingStream() :
-    IOStream(1048576), m_buf(nullptr), m_size(1048576), m_writePos(0) { }
+static void* sDefaultAlloc(size_t size) { return malloc(size); }
+static void sDefaultFree(void* ptr) { free(ptr); }
 
-CommandBufferStagingStream::~CommandBufferStagingStream() { flush(); if (m_buf) free(m_buf); }
+CommandBufferStagingStream::CommandBufferStagingStream() :
+    IOStream(1048576), m_size(1048576), m_buf(nullptr), m_writePos(0), m_alloc(sDefaultAlloc), m_free(sDefaultFree) { }
+
+CommandBufferStagingStream::~CommandBufferStagingStream() { flush();
+    // if (m_buf) m_free(m_buf);
+}
+
+void CommandBufferStagingStream::clearAllocFree() {
+    m_alloc = sDefaultAlloc;
+    m_free = sDefaultFree;
+    m_isUsingCustomAlloc = false;
+}
 
 size_t CommandBufferStagingStream::idealAllocSize(size_t len) {
     if (len > 1048576) return len;
@@ -46,7 +59,7 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
 
     // Initial case: blank
     if (!m_buf) {
-        m_buf = (unsigned char *)malloc(allocSize);
+        m_buf = (unsigned char *)m_alloc(allocSize);
         m_size = allocSize;
         return (void*)m_buf;
     }
@@ -56,11 +69,19 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
 
     if (remaining < allocSize) {
         size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
-        m_buf = p;
+        printf("%s: resize from %zu to %zu\n", __func__, m_size, newAllocSize);
+        // realloc
+        {
+            std::vector<unsigned char> tmp(m_writePos);
+            memcpy(tmp.data(), m_buf, m_writePos);
+            m_free(m_buf);
+
+            void* newBuf = m_alloc(newAllocSize);
+            m_buf = (unsigned char*)newBuf;
+            memcpy(m_buf, tmp.data(), m_writePos);
+        }
         m_size = newAllocSize;
         return (void*)(m_buf + m_writePos);
-
     }
 
     return (void*)(m_buf + m_writePos);
