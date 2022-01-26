@@ -27,13 +27,28 @@
 #include <unistd.h>
 #include <string.h>
 
+#include <vector>
+
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
-CommandBufferStagingStream::CommandBufferStagingStream() :
-    IOStream(1048576), m_buf(nullptr), m_size(1048576), m_writePos(0) { }
+static void* sDefaultAlloc(size_t size) { return malloc(size); }
+static void sDefaultFree(void* ptr) { free(ptr); }
 
-CommandBufferStagingStream::~CommandBufferStagingStream() { flush(); if (m_buf) free(m_buf); }
+static const int kAuxMemoryMetadataSize = 8;
+
+CommandBufferStagingStream::CommandBufferStagingStream() :
+    IOStream(1048576), m_size(1048576), m_buf(nullptr), m_writePos(0), m_alloc(sDefaultAlloc), m_free(sDefaultFree) { }
+
+CommandBufferStagingStream::~CommandBufferStagingStream() { flush();
+    // if (m_buf) m_free(m_buf);
+}
+
+void CommandBufferStagingStream::clearAllocFree() {
+    m_alloc = sDefaultAlloc;
+    m_free = sDefaultFree;
+    m_isUsingCustomAlloc = false;
+}
 
 size_t CommandBufferStagingStream::idealAllocSize(size_t len) {
     if (len > 1048576) return len;
@@ -44,23 +59,49 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
     size_t allocSize =
         (1048576 < minSize ? minSize : 1048576);
 
+    size_t metadataSize =
+        (m_isUsingCustomAlloc ? kAuxMemoryMetadataSize : 0);
+
     // Initial case: blank
     if (!m_buf) {
-        m_buf = (unsigned char *)malloc(allocSize);
+        size_t finalAllocSize = allocSize + metadataSize;
+        m_buf = (unsigned char *)m_alloc(finalAllocSize) + metadataSize;
         m_size = allocSize;
-        return (void*)m_buf;
+        memset(m_buf - metadataSize, 0x0, sizeof(uint32_t));
+    } else {
+
+        // Calculate remaining
+        size_t remaining = m_size - m_writePos;
+
+        if (remaining < allocSize) {
+            size_t newAllocSize = m_size * 2 + allocSize;
+            printf("%s: resize from %zu to %zu\n", __func__, m_size, newAllocSize);
+            // realloc
+            {
+                size_t toCopy = m_writePos + metadataSize;
+
+                unsigned char* copySrc = m_buf - metadataSize;
+
+                std::vector<unsigned char> tmp(toCopy);
+                memcpy(tmp.data(), copySrc, toCopy);
+                m_free(copySrc);
+
+                void* newBuf = m_alloc(newAllocSize + metadataSize);
+                memcpy(newBuf, tmp.data(), toCopy);
+                m_buf = (unsigned char*)newBuf + metadataSize;
+            }
+            m_size = newAllocSize;
+        }
+
     }
-
-    // Calculate remaining
-    size_t remaining = m_size - m_writePos;
-
-    if (remaining < allocSize) {
-        size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
-        m_buf = p;
-        m_size = newAllocSize;
-        return (void*)(m_buf + m_writePos);
-
+    if (m_isUsingCustomAlloc && m_writePos == 0) {
+        uint32_t* metadataStart = (uint32_t*)(m_buf - kAuxMemoryMetadataSize);
+        // we just reset the buffer but it's possible the host is still reading.
+        while (__atomic_load_n(metadataStart, __ATOMIC_ACQUIRE) != 0x0) {
+            ALOGD("%s: waiting for host\n", __func__);
+            usleep(10);
+        }
+        __atomic_store_n(metadataStart, 0x1, __ATOMIC_RELEASE);
     }
 
     return (void*)(m_buf + m_writePos);
