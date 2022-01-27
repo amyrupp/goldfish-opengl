@@ -16,6 +16,23 @@
       "message": "The whole branch was locally tested against aosp-master; so it should have fixed b/213387439.",
       "revId": "353409a84163c3c6be761cd38fe1794fb583c2a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d845e99f_24087125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-01-27T19:17:47Z",
+      "side": 1,
+      "message": "infra is broken, suite/host-unit-tests is failing because of capacity issues: b/216585966\n\nnote that the test suite passed in previous checks.",
+      "revId": "353409a84163c3c6be761cd38fe1794fb583c2a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
