@@ -16,6 +16,23 @@
       "message": "The original CL doesn\u0027t break the build. It\u0027s because the github.com was down, and the go compiler in Android needed to connect to github.com. Unfortunately, this was the only CL submitted at that time.\n\nAlready submitted another build based on this CL to verify if this CL really breaks the build.",
       "revId": "255da092909190105981463ed8ed0de3ce0d7c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3354f6_294db45c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-03T17:52:50Z",
+      "side": 1,
+      "message": "The build doesn\u0027t fail. Let\u0027s merge this CL.",
+      "revId": "255da092909190105981463ed8ed0de3ce0d7c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
