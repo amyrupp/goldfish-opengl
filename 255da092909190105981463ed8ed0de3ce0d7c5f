@@ -33,6 +33,24 @@
       "message": "The build doesn\u0027t fail. Let\u0027s merge this CL.",
       "revId": "255da092909190105981463ed8ed0de3ce0d7c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab43699a_952f0769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-03T17:53:57Z",
+      "side": 1,
+      "message": "Link to the build: https://android-build.googleplex.com/builds/build-details/P29784974/targets/aosp_raven-userdebug",
+      "parentUuid": "4a3354f6_294db45c",
+      "revId": "255da092909190105981463ed8ed0de3ce0d7c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
