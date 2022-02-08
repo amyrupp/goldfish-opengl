@@ -21,7 +21,7 @@ $(call emugl-export,SHARED_LIBRARIES,libandroidemu)
 
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
-    vulkan_headers \
+    gfxstream_vulkan_headers \
 
 endif
 
