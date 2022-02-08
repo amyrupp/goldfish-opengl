@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e05bb05_5b70f9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-02-08T22:22:30Z",
+      "side": 1,
+      "message": "Just manually kicked an emulator build in the other CL in this chain. Let\u0027s wait until it finishes to submit.",
+      "revId": "a81c85ea67784f3846dfd12015b1fe06a285f1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
