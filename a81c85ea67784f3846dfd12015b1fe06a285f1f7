@@ -34,6 +34,23 @@
       "parentUuid": "8e05bb05_5b70f9f4",
       "revId": "a81c85ea67784f3846dfd12015b1fe06a285f1f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74a7688_85109c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-02-08T23:57:19Z",
+      "side": 1,
+      "message": "Build is green\nhttps://android-build.googleplex.com/builds/abtd/run/L67100000952982525?referrer\u003demail",
+      "revId": "a81c85ea67784f3846dfd12015b1fe06a285f1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
