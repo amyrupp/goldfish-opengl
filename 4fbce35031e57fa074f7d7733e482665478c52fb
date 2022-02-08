@@ -33,6 +33,42 @@
       "message": "Would you help to fix this:\n\n12:52:33(00:24.50) rel | CMake Error at /buildbot/src/android/emu-master-dev/external/qemu/android/build/cmake/android.cmake:1596 (message):\n12:52:33(00:24.69) rel | Checksum mismatch for\n12:52:33(00:24.20) rel | sha256(/buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/system/vulkan_enc/Android.mk)\u003dc24e604f7cd8a39732ec2aae658ded8a919a8e566deee75b74389ccd718e3a36,\n12:52:33(00:24.50) rel | was expecting:\n12:52:33(00:24.98) rel | b1d2aa0910307fc5084d14e06fee02a540235b844672aeefa772327651bff9b6.  You need\n12:52:33(00:24.36) rel | to regenerate the cmake files by executing \u0027make\u0027 in\n12:52:33(00:24.82) rel | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl",
       "revId": "4fbce35031e57fa074f7d7733e482665478c52fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eedc774_727e8979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-08T22:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1417b608_ff84ee0b",
+      "revId": "4fbce35031e57fa074f7d7733e482665478c52fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6420dbc8_27cccc26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-08T22:05:16Z",
+      "side": 1,
+      "message": "Done, also added a aosp-emu-master-dev and \u0027sdk_tools_linux\u0027 branch in this presubmit.",
+      "parentUuid": "109acdf4_f3dfd8d0",
+      "revId": "4fbce35031e57fa074f7d7733e482665478c52fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
