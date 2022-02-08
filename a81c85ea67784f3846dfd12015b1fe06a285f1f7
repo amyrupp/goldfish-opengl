@@ -16,6 +16,24 @@
       "message": "Just manually kicked an emulator build in the other CL in this chain. Let\u0027s wait until it finishes to submit.",
       "revId": "a81c85ea67784f3846dfd12015b1fe06a285f1f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744d5ec3_0367db81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-08T23:43:03Z",
+      "side": 1,
+      "message": "Got it, looks like it builds.  Carrying over prior +2s (if that is still allowed anymore).",
+      "parentUuid": "8e05bb05_5b70f9f4",
+      "revId": "a81c85ea67784f3846dfd12015b1fe06a285f1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
