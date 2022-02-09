@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdb2baf_32daefd2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-09T18:10:47Z",
+      "side": 1,
+      "message": "nit: hash should be at the beginning of the line.\n\nhttps://g3doc.corp.google.com/vr/north_confluence/g3doc/SWENG/Software-Engineering/Software-Development-Guide/Coding-Standards/C/index.md#preprocessor-commands",
+      "revId": "a8c1e6a99a84a0617b9bba856977a05cb9ac0322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202262a5_f5e5931d",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-09T18:10:47Z",
+      "side": 1,
+      "message": "Can we use std::size(drm_setparams) to avoid conditional compiling here?",
+      "revId": "a8c1e6a99a84a0617b9bba856977a05cb9ac0322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
