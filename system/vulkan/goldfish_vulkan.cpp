@@ -961,7 +961,7 @@ VKAPI_ATTR
 PFN_vkVoidFunction GetInstanceProcAddr(VkInstance instance, const char* name) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetInstanceProcAddr");
 
-    HostConnection *hostCon = HostConnection::get();
+    HostConnection *hostCon = HostConnection::create(VIRTIO_GPU_CAPSET_VULKAN_CEREAL);
     if (!hostCon) {
         ALOGE("vulkan: Failed to get host connection\n");
         return nullptr;
@@ -973,7 +973,9 @@ PFN_vkVoidFunction GetInstanceProcAddr(VkInstance instance, const char* name) {
         return nullptr;
     }
 
-    goldfish_vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const());
+    // Ownership: stream still owns handle
+    int handle = hostCon->getOrCreateRendernodeFd();
+    goldfish_vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const(), handle);
     goldfish_vk::ResourceTracker::get()->setSeqnoPtr(getSeqnoPtrForProcess());
     goldfish_vk::ResourceTracker::ThreadingCallbacks threadingCallbacks = {
         [] {
