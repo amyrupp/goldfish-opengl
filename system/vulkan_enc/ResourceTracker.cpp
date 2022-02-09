@@ -1057,10 +1057,12 @@ public:
             } else {
                 ALOGD("%s: has virtio-gpu-next; aux context init\n", __func__);
                 struct drm_virtgpu_context_set_param drm_setparams[] = {
+                    #ifdef __linux__
                     {
                         VIRTGPU_CONTEXT_PARAM_CAPSET_ID,
                         3, /* CAPSET_GFXSTREAM */
                     },
+                    #endif
                     {
                         VIRTGPU_CONTEXT_PARAM_NUM_RINGS,
                         2,
@@ -1068,7 +1070,11 @@ public:
                 };
 
                 struct drm_virtgpu_context_init drm_ctx_init = {
+                    #ifdef __linux__
                     2,
+                    #else
+                    1,
+                    #endif
                     0,
                     (uint64_t)(uintptr_t)drm_setparams,
                 };
