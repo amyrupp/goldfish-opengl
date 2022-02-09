@@ -434,7 +434,7 @@ int CloseDevice(struct hw_device_t* /*device*/) {
 
 #endif
 
-#define VK_HOST_CONNECTION(ret) \
+#define CHECK_VULKAN_SUPPORT(ret) \
     HostConnection *hostCon = HostConnection::get(); \
     if (!hostCon) { \
         ALOGE("vulkan: Failed to get host connection\n"); \
@@ -470,7 +470,7 @@ VkResult EnumerateInstanceExtensionProperties(
     VkExtensionProperties* properties) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::EnumerateInstanceExtensionProperties");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::EnumerateInstanceExtensionProperties(layer_name, count, properties);
@@ -495,7 +495,7 @@ VkResult CreateInstance(const VkInstanceCreateInfo* create_info,
                         VkInstance* out_instance) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::CreateInstance");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::CreateInstance(create_info, allocator, out_instance);
@@ -514,7 +514,7 @@ VkResult GetMemoryZirconHandleFUCHSIA(
     uint32_t* pHandle) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetMemoryZirconHandleFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetMemoryZirconHandleFUCHSIA(device, pInfo, pHandle);
@@ -536,7 +536,7 @@ VkResult GetMemoryZirconHandlePropertiesFUCHSIA(
     VkMemoryZirconHandlePropertiesFUCHSIA* pProperties) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetMemoryZirconHandlePropertiesFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetMemoryZirconHandlePropertiesFUCHSIA(
@@ -557,7 +557,7 @@ VkResult GetSemaphoreZirconHandleFUCHSIA(
     uint32_t* pHandle) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetSemaphoreZirconHandleFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetSemaphoreZirconHandleFUCHSIA(device, pInfo, pHandle);
@@ -576,7 +576,7 @@ VkResult ImportSemaphoreZirconHandleFUCHSIA(
     const VkImportSemaphoreZirconHandleInfoFUCHSIA* pInfo) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::ImportSemaphoreZirconHandleFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::ImportSemaphoreZirconHandleFUCHSIA(device, pInfo);
@@ -597,7 +597,7 @@ VkResult CreateBufferCollectionFUCHSIA(
     VkBufferCollectionFUCHSIA* pCollection) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::CreateBufferCollectionFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::CreateBufferCollectionFUCHSIA(
@@ -617,7 +617,7 @@ void DestroyBufferCollectionFUCHSIA(VkDevice device,
                                     const VkAllocationCallbacks* pAllocator) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::DestroyBufferCollectionFUCHSIA");
 
-    VK_HOST_CONNECTION()
+    CHECK_VULKAN_SUPPORT()
 
     if (!hostSupportsVulkan) {
         vkstubhal::DestroyBufferCollectionFUCHSIA(device, collection,
@@ -637,7 +637,7 @@ VkResult SetBufferCollectionBufferConstraintsFUCHSIA(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::SetBufferCollectionBufferConstraintsFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::SetBufferCollectionBufferConstraintsFUCHSIA(
@@ -660,7 +660,7 @@ VkResult SetBufferCollectionImageConstraintsFUCHSIA(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::SetBufferCollectionBufferConstraintsFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::SetBufferCollectionImageConstraintsFUCHSIA(
@@ -682,7 +682,7 @@ VkResult GetBufferCollectionPropertiesFUCHSIA(
     VkBufferCollectionPropertiesFUCHSIA* pProperties) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetBufferCollectionPropertiesFUCHSIA");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetBufferCollectionPropertiesFUCHSIA(
@@ -704,7 +704,7 @@ VkResult CreateBufferCollectionFUCHSIAX(
     VkBufferCollectionFUCHSIAX* pCollection) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::CreateBufferCollectionFUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::CreateBufferCollectionFUCHSIAX(
@@ -725,7 +725,7 @@ void DestroyBufferCollectionFUCHSIAX(VkDevice device,
                                      const VkAllocationCallbacks* pAllocator) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::DestroyBufferCollectionFUCHSIAX");
 
-    VK_HOST_CONNECTION()
+    CHECK_VULKAN_SUPPORT()
 
     if (!hostSupportsVulkan) {
         vkstubhal::DestroyBufferCollectionFUCHSIAX(device, collection,
@@ -745,7 +745,7 @@ VkResult SetBufferCollectionConstraintsFUCHSIAX(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::SetBufferCollectionConstraintsFUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::SetBufferCollectionConstraintsFUCHSIAX(
@@ -767,7 +767,7 @@ VkResult SetBufferCollectionBufferConstraintsFUCHSIAX(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::SetBufferCollectionBufferConstraintsFUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::SetBufferCollectionBufferConstraintsFUCHSIAX(
@@ -790,7 +790,7 @@ VkResult SetBufferCollectionImageConstraintsFUCHSIAX(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::SetBufferCollectionBufferConstraintsFUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::SetBufferCollectionImageConstraintsFUCHSIAX(
@@ -812,7 +812,7 @@ VkResult GetBufferCollectionPropertiesFUCHSIAX(
     VkBufferCollectionPropertiesFUCHSIAX* pProperties) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetBufferCollectionPropertiesFUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetBufferCollectionPropertiesFUCHSIAX(
@@ -834,7 +834,7 @@ VkResult GetBufferCollectionProperties2FUCHSIAX(
     AEMU_SCOPED_TRACE(
         "goldfish_vulkan::GetBufferCollectionProperties2FUCHSIAX");
 
-    VK_HOST_CONNECTION(VK_ERROR_DEVICE_LOST)
+    CHECK_VULKAN_SUPPORT(VK_ERROR_DEVICE_LOST)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetBufferCollectionProperties2FUCHSIAX(
@@ -903,7 +903,7 @@ QueueSignalReleaseImageANDROID(
 static PFN_vkVoidFunction GetDeviceProcAddr(VkDevice device, const char* name) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetDeviceProcAddr");
 
-    VK_HOST_CONNECTION(nullptr)
+    CHECK_VULKAN_SUPPORT(nullptr)
 
     if (!hostSupportsVulkan) {
         return nullptr;
@@ -977,7 +977,7 @@ VKAPI_ATTR
 PFN_vkVoidFunction GetInstanceProcAddr(VkInstance instance, const char* name) {
     AEMU_SCOPED_TRACE("goldfish_vulkan::GetInstanceProcAddr");
 
-    VK_HOST_CONNECTION(nullptr)
+    CHECK_VULKAN_SUPPORT(nullptr)
 
     if (!hostSupportsVulkan) {
         return vkstubhal::GetInstanceProcAddr(instance, name);
