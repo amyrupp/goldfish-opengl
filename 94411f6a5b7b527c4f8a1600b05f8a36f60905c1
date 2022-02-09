@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7de8df_facaf770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-09T18:20:22Z",
+      "side": 1,
+      "message": "LGTM, but defer to Gurchetan for another look.",
+      "revId": "94411f6a5b7b527c4f8a1600b05f8a36f60905c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
