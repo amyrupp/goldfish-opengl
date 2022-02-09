@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b605d2_99744357",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-02-09T18:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cdb2baf_32daefd2",
+      "revId": "a8c1e6a99a84a0617b9bba856977a05cb9ac0322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202262a5_f5e5931d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-09T18:10:47Z",
       "side": 1,
       "message": "Can we use std::size(drm_setparams) to avoid conditional compiling here?",
+      "revId": "a8c1e6a99a84a0617b9bba856977a05cb9ac0322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedf6b66_336e84a0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-02-09T18:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202262a5_f5e5931d",
       "revId": "a8c1e6a99a84a0617b9bba856977a05cb9ac0322",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
