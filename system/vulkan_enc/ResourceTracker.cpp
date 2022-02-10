@@ -404,9 +404,7 @@ public:
         VkDevice device;
         bool external = false;
         VkExportFenceCreateInfo exportFenceCreateInfo;
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
         int syncFd = -1;
-#endif
     };
 
     struct VkDescriptorPool_Info {
