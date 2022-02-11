@@ -57,6 +57,8 @@ class Composer {
   virtual std::tuple<HWC2::Error, base::unique_fd> presentDisplay(
       Display* display) = 0;
   virtual HWC2::Error onActiveConfigChange(Display* display) = 0;
+
+  virtual bool hasDisplayBrightnessSupport() const { return false; }
 };
 
 }  // namespace android

@@ -143,6 +143,7 @@ class Display {
                                      uint32_t* outCapabilities);
   HWC2::Error getDisplayBrightnessSupport(bool* out_support);
   HWC2::Error setDisplayBrightness(float brightness);
+  float getDisplayBrightness() const { return mBrightness; }
   HWC2::Error setAutoLowLatencyMode(bool on);
   HWC2::Error getSupportedContentTypes(
       uint32_t* outNumSupportedContentTypes,
@@ -219,6 +220,7 @@ class Display {
   std::set<android_color_mode_t> mColorModes = {HAL_COLOR_MODE_NATIVE};
   android_color_mode_t mActiveColorMode = HAL_COLOR_MODE_NATIVE;
   std::optional<ColorTransformWithMatrix> mColorTransform;
+  float mBrightness = 1.0f;
   std::optional<std::vector<uint8_t>> mEdid;
 };
 
