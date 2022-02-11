@@ -664,6 +664,52 @@ HWC2::Error GuestComposer::validateDisplay(
   return HWC2::Error::None;
 }
 
+namespace {
+
+static constexpr const std::array<float, 16> kInvertColorMatrix = {
+    // clang-format off
+  -1.0f,  0.0f,  0.0f, 0.0f,
+   0.0f, -1.0f,  0.0f, 0.0f,
+   0.0f, -1.0f, -1.0f, 0.0f,
+   1.0f,  1.0f,  1.0f, 1.0f,
+    // clang-format on
+};
+
+// Returns a color matrix that can be used with libyuv by converting values
+// in -1 to 1 into -64 to 64 and transposing.
+std::array<std::int8_t, 16> ToLibyuvColorMatrix(
+    const std::array<float, 16>& in) {
+  std::array<std::int8_t, 16> out;
+
+  for (int r = 0; r < 4; r++) {
+    for (int c = 0; c < 4; c++) {
+      int indexIn = (4 * r) + c;
+      int indexOut = (4 * c) + r;
+
+      out[indexOut] = std::max(
+          -128, std::min(127, static_cast<int>(in[indexIn] * 64.0f + 0.5f)));
+    }
+  }
+
+  return out;
+}
+
+std::uint8_t ToLibyuvColorChannel(float v) {
+  return std::min(255, static_cast<int>(v * 255.0f + 0.5f));
+}
+
+std::uint32_t ToLibyuvColor(float r, float g, float b, float a) {
+  std::uint32_t out;
+  std::uint8_t* outChannels = reinterpret_cast<std::uint8_t*>(&out);
+  outChannels[0] = ToLibyuvColorChannel(r);
+  outChannels[1] = ToLibyuvColorChannel(g);
+  outChannels[2] = ToLibyuvColorChannel(b);
+  outChannels[3] = ToLibyuvColorChannel(a);
+  return out;
+}
+
+}  // namespace
+
 std::tuple<HWC2::Error, base::unique_fd> GuestComposer::presentDisplay(
     Display* display) {
   ATRACE_CALL();
@@ -832,6 +878,21 @@ std::tuple<HWC2::Error, base::unique_fd> GuestComposer::presentDisplay(
             __FUNCTION__, displayId);
       return std::make_tuple(error, base::unique_fd());
     }
+  }
+
+  const float displayBrightness = display->getDisplayBrightness();
+  if (displayBrightness < 1.0f) {
+    const float displayBrightnessGammaCorrected =
+        std::pow(displayBrightness, 1.0f / 2.2f);
+
+    const std::uint32_t shade = ToLibyuvColor(
+        displayBrightnessGammaCorrected, displayBrightnessGammaCorrected,
+        displayBrightnessGammaCorrected, 1.0f);
+
+    libyuv::ARGBShade(
+        compositionResultBufferData, compositionResultBufferStride,
+        compositionResultBufferData, compositionResultBufferStride,
+        compositionResultBufferWidth, compositionResultBufferHeight, shade);
   }
 
   DEBUG_LOG("%s display:%" PRIu64 " flushing drm buffer", __FUNCTION__,
@@ -1067,38 +1128,6 @@ HWC2::Error GuestComposer::composeLayerInto(
 
   return HWC2::Error::None;
 }
-
-namespace {
-
-static constexpr const std::array<float, 16> kInvertColorMatrix = {
-    // clang-format off
-  -1.0f,  0.0f,  0.0f, 0.0f,
-   0.0f, -1.0f,  0.0f, 0.0f,
-   0.0f, -1.0f, -1.0f, 0.0f,
-   1.0f,  1.0f,  1.0f, 1.0f,
-    // clang-format on
-};
-
-// Returns a color matrix that can be used with libyuv by converting values
-// in -1 to 1 into -64 to 64 and transposing.
-std::array<std::int8_t, 16> ToLibyuvColorMatrix(
-    const std::array<float, 16>& in) {
-  std::array<std::int8_t, 16> out;
-
-  for (int r = 0; r < 4; r++) {
-    for (int c = 0; c < 4; c++) {
-      int indexIn = (4 * r) + c;
-      int indexOut = (4 * c) + r;
-
-      out[indexOut] = std::max(
-          -128, std::min(127, static_cast<int>(in[indexIn] * 64.0f + 0.5f)));
-    }
-  }
-
-  return out;
-}
-
-}  // namespace
 
 HWC2::Error GuestComposer::applyColorTransformToRGBA(
     const ColorTransformWithMatrix& transform,  //

@@ -918,7 +918,7 @@ HWC2::Error Display::getDisplayCapabilities(uint32_t* outNumCapabilities,
     return HWC2::Error::None;
   }
 
-  bool brightness_support = false;
+  bool brightness_support = mComposer->hasDisplayBrightnessSupport();
   bool doze_support = false;
 
   uint32_t count = 1 + (doze_support ? 1 : 0) + (brightness_support ? 1 : 0);
@@ -941,7 +941,9 @@ HWC2::Error Display::getDisplayCapabilities(uint32_t* outNumCapabilities,
 HWC2::Error Display::getDisplayBrightnessSupport(bool* out_support) {
   DEBUG_LOG("%s: display:%" PRIu64, __FUNCTION__, mId);
 
-  *out_support = false;
+  std::unique_lock<std::recursive_mutex> lock(mStateMutex);
+
+  *out_support = mComposer->hasDisplayBrightnessSupport();
   return HWC2::Error::None;
 }
 
@@ -949,9 +951,14 @@ HWC2::Error Display::setDisplayBrightness(float brightness) {
   DEBUG_LOG("%s: display:%" PRIu64 " brightness %f", __FUNCTION__, mId,
             brightness);
 
-  ALOGW("TODO: setDisplayBrightness() is not implemented yet: brightness=%f",
-        brightness);
-  return HWC2::Error::Unsupported;
+  std::unique_lock<std::recursive_mutex> lock(mStateMutex);
+
+  if (!mComposer->hasDisplayBrightnessSupport()) {
+    return HWC2::Error::Unsupported;
+  }
+
+  mBrightness = brightness;
+  return HWC2::Error::None;
 }
 
 HWC2::Error Display::setActiveConfigWithConstraints(

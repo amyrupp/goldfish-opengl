@@ -61,6 +61,8 @@ class GuestComposer : public Composer {
     return HWC2::Error::None;
   };
 
+  virtual bool hasDisplayBrightnessSupport() const { return true; }
+
  private:
   struct DisplayConfig {
     int width;
