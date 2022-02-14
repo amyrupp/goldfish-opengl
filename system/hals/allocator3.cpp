@@ -46,7 +46,7 @@ using BufferDescriptorInfo = IMapper3::BufferDescriptorInfo;
 
 class GoldfishAllocator : public IAllocator3 {
 public:
-    GoldfishAllocator() : m_hostConn(HostConnection::createUnique()) {}
+    GoldfishAllocator() : m_hostConn(HostConnection::createUnique(0)) {}
 
     Return<void> dumpDebugInfo(dumpDebugInfo_cb hidl_cb) {
         hidl_cb("GoldfishAllocator::dumpDebugInfo is not implemented");
