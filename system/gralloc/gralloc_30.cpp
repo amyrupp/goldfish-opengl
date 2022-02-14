@@ -151,7 +151,7 @@ class goldfish_gralloc30_module_t {
 public:
     // TODO(b/142677230): Use unique pointers instead.
     goldfish_gralloc30_module_t()
-        : m_hostConn(HostConnection::createUnique().release()) {
+        : m_hostConn(HostConnection::createUnique(0).release()) {
         CRASH_IF(!m_hostConn, "m_hostConn cannot be nullptr");
         m_bufferManager = create_buffer_manager(this);
         CRASH_IF(!m_bufferManager, "m_bufferManager cannot be nullptr");

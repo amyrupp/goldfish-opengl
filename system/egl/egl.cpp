@@ -158,7 +158,7 @@ const char *  eglStrError(EGLint err)
     }
 
 #define DEFINE_AND_VALIDATE_HOST_CONNECTION_FOR_TLS(ret, tls) \
-    HostConnection *hostCon = HostConnection::getWithThreadInfo(tls); \
+    HostConnection *hostCon = HostConnection::getWithThreadInfo(tls, 0); \
     if (!hostCon) { \
         ALOGE("egl: Failed to get host connection\n"); \
         return ret; \
