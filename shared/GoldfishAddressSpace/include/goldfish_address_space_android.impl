@@ -549,8 +549,8 @@ bool goldfish_address_space_ping(
 
 #define CAPSET_GFXSTREAM 3
 
-// virtio-gpu version
-address_space_handle_t virtgpu_address_space_open() {
+// This is a no-op because virtgpu doesn't really use the GoldfishAddressSpaceBlockProvider
+address_space_handle_t open_virtgpu(uint32_t capset_id) {
     int fd = drmOpenRender(128);
     if (fd < 0) {
         ALOGE("Failed to open rendernode: %s", strerror(errno));
@@ -575,6 +575,10 @@ address_space_handle_t virtgpu_address_space_open() {
     }
 #endif
     return fd;
+}
+
+address_space_handle_t virtgpu_address_space_open() {
+    return -EINVAL;
 }
 
 void virtgpu_address_space_close(address_space_handle_t fd) {

@@ -90,7 +90,7 @@ static std::unique_ptr<HostConnection> sHostCon;
 
 static HostConnection *createOrGetHostConnection() {
   if (!sHostCon) {
-    sHostCon = HostConnection::createUnique();
+    sHostCon = HostConnection::createUnique(0);
   }
   return sHostCon.get();
 }
