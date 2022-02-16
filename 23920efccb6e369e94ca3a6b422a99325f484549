@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7b9e1ce_32fe9e7a",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-16T21:03:42Z",
+      "side": 1,
+      "message": "Instead of keeping it as a macro, we can now make it a function return VkEncoder*; wdyt?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 0
+      },
+      "revId": "23920efccb6e369e94ca3a6b422a99325f484549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "760bb748_19fec6e4",
         "filename": "system/vulkan/goldfish_vulkan.cpp",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2022-02-16T21:01:17Z",
       "side": 1,
       "message": "Can we guarantee that the vulkan clients always call vkGetInstanceProcAddr() first?",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 5
+      },
+      "revId": "23920efccb6e369e94ca3a6b422a99325f484549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16edad0_810801e3",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-16T21:03:42Z",
+      "side": 1,
+      "message": "It should be fine... they will need to call it first before using any instance functions (including vkCreateDevice).",
+      "parentUuid": "760bb748_19fec6e4",
       "range": {
         "startLine": 963,
         "startChar": 0,
