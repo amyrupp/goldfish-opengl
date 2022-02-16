@@ -34,6 +34,29 @@
       "parentUuid": "4daeba66_73dbd553",
       "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd48eb7_855bf66b",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-16T21:12:56Z",
+      "side": 1,
+      "message": "Please don\u0027t include this for VK_USE_PLATFORM_FUCHSIA.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
