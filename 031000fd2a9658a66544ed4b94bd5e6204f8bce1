@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adb1620_a883e9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-16T21:16:52Z",
+      "side": 1,
+      "message": "I believe the goal here is to run goldfish-opengl on a Linux guest as the graphics driver, where sync fd is actually supported, so I do agree we should just change  ifdef VK_USE_PLATFORM_ANDROID_KHR to if defined(VK_USE_PLATFORM_ANDROID_KHR) || defined(VK_USE_PLATFORM_XCB_KHR), or just defined(__linux__).",
+      "parentUuid": "4739939e_b8f31b65",
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd48eb7_855bf66b",
