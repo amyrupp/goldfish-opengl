@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49b3f8c_ef915c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-16T22:09:01Z",
+      "side": 1,
+      "message": "Actually, I prefer us to write a HostConnection::createVirtioGpu function to pass virtio-gpu specific parameters - this will make it explicit that this code path is virtio-gpu specific and the logic isn\u0027t shared with the goldfish device.",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3c0df4_3b4d0b86",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-16T22:09:01Z",
+      "side": 1,
+      "message": "I think this may be problematic when we call vkGetInstanceProcAddr for multiple times on the same thread.\n\nHostConnection is created per thread. A thread local variable EGLThreadInfo owns the HostConnection. If vkGetInstanceProcAddr is called the second time on the same thread, the original HostConnection will be recreated.\n\nI am not aware of the consequence though.",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8d5f3c_f354d25c",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-16T22:09:01Z",
+      "side": 1,
+      "message": "Is it possible that we don\u0027t pass the HostConnection through the threadingCallbacks API and retrieve the rendernode fd by using the host connection API there instead of modifying the setupFeatures API?\nFor example, we call ResourceTracker::setThreadingCallbacks before we call setupFeatures, and in ResourceTracker::setupFeatures, we use ResourceTracker::threadingCallbacks.hostConnectionGetFunc()-\u003egetOrCreateRendernodeFd() to retrieve the rendernode fd.",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
