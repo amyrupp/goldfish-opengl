@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daeba66_73dbd553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-16T20:29:47Z",
+      "side": 1,
+      "message": "What platforms are we going to support? \n\nIf we want to build goldfish-opengl on host, we should probably explicitly *allow-list* all the platforms that we want to support which export external semaphore/fence/memory as syncFds, instead of using #ifndefs to only exclude Fuchsia.",
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
