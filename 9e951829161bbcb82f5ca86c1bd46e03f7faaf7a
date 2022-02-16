@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2d4e71_210b954f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-16T20:24:22Z",
+      "side": 1,
+      "message": "Let\u0027s keep it since external syncFd is only supported on AEMU (but not on Fuchsia); this could avoid errors so that we won\u0027t use the syncFd accidentally for non-Android platforms.",
+      "revId": "9e951829161bbcb82f5ca86c1bd46e03f7faaf7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
