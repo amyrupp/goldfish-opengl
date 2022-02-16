@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c22c65_9b41f7c3",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-16T22:13:16Z",
+      "side": 1,
+      "message": "Ah, sorry, it seems that HostConnection::create is essentially HostConnection::get with an extra capset id parameter, so we won\u0027t create another HostConnection on the second call to this function.\n\nThe name create is confusing, I will comment that on the previous CL.",
+      "parentUuid": "dd3c0df4_3b4d0b86",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd8d5f3c_f354d25c",
