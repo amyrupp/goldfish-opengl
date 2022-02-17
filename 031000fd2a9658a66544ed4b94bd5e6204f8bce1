@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9dcae4_b2e0e477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-17T22:45:57Z",
+      "side": 1,
+      "message": "I left it as not Fuchsia since these extensions are valid on all Unix flavors, such as FreeBSD too.",
+      "parentUuid": "0adb1620_a883e9b2",
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd48eb7_855bf66b",
@@ -67,6 +85,30 @@
       "writtenOn": "2022-02-16T21:12:56Z",
       "side": 1,
       "message": "Please don\u0027t include this for VK_USE_PLATFORM_FUCHSIA.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb77165_8825869c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-17T22:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd48eb7_855bf66b",
       "range": {
         "startLine": 73,
         "startChar": 0,
