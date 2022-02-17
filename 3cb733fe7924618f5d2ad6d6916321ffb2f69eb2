@@ -46,6 +46,30 @@
       },
       "revId": "3cb733fe7924618f5d2ad6d6916321ffb2f69eb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b27a0d8_11113a61",
+        "filename": "system/egl/goldfish_sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-17T22:43:50Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d8918652_ac6a3a7e",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "3cb733fe7924618f5d2ad6d6916321ffb2f69eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
