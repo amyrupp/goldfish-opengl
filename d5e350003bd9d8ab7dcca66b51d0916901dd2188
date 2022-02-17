@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9813fe8f_f0a445c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-17T21:07:00Z",
+      "side": 1,
+      "message": "Given this is Linux version related issue. I am thinking if it\u0027s possible to detect the target Linux version by testing macro. But this change itself is fine to me.",
+      "revId": "d5e350003bd9d8ab7dcca66b51d0916901dd2188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
