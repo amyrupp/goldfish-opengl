@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a603c6_554bfd6c",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-17T23:01:37Z",
+      "side": 1,
+      "message": "Sounds good to do it in subsequent changes.",
+      "parentUuid": "d01aec9b_52e9b757",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 0
+      },
+      "revId": "23920efccb6e369e94ca3a6b422a99325f484549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760bb748_19fec6e4",
