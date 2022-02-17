@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01aec9b_52e9b757",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-17T22:47:42Z",
+      "side": 1,
+      "message": "I think could work, but the macro also returns a result.  Definitely something that can be done subsequently, but holding off in this particular cleanup.",
+      "parentUuid": "b7b9e1ce_32fe9e7a",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 0
+      },
+      "revId": "23920efccb6e369e94ca3a6b422a99325f484549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760bb748_19fec6e4",
