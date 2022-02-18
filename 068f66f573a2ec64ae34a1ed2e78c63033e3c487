@@ -16,6 +16,24 @@
       "message": "nit: #if defined(...) || defined(...) // no spaces between defined and ()",
       "revId": "068f66f573a2ec64ae34a1ed2e78c63033e3c487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc978c63_e7595c7e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-18T22:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b078a586_ddaf67a5",
+      "revId": "068f66f573a2ec64ae34a1ed2e78c63033e3c487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
