@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2ea5ba_b9923374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-18T20:57:52Z",
+      "side": 1,
+      "message": "HostConnection abstracts both goldfish and virtio-gpu at this point -- i.e, logic for the device specific layer lies underneath.  I think that\u0027s a good thing?  \n\nI would say HostConnection::create should take in whatever logic a super-set of connections need.  I suspect it will be nothing but the capset_id for the forseeable future, since one ring is enough and it takes a while to get anything merged anyways.",
+      "parentUuid": "a49b3f8c_ef915c90",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3c0df4_3b4d0b86",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-02-16T22:09:01Z",
       "side": 1,
       "message": "Is it possible that we don\u0027t pass the HostConnection through the threadingCallbacks API and retrieve the rendernode fd by using the host connection API there instead of modifying the setupFeatures API?\nFor example, we call ResourceTracker::setThreadingCallbacks before we call setupFeatures, and in ResourceTracker::setupFeatures, we use ResourceTracker::threadingCallbacks.hostConnectionGetFunc()-\u003egetOrCreateRendernodeFd() to retrieve the rendernode fd.",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4124567c_b0a34320",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-18T20:57:52Z",
+      "side": 1,
+      "message": "I tried to do this, but I ran into undefined reference errors.  You could need to define getOrCreateRendernodeFd() { } in the HostConnection header file to fix this, but then that runs into additional errors associated with defining the pipe stream.  So I just make getRenderNodeFd() function alone that returns mRenderNodeFd.",
+      "parentUuid": "dd8d5f3c_f354d25c",
       "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
