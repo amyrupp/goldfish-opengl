@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b078a586_ddaf67a5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-18T21:15:03Z",
+      "side": 1,
+      "message": "nit: #if defined(...) || defined(...) // no spaces between defined and ()",
+      "revId": "068f66f573a2ec64ae34a1ed2e78c63033e3c487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
