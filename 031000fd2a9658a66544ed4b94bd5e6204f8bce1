@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "863077f4_308a2a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-18T20:56:55Z",
+      "side": 1,
+      "message": "I changed into ANDROID_KHR or __linux__ -- we can think about long-term stuff like FreeBSD later -- PTAL!\n\nI think it\u0027ll have to be:\n\nifndef FUCHSIA\n\nor\n\nANDROID_KHR + __linux__\n\nsince we compile a fake android for MacOS too.",
+      "parentUuid": "8e9dcae4_b2e0e477",
+      "revId": "031000fd2a9658a66544ed4b94bd5e6204f8bce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abd48eb7_855bf66b",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
