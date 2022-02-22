@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf8500c_723a0495",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-02-22T23:48:02Z",
+      "side": 1,
+      "message": "Should this be `capset_id` and should we be defaulting to `VIRTIO_GPU_CAPSET_GFXSTREAM` / `3` else where?",
+      "range": {
+        "startLine": 570,
+        "startChar": 30,
+        "endLine": 570,
+        "endChar": 46
+      },
+      "revId": "5d0b95109318496bf8d0e4c5a1cf3fedd1d929f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7125396a_8ad91436",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-02-22T23:48:02Z",
+      "side": 1,
+      "message": "Can we default the parameter of the 4 changed functions to here (maybe with a `VIRTIO_GPU_CAPSET_NONE`) instead of having uncommented `0`s scattered across egl/allocator/mapper/etc?",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 52
+      },
+      "revId": "5d0b95109318496bf8d0e4c5a1cf3fedd1d929f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
