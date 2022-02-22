@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dce5f4_3552e306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-02-22T21:51:23Z",
+      "side": 1,
+      "message": "hmm, it is weird that presubmit did not catch the previous failure.",
+      "revId": "430076e7ffd14a5b889e9b0be677c776b9425aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
