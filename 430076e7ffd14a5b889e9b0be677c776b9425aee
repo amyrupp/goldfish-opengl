@@ -34,6 +34,23 @@
       "parentUuid": "02dce5f4_3552e306",
       "revId": "430076e7ffd14a5b889e9b0be677c776b9425aee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f21d7e5_61d56cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-02-22T22:31:15Z",
+      "side": 1,
+      "message": "Fuchsia presubmit passed: tqr/497719",
+      "revId": "430076e7ffd14a5b889e9b0be677c776b9425aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
