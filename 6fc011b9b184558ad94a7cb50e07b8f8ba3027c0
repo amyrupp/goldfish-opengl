@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0b9f56_bf5f97a4",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-24T19:12:06Z",
+      "side": 1,
+      "message": "Can we rename it getOrCreate? If I understand correctly, and another call with a different capset_id happens before, it is not guaranteed that the returned HostConnection is created with the capset_id set.\n\nIt would be great if we can record the previous capset_id used to create the previous HostConnection and warn if the old capset_id doesn\u0027t match the new capset_id for debugging purpose, but I don\u0027t feel strong about it.",
+      "range": {
+        "startLine": 569,
+        "startChar": 32,
+        "endLine": 569,
+        "endChar": 38
+      },
+      "revId": "6fc011b9b184558ad94a7cb50e07b8f8ba3027c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
