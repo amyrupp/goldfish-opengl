@@ -22,6 +22,30 @@
       },
       "revId": "6fc011b9b184558ad94a7cb50e07b8f8ba3027c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e376f70b_2c599ea7",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-24T19:36:44Z",
+      "side": 1,
+      "message": "Done on getOrCreate.  The way it\u0027s implemented in the Vulkan part, getOrCreate will be one of the first functions called, so there\u0027s little risk of it not getting created with the desired capset_id in virtio-gpu case.",
+      "parentUuid": "2f0b9f56_bf5f97a4",
+      "range": {
+        "startLine": 569,
+        "startChar": 32,
+        "endLine": 569,
+        "endChar": 38
+      },
+      "revId": "6fc011b9b184558ad94a7cb50e07b8f8ba3027c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
