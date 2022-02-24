@@ -104,6 +104,24 @@
       "parentUuid": "dd8d5f3c_f354d25c",
       "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ef1d99_cb4f4b15",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-02-24T01:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4124567c_b0a34320",
+      "revId": "a92253d6c6caa6a5fd8f9e39582341662d67a696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
