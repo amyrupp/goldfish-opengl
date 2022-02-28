@@ -16,6 +16,23 @@
       "message": "Ping.",
       "revId": "a9f279126eb7cde60b87a91f1edfa49bbdc8e07a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd32cdb_3beb693b",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-02-28T20:56:53Z",
+      "side": 1,
+      "message": "After several trials, I fail to merge this function with the getOrCreateRendernodeFd function, so I think adding another getRendernodeFd function may be the best choice for now.",
+      "revId": "a9f279126eb7cde60b87a91f1edfa49bbdc8e07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
