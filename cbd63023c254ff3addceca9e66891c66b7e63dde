@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84605574_b487e51c",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-14T21:06:12Z",
+      "side": 1,
+      "message": "IIUC, this will work with `virtio_gpu_resource_create_ioctl` (which does `virtio_gpu_fence_alloc()` and `dma_fence_put()`) but not with `virtio_gpu_resource_create_blob_ioctl()` (which doesn\u0027t alloc a fence). Maybe worth adding a comment saying to revisit this if minigbm gralloc ever switches to blobs/switches to the cross-domain backend.",
+      "range": {
+        "startLine": 301,
+        "startChar": 29,
+        "endLine": 301,
+        "endChar": 51
+      },
+      "revId": "cbd63023c254ff3addceca9e66891c66b7e63dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a720c58f_7825524c",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-14T21:06:12Z",
+      "side": 1,
+      "message": "Do we need to `drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, \u0026gem_close);` still?",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 23
+      },
+      "revId": "cbd63023c254ff3addceca9e66891c66b7e63dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
