@@ -290,19 +290,48 @@ private:
                   __func__, strerror(errno), errno);
             return false;
         }
+        struct DrmGemCloser {
+            void operator()(uint32_t *prime_handle) {
+                struct drm_gem_close gem_close {
+                    .handle = *prime_handle,
+                    .pad = 0,
+                };
+                int ret = drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
+                if (ret) {
+                    ALOGE("%s: DRM_IOCTL_GEM_CLOSE failed on handle %" PRIu32 ": %s(%d).",
+                          __func__, *prime_handle, strerror(errno), errno);
+                }
+                delete prime_handle;
+            }
 
-        info->bo_handle = prime_handle;
-        gem_close.handle = prime_handle;
+            int m_fd;
+        } drmGemCloser{.m_fd = m_fd};
+        std::unique_ptr<uint32_t, DrmGemCloser> managed_prime_handle(
+            new uint32_t(prime_handle), drmGemCloser);
+
+        info->bo_handle = *managed_prime_handle;
+
+        struct drm_virtgpu_3d_wait virtgpuWait{
+            .handle = *managed_prime_handle,
+            .flags = 0,
+        };
+        // This only works for host resources by VIRTGPU_RESOURCE_CREATE ioctl.
+        // We need to use a different mechanism to synchonize with the host if
+        // the minigbm gralloc swiches to virtio-gpu blobs or cross-domain
+        // backend.
+        ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_WAIT, &virtgpuWait);
+        if (ret) {
+            ALOGE("%s: DRM_IOCTL_VIRTGPU_WAIT failed: %s(%d)", __func__, strerror(errno), errno);
+            return false;
+        }
 
         ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_INFO, info);
         if (ret) {
             ALOGE("%s: DRM_IOCTL_VIRTGPU_RESOURCE_INFO failed: %s (errno %d)\n",
                   __func__, strerror(errno), errno);
-            drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
             return false;
         }
 
-        drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, &gem_close);
         return true;
     }
 
