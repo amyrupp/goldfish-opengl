@@ -294,6 +294,16 @@ private:
         info->bo_handle = prime_handle;
         gem_close.handle = prime_handle;
 
+        struct drm_virtgpu_3d_wait virtgpuWait{
+            .handle = prime_handle,
+            .flags = 0,
+        };
+        ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_WAIT, &virtgpuWait);
+        if (ret) {
+          ALOGE("%s: DRM_IOCTL_VIRTGPU_WAIT failed: %s(%d)", __func__, strerror(errno), errno);
+          return false;
+        }
+
         ret = drmIoctl(m_fd, DRM_IOCTL_VIRTGPU_RESOURCE_INFO, info);
         if (ret) {
             ALOGE("%s: DRM_IOCTL_VIRTGPU_RESOURCE_INFO failed: %s (errno %d)\n",
