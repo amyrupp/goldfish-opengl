@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47853a16_155e862a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-03-15T23:17:33Z",
+      "side": 1,
+      "message": "do we need this? defined(__linux__) seems to imply !defined(VK_USE_PLATFORM_ANDROID_KHR)",
+      "range": {
+        "startLine": 1497,
+        "startChar": 4,
+        "endLine": 1497,
+        "endChar": 41
+      },
+      "revId": "54d82fee2d0cfcde14b1746e165b581a478b708d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
