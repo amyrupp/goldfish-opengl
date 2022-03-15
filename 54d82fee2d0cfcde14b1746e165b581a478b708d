@@ -22,6 +22,30 @@
       },
       "revId": "54d82fee2d0cfcde14b1746e165b581a478b708d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8a0e2f_e4ab01e0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-03-15T23:21:11Z",
+      "side": 1,
+      "message": "Yeah, I thought too previously.  Apparently Android exports (__linux__) too when guest uses Linux kernel:\n\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1990910",
+      "parentUuid": "47853a16_155e862a",
+      "range": {
+        "startLine": 1497,
+        "startChar": 4,
+        "endLine": 1497,
+        "endChar": 41
+      },
+      "revId": "54d82fee2d0cfcde14b1746e165b581a478b708d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
