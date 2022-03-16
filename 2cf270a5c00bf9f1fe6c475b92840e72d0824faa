@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8936fd_8f636701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-03-16T19:07:35Z",
+      "side": 1,
+      "message": "Maybe we should just skip this ZINK heap type, or fallback to ZINK_HEAP_DEVICE_LOCAL. what do you think?",
+      "parentUuid": "1208f69b_a1762939",
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc259a86_b39a9fe7",
