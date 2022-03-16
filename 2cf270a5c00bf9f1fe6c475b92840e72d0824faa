@@ -1,5 +1,69 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16156005_89f46870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-03-16T05:55:00Z",
+      "side": 1,
+      "message": "Sorry for the late review. I am not sure if we should merge this change.\n\nIf we allocate VkDeviceMemory using a memoryHeap with HOST_VISIBLE / HOST_COHERENT properties, the memory are always suballocated from pre-existing host regions and these regions are always mapped to host no matter whether it is used for host.\n\nIn order to avoid unnecessary memory mapping and host-visible memory suballocation, we separated all host-visible heaps to an \"original\" heap (but with HOST_VISIBLE flags filtered) where vkAllocateMemory calls can be directly passed through, and a virtualized heap with only HOST_VISIBLE flags where all vkAllocateMemory calls are suballocated from host-mapped regions.\n\nAfter your change, the virtualized heap will also have DEVICE_LOCAL flags so a guest client will possibly allocate DEVICE_LOCAL memory using this heap, which will cause unexpected memory mapping and will hugely negatively affect the performance.\n\nSo let\u0027s think again about this change...\n\nWhat error did we see when we run the test on UMA machines on local Linux?",
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc259a86_b39a9fe7",
+        "filename": "system/vulkan_enc/HostVisibleMemoryVirtualization.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-03-16T05:55:00Z",
+      "side": 1,
+      "message": "Please update the comments to reflect the change.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 79
+      },
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6561fc_c02e5726",
+        "filename": "system/vulkan_enc/HostVisibleMemoryVirtualization.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-03-16T05:55:00Z",
+      "side": 1,
+      "message": "Please update the comments to reflect the change.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
