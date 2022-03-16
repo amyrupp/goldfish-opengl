@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba257fd_96b14c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-03-16T22:37:04Z",
+      "side": 1,
+      "message": "Actually gfxstream doesn\u0027t take this into account so a client may have to do explicit copy from non-virtualized \"DEVICE_LOCAL\" heap to virtualized \"HOST_VISIBLE\" heap if the client requires DEVICE_LOCAL for VkDeviceMemory.",
+      "parentUuid": "869a64fc_9b725a8e",
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc259a86_b39a9fe7",
