@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1208f69b_a1762939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-03-16T18:48:46Z",
+      "side": 1,
+      "message": "Zink hits this.  What it does is loop various heap types, and fallbacks when needed:\n\nhttps://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_screen.c#L2227\n\nhttps://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_screen.c#L2238\n\nhttps://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/gallium/drivers/zink/zink_bo.h#L47\n\nThe failing case is ZINK_HEAP_DEVICE_LOCAL_VISIBLE, which it expects to be there with VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT\n\nLet me revert this CL for now for now, since it could cause perf regressions.",
+      "parentUuid": "16156005_89f46870",
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc259a86_b39a9fe7",
