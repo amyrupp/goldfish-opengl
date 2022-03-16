@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869a64fc_9b725a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-03-16T21:23:31Z",
+      "side": 1,
+      "message": "Falling back to the device local does work and does unblock gfxstream/Linux:\n\nhttps://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/15202.\n\nThough one concern with advertising a fake device local without visible flags is that an app might think that a vkCmdCopy* from/to host visible memory to device local memory is needed.  Does gfxstream take this into account somewhere?",
+      "parentUuid": "ea8936fd_8f636701",
+      "revId": "2cf270a5c00bf9f1fe6c475b92840e72d0824faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc259a86_b39a9fe7",
