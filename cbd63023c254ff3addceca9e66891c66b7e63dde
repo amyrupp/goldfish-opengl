@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554d25fd_ec7c6827",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-17T20:39:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "84605574_b487e51c",
+      "range": {
+        "startLine": 301,
+        "startChar": 29,
+        "endLine": 301,
+        "endChar": 51
+      },
+      "revId": "cbd63023c254ff3addceca9e66891c66b7e63dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a720c58f_7825524c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-14T21:06:12Z",
       "side": 1,
       "message": "Do we need to `drmIoctl(m_fd, DRM_IOCTL_GEM_CLOSE, \u0026gem_close);` still?",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 23
+      },
+      "revId": "cbd63023c254ff3addceca9e66891c66b7e63dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b861fc24_b9b7b861",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-17T20:39:55Z",
+      "side": 1,
+      "message": "Done in an RAII fashion.",
+      "parentUuid": "a720c58f_7825524c",
       "range": {
         "startLine": 304,
         "startChar": 10,
