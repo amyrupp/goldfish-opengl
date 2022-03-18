@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229ad073_61e84022",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-18T19:44:58Z",
+      "side": 1,
+      "message": "optional: since this already defining a struct with effectively a destructor inline, you could skip the std::unique_ptr\u003c\u003e and the new/delete calls all together:\n\n```\nstruct DrmGemCloser {\n  ~DrmGemCloser() {\n    ...\n  }\n  int m_fd;\n  int m_handle;\n} drmGemCloser{.m_fd \u003d m_fd, .m_handle \u003d prime_handle };\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 54
+      },
+      "revId": "3eee4d912d129a537250b868246358356762a917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
