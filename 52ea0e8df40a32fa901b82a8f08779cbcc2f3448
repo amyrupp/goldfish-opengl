@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f828fe30_5aa7912f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-22T21:29:05Z",
+      "side": 1,
+      "message": "(just fixed inclusive naming lint)",
+      "revId": "52ea0e8df40a32fa901b82a8f08779cbcc2f3448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
