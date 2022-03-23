@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13d6ff1_140d3f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-03-23T22:33:23Z",
+      "side": 1,
+      "message": "it seems to touch quite some fushcia bits. does it still work with fushcia?",
+      "revId": "f8d8ed34bdad1a2b45422cea43380d79a36596ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8250bb2_f5507685",
+        "filename": "system/OpenglSystemCommon/HostConnection.",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-03-23T22:33:23Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "f8d8ed34bdad1a2b45422cea43380d79a36596ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
