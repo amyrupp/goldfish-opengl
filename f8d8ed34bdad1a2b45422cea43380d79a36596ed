@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d725ce80_fd6a2f17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-03-23T23:00:13Z",
+      "side": 1,
+      "message": "I haven\u0027t done fx build, but I think we should be good.  The issue was createVirtioGpuAddressSpaceStream was advertised in AddressSpaceStream.h.  Now, the #ifdef VIRTIO_GPU guard has been added, and the entire virtio logic won\u0027t even be compiled on Fuchsia.",
+      "parentUuid": "d13d6ff1_140d3f91",
+      "revId": "f8d8ed34bdad1a2b45422cea43380d79a36596ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8250bb2_f5507685",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "a8250bb2_f5507685",
+      "revId": "f8d8ed34bdad1a2b45422cea43380d79a36596ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25d12b2_35d937f6",
+        "filename": "system/OpenglSystemCommon/HostConnection.",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-03-23T23:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa4bfe2_b028d285",
       "revId": "f8d8ed34bdad1a2b45422cea43380d79a36596ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
