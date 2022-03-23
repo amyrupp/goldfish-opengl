@@ -457,13 +457,7 @@ int open_virtgpu(uint32_t capset_id) {
 }
 
 int virtgpuOpen(uint32_t capset_id) {
-   int ret;
-   uint8_t retryCount = 64;
-   do {
-       ret = open_virtgpu(capset_id);
-   } while(ret < 0 && retryCount-- > 0 && errno == EINTR);
-
-   return ret;
+   return open_virtgpu(capset_id);
 }
 #endif
 
