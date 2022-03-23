@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1aba56a_28f545d5",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-23T22:38:32Z",
+      "side": 1,
+      "message": "Can we just have one of either virtgpuOpen or open_virtgpu at the same time?",
+      "revId": "a75381ec4d3ead2c5287e5ba0f60646f92447d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
