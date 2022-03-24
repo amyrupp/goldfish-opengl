@@ -48,7 +48,7 @@
 #include <GLES3/gl31.h>
 
 #ifdef VIRTIO_GPU
-#include <drm/virtgpu_drm.h>
+#include "drm/virtgpu_drm.h"
 #include <xf86drm.h>
 #include <poll.h>
 #endif // VIRTIO_GPU
