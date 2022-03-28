@@ -36,6 +36,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bcfd227_ac025666",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-28T20:23:17Z",
+      "side": 1,
+      "message": "If you have 3 buffers and `i` is the iterator for `compositionResultBuffers[2]`, will `std::next(i)` be `compositionResultBuffers.end()`? Then does std::rotate() not work since the second argument is `the element that should appear at the beginning of the rotated range`?",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 63
+      },
+      "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b2d57031_086ee90f",
