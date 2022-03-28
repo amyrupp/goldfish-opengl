@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee45f96f_f29a580c",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-28T20:55:12Z",
+      "side": 1,
+      "message": "According to the official C++17 standard(ISO 14882:2017, you can visit it by go/c++17pdf), section 28.6.11[alg.rotate]:\n\n```\ntemplate\u003cclass ForwardIterator\u003e\n  ForwardIterator\n    rotate(ForwardIterator first, ForwardIterator middle, ForwardIterator last);\n```\n\u003e 1 Requires: [first, middle) and [middle, last) shall be valid ranges. (omitted)\n\u003e 2 Effects: For each non-negative integer i \u003c (last - first), places the element from the position first + i into position first + (i + (last - middle)) % (last - first).\n\nIf `i` is `compositionResultBuffers.end() - 1`, `middle` and `last` will be both `compositionResultBuffers.end()`, which makes\n1. `[middle, last)` becomes `[compositionResultBuffers.end(), compositionResultBuffers.end())`, which is a valid empty range according to the 9th statement in the 27.2.1 section of the spec.\n2. since `last - first` is `1`, the `i` in the spec can only be 0, and we can translate the spec language into \"places the element from the position first into position first\", which will take no effect. And that\u0027s expected - we select the last element in the vector, and we want that element remains to be the last one.\n\nTherefore, I think it still works properly.",
+      "parentUuid": "3bcfd227_ac025666",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 63
+      },
+      "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2d57031_086ee90f",
         "filename": "system/hwc2/HostComposer.cpp",
         "patchSetId": 2
