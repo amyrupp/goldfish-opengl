@@ -16,6 +16,23 @@
       "message": "Is the race condition happening when vulkan compose and opengl compose simultaneously?",
       "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d57031_086ee90f",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-28T19:27:30Z",
+      "side": 1,
+      "message": "Removed the manual cleanup, since displayInfo.compositionResultBuffers is now managed in an RAII way, and it-\u003esecond is the displayInfo here.",
+      "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
