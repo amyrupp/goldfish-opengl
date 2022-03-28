@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b158ba67_451c2aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2022-03-28T19:24:49Z",
+      "side": 1,
+      "message": "Is the race condition happening when vulkan compose and opengl compose simultaneously?",
+      "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
