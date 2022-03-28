@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29de4870_74c3fea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-03-28T19:39:45Z",
+      "side": 1,
+      "message": "No, currently on the host(the vulkan-cereal repo), only one of Vk composer(DisplayVk) and GLES composer(TextureDraw) will work at the same time. They don\u0027t work simultaneously on purpose.\n\nOur local branch of DisplayVk can perform composition for multiple frames at the same time The race condition happens when the host tries to composite multiple frames simultaneously - they may share the same composition result buffer. With the introduction of waitAndGetXXX on the guest, that will be prevented. The upstream version of DisplayVk can only perform composition on 1 single frame, so should not be influenced by this race condition.\n\nFeel free to directly ping me if I am not clear.",
+      "parentUuid": "b158ba67_451c2aba",
+      "revId": "e22c8d1bf6ab82d497f71f181c5ac084dfef5609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2d57031_086ee90f",
         "filename": "system/hwc2/HostComposer.cpp",
         "patchSetId": 2
