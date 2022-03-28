@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c612a1fa_72341e66",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-28T17:41:24Z",
+      "side": 1,
+      "message": "nit: maybe `isReady()` to make it more clear that this is checking if the buffer \"is ready\" and not \"making the buffer ready by waiting\"",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 51
+      },
+      "revId": "8a2314a13b602e0b65b3a7a854ef77aac972a181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5fc7e6_60480425",
+        "filename": "system/hwc2/HostComposer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-28T17:41:24Z",
+      "side": 1,
+      "message": "Can we split this out into something like a\n\n```\nCompositionResultBuffer* HostComposer::DisplayInfo::getNextCompositionResultBuffer();\n```\n\n?",
+      "range": {
+        "startLine": 637,
+        "startChar": 4,
+        "endLine": 656,
+        "endChar": 53
+      },
+      "revId": "8a2314a13b602e0b65b3a7a854ef77aac972a181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
