@@ -142,111 +142,154 @@ AddressSpaceStream* createAddressSpaceStream(size_t ignored_bufSize) {
     AddressSpaceStream* res =
         new AddressSpaceStream(
             child_device_handle, version, context,
-            ringOffset, bufferOffset, false /* not virtio */, ops);
+            ringOffset, bufferOffset, ops);
 
     return res;
 }
 
 #if defined(VIRTIO_GPU) && !defined(HOST_BUILD)
+#include "VirtGpu.h"
+
+const uint32_t kVirtioGpuAddressSpaceContextCreateWithSubdevice = 0x1001;
+const uint32_t kVirtioGpuAddressSpacePing = 0x1002;
+const uint32_t kVirtioGpuAddressSpacePingWithResponse = 0x1003;
+
+uint64_t buildu64(uint32_t lo, uint32_t hi) {
+    uint64_t res = (uint64_t)lo;
+    uint64_t hi64 = (uint64_t)hi;
+    return res | (hi64 << 32);
+}
+
+int virtgpu_get_response(struct address_space_ping &ping, VirtGpuBlobPtr& blob, uint32_t* resp) {
+    int ret;
+    struct VirtGpuExecBuffer exec = { 0 };
+    VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+
+    uint32_t words[] = {
+        kVirtioGpuAddressSpacePingWithResponse,
+        blob->getResourceHandle(),
+        (uint32_t)(ping.offset), (uint32_t)(ping.offset >> 32),
+        (uint32_t)(ping.size), (uint32_t)(ping.size >> 32),
+        (uint32_t)(ping.metadata), (uint32_t)(ping.metadata >> 32),
+        (uint32_t)(ping.threadID), (uint32_t)(ping.wait_fd),
+        (uint32_t)(ping.wait_flags), (uint32_t)(ping.direction),
+    };
+
+    exec.command = static_cast<void*>(words);
+    exec.command_size = sizeof(words);
+
+    ret = instance.execBuffer(exec, blob);
+    if (ret)
+        return ret;
+
+    ret = blob->wait();
+    if (ret)
+        return ret;
+
+    ping.offset = buildu64(resp[0], resp[1]);
+    ping.size = buildu64(resp[2], resp[3]);
+    ping.metadata = buildu64(resp[4], resp[5]);
+    ping.threadID = resp[6];
+    ping.wait_fd = resp[7];
+    ping.wait_flags = resp[8];
+    ping.direction = resp[9];
+
+    return 0;
+}
+
+static int sThreadID = 0;
 AddressSpaceStream* createVirtioGpuAddressSpaceStream(const struct StreamCreate &streamCreate) {
     auto handle = reinterpret_cast<address_space_handle_t>(streamCreate.streamHandle);
-    struct address_space_virtgpu_info virtgpu_info;
 
-    ALOGD("%s: create subdevice and get resp\n", __func__);
-    if (!virtgpu_address_space_create_context_with_subdevice(
-            handle, GoldfishAddressSpaceSubdeviceType::VirtioGpuGraphics,
-            &virtgpu_info)) {
-        ALOGE("AddressSpaceStream::create failed (create subdevice)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
-        return nullptr;
-    }
-    ALOGD("%s: create subdevice and get resp (done)\n", __func__);
-
-    struct address_space_ping request;
+    VirtGpuBlobPtr pipe, blob;
+    VirtGpuBlobMappingPtr pipeMapping, blobMapping;
+    struct VirtGpuExecBuffer exec = { 0 };
+    struct VirtGpuCreateBlob blobCreate = { 0 };
+    struct address_space_ping request = { 0 };
     uint32_t ringSize = 0;
     uint32_t bufferSize = 0;
+    uint32_t* pipeAddr;
+    char* blobAddr, *bufferPtr;
+    int ret;
+
+    VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+    pipe = instance.createPipeBlob(4096);
+    if (!pipe)
+        return nullptr;
+
+    pipeMapping = pipe->createMapping();
+    if (!pipeMapping)
+        return nullptr;
+
+    pipeAddr = reinterpret_cast<uint32_t*>(pipeMapping->asRawPtr());
+
+    // Context creation command
+    uint32_t words[] = {
+        kVirtioGpuAddressSpaceContextCreateWithSubdevice,
+        GoldfishAddressSpaceSubdeviceType::VirtioGpuGraphics,
+    };
+
+    exec.command = static_cast<void*>(words);
+    exec.command_size = sizeof(words);
+
+    ret = instance.execBuffer(exec, nullptr);
+    if (ret)
+        return nullptr;
 
     request.metadata = ASG_GET_RING;
-    if (!virtgpu_address_space_ping_with_response(
-        &virtgpu_info, &request)) {
+    if (virtgpu_get_response(request, pipe, pipeAddr)) {
         ALOGE("AddressSpaceStream::create failed (get ring version)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
         return nullptr;
     }
+
     ringSize = request.size;
 
     request.metadata = ASG_GET_BUFFER;
-    if (!virtgpu_address_space_ping_with_response(
-        &virtgpu_info, &request)) {
+    if (virtgpu_get_response(request, pipe, pipeAddr)) {
         ALOGE("AddressSpaceStream::create failed (get ring version)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
         return nullptr;
     }
+
     bufferSize = request.size;
 
     request.metadata = ASG_SET_VERSION;
     request.size = 1; // version 1
 
-    if (!virtgpu_address_space_ping_with_response(
-        &virtgpu_info, &request)) {
+    if (virtgpu_get_response(request, pipe, pipeAddr)) {
         ALOGE("AddressSpaceStream::create failed (set version)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
         return nullptr;
     }
 
     ALOGD("%s: ping returned. context ring and buffer sizes %u %u\n", __func__,
             ringSize, bufferSize);
 
-    uint64_t hostmem_id = request.metadata;
     uint32_t version = request.size;
-    size_t hostmem_alloc_size =
-        (size_t)(ringSize + bufferSize);
-
+    size_t hostmem_alloc_size = (size_t)(ringSize + bufferSize);
     ALOGD("%s: hostmem size: %zu\n", __func__, hostmem_alloc_size);
 
-    struct address_space_virtgpu_hostmem_info hostmem_info;
-    if (!virtgpu_address_space_allocate_hostmem(
-            handle,
-            hostmem_alloc_size,
-            hostmem_id,
-            &hostmem_info)) {
-        ALOGE("AddressSpaceStream::create failed (alloc hostmem)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
+    blobCreate.blobId = request.metadata;
+    blobCreate.blobMem = kBlobMemHost3d;
+    blobCreate.flags = kBlobFlagMappable;
+    blobCreate.size = hostmem_alloc_size;
+    blob = instance.createBlob(blobCreate);
+    if (!blob)
         return nullptr;
-    }
+
+    blobMapping = blob->createMapping();
+    if (!blobMapping)
+        return nullptr;
+
+    blobAddr = reinterpret_cast<char*>(blobMapping->asRawPtr());
 
     request.metadata = ASG_GET_CONFIG;
-    if (!virtgpu_address_space_ping_with_response(
-        &virtgpu_info, &request)) {
+    if (virtgpu_get_response(request, pipe, pipeAddr)) {
         ALOGE("AddressSpaceStream::create failed (get config)\n");
-        if (virtgpu_info.resp_mapped_ptr) {
-            munmap(virtgpu_info.resp_mapped_ptr, 4096);
-        }
-        virtgpu_address_space_close(handle);
         return nullptr;
     }
 
-    char* ringPtr = (char*)hostmem_info.ptr;
-    char* bufferPtr = ((char*)hostmem_info.ptr) + sizeof(struct asg_ring_storage);
-
+    bufferPtr = blobAddr + sizeof(struct asg_ring_storage);
     struct asg_context context =
-        asg_context_create(
-            (char*)ringPtr, (char*)bufferPtr, bufferSize);
+        asg_context_create(blobAddr, bufferPtr, bufferSize);
 
     context.ring_config->transfer_mode = 1;
     context.ring_config->host_consumed_pos = 0;
@@ -258,15 +301,14 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(const struct StreamCreate 
         .ping = virtgpu_address_space_ping,
     };
 
-    if (virtgpu_info.resp_mapped_ptr) {
-        munmap(virtgpu_info.resp_mapped_ptr, 4096);
-    }
-
     AddressSpaceStream* res =
         new AddressSpaceStream(
             handle, version, context,
-            0, 0, true /* is virtio */, ops);
+            0, 0, ops);
 
+    sThreadID++;
+    res->setMapping(blobMapping);
+    res->setThreadID(sThreadID);
     return res;
 }
 #endif // VIRTIO_GPU && !HOST_BUILD
@@ -278,10 +320,8 @@ AddressSpaceStream::AddressSpaceStream(
     struct asg_context context,
     uint64_t ringOffset,
     uint64_t writeBufferOffset,
-    bool virtioMode,
     struct address_space_ops ops) :
     IOStream(context.ring_config->flush_interval),
-    m_virtioMode(virtioMode),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
@@ -314,16 +354,19 @@ AddressSpaceStream::~AddressSpaceStream() {
     flush();
     ensureType3Finished();
     ensureType1Finished();
-    if (m_virtioMode) {
-        if (m_context.to_host) {
-            munmap(m_context.to_host, m_ringStorageSize);
-        }
-    } else {
+    bool goldfish = true;
+
+#if defined(VIRTIO_GPU) && !defined(HOST_BUILD)
+    goldfish = false;
+#endif
+
+    if (goldfish) {
         m_ops.unmap(m_context.to_host, sizeof(struct asg_ring_storage));
         m_ops.unmap(m_context.buffer, m_writeBufferSize);
         m_ops.unclaim_shared(m_handle, m_ringOffset);
         m_ops.unclaim_shared(m_handle, m_writeBufferOffset);
     }
+
     m_ops.close(m_handle);
     if (m_readBuf) free(m_readBuf);
     if (m_tmpBuf) free(m_tmpBuf);
