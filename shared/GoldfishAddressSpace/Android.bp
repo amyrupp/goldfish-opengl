@@ -20,6 +20,7 @@ cc_library_static {
     export_include_dirs: [
         "include",
     ],
+    header_libs: ["gfxstream_virtio_gpu_execbuf_cmd"],
     cflags: [
         "-DLOG_TAG=\"goldfish-address-space\"",
         "-DVIRTIO_GPU",
