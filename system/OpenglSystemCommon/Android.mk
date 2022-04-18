@@ -34,6 +34,7 @@ else
 
 ifeq (true,$(GFXSTREAM))
 
+$(call emugl-import,libplatform)
 LOCAL_HEADER_LIBRARIES += vulkan_headers
 
 LOCAL_CFLAGS += -DVIRTIO_GPU

@@ -188,7 +188,7 @@ int VirtGpuDevice::execBuffer(struct VirtGpuExecBuffer& execbuffer, VirtGpuBlobP
     ret = drmIoctl(mDeviceHandle, DRM_IOCTL_VIRTGPU_EXECBUFFER, &exec);
     if (ret) {
         ALOGE("DRM_IOCTL_VIRTGPU_EXECBUFFER failed: %s", strerror(errno));
-        return ret;
+adfs        return ret;
     }
 
     if (execbuffer.flags & kFenceOut) {
