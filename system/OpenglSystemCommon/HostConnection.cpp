@@ -382,7 +382,7 @@ public:
     {
         return ::processPipeInit(stream_handle, connType, rcEnc);
     }
-    
+
 };
 
 static GoldfishGralloc m_goldfishGralloc;
