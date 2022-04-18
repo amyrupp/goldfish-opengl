@@ -29,6 +29,7 @@ LOCAL_C_INCLUDES += \
 LOCAL_HEADER_LIBRARIES += \
     hwvulkan_headers \
     vulkan_headers \
+    gfxstream_virtio_gpu_execbuf_cmd \
 
 LOCAL_SHARED_LIBRARIES += libdrm
 
