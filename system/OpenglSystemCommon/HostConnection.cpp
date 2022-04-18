@@ -1014,7 +1014,7 @@ void HostConnection::queryAndSetSyncBufferData(ExtendedRCEncoderContext* rcEnc) 
 void HostConnection::queryAndSetVulkanAsyncQsri(ExtendedRCEncoderContext* rcEnc) {
     std::string glExtensions = queryGLExtensions(rcEnc);
     if (glExtensions.find(kVulkanAsyncQsri) != std::string::npos) {
-        rcEnc->featureInfo()->hasVulkanAsyncQsri = true;
+        rcEnc->featureInfo()->hasVulkanAsyncQsri = false;
     }
 }
 
