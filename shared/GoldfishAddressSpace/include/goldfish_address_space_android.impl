@@ -25,6 +25,7 @@
 #include <errno.h>
 #include <memory>
 #include <cstring>
+#include "gfxstream_cmd_generated.h"
 
 #ifdef VIRTIO_GPU
 #include <xf86drm.h>
@@ -558,33 +559,31 @@ void virtgpu_address_space_close(address_space_handle_t fd) {
     close(fd);
 }
 
-// kVirtioGpuAddressSpaceContextCreateWithSubdevice | subdeviceType
-const uint32_t kVirtioGpuAddressSpaceContextCreateWithSubdevice = 0x1001;
-
-// kVirtioGpuAddressSpacePing | offset_lo | offset_hi | size_lo | size_hi | metadata_lo | metadata_hi | version | wait_fd | wait_flags | direction
-// no output
-const uint32_t kVirtioGpuAddressSpacePing = 0x1002;
-
-// kVirtioGpuAddressSpacePingWithResponse | resp_resid | offset_lo | offset_hi | metadata_lo | metadata_hi | version | wait_fd | wait_flags | direction
-// out: same as input then | out: error
-const uint32_t kVirtioGpuAddressSpacePingWithResponse = 0x1003;
+static uint64_t buildu64(uint32_t lo, uint32_t hi) {
+    uint64_t res = (uint64_t)lo;
+    uint64_t hi64 = (uint64_t)hi;
+    return res | (hi64 << 32);
+}
 
 // Ping with no response
 bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_ping* info) {
 
-    uint32_t words[] = {
-        kVirtioGpuAddressSpacePing,
-        (uint32_t)(info->offset), (uint32_t)(info->offset >> 32),
-        (uint32_t)(info->size), (uint32_t)(info->size >> 32),
-        (uint32_t)(info->metadata), (uint32_t)(info->metadata >> 32),
-        (uint32_t)(info->version), (uint32_t)(info->wait_fd),
-        (uint32_t)(info->wait_flags), (uint32_t)(info->direction),
-    };
+    using namespace gfxstream_protocols::virtio_gpu;
+    flatbuffers::FlatBufferBuilder builder;
+    auto cmdBody = builder.CreateStruct(AddressSpacePing(info->offset, info->size, info->metadata,
+                                                         buildu64(info->version, info->wait_fd),
+                                                         info->wait_flags, info->direction));
+    GfxstreamCmdBuilder cmdBuilder(builder);
+    cmdBuilder.add_flags(GfxstreamCmdFlag::NONE);
+    cmdBuilder.add_body_type(GfxstreamCmdBody::AddressSpacePing);
+    cmdBuilder.add_body(cmdBody.Union());
+
+    builder.Finish(cmdBuilder.Finish());
 
     drm_virtgpu_execbuffer execbuffer = {
         .flags = 0,
-        .size = sizeof(words),
-        .command = (uint64_t)(uintptr_t)(words),
+        .size = builder.GetSize(),
+        .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
         .bo_handles = 0,
         .num_bo_handles = 0,
         .fence_fd = -1,
@@ -654,16 +653,21 @@ bool virtgpu_address_space_create_context_with_subdevice(
     ALOGD("%s: resp bo: %u resid %u mapped %p\n", __func__,
             create.bo_handle, create.res_handle, ptr);
 
-    // Context creation command
-    uint32_t words[] = {
-        kVirtioGpuAddressSpaceContextCreateWithSubdevice,
-        subdevice_type,
-    };
+    using namespace gfxstream_protocols::virtio_gpu;
+    flatbuffers::FlatBufferBuilder builder;
+    auto cmdBody = builder.CreateStruct(AddressSpaceContextCreateWithSubdevice(subdevice_type));
+
+    GfxstreamCmdBuilder cmdBuilder(builder);
+    cmdBuilder.add_flags(GfxstreamCmdFlag::NONE);
+    cmdBuilder.add_body_type(GfxstreamCmdBody::AddressSpaceContextCreateWithSubdevice);
+    cmdBuilder.add_body(cmdBody.Union());
+
+    builder.Finish(cmdBuilder.Finish());
 
     drm_virtgpu_execbuffer execbuffer = {
         .flags = 0,
-        .size = sizeof(words),
-        .command = (uint64_t)(uintptr_t)(words),
+        .size = builder.GetSize(),
+        .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
         .bo_handles = 0,
         .num_bo_handles = 0,
         .fence_fd = -1,
@@ -725,12 +729,6 @@ bool virtgpu_address_space_allocate_hostmem(
     return true;
 }
 
-uint64_t buildu64(uint32_t lo, uint32_t hi) {
-    uint64_t res = (uint64_t)lo;
-    uint64_t hi64 = (uint64_t)hi;
-    return res | (hi64 << 32);
-}
-
 /* Used to retry DRM_IOCTL_VIRTGPU_WAIT, which can also return EBUSY. */
 #define TEMP_FAILURE_RETRY_BUSY(tag, exp) ({                                            \
     __typeof__(exp) _rc;                                                                \
@@ -750,20 +748,24 @@ bool virtgpu_address_space_ping_with_response(
     struct address_space_virtgpu_info* info,
     struct address_space_ping* ping) {
 
-    uint32_t words[] = {
-        kVirtioGpuAddressSpacePingWithResponse,
-        info->resp_resid,
-        (uint32_t)(ping->offset), (uint32_t)(ping->offset >> 32),
-        (uint32_t)(ping->size), (uint32_t)(ping->size >> 32),
-        (uint32_t)(ping->metadata), (uint32_t)(ping->metadata >> 32),
-        (uint32_t)(ping->version), (uint32_t)(ping->wait_fd),
-        (uint32_t)(ping->wait_flags), (uint32_t)(ping->direction),
-    };
+    using namespace gfxstream_protocols::virtio_gpu;
+    flatbuffers::FlatBufferBuilder builder;
+    AddressSpacePing pingInfo(ping->offset, ping->size, ping->metadata,
+                              buildu64(ping->version, ping->wait_fd), ping->wait_flags,
+                              ping->direction);
+    auto cmdBody = builder.CreateStruct(AddressSpacePingWithResponse(info->resp_resid, pingInfo));
+
+    GfxstreamCmdBuilder cmdBuilder(builder);
+    cmdBuilder.add_flags(GfxstreamCmdFlag::NONE);
+    cmdBuilder.add_body_type(GfxstreamCmdBody::AddressSpacePingWithResponse);
+    cmdBuilder.add_body(cmdBody.Union());
+
+    builder.Finish(cmdBuilder.Finish());
 
     drm_virtgpu_execbuffer execbuffer = {
         .flags = 0,
-        .size = sizeof(words),
-        .command = (uint64_t)(uintptr_t)(words),
+        .size = builder.GetSize(),
+        .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
         .bo_handles = (uint64_t)(uintptr_t)(&info->resp_bo),
         .num_bo_handles = 1,
         .fence_fd = -1,
