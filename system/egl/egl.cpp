@@ -50,6 +50,7 @@
 #ifdef VIRTIO_GPU
 #include <xf86drm.h>
 #include <poll.h>
+#include <gfxstream-protocols/virtio-gpu-renderer/gfxstream_cmd_generated.h>
 
 #include "virtgpu_drm.h"
 
@@ -586,10 +587,6 @@ static uint64_t createNativeSync(EGLenum type,
     return sync_handle;
 }
 
-// our cmd
-#define VIRTIO_GPU_NATIVE_SYNC_CREATE_EXPORT_FD 0x9000
-#define VIRTIO_GPU_NATIVE_SYNC_CREATE_IMPORT_FD 0x9001
-
 // createNativeSync_virtioGpu()
 // creates an OpenGL sync object on the host
 // using rcCreateSyncKHR.
@@ -640,20 +637,19 @@ static uint64_t createNativeSync_virtioGpu(
 
     } else if (type == EGL_SYNC_NATIVE_FENCE_ANDROID && fd_in < 0) {
         // Export fence fd
+        using namespace gfxstream_protocols::virtio_gpu_renderer;
+        auto syncCreateFd = std::make_unique<NativeSyncCreateFd>(sync_handle);
+        GfxstreamCmdT cmd;
+        cmd.flags = GfxstreamCmdFlag::NONE;
+        cmd.body.type = GfxstreamCmdBody::NativeSyncCreateExportFd;
+        cmd.body.value = syncCreateFd.release();
+        flatbuffers::FlatBufferBuilder builder;
+        builder.Finish(GfxstreamCmd::Pack(builder, &cmd));
 
-        uint32_t sync_handle_lo = (uint32_t)sync_handle;
-        uint32_t sync_handle_hi = (uint32_t)(sync_handle >> 32);
-
-        uint32_t cmdDwords[3] = {
-            VIRTIO_GPU_NATIVE_SYNC_CREATE_EXPORT_FD,
-            sync_handle_lo,
-            sync_handle_hi,
-        };
-
-        drm_virtgpu_execbuffer createSyncExport = {
+        drm_virtgpu_execbuffer execbuffer = {
             .flags = VIRTGPU_EXECBUF_FENCE_FD_OUT,
-            .size = 3 * sizeof(uint32_t),
-            .command = (uint64_t)(cmdDwords),
+            .size = builder.GetSize(),
+            .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
             .bo_handles = 0,
             .num_bo_handles = 0,
             .fence_fd = -1,
@@ -662,7 +658,7 @@ static uint64_t createNativeSync_virtioGpu(
         int queue_work_err =
             drmIoctl(
                 hostCon->getRendernodeFd(),
-                DRM_IOCTL_VIRTGPU_EXECBUFFER, &createSyncExport);
+                DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
 
         if (queue_work_err) {
             ERR("%s: failed with %d executing command buffer (%s)",  __func__,
@@ -670,7 +666,7 @@ static uint64_t createNativeSync_virtioGpu(
             return 0;
         }
 
-        *fd_out = createSyncExport.fence_fd;
+        *fd_out = execbuffer.fence_fd;
 
         DPRINT("virtio-gpu: got native fence fd=%d queue_work_err=%d",
                *fd_out, queue_work_err);

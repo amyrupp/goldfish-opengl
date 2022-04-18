@@ -27,6 +27,7 @@ ifeq (true,$(GFXSTREAM))
 LOCAL_CFLAGS += -DVIRTIO_GPU
 LOCAL_C_INCLUDES += external/libdrm
 LOCAL_SHARED_LIBRARIES += libdrm
+LOCAL_HEADER_LIBRARIES += gfxstream_virtio_gpu_execbuf_cmd
 endif # GFXSTREAM
 endif # GOLDFISH_OPENGL_BUILD_FOR_HOST
 
