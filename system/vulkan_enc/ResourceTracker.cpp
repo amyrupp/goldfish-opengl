@@ -155,7 +155,8 @@ VkResult getMemoryAndroidHardwareBufferANDROID(struct AHardwareBuffer **) { retu
 #else
 #include "virtgpu_drm.h"
 #include <xf86drm.h>
-#endif
+#include "gfxstream_cmd_generated.h"
+#endif // HOST_BUILD
 
 static inline int
 inline_memfd_create(const char *name, unsigned int flags) {
@@ -5468,34 +5469,35 @@ public:
 
             if (mFeatureInfo->hasVirtioGpuNativeSync) {
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
-                uint64_t hostFenceHandle = get_host_u64_VkFence(pGetFdInfo->fence);
-                uint32_t hostFenceHandleLo = (uint32_t)hostFenceHandle;
-                uint32_t hostFenceHandleHi = (uint32_t)(hostFenceHandle >> 32);
+                uint8_t ringIdx = 0;
+                using namespace gfxstream_protocols::virtio_gpu;
+                flatbuffers::FlatBufferBuilder builder;
+                auto cmdBody = builder.CreateStruct(NativeSyncVulkanCreateFd(
+                    get_host_u64_VkDevice(device), get_host_u64_VkFence(pGetFdInfo->fence)));
+                GfxstreamCmdBuilder cmdBuilder(builder);
+                GfxstreamCmdFlag cmdFlags = GfxstreamCmdFlag::NONE;
+                // TODO(kaiyili): wait on a context specific ring according to the virtio-gpu device
+                // capability.
+                if (mFeatureInfo->hasVulkanAsyncQsri) {
+                    cmdFlags |= GfxstreamCmdFlag::RingIdx;
+                    cmdBuilder.add_ring_idx(ringIdx);
+                }
+                cmdBuilder.add_flags(cmdFlags);
+                cmdBuilder.add_body_type(GfxstreamCmdBody::NativeSyncVulkanCreateExportFd);
+                cmdBuilder.add_body(cmdBody.Union());
 
-                uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
-                uint32_t hostDeviceHandleLo = (uint32_t)hostDeviceHandle;
-                uint32_t hostDeviceHandleHi = (uint32_t)(hostFenceHandle >> 32);
-
-                #define VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD 0xa000
-
-                uint32_t cmdDwords[5] = {
-                    VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD,
-                    hostDeviceHandleLo,
-                    hostDeviceHandleHi,
-                    hostFenceHandleLo,
-                    hostFenceHandleHi,
-                };
+                builder.Finish(cmdBuilder.Finish());
 
                 struct drm_virtgpu_execbuffer execbuffer = {
                     .flags = (uint32_t)(mFeatureInfo->hasVulkanAsyncQsri ?
                                         (VIRTGPU_EXECBUF_FENCE_FD_OUT | VIRTGPU_EXECBUF_RING_IDX) :
                                         VIRTGPU_EXECBUF_FENCE_FD_OUT),
-                    .size = 5 * sizeof(uint32_t),
-                    .command = (uint64_t)(cmdDwords),
+                    .size = builder.GetSize(),
+                    .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
                     .bo_handles = 0,
                     .num_bo_handles = 0,
                     .fence_fd = -1,
-                    .ring_idx = 0,
+                    .ring_idx = ringIdx,
                 };
 
                 int res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
@@ -6288,34 +6290,36 @@ public:
         if (exportSyncFd) {
             if (mFeatureInfo->hasVirtioGpuNativeSync) {
 #if !defined(HOST_BUILD)
-                uint64_t hostFenceHandle = get_host_u64_VkSemaphore(*pSemaphore);
-                uint32_t hostFenceHandleLo = (uint32_t)hostFenceHandle;
-                uint32_t hostFenceHandleHi = (uint32_t)(hostFenceHandle >> 32);
-
-                uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
-                uint32_t hostDeviceHandleLo = (uint32_t)hostDeviceHandle;
-                uint32_t hostDeviceHandleHi = (uint32_t)(hostFenceHandle >> 32);
-
-                #define VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD 0xa000
-
-                uint32_t cmdDwords[5] = {
-                    VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD,
-                    hostDeviceHandleLo,
-                    hostDeviceHandleHi,
-                    hostFenceHandleLo,
-                    hostFenceHandleHi,
-                };
+                // TODO(kaiyili, b/197641643): we incorrectly pass the VkSemaphore as a VkFence to
+                // the host. Change current schema of NativeSyncVulkanCreateFd to allow to pass a
+                // VkSemaphore to the host to wait.
+                uint8_t ringIdx = 0;
+                using namespace gfxstream_protocols::virtio_gpu;
+                flatbuffers::FlatBufferBuilder builder;
+                auto cmdBody = builder.CreateStruct(NativeSyncVulkanCreateFd(
+                    get_host_u64_VkDevice(device), get_host_u64_VkSemaphore(*pSemaphore)));
+                GfxstreamCmdBuilder cmdBuilder(builder);
+                GfxstreamCmdFlag cmdFlags = GfxstreamCmdFlag::NONE;
+                // TODO(kaiyili): wait on a context specific ring according to the virtio-gpu device
+                // capability.
+                if (mFeatureInfo->hasVulkanAsyncQsri) {
+                    cmdFlags |= GfxstreamCmdFlag::RingIdx;
+                    cmdBuilder.add_ring_idx(ringIdx);
+                }
+                cmdBuilder.add_body_type(GfxstreamCmdBody::NativeSyncVulkanCreateExportFd);
+                cmdBuilder.add_body(cmdBody.Union());
+                builder.Finish(cmdBuilder.Finish());
 
                 struct drm_virtgpu_execbuffer execbuffer = {
                     .flags = (uint32_t)(mFeatureInfo->hasVulkanAsyncQsri ?
                                         (VIRTGPU_EXECBUF_FENCE_FD_OUT | VIRTGPU_EXECBUF_RING_IDX) :
                                         VIRTGPU_EXECBUF_FENCE_FD_OUT),
-                    .size = 5 * sizeof(uint32_t),
-                    .command = (uint64_t)(cmdDwords),
+                    .size = builder.GetSize(),
+                    .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
                     .bo_handles = 0,
                     .num_bo_handles = 0,
                     .fence_fd = -1,
-                    .ring_idx = 0,
+                    .ring_idx = ringIdx,
                 };
 
                 int res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
@@ -7737,23 +7741,25 @@ public:
                 (unsigned long long)get_host_u64_VkImage(image));
         if (mFeatureInfo->hasVirtioGpuNativeSync) {
 #ifndef HOST_BUILD
-            uint64_t hostImageHandle = get_host_u64_VkImage(image);
-            uint32_t hostImageHandleLo = (uint32_t)hostImageHandle;
-            uint32_t hostImageHandleHi = (uint32_t)(hostImageHandle >> 32);
+            uint8_t ringIdx = 0;
+            using namespace gfxstream_protocols::virtio_gpu;
+            flatbuffers::FlatBufferBuilder builder;
+            auto cmdBody = builder.CreateStruct(NativeSyncVulkanQsriExport(
+                get_host_u64_VkImage(image)));
+            GfxstreamCmdBuilder cmdBuilder(builder);
+            // TODO(kaiyili): wait on a context specific ring according to the virtio-gpu device
+            // capability.
+            cmdBuilder.add_flags(GfxstreamCmdFlag::RingIdx);
+            cmdBuilder.add_ring_idx(ringIdx);
+            cmdBuilder.add_body_type(GfxstreamCmdBody::NativeSyncVulkanQsriExport);
+            cmdBuilder.add_body(cmdBody.Union());
 
-#define VIRTIO_GPU_NATIVE_SYNC_VULKAN_QSRI_EXPORT 0xa002
-
-            uint32_t cmdDwords[3] = {
-                VIRTIO_GPU_NATIVE_SYNC_VULKAN_QSRI_EXPORT,
-                hostImageHandleLo,
-                hostImageHandleHi,
-            };
+            builder.Finish(cmdBuilder.Finish());
 
             struct drm_virtgpu_execbuffer execbuffer = {
-                // Assume fence context support if we enabled hasVulkanAsyncQsri
                 .flags = VIRTGPU_EXECBUF_FENCE_FD_OUT | VIRTGPU_EXECBUF_RING_IDX,
-                .size = sizeof(cmdDwords),
-                .command = (uint64_t)(cmdDwords),
+                .size = builder.GetSize(),
+                .command = (uint64_t)(uintptr_t)(builder.GetBufferPointer()),
                 .bo_handles = 0,
                 .num_bo_handles = 0,
                 .fence_fd = -1,
