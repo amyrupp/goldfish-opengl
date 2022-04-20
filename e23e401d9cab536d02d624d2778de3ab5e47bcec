@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd440ab_c3c7a74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-04-20T15:27:25Z",
+      "side": 1,
+      "message": "This CL introduces flatbuffers and gfxstream-protocols into the build system, which could break certain builds.\n\n* FEMU: this change should be irrelevant to Fuchsia, so FEMU should still build as normal. However, if FEMU needs to build flatbuffers, both CMake(in upstream github) and gn(in chromium tree) are available.\n\n* AEMU: not sure if this could break the emu-master-dev build. However, this change along will just make AEMU with ASG over virtio-gpu not work. The host side change needs to be cherry-picked to AEMU, and the external dependencies flatbuffers and gfxstream-protocols have to be checked in the AEMU tree.\n\n* meson: this change will break The meson build. Meson build files need to be updated in this repo to run the flatbuffers codegen, and to compile the dependencies: flatbuffers and gfxstream-protocols, it should be easy to add meson build files for flatbuffers based on the existing Android.bp in external/flatbuffers repo.",
+      "revId": "e23e401d9cab536d02d624d2778de3ab5e47bcec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
