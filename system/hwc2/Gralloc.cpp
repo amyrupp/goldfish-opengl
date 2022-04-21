@@ -85,6 +85,27 @@ Error Gralloc::GetMetadata(buffer_handle_t buffer, MetadataType type,
   return error;
 }
 
+Error Gralloc::SetMetadata(buffer_handle_t buffer, MetadataType type,
+                           const hidl_vec<uint8_t>& metadata) { 
+  if (gralloc4_ == nullptr) {
+    ALOGE("%s Gralloc4 not available.", __FUNCTION__);
+    return Error::NO_RESOURCES;
+  }
+
+  auto native_handle = const_cast<native_handle_t*>(buffer);
+
+  Error error = Error::NONE;
+  auto ret = gralloc4_->set(native_handle, type, metadata);
+  if (!ret.isOk()) {
+    error = Error::NO_RESOURCES;
+  }
+
+  if (error != Error::NONE) {
+    ALOGE("%s failed to get metadata %s", __FUNCTION__, type.name.c_str());
+  }
+  return error;
+}
+
 std::optional<uint32_t> Gralloc::GetWidth(buffer_handle_t buffer) {
   if (gralloc4_ == nullptr) {
     ALOGE("%s Gralloc4 not available.", __FUNCTION__);
@@ -181,6 +202,23 @@ std::optional<uint32_t> Gralloc::GetMonoPlanarStrideBytes(
   }
 
   return static_cast<uint32_t>(plane_layouts[0].strideInBytes);
+}
+
+int Gralloc::SetVulkanImageLayout(buffer_handle_t buffer, uint64_t layout) {
+  if (gralloc4_ == nullptr) {
+    ALOGE("%s Gralloc4 not available.", __FUNCTION__);
+    return -1;
+  }
+
+  hidl_vec<uint8_t> encodedMetadata;
+  android::gralloc4::encodeVulkanImageLayout(layout, &encodedMetadata);
+  
+  Error error = SetMetadata(buffer, android::gralloc4::MetadataType_VulkanImageLayout, encodedMetadata);
+  if (error != Error::NONE) {
+    return -1;
+  }
+
+  return 0;
 }
 
 std::optional<GrallocBuffer> Gralloc::Import(buffer_handle_t buffer) {
@@ -459,6 +497,13 @@ std::optional<uint32_t> GrallocBuffer::GetMonoPlanarStrideBytes() {
     return gralloc_->GetMonoPlanarStrideBytes(buffer_);
   }
   return std::nullopt;
+}
+
+int GrallocBuffer::SetVulkanImageLayout(uint64_t layout) {
+  if (gralloc_ && buffer_) {
+    return gralloc_->SetVulkanImageLayout(buffer_, layout);
+  }
+  return -1;
 }
 
 GrallocBufferView::GrallocBufferView(GrallocBuffer* buffer, void* raw)

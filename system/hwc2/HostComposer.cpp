@@ -36,6 +36,7 @@
 #include "../egl/goldfish_sync.h"
 #include "Device.h"
 #include "Display.h"
+#include "Gralloc.h"
 #include "HostUtils.h"
 #include "virtgpu_drm.h"
 
@@ -526,6 +527,23 @@ HWC2::Error HostComposer::validateDisplay(
   return HWC2::Error::None;
 }
 
+void SetImageLayout(const native_handle_t* nativeHandle, uint64_t layout) {
+  static Gralloc* sGralloc = new Gralloc();
+
+  std::optional<GrallocBuffer> buffer = sGralloc->Import(nativeHandle);
+  if (!buffer) {
+    ALOGE("jasonjason failed to set image layout, failed to import...");
+    return;
+  }
+
+  if (buffer->SetVulkanImageLayout(layout) != 0) {
+    ALOGE("jasonjason failed to set image layout, failed to do set...");
+    return;
+  }
+
+  ALOGE("jasonjason updated layout for composited buffer.");
+}
+
 std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     Display* display) {
   auto it = mDisplayInfos.find(display->getId());
@@ -643,6 +661,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
           ALOGE("%s null buffer for layer %d", __FUNCTION__,
                 (uint32_t)layer->getId());
         }
+        SetImageLayout(cb, /*VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL*/ 5);
       } else {
         // solidcolor has no buffer
         l->cbHandle = 0;

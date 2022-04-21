@@ -84,6 +84,8 @@ class GrallocBuffer {
   // and returns nullopt if the buffer is for a multi plane buffer.
   std::optional<uint32_t> GetMonoPlanarStrideBytes();
 
+  int SetVulkanImageLayout(uint64_t layout);
+
   std::optional<
       std::vector<aidl::android::hardware::graphics::common::PlaneLayout>>
   GetPlaneLayouts();
@@ -146,11 +148,18 @@ class Gralloc {
   // and returns nullopt if the buffer is for a multi plane buffer.
   std::optional<uint32_t> GetMonoPlanarStrideBytes(buffer_handle_t);
 
+  int SetVulkanImageLayout(buffer_handle_t buffer, uint64_t layout);
+
   // See GrallocBuffer::GetMetadata.
   android::hardware::graphics::mapper::V4_0::Error GetMetadata(
       buffer_handle_t buffer,
       android::hardware::graphics::mapper::V4_0::IMapper::MetadataType type,
       android::hardware::hidl_vec<uint8_t>* metadata);
+
+  android::hardware::graphics::mapper::V4_0::Error SetMetadata(
+      buffer_handle_t buffer,
+      android::hardware::graphics::mapper::V4_0::IMapper::MetadataType type,
+      const android::hardware::hidl_vec<uint8_t>& metadata);
 
   android::sp<android::hardware::graphics::mapper::V4_0::IMapper> gralloc4_;
 };

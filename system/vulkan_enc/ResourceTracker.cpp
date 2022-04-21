@@ -1247,6 +1247,7 @@ public:
             "VK_KHR_external_semaphore_capabilities",
             "VK_KHR_external_memory_capabilities",
             "VK_KHR_external_fence_capabilities",
+            //"VK_EXT_debug_utils",
 #endif
         };
 
@@ -7770,8 +7771,10 @@ public:
         VkEncoder* enc = (VkEncoder*)context;
 
         if (!mFeatureInfo->hasVulkanAsyncQsri) {
+            ALOGE("jasonjason on_vkQueueSignalReleaseImageANDROID does not have hasVulkanAsyncQsri");
             return enc->vkQueueSignalReleaseImageANDROID(queue, waitSemaphoreCount, pWaitSemaphores, image, pNativeFenceFd, true /* lock */);
         }
+        ALOGE("jasonjason on_vkQueueSignalReleaseImageANDROID has hasVulkanAsyncQsri");
 
         AutoLock<RecursiveLock> lock(mLock);
 
