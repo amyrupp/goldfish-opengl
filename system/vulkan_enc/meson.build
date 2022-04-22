@@ -24,9 +24,10 @@ files_lib_vulkan_enc = files(
 lib_vulkan_enc = static_library(
    'vulkan_enc',
    files_lib_vulkan_enc,
+   gfxstream_virtio_gpu_execbuf_cmd,
    cpp_args: cpp_args,
    include_directories: [inc_android_emu, inc_host, inc_android_compat,
                          inc_opengl_codec, inc_render_enc, inc_system,
-			 inc_goldfish_address_space],
+                         inc_goldfish_address_space, inc_flatbuffers],
    dependencies: dependency('libdrm'),
 )
