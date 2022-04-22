@@ -1,0 +1,6 @@
+[submodule "subprojects/flatbuffers"]
+	path = subprojects/flatbuffers
+	url = https://android.googlesource.com/platform/external/flatbuffers
+[submodule "subprojects/gfxstream-protocols"]
+	path = subprojects/gfxstream-protocols
+	url = https://android.googlesource.com/platform/external/gfxstream-protocols
