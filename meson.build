@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 project('gfxstream', 'cpp', 'c',
+         default_options: ['cpp_std=c++17'],
          version : '0.0.1',
          license : 'MIT OR Apache-2.0')
 
@@ -44,6 +45,7 @@ cpp_args += '-DFUCHSIA_NO_TRACE'
 dl_dep = cc.find_library('dl', required: false)
 drm_dep = dependency('libdrm')
 thread_dep = dependency('threads')
+gfxstream_protocols_dep = dependency('gfxstream-protocols')
 
 #===============#
 # Includes      #
