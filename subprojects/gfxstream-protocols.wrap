@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://android.googlesource.com/platform/external/gfxstream-protocols
+revision = head
+[provide]
+gfxstream-protocols = gfxstream_protocols_dep
