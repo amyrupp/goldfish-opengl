@@ -14,5 +14,5 @@ lib_goldfish_address_space = static_library(
    include_directories: [inc_android_compat,
                          inc_goldfish_address_space,
                          inc_system],
-   dependencies: drm_dep
+   dependencies: [drm_dep, gfxstream_protocols_dep],
 )
