@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d5c695_dea3abc5",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-04-25T22:58:44Z",
+      "side": 1,
+      "message": "So you make an unique_ptr, but call release() a few statements afterwords.  Would it be possible not to use unique_ptr in this case?",
+      "range": {
+        "startLine": 572,
+        "startChar": 16,
+        "endLine": 572,
+        "endChar": 49
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112392f1_e1ac9e7a",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-04-25T22:58:44Z",
+      "side": 1,
+      "message": "suggest putting the namespace in the #ifdef VIRTIO_GPU block so you don\u0027t have to repeat it.",
+      "range": {
+        "startLine": 655,
+        "startChar": 4,
+        "endLine": 655,
+        "endChar": 61
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f92023_44a66a1a",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-04-25T22:58:44Z",
+      "side": 1,
+      "message": "Suggest GfxstreamCmd, usually you would want something like GfxstreamCmdT\u003cblah\u003e when you have template parameters.",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 17
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
