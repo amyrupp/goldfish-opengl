@@ -1100,11 +1100,13 @@ void VulkanDevice::InitLogger() {
   if (!log_service)
     return;
 
-  fx_logger_config_t config = {.min_severity = FX_LOG_INFO,
-                               .console_fd = -1,
-                               .log_service_channel = log_service->release(),
-                               .tags = nullptr,
-                               .num_tags = 0};
+  fx_logger_config_t config = {
+      .min_severity = FX_LOG_INFO,
+      .console_fd = -1,
+      .log_sink_channel = log_service->release(),
+      .tags = nullptr,
+      .num_tags = 0,
+  };
 
   fx_log_reconfigure(&config);
 }
