@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9099d19_e0cb545f",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-04-28T21:57:08Z",
+      "side": 1,
+      "message": "Changed to not use the object based API, which doesn\u0027t include any pointer operation.",
+      "parentUuid": "68d5c695_dea3abc5",
+      "range": {
+        "startLine": 572,
+        "startChar": 16,
+        "endLine": 572,
+        "endChar": 49
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "112392f1_e1ac9e7a",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a50d470a_46129e1a",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-04-28T21:57:08Z",
+      "side": 1,
+      "message": "This *impl file is supposed to be included in another file. I am afraid of adding using namespace in the global scope will pollute the global scope, especially we are working with generated code here, it would be painful to discover naming collision with a class/function in the generated code, so I decide to keep the using state in the smallest scope possible. WDYT?",
+      "parentUuid": "112392f1_e1ac9e7a",
+      "range": {
+        "startLine": 655,
+        "startChar": 4,
+        "endLine": 655,
+        "endChar": 61
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6f92023_44a66a1a",
         "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-25T22:58:44Z",
       "side": 1,
       "message": "Suggest GfxstreamCmd, usually you would want something like GfxstreamCmdT\u003cblah\u003e when you have template parameters.",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 17
+      },
+      "revId": "d49970734844cf5e55d8fc93f0ee5b0fa7bb17fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6376a6_2ba763fd",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 5
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-04-28T21:57:08Z",
+      "side": 1,
+      "message": "GfxstreamCmd is the name of another generated class. Check the generated header here: http://go/paste/5753594742571008.\n\nThe T suffix classes are FlatBuffers object based APIs: https://google.github.io/flatbuffers/flatbuffers_guide_use_cpp.html#:~:text\u003dFor%20times%20when,access%20and%20mutation.\n\nI have changed to not to use the object based API in the encoder side if the naming is too confusing.",
+      "parentUuid": "c6f92023_44a66a1a",
       "range": {
         "startLine": 657,
         "startChar": 4,
