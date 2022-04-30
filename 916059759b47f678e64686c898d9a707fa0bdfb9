@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4099efd_c77b9b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-04-30T01:06:34Z",
+      "side": 1,
+      "message": "Can we do a Meson wrap here to depend on gfxstream protocols?\n\nhttps://mesonbuild.com/Wrap-dependency-system-manual.html",
+      "revId": "916059759b47f678e64686c898d9a707fa0bdfb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
