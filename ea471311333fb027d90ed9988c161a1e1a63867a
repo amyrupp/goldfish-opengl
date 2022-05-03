@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f2b1b7_f437091c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 7729,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-05-03T22:40:59Z",
+      "side": 1,
+      "message": "nit:\n\nI wonder if you can do:\n\ncmdBuilder.add_flags(GfxstreamCmdFlag::RingIdx)\n          .add_ring_idx(ringIdx)\n          .add_body_type\n          \nThis is typically possible with other builders.",
+      "range": {
+        "startLine": 7722,
+        "startChar": 0,
+        "endLine": 7729,
+        "endChar": 0
+      },
+      "revId": "ea471311333fb027d90ed9988c161a1e1a63867a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
