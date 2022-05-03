@@ -602,7 +602,6 @@ bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_
 
 bool virtgpu_address_space_create_context_with_subdevice(
     address_space_handle_t fd,
-    uint32_t subdevice_type,
     struct address_space_virtgpu_info* info_out) {
 
     // response page
@@ -655,11 +654,12 @@ bool virtgpu_address_space_create_context_with_subdevice(
 
     using namespace gfxstream_protocols::virtio_gpu;
     flatbuffers::FlatBufferBuilder builder;
-    auto cmdBody = builder.CreateStruct(AddressSpaceContextCreateWithSubdevice(subdevice_type));
+    // TODO(gurchetansingh); fill the struct with thread_id and resource_id
+    auto cmdBody = builder.CreateStruct(AddressSpaceContextCreate(0, 0));
 
     GfxstreamCmdBuilder cmdBuilder(builder);
     cmdBuilder.add_flags(GfxstreamCmdFlag::NONE);
-    cmdBuilder.add_body_type(GfxstreamCmdBody::AddressSpaceContextCreateWithSubdevice);
+    cmdBuilder.add_body_type(GfxstreamCmdBody::AddressSpaceContextCreate);
     cmdBuilder.add_body(cmdBody.Union());
 
     builder.Finish(cmdBuilder.Finish());

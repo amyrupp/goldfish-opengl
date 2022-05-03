@@ -193,7 +193,6 @@ bool virtgpu_address_space_ping(address_space_handle_t, struct address_space_pin
 
 bool virtgpu_address_space_create_context_with_subdevice(
     address_space_handle_t,
-    uint32_t subdevice_type,
     struct address_space_virtgpu_info* info_out);
 
 bool virtgpu_address_space_allocate_hostmem(

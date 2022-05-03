@@ -154,8 +154,7 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(const struct StreamCreate 
 
     ALOGD("%s: create subdevice and get resp\n", __func__);
     if (!virtgpu_address_space_create_context_with_subdevice(
-            handle, GoldfishAddressSpaceSubdeviceType::VirtioGpuGraphics,
-            &virtgpu_info)) {
+            handle, &virtgpu_info)) {
         ALOGE("AddressSpaceStream::create failed (create subdevice)\n");
         if (virtgpu_info.resp_mapped_ptr) {
             munmap(virtgpu_info.resp_mapped_ptr, 4096);
