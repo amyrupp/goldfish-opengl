@@ -5472,8 +5472,8 @@ public:
                 uint8_t ringIdx = 0;
                 using namespace gfxstream_protocols::virtio_gpu;
                 flatbuffers::FlatBufferBuilder builder;
-                auto cmdBody = builder.CreateStruct(NativeSyncVulkanCreateFd(
-                    get_host_u64_VkDevice(device), get_host_u64_VkFence(pGetFdInfo->fence)));
+                auto cmdBody = builder.CreateStruct(NativeSyncCreateFd(
+                    get_host_u64_VkFence(pGetFdInfo->fence)));
                 GfxstreamCmdBuilder cmdBuilder(builder);
                 GfxstreamCmdFlag cmdFlags = GfxstreamCmdFlag::NONE;
                 // TODO(kaiyili): wait on a context specific ring according to the virtio-gpu device
@@ -6291,13 +6291,13 @@ public:
             if (mFeatureInfo->hasVirtioGpuNativeSync) {
 #if !defined(HOST_BUILD)
                 // TODO(kaiyili, b/197641643): we incorrectly pass the VkSemaphore as a VkFence to
-                // the host. Change current schema of NativeSyncVulkanCreateFd to allow to pass a
+                // the host. Change current schema of NativeSyncCreateFd to allow to pass a
                 // VkSemaphore to the host to wait.
                 uint8_t ringIdx = 0;
                 using namespace gfxstream_protocols::virtio_gpu;
                 flatbuffers::FlatBufferBuilder builder;
-                auto cmdBody = builder.CreateStruct(NativeSyncVulkanCreateFd(
-                    get_host_u64_VkDevice(device), get_host_u64_VkSemaphore(*pSemaphore)));
+                auto cmdBody = builder.CreateStruct(NativeSyncCreateFd(
+                    get_host_u64_VkSemaphore(*pSemaphore)));
                 GfxstreamCmdBuilder cmdBuilder(builder);
                 GfxstreamCmdFlag cmdFlags = GfxstreamCmdFlag::NONE;
                 // TODO(kaiyili): wait on a context specific ring according to the virtio-gpu device
