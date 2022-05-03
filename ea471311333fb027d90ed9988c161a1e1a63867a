@@ -22,6 +22,30 @@
       },
       "revId": "ea471311333fb027d90ed9988c161a1e1a63867a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50067841_3e0688e6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 7729,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-03T23:37:22Z",
+      "side": 1,
+      "message": "Unfortunately, no. The generated code is like this:\n\n  struct GfxstreamCmdBuilder {\n    typedef GfxstreamCmd Table;\n    flatbuffers::FlatBufferBuilder \u0026fbb_;\n    flatbuffers::uoffset_t start_;\n    void add_flags(gfxstream_protocols::virtio_gpu_renderer::GfxstreamCmdFlag flags) {\n      fbb_.AddElement\u003cuint32_t\u003e(GfxstreamCmd::VT_FLAGS, static_cast\u003cuint32_t\u003e(flags), 0);\n    }\n    ...",
+      "parentUuid": "40f2b1b7_f437091c",
+      "range": {
+        "startLine": 7722,
+        "startChar": 0,
+        "endLine": 7729,
+        "endChar": 0
+      },
+      "revId": "ea471311333fb027d90ed9988c161a1e1a63867a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
