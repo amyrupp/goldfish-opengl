@@ -825,27 +825,42 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
 }
 
 void AddressSpaceStream::backoff() {
-#if defined(HOST_BUILD) || defined(__APPLE__) || defined(__MACOSX) || defined(__Fuchsia__) || defined(__linux__)
-    static const uint32_t kBackoffItersThreshold = 50000000;
-    static const uint32_t kBackoffFactorDoublingIncrement = 50000000;
+#if defined(__ANDROID__)
+    static const uint32_t kBackoffItersInitial = property_get_int32("ro.boot.asg.backoffitersinitial", 50000000);
+    static const uint32_t kBackoffItersSubsequent = property_get_int32("ro.boot.asg.backoffiterssubsequent", 50000000);
+    static const uint32_t kBackoffSleepMicroseconds = property_get_int32("ro.boot.asg.backoffsleepmicroseconds", 1);
+    static const uint32_t kBackoffSleepMultiplier = property_get_int32("ro.boot.asg.backoffsleepmultiplier", 2);
+    static const uint32_t kBackoffFactorMax = property_get_int32("ro.boot.asg.backofffactormax", 1000);
 #else
-    static const uint32_t kBackoffItersThreshold = property_get_int32("ro.boot.asg.backoffiters", 50000000);
-    static const uint32_t kBackoffFactorDoublingIncrement = property_get_int32("ro.boot.asg.backoffincrement", 50000000);
+    static const uint32_t kBackoffItersInitial = 50000000;
+    static const uint32_t kBackoffItersSubsequent = 50000000;
+    static const uint32_t kBackoffSleepMicroseconds = 1;
+    static const uint32_t kBackoffSleepMultiplier = 2;
+    static const uint32_t kBackoffFactorMax = 1000;
 #endif
     ++m_backoffIters;
 
-    if (m_backoffIters > kBackoffItersThreshold) {
-        usleep(m_backoffFactor);
-        uint32_t itersSoFarAfterThreshold = m_backoffIters - kBackoffItersThreshold;
-        if (itersSoFarAfterThreshold > kBackoffFactorDoublingIncrement) {
-            m_backoffFactor = m_backoffFactor << 1;
-            if (m_backoffFactor > 1000) m_backoffFactor = 1000;
-            m_backoffIters = kBackoffItersThreshold;
-        }
+    if (m_backoffIters > m_backoffThreshold) {
+        uint64_t before = time_ns();
+        usleep(kBackoffSleepMicroseconds*m_backoffFactor);
+        uint64_t duration = time_ns() - before;
+        android::base::trace_instant("backoff_excess_sleep", duration - kBackoffSleepMicroseconds*m_backoffFactor*1000);
+
+        m_backoffFactor *= kBackoffSleepMultiplier;
+        if (m_backoffFactor > kBackoffFactorMax) m_backoffFactor = kBackoffFactorMax;
+
+        m_backoffIters -= m_backoffThreshold;
+        m_backoffThreshold = kBackoffItersSubsequent;
     }
 }
 
 void AddressSpaceStream::resetBackoff() {
+#if defined(__ANDROID__)
+    static const uint32_t kBackoffItersInitial = property_get_int32("ro.boot.asg.backoffitersinitial", 50000000);
+#else
+    static const uint32_t kBackoffItersInitial = 50000000;
+#endif
     m_backoffIters = 0;
+    m_backoffThreshold = kBackoffItersInitial;
     m_backoffFactor = 1;
 }
