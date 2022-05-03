@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad046b03_a2055c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-03T23:44:05Z",
+      "side": 1,
+      "message": "The presubmit fails because of license issues. I will figure out a way to fix that. All the changes should be able to be submitted together.\n\nThe only blocker is that crosvm has reverted the async fence callback change, and with this series of changes, we will just abort when async fence callback is not enabled when initializing gfxstream. See https://android-review.googlesource.com/c/device/generic/vulkan-cereal/+/2051829/comments/7dcbce44_ab9b80e1 for details.",
+      "parentUuid": "eef1983b_ee25f1b4",
+      "revId": "ea471311333fb027d90ed9988c161a1e1a63867a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f2b1b7_f437091c",
