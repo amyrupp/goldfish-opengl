@@ -71,6 +71,7 @@ class HostComposer : public Composer {
   bool mIsMinigbm = false;
 
   int mSyncDeviceFd = -1;
+  base::unique_fd mComposeRenderNode;
 
   class CompositionResultBuffer {
    public:
