@@ -27,6 +27,7 @@
 #include <ui/GraphicBuffer.h>
 #include <ui/GraphicBufferAllocator.h>
 #include <ui/GraphicBufferMapper.h>
+#include <xf86drm.h>
 
 #include <algorithm>
 #include <iterator>
@@ -37,6 +38,7 @@
 #include "Device.h"
 #include "Display.h"
 #include "HostUtils.h"
+#include "gfxstream_cmd_generated.h"
 #include "virtgpu_drm.h"
 
 namespace android {
@@ -231,10 +233,33 @@ HostComposer::HostComposerDisplayInfo::getNextCompositionResultBuffer() {
 }
 
 HostComposer::HostComposer(DrmPresenter* drmPresenter, bool isMinigbm)
-    : mDrmPresenter(drmPresenter), mIsMinigbm(isMinigbm) {}
+    : mIsMinigbm(isMinigbm), mDrmPresenter(drmPresenter) {}
 
 HWC2::Error HostComposer::init() {
-  if (!mIsMinigbm) {
+  if (mIsMinigbm) {
+    mComposeRenderNode =
+        base::unique_fd(drmOpenRender(128 /* RENDERNODE_MINOR */));
+    if (!mComposeRenderNode.ok()) {
+      ALOGE("%s: failed to open DRM render node, err = %s.", __FUNCTION__,
+            strerror(errno));
+      return HWC2::Error::NoResources;
+    }
+    struct drm_virtgpu_context_set_param ctxSetParam[] = {
+        {VIRTGPU_CONTEXT_PARAM_NUM_RINGS, 1},
+    };
+    struct drm_virtgpu_context_init ctxInit = {
+        /* num_params */ 1,
+        /* pad */ 0,
+        /* ctx_set_params */
+        reinterpret_cast<uint64_t>(&ctxSetParam),
+    };
+    if (drmIoctl(mComposeRenderNode.get(), DRM_IOCTL_VIRTGPU_CONTEXT_INIT,
+                 &ctxInit) < 0) {
+      ALOGE("%s: failed to initialize virtio-gpu context, err = %s.",
+            __FUNCTION__, strerror(errno));
+      return HWC2::Error::NoResources;
+    }
+  } else {
     mSyncDeviceFd = goldfish_sync_open();
   }
 
@@ -600,9 +625,10 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     }
 
     // Handle the composition
-    ComposeDevice* p;
-    ComposeDevice_v2* p2;
-    ComposeLayer* l;
+    ComposeDevice* p = nullptr;
+    ComposeDevice_v2* p2 = nullptr;
+    ComposeLayer* l = nullptr;
+    ComposeLayer* layersData = nullptr;
 
     if (hostCompositionV1) {
       p = composeMsg->get();
@@ -611,6 +637,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
       p2 = composeMsgV2->get();
       l = p2->layer;
     }
+    layersData = l;
 
     std::vector<hwc2_layer_t> releaseLayerIds;
     for (auto layer : layers) {
@@ -688,22 +715,70 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
       buffer = (void*)p2;
     }
 
-    base::unique_fd retire_fd;
-    hostCon->lock();
-    if (rcEnc->hasAsyncFrameCommands()) {
-      if (mIsMinigbm) {
-        rcEnc->rcComposeAsyncWithoutPost(rcEnc, bufferSize, buffer);
-      } else {
-        rcEnc->rcComposeAsync(rcEnc, bufferSize, buffer);
+    bool hostSupportsVirtioGpuCompose = false;
+    base::unique_fd retire_fd(-1);
+    if (mIsMinigbm && hostSupportsVirtioGpuCompose) {
+      const uint8_t ringIdx = 0;
+      using namespace gfxstream_protocols::virtio_gpu;
+      flatbuffers::FlatBufferBuilder builder;
+      NativeSyncComposeExportBuilder composeCmdBuilder(builder);
+      composeCmdBuilder.add_version(2);
+      composeCmdBuilder.add_display_id(displayInfo.hostDisplayId);
+      composeCmdBuilder.add_target_handle(
+          hostCon->grallocHelper()->getHostHandle(
+              compositionResultBuffer.waitAndGetBufferHandle()));
+      composeCmdBuilder.add_num_layers(numLayer);
+      auto layersDataToSend =
+          builder.CreateVector(reinterpret_cast<const uint8_t*>(layersData),
+                               numLayer * sizeof(ComposeLayer));
+      composeCmdBuilder.add_layers_data(layersDataToSend);
+      auto composeCmd = composeCmdBuilder.Finish();
+
+      GfxstreamCmdBuilder cmdBuilder(builder);
+      cmdBuilder.add_flags(GfxstreamCmdFlag::RingIdx);
+      cmdBuilder.add_ring_idx(ringIdx);
+      cmdBuilder.add_body_type(GfxstreamCmdBody::NativeSyncComposeExport);
+      cmdBuilder.add_body(composeCmd.Union());
+
+      builder.Finish(cmdBuilder.Finish());
+
+      drm_virtgpu_execbuffer execbuffer = {
+          /* flags */ VIRTGPU_EXECBUF_FENCE_FD_OUT | VIRTGPU_EXECBUF_RING_IDX,
+          /* size */ builder.GetSize(),
+          /* command */
+          static_cast<uint64_t>(
+              reinterpret_cast<uintptr_t>(builder.GetBufferPointer())),
+          /* bo_handles */ 0,
+          /* num_bo_handles */ 0,
+          /* fence_id */ -1,
+          /* ring_idx */ ringIdx,
+          /* pad */ 0,
+      };
+      if (drmIoctl(mComposeRenderNode.get(), DRM_IOCTL_VIRTGPU_EXECBUFFER,
+                   &execbuffer) < 0) {
+        ALOGE(
+            "%s: failed to perform the virtio gpu execbuffer ioctl, err = %s.",
+            __FUNCTION__, strerror(errno));
+        ::std::abort();
       }
+      retire_fd = base::unique_fd(execbuffer.fence_fd);
     } else {
-      if (mIsMinigbm) {
-        rcEnc->rcComposeWithoutPost(rcEnc, bufferSize, buffer);
+      hostCon->lock();
+      if (rcEnc->hasAsyncFrameCommands()) {
+        if (mIsMinigbm) {
+          rcEnc->rcComposeAsyncWithoutPost(rcEnc, bufferSize, buffer);
+        } else {
+          rcEnc->rcComposeAsync(rcEnc, bufferSize, buffer);
+        }
       } else {
-        rcEnc->rcCompose(rcEnc, bufferSize, buffer);
+        if (mIsMinigbm) {
+          rcEnc->rcComposeWithoutPost(rcEnc, bufferSize, buffer);
+        } else {
+          rcEnc->rcCompose(rcEnc, bufferSize, buffer);
+        }
       }
+      hostCon->unlock();
     }
-    hostCon->unlock();
 
     // Send a retire fence and use it as the release fence for all layers,
     // since media expects it
@@ -727,7 +802,7 @@ std::tuple<HWC2::Error, base::unique_fd> HostComposer::presentDisplay(
     if (mIsMinigbm) {
       auto [_, fence] =
           compositionResultBuffer.waitAndGetDrmBuffer().flushToDisplay(
-              display->getId(), -1);
+              display->getId(), retire_fd);
       retire_fd = std::move(fence);
     } else {
       int fd;
