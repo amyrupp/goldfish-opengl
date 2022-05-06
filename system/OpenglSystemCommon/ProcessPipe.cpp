@@ -42,7 +42,6 @@ static QEMU_PIPE_HANDLE   sProcDevice = 0;
 
 #include "VirtioGpuPipeStream.h"
 static VirtioGpuPipeStream* sVirtioGpuPipeStream = 0;
-static int sStreamHandle = -1;
 
 #endif // !__Fuchsia__
 
@@ -194,7 +193,7 @@ static void processPipeInitOnce() {
             break;
         case HOST_CONNECTION_VIRTIO_GPU_PIPE:
         case HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE: {
-            sVirtioGpuPipeStream = new VirtioGpuPipeStream(4096, sStreamHandle);
+            sVirtioGpuPipeStream = new VirtioGpuPipeStream(4096);
             sProcUID = sVirtioGpuPipeStream->initProcessPipe();
             break;
         }
@@ -203,11 +202,8 @@ static void processPipeInitOnce() {
 }
 #endif // !__Fuchsia__
 
-bool processPipeInit(int streamHandle, HostConnectionType connType, renderControl_encoder_context_t *rcEnc) {
+bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc) {
     sConnType = connType;
-#ifndef __Fuchsia__
-    sStreamHandle = streamHandle;
-#endif // !__Fuchsia
     pthread_once(&sProcPipeOnce, processPipeInitOnce);
     bool pipeHandleInvalid = !sProcPipe;
 #ifndef __Fuchsia__
