@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c5119f_1490d18d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-05-09T19:37:31Z",
+      "side": 1,
+      "message": "So for Cuttlefish, Address Space works.  Cuttlefish does expect some breaking changes for virtio ASG in the future (see https://android-review.googlesource.com/q/topic:gfxstream-virtio-gpu-cmd-codec), so we might want get to a good place with that before goldfish starts relying on it (CC: kaiyi)\n\nFor pipe, you can try this (which basically undoes the change for pipe streams).\n\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/2092427",
+      "revId": "5093262cde75010ffbe2ca0f193ea5e61ae14eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
