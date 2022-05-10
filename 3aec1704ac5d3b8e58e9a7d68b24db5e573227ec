@@ -16,6 +16,23 @@
       "message": "Does this work for pipe streams on your setup?",
       "revId": "3aec1704ac5d3b8e58e9a7d68b24db5e573227ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d342d212_e97823f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2022-05-10T18:07:00Z",
+      "side": 1,
+      "message": "virtio-gpu-pipe and virtio-gpu-asg both work for Android Emualtor.\nGreat!!",
+      "revId": "3aec1704ac5d3b8e58e9a7d68b24db5e573227ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
