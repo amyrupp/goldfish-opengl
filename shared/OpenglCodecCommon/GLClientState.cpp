@@ -123,7 +123,10 @@ void GLClientState::init() {
     m_tex.activeUnit = &m_tex.unit[0];
     m_tex.textureRecs = NULL;
 
-    mRboState.boundRenderbuffer = 0;
+    mRboState.boundRenderbuffer = nullptr;
+    //mRboState.boundRenderbuffer = std::shared_ptr<RboProps>();
+    //mRboState.boundRenderbuffer->previouslyBound = true;
+    //mRboState.boundRenderbuffer->id = 0;
 
     mFboState.boundDrawFramebuffer = 0;
     mFboState.boundReadFramebuffer = 0;
@@ -1915,11 +1918,12 @@ GLenum GLClientState::checkFramebufferAttachmentCompleteness(GLenum target, GLen
 
     // Check dimensions
     GLuint id;
+    std::shared_ptr<RboProps> rbo;
     switch (fbo_format_info.type) {
     case FBO_ATTACHMENT_RENDERBUFFER:
-        id = getFboAttachmentRboId(target, attachment);
+        rbo = getFboAttachmentRbo(target, attachment);
         if (!fbo_format_info.rb_external) {
-            if (0 == queryRboWidth(id) || 0 == queryRboHeight(id)) {
+            if (!rbo || 0 == rbo->width || 0 == rbo->height) {
                 ALOGD("%s: rbo has zero dimension\n", __func__);
                 return GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT;
             }
@@ -2090,25 +2094,24 @@ void GLClientState::addRenderbuffers(GLsizei n, GLuint* renderbuffers) {
 }
 
 void GLClientState::removeRenderbuffers(GLsizei n, const GLuint* renderbuffers) {
-    std::vector<GLuint> to_remove;
-    for (size_t i = 0; i < n; i++) {
-        if (renderbuffers[i] != 0) { // Never remove the zero rb.
-            to_remove.push_back(renderbuffers[i]);
-            setFboCompletenessDirtyForRbo(renderbuffers[i]);
-        }
-    }
-
+    std::vector<std::shared_ptr<RboProps>> to_remove;
     bool unbindCurrent = false;
     {
         RenderbufferInfo::ScopedView view(mRboState.rboData);
-        for (size_t i = 0; i < to_remove.size(); i++) {
-            view.unref(to_remove[i]);
+        for (size_t i = 0; i < n; i++) {
+            if (renderbuffers[i] != 0) { // Never remove the zero rb.
+                auto rboPtr = view.get_shared_ptr(renderbuffers[i]);
+                to_remove.push_back(rboPtr);
+                setFboCompletenessDirtyForRbo(rboPtr);
+            }
         }
+
         for (size_t i = 0; i < to_remove.size(); i++) {
-            if (mRboState.boundRenderbuffer == renderbuffers[i]) {
+            if (mRboState.boundRenderbuffer == to_remove[i]) {
                 unbindCurrent = true;
                 break;
             }
+            view.remove(to_remove[i]->id);
         }
     }
 
@@ -2127,50 +2130,29 @@ bool GLClientState::usedRenderbufferName(GLuint name) const {
 void GLClientState::bindRenderbuffer(GLenum target, GLuint name) {
 
     (void)target; // Must be GL_RENDERBUFFER
-    if (name == mRboState.boundRenderbuffer) {
-        return;
-    }
     RenderbufferInfo::ScopedView view(mRboState.rboData);
-    view.unref(mRboState.boundRenderbuffer);
-
-    mRboState.boundRenderbuffer = name;
-
-    if (!name) return;
-
-    view.bind(name);
+    mRboState.boundRenderbuffer = view.bind(name);
 }
 
 GLuint GLClientState::boundRenderbuffer() const {
-    return mRboState.boundRenderbuffer;
+    return mRboState.boundRenderbuffer->id;
 }
 
 void GLClientState::setBoundRenderbufferFormat(GLenum format) {
-    RenderbufferInfo::ScopedView view(mRboState.rboData);
-    RboProps* props = view.get(mRboState.boundRenderbuffer);
-    if (!props) return;
-    props->format = format;
+    mRboState.boundRenderbuffer->format = format;
 }
 
 void GLClientState::setBoundRenderbufferSamples(GLsizei samples) {
-    RenderbufferInfo::ScopedView view(mRboState.rboData);
-    RboProps* props = view.get(mRboState.boundRenderbuffer);
-    if (!props) return;
-    props->multisamples = samples;
+    mRboState.boundRenderbuffer->multisamples = samples;
 }
 
 void GLClientState::setBoundRenderbufferDimensions(GLsizei width, GLsizei height) {
-    RenderbufferInfo::ScopedView view(mRboState.rboData);
-    RboProps* props = view.get(mRboState.boundRenderbuffer);
-    if (!props) return;
-    props->width = width;
-    props->height = height;
+    mRboState.boundRenderbuffer->width = width;
+    mRboState.boundRenderbuffer->height = height;
 }
 
 void GLClientState::setBoundRenderbufferEGLImageBacked() {
-    RenderbufferInfo::ScopedView view(mRboState.rboData);
-    RboProps* props = view.get(mRboState.boundRenderbuffer);
-    if (!props) return;
-    props->boundEGLImage = true;
+    mRboState.boundRenderbuffer->boundEGLImage = true;
 }
 
 // FBO//////////////////////////////////////////////////////////////////////////
@@ -2289,15 +2271,9 @@ void GLClientState::getBoundFramebufferFormat(
     if (colorAttachmentIndex != -1) {
         if (props.colorAttachmenti_hasRbo[colorAttachmentIndex]) {
             res_info->type = FBO_ATTACHMENT_RENDERBUFFER;
-            res_info->rb_format =
-                queryRboFormat(
-                        props.colorAttachmenti_rbos[colorAttachmentIndex]);
-            res_info->rb_multisamples =
-                queryRboSamples(
-                        props.colorAttachmenti_rbos[colorAttachmentIndex]);
-            res_info->rb_external =
-                queryRboEGLImageBacked(
-                        props.colorAttachmenti_rbos[colorAttachmentIndex]);
+            res_info->rb_format = props.colorAttachmenti_rbos[colorAttachmentIndex]->format;
+            res_info->rb_multisamples = props.colorAttachmenti_rbos[colorAttachmentIndex]->multisamples;
+            res_info->rb_external = props.colorAttachmenti_rbos[colorAttachmentIndex]->boundEGLImage;
         } else if (props.colorAttachmenti_hasTex[colorAttachmentIndex]) {
             res_info->type = FBO_ATTACHMENT_TEXTURE;
             res_info->tex_external = queryTexEGLImageBacked(
@@ -2323,13 +2299,9 @@ void GLClientState::getBoundFramebufferFormat(
     case GL_DEPTH_ATTACHMENT:
         if (props.depthAttachment_hasRbo) {
             res_info->type = FBO_ATTACHMENT_RENDERBUFFER;
-            res_info->rb_format = queryRboFormat(props.depthAttachment_rbo);
-            res_info->rb_multisamples =
-                queryRboSamples(
-                        props.depthAttachment_rbo);
-            res_info->rb_external =
-                queryRboEGLImageBacked(
-                        props.depthAttachment_rbo);
+            res_info->rb_format = props.depthAttachment_rbo->format;
+            res_info->rb_multisamples = props.depthAttachment_rbo->multisamples;
+            res_info->rb_external = props.depthAttachment_rbo->boundEGLImage;
         } else if (props.depthAttachment_hasTexObj) {
             res_info->type = FBO_ATTACHMENT_TEXTURE;
             res_info->tex_external = queryTexEGLImageBacked(props.depthAttachment_texture);
@@ -2347,13 +2319,9 @@ void GLClientState::getBoundFramebufferFormat(
     case GL_STENCIL_ATTACHMENT:
         if (props.stencilAttachment_hasRbo) {
             res_info->type = FBO_ATTACHMENT_RENDERBUFFER;
-            res_info->rb_format = queryRboFormat(props.stencilAttachment_rbo);
-            res_info->rb_multisamples =
-                queryRboSamples(
-                        props.stencilAttachment_rbo);
-            res_info->rb_external =
-                queryRboEGLImageBacked(
-                        props.stencilAttachment_rbo);
+            res_info->rb_format = props.stencilAttachment_rbo->format;
+            res_info->rb_multisamples = props.stencilAttachment_rbo->multisamples;
+            res_info->rb_external = props.stencilAttachment_rbo->boundEGLImage;
         } else if (props.stencilAttachment_hasTexObj) {
             res_info->type = FBO_ATTACHMENT_TEXTURE;
             res_info->tex_external = queryTexEGLImageBacked(props.stencilAttachment_texture);
@@ -2371,13 +2339,9 @@ void GLClientState::getBoundFramebufferFormat(
     case GL_DEPTH_STENCIL_ATTACHMENT:
         if (props.depthstencilAttachment_hasRbo) {
             res_info->type = FBO_ATTACHMENT_RENDERBUFFER;
-            res_info->rb_format = queryRboFormat(props.depthstencilAttachment_rbo);
-            res_info->rb_multisamples =
-                queryRboSamples(
-                        props.depthstencilAttachment_rbo);
-            res_info->rb_external =
-                queryRboEGLImageBacked(
-                        props.depthstencilAttachment_rbo);
+            res_info->rb_format = props.depthstencilAttachment_rbo->format;
+            res_info->rb_multisamples = props.depthstencilAttachment_rbo->multisamples;
+            res_info->rb_external = props.depthstencilAttachment_rbo->boundEGLImage;
         } else if (props.depthstencilAttachment_hasTexObj) {
             res_info->type = FBO_ATTACHMENT_TEXTURE;
             res_info->tex_external = queryTexEGLImageBacked(props.depthstencilAttachment_texture);
@@ -2505,22 +2469,6 @@ void GLClientState::removeFramebuffers(GLsizei n, const GLuint* framebuffers) {
             }
             if (framebuffers[i] == mFboState.boundReadFramebuffer) {
                 bindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-            }
-            // Remove references to all attachments
-            auto fboProps = mFboState.fboData.find(framebuffers[i]);
-            if (fboProps != mFboState.fboData.end()) {
-                for (size_t j = 0; j < fboProps->second.colorAttachmenti_hasRbo.size(); j++) {
-                    view.unref(fboProps->second.colorAttachmenti_rbos[j]);
-                }
-                if (fboProps->second.depthAttachment_hasRbo && fboProps->second.depthAttachment_rbo) {
-                    view.unref(fboProps->second.depthAttachment_rbo);
-                }
-                if (fboProps->second.stencilAttachment_hasRbo && fboProps->second.stencilAttachment_rbo) {
-                    view.unref(fboProps->second.stencilAttachment_rbo);
-                }
-                if (fboProps->second.depthstencilAttachment_hasRbo && fboProps->second.depthstencilAttachment_rbo) {
-                    view.unref(fboProps->second.depthstencilAttachment_rbo);
-                }
             }
             mFboState.fboData.erase(framebuffers[i]);
         }
@@ -2715,50 +2663,45 @@ void GLClientState::detachRboFromFbo(GLenum target, GLenum attachment, GLuint re
     boundFboProps(target).completenessDirty = true;
 
     RenderbufferInfo::ScopedView view(mRboState.rboData);
+    auto renderBufferSharedPtr = view.get_shared_ptr(renderbuffer);
     if (colorAttachmentIndex != -1) {
         if (boundFboProps(target).colorAttachmenti_hasRbo[colorAttachmentIndex] &&
-            boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] == renderbuffer) {
-            boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] = 0;
+            boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] == renderBufferSharedPtr) {
+            boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] = nullptr;
             boundFboProps(target).colorAttachmenti_hasRbo[colorAttachmentIndex] = false;
-            view.unref(renderbuffer);
         }
     }
 
     switch (attachment) {
     case GL_DEPTH_ATTACHMENT:
-        if (boundFboProps(target).depthAttachment_rbo == renderbuffer &&
+        if (boundFboProps(target).depthAttachment_rbo == renderBufferSharedPtr &&
             boundFboProps(target).depthAttachment_hasRbo) {
-            boundFboProps(target).depthAttachment_rbo = 0;
+            boundFboProps(target).depthAttachment_rbo = nullptr;
             boundFboProps(target).depthAttachment_hasRbo = false;
-            view.unref(renderbuffer);
         }
         break;
     case GL_STENCIL_ATTACHMENT:
-        if (boundFboProps(target).stencilAttachment_rbo == renderbuffer &&
+        if (boundFboProps(target).stencilAttachment_rbo == renderBufferSharedPtr &&
             boundFboProps(target).stencilAttachment_hasRbo) {
-            boundFboProps(target).stencilAttachment_rbo = 0;
+            boundFboProps(target).stencilAttachment_rbo = nullptr;
             boundFboProps(target).stencilAttachment_hasRbo = false;
-            view.unref(renderbuffer);
         }
         break;
     case GL_DEPTH_STENCIL_ATTACHMENT:
-        if (boundFboProps(target).depthAttachment_rbo == renderbuffer &&
+        if (boundFboProps(target).depthAttachment_rbo == renderBufferSharedPtr &&
             boundFboProps(target).depthAttachment_hasRbo) {
-            boundFboProps(target).depthAttachment_rbo = 0;
+            boundFboProps(target).depthAttachment_rbo = nullptr;
             boundFboProps(target).depthAttachment_hasRbo = false;
-            view.unref(renderbuffer);
         }
-        if (boundFboProps(target).stencilAttachment_rbo == renderbuffer &&
+        if (boundFboProps(target).stencilAttachment_rbo == renderBufferSharedPtr &&
             boundFboProps(target).stencilAttachment_hasRbo) {
-            boundFboProps(target).stencilAttachment_rbo = 0;
+            boundFboProps(target).stencilAttachment_rbo = nullptr;
             boundFboProps(target).stencilAttachment_hasRbo = false;
-            view.unref(renderbuffer);
         }
-        if (boundFboProps(target).depthstencilAttachment_rbo == renderbuffer &&
+        if (boundFboProps(target).depthstencilAttachment_rbo == renderBufferSharedPtr &&
             boundFboProps(target).depthstencilAttachment_hasRbo) {
-            boundFboProps(target).depthstencilAttachment_rbo = 0;
+            boundFboProps(target).depthstencilAttachment_rbo = nullptr;
             boundFboProps(target).depthstencilAttachment_hasRbo = false;
-            view.unref(renderbuffer);
         }
         break;
     }
@@ -2774,65 +2717,53 @@ void GLClientState::attachRbo(GLenum target, GLenum attachment, GLuint renderbuf
     boundFboProps(target).completenessDirty = true;
 
     RenderbufferInfo::ScopedView view(mRboState.rboData);
+    auto rboSharedPtr = view.get_or_add_shared_ptr(renderbuffer);
     if (colorAttachmentIndex != -1) {
-        view.unref(boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex]);
-        view.ref(renderbuffer);
-        boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] = renderbuffer;
+        boundFboProps(target).colorAttachmenti_rbos[colorAttachmentIndex] = rboSharedPtr;
         boundFboProps(target).colorAttachmenti_hasRbo[colorAttachmentIndex] = attach;
     }
 
     switch (attachment) {
     case GL_DEPTH_ATTACHMENT:
-        view.unref(boundFboProps(target).depthAttachment_rbo);
-        view.ref(renderbuffer);
-        boundFboProps(target).depthAttachment_rbo = renderbuffer;
+        boundFboProps(target).depthAttachment_rbo = rboSharedPtr;
         boundFboProps(target).depthAttachment_hasRbo = attach;
         break;
     case GL_STENCIL_ATTACHMENT:
-        view.unref(boundFboProps(target).stencilAttachment_rbo);
-        view.ref(renderbuffer);
-        boundFboProps(target).stencilAttachment_rbo = renderbuffer;
+        boundFboProps(target).stencilAttachment_rbo = rboSharedPtr;
         boundFboProps(target).stencilAttachment_hasRbo = attach;
         break;
     case GL_DEPTH_STENCIL_ATTACHMENT:
-        view.unref(boundFboProps(target).depthAttachment_rbo);
-        view.ref(renderbuffer);
-        view.unref(boundFboProps(target).stencilAttachment_rbo);
-        view.ref(renderbuffer);
-        view.unref(boundFboProps(target).depthstencilAttachment_rbo);
-        view.ref(renderbuffer);
-        boundFboProps(target).depthAttachment_rbo = renderbuffer;
+        boundFboProps(target).depthAttachment_rbo = rboSharedPtr;
         boundFboProps(target).depthAttachment_hasRbo = attach;
-        boundFboProps(target).stencilAttachment_rbo = renderbuffer;
+        boundFboProps(target).stencilAttachment_rbo = rboSharedPtr;
         boundFboProps(target).stencilAttachment_hasRbo = attach;
-        boundFboProps(target).depthstencilAttachment_rbo = renderbuffer;
+        boundFboProps(target).depthstencilAttachment_rbo = rboSharedPtr;
         boundFboProps(target).depthstencilAttachment_hasRbo = attach;
         break;
     }
 }
 
-GLuint GLClientState::getFboAttachmentRboId(GLenum target, GLenum attachment) const {
-    GLuint res = 0; // conservative
+std::shared_ptr<RboProps> GLClientState::getFboAttachmentRbo(GLenum target, GLenum attachment) const {
+    std::shared_ptr<RboProps> rboProps = nullptr;
 
     int colorAttachmentIndex =
         glUtilsColorAttachmentIndex(attachment);
 
     if (colorAttachmentIndex != -1) {
-        res = boundFboProps_const(target).colorAttachmenti_rbos[colorAttachmentIndex];
+        return boundFboProps_const(target).colorAttachmenti_rbos[colorAttachmentIndex];
     }
 
     switch (attachment) {
     case GL_DEPTH_ATTACHMENT:
-        res = boundFboProps_const(target).depthAttachment_rbo;
-        break;
+        return  boundFboProps_const(target).depthAttachment_rbo;
     case GL_STENCIL_ATTACHMENT:
-        res = boundFboProps_const(target).stencilAttachment_rbo;
-        break;
+        return  boundFboProps_const(target).stencilAttachment_rbo;
     case GL_DEPTH_STENCIL_ATTACHMENT:
-        res = boundFboProps_const(target).depthstencilAttachment_rbo;
-        break;
+        return  boundFboProps_const(target).depthstencilAttachment_rbo;
     }
-    return res;
+
+    // Unreachable
+    return nullptr;
 }
 
 void GLClientState::setFboCompletenessDirtyForTexture(GLuint texture) {
@@ -2872,7 +2803,7 @@ void GLClientState::setFboCompletenessDirtyForTexture(GLuint texture) {
     }
 }
 
-void GLClientState::setFboCompletenessDirtyForRbo(GLuint rbo) {
+void GLClientState::setFboCompletenessDirtyForRbo(std::shared_ptr<RboProps> rbo) {
     std::map<GLuint, FboProps>::iterator it = mFboState.fboData.begin();
     while (it != mFboState.fboData.end()) {
         FboProps& props = it->second;
@@ -2947,7 +2878,7 @@ GLuint GLClientState::objectOfAttachment(GLenum target, GLenum attachment) const
         if (props.colorAttachmenti_hasTex[colorAttachmentIndex]) {
             return props.colorAttachmenti_textures[colorAttachmentIndex];
         } else if (props.colorAttachmenti_hasRbo[colorAttachmentIndex]) {
-            return props.colorAttachmenti_rbos[colorAttachmentIndex];
+            return props.colorAttachmenti_rbos[colorAttachmentIndex]->id;
         } else {
             return 0;
         }
@@ -2958,7 +2889,7 @@ GLuint GLClientState::objectOfAttachment(GLenum target, GLenum attachment) const
         if (props.depthAttachment_hasTexObj) {
             return props.depthAttachment_texture;
         } else if (props.depthAttachment_hasRbo) {
-            return props.depthAttachment_rbo;
+            return props.depthAttachment_rbo->id;
         } else {
             return 0;
         }
@@ -2967,7 +2898,7 @@ GLuint GLClientState::objectOfAttachment(GLenum target, GLenum attachment) const
         if (props.stencilAttachment_hasTexObj) {
             return props.stencilAttachment_texture;
         } else if (props.stencilAttachment_hasRbo) {
-            return props.stencilAttachment_rbo;
+            return props.stencilAttachment_rbo->id;
         } else {
             return 0;
         }
@@ -2975,7 +2906,7 @@ GLuint GLClientState::objectOfAttachment(GLenum target, GLenum attachment) const
         if (props.depthstencilAttachment_hasTexObj) {
             return props.depthstencilAttachment_texture;
         } else if (props.depthstencilAttachment_hasRbo) {
-            return props.depthstencilAttachment_rbo;
+            return props.depthstencilAttachment_rbo->id;
         } else {
             return 0;
         }
@@ -3056,6 +2987,11 @@ void GLClientState::setTextureData(SharedTextureDataMap* sharedTexData) {
 
 void GLClientState::setRenderbufferInfo(RenderbufferInfo* rbInfo) {
     mRboState.rboData = rbInfo;
+    if (rbInfo) {
+        RenderbufferInfo::ScopedView view(mRboState.rboData);
+        auto rbo = view.get_or_add_shared_ptr(0);
+        mRboState.boundRenderbuffer = rbo;
+    }
 }
 
 void GLClientState::setSamplerInfo(SamplerInfo* samplerInfo) {
