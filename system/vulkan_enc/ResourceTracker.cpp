@@ -4914,8 +4914,11 @@ public:
             if (extFormatAndroidPtr->externalFormat) {
                 localCreateInfo.format =
                     vk_format_from_android(extFormatAndroidPtr->externalFormat);
-                if (localCreateInfo.format == VK_FORMAT_UNDEFINED)
+                if (localCreateInfo.format == VK_FORMAT_UNDEFINED) {
+                    ALOGE("Failed to set Vulkan format for AHB external format:%d",
+                          (int)extFormatAndroidPtr->externalFormat);
                     return VK_ERROR_VALIDATION_FAILED_EXT;
+                }
             }
         }
 #endif
@@ -5053,8 +5056,7 @@ public:
         auto& info = it->second;
 
         info.device = device;
-        info.createInfo = *pCreateInfo;
-        info.createInfo.pNext = nullptr;
+        info.createInfo = vk_make_orphan_copy(localCreateInfo);
 
         if (supportsCreateResourcesWithRequirements()) {
             info.baseRequirementsKnown = true;
@@ -7600,17 +7602,39 @@ public:
         (void)input_result;
 
         VkImageViewCreateInfo localCreateInfo = vk_make_orphan_copy(*pCreateInfo);
+        vk_struct_chain_iterator localStructChainIter = vk_make_chain_iterator(&localCreateInfo);
 
 #if defined(VK_USE_PLATFORM_ANDROID_KHR) || defined(__linux__)
-        const VkExternalFormatANDROID* extFormatAndroidPtr =
-            vk_find_struct<VkExternalFormatANDROID>(pCreateInfo);
-        if (extFormatAndroidPtr) {
-            if (extFormatAndroidPtr->externalFormat) {
-                localCreateInfo.format =
-                    vk_format_from_android(extFormatAndroidPtr->externalFormat);
+        if (pCreateInfo->format == VK_FORMAT_UNDEFINED) {
+            const VkExternalFormatANDROID* extFormatAndroidPtr =
+                vk_find_struct<VkExternalFormatANDROID>(pCreateInfo);
+            if (extFormatAndroidPtr) {
+                if (extFormatAndroidPtr->externalFormat) {
+                    localCreateInfo.format =
+                        vk_format_from_android(extFormatAndroidPtr->externalFormat);
+                    if (localCreateInfo.format == VK_FORMAT_UNDEFINED) {
+                        ALOGE("Failed to set Vulkan format for AHB external format:%d",
+                            (int)extFormatAndroidPtr->externalFormat);
+                    }
+                }
+            } else {
+                AutoLock<RecursiveLock> lock(mLock);
+
+                auto imageInfoIt = info_VkImage.find(pCreateInfo->image);
+                if (imageInfoIt != info_VkImage.end()) {
+                    auto& imageInfo = imageInfoIt->second;
+                    localCreateInfo.format = imageInfo.createInfo.format;
+                }
             }
         }
 #endif
+        VkSamplerYcbcrConversionInfo localSamplerYcbcrConversionInfo;
+        const VkSamplerYcbcrConversionInfo* samplerYcbcrConversionInfo =
+                vk_find_struct<VkSamplerYcbcrConversionInfo>(pCreateInfo);
+        if (samplerYcbcrConversionInfo) {
+            localSamplerYcbcrConversionInfo = vk_make_orphan_copy(*samplerYcbcrConversionInfo);
+            vk_append_struct(&localStructChainIter, &localSamplerYcbcrConversionInfo);
+        }
 
         return enc->vkCreateImageView(device, &localCreateInfo, pAllocator, pView, true /* do lock */);
     }
