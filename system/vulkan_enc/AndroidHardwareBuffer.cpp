@@ -116,6 +116,12 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
 
         ahbFormatProps->suggestedXChromaOffset = VK_CHROMA_LOCATION_MIDPOINT;
         ahbFormatProps->suggestedYChromaOffset = VK_CHROMA_LOCATION_MIDPOINT;
+
+        // ANGLE currently depends on the format returned being VK_FORMAT_UNDEFINED
+        // in order for treat an AHB as YUV.
+        if (android_format_is_yuv(desc.format)) {
+            ahbFormatProps->format = VK_FORMAT_UNDEFINED;
+        }
     }
 
     const native_handle_t *handle =
