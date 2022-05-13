@@ -73,6 +73,7 @@ vk_format_from_android(unsigned android_format)
    case AHARDWAREBUFFER_FORMAT_BLOB:
 #endif
    default:
+      ALOGE("Untranslated AHB format: %d", (int)android_format);
       return VK_FORMAT_UNDEFINED;
    }
 }
