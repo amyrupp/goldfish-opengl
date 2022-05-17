@@ -16,6 +16,24 @@
       "message": "Please submit together with the decoder and code generator CL",
       "revId": "f1528945f470b6d3c3648207da9daa91470d5d69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2234213_4e13cb20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-05-17T17:07:48Z",
+      "side": 1,
+      "message": "sure, add topic to submit together with gfxstream",
+      "parentUuid": "4e5d747a_96b3e780",
+      "revId": "f1528945f470b6d3c3648207da9daa91470d5d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
