@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d00bd4b_e59818e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1876790
+      },
+      "writtenOn": "2022-05-19T14:41:15Z",
+      "side": 1,
+      "message": "I patched this change in and the vkext_buffer_collection runs longer on FEMU than it did prior but FEMU is still crashing.  Test console and system log: https://paste.googleplex.com/6466060006981632\n\nWhile skipping the test does make sense, it still should not crash the instance if run.",
+      "revId": "295fd02ccd7db10d9b643affec2de19d859066fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
