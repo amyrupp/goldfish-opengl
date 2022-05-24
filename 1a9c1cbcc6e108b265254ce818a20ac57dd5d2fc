@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38377c3_0bc916e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-05-24T23:12:44Z",
+      "side": 1,
+      "message": "So far all of our devices doesn\u0027t hit that limit so it looks good to me to delete it; though we might want to add a note in on_vkGetPhysicalDeviceMemoryProperties to note this in case it breaks some day.",
+      "revId": "1a9c1cbcc6e108b265254ce818a20ac57dd5d2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
