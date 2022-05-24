@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e7f47b_d3c26161",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-05-24T23:25:33Z",
+      "side": 1,
+      "message": "Also please add this to on_vkGetPhysicalDeviceMemoryProperties2; thanks!",
+      "range": {
+        "startLine": 1680,
+        "startChar": 0,
+        "endLine": 1680,
+        "endChar": 77
+      },
+      "revId": "20dea733bcbd372e7c9f4abbd392c60202ec5748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
