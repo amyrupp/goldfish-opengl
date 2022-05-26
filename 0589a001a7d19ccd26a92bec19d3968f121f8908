@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8d3b47_d1663ee1",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-26T14:52:00Z",
+      "side": 1,
+      "message": "I suggest we manually list and switch-case the formats as this CL: https://googleplex-android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/15869660",
+      "revId": "0589a001a7d19ccd26a92bec19d3968f121f8908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9c453e_50d91103",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5059,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-26T14:52:00Z",
+      "side": 1,
+      "message": "This change could break Fuchsia, since flags and tiling may be overridden. Need liyl@ to review this part.\n\nI somewhat think storing the original external format info in the info_VkImage is a good idea, which will basically make this change nearly identical to https://googleplex-android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/15869660.",
+      "revId": "0589a001a7d19ccd26a92bec19d3968f121f8908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c77764_32b4f041",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7611,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-26T14:52:00Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s allowed to add `VkExternalFormatANDROID` in the pNext chain of `VkImageViewCreateInfo`:\n\nVUID-VkImageViewCreateInfo-pNext-pNext\nEach pNext member of any structure (including this one) in the pNext chain must be either NULL or a pointer to a valid instance of VkImageViewASTCDecodeModeEXT, VkImageViewMinLodCreateInfoEXT, VkImageViewUsageCreateInfo, VkSamplerYcbcrConversionInfo, VkVideoDecodeH264ProfileEXT, VkVideoDecodeH265ProfileEXT, VkVideoEncodeH264ProfileEXT, VkVideoEncodeH265ProfileEXT, VkVideoProfileKHR, or VkVideoProfilesKHR",
+      "revId": "0589a001a7d19ccd26a92bec19d3968f121f8908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567b11a0_1d626bb3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7634,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-05-26T14:52:00Z",
+      "side": 1,
+      "message": "Should also test if `VkSamplerYcbcrConversionInfo::conversion` is `VK_YCBCR_CONVERSION_DO_NOTHING`.",
+      "range": {
+        "startLine": 7634,
+        "startChar": 12,
+        "endLine": 7634,
+        "endChar": 38
+      },
+      "revId": "0589a001a7d19ccd26a92bec19d3968f121f8908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
