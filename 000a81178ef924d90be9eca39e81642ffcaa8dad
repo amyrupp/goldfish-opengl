@@ -16,6 +16,24 @@
       "message": "The original CL misses a lock here when accessing info_VkImage, so we probably want to add the lock here.",
       "revId": "000a81178ef924d90be9eca39e81642ffcaa8dad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9b4abb_e949c965",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7617,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-05-26T17:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b83b4fe_1ae12c41",
+      "revId": "000a81178ef924d90be9eca39e81642ffcaa8dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
