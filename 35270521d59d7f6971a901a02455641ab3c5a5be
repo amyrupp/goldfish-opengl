@@ -16,6 +16,24 @@
       "message": "Maybe not needed if ag/18624577 or equivalent is submitted.",
       "revId": "35270521d59d7f6971a901a02455641ab3c5a5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94bc593_d039496f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-05-27T00:11:26Z",
+      "side": 1,
+      "message": "You should probably query the cros_gralloc handle or CrosGralloc4 query. \n\nag/18624577 is intended as a workaround,  sometimes we\u0027ll definitely want NV12 support since I believe most display hardware supports that (virtio-gpu doesn\u0027t have overlay support yet).\n\nWe can also add NV12 in texture_source_formats[] instead of ag/18624577.",
+      "parentUuid": "9ecd8a1e_444fae1c",
+      "revId": "35270521d59d7f6971a901a02455641ab3c5a5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
