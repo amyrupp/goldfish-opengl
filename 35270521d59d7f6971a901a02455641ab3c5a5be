@@ -34,6 +34,24 @@
       "parentUuid": "9ecd8a1e_444fae1c",
       "revId": "35270521d59d7f6971a901a02455641ab3c5a5be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1703c49f_47683031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-02T23:34:40Z",
+      "side": 1,
+      "message": "Yup, already left that as a `TODO` in front of `vk_format_from_android()` for now.",
+      "parentUuid": "b94bc593_d039496f",
+      "revId": "35270521d59d7f6971a901a02455641ab3c5a5be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
