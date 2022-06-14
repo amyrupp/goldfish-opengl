@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4ea629_4c886beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-06-14T00:30:59Z",
+      "side": 1,
+      "message": "Should we put the workaround within goldfish-opengl? It looks like the CTS test case has an invalid vkCreateGraphicsPipeline usage, triggering a Vulkan validation layer error... We should probably disable it and fix the CTS to make it comply with the specs. Could we have a bug tracing the progress to upstream the fix to CTS? then we should be able to revert this workaround.",
+      "revId": "a68f9311f29d77e51ec0ac961c880cf4077f356d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
