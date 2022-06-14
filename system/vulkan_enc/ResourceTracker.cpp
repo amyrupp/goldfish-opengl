@@ -4072,11 +4072,19 @@ public:
         }
 
         if (ahw) {
-            ALOGD("%s: Import AHardwareBuffer", __func__);
-            importCbInfo.colorBuffer =
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()->
-                    getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
-            vk_append_struct(&structChainIter, &importCbInfo);
+            AHardwareBuffer_Desc ahbDesc = {};
+            AHardwareBuffer_describe(ahw, &ahbDesc);
+            if (ahbDesc.format == AHARDWAREBUFFER_FORMAT_BLOB) {
+                importBufferInfo.buffer =
+                    ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()->
+                        getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
+                vk_append_struct(&structChainIter, &importBufferInfo);
+            } else {
+                importCbInfo.colorBuffer =
+                    ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()->
+                        getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
+                vk_append_struct(&structChainIter, &importCbInfo);
+            }
         }
 
         zx_handle_t vmo_handle = ZX_HANDLE_INVALID;
