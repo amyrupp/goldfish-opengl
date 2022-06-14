@@ -16,6 +16,24 @@
       "message": "Should we put the workaround within goldfish-opengl? It looks like the CTS test case has an invalid vkCreateGraphicsPipeline usage, triggering a Vulkan validation layer error... We should probably disable it and fix the CTS to make it comply with the specs. Could we have a bug tracing the progress to upstream the fix to CTS? then we should be able to revert this workaround.",
       "revId": "a68f9311f29d77e51ec0ac961c880cf4077f356d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac966fd_c596720e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-06-14T17:20:16Z",
+      "side": 1,
+      "message": "The test intentionally loads garbage data into what supposed to be unused. The spec said those fields are only required to be valid under certain circumstances. This seems to imply that you could put garbage there when they are unused. So from my point of view, the test and the fix are still valid. (Unless there are other bugs in the test.)\n\nFor example, this is a sentence taken from the spec:\n\nVUID-VkGraphicsPipelineCreateInfo-rasterizerDiscardEnable-00750\nIf the pipeline is being created with pre-rasterization shader state, and the rasterizerDiscardEnable member of pRasterizationState is VK_FALSE, pViewportState must be a valid pointer to a valid VkPipelineViewportStateCreateInfo structure\n\nwhich seems to imply pViewportState is allowed to be a bad pointer or point to a bad struct in some situation.\n\nReference:\n\nhttps://www.khronos.org/registry/vulkan/specs/1.3-extensions/man/html/VkGraphicsPipelineCreateInfo.html",
+      "parentUuid": "2a4ea629_4c886beb",
+      "revId": "a68f9311f29d77e51ec0ac961c880cf4077f356d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
