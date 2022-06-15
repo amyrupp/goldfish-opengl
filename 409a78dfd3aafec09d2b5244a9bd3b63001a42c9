@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45ce462_fa014e87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-15T22:47:54Z",
+      "side": 1,
+      "message": "Can we put the relevant CL under the same topic? Thanks!",
+      "revId": "409a78dfd3aafec09d2b5244a9bd3b63001a42c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
