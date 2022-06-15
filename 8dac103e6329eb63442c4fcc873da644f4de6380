@@ -16,6 +16,24 @@
       "message": "To be fair, the spec doesn\u0027t force the driver to perform a no-op for layout transition even if oldLayout equals to the newLayout. It\u0027s still worthwhile to push for the more legitimate fix.",
       "revId": "8dac103e6329eb63442c4fcc873da644f4de6380",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e95ca0a_8ae267e5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7706,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-15T22:17:34Z",
+      "side": 1,
+      "message": "Ack. Updated to leave comment to reflect your comment and added a tracking bug to find a long term solution.",
+      "parentUuid": "e2111068_2ce73830",
+      "revId": "8dac103e6329eb63442c4fcc873da644f4de6380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
