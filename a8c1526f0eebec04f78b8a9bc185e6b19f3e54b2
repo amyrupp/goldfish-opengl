@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e069ab0_6c2b52bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-06-15T15:44:22Z",
+      "side": 1,
+      "message": "Trying to add Android.bp support here, but doesn\u0027t seem get picked up by the build system (Android.mk does, but IIRC that\u0027s being deprecated):  \n\nUnknown imported emugles module: libplatform\nPlease one of the following names: libOpenglCodecCommon libGLESv1_enc libGLESv2_enc lib_renderControl_enc libvulkan_enc\nIn file included from device/generic/car/Android.mk:1:\nIn file included from device/generic/goldfish-opengl/Android.mk:146:\ndevice/generic/goldfish-opengl/system/OpenglSystemCommon/Android.mk:37: error: Aborting.\n\nAny ideas why?\n\n\n",
+      "revId": "a8c1526f0eebec04f78b8a9bc185e6b19f3e54b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
