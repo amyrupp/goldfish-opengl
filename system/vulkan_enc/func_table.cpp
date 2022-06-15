@@ -13042,6 +13042,7 @@ void* goldfish_vulkan_get_proc_address(const char* name){
 void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char* name){
     auto resources = ResourceTracker::get();
     bool has1_1OrHigher = resources->getApiVersionFromInstance(instance) >= VK_API_VERSION_1_1;
+    bool has1_2OrHigher = resources->getApiVersionFromInstance(instance) >= VK_API_VERSION_1_2;
 #ifdef VK_VERSION_1_0
     if (!strcmp(name, "vkCreateInstance"))
     {
@@ -13709,13 +13710,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_VERSION_1_2
     if (!strcmp(name, "vkCmdDrawIndirectCount"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_VERSION_1_2");
-        return hasExt ? (void*)entry_vkCmdDrawIndirectCount : nullptr;
+        return has1_2OrHigher ? (void*)entry_vkCmdDrawIndirectCount : nullptr;
     }
     if (!strcmp(name, "vkCmdDrawIndexedIndirectCount"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_VERSION_1_2");
-        return hasExt ? (void*)entry_vkCmdDrawIndexedIndirectCount : nullptr;
+        return has1_2OrHigher ? (void*)entry_vkCmdDrawIndexedIndirectCount : nullptr;
     }
     if (!strcmp(name, "vkCreateRenderPass2"))
     {
@@ -13723,18 +13722,15 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkCmdBeginRenderPass2"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_VERSION_1_2");
-        return hasExt ? (void*)entry_vkCmdBeginRenderPass2 : nullptr;
+        return has1_2OrHigher ? (void*)entry_vkCmdBeginRenderPass2 : nullptr;
     }
     if (!strcmp(name, "vkCmdNextSubpass2"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_VERSION_1_2");
-        return hasExt ? (void*)entry_vkCmdNextSubpass2 : nullptr;
+        return has1_2OrHigher ? (void*)entry_vkCmdNextSubpass2 : nullptr;
     }
     if (!strcmp(name, "vkCmdEndRenderPass2"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_VERSION_1_2");
-        return hasExt ? (void*)entry_vkCmdEndRenderPass2 : nullptr;
+        return has1_2OrHigher ? (void*)entry_vkCmdEndRenderPass2 : nullptr;
     }
     if (!strcmp(name, "vkResetQueryPool"))
     {
@@ -13811,8 +13807,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueuePresentKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_swapchain");
-        return hasExt ? (void*)entry_vkQueuePresentKHR : nullptr;
+        return (void*)entry_vkQueuePresentKHR;
     }
     if (!strcmp(name, "vkGetDeviceGroupPresentCapabilitiesKHR"))
     {
@@ -13824,8 +13819,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkGetPhysicalDevicePresentRectanglesKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_swapchain");
-        return hasExt ? (void*)entry_vkGetPhysicalDevicePresentRectanglesKHR : nullptr;
+        return (void*)entry_vkGetPhysicalDevicePresentRectanglesKHR;
     }
     if (!strcmp(name, "vkAcquireNextImage2KHR"))
     {
@@ -13933,13 +13927,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_KHR_video_queue
     if (!strcmp(name, "vkGetPhysicalDeviceVideoCapabilitiesKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_video_queue");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceVideoCapabilitiesKHR : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceVideoCapabilitiesKHR;
     }
     if (!strcmp(name, "vkGetPhysicalDeviceVideoFormatPropertiesKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_video_queue");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceVideoFormatPropertiesKHR : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceVideoFormatPropertiesKHR;
     }
     if (!strcmp(name, "vkCreateVideoSessionKHR"))
     {
@@ -14194,13 +14186,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_KHR_performance_query
     if (!strcmp(name, "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_performance_query");
-        return hasExt ? (void*)entry_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR : nullptr;
+        return (void*)entry_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR;
     }
     if (!strcmp(name, "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_performance_query");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
     }
     if (!strcmp(name, "vkAcquireProfilingLockKHR"))
     {
@@ -14312,8 +14302,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_KHR_fragment_shading_rate
     if (!strcmp(name, "vkGetPhysicalDeviceFragmentShadingRatesKHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_fragment_shading_rate");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceFragmentShadingRatesKHR : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceFragmentShadingRatesKHR;
     }
     if (!strcmp(name, "vkCmdSetFragmentShadingRateKHR"))
     {
@@ -14405,8 +14394,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueSubmit2KHR"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_synchronization2");
-        return hasExt ? (void*)entry_vkQueueSubmit2KHR : nullptr;
+        return (void*)entry_vkQueueSubmit2KHR;
     }
     if (!strcmp(name, "vkCmdWriteBufferMarker2AMD"))
     {
@@ -14414,8 +14402,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkGetQueueCheckpointData2NV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_KHR_synchronization2");
-        return hasExt ? (void*)entry_vkGetQueueCheckpointData2NV : nullptr;
+        return (void*)entry_vkGetQueueCheckpointData2NV;
     }
 #endif
 #ifdef VK_KHR_copy_commands2
@@ -14469,8 +14456,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueSignalReleaseImageANDROID"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_ANDROID_native_buffer");
-        return hasExt ? (void*)entry_vkQueueSignalReleaseImageANDROID : nullptr;
+        return (void*)entry_vkQueueSignalReleaseImageANDROID;
     }
 #endif
 #ifdef VK_EXT_debug_report
@@ -14744,11 +14730,13 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_EXT_debug_utils
     if (!strcmp(name, "vkSetDebugUtilsObjectNameEXT"))
     {
-        return (void*)dynCheck_entry_vkSetDebugUtilsObjectNameEXT;
+        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_debug_utils");
+        return hasExt ? (void*)dynCheck_entry_vkSetDebugUtilsObjectNameEXT : nullptr;
     }
     if (!strcmp(name, "vkSetDebugUtilsObjectTagEXT"))
     {
-        return (void*)dynCheck_entry_vkSetDebugUtilsObjectTagEXT;
+        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_debug_utils");
+        return hasExt ? (void*)dynCheck_entry_vkSetDebugUtilsObjectTagEXT : nullptr;
     }
     if (!strcmp(name, "vkQueueBeginDebugUtilsLabelEXT"))
     {
@@ -14813,8 +14801,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkGetPhysicalDeviceMultisamplePropertiesEXT"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_sample_locations");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceMultisamplePropertiesEXT : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceMultisamplePropertiesEXT;
     }
 #endif
 #ifdef VK_EXT_image_drm_format_modifier
@@ -14924,8 +14911,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_EXT_calibrated_timestamps
     if (!strcmp(name, "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_calibrated_timestamps");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
     }
     if (!strcmp(name, "vkGetCalibratedTimestampsEXT"))
     {
@@ -14959,8 +14945,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkGetQueueCheckpointDataNV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_NV_device_diagnostic_checkpoints");
-        return hasExt ? (void*)entry_vkGetQueueCheckpointDataNV : nullptr;
+        return (void*)entry_vkGetQueueCheckpointDataNV;
     }
 #endif
 #ifdef VK_INTEL_performance_query
@@ -14994,8 +14979,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueSetPerformanceConfigurationINTEL"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_INTEL_performance_query");
-        return hasExt ? (void*)entry_vkQueueSetPerformanceConfigurationINTEL : nullptr;
+        return (void*)entry_vkQueueSetPerformanceConfigurationINTEL;
     }
     if (!strcmp(name, "vkGetPerformanceParameterINTEL"))
     {
@@ -15031,29 +15015,25 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_EXT_tooling_info
     if (!strcmp(name, "vkGetPhysicalDeviceToolPropertiesEXT"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_tooling_info");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceToolPropertiesEXT : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceToolPropertiesEXT;
     }
 #endif
 #ifdef VK_NV_cooperative_matrix
     if (!strcmp(name, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_NV_cooperative_matrix");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
     }
 #endif
 #ifdef VK_NV_coverage_reduction_mode
     if (!strcmp(name, "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_NV_coverage_reduction_mode");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
     }
 #endif
 #ifdef VK_EXT_full_screen_exclusive
     if (!strcmp(name, "vkGetPhysicalDeviceSurfacePresentModes2EXT"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_EXT_full_screen_exclusive");
-        return hasExt ? (void*)entry_vkGetPhysicalDeviceSurfacePresentModes2EXT : nullptr;
+        return (void*)entry_vkGetPhysicalDeviceSurfacePresentModes2EXT;
     }
     if (!strcmp(name, "vkAcquireFullScreenExclusiveModeEXT"))
     {
@@ -15202,13 +15182,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
 #ifdef VK_NV_acquire_winrt_display
     if (!strcmp(name, "vkAcquireWinrtDisplayNV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_NV_acquire_winrt_display");
-        return hasExt ? (void*)entry_vkAcquireWinrtDisplayNV : nullptr;
+        return (void*)entry_vkAcquireWinrtDisplayNV;
     }
     if (!strcmp(name, "vkGetWinrtDisplayNV"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_NV_acquire_winrt_display");
-        return hasExt ? (void*)entry_vkGetWinrtDisplayNV : nullptr;
+        return (void*)entry_vkGetWinrtDisplayNV;
     }
 #endif
 #ifdef VK_EXT_directfb_surface
@@ -15352,23 +15330,19 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkBeginCommandBufferAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkBeginCommandBufferAsyncGOOGLE : nullptr;
+        return (void*)entry_vkBeginCommandBufferAsyncGOOGLE;
     }
     if (!strcmp(name, "vkEndCommandBufferAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkEndCommandBufferAsyncGOOGLE : nullptr;
+        return (void*)entry_vkEndCommandBufferAsyncGOOGLE;
     }
     if (!strcmp(name, "vkResetCommandBufferAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkResetCommandBufferAsyncGOOGLE : nullptr;
+        return (void*)entry_vkResetCommandBufferAsyncGOOGLE;
     }
     if (!strcmp(name, "vkCommandBufferHostSyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkCommandBufferHostSyncGOOGLE : nullptr;
+        return (void*)entry_vkCommandBufferHostSyncGOOGLE;
     }
     if (!strcmp(name, "vkCreateImageWithRequirementsGOOGLE"))
     {
@@ -15388,23 +15362,19 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueHostSyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueHostSyncGOOGLE : nullptr;
+        return (void*)entry_vkQueueHostSyncGOOGLE;
     }
     if (!strcmp(name, "vkQueueSubmitAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueSubmitAsyncGOOGLE : nullptr;
+        return (void*)entry_vkQueueSubmitAsyncGOOGLE;
     }
     if (!strcmp(name, "vkQueueWaitIdleAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueWaitIdleAsyncGOOGLE : nullptr;
+        return (void*)entry_vkQueueWaitIdleAsyncGOOGLE;
     }
     if (!strcmp(name, "vkQueueBindSparseAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueBindSparseAsyncGOOGLE : nullptr;
+        return (void*)entry_vkQueueBindSparseAsyncGOOGLE;
     }
     if (!strcmp(name, "vkGetLinearImageLayoutGOOGLE"))
     {
@@ -15416,13 +15386,11 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueFlushCommandsGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueFlushCommandsGOOGLE : nullptr;
+        return (void*)entry_vkQueueFlushCommandsGOOGLE;
     }
     if (!strcmp(name, "vkQueueCommitDescriptorSetUpdatesGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueCommitDescriptorSetUpdatesGOOGLE : nullptr;
+        return (void*)entry_vkQueueCommitDescriptorSetUpdatesGOOGLE;
     }
     if (!strcmp(name, "vkCollectDescriptorPoolIdsGOOGLE"))
     {
@@ -15430,8 +15398,7 @@ void* goldfish_vulkan_get_instance_proc_address(VkInstance instance, const char*
     }
     if (!strcmp(name, "vkQueueSignalReleaseImageANDROIDAsyncGOOGLE"))
     {
-        bool hasExt = resources->hasInstanceExtension(instance, "VK_GOOGLE_gfxstream");
-        return hasExt ? (void*)entry_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE : nullptr;
+        return (void*)entry_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE;
     }
 #endif
 #ifdef VK_EXT_multi_draw
