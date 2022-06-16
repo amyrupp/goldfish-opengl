@@ -16,6 +16,24 @@
       "message": "Can we put the relevant CL under the same topic? Thanks!",
       "revId": "409a78dfd3aafec09d2b5244a9bd3b63001a42c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26047e8c_ef175a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-06-16T13:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b45ce462_fa014e87",
+      "revId": "409a78dfd3aafec09d2b5244a9bd3b63001a42c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
