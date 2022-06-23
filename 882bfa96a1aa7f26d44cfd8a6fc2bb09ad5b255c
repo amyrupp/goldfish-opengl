@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418f36ff_56fb2272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-06-23T01:14:12Z",
+      "side": 1,
+      "message": "+lyil@ on idea about transitioning FEMU to virtio-gpu hypercalls long-term",
+      "revId": "882bfa96a1aa7f26d44cfd8a6fc2bb09ad5b255c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
