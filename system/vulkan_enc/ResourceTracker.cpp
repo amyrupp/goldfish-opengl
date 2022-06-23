@@ -366,6 +366,7 @@ public:
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         bool hasExternalFormat = false;
         unsigned androidFormat = 0;
+        std::vector<int> pendingQsriSyncFds;
 #endif
 #ifdef VK_USE_PLATFORM_FUCHSIA
         bool isSysmemBackedMemory = false;
@@ -5864,8 +5865,26 @@ public:
     void on_vkDestroyImage(
         void* context,
         VkDevice device, VkImage image, const VkAllocationCallbacks *pAllocator) {
+
+        AutoLock<RecursiveLock> lock(mLock);
+
+        // Wait for any pending QSRIs to prevent a race between the Gfxstream host
+        // potentially processing the below `vkDestroyImage()` from the VK encoder
+        // command stream before processing a previously submitted
+        // `VIRTIO_GPU_NATIVE_SYNC_VULKAN_QSRI_EXPORT` from the virtio-gpu command
+        // stream which relies on the image existing.
+        auto imageInfoIt = info_VkImage.find(image);
+        if (imageInfoIt != info_VkImage.end()) {
+            auto& imageInfo = imageInfoIt->second;
+            for (int syncFd : imageInfo.pendingQsriSyncFds) {
+                sync_wait(syncFd, 3000);
+                close(syncFd);
+            }
+            imageInfo.pendingQsriSyncFds.clear();
+        }
+
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkDestroyImage(device, image, pAllocator, true /* do lock */);
+        enc->vkDestroyImage(device, image, pAllocator, false /* do lock */);
     }
 
     void setMemoryRequirementsForSysmemBackedImage(
@@ -7775,7 +7794,7 @@ public:
         return res;
     }
 
-    int exportSyncFdForQSRI(VkImage image) {
+    int exportSyncFdForQSRILocked(VkImage image) {
         int fd = -1;
 #if defined(VK_USE_PLATFORM_ANDROID_KHR) || defined(__linux__)
         ALOGV("%s: call for image %p hos timage handle 0x%llx\n", __func__, (void*)image,
@@ -7823,6 +7842,24 @@ public:
         }
         ALOGV("%s: got fd: %d\n", __func__, fd);
 #endif
+
+        auto imageInfoIt = info_VkImage.find(image);
+        if (imageInfoIt != info_VkImage.end()) {
+            auto& imageInfo = imageInfoIt->second;
+
+            // Remove any pending QSRI sync fds that are already signaled.
+            auto syncFdIt = imageInfo.pendingQsriSyncFds.begin();
+            while (syncFdIt != imageInfo.pendingQsriSyncFds.end()) {
+                int syncFd = *syncFdIt;
+                if (sync_wait(syncFd, /*timeout msecs*/0) == 0) {
+                    syncFdIt = imageInfo.pendingQsriSyncFds.erase(syncFdIt);
+                    close(syncFd);
+                }
+                break;
+            }
+            imageInfo.pendingQsriSyncFds.push_back(dup(fd));
+        }
+
         return fd;
     }
 
@@ -7858,9 +7895,9 @@ public:
 
         if (pNativeFenceFd) {
             *pNativeFenceFd =
-                exportSyncFdForQSRI(image);
+                exportSyncFdForQSRILocked(image);
         } else {
-            int syncFd = exportSyncFdForQSRI(image);
+            int syncFd = exportSyncFdForQSRILocked(image);
             if (syncFd >= 0) close(syncFd);
         }
 #endif
