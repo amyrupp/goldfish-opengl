@@ -136,6 +136,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d479239_badaed56",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5880,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T20:25:05Z",
+      "side": 1,
+      "message": "Sorry, only updated the `sync_wait` below in `exportSyncFdForQSRI()`. Done.",
+      "parentUuid": "06da7fef_81c88232",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a8abd43_155f09fa",
