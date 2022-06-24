@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65733ae9_eea05d20",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T17:15:51Z",
+      "side": 1,
+      "message": "I was thinking to use `unique_fd`, but that could break the build for Linux guest.",
+      "range": {
+        "startLine": 369,
+        "startChar": 20,
+        "endLine": 369,
+        "endChar": 23
+      },
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589c5775_f211d699",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5869,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T17:15:51Z",
+      "side": 1,
+      "message": "Should we add `#ifdef VK_USE_PLATFORM_ANDROID_KHR` here?",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192dccfe_7112d553",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5880,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T17:15:51Z",
+      "side": 1,
+      "message": "Can we add logs if sync_wait returns error(\u003c 0) and log the `errno`? If we could also use `strerror` to format the `errno` it would be better.",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8abd43_155f09fa",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7852,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T17:15:51Z",
+      "side": 1,
+      "message": "I think the correct way to remove elements in a `std::vector` is to use `std::remove_if`. Modifying the vector on the fly could invalidate the interator.",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fc891b_86a3abd7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7860,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T17:15:51Z",
+      "side": 1,
+      "message": "Do we also need to check if `fd` is positive or if `dup` success(returns \u003e\u003d 0)?",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
