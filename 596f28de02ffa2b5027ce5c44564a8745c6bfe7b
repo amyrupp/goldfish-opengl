@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06da7fef_81c88232",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5880,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T20:15:06Z",
+      "side": 1,
+      "message": "The latest CL seems not to update this area with logs? We need logs around here, because it will help us to diagnose host side syncFd errors, especially when the host somehow is stuck and fail to signal the virtio-gpu fence correctly.",
+      "parentUuid": "9fde7ce3_65f06a38",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a8abd43_155f09fa",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "The `std::vector\u003c\u003e::erase` documentation has \n\n```\nInvalidates iterators and references at or after the point of the erase, including the end() iterator.\n```\n\nand then it returns \n\n```\nIterator following the last removed element.\n```\n\nI guess my thought was to not use `std::remove_if` and use the iterator approach in order to bail out early with the assumption that earlier sync fds would always be signaled before later sync fds.",
       "parentUuid": "1a8abd43_155f09fa",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1283cefb_1a337fb2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7852,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-24T20:15:06Z",
+      "side": 1,
+      "message": "Yes, you are correct. I miss the part how syncFdIt is updated.",
+      "parentUuid": "9b9937ef_a7c8efa8",
       "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
