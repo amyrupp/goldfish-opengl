@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b41328_5dd673e8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T19:55:46Z",
+      "side": 1,
+      "message": "That was my original thought as well but the goal seems to be to keep the library standalone.",
+      "parentUuid": "65733ae9_eea05d20",
+      "range": {
+        "startLine": 369,
+        "startChar": 20,
+        "endLine": 369,
+        "endChar": 23
+      },
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589c5775_f211d699",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7577d17_65bb5b79",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5869,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T19:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589c5775_f211d699",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192dccfe_7112d553",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-06-24T17:15:51Z",
       "side": 1,
       "message": "Can we add logs if sync_wait returns error(\u003c 0) and log the `errno`? If we could also use `strerror` to format the `errno` it would be better.",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fde7ce3_65f06a38",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5880,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T19:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192dccfe_7112d553",
       "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -77,6 +137,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b9937ef_a7c8efa8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7852,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T19:55:46Z",
+      "side": 1,
+      "message": "The `std::vector\u003c\u003e::erase` documentation has \n\n```\nInvalidates iterators and references at or after the point of the erase, including the end() iterator.\n```\n\nand then it returns \n\n```\nIterator following the last removed element.\n```\n\nI guess my thought was to not use `std::remove_if` and use the iterator approach in order to bail out early with the assumption that earlier sync fds would always be signaled before later sync fds.",
+      "parentUuid": "1a8abd43_155f09fa",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42fc891b_86a3abd7",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 2
@@ -88,6 +166,24 @@
       "writtenOn": "2022-06-24T17:15:51Z",
       "side": 1,
       "message": "Do we also need to check if `fd` is positive or if `dup` success(returns \u003e\u003d 0)?",
+      "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4897fd79_bcfcb36c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7860,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-24T19:55:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "42fc891b_86a3abd7",
       "revId": "596f28de02ffa2b5027ce5c44564a8745c6bfe7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
