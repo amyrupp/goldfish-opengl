@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087d6a6c_90888d18",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-29T23:24:17Z",
+      "side": 1,
+      "message": "What\u0027s your thought on using the gralloc interface for querying the drm format?",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03861c66_ef5307cc",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-29T23:24:17Z",
+      "side": 1,
+      "message": "optional: can we group formats with the same swizzling to make the code DRYer? AFAIK, Vulkan only allows either no swizzle or only swizzle the B, R channels[1] for most multi-plane formats.\n\n[1] Check VUID-VkSamplerYcbcrConversionCreateInfo-components-XXX at https://www.khronos.org/registry/vulkan/specs/1.3-extensions/man/html/VkSamplerYcbcrConversionCreateInfo.html.",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93ca096_34609bc2",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-06-29T23:24:17Z",
+      "side": 1,
+      "message": "Can we add a log for unhandled format?",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
