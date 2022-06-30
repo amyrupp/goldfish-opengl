@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "696246de_a6ffa57e",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-30T00:32:25Z",
+      "side": 1,
+      "message": "This should be done eventually! I saw the existing code was already inspecting the `cros_gralloc_handle` directly as part of getting the virtio gpu resource id so I thought it would be okay to have this as is for now.",
+      "parentUuid": "087d6a6c_90888d18",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03861c66_ef5307cc",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 15
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-29T23:24:17Z",
       "side": 1,
       "message": "optional: can we group formats with the same swizzling to make the code DRYer? AFAIK, Vulkan only allows either no swizzle or only swizzle the B, R channels[1] for most multi-plane formats.\n\n[1] Check VUID-VkSamplerYcbcrConversionCreateInfo-components-XXX at https://www.khronos.org/registry/vulkan/specs/1.3-extensions/man/html/VkSamplerYcbcrConversionCreateInfo.html.",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba80e96d_9e5311e7",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-30T00:32:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "03861c66_ef5307cc",
       "revId": "02a161f81d47df763083433df7385c1b8583b005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-29T23:24:17Z",
       "side": 1,
       "message": "Can we add a log for unhandled format?",
+      "revId": "02a161f81d47df763083433df7385c1b8583b005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786c5ba8_36bcfa4c",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-30T00:32:25Z",
+      "side": 1,
+      "message": "Done. Updated `android_format_is_yuv()` though as it previously didn\u0027t make sense to add a `default` case here which would have just been non YUV formats.",
+      "parentUuid": "b93ca096_34609bc2",
       "revId": "02a161f81d47df763083433df7385c1b8583b005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
