@@ -14,6 +14,8 @@
 
 #include "android/base/files/Stream.h"
 
+#include <string_view>
+
 #include <assert.h>
 #include <string.h>
 
@@ -103,17 +105,25 @@ float Stream::getFloat() {
     return u.f;
 }
 
-void Stream::putString(StringView str) {
+void Stream::putString(std::string_view str) {
     this->putBe32(str.size());
     this->write(str.data(), str.size());
 }
 
 void Stream::putString(const char* str) {
-    putString(StringView(str));
+    if (str) {
+        putString(std::string_view(str));
+    }
+}
+
+void Stream::putString(const std::string& str) {
+    putString(std::string_view(str));
 }
 
 void Stream::putString(const char* str, size_t len) {
-    putString(StringView(str, len));
+    if (str && len > 0) {
+        putString(std::string_view(str, len));
+    }
 }
 
 std::string Stream::getString() {

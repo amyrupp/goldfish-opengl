@@ -14,9 +14,8 @@
 
 #pragma once
 
-#include "android/base/StringView.h"
-
 #include <string>
+#include <string_view>
 
 #include <inttypes.h>
 #include <sys/types.h>
@@ -77,10 +76,11 @@ public:
     float getFloat();
 
     // Write a string |str| into the stream. Ignore errors.
-    void putString(StringView str);
+    void putString(std::string_view str);
 
     // Write a 0-terminated C string |str| into the stream. Ignore error.
     void putString(const char* str);
+    void putString(const std::string& str);
 
     // Write a string |str| of |strlen| bytes into the stream.
     // Ignore errors.
