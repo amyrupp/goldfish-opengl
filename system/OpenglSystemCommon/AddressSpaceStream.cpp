@@ -778,6 +778,8 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         ringAvailReadNow = ring_buffer_available_read(m_context.to_host, 0);
     }
 
+    uint32_t initialHostState = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+
     bool hostPinged = false;
     while (sent < sizeForRing) {
 
@@ -805,9 +807,14 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         }
     }
 
-    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+    //bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+    uint32_t hostState = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
-    if (!isRenderingAfter) {
+    //if (!isRenderingAfter) {
+    //if (host_state != ASG_HOST_STATE_RENDERING) {
+    if ((hostState == ASG_HOST_STATE_CAN_CONSUME && initialHostState == ASG_HOST_STATE_CAN_CONSUME) || hostState == ASG_HOST_STATE_RENDERING) {
+        // No need to notify
+    } else {
         notifyAvailable();
     }
 
