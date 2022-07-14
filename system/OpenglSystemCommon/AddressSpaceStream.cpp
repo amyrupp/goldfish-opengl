@@ -805,9 +805,12 @@ int AddressSpaceStream::type1Write(uint32_t bufferOffset, size_t size) {
         }
     }
 
-    bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+    //bool isRenderingAfter = ASG_HOST_STATE_RENDERING == __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
+    uint32_t host_state = __atomic_load_n(m_context.host_state, __ATOMIC_ACQUIRE);
 
-    if (!isRenderingAfter) {
+    //if (!isRenderingAfter) {
+    //if (host_state != ASG_HOST_STATE_RENDERING) {
+    if (host_state != ASG_HOST_STATE_CAN_CONSUME && host_state != ASG_HOST_STATE_RENDERING) {
         notifyAvailable();
     }
 
