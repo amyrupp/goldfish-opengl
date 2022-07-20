@@ -98,6 +98,11 @@ using goldfish_vk::VkEncoder;
 
 #endif
 
+#if defined(__linux__) || defined(__ANDROID__)
+#include <fstream>
+#include <string>
+#endif
+
 #undef LOG_TAG
 #define LOG_TAG "HostConnection"
 #if PLATFORM_SDK_VERSION < 26
@@ -632,6 +637,27 @@ std::unique_ptr<HostConnection> HostConnection::connect(uint32_t capset_id) {
 
     DPRINT("HostConnection::get() New Host Connection established %p, tid %d\n",
           con.get(), getCurrentThreadId());
+
+#if defined(__linux__) || defined(__ANDROID__)
+    auto rcEnc = con->rcEncoder();
+    if (rcEnc != nullptr) {
+#if defined(__ANDROID__) && __ANDROID_API__ >= 21
+        rcEnc->rcSetProcessMetadata(rcEnc, "process_name",
+                                    (char*)getprogname());
+#else
+        std::ifstream stream("/proc/self/cmdline");
+        if (stream.is_open()) {
+            std::string cmdline((std::istreambuf_iterator<char>(stream)),
+                                std::istreambuf_iterator<char>());
+            // The encoder does not modify the string. The API gen does not yet
+            // handle const vars.
+            rcEnc->rcSetProcessMetadata(rcEnc, "process_name",
+                                        const_cast<char*>(cmdline.c_str()));
+        }
+#endif
+    }
+#endif
+
     return con;
 }
 
