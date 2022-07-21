@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab2e0e2_b07e6b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-07-21T22:52:42Z",
+      "side": 1,
+      "message": "Hung-ying: Can I get your DrNo on this one? I have cleared it with the emulator team.",
+      "revId": "aadf939db3e2840ccf99ff9958559521f60972bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
