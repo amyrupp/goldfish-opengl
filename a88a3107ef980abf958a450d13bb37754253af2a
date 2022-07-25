@@ -69,6 +69,24 @@
       "parentUuid": "791f2a2a_5e4255bc",
       "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e7e03a_4a2a5903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-07-25T23:11:48Z",
+      "side": 1,
+      "message": "Cool, thanks for the info. I\u0027m just a bit confused because we *don\u0027t* set the device local bit on newVirtualMemoryType (which I imagine is the fake heap)?",
+      "parentUuid": "452db576_53eee1c5",
+      "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
