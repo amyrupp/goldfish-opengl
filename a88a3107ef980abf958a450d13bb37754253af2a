@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe76279e_fd3c23cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-07-25T22:20:10Z",
+      "side": 1,
+      "message": "B* folks -- since your project is perf sensitive, feel free to test this patch on an iGPU (likely Intel).",
+      "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
