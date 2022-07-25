@@ -51,6 +51,24 @@
       "message": "Not familiar with this part of the code. So it looks like, previously, for each memory type we see, from the host memory properties, if it supports host visible, we create a new memory type (that is never device local? The commit message implies it should be?), remove all the host visible bits from the old type and copy the rest of the properties.\n\nTo apps, it looks like we have potentially 2x the heaps, but potentially up to half of them are fake.\n\nAnd the intent here was to prevent small suballocations, but at the cost of another copy. \n\nIs all that right? Would this have a perf impact on cards with actual device local heaps (discrete cards)?",
       "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452db576_53eee1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-07-25T22:48:18Z",
+      "side": 1,
+      "message": "\u003e that is never device local? The commit message implies it should be?\n\nThe new heap is a fake device local heap for integrated GPUs.  \n\n\u003e And the intent here was to prevent small suballocations, but at the cost of another copy. \n\nDownside: potential copy and additional memory usage on host side.\n\n\u003e Is all that right?\n\nMostly!\n\n\u003e Would this have a perf impact on cards with actual device local heaps (discrete cards)?\n\nAccording to liyl@+, it\u0027s intended as an optimization for integrated GPUs and shouldn\u0027t affective discrete as much.  Should test on integrated.",
+      "parentUuid": "791f2a2a_5e4255bc",
+      "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
