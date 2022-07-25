@@ -34,6 +34,23 @@
       "parentUuid": "fe76279e_fd3c23cc",
       "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791f2a2a_5e4255bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-07-25T22:38:41Z",
+      "side": 1,
+      "message": "Not familiar with this part of the code. So it looks like, previously, for each memory type we see, from the host memory properties, if it supports host visible, we create a new memory type (that is never device local? The commit message implies it should be?), remove all the host visible bits from the old type and copy the rest of the properties.\n\nTo apps, it looks like we have potentially 2x the heaps, but potentially up to half of them are fake.\n\nAnd the intent here was to prevent small suballocations, but at the cost of another copy. \n\nIs all that right? Would this have a perf impact on cards with actual device local heaps (discrete cards)?",
+      "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
