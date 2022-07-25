@@ -87,6 +87,24 @@
       "parentUuid": "452db576_53eee1c5",
       "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e2df67_c142a740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-07-25T23:21:50Z",
+      "side": 1,
+      "message": "It\u0027s possible the commit message doesn\u0027t have the exact order of operations the code performs.\n\nI tested via vulkaninfo though.  Before this patch there was a LOCAL heap and a VISIBLE | COHERENT coherent, while on the host there was just one heap with VISIBLE | COHERENT | LOCAL.",
+      "parentUuid": "b7e7e03a_4a2a5903",
+      "revId": "a88a3107ef980abf958a450d13bb37754253af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
