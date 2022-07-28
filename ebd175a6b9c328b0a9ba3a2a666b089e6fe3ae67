@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8624647_6e62fd89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-07-28T20:22:54Z",
+      "side": 1,
+      "message": "If this changes in the future, and direct mapped memory does go through unregister_*, will we end up with some leak? I guess not?",
+      "revId": "ebd175a6b9c328b0a9ba3a2a666b089e6fe3ae67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
