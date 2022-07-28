@@ -159,7 +159,7 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
 #if !defined(HOST_BUILD)
 #if defined(__ANDROID__) || defined(__linux__)
         if (android_format_is_yuv(desc.format)) {
-            std::optional<uint32_t> drmFormat = grallocHelper->getFormatDrmFourcc(handle);
+            uint32_t drmFormat = grallocHelper->getFormatDrmFourcc(handle);
             if (drmFormat) {
                 // The host renderer is not aware of the plane ordering for YUV formats used
                 // in the guest and simply knows that the format "layout" is one of:
