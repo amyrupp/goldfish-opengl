@@ -16,6 +16,24 @@
       "message": "If this changes in the future, and direct mapped memory does go through unregister_*, will we end up with some leak? I guess not?",
       "revId": "ebd175a6b9c328b0a9ba3a2a666b089e6fe3ae67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1269dc_fefed252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-07-28T20:50:24Z",
+      "side": 1,
+      "message": "I am hoping to refactor this further (using smart ptrs, a few less structs), though I think `unregister_VkDeviceMemory` will be still around.  The idea would be to call `unregister_VkDeviceMemory` only when the associated suballocations have been freed, which is what the current code does. We shouldn\u0027t end with any leaks, since this code path is never hit currently and that atleast is my plan going forward.",
+      "parentUuid": "b8624647_6e62fd89",
+      "revId": "ebd175a6b9c328b0a9ba3a2a666b089e6fe3ae67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
