@@ -141,6 +141,24 @@
       "parentUuid": "cadc1c8b_0450f6e0",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baae76ea_3c1a694c",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-05T21:42:33Z",
+      "side": 1,
+      "message": "\u003e From https://vulkan.gpuinfo.org/listdevicescoverage.php?memorytype\u003d1\u0026platform\u003dwindows, it seems that almost all Windows GPU Vulkan drivers expose a  MEMORY_PROPERTY_DEVICE_LOCAL_BIT  only memory type, regardless of integrated or discrete.\n\nIf that is the case, then the nuke virtual heap change won\u0027t break Windows.  I do plan to continue refactoring after this series lands and make sure the single HOST_VISIBLE|DEVICE_LOCAL|HOST_COHERENT setup (common on Intel Linux iGPUs) does work.",
+      "parentUuid": "cadc1c8b_0450f6e0",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
