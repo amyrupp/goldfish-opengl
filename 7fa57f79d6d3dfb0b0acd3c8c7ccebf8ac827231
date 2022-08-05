@@ -123,6 +123,24 @@
       "parentUuid": "b6bec51c_2e5b5b4c",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf1a68b_6da3a48a",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-08-05T21:37:22Z",
+      "side": 1,
+      "message": "This is the sort of thing that sounds liable to break in the future, potentially, though. I think we should ensure this continues to work on our end.",
+      "parentUuid": "cadc1c8b_0450f6e0",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
