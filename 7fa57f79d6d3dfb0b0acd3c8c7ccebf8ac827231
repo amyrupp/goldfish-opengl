@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c735356_265db6af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-08-05T17:29:32Z",
+      "side": 1,
+      "message": "I\u0027m a little sketched out by this since handling the noflags case must have been added for some reason, right? I guess if it\u0027s a spec violation, I\u0027m fine removing this, but I\u0027m worried something will break",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
