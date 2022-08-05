@@ -159,6 +159,24 @@
       "parentUuid": "cadc1c8b_0450f6e0",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d098d5d3_c8c7bc69",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-05T22:00:31Z",
+      "side": 1,
+      "message": "On adding the available memory type in gralloc part: that will only work for minigbm gralloc right? I am wondering if AEMU/FEMU will be influenced at all. And have you planned the work to put the memory type index in the gralloc buffer metadata?",
+      "parentUuid": "baae76ea_3c1a694c",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
