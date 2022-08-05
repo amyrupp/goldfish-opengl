@@ -69,6 +69,24 @@
       "parentUuid": "7a847d20_07e29b41",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb5c587_54494fe4",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-08-05T21:13:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027ve merged in the `nuke virtual heap` change yet, so iGPUs may be broken 😊",
+      "parentUuid": "fb7cc3ec_42f48f6f",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
