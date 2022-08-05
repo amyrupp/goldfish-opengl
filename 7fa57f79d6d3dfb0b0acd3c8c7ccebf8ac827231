@@ -105,6 +105,24 @@
       "parentUuid": "aeb5c587_54494fe4",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadc1c8b_0450f6e0",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-05T21:29:56Z",
+      "side": 1,
+      "message": "The nuke virtual heap change won\u0027t necessarily break iGPU. On my gWindows laptop with Intel UHD Graphics 630, it has only 1 heap whose flag is `MEMORY_HEAP_DEVICE_LOCAL_BIT`, and 3 memory types, whose flags are `MEMORY_PROPERTY_DEVICE_LOCAL_BIT`, `MEMORY_PROPERTY_DEVICE_LOCAL_BIT | MEMORY_PROPERTY_HOST_VISIBLE_BIT | MEMORY_PROPERTY_HOST_COHERENT_BIT`, and `MEMORY_PROPERTY_DEVICE_LOCAL_BIT | MEMORY_PROPERTY_HOST_VISIBLE_BIT | MEMORY_PROPERTY_HOST_COHERENT_BIT | MEMORY_PROPERTY_HOST_CACHED_BIT` respectively. And all 3 memory types have the same usability.\n\nFrom https://vulkan.gpuinfo.org/listdevicescoverage.php?memorytype\u003d1\u0026platform\u003dwindows, it seems that almost all Windows GPU Vulkan drivers expose a `MEMORY_PROPERTY_DEVICE_LOCAL_BIT` only memory type, regardless of integrated or discrete.",
+      "parentUuid": "b6bec51c_2e5b5b4c",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
