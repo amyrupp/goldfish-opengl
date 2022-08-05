@@ -87,6 +87,24 @@
       "parentUuid": "fb7cc3ec_42f48f6f",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bec51c_2e5b5b4c",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-05T21:18:09Z",
+      "side": 1,
+      "message": "Yeah, you guys might want to verify.  The fix should be relatively straightforward though, something like:\n\n```\n         if (!isHostVisibleMemoryTypeIndexForGuest(\n                 \u0026mHostVisibleMemoryVirtInfo,\n-                finalAllocInfo.memoryTypeIndex)) {\n+                finalAllocInfo.memoryTypeIndex) || ahw) {\n             input_result \u003d\n                 enc-\u003evkAllocateMemory(\n                     device, \u0026finalAllocInfo, pAllocator, pMemory, true /* do lock */);\n@@ -4430,16 +4430,6 @@ public:\n             _RETURN_SCUCCESS_WITH_DEVICE_MEMORY_REPORT;\n         }\n \n-        // Device-local memory dealing is over. What follows:\n-        // host-visible memory.\n-\n-        if (ahw) {\n-            ALOGE(\"%s: Host visible export/import allocation \"\n-                  \"of Android hardware buffers is not supported.\",\n-                  __func__);\n-            abort();\n-        }\n-\n```\n\n(along with allowing host visible memory types in `getAndroidHardwareBufferPropertiesANDROID`)",
+      "parentUuid": "aeb5c587_54494fe4",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
