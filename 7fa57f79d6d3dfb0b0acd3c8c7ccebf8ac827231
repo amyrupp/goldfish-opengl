@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e2685c_c13f7e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-05T20:55:16Z",
+      "side": 1,
+      "message": "My best guess is the loop goes through to `VK_MAX_MEMORY_TYPES`, not `memoryTypeCount`.  In such a case, you would encounter a heap with no flags since it\u0027s everything past `memoryTypeCount` should be uninitialized or zero.",
+      "parentUuid": "7c735356_265db6af",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a847d20_07e29b41",
