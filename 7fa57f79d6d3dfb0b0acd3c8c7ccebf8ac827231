@@ -33,6 +33,24 @@
       "message": "An AHB can be backed by a host external memory if external memory is supported on the host(which should be most of the cases). Hence the allowed memory type index should be decided by `vkGetMemoryFdPropertiesKHR` or `vkGetMemoryWin32HandlePropertiesKHR`. However, the Vulkan implementation is allowed to modify the `memoryTypeIndex` passed to `vkAllocateMemory`.\n\n\u003e If the parameters define an export operation and the external handle type is VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID, implementations should not strictly follow memoryTypeIndex. Instead, they should modify the allocation internally to use the required memory type for the application’s given usage. This is because for an export operation, there is currently no way for the client to know the memory type index before allocating.\n\nOn the host, when processing `vkAllocateMemory` with `VkImportColorBufferGOOGLE` in the `pNext` chain, we need to make sure the `memoryTypeIndex` to be one of the memory type index returned by `vkGetMemoryFdPropertiesKHR` or `vkGetMemoryWin32HandlePropertiesKHR`.\n\nWhat\u0027s your plan here if we are going to pass all the `memoryTypeIndex` as is to the guest?",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7cc3ec_42f48f6f",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-05T20:52:20Z",
+      "side": 1,
+      "message": "Generally, the idea is to expose `memoryTypeIndex` to the guest and limit translations/emulation where possible.\n\nIn regards to the specific case of AHB, we have to consider two cases:\n\n1) AHB import.  I think `getAndroidHardwareBufferPropertiesANDROID` touches this flow more.  For this, we can generally report the memory type index (when allocating the emulated AHB via guest minigbm) in the gralloc handle and check in gfxstream guest.  The plumbing for that somewhat exists in virtgpu_cross_domain.c\n\nThis particular CL shouldn\u0027t affect anything, since no host memory type has no flags.  However, for integrated GPUs, the fact we filter out `HOST_VISIBLE` memory types in `getAndroidHardwareBufferPropertiesANDROID` is indeed problematic.  We\u0027ll likely have to get rid of this line:\n\nhttps://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/system/vulkan_enc/ResourceTracker.cpp#4443\n\n(BTW, I\u0027m surprised AHB import works on iGPUs after \"goldfish-opengl: nuke virtual heap\" given this)\n\nThe solution here would be simply to import-allocate even with host visible AHBs. \n This is kind of what gfxstream has been doing, but in a rather circuitous way.  It previously mapped the \"fake guest device local heap\" to the host-side host-visible through `deviceMemoryTransform_tohost`.\n\n2) AHB export (less common).  The spec you cited seems to indicate that there is leeway for the implementation to somewhat ignore `memoryTypeIndex` and do what is needed for the app.",
+      "parentUuid": "7a847d20_07e29b41",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
