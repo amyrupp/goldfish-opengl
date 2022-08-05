@@ -177,6 +177,24 @@
       "parentUuid": "baae76ea_3c1a694c",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b490686_1873c964",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-05T22:19:02Z",
+      "side": 1,
+      "message": "\u003e  that will only work for minigbm gralloc right? I am wondering if AEMU/FEMU will be influenced at all.\n\nAEMU is planning to use virtgpu/minigbm eventually, and deprecate goldfish gralloc.  Though exact details are TBD. \n\nFor FEMU, AHB is not revelant.  But since AEMU is going to use virtgpu, I think it could be possible to replace fuchsia.hardware.goldfish with something like fuchsia.hardware.virtgpu so Fuchsia guests can use virtio hypercalls too.  I threw out the idea here:\n\nhttps://fuchsia.dev/reference/fidl/fuchsia.hardware.goldfish\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/2066077\n\nThat would allow deletion of a lot of code.  But there\u0027s likely no cycles to take that on from the Fuchsia side.\n\n\u003e And have you planned the work to put the memory type index in the gralloc buffer metadata?\n\nIt\u0027s part of the cross domain protocol, you just need it in the gralloc handle too.\n\nhttps://android.googlesource.com/platform/external/minigbm/+/refs/heads/master/virtgpu_cross_domain.c#198\n\nI don\u0027t have a concrete plan to plumb the gralloc memory index to gfxsstream guest, though if the need arises, the possibility exists.",
+      "parentUuid": "d098d5d3_c8c7bc69",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
