@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da899e32_fb1d26f7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2022-08-05T17:26:59Z",
+      "side": 1,
+      "message": "nit: tabs",
+      "revId": "679ebf8ec4d85dac57bb57f7428a2df0f61ff2cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
