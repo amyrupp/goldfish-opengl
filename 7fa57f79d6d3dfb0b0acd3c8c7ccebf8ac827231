@@ -16,6 +16,23 @@
       "message": "I\u0027m a little sketched out by this since handling the noflags case must have been added for some reason, right? I guess if it\u0027s a spec violation, I\u0027m fine removing this, but I\u0027m worried something will break",
       "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a847d20_07e29b41",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-05T19:56:12Z",
+      "side": 1,
+      "message": "An AHB can be backed by a host external memory if external memory is supported on the host(which should be most of the cases). Hence the allowed memory type index should be decided by `vkGetMemoryFdPropertiesKHR` or `vkGetMemoryWin32HandlePropertiesKHR`. However, the Vulkan implementation is allowed to modify the `memoryTypeIndex` passed to `vkAllocateMemory`.\n\n\u003e If the parameters define an export operation and the external handle type is VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID, implementations should not strictly follow memoryTypeIndex. Instead, they should modify the allocation internally to use the required memory type for the application’s given usage. This is because for an export operation, there is currently no way for the client to know the memory type index before allocating.\n\nOn the host, when processing `vkAllocateMemory` with `VkImportColorBufferGOOGLE` in the `pNext` chain, we need to make sure the `memoryTypeIndex` to be one of the memory type index returned by `vkGetMemoryFdPropertiesKHR` or `vkGetMemoryWin32HandlePropertiesKHR`.\n\nWhat\u0027s your plan here if we are going to pass all the `memoryTypeIndex` as is to the guest?",
+      "revId": "7fa57f79d6d3dfb0b0acd3c8c7ccebf8ac827231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
