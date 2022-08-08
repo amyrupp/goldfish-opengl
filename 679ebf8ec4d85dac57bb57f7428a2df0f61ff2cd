@@ -16,6 +16,24 @@
       "message": "nit: tabs",
       "revId": "679ebf8ec4d85dac57bb57f7428a2df0f61ff2cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "871dc877_e5241e5a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-08T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da899e32_fb1d26f7",
+      "revId": "679ebf8ec4d85dac57bb57f7428a2df0f61ff2cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
