@@ -26,16 +26,12 @@
 #include <memory>
 #include <cstring>
 
-#ifdef VIRTIO_GPU
+#include "goldfish_address_space.h"
 #include "VirtGpu.h"
 #include "virtgpu_gfxstream_protocol.h"
-#include <xf86drm.h>
-#endif
 
 #include <log/log.h>
 
-#include "goldfish_address_space.h"
-#include "virtgpu_drm.h"
 
 // See virgl_hw.h and p_defines.h
 #define VIRGL_FORMAT_R8_UNORM 64
