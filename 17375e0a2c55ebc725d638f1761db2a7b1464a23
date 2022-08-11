@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b066294_d986ab52",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4851bb4_c9d728a2",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "17375e0a2c55ebc725d638f1761db2a7b1464a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0795c1d2_07cb4b19",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-11T22:08:40Z",
       "side": 1,
       "message": "Remove if unused",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "17375e0a2c55ebc725d638f1761db2a7b1464a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70bde76_66e4b46a",
+        "filename": "platform/stub/VirtGpuDevice.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0795c1d2_07cb4b19",
       "range": {
         "startLine": 19,
         "startChar": 0,
