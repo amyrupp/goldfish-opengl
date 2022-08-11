@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e330d58d_e5d54622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:45:46Z",
+      "side": 1,
+      "message": "I added a 64KB alignment to goldfish suballocations, so that should match the prior behavior.",
+      "parentUuid": "73ea3cf1_b2710310",
+      "revId": "35ddc1af25d75c6a7f79d940ac6c40151e7dbf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "275d3874_5f4f3f17",
