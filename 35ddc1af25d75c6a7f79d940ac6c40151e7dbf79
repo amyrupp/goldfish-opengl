@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76548218_f39d3b8e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275d3874_5f4f3f17",
+      "range": {
+        "startLine": 1684,
+        "startChar": 0,
+        "endLine": 1684,
+        "endChar": 1
+      },
+      "revId": "35ddc1af25d75c6a7f79d940ac6c40151e7dbf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a6d8c1_366f752c",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-08-11T22:17:43Z",
       "side": 1,
       "message": "nit: tabs",
+      "range": {
+        "startLine": 3605,
+        "startChar": 0,
+        "endLine": 3605,
+        "endChar": 1
+      },
+      "revId": "35ddc1af25d75c6a7f79d940ac6c40151e7dbf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aba18b_a49d55f6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3605,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a6d8c1_366f752c",
       "range": {
         "startLine": 3605,
         "startChar": 0,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94af3ec_17d9e483",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67746d1_8274f233",
+      "range": {
+        "startLine": 3624,
+        "startChar": 0,
+        "endLine": 3624,
+        "endChar": 1
+      },
+      "revId": "35ddc1af25d75c6a7f79d940ac6c40151e7dbf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17888457_30426150",
@@ -118,6 +190,30 @@
       "writtenOn": "2022-08-11T22:17:43Z",
       "side": 1,
       "message": "nit: tabs",
+      "range": {
+        "startLine": 6740,
+        "startChar": 0,
+        "endLine": 6740,
+        "endChar": 1
+      },
+      "revId": "35ddc1af25d75c6a7f79d940ac6c40151e7dbf79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce2d8a4_939fdf53",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6740,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-11T22:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17888457_30426150",
       "range": {
         "startLine": 6740,
         "startChar": 0,
