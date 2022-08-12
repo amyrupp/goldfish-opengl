@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c3a19c_9950565f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-08-12T21:26:41Z",
+      "side": 1,
+      "message": "Clients can already import vmo or import buffer collection when allocating buffers,  that code path has already been supported.\n\nThis CL is about clients allocating an exportable VkDeviceMemory without directly importing sysmem buffers.  All the other drivers (Intel Mesa ICD and ARM Mali ICD) support this already and this could be used by Vulkan-only clients that don\u0027t access sysmem API.",
+      "parentUuid": "071e63a0_73893f32",
+      "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100b6bf4_62e6aa75",
