@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e955968_5019ecaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-08-12T00:53:41Z",
+      "side": 1,
+      "message": "\u003e Using tile setting sounds a bit error prune to me.\n\nI agree, and it seems that VkImageCreateInfo / VkMemoryAllocateInfo don\u0027t have more precise flags for these usages.\n\n[1] If we consider bring back the  separated memory types for device-local and host-visible memory, it makes some sense for Fuchsia since the way memory is allocated and mapped is quite different, so maybe we could do this for Fuchsia only. Though I am not sure if we could still affect Gurchetan\u0027s other gfxstream refactor work.\n\n[2] Or we could possibly consider completely disable exportable image allocation for gfxstream. Currently, using dedicated image to allocate exportable images is only used in tests; most of the clients simply allocate memory buffer (i.e. create ColorBuffers) through sysmem and import the sysmem token to create VkImage / VkMemory. Though all the other ICDs we are using for Fuchsia (intel mesa and Mali) support this; and I am not sure if completely disallowing this will cause any CTS failure.\n\n[3] Or we just keep this code path and use tiling settings, since in AEMU code we already have some places that actually treats \"linear tiling image\" as \"host visible memory\" (e.g. https://android.googlesource.com/platform/external/qemu/+/emu-master-dev/android/android-emugl/host/libs/libOpenglRender/vulkan/VkCommonOperations.cpp#1482).\n\nI would prefer [1] or [3] though I would like to also get inputs from you and gurchetansingh@. WDYT?",
+      "parentUuid": "b78538bc_06da13d8",
+      "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "100b6bf4_62e6aa75",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2022-08-12T00:01:16Z",
       "side": 1,
       "message": "How does that work?  IIUC, sysmem is a generic Fuchsia service used on real Fuchsia devices, but color buffer are vulkan-cereal/goldfish-opengl constructs.  Is there another piece of guest code outside of goldfish-opengl and plugs into ColorBuffer creation?",
+      "range": {
+        "startLine": 4197,
+        "startChar": 28,
+        "endLine": 4199,
+        "endChar": 51
+      },
+      "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0033b51_c80cd4b9",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4199,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-08-12T00:53:41Z",
+      "side": 1,
+      "message": "\u003e IIUC, sysmem is a generic Fuchsia service used on real Fuchsia devices\n\nsysmem to Fuchsia is like gralloc to Android; both are used to share image buffers across Vulkan instances.  Fuchsia has a goldfish-control driver (https://cs.opensource.google/fuchsia/fuchsia/+/main:src/graphics/drivers/misc/goldfish_control/) that talks to sysmem for creating ColorBuffers.  So Fuchsia clients can use sysmem to ask host emulator to create ColorBuffers, and then import an opaque guest handle to use that ColorBuffer\u0027s memory in Vulkan, which is the situation described in the comments.",
+      "parentUuid": "100b6bf4_62e6aa75",
       "range": {
         "startLine": 4197,
         "startChar": 28,
