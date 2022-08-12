@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "071e63a0_73893f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-12T01:05:57Z",
+      "side": 1,
+      "message": "Would it be possible to use (importVmo / importBufferCollection)?  For the sysmem -\u003e vulkan sharing case, I would expect only importVmo to be defined.  So if one the imports is defined, don\u0027t create another color buffer (regardless of whether it\u0027s device local / host visible)?",
+      "parentUuid": "7e955968_5019ecaa",
+      "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "100b6bf4_62e6aa75",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
