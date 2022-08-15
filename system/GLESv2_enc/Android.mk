@@ -14,6 +14,7 @@ LOCAL_SRC_FILES := \
 
 LOCAL_CFLAGS += -DLOG_TAG=\"emuglGLESv2_enc\"
 LOCAL_CFLAGS += -Wno-unused-private-field
+LOCAL_CFLAGS += -Wno-implicit-int-float-conversion
 
 
 $(call emugl-export,C_INCLUDES,$(LOCAL_PATH))
