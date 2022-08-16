@@ -32,6 +32,17 @@
 
 #include "goldfish_vk_private_defs.h"
 
+#include "goldfish_vk_private_defs.h"
+#include "android/base/BumpPool.h"
+using android::base::Allocator;
+using android::base::BumpPool;
+// Stuff we are not going to use but if included,
+// will cause compile errors. These are Android Vulkan
+// required extensions, but the approach will be to
+// implement them completely on the guest side.
+#undef VK_KHR_android_surface
+#undef VK_ANDROID_external_memory_android_hardware_buffer
+
 
 namespace goldfish_vk {
 
@@ -56,1188 +67,1484 @@ LIST_NON_TRIVIAL_TRANSFORMED_TYPES(f) \
 #ifdef VK_VERSION_1_0
 void transform_tohost_VkExtent2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtent2D* toTransform);
 
 void transform_fromhost_VkExtent2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtent2D* toTransform);
 
 void transform_tohost_VkExtent3D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtent3D* toTransform);
 
 void transform_fromhost_VkExtent3D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtent3D* toTransform);
 
 void transform_tohost_VkOffset2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkOffset2D* toTransform);
 
 void transform_fromhost_VkOffset2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkOffset2D* toTransform);
 
 void transform_tohost_VkOffset3D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkOffset3D* toTransform);
 
 void transform_fromhost_VkOffset3D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkOffset3D* toTransform);
 
 void transform_tohost_VkRect2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRect2D* toTransform);
 
 void transform_fromhost_VkRect2D(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRect2D* toTransform);
 
 void transform_tohost_VkBaseInStructure(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBaseInStructure* toTransform);
 
 void transform_fromhost_VkBaseInStructure(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBaseInStructure* toTransform);
 
 void transform_tohost_VkBaseOutStructure(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBaseOutStructure* toTransform);
 
 void transform_fromhost_VkBaseOutStructure(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBaseOutStructure* toTransform);
 
 void transform_tohost_VkBufferMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryBarrier* toTransform);
 
 void transform_fromhost_VkBufferMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryBarrier* toTransform);
 
 void transform_tohost_VkDispatchIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDispatchIndirectCommand* toTransform);
 
 void transform_fromhost_VkDispatchIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDispatchIndirectCommand* toTransform);
 
 void transform_tohost_VkDrawIndexedIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawIndexedIndirectCommand* toTransform);
 
 void transform_fromhost_VkDrawIndexedIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawIndexedIndirectCommand* toTransform);
 
 void transform_tohost_VkDrawIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawIndirectCommand* toTransform);
 
 void transform_fromhost_VkDrawIndirectCommand(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawIndirectCommand* toTransform);
 
 void transform_tohost_VkImageSubresourceRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresourceRange* toTransform);
 
 void transform_fromhost_VkImageSubresourceRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresourceRange* toTransform);
 
 void transform_tohost_VkImageMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryBarrier* toTransform);
 
 void transform_fromhost_VkImageMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryBarrier* toTransform);
 
 void transform_tohost_VkMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryBarrier* toTransform);
 
 void transform_fromhost_VkMemoryBarrier(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryBarrier* toTransform);
 
 void transform_tohost_VkPipelineCacheHeaderVersionOne(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCacheHeaderVersionOne* toTransform);
 
 void transform_fromhost_VkPipelineCacheHeaderVersionOne(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCacheHeaderVersionOne* toTransform);
 
 void transform_tohost_VkAllocationCallbacks(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAllocationCallbacks* toTransform);
 
 void transform_fromhost_VkAllocationCallbacks(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAllocationCallbacks* toTransform);
 
 void transform_tohost_VkApplicationInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkApplicationInfo* toTransform);
 
 void transform_fromhost_VkApplicationInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkApplicationInfo* toTransform);
 
 void transform_tohost_VkFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties* toTransform);
 
 void transform_fromhost_VkFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties* toTransform);
 
 void transform_tohost_VkImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatProperties* toTransform);
 
 void transform_fromhost_VkImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatProperties* toTransform);
 
 void transform_tohost_VkInstanceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInstanceCreateInfo* toTransform);
 
 void transform_fromhost_VkInstanceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInstanceCreateInfo* toTransform);
 
 void transform_tohost_VkMemoryHeap(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryHeap* toTransform);
 
 void transform_fromhost_VkMemoryHeap(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryHeap* toTransform);
 
 void transform_tohost_VkMemoryType(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryType* toTransform);
 
 void transform_fromhost_VkMemoryType(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryType* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceLimits(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLimits* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceLimits(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLimits* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSparseProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSparseProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSparseProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSparseProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProperties* toTransform);
 
 void transform_tohost_VkQueueFamilyProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyProperties* toTransform);
 
 void transform_fromhost_VkQueueFamilyProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyProperties* toTransform);
 
 void transform_tohost_VkDeviceQueueCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueCreateInfo* toTransform);
 
 void transform_fromhost_VkDeviceQueueCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueCreateInfo* toTransform);
 
 void transform_tohost_VkDeviceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceCreateInfo* toTransform);
 
 void transform_fromhost_VkDeviceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceCreateInfo* toTransform);
 
 void transform_tohost_VkExtensionProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtensionProperties* toTransform);
 
 void transform_fromhost_VkExtensionProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExtensionProperties* toTransform);
 
 void transform_tohost_VkLayerProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkLayerProperties* toTransform);
 
 void transform_fromhost_VkLayerProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkLayerProperties* toTransform);
 
 void transform_tohost_VkSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubmitInfo* toTransform);
 
 void transform_fromhost_VkSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubmitInfo* toTransform);
 
 void transform_tohost_VkMappedMemoryRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMappedMemoryRange* toTransform);
 
 void transform_fromhost_VkMappedMemoryRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMappedMemoryRange* toTransform);
 
 void transform_tohost_VkMemoryAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryAllocateInfo* toTransform);
 
 void transform_fromhost_VkMemoryAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryAllocateInfo* toTransform);
 
 void transform_tohost_VkMemoryRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryRequirements* toTransform);
 
 void transform_fromhost_VkMemoryRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryRequirements* toTransform);
 
 void transform_tohost_VkSparseMemoryBind(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseMemoryBind* toTransform);
 
 void transform_fromhost_VkSparseMemoryBind(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseMemoryBind* toTransform);
 
 void transform_tohost_VkSparseBufferMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseBufferMemoryBindInfo* toTransform);
 
 void transform_fromhost_VkSparseBufferMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseBufferMemoryBindInfo* toTransform);
 
 void transform_tohost_VkSparseImageOpaqueMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageOpaqueMemoryBindInfo* toTransform);
 
 void transform_fromhost_VkSparseImageOpaqueMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageOpaqueMemoryBindInfo* toTransform);
 
 void transform_tohost_VkImageSubresource(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresource* toTransform);
 
 void transform_fromhost_VkImageSubresource(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresource* toTransform);
 
 void transform_tohost_VkSparseImageMemoryBind(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryBind* toTransform);
 
 void transform_fromhost_VkSparseImageMemoryBind(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryBind* toTransform);
 
 void transform_tohost_VkSparseImageMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryBindInfo* toTransform);
 
 void transform_fromhost_VkSparseImageMemoryBindInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryBindInfo* toTransform);
 
 void transform_tohost_VkBindSparseInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindSparseInfo* toTransform);
 
 void transform_fromhost_VkBindSparseInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindSparseInfo* toTransform);
 
 void transform_tohost_VkSparseImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageFormatProperties* toTransform);
 
 void transform_fromhost_VkSparseImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageFormatProperties* toTransform);
 
 void transform_tohost_VkSparseImageMemoryRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryRequirements* toTransform);
 
 void transform_fromhost_VkSparseImageMemoryRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryRequirements* toTransform);
 
 void transform_tohost_VkFenceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceCreateInfo* toTransform);
 
 void transform_fromhost_VkFenceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceCreateInfo* toTransform);
 
 void transform_tohost_VkSemaphoreCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreCreateInfo* toTransform);
 
 void transform_fromhost_VkSemaphoreCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreCreateInfo* toTransform);
 
 void transform_tohost_VkEventCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkEventCreateInfo* toTransform);
 
 void transform_fromhost_VkEventCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkEventCreateInfo* toTransform);
 
 void transform_tohost_VkQueryPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolCreateInfo* toTransform);
 
 void transform_fromhost_VkQueryPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolCreateInfo* toTransform);
 
 void transform_tohost_VkBufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCreateInfo* toTransform);
 
 void transform_fromhost_VkBufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCreateInfo* toTransform);
 
 void transform_tohost_VkBufferViewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferViewCreateInfo* toTransform);
 
 void transform_fromhost_VkBufferViewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferViewCreateInfo* toTransform);
 
 void transform_tohost_VkImageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCreateInfo* toTransform);
 
 void transform_fromhost_VkImageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCreateInfo* toTransform);
 
 void transform_tohost_VkSubresourceLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubresourceLayout* toTransform);
 
 void transform_fromhost_VkSubresourceLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubresourceLayout* toTransform);
 
 void transform_tohost_VkComponentMapping(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkComponentMapping* toTransform);
 
 void transform_fromhost_VkComponentMapping(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkComponentMapping* toTransform);
 
 void transform_tohost_VkImageViewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewCreateInfo* toTransform);
 
 void transform_fromhost_VkImageViewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewCreateInfo* toTransform);
 
 void transform_tohost_VkShaderModuleCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderModuleCreateInfo* toTransform);
 
 void transform_fromhost_VkShaderModuleCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderModuleCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineCacheCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCacheCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineCacheCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCacheCreateInfo* toTransform);
 
 void transform_tohost_VkSpecializationMapEntry(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSpecializationMapEntry* toTransform);
 
 void transform_fromhost_VkSpecializationMapEntry(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSpecializationMapEntry* toTransform);
 
 void transform_tohost_VkSpecializationInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSpecializationInfo* toTransform);
 
 void transform_fromhost_VkSpecializationInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSpecializationInfo* toTransform);
 
 void transform_tohost_VkPipelineShaderStageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineShaderStageCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineShaderStageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineShaderStageCreateInfo* toTransform);
 
 void transform_tohost_VkComputePipelineCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkComputePipelineCreateInfo* toTransform);
 
 void transform_fromhost_VkComputePipelineCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkComputePipelineCreateInfo* toTransform);
 
 void transform_tohost_VkVertexInputBindingDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDescription* toTransform);
 
 void transform_fromhost_VkVertexInputBindingDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDescription* toTransform);
 
 void transform_tohost_VkVertexInputAttributeDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputAttributeDescription* toTransform);
 
 void transform_fromhost_VkVertexInputAttributeDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputAttributeDescription* toTransform);
 
 void transform_tohost_VkPipelineVertexInputStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineVertexInputStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineVertexInputStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineVertexInputStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineInputAssemblyStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineInputAssemblyStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineInputAssemblyStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineInputAssemblyStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineTessellationStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineTessellationStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineTessellationStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineTessellationStateCreateInfo* toTransform);
 
 void transform_tohost_VkViewport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewport* toTransform);
 
 void transform_fromhost_VkViewport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewport* toTransform);
 
 void transform_tohost_VkPipelineViewportStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineViewportStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineRasterizationStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineMultisampleStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineMultisampleStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineMultisampleStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineMultisampleStateCreateInfo* toTransform);
 
 void transform_tohost_VkStencilOpState(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStencilOpState* toTransform);
 
 void transform_fromhost_VkStencilOpState(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStencilOpState* toTransform);
 
 void transform_tohost_VkPipelineDepthStencilStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDepthStencilStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineDepthStencilStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDepthStencilStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineColorBlendAttachmentState(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendAttachmentState* toTransform);
 
 void transform_fromhost_VkPipelineColorBlendAttachmentState(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendAttachmentState* toTransform);
 
 void transform_tohost_VkPipelineColorBlendStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineColorBlendStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendStateCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineDynamicStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDynamicStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineDynamicStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDynamicStateCreateInfo* toTransform);
 
 void transform_tohost_VkGraphicsPipelineCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsPipelineCreateInfo* toTransform);
 
 void transform_fromhost_VkGraphicsPipelineCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsPipelineCreateInfo* toTransform);
 
 void transform_tohost_VkPushConstantRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPushConstantRange* toTransform);
 
 void transform_fromhost_VkPushConstantRange(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPushConstantRange* toTransform);
 
 void transform_tohost_VkPipelineLayoutCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineLayoutCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineLayoutCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineLayoutCreateInfo* toTransform);
 
 void transform_tohost_VkSamplerCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerCreateInfo* toTransform);
 
 void transform_fromhost_VkSamplerCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerCreateInfo* toTransform);
 
 void transform_tohost_VkCopyDescriptorSet(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyDescriptorSet* toTransform);
 
 void transform_fromhost_VkCopyDescriptorSet(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyDescriptorSet* toTransform);
 
 void transform_tohost_VkDescriptorBufferInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorBufferInfo* toTransform);
 
 void transform_fromhost_VkDescriptorBufferInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorBufferInfo* toTransform);
 
 void transform_tohost_VkDescriptorImageInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorImageInfo* toTransform);
 
 void transform_fromhost_VkDescriptorImageInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorImageInfo* toTransform);
 
 void transform_tohost_VkDescriptorPoolSize(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolSize* toTransform);
 
 void transform_fromhost_VkDescriptorPoolSize(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolSize* toTransform);
 
 void transform_tohost_VkDescriptorPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolCreateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolCreateInfo* toTransform);
 
 void transform_tohost_VkDescriptorSetAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetAllocateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorSetAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetAllocateInfo* toTransform);
 
 void transform_tohost_VkDescriptorSetLayoutBinding(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutBinding* toTransform);
 
 void transform_fromhost_VkDescriptorSetLayoutBinding(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutBinding* toTransform);
 
 void transform_tohost_VkDescriptorSetLayoutCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutCreateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorSetLayoutCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutCreateInfo* toTransform);
 
 void transform_tohost_VkWriteDescriptorSet(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSet* toTransform);
 
 void transform_fromhost_VkWriteDescriptorSet(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSet* toTransform);
 
 void transform_tohost_VkAttachmentDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescription* toTransform);
 
 void transform_fromhost_VkAttachmentDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescription* toTransform);
 
 void transform_tohost_VkAttachmentReference(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReference* toTransform);
 
 void transform_fromhost_VkAttachmentReference(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReference* toTransform);
 
 void transform_tohost_VkFramebufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferCreateInfo* toTransform);
 
 void transform_fromhost_VkFramebufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferCreateInfo* toTransform);
 
 void transform_tohost_VkSubpassDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescription* toTransform);
 
 void transform_fromhost_VkSubpassDescription(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescription* toTransform);
 
 void transform_tohost_VkSubpassDependency(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDependency* toTransform);
 
 void transform_fromhost_VkSubpassDependency(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDependency* toTransform);
 
 void transform_tohost_VkRenderPassCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassCreateInfo* toTransform);
 
 void transform_fromhost_VkRenderPassCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassCreateInfo* toTransform);
 
 void transform_tohost_VkCommandPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandPoolCreateInfo* toTransform);
 
 void transform_fromhost_VkCommandPoolCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandPoolCreateInfo* toTransform);
 
 void transform_tohost_VkCommandBufferAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferAllocateInfo* toTransform);
 
 void transform_fromhost_VkCommandBufferAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferAllocateInfo* toTransform);
 
 void transform_tohost_VkCommandBufferInheritanceInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceInfo* toTransform);
 
 void transform_fromhost_VkCommandBufferInheritanceInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceInfo* toTransform);
 
 void transform_tohost_VkCommandBufferBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferBeginInfo* toTransform);
 
 void transform_fromhost_VkCommandBufferBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferBeginInfo* toTransform);
 
 void transform_tohost_VkBufferCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCopy* toTransform);
 
 void transform_fromhost_VkBufferCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCopy* toTransform);
 
 void transform_tohost_VkImageSubresourceLayers(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresourceLayers* toTransform);
 
 void transform_fromhost_VkImageSubresourceLayers(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSubresourceLayers* toTransform);
 
 void transform_tohost_VkBufferImageCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferImageCopy* toTransform);
 
 void transform_fromhost_VkBufferImageCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferImageCopy* toTransform);
 
 void transform_tohost_VkClearColorValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearColorValue* toTransform);
 
 void transform_fromhost_VkClearColorValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearColorValue* toTransform);
 
 void transform_tohost_VkClearDepthStencilValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearDepthStencilValue* toTransform);
 
 void transform_fromhost_VkClearDepthStencilValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearDepthStencilValue* toTransform);
 
 void transform_tohost_VkClearValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearValue* toTransform);
 
 void transform_fromhost_VkClearValue(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearValue* toTransform);
 
 void transform_tohost_VkClearAttachment(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearAttachment* toTransform);
 
 void transform_fromhost_VkClearAttachment(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearAttachment* toTransform);
 
 void transform_tohost_VkClearRect(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearRect* toTransform);
 
 void transform_fromhost_VkClearRect(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkClearRect* toTransform);
 
 void transform_tohost_VkImageBlit(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageBlit* toTransform);
 
 void transform_fromhost_VkImageBlit(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageBlit* toTransform);
 
 void transform_tohost_VkImageCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCopy* toTransform);
 
 void transform_fromhost_VkImageCopy(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCopy* toTransform);
 
 void transform_tohost_VkImageResolve(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageResolve* toTransform);
 
 void transform_fromhost_VkImageResolve(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageResolve* toTransform);
 
 void transform_tohost_VkRenderPassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassBeginInfo* toTransform);
 
 void transform_fromhost_VkRenderPassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassBeginInfo* toTransform);
 
 #endif
 #ifdef VK_VERSION_1_1
 void transform_tohost_VkPhysicalDeviceSubgroupProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSubgroupProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupProperties* toTransform);
 
 void transform_tohost_VkBindBufferMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindBufferMemoryInfo* toTransform);
 
 void transform_fromhost_VkBindBufferMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindBufferMemoryInfo* toTransform);
 
 void transform_tohost_VkBindImageMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemoryInfo* toTransform);
 
 void transform_fromhost_VkBindImageMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemoryInfo* toTransform);
 
 void transform_tohost_VkPhysicalDevice16BitStorageFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice16BitStorageFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDevice16BitStorageFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice16BitStorageFeatures* toTransform);
 
 void transform_tohost_VkMemoryDedicatedRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryDedicatedRequirements* toTransform);
 
 void transform_fromhost_VkMemoryDedicatedRequirements(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryDedicatedRequirements* toTransform);
 
 void transform_tohost_VkMemoryDedicatedAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryDedicatedAllocateInfo* toTransform);
 
 void transform_fromhost_VkMemoryDedicatedAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryDedicatedAllocateInfo* toTransform);
 
 void transform_tohost_VkMemoryAllocateFlagsInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryAllocateFlagsInfo* toTransform);
 
 void transform_fromhost_VkMemoryAllocateFlagsInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryAllocateFlagsInfo* toTransform);
 
 void transform_tohost_VkDeviceGroupRenderPassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupRenderPassBeginInfo* toTransform);
 
 void transform_fromhost_VkDeviceGroupRenderPassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupRenderPassBeginInfo* toTransform);
 
 void transform_tohost_VkDeviceGroupCommandBufferBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupCommandBufferBeginInfo* toTransform);
 
 void transform_fromhost_VkDeviceGroupCommandBufferBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupCommandBufferBeginInfo* toTransform);
 
 void transform_tohost_VkDeviceGroupSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupSubmitInfo* toTransform);
 
 void transform_fromhost_VkDeviceGroupSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupSubmitInfo* toTransform);
 
 void transform_tohost_VkDeviceGroupBindSparseInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupBindSparseInfo* toTransform);
 
 void transform_fromhost_VkDeviceGroupBindSparseInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupBindSparseInfo* toTransform);
 
 void transform_tohost_VkBindBufferMemoryDeviceGroupInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindBufferMemoryDeviceGroupInfo* toTransform);
 
 void transform_fromhost_VkBindBufferMemoryDeviceGroupInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindBufferMemoryDeviceGroupInfo* toTransform);
 
 void transform_tohost_VkBindImageMemoryDeviceGroupInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemoryDeviceGroupInfo* toTransform);
 
 void transform_fromhost_VkBindImageMemoryDeviceGroupInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemoryDeviceGroupInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceGroupProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceGroupProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceGroupProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceGroupProperties* toTransform);
 
 void transform_tohost_VkDeviceGroupDeviceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupDeviceCreateInfo* toTransform);
 
 void transform_fromhost_VkDeviceGroupDeviceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupDeviceCreateInfo* toTransform);
 
 void transform_tohost_VkBufferMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryRequirementsInfo2* toTransform);
 
 void transform_fromhost_VkBufferMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryRequirementsInfo2* toTransform);
 
 void transform_tohost_VkImageMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryRequirementsInfo2* toTransform);
 
 void transform_fromhost_VkImageMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryRequirementsInfo2* toTransform);
 
 void transform_tohost_VkImageSparseMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSparseMemoryRequirementsInfo2* toTransform);
 
 void transform_fromhost_VkImageSparseMemoryRequirementsInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSparseMemoryRequirementsInfo2* toTransform);
 
 void transform_tohost_VkMemoryRequirements2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryRequirements2* toTransform);
 
 void transform_fromhost_VkMemoryRequirements2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryRequirements2* toTransform);
 
 void transform_tohost_VkSparseImageMemoryRequirements2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryRequirements2* toTransform);
 
 void transform_fromhost_VkSparseImageMemoryRequirements2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageMemoryRequirements2* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFeatures2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFeatures2* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFeatures2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFeatures2* toTransform);
 
 void transform_tohost_VkPhysicalDeviceProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProperties2* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProperties2* toTransform);
 
 void transform_tohost_VkFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties2* toTransform);
 
 void transform_fromhost_VkFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties2* toTransform);
 
 void transform_tohost_VkImageFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatProperties2* toTransform);
 
 void transform_fromhost_VkImageFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatProperties2* toTransform);
 
 void transform_tohost_VkPhysicalDeviceImageFormatInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageFormatInfo2* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceImageFormatInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageFormatInfo2* toTransform);
 
 void transform_tohost_VkQueueFamilyProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyProperties2* toTransform);
 
 void transform_fromhost_VkQueueFamilyProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyProperties2* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMemoryProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryProperties2* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMemoryProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryProperties2* toTransform);
 
 void transform_tohost_VkSparseImageFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageFormatProperties2* toTransform);
 
 void transform_fromhost_VkSparseImageFormatProperties2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSparseImageFormatProperties2* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSparseImageFormatInfo2* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSparseImageFormatInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSparseImageFormatInfo2* toTransform);
 
 void transform_tohost_VkPhysicalDevicePointClippingProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePointClippingProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePointClippingProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePointClippingProperties* toTransform);
 
 void transform_tohost_VkInputAttachmentAspectReference(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInputAttachmentAspectReference* toTransform);
 
 void transform_fromhost_VkInputAttachmentAspectReference(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInputAttachmentAspectReference* toTransform);
 
 void transform_tohost_VkRenderPassInputAttachmentAspectCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassInputAttachmentAspectCreateInfo* toTransform);
 
 void transform_fromhost_VkRenderPassInputAttachmentAspectCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassInputAttachmentAspectCreateInfo* toTransform);
 
 void transform_tohost_VkImageViewUsageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewUsageCreateInfo* toTransform);
 
 void transform_fromhost_VkImageViewUsageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewUsageCreateInfo* toTransform);
 
 void transform_tohost_VkPipelineTessellationDomainOriginStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineTessellationDomainOriginStateCreateInfo* toTransform);
 
 void transform_fromhost_VkPipelineTessellationDomainOriginStateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineTessellationDomainOriginStateCreateInfo* toTransform);
 
 void transform_tohost_VkRenderPassMultiviewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassMultiviewCreateInfo* toTransform);
 
 void transform_fromhost_VkRenderPassMultiviewCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassMultiviewCreateInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMultiviewFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMultiviewFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMultiviewProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMultiviewProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVariablePointersFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVariablePointersFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVariablePointersFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVariablePointersFeatures* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkPhysicalDeviceVariablePointersFeatures, transform_tohost_VkPhysicalDeviceVariablePointerFeatures)
@@ -1246,242 +1553,302 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceVariablePointersFeature
 
 void transform_tohost_VkPhysicalDeviceProtectedMemoryFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProtectedMemoryFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProtectedMemoryFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProtectedMemoryFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceProtectedMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProtectedMemoryProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProtectedMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProtectedMemoryProperties* toTransform);
 
 void transform_tohost_VkDeviceQueueInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueInfo2* toTransform);
 
 void transform_fromhost_VkDeviceQueueInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueInfo2* toTransform);
 
 void transform_tohost_VkProtectedSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkProtectedSubmitInfo* toTransform);
 
 void transform_fromhost_VkProtectedSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkProtectedSubmitInfo* toTransform);
 
 void transform_tohost_VkSamplerYcbcrConversionCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionCreateInfo* toTransform);
 
 void transform_fromhost_VkSamplerYcbcrConversionCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionCreateInfo* toTransform);
 
 void transform_tohost_VkSamplerYcbcrConversionInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionInfo* toTransform);
 
 void transform_fromhost_VkSamplerYcbcrConversionInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionInfo* toTransform);
 
 void transform_tohost_VkBindImagePlaneMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImagePlaneMemoryInfo* toTransform);
 
 void transform_fromhost_VkBindImagePlaneMemoryInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImagePlaneMemoryInfo* toTransform);
 
 void transform_tohost_VkImagePlaneMemoryRequirementsInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImagePlaneMemoryRequirementsInfo* toTransform);
 
 void transform_fromhost_VkImagePlaneMemoryRequirementsInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImagePlaneMemoryRequirementsInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSamplerYcbcrConversionFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSamplerYcbcrConversionFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSamplerYcbcrConversionFeatures* toTransform);
 
 void transform_tohost_VkSamplerYcbcrConversionImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionImageFormatProperties* toTransform);
 
 void transform_fromhost_VkSamplerYcbcrConversionImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerYcbcrConversionImageFormatProperties* toTransform);
 
 void transform_tohost_VkDescriptorUpdateTemplateEntry(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorUpdateTemplateEntry* toTransform);
 
 void transform_fromhost_VkDescriptorUpdateTemplateEntry(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorUpdateTemplateEntry* toTransform);
 
 void transform_tohost_VkDescriptorUpdateTemplateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorUpdateTemplateCreateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorUpdateTemplateCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorUpdateTemplateCreateInfo* toTransform);
 
 void transform_tohost_VkExternalMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryProperties* toTransform);
 
 void transform_fromhost_VkExternalMemoryProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalImageFormatInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalImageFormatInfo* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalImageFormatInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalImageFormatInfo* toTransform);
 
 void transform_tohost_VkExternalImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalImageFormatProperties* toTransform);
 
 void transform_fromhost_VkExternalImageFormatProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalImageFormatProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalBufferInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalBufferInfo* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalBufferInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalBufferInfo* toTransform);
 
 void transform_tohost_VkExternalBufferProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalBufferProperties* toTransform);
 
 void transform_fromhost_VkExternalBufferProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalBufferProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceIDProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceIDProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceIDProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceIDProperties* toTransform);
 
 void transform_tohost_VkExternalMemoryImageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryImageCreateInfo* toTransform);
 
 void transform_fromhost_VkExternalMemoryImageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryImageCreateInfo* toTransform);
 
 void transform_tohost_VkExternalMemoryBufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryBufferCreateInfo* toTransform);
 
 void transform_fromhost_VkExternalMemoryBufferCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryBufferCreateInfo* toTransform);
 
 void transform_tohost_VkExportMemoryAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryAllocateInfo* toTransform);
 
 void transform_fromhost_VkExportMemoryAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryAllocateInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalFenceInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalFenceInfo* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalFenceInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalFenceInfo* toTransform);
 
 void transform_tohost_VkExternalFenceProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalFenceProperties* toTransform);
 
 void transform_fromhost_VkExternalFenceProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalFenceProperties* toTransform);
 
 void transform_tohost_VkExportFenceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportFenceCreateInfo* toTransform);
 
 void transform_fromhost_VkExportFenceCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportFenceCreateInfo* toTransform);
 
 void transform_tohost_VkExportSemaphoreCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportSemaphoreCreateInfo* toTransform);
 
 void transform_fromhost_VkExportSemaphoreCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportSemaphoreCreateInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalSemaphoreInfo* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalSemaphoreInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalSemaphoreInfo* toTransform);
 
 void transform_tohost_VkExternalSemaphoreProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalSemaphoreProperties* toTransform);
 
 void transform_fromhost_VkExternalSemaphoreProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalSemaphoreProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMaintenance3Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance3Properties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMaintenance3Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance3Properties* toTransform);
 
 void transform_tohost_VkDescriptorSetLayoutSupport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutSupport* toTransform);
 
 void transform_fromhost_VkDescriptorSetLayoutSupport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutSupport* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderDrawParametersFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderDrawParametersFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderDrawParametersFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderDrawParametersFeatures* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkPhysicalDeviceShaderDrawParametersFeatures, transform_tohost_VkPhysicalDeviceShaderDrawParameterFeatures)
@@ -1492,612 +1859,760 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceShaderDrawParametersFea
 #ifdef VK_VERSION_1_2
 void transform_tohost_VkPhysicalDeviceVulkan11Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan11Features* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVulkan11Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan11Features* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVulkan11Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan11Properties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVulkan11Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan11Properties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVulkan12Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan12Features* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVulkan12Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan12Features* toTransform);
 
 void transform_tohost_VkConformanceVersion(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkConformanceVersion* toTransform);
 
 void transform_fromhost_VkConformanceVersion(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkConformanceVersion* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVulkan12Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan12Properties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVulkan12Properties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkan12Properties* toTransform);
 
 void transform_tohost_VkImageFormatListCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatListCreateInfo* toTransform);
 
 void transform_fromhost_VkImageFormatListCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatListCreateInfo* toTransform);
 
 void transform_tohost_VkAttachmentDescription2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescription2* toTransform);
 
 void transform_fromhost_VkAttachmentDescription2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescription2* toTransform);
 
 void transform_tohost_VkAttachmentReference2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReference2* toTransform);
 
 void transform_fromhost_VkAttachmentReference2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReference2* toTransform);
 
 void transform_tohost_VkSubpassDescription2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescription2* toTransform);
 
 void transform_fromhost_VkSubpassDescription2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescription2* toTransform);
 
 void transform_tohost_VkSubpassDependency2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDependency2* toTransform);
 
 void transform_fromhost_VkSubpassDependency2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDependency2* toTransform);
 
 void transform_tohost_VkRenderPassCreateInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassCreateInfo2* toTransform);
 
 void transform_fromhost_VkRenderPassCreateInfo2(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassCreateInfo2* toTransform);
 
 void transform_tohost_VkSubpassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassBeginInfo* toTransform);
 
 void transform_fromhost_VkSubpassBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassBeginInfo* toTransform);
 
 void transform_tohost_VkSubpassEndInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassEndInfo* toTransform);
 
 void transform_fromhost_VkSubpassEndInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassEndInfo* toTransform);
 
 void transform_tohost_VkPhysicalDevice8BitStorageFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice8BitStorageFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDevice8BitStorageFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice8BitStorageFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDriverProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDriverProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDriverProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDriverProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderAtomicInt64Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicInt64Features* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderAtomicInt64Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicInt64Features* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderFloat16Int8Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderFloat16Int8Features* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderFloat16Int8Features(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderFloat16Int8Features* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFloatControlsProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFloatControlsProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFloatControlsProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFloatControlsProperties* toTransform);
 
 void transform_tohost_VkDescriptorSetLayoutBindingFlagsCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutBindingFlagsCreateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorSetLayoutBindingFlagsCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetLayoutBindingFlagsCreateInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDescriptorIndexingFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDescriptorIndexingFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDescriptorIndexingFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDescriptorIndexingFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDescriptorIndexingProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDescriptorIndexingProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDescriptorIndexingProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDescriptorIndexingProperties* toTransform);
 
 void transform_tohost_VkDescriptorSetVariableDescriptorCountAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetVariableDescriptorCountAllocateInfo* toTransform);
 
 void transform_fromhost_VkDescriptorSetVariableDescriptorCountAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetVariableDescriptorCountAllocateInfo* toTransform);
 
 void transform_tohost_VkDescriptorSetVariableDescriptorCountLayoutSupport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetVariableDescriptorCountLayoutSupport* toTransform);
 
 void transform_fromhost_VkDescriptorSetVariableDescriptorCountLayoutSupport(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorSetVariableDescriptorCountLayoutSupport* toTransform);
 
 void transform_tohost_VkSubpassDescriptionDepthStencilResolve(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescriptionDepthStencilResolve* toTransform);
 
 void transform_fromhost_VkSubpassDescriptionDepthStencilResolve(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassDescriptionDepthStencilResolve* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDepthStencilResolveProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDepthStencilResolveProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDepthStencilResolveProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDepthStencilResolveProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceScalarBlockLayoutFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceScalarBlockLayoutFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceScalarBlockLayoutFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceScalarBlockLayoutFeatures* toTransform);
 
 void transform_tohost_VkImageStencilUsageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageStencilUsageCreateInfo* toTransform);
 
 void transform_fromhost_VkImageStencilUsageCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageStencilUsageCreateInfo* toTransform);
 
 void transform_tohost_VkSamplerReductionModeCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerReductionModeCreateInfo* toTransform);
 
 void transform_fromhost_VkSamplerReductionModeCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerReductionModeCreateInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSamplerFilterMinmaxProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSamplerFilterMinmaxProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSamplerFilterMinmaxProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSamplerFilterMinmaxProperties* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVulkanMemoryModelFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkanMemoryModelFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVulkanMemoryModelFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVulkanMemoryModelFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceImagelessFramebufferFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImagelessFramebufferFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceImagelessFramebufferFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImagelessFramebufferFeatures* toTransform);
 
 void transform_tohost_VkFramebufferAttachmentImageInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferAttachmentImageInfo* toTransform);
 
 void transform_fromhost_VkFramebufferAttachmentImageInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferAttachmentImageInfo* toTransform);
 
 void transform_tohost_VkFramebufferAttachmentsCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferAttachmentsCreateInfo* toTransform);
 
 void transform_fromhost_VkFramebufferAttachmentsCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferAttachmentsCreateInfo* toTransform);
 
 void transform_tohost_VkRenderPassAttachmentBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassAttachmentBeginInfo* toTransform);
 
 void transform_fromhost_VkRenderPassAttachmentBeginInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassAttachmentBeginInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceUniformBufferStandardLayoutFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceUniformBufferStandardLayoutFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceUniformBufferStandardLayoutFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures* toTransform);
 
 void transform_tohost_VkAttachmentReferenceStencilLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReferenceStencilLayout* toTransform);
 
 void transform_fromhost_VkAttachmentReferenceStencilLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentReferenceStencilLayout* toTransform);
 
 void transform_tohost_VkAttachmentDescriptionStencilLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescriptionStencilLayout* toTransform);
 
 void transform_fromhost_VkAttachmentDescriptionStencilLayout(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentDescriptionStencilLayout* toTransform);
 
 void transform_tohost_VkPhysicalDeviceHostQueryResetFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceHostQueryResetFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceHostQueryResetFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceHostQueryResetFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceTimelineSemaphoreFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTimelineSemaphoreFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTimelineSemaphoreFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTimelineSemaphoreFeatures* toTransform);
 
 void transform_tohost_VkPhysicalDeviceTimelineSemaphoreProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTimelineSemaphoreProperties* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTimelineSemaphoreProperties(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTimelineSemaphoreProperties* toTransform);
 
 void transform_tohost_VkSemaphoreTypeCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreTypeCreateInfo* toTransform);
 
 void transform_fromhost_VkSemaphoreTypeCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreTypeCreateInfo* toTransform);
 
 void transform_tohost_VkTimelineSemaphoreSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTimelineSemaphoreSubmitInfo* toTransform);
 
 void transform_fromhost_VkTimelineSemaphoreSubmitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTimelineSemaphoreSubmitInfo* toTransform);
 
 void transform_tohost_VkSemaphoreWaitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreWaitInfo* toTransform);
 
 void transform_fromhost_VkSemaphoreWaitInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreWaitInfo* toTransform);
 
 void transform_tohost_VkSemaphoreSignalInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreSignalInfo* toTransform);
 
 void transform_fromhost_VkSemaphoreSignalInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreSignalInfo* toTransform);
 
 void transform_tohost_VkPhysicalDeviceBufferDeviceAddressFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBufferDeviceAddressFeatures* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceBufferDeviceAddressFeatures(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBufferDeviceAddressFeatures* toTransform);
 
 void transform_tohost_VkBufferDeviceAddressInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferDeviceAddressInfo* toTransform);
 
 void transform_fromhost_VkBufferDeviceAddressInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferDeviceAddressInfo* toTransform);
 
 void transform_tohost_VkBufferOpaqueCaptureAddressCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferOpaqueCaptureAddressCreateInfo* toTransform);
 
 void transform_fromhost_VkBufferOpaqueCaptureAddressCreateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferOpaqueCaptureAddressCreateInfo* toTransform);
 
 void transform_tohost_VkMemoryOpaqueCaptureAddressAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryOpaqueCaptureAddressAllocateInfo* toTransform);
 
 void transform_fromhost_VkMemoryOpaqueCaptureAddressAllocateInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryOpaqueCaptureAddressAllocateInfo* toTransform);
 
 void transform_tohost_VkDeviceMemoryOpaqueCaptureAddressInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryOpaqueCaptureAddressInfo* toTransform);
 
 void transform_fromhost_VkDeviceMemoryOpaqueCaptureAddressInfo(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryOpaqueCaptureAddressInfo* toTransform);
 
 #endif
 #ifdef VK_KHR_surface
 void transform_tohost_VkSurfaceCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkSurfaceCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilitiesKHR* toTransform);
 
 void transform_tohost_VkSurfaceFormatKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFormatKHR* toTransform);
 
 void transform_fromhost_VkSurfaceFormatKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFormatKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_swapchain
 void transform_tohost_VkSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainCreateInfoKHR* toTransform);
 
 void transform_tohost_VkPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentInfoKHR* toTransform);
 
 void transform_fromhost_VkPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentInfoKHR* toTransform);
 
 void transform_tohost_VkImageSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSwapchainCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkImageSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageSwapchainCreateInfoKHR* toTransform);
 
 void transform_tohost_VkBindImageMemorySwapchainInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemorySwapchainInfoKHR* toTransform);
 
 void transform_fromhost_VkBindImageMemorySwapchainInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindImageMemorySwapchainInfoKHR* toTransform);
 
 void transform_tohost_VkAcquireNextImageInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAcquireNextImageInfoKHR* toTransform);
 
 void transform_fromhost_VkAcquireNextImageInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAcquireNextImageInfoKHR* toTransform);
 
 void transform_tohost_VkDeviceGroupPresentCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupPresentCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkDeviceGroupPresentCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupPresentCapabilitiesKHR* toTransform);
 
 void transform_tohost_VkDeviceGroupPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupPresentInfoKHR* toTransform);
 
 void transform_fromhost_VkDeviceGroupPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupPresentInfoKHR* toTransform);
 
 void transform_tohost_VkDeviceGroupSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupSwapchainCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkDeviceGroupSwapchainCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceGroupSwapchainCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_display
 void transform_tohost_VkDisplayModeParametersKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeParametersKHR* toTransform);
 
 void transform_fromhost_VkDisplayModeParametersKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeParametersKHR* toTransform);
 
 void transform_tohost_VkDisplayModeCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkDisplayModeCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeCreateInfoKHR* toTransform);
 
 void transform_tohost_VkDisplayModePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModePropertiesKHR* toTransform);
 
 void transform_fromhost_VkDisplayModePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModePropertiesKHR* toTransform);
 
 void transform_tohost_VkDisplayPlaneCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkDisplayPlaneCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneCapabilitiesKHR* toTransform);
 
 void transform_tohost_VkDisplayPlanePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlanePropertiesKHR* toTransform);
 
 void transform_fromhost_VkDisplayPlanePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlanePropertiesKHR* toTransform);
 
 void transform_tohost_VkDisplayPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPropertiesKHR* toTransform);
 
 void transform_fromhost_VkDisplayPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPropertiesKHR* toTransform);
 
 void transform_tohost_VkDisplaySurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplaySurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkDisplaySurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplaySurfaceCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_display_swapchain
 void transform_tohost_VkDisplayPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPresentInfoKHR* toTransform);
 
 void transform_fromhost_VkDisplayPresentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPresentInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_xlib_surface
 void transform_tohost_VkXlibSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXlibSurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkXlibSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXlibSurfaceCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_xcb_surface
 void transform_tohost_VkXcbSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXcbSurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkXcbSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXcbSurfaceCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_wayland_surface
 void transform_tohost_VkWaylandSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWaylandSurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkWaylandSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWaylandSurfaceCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_android_surface
 void transform_tohost_VkAndroidSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidSurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkAndroidSurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidSurfaceCreateInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_win32_surface
 void transform_tohost_VkWin32SurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32SurfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkWin32SurfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32SurfaceCreateInfoKHR* toTransform);
 
 #endif
@@ -2106,206 +2621,256 @@ void transform_fromhost_VkWin32SurfaceCreateInfoKHR(
 #ifdef VK_KHR_video_queue
 void transform_tohost_VkVideoQueueFamilyProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoQueueFamilyProperties2KHR* toTransform);
 
 void transform_fromhost_VkVideoQueueFamilyProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoQueueFamilyProperties2KHR* toTransform);
 
 void transform_tohost_VkVideoProfileKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoProfileKHR* toTransform);
 
 void transform_fromhost_VkVideoProfileKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoProfileKHR* toTransform);
 
 void transform_tohost_VkVideoProfilesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoProfilesKHR* toTransform);
 
 void transform_fromhost_VkVideoProfilesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoProfilesKHR* toTransform);
 
 void transform_tohost_VkVideoCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkVideoCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoCapabilitiesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVideoFormatInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVideoFormatInfoKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVideoFormatInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVideoFormatInfoKHR* toTransform);
 
 void transform_tohost_VkVideoFormatPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoFormatPropertiesKHR* toTransform);
 
 void transform_fromhost_VkVideoFormatPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoFormatPropertiesKHR* toTransform);
 
 void transform_tohost_VkVideoPictureResourceKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoPictureResourceKHR* toTransform);
 
 void transform_fromhost_VkVideoPictureResourceKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoPictureResourceKHR* toTransform);
 
 void transform_tohost_VkVideoReferenceSlotKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoReferenceSlotKHR* toTransform);
 
 void transform_fromhost_VkVideoReferenceSlotKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoReferenceSlotKHR* toTransform);
 
 void transform_tohost_VkVideoGetMemoryPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoGetMemoryPropertiesKHR* toTransform);
 
 void transform_fromhost_VkVideoGetMemoryPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoGetMemoryPropertiesKHR* toTransform);
 
 void transform_tohost_VkVideoBindMemoryKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoBindMemoryKHR* toTransform);
 
 void transform_fromhost_VkVideoBindMemoryKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoBindMemoryKHR* toTransform);
 
 void transform_tohost_VkVideoSessionCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoSessionCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionCreateInfoKHR* toTransform);
 
 void transform_tohost_VkVideoSessionParametersCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionParametersCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoSessionParametersCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionParametersCreateInfoKHR* toTransform);
 
 void transform_tohost_VkVideoSessionParametersUpdateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionParametersUpdateInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoSessionParametersUpdateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoSessionParametersUpdateInfoKHR* toTransform);
 
 void transform_tohost_VkVideoBeginCodingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoBeginCodingInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoBeginCodingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoBeginCodingInfoKHR* toTransform);
 
 void transform_tohost_VkVideoEndCodingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEndCodingInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoEndCodingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEndCodingInfoKHR* toTransform);
 
 void transform_tohost_VkVideoCodingControlInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoCodingControlInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoCodingControlInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoCodingControlInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_video_decode_queue
 void transform_tohost_VkVideoDecodeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoDecodeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_dynamic_rendering
 void transform_tohost_VkRenderingAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingAttachmentInfoKHR* toTransform);
 
 void transform_fromhost_VkRenderingAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingAttachmentInfoKHR* toTransform);
 
 void transform_tohost_VkRenderingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingInfoKHR* toTransform);
 
 void transform_fromhost_VkRenderingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingInfoKHR* toTransform);
 
 void transform_tohost_VkPipelineRenderingCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRenderingCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkPipelineRenderingCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRenderingCreateInfoKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDynamicRenderingFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDynamicRenderingFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDynamicRenderingFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDynamicRenderingFeaturesKHR* toTransform);
 
 void transform_tohost_VkCommandBufferInheritanceRenderingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceRenderingInfoKHR* toTransform);
 
 void transform_fromhost_VkCommandBufferInheritanceRenderingInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceRenderingInfoKHR* toTransform);
 
 void transform_tohost_VkRenderingFragmentShadingRateAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingFragmentShadingRateAttachmentInfoKHR* toTransform);
 
 void transform_fromhost_VkRenderingFragmentShadingRateAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingFragmentShadingRateAttachmentInfoKHR* toTransform);
 
 void transform_tohost_VkRenderingFragmentDensityMapAttachmentInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingFragmentDensityMapAttachmentInfoEXT* toTransform);
 
 void transform_fromhost_VkRenderingFragmentDensityMapAttachmentInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderingFragmentDensityMapAttachmentInfoEXT* toTransform);
 
 void transform_tohost_VkAttachmentSampleCountInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentSampleCountInfoAMD* toTransform);
 
 void transform_fromhost_VkAttachmentSampleCountInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentSampleCountInfoAMD* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkAttachmentSampleCountInfoAMD, transform_tohost_VkAttachmentSampleCountInfoNV)
@@ -2314,10 +2879,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkAttachmentSampleCountInfoAMD, transfo
 
 void transform_tohost_VkMultiviewPerViewAttributesInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiviewPerViewAttributesInfoNVX* toTransform);
 
 void transform_fromhost_VkMultiviewPerViewAttributesInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiviewPerViewAttributesInfoNVX* toTransform);
 
 #endif
@@ -2460,70 +3027,86 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkExportMemoryAllocateInfo, transform_f
 #ifdef VK_KHR_external_memory_win32
 void transform_tohost_VkImportMemoryWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkImportMemoryWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkExportMemoryWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkExportMemoryWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkMemoryWin32HandlePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryWin32HandlePropertiesKHR* toTransform);
 
 void transform_fromhost_VkMemoryWin32HandlePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryWin32HandlePropertiesKHR* toTransform);
 
 void transform_tohost_VkMemoryGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkMemoryGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetWin32HandleInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_external_memory_fd
 void transform_tohost_VkImportMemoryFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryFdInfoKHR* toTransform);
 
 void transform_fromhost_VkImportMemoryFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryFdInfoKHR* toTransform);
 
 void transform_tohost_VkMemoryFdPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryFdPropertiesKHR* toTransform);
 
 void transform_fromhost_VkMemoryFdPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryFdPropertiesKHR* toTransform);
 
 void transform_tohost_VkMemoryGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetFdInfoKHR* toTransform);
 
 void transform_fromhost_VkMemoryGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetFdInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_win32_keyed_mutex
 void transform_tohost_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32KeyedMutexAcquireReleaseInfoKHR* toTransform);
 
 void transform_fromhost_VkWin32KeyedMutexAcquireReleaseInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32KeyedMutexAcquireReleaseInfoKHR* toTransform);
 
 #endif
@@ -2546,62 +3129,76 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkExportSemaphoreCreateInfo, transform_
 #ifdef VK_KHR_external_semaphore_win32
 void transform_tohost_VkImportSemaphoreWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkImportSemaphoreWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkExportSemaphoreWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportSemaphoreWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkExportSemaphoreWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportSemaphoreWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkD3D12FenceSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkD3D12FenceSubmitInfoKHR* toTransform);
 
 void transform_fromhost_VkD3D12FenceSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkD3D12FenceSubmitInfoKHR* toTransform);
 
 void transform_tohost_VkSemaphoreGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkSemaphoreGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetWin32HandleInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_external_semaphore_fd
 void transform_tohost_VkImportSemaphoreFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreFdInfoKHR* toTransform);
 
 void transform_fromhost_VkImportSemaphoreFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreFdInfoKHR* toTransform);
 
 void transform_tohost_VkSemaphoreGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetFdInfoKHR* toTransform);
 
 void transform_fromhost_VkSemaphoreGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetFdInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_push_descriptor
 void transform_tohost_VkPhysicalDevicePushDescriptorPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePushDescriptorPropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePushDescriptorPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePushDescriptorPropertiesKHR* toTransform);
 
 #endif
@@ -2624,26 +3221,32 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDevice16BitStorageFeatures, t
 #ifdef VK_KHR_incremental_present
 void transform_tohost_VkRectLayerKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRectLayerKHR* toTransform);
 
 void transform_fromhost_VkRectLayerKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRectLayerKHR* toTransform);
 
 void transform_tohost_VkPresentRegionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentRegionKHR* toTransform);
 
 void transform_fromhost_VkPresentRegionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentRegionKHR* toTransform);
 
 void transform_tohost_VkPresentRegionsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentRegionsKHR* toTransform);
 
 void transform_fromhost_VkPresentRegionsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentRegionsKHR* toTransform);
 
 #endif
@@ -2708,10 +3311,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkSubpassEndInfo, transform_fromhost_Vk
 #ifdef VK_KHR_shared_presentable_image
 void transform_tohost_VkSharedPresentSurfaceCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSharedPresentSurfaceCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkSharedPresentSurfaceCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSharedPresentSurfaceCapabilitiesKHR* toTransform);
 
 #endif
@@ -2734,110 +3339,136 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkExportFenceCreateInfo, transform_from
 #ifdef VK_KHR_external_fence_win32
 void transform_tohost_VkImportFenceWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportFenceWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkImportFenceWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportFenceWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkExportFenceWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportFenceWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkExportFenceWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportFenceWin32HandleInfoKHR* toTransform);
 
 void transform_tohost_VkFenceGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceGetWin32HandleInfoKHR* toTransform);
 
 void transform_fromhost_VkFenceGetWin32HandleInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceGetWin32HandleInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_external_fence_fd
 void transform_tohost_VkImportFenceFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportFenceFdInfoKHR* toTransform);
 
 void transform_fromhost_VkImportFenceFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportFenceFdInfoKHR* toTransform);
 
 void transform_tohost_VkFenceGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceGetFdInfoKHR* toTransform);
 
 void transform_fromhost_VkFenceGetFdInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFenceGetFdInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_performance_query
 void transform_tohost_VkPhysicalDevicePerformanceQueryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePerformanceQueryFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePerformanceQueryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePerformanceQueryFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDevicePerformanceQueryPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePerformanceQueryPropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePerformanceQueryPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePerformanceQueryPropertiesKHR* toTransform);
 
 void transform_tohost_VkPerformanceCounterKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterKHR* toTransform);
 
 void transform_fromhost_VkPerformanceCounterKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterKHR* toTransform);
 
 void transform_tohost_VkPerformanceCounterDescriptionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterDescriptionKHR* toTransform);
 
 void transform_fromhost_VkPerformanceCounterDescriptionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterDescriptionKHR* toTransform);
 
 void transform_tohost_VkQueryPoolPerformanceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolPerformanceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkQueryPoolPerformanceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolPerformanceCreateInfoKHR* toTransform);
 
 void transform_tohost_VkPerformanceCounterResultKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterResultKHR* toTransform);
 
 void transform_fromhost_VkPerformanceCounterResultKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceCounterResultKHR* toTransform);
 
 void transform_tohost_VkAcquireProfilingLockInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAcquireProfilingLockInfoKHR* toTransform);
 
 void transform_fromhost_VkAcquireProfilingLockInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAcquireProfilingLockInfoKHR* toTransform);
 
 void transform_tohost_VkPerformanceQuerySubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceQuerySubmitInfoKHR* toTransform);
 
 void transform_fromhost_VkPerformanceQuerySubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceQuerySubmitInfoKHR* toTransform);
 
 #endif
@@ -2866,26 +3497,32 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPipelineTessellationDomainOriginState
 #ifdef VK_KHR_get_surface_capabilities2
 void transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSurfaceInfo2KHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSurfaceInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSurfaceInfo2KHR* toTransform);
 
 void transform_tohost_VkSurfaceCapabilities2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilities2KHR* toTransform);
 
 void transform_fromhost_VkSurfaceCapabilities2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilities2KHR* toTransform);
 
 void transform_tohost_VkSurfaceFormat2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFormat2KHR* toTransform);
 
 void transform_fromhost_VkSurfaceFormat2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFormat2KHR* toTransform);
 
 #endif
@@ -2902,42 +3539,52 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceVariablePointersFeature
 #ifdef VK_KHR_get_display_properties2
 void transform_tohost_VkDisplayProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayProperties2KHR* toTransform);
 
 void transform_fromhost_VkDisplayProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayProperties2KHR* toTransform);
 
 void transform_tohost_VkDisplayPlaneProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneProperties2KHR* toTransform);
 
 void transform_fromhost_VkDisplayPlaneProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneProperties2KHR* toTransform);
 
 void transform_tohost_VkDisplayModeProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeProperties2KHR* toTransform);
 
 void transform_fromhost_VkDisplayModeProperties2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayModeProperties2KHR* toTransform);
 
 void transform_tohost_VkDisplayPlaneInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneInfo2KHR* toTransform);
 
 void transform_fromhost_VkDisplayPlaneInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneInfo2KHR* toTransform);
 
 void transform_tohost_VkDisplayPlaneCapabilities2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneCapabilities2KHR* toTransform);
 
 void transform_fromhost_VkDisplayPlaneCapabilities2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPlaneCapabilities2KHR* toTransform);
 
 #endif
@@ -3022,18 +3669,22 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkBindImageMemoryInfo, transform_fromho
 #ifdef VK_KHR_portability_subset
 void transform_tohost_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePortabilitySubsetFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePortabilitySubsetFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePortabilitySubsetPropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePortabilitySubsetPropertiesKHR* toTransform);
 
 #endif
@@ -3070,10 +3721,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceShaderAtomicInt64Featur
 #ifdef VK_KHR_shader_clock
 void transform_tohost_VkPhysicalDeviceShaderClockFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderClockFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderClockFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderClockFeaturesKHR* toTransform);
 
 #endif
@@ -3140,52 +3793,64 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceVulkanMemoryModelFeatur
 #ifdef VK_KHR_shader_terminate_invocation
 void transform_tohost_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_fragment_shading_rate
 void transform_tohost_VkFragmentShadingRateAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFragmentShadingRateAttachmentInfoKHR* toTransform);
 
 void transform_fromhost_VkFragmentShadingRateAttachmentInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFragmentShadingRateAttachmentInfoKHR* toTransform);
 
 void transform_tohost_VkPipelineFragmentShadingRateStateCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineFragmentShadingRateStateCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkPipelineFragmentShadingRateStateCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineFragmentShadingRateStateCreateInfoKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShadingRateFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRatePropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShadingRatePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRatePropertiesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentShadingRateKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShadingRateKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateKHR* toTransform);
 
 #endif
@@ -3194,10 +3859,12 @@ void transform_fromhost_VkPhysicalDeviceFragmentShadingRateKHR(
 #ifdef VK_KHR_surface_protected_capabilities
 void transform_tohost_VkSurfaceProtectedCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceProtectedCapabilitiesKHR* toTransform);
 
 void transform_fromhost_VkSurfaceProtectedCapabilitiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceProtectedCapabilitiesKHR* toTransform);
 
 #endif
@@ -3218,10 +3885,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkAttachmentDescriptionStencilLayout, t
 #ifdef VK_KHR_present_wait
 void transform_tohost_VkPhysicalDevicePresentWaitFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePresentWaitFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePresentWaitFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePresentWaitFeaturesKHR* toTransform);
 
 #endif
@@ -3258,86 +3927,106 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkDeviceMemoryOpaqueCaptureAddressInfo,
 #ifdef VK_KHR_pipeline_executable_properties
 void transform_tohost_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR* toTransform);
 
 void transform_tohost_VkPipelineInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineInfoKHR* toTransform);
 
 void transform_fromhost_VkPipelineInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineInfoKHR* toTransform);
 
 void transform_tohost_VkPipelineExecutablePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutablePropertiesKHR* toTransform);
 
 void transform_fromhost_VkPipelineExecutablePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutablePropertiesKHR* toTransform);
 
 void transform_tohost_VkPipelineExecutableInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableInfoKHR* toTransform);
 
 void transform_fromhost_VkPipelineExecutableInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableInfoKHR* toTransform);
 
 void transform_tohost_VkPipelineExecutableStatisticValueKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableStatisticValueKHR* toTransform);
 
 void transform_fromhost_VkPipelineExecutableStatisticValueKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableStatisticValueKHR* toTransform);
 
 void transform_tohost_VkPipelineExecutableStatisticKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableStatisticKHR* toTransform);
 
 void transform_fromhost_VkPipelineExecutableStatisticKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableStatisticKHR* toTransform);
 
 void transform_tohost_VkPipelineExecutableInternalRepresentationKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableInternalRepresentationKHR* toTransform);
 
 void transform_fromhost_VkPipelineExecutableInternalRepresentationKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineExecutableInternalRepresentationKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_shader_integer_dot_product
 void transform_tohost_VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_pipeline_library
 void transform_tohost_VkPipelineLibraryCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineLibraryCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkPipelineLibraryCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineLibraryCreateInfoKHR* toTransform);
 
 #endif
@@ -3346,302 +4035,372 @@ void transform_fromhost_VkPipelineLibraryCreateInfoKHR(
 #ifdef VK_KHR_present_id
 void transform_tohost_VkPresentIdKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentIdKHR* toTransform);
 
 void transform_fromhost_VkPresentIdKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentIdKHR* toTransform);
 
 void transform_tohost_VkPhysicalDevicePresentIdFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePresentIdFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePresentIdFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePresentIdFeaturesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_video_encode_queue
 void transform_tohost_VkVideoEncodeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoEncodeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeInfoKHR* toTransform);
 
 void transform_tohost_VkVideoEncodeRateControlInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeRateControlInfoKHR* toTransform);
 
 void transform_fromhost_VkVideoEncodeRateControlInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeRateControlInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_synchronization2
 void transform_tohost_VkMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryBarrier2KHR* toTransform);
 
 void transform_fromhost_VkMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryBarrier2KHR* toTransform);
 
 void transform_tohost_VkBufferMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryBarrier2KHR* toTransform);
 
 void transform_fromhost_VkBufferMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferMemoryBarrier2KHR* toTransform);
 
 void transform_tohost_VkImageMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryBarrier2KHR* toTransform);
 
 void transform_fromhost_VkImageMemoryBarrier2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageMemoryBarrier2KHR* toTransform);
 
 void transform_tohost_VkDependencyInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDependencyInfoKHR* toTransform);
 
 void transform_fromhost_VkDependencyInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDependencyInfoKHR* toTransform);
 
 void transform_tohost_VkSemaphoreSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreSubmitInfoKHR* toTransform);
 
 void transform_fromhost_VkSemaphoreSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreSubmitInfoKHR* toTransform);
 
 void transform_tohost_VkCommandBufferSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferSubmitInfoKHR* toTransform);
 
 void transform_fromhost_VkCommandBufferSubmitInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferSubmitInfoKHR* toTransform);
 
 void transform_tohost_VkSubmitInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubmitInfo2KHR* toTransform);
 
 void transform_fromhost_VkSubmitInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubmitInfo2KHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSynchronization2FeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSynchronization2FeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSynchronization2FeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSynchronization2FeaturesKHR* toTransform);
 
 void transform_tohost_VkQueueFamilyCheckpointProperties2NV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyCheckpointProperties2NV* toTransform);
 
 void transform_fromhost_VkQueueFamilyCheckpointProperties2NV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyCheckpointProperties2NV* toTransform);
 
 void transform_tohost_VkCheckpointData2NV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCheckpointData2NV* toTransform);
 
 void transform_fromhost_VkCheckpointData2NV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCheckpointData2NV* toTransform);
 
 #endif
 #ifdef VK_KHR_shader_subgroup_uniform_control_flow
 void transform_tohost_VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_zero_initialize_workgroup_memory
 void transform_tohost_VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_workgroup_memory_explicit_layout
 void transform_tohost_VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_copy_commands2
 void transform_tohost_VkBufferCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCopy2KHR* toTransform);
 
 void transform_fromhost_VkBufferCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCopy2KHR* toTransform);
 
 void transform_tohost_VkCopyBufferInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyBufferInfo2KHR* toTransform);
 
 void transform_fromhost_VkCopyBufferInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyBufferInfo2KHR* toTransform);
 
 void transform_tohost_VkImageCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCopy2KHR* toTransform);
 
 void transform_fromhost_VkImageCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageCopy2KHR* toTransform);
 
 void transform_tohost_VkCopyImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyImageInfo2KHR* toTransform);
 
 void transform_fromhost_VkCopyImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyImageInfo2KHR* toTransform);
 
 void transform_tohost_VkBufferImageCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferImageCopy2KHR* toTransform);
 
 void transform_fromhost_VkBufferImageCopy2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferImageCopy2KHR* toTransform);
 
 void transform_tohost_VkCopyBufferToImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyBufferToImageInfo2KHR* toTransform);
 
 void transform_fromhost_VkCopyBufferToImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyBufferToImageInfo2KHR* toTransform);
 
 void transform_tohost_VkCopyImageToBufferInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyImageToBufferInfo2KHR* toTransform);
 
 void transform_fromhost_VkCopyImageToBufferInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyImageToBufferInfo2KHR* toTransform);
 
 void transform_tohost_VkImageBlit2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageBlit2KHR* toTransform);
 
 void transform_fromhost_VkImageBlit2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageBlit2KHR* toTransform);
 
 void transform_tohost_VkBlitImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBlitImageInfo2KHR* toTransform);
 
 void transform_fromhost_VkBlitImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBlitImageInfo2KHR* toTransform);
 
 void transform_tohost_VkImageResolve2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageResolve2KHR* toTransform);
 
 void transform_fromhost_VkImageResolve2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageResolve2KHR* toTransform);
 
 void transform_tohost_VkResolveImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkResolveImageInfo2KHR* toTransform);
 
 void transform_fromhost_VkResolveImageInfo2KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkResolveImageInfo2KHR* toTransform);
 
 #endif
 #ifdef VK_KHR_format_feature_flags2
 void transform_tohost_VkFormatProperties3KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties3KHR* toTransform);
 
 void transform_fromhost_VkFormatProperties3KHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFormatProperties3KHR* toTransform);
 
 #endif
 #ifdef VK_KHR_maintenance4
 void transform_tohost_VkPhysicalDeviceMaintenance4FeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance4FeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMaintenance4FeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance4FeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMaintenance4PropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance4PropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMaintenance4PropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMaintenance4PropertiesKHR* toTransform);
 
 void transform_tohost_VkDeviceBufferMemoryRequirementsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceBufferMemoryRequirementsKHR* toTransform);
 
 void transform_fromhost_VkDeviceBufferMemoryRequirementsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceBufferMemoryRequirementsKHR* toTransform);
 
 void transform_tohost_VkDeviceImageMemoryRequirementsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceImageMemoryRequirementsKHR* toTransform);
 
 void transform_fromhost_VkDeviceImageMemoryRequirementsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceImageMemoryRequirementsKHR* toTransform);
 
 #endif
 #ifdef VK_ANDROID_native_buffer
 void transform_tohost_VkNativeBufferANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkNativeBufferANDROID* toTransform);
 
 void transform_fromhost_VkNativeBufferANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkNativeBufferANDROID* toTransform);
 
 #endif
 #ifdef VK_EXT_debug_report
 void transform_tohost_VkDebugReportCallbackCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugReportCallbackCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugReportCallbackCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugReportCallbackCreateInfoEXT* toTransform);
 
 #endif
@@ -3654,10 +4413,12 @@ void transform_fromhost_VkDebugReportCallbackCreateInfoEXT(
 #ifdef VK_AMD_rasterization_order
 void transform_tohost_VkPipelineRasterizationStateRasterizationOrderAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateRasterizationOrderAMD* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationStateRasterizationOrderAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateRasterizationOrderAMD* toTransform);
 
 #endif
@@ -3668,26 +4429,32 @@ void transform_fromhost_VkPipelineRasterizationStateRasterizationOrderAMD(
 #ifdef VK_EXT_debug_marker
 void transform_tohost_VkDebugMarkerObjectNameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerObjectNameInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugMarkerObjectNameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerObjectNameInfoEXT* toTransform);
 
 void transform_tohost_VkDebugMarkerObjectTagInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerObjectTagInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugMarkerObjectTagInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerObjectTagInfoEXT* toTransform);
 
 void transform_tohost_VkDebugMarkerMarkerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerMarkerInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugMarkerMarkerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugMarkerMarkerInfoEXT* toTransform);
 
 #endif
@@ -3696,96 +4463,118 @@ void transform_fromhost_VkDebugMarkerMarkerInfoEXT(
 #ifdef VK_NV_dedicated_allocation
 void transform_tohost_VkDedicatedAllocationImageCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationImageCreateInfoNV* toTransform);
 
 void transform_fromhost_VkDedicatedAllocationImageCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationImageCreateInfoNV* toTransform);
 
 void transform_tohost_VkDedicatedAllocationBufferCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationBufferCreateInfoNV* toTransform);
 
 void transform_fromhost_VkDedicatedAllocationBufferCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationBufferCreateInfoNV* toTransform);
 
 void transform_tohost_VkDedicatedAllocationMemoryAllocateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationMemoryAllocateInfoNV* toTransform);
 
 void transform_fromhost_VkDedicatedAllocationMemoryAllocateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDedicatedAllocationMemoryAllocateInfoNV* toTransform);
 
 #endif
 #ifdef VK_EXT_transform_feedback
 void transform_tohost_VkPhysicalDeviceTransformFeedbackFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTransformFeedbackFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTransformFeedbackFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTransformFeedbackFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceTransformFeedbackPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTransformFeedbackPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTransformFeedbackPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTransformFeedbackPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineRasterizationStateStreamCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateStreamCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationStateStreamCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationStateStreamCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_NVX_binary_import
 void transform_tohost_VkCuModuleCreateInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuModuleCreateInfoNVX* toTransform);
 
 void transform_fromhost_VkCuModuleCreateInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuModuleCreateInfoNVX* toTransform);
 
 void transform_tohost_VkCuFunctionCreateInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuFunctionCreateInfoNVX* toTransform);
 
 void transform_fromhost_VkCuFunctionCreateInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuFunctionCreateInfoNVX* toTransform);
 
 void transform_tohost_VkCuLaunchInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuLaunchInfoNVX* toTransform);
 
 void transform_fromhost_VkCuLaunchInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCuLaunchInfoNVX* toTransform);
 
 #endif
 #ifdef VK_NVX_image_view_handle
 void transform_tohost_VkImageViewHandleInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewHandleInfoNVX* toTransform);
 
 void transform_fromhost_VkImageViewHandleInfoNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewHandleInfoNVX* toTransform);
 
 void transform_tohost_VkImageViewAddressPropertiesNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewAddressPropertiesNVX* toTransform);
 
 void transform_fromhost_VkImageViewAddressPropertiesNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewAddressPropertiesNVX* toTransform);
 
 #endif
@@ -3800,250 +4589,310 @@ void transform_fromhost_VkImageViewAddressPropertiesNVX(
 #ifdef VK_EXT_video_encode_h264
 void transform_tohost_VkVideoEncodeH264CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264CapabilitiesEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264CapabilitiesEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionParametersAddInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionParametersAddInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionParametersCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264SessionParametersCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264DpbSlotInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264DpbSlotInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264NaluSliceEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264NaluSliceEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264NaluSliceEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264NaluSliceEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264VclFrameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264VclFrameInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264VclFrameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264VclFrameInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264EmitPictureParametersEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264EmitPictureParametersEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264EmitPictureParametersEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264EmitPictureParametersEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH264ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264ProfileEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH264ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH264ProfileEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_video_encode_h265
 void transform_tohost_VkVideoEncodeH265CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265CapabilitiesEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265CapabilitiesEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionParametersAddInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionParametersAddInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionParametersCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265SessionParametersCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265DpbSlotInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265DpbSlotInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265ReferenceListsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265ReferenceListsEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265ReferenceListsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265ReferenceListsEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265NaluSliceEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265NaluSliceEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265NaluSliceEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265NaluSliceEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265VclFrameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265VclFrameInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265VclFrameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265VclFrameInfoEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265EmitPictureParametersEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265EmitPictureParametersEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265EmitPictureParametersEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265EmitPictureParametersEXT* toTransform);
 
 void transform_tohost_VkVideoEncodeH265ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265ProfileEXT* toTransform);
 
 void transform_fromhost_VkVideoEncodeH265ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoEncodeH265ProfileEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_video_decode_h264
 void transform_tohost_VkVideoDecodeH264ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264ProfileEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264ProfileEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264CapabilitiesEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264CapabilitiesEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionParametersAddInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionParametersAddInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionParametersCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264SessionParametersCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264PictureInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264PictureInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264PictureInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264PictureInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264MvcEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264MvcEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264MvcEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264MvcEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH264DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264DpbSlotInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH264DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH264DpbSlotInfoEXT* toTransform);
 
 #endif
 #ifdef VK_AMD_texture_gather_bias_lod
 void transform_tohost_VkTextureLODGatherFormatPropertiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTextureLODGatherFormatPropertiesAMD* toTransform);
 
 void transform_fromhost_VkTextureLODGatherFormatPropertiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTextureLODGatherFormatPropertiesAMD* toTransform);
 
 #endif
 #ifdef VK_AMD_shader_info
 void transform_tohost_VkShaderResourceUsageAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderResourceUsageAMD* toTransform);
 
 void transform_fromhost_VkShaderResourceUsageAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderResourceUsageAMD* toTransform);
 
 void transform_tohost_VkShaderStatisticsInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderStatisticsInfoAMD* toTransform);
 
 void transform_fromhost_VkShaderStatisticsInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderStatisticsInfoAMD* toTransform);
 
 #endif
@@ -4052,20 +4901,24 @@ void transform_fromhost_VkShaderStatisticsInfoAMD(
 #ifdef VK_GGP_stream_descriptor_surface
 void transform_tohost_VkStreamDescriptorSurfaceCreateInfoGGP(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStreamDescriptorSurfaceCreateInfoGGP* toTransform);
 
 void transform_fromhost_VkStreamDescriptorSurfaceCreateInfoGGP(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStreamDescriptorSurfaceCreateInfoGGP* toTransform);
 
 #endif
 #ifdef VK_NV_corner_sampled_image
 void transform_tohost_VkPhysicalDeviceCornerSampledImageFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCornerSampledImageFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCornerSampledImageFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCornerSampledImageFeaturesNV* toTransform);
 
 #endif
@@ -4074,76 +4927,92 @@ void transform_fromhost_VkPhysicalDeviceCornerSampledImageFeaturesNV(
 #ifdef VK_NV_external_memory_capabilities
 void transform_tohost_VkExternalImageFormatPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalImageFormatPropertiesNV* toTransform);
 
 void transform_fromhost_VkExternalImageFormatPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalImageFormatPropertiesNV* toTransform);
 
 #endif
 #ifdef VK_NV_external_memory
 void transform_tohost_VkExternalMemoryImageCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryImageCreateInfoNV* toTransform);
 
 void transform_fromhost_VkExternalMemoryImageCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalMemoryImageCreateInfoNV* toTransform);
 
 void transform_tohost_VkExportMemoryAllocateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryAllocateInfoNV* toTransform);
 
 void transform_fromhost_VkExportMemoryAllocateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryAllocateInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_external_memory_win32
 void transform_tohost_VkImportMemoryWin32HandleInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryWin32HandleInfoNV* toTransform);
 
 void transform_fromhost_VkImportMemoryWin32HandleInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryWin32HandleInfoNV* toTransform);
 
 void transform_tohost_VkExportMemoryWin32HandleInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryWin32HandleInfoNV* toTransform);
 
 void transform_fromhost_VkExportMemoryWin32HandleInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExportMemoryWin32HandleInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_win32_keyed_mutex
 void transform_tohost_VkWin32KeyedMutexAcquireReleaseInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32KeyedMutexAcquireReleaseInfoNV* toTransform);
 
 void transform_fromhost_VkWin32KeyedMutexAcquireReleaseInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWin32KeyedMutexAcquireReleaseInfoNV* toTransform);
 
 #endif
 #ifdef VK_EXT_validation_flags
 void transform_tohost_VkValidationFlagsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationFlagsEXT* toTransform);
 
 void transform_fromhost_VkValidationFlagsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationFlagsEXT* toTransform);
 
 #endif
 #ifdef VK_NN_vi_surface
 void transform_tohost_VkViSurfaceCreateInfoNN(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViSurfaceCreateInfoNN* toTransform);
 
 void transform_fromhost_VkViSurfaceCreateInfoNN(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViSurfaceCreateInfoNN* toTransform);
 
 #endif
@@ -4154,72 +5023,88 @@ void transform_fromhost_VkViSurfaceCreateInfoNN(
 #ifdef VK_EXT_texture_compression_astc_hdr
 void transform_tohost_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_astc_decode_mode
 void transform_tohost_VkImageViewASTCDecodeModeEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewASTCDecodeModeEXT* toTransform);
 
 void transform_fromhost_VkImageViewASTCDecodeModeEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageViewASTCDecodeModeEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceASTCDecodeFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceASTCDecodeFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceASTCDecodeFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceASTCDecodeFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_conditional_rendering
 void transform_tohost_VkConditionalRenderingBeginInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkConditionalRenderingBeginInfoEXT* toTransform);
 
 void transform_fromhost_VkConditionalRenderingBeginInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkConditionalRenderingBeginInfoEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceConditionalRenderingFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceConditionalRenderingFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceConditionalRenderingFeaturesEXT* toTransform);
 
 void transform_tohost_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceConditionalRenderingInfoEXT* toTransform);
 
 void transform_fromhost_VkCommandBufferInheritanceConditionalRenderingInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceConditionalRenderingInfoEXT* toTransform);
 
 #endif
 #ifdef VK_NV_clip_space_w_scaling
 void transform_tohost_VkViewportWScalingNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewportWScalingNV* toTransform);
 
 void transform_fromhost_VkViewportWScalingNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewportWScalingNV* toTransform);
 
 void transform_tohost_VkPipelineViewportWScalingStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportWScalingStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineViewportWScalingStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportWScalingStateCreateInfoNV* toTransform);
 
 #endif
@@ -4230,78 +5115,96 @@ void transform_fromhost_VkPipelineViewportWScalingStateCreateInfoNV(
 #ifdef VK_EXT_display_surface_counter
 void transform_tohost_VkSurfaceCapabilities2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilities2EXT* toTransform);
 
 void transform_fromhost_VkSurfaceCapabilities2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilities2EXT* toTransform);
 
 #endif
 #ifdef VK_EXT_display_control
 void transform_tohost_VkDisplayPowerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPowerInfoEXT* toTransform);
 
 void transform_fromhost_VkDisplayPowerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayPowerInfoEXT* toTransform);
 
 void transform_tohost_VkDeviceEventInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceEventInfoEXT* toTransform);
 
 void transform_fromhost_VkDeviceEventInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceEventInfoEXT* toTransform);
 
 void transform_tohost_VkDisplayEventInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayEventInfoEXT* toTransform);
 
 void transform_fromhost_VkDisplayEventInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayEventInfoEXT* toTransform);
 
 void transform_tohost_VkSwapchainCounterCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainCounterCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkSwapchainCounterCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainCounterCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_GOOGLE_display_timing
 void transform_tohost_VkRefreshCycleDurationGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRefreshCycleDurationGOOGLE* toTransform);
 
 void transform_fromhost_VkRefreshCycleDurationGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRefreshCycleDurationGOOGLE* toTransform);
 
 void transform_tohost_VkPastPresentationTimingGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPastPresentationTimingGOOGLE* toTransform);
 
 void transform_fromhost_VkPastPresentationTimingGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPastPresentationTimingGOOGLE* toTransform);
 
 void transform_tohost_VkPresentTimeGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentTimeGOOGLE* toTransform);
 
 void transform_fromhost_VkPresentTimeGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentTimeGOOGLE* toTransform);
 
 void transform_tohost_VkPresentTimesInfoGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentTimesInfoGOOGLE* toTransform);
 
 void transform_fromhost_VkPresentTimesInfoGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentTimesInfoGOOGLE* toTransform);
 
 #endif
@@ -4314,82 +5217,100 @@ void transform_fromhost_VkPresentTimesInfoGOOGLE(
 #ifdef VK_NVX_multiview_per_view_attributes
 void transform_tohost_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX* toTransform);
 
 #endif
 #ifdef VK_NV_viewport_swizzle
 void transform_tohost_VkViewportSwizzleNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewportSwizzleNV* toTransform);
 
 void transform_fromhost_VkViewportSwizzleNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkViewportSwizzleNV* toTransform);
 
 void transform_tohost_VkPipelineViewportSwizzleStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportSwizzleStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineViewportSwizzleStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportSwizzleStateCreateInfoNV* toTransform);
 
 #endif
 #ifdef VK_EXT_discard_rectangles
 void transform_tohost_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDiscardRectanglePropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDiscardRectanglePropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDiscardRectanglePropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineDiscardRectangleStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDiscardRectangleStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineDiscardRectangleStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineDiscardRectangleStateCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_conservative_rasterization
 void transform_tohost_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceConservativeRasterizationPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceConservativeRasterizationPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceConservativeRasterizationPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationConservativeStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationConservativeStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationConservativeStateCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_depth_clip_enable
 void transform_tohost_VkPhysicalDeviceDepthClipEnableFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDepthClipEnableFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDepthClipEnableFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDepthClipEnableFeaturesEXT* toTransform);
 
 void transform_tohost_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationDepthClipStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationDepthClipStateCreateInfoEXT* toTransform);
 
 #endif
@@ -4398,38 +5319,46 @@ void transform_fromhost_VkPipelineRasterizationDepthClipStateCreateInfoEXT(
 #ifdef VK_EXT_hdr_metadata
 void transform_tohost_VkXYColorEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXYColorEXT* toTransform);
 
 void transform_fromhost_VkXYColorEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkXYColorEXT* toTransform);
 
 void transform_tohost_VkHdrMetadataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkHdrMetadataEXT* toTransform);
 
 void transform_fromhost_VkHdrMetadataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkHdrMetadataEXT* toTransform);
 
 #endif
 #ifdef VK_MVK_ios_surface
 void transform_tohost_VkIOSSurfaceCreateInfoMVK(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIOSSurfaceCreateInfoMVK* toTransform);
 
 void transform_fromhost_VkIOSSurfaceCreateInfoMVK(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIOSSurfaceCreateInfoMVK* toTransform);
 
 #endif
 #ifdef VK_MVK_macos_surface
 void transform_tohost_VkMacOSSurfaceCreateInfoMVK(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMacOSSurfaceCreateInfoMVK* toTransform);
 
 void transform_fromhost_VkMacOSSurfaceCreateInfoMVK(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMacOSSurfaceCreateInfoMVK* toTransform);
 
 #endif
@@ -4442,100 +5371,124 @@ void transform_fromhost_VkMacOSSurfaceCreateInfoMVK(
 #ifdef VK_EXT_debug_utils
 void transform_tohost_VkDebugUtilsLabelEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsLabelEXT* toTransform);
 
 void transform_fromhost_VkDebugUtilsLabelEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsLabelEXT* toTransform);
 
 void transform_tohost_VkDebugUtilsObjectNameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsObjectNameInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugUtilsObjectNameInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsObjectNameInfoEXT* toTransform);
 
 void transform_tohost_VkDebugUtilsMessengerCallbackDataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsMessengerCallbackDataEXT* toTransform);
 
 void transform_fromhost_VkDebugUtilsMessengerCallbackDataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsMessengerCallbackDataEXT* toTransform);
 
 void transform_tohost_VkDebugUtilsMessengerCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsMessengerCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugUtilsMessengerCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsMessengerCreateInfoEXT* toTransform);
 
 void transform_tohost_VkDebugUtilsObjectTagInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsObjectTagInfoEXT* toTransform);
 
 void transform_fromhost_VkDebugUtilsObjectTagInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDebugUtilsObjectTagInfoEXT* toTransform);
 
 #endif
 #ifdef VK_ANDROID_external_memory_android_hardware_buffer
 void transform_tohost_VkAndroidHardwareBufferUsageANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferUsageANDROID* toTransform);
 
 void transform_fromhost_VkAndroidHardwareBufferUsageANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferUsageANDROID* toTransform);
 
 void transform_tohost_VkAndroidHardwareBufferPropertiesANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferPropertiesANDROID* toTransform);
 
 void transform_fromhost_VkAndroidHardwareBufferPropertiesANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferPropertiesANDROID* toTransform);
 
 void transform_tohost_VkAndroidHardwareBufferFormatPropertiesANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferFormatPropertiesANDROID* toTransform);
 
 void transform_fromhost_VkAndroidHardwareBufferFormatPropertiesANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferFormatPropertiesANDROID* toTransform);
 
 void transform_tohost_VkImportAndroidHardwareBufferInfoANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportAndroidHardwareBufferInfoANDROID* toTransform);
 
 void transform_fromhost_VkImportAndroidHardwareBufferInfoANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportAndroidHardwareBufferInfoANDROID* toTransform);
 
 void transform_tohost_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetAndroidHardwareBufferInfoANDROID* toTransform);
 
 void transform_fromhost_VkMemoryGetAndroidHardwareBufferInfoANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetAndroidHardwareBufferInfoANDROID* toTransform);
 
 void transform_tohost_VkExternalFormatANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalFormatANDROID* toTransform);
 
 void transform_fromhost_VkExternalFormatANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkExternalFormatANDROID* toTransform);
 
 void transform_tohost_VkAndroidHardwareBufferFormatProperties2ANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferFormatProperties2ANDROID* toTransform);
 
 void transform_fromhost_VkAndroidHardwareBufferFormatProperties2ANDROID(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAndroidHardwareBufferFormatProperties2ANDROID* toTransform);
 
 #endif
@@ -4558,34 +5511,42 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceSamplerFilterMinmaxProp
 #ifdef VK_EXT_inline_uniform_block
 void transform_tohost_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInlineUniformBlockFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceInlineUniformBlockFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInlineUniformBlockFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInlineUniformBlockPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceInlineUniformBlockPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInlineUniformBlockPropertiesEXT* toTransform);
 
 void transform_tohost_VkWriteDescriptorSetInlineUniformBlockEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetInlineUniformBlockEXT* toTransform);
 
 void transform_fromhost_VkWriteDescriptorSetInlineUniformBlockEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetInlineUniformBlockEXT* toTransform);
 
 void transform_tohost_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolInlineUniformBlockCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDescriptorPoolInlineUniformBlockCreateInfoEXT* toTransform);
 
 #endif
@@ -4594,112 +5555,138 @@ void transform_fromhost_VkDescriptorPoolInlineUniformBlockCreateInfoEXT(
 #ifdef VK_EXT_sample_locations
 void transform_tohost_VkSampleLocationEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSampleLocationEXT* toTransform);
 
 void transform_fromhost_VkSampleLocationEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSampleLocationEXT* toTransform);
 
 void transform_tohost_VkSampleLocationsInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSampleLocationsInfoEXT* toTransform);
 
 void transform_fromhost_VkSampleLocationsInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSampleLocationsInfoEXT* toTransform);
 
 void transform_tohost_VkAttachmentSampleLocationsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentSampleLocationsEXT* toTransform);
 
 void transform_fromhost_VkAttachmentSampleLocationsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAttachmentSampleLocationsEXT* toTransform);
 
 void transform_tohost_VkSubpassSampleLocationsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassSampleLocationsEXT* toTransform);
 
 void transform_fromhost_VkSubpassSampleLocationsEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassSampleLocationsEXT* toTransform);
 
 void transform_tohost_VkRenderPassSampleLocationsBeginInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassSampleLocationsBeginInfoEXT* toTransform);
 
 void transform_fromhost_VkRenderPassSampleLocationsBeginInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassSampleLocationsBeginInfoEXT* toTransform);
 
 void transform_tohost_VkPipelineSampleLocationsStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineSampleLocationsStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineSampleLocationsStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineSampleLocationsStateCreateInfoEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSampleLocationsPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSampleLocationsPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSampleLocationsPropertiesEXT* toTransform);
 
 void transform_tohost_VkMultisamplePropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultisamplePropertiesEXT* toTransform);
 
 void transform_fromhost_VkMultisamplePropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultisamplePropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_blend_operation_advanced
 void transform_tohost_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendAdvancedStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineColorBlendAdvancedStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorBlendAdvancedStateCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_NV_fragment_coverage_to_color
 void transform_tohost_VkPipelineCoverageToColorStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageToColorStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineCoverageToColorStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageToColorStateCreateInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_framebuffer_mixed_samples
 void transform_tohost_VkPipelineCoverageModulationStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageModulationStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineCoverageModulationStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageModulationStateCreateInfoNV* toTransform);
 
 #endif
@@ -4708,18 +5695,22 @@ void transform_fromhost_VkPipelineCoverageModulationStateCreateInfoNV(
 #ifdef VK_NV_shader_sm_builtins
 void transform_tohost_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSMBuiltinsPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderSMBuiltinsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSMBuiltinsPropertiesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSMBuiltinsFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderSMBuiltinsFeaturesNV* toTransform);
 
 #endif
@@ -4728,84 +5719,104 @@ void transform_fromhost_VkPhysicalDeviceShaderSMBuiltinsFeaturesNV(
 #ifdef VK_EXT_image_drm_format_modifier
 void transform_tohost_VkDrmFormatModifierPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesEXT* toTransform);
 
 void transform_fromhost_VkDrmFormatModifierPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesEXT* toTransform);
 
 void transform_tohost_VkDrmFormatModifierPropertiesListEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesListEXT* toTransform);
 
 void transform_fromhost_VkDrmFormatModifierPropertiesListEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesListEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageDrmFormatModifierInfoEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceImageDrmFormatModifierInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageDrmFormatModifierInfoEXT* toTransform);
 
 void transform_tohost_VkImageDrmFormatModifierListCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierListCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkImageDrmFormatModifierListCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierListCreateInfoEXT* toTransform);
 
 void transform_tohost_VkImageDrmFormatModifierExplicitCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierExplicitCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkImageDrmFormatModifierExplicitCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierExplicitCreateInfoEXT* toTransform);
 
 void transform_tohost_VkImageDrmFormatModifierPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierPropertiesEXT* toTransform);
 
 void transform_fromhost_VkImageDrmFormatModifierPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageDrmFormatModifierPropertiesEXT* toTransform);
 
 void transform_tohost_VkDrmFormatModifierProperties2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierProperties2EXT* toTransform);
 
 void transform_fromhost_VkDrmFormatModifierProperties2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierProperties2EXT* toTransform);
 
 void transform_tohost_VkDrmFormatModifierPropertiesList2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesList2EXT* toTransform);
 
 void transform_fromhost_VkDrmFormatModifierPropertiesList2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrmFormatModifierPropertiesList2EXT* toTransform);
 
 #endif
 #ifdef VK_EXT_validation_cache
 void transform_tohost_VkValidationCacheCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationCacheCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkValidationCacheCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationCacheCreateInfoEXT* toTransform);
 
 void transform_tohost_VkShaderModuleValidationCacheCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderModuleValidationCacheCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkShaderModuleValidationCacheCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShaderModuleValidationCacheCreateInfoEXT* toTransform);
 
 #endif
@@ -4836,164 +5847,204 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkDescriptorSetVariableDescriptorCountL
 #ifdef VK_NV_shading_rate_image
 void transform_tohost_VkShadingRatePaletteNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShadingRatePaletteNV* toTransform);
 
 void transform_fromhost_VkShadingRatePaletteNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkShadingRatePaletteNV* toTransform);
 
 void transform_tohost_VkPipelineViewportShadingRateImageStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportShadingRateImageStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineViewportShadingRateImageStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportShadingRateImageStateCreateInfoNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShadingRateImageFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShadingRateImageFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShadingRateImageFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShadingRateImageFeaturesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceShadingRateImagePropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShadingRateImagePropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShadingRateImagePropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShadingRateImagePropertiesNV* toTransform);
 
 void transform_tohost_VkCoarseSampleLocationNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCoarseSampleLocationNV* toTransform);
 
 void transform_fromhost_VkCoarseSampleLocationNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCoarseSampleLocationNV* toTransform);
 
 void transform_tohost_VkCoarseSampleOrderCustomNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCoarseSampleOrderCustomNV* toTransform);
 
 void transform_fromhost_VkCoarseSampleOrderCustomNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCoarseSampleOrderCustomNV* toTransform);
 
 void transform_tohost_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportCoarseSampleOrderStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportCoarseSampleOrderStateCreateInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_ray_tracing
 void transform_tohost_VkRayTracingShaderGroupCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingShaderGroupCreateInfoNV* toTransform);
 
 void transform_fromhost_VkRayTracingShaderGroupCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingShaderGroupCreateInfoNV* toTransform);
 
 void transform_tohost_VkRayTracingPipelineCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineCreateInfoNV* toTransform);
 
 void transform_fromhost_VkRayTracingPipelineCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineCreateInfoNV* toTransform);
 
 void transform_tohost_VkGeometryTrianglesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryTrianglesNV* toTransform);
 
 void transform_fromhost_VkGeometryTrianglesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryTrianglesNV* toTransform);
 
 void transform_tohost_VkGeometryAABBNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryAABBNV* toTransform);
 
 void transform_fromhost_VkGeometryAABBNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryAABBNV* toTransform);
 
 void transform_tohost_VkGeometryDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryDataNV* toTransform);
 
 void transform_fromhost_VkGeometryDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryDataNV* toTransform);
 
 void transform_tohost_VkGeometryNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryNV* toTransform);
 
 void transform_fromhost_VkGeometryNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeometryNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureInfoNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureInfoNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureCreateInfoNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureCreateInfoNV* toTransform);
 
 void transform_tohost_VkBindAccelerationStructureMemoryInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindAccelerationStructureMemoryInfoNV* toTransform);
 
 void transform_fromhost_VkBindAccelerationStructureMemoryInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindAccelerationStructureMemoryInfoNV* toTransform);
 
 void transform_tohost_VkWriteDescriptorSetAccelerationStructureNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetAccelerationStructureNV* toTransform);
 
 void transform_fromhost_VkWriteDescriptorSetAccelerationStructureNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetAccelerationStructureNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureMemoryRequirementsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMemoryRequirementsInfoNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureMemoryRequirementsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMemoryRequirementsInfoNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceRayTracingPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRayTracingPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPropertiesNV* toTransform);
 
 void transform_tohost_VkTransformMatrixKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTransformMatrixKHR* toTransform);
 
 void transform_fromhost_VkTransformMatrixKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTransformMatrixKHR* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkTransformMatrixKHR, transform_tohost_VkTransformMatrixNV)
@@ -5002,10 +6053,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkTransformMatrixKHR, transform_fromhos
 
 void transform_tohost_VkAabbPositionsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAabbPositionsKHR* toTransform);
 
 void transform_fromhost_VkAabbPositionsKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAabbPositionsKHR* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkAabbPositionsKHR, transform_tohost_VkAabbPositionsNV)
@@ -5014,10 +6067,12 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkAabbPositionsKHR, transform_fromhost_
 
 void transform_tohost_VkAccelerationStructureInstanceKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureInstanceKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureInstanceKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureInstanceKHR* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkAccelerationStructureInstanceKHR, transform_tohost_VkAccelerationStructureInstanceNV)
@@ -5028,36 +6083,44 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkAccelerationStructureInstanceKHR, tra
 #ifdef VK_NV_representative_fragment_test
 void transform_tohost_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV* toTransform);
 
 void transform_tohost_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRepresentativeFragmentTestStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineRepresentativeFragmentTestStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRepresentativeFragmentTestStateCreateInfoNV* toTransform);
 
 #endif
 #ifdef VK_EXT_filter_cubic
 void transform_tohost_VkPhysicalDeviceImageViewImageFormatInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageViewImageFormatInfoEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceImageViewImageFormatInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageViewImageFormatInfoEXT* toTransform);
 
 void transform_tohost_VkFilterCubicImageViewImageFormatPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFilterCubicImageViewImageFormatPropertiesEXT* toTransform);
 
 void transform_fromhost_VkFilterCubicImageViewImageFormatPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFilterCubicImageViewImageFormatPropertiesEXT* toTransform);
 
 #endif
@@ -5066,36 +6129,44 @@ void transform_fromhost_VkFilterCubicImageViewImageFormatPropertiesEXT(
 #ifdef VK_EXT_global_priority
 void transform_tohost_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueGlobalPriorityCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDeviceQueueGlobalPriorityCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceQueueGlobalPriorityCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_external_memory_host
 void transform_tohost_VkImportMemoryHostPointerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryHostPointerInfoEXT* toTransform);
 
 void transform_fromhost_VkImportMemoryHostPointerInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryHostPointerInfoEXT* toTransform);
 
 void transform_tohost_VkMemoryHostPointerPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryHostPointerPropertiesEXT* toTransform);
 
 void transform_fromhost_VkMemoryHostPointerPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryHostPointerPropertiesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalMemoryHostPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalMemoryHostPropertiesEXT* toTransform);
 
 #endif
@@ -5104,160 +6175,196 @@ void transform_fromhost_VkPhysicalDeviceExternalMemoryHostPropertiesEXT(
 #ifdef VK_AMD_pipeline_compiler_control
 void transform_tohost_VkPipelineCompilerControlCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCompilerControlCreateInfoAMD* toTransform);
 
 void transform_fromhost_VkPipelineCompilerControlCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCompilerControlCreateInfoAMD* toTransform);
 
 #endif
 #ifdef VK_EXT_calibrated_timestamps
 void transform_tohost_VkCalibratedTimestampInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCalibratedTimestampInfoEXT* toTransform);
 
 void transform_fromhost_VkCalibratedTimestampInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCalibratedTimestampInfoEXT* toTransform);
 
 #endif
 #ifdef VK_AMD_shader_core_properties
 void transform_tohost_VkPhysicalDeviceShaderCorePropertiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderCorePropertiesAMD* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderCorePropertiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderCorePropertiesAMD* toTransform);
 
 #endif
 #ifdef VK_EXT_video_decode_h265
 void transform_tohost_VkVideoDecodeH265ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265ProfileEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265ProfileEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265ProfileEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265CapabilitiesEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265CapabilitiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265CapabilitiesEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265SessionCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionParametersAddInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265SessionParametersAddInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionParametersAddInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionParametersCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265SessionParametersCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265SessionParametersCreateInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265PictureInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265PictureInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265PictureInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265PictureInfoEXT* toTransform);
 
 void transform_tohost_VkVideoDecodeH265DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265DpbSlotInfoEXT* toTransform);
 
 void transform_fromhost_VkVideoDecodeH265DpbSlotInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVideoDecodeH265DpbSlotInfoEXT* toTransform);
 
 #endif
 #ifdef VK_AMD_memory_overallocation_behavior
 void transform_tohost_VkDeviceMemoryOverallocationCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryOverallocationCreateInfoAMD* toTransform);
 
 void transform_fromhost_VkDeviceMemoryOverallocationCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryOverallocationCreateInfoAMD* toTransform);
 
 #endif
 #ifdef VK_EXT_vertex_attribute_divisor
 void transform_tohost_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexAttributeDivisorPropertiesEXT* toTransform);
 
 void transform_tohost_VkVertexInputBindingDivisorDescriptionEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDivisorDescriptionEXT* toTransform);
 
 void transform_fromhost_VkVertexInputBindingDivisorDescriptionEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDivisorDescriptionEXT* toTransform);
 
 void transform_tohost_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineVertexInputDivisorStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineVertexInputDivisorStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineVertexInputDivisorStateCreateInfoEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_GGP_frame_token
 void transform_tohost_VkPresentFrameTokenGGP(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentFrameTokenGGP* toTransform);
 
 void transform_fromhost_VkPresentFrameTokenGGP(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPresentFrameTokenGGP* toTransform);
 
 #endif
 #ifdef VK_EXT_pipeline_creation_feedback
 void transform_tohost_VkPipelineCreationFeedbackEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCreationFeedbackEXT* toTransform);
 
 void transform_fromhost_VkPipelineCreationFeedbackEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCreationFeedbackEXT* toTransform);
 
 void transform_tohost_VkPipelineCreationFeedbackCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCreationFeedbackCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineCreationFeedbackCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCreationFeedbackCreateInfoEXT* toTransform);
 
 #endif
@@ -5266,136 +6373,166 @@ void transform_fromhost_VkPipelineCreationFeedbackCreateInfoEXT(
 #ifdef VK_NV_compute_shader_derivatives
 void transform_tohost_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceComputeShaderDerivativesFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceComputeShaderDerivativesFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_NV_mesh_shader
 void transform_tohost_VkPhysicalDeviceMeshShaderFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMeshShaderFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMeshShaderFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMeshShaderFeaturesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMeshShaderPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMeshShaderPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMeshShaderPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMeshShaderPropertiesNV* toTransform);
 
 void transform_tohost_VkDrawMeshTasksIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawMeshTasksIndirectCommandNV* toTransform);
 
 void transform_fromhost_VkDrawMeshTasksIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDrawMeshTasksIndirectCommandNV* toTransform);
 
 #endif
 #ifdef VK_NV_fragment_shader_barycentric
 void transform_tohost_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_NV_shader_image_footprint
 void transform_tohost_VkPhysicalDeviceShaderImageFootprintFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderImageFootprintFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderImageFootprintFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderImageFootprintFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_NV_scissor_exclusive
 void transform_tohost_VkPipelineViewportExclusiveScissorStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportExclusiveScissorStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineViewportExclusiveScissorStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineViewportExclusiveScissorStateCreateInfoNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExclusiveScissorFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExclusiveScissorFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExclusiveScissorFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExclusiveScissorFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_NV_device_diagnostic_checkpoints
 void transform_tohost_VkQueueFamilyCheckpointPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyCheckpointPropertiesNV* toTransform);
 
 void transform_fromhost_VkQueueFamilyCheckpointPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyCheckpointPropertiesNV* toTransform);
 
 void transform_tohost_VkCheckpointDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCheckpointDataNV* toTransform);
 
 void transform_fromhost_VkCheckpointDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCheckpointDataNV* toTransform);
 
 #endif
 #ifdef VK_INTEL_shader_integer_functions2
 void transform_tohost_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL* toTransform);
 
 #endif
 #ifdef VK_INTEL_performance_query
 void transform_tohost_VkPerformanceValueDataINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceValueDataINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceValueDataINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceValueDataINTEL* toTransform);
 
 void transform_tohost_VkPerformanceValueINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceValueINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceValueINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceValueINTEL* toTransform);
 
 void transform_tohost_VkInitializePerformanceApiInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInitializePerformanceApiInfoINTEL* toTransform);
 
 void transform_fromhost_VkInitializePerformanceApiInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkInitializePerformanceApiInfoINTEL* toTransform);
 
 void transform_tohost_VkQueryPoolPerformanceQueryCreateInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolPerformanceQueryCreateInfoINTEL* toTransform);
 
 void transform_fromhost_VkQueryPoolPerformanceQueryCreateInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueryPoolPerformanceQueryCreateInfoINTEL* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkQueryPoolPerformanceQueryCreateInfoINTEL, transform_tohost_VkQueryPoolCreateInfoINTEL)
@@ -5404,108 +6541,132 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkQueryPoolPerformanceQueryCreateInfoIN
 
 void transform_tohost_VkPerformanceMarkerInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceMarkerInfoINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceMarkerInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceMarkerInfoINTEL* toTransform);
 
 void transform_tohost_VkPerformanceStreamMarkerInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceStreamMarkerInfoINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceStreamMarkerInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceStreamMarkerInfoINTEL* toTransform);
 
 void transform_tohost_VkPerformanceOverrideInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceOverrideInfoINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceOverrideInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceOverrideInfoINTEL* toTransform);
 
 void transform_tohost_VkPerformanceConfigurationAcquireInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceConfigurationAcquireInfoINTEL* toTransform);
 
 void transform_fromhost_VkPerformanceConfigurationAcquireInfoINTEL(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPerformanceConfigurationAcquireInfoINTEL* toTransform);
 
 #endif
 #ifdef VK_EXT_pci_bus_info
 void transform_tohost_VkPhysicalDevicePCIBusInfoPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePCIBusInfoPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePCIBusInfoPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePCIBusInfoPropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_AMD_display_native_hdr
 void transform_tohost_VkDisplayNativeHdrSurfaceCapabilitiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayNativeHdrSurfaceCapabilitiesAMD* toTransform);
 
 void transform_fromhost_VkDisplayNativeHdrSurfaceCapabilitiesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDisplayNativeHdrSurfaceCapabilitiesAMD* toTransform);
 
 void transform_tohost_VkSwapchainDisplayNativeHdrCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainDisplayNativeHdrCreateInfoAMD* toTransform);
 
 void transform_fromhost_VkSwapchainDisplayNativeHdrCreateInfoAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSwapchainDisplayNativeHdrCreateInfoAMD* toTransform);
 
 #endif
 #ifdef VK_FUCHSIA_imagepipe_surface
 void transform_tohost_VkImagePipeSurfaceCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImagePipeSurfaceCreateInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkImagePipeSurfaceCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImagePipeSurfaceCreateInfoFUCHSIA* toTransform);
 
 #endif
 #ifdef VK_EXT_metal_surface
 void transform_tohost_VkMetalSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMetalSurfaceCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkMetalSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMetalSurfaceCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_fragment_density_map
 void transform_tohost_VkPhysicalDeviceFragmentDensityMapFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMapFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentDensityMapFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMapFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentDensityMapPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMapPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentDensityMapPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMapPropertiesEXT* toTransform);
 
 void transform_tohost_VkRenderPassFragmentDensityMapCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassFragmentDensityMapCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkRenderPassFragmentDensityMapCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassFragmentDensityMapCreateInfoEXT* toTransform);
 
 #endif
@@ -5522,104 +6683,126 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceScalarBlockLayoutFeatur
 #ifdef VK_EXT_subgroup_size_control
 void transform_tohost_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupSizeControlFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupSizeControlFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupSizeControlPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubgroupSizeControlPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_AMD_shader_core_properties2
 void transform_tohost_VkPhysicalDeviceShaderCoreProperties2AMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderCoreProperties2AMD* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderCoreProperties2AMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderCoreProperties2AMD* toTransform);
 
 #endif
 #ifdef VK_AMD_device_coherent_memory
 void transform_tohost_VkPhysicalDeviceCoherentMemoryFeaturesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCoherentMemoryFeaturesAMD* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCoherentMemoryFeaturesAMD(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCoherentMemoryFeaturesAMD* toTransform);
 
 #endif
 #ifdef VK_EXT_shader_image_atomic_int64
 void transform_tohost_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_memory_budget
 void transform_tohost_VkPhysicalDeviceMemoryBudgetPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryBudgetPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMemoryBudgetPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryBudgetPropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_memory_priority
 void transform_tohost_VkPhysicalDeviceMemoryPriorityFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryPriorityFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMemoryPriorityFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMemoryPriorityFeaturesEXT* toTransform);
 
 void transform_tohost_VkMemoryPriorityAllocateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryPriorityAllocateInfoEXT* toTransform);
 
 void transform_fromhost_VkMemoryPriorityAllocateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryPriorityAllocateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_NV_dedicated_allocation_image_aliasing
 void transform_tohost_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_EXT_buffer_device_address
 void transform_tohost_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBufferDeviceAddressFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBufferDeviceAddressFeaturesEXT* toTransform);
 
 DEFINE_ALIAS_FUNCTION(transform_tohost_VkPhysicalDeviceBufferDeviceAddressFeaturesEXT, transform_tohost_VkPhysicalDeviceBufferAddressFeaturesEXT)
@@ -5632,20 +6815,24 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkBufferDeviceAddressInfo, transform_fr
 
 void transform_tohost_VkBufferDeviceAddressCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferDeviceAddressCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkBufferDeviceAddressCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferDeviceAddressCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_tooling_info
 void transform_tohost_VkPhysicalDeviceToolPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceToolPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceToolPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceToolPropertiesEXT* toTransform);
 
 #endif
@@ -5658,180 +6845,220 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkImageStencilUsageCreateInfo, transfor
 #ifdef VK_EXT_validation_features
 void transform_tohost_VkValidationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationFeaturesEXT* toTransform);
 
 void transform_fromhost_VkValidationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkValidationFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_NV_cooperative_matrix
 void transform_tohost_VkCooperativeMatrixPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCooperativeMatrixPropertiesNV* toTransform);
 
 void transform_fromhost_VkCooperativeMatrixPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCooperativeMatrixPropertiesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceCooperativeMatrixFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCooperativeMatrixFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCooperativeMatrixFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCooperativeMatrixFeaturesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCooperativeMatrixPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCooperativeMatrixPropertiesNV* toTransform);
 
 #endif
 #ifdef VK_NV_coverage_reduction_mode
 void transform_tohost_VkPhysicalDeviceCoverageReductionModeFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCoverageReductionModeFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCoverageReductionModeFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCoverageReductionModeFeaturesNV* toTransform);
 
 void transform_tohost_VkPipelineCoverageReductionStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageReductionStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineCoverageReductionStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineCoverageReductionStateCreateInfoNV* toTransform);
 
 void transform_tohost_VkFramebufferMixedSamplesCombinationNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferMixedSamplesCombinationNV* toTransform);
 
 void transform_fromhost_VkFramebufferMixedSamplesCombinationNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkFramebufferMixedSamplesCombinationNV* toTransform);
 
 #endif
 #ifdef VK_EXT_fragment_shader_interlock
 void transform_tohost_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_ycbcr_image_arrays
 void transform_tohost_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_provoking_vertex
 void transform_tohost_VkPhysicalDeviceProvokingVertexFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProvokingVertexFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProvokingVertexFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProvokingVertexFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceProvokingVertexPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProvokingVertexPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceProvokingVertexPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceProvokingVertexPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineRasterizationProvokingVertexStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationProvokingVertexStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationProvokingVertexStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationProvokingVertexStateCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_full_screen_exclusive
 void transform_tohost_VkSurfaceFullScreenExclusiveInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFullScreenExclusiveInfoEXT* toTransform);
 
 void transform_fromhost_VkSurfaceFullScreenExclusiveInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFullScreenExclusiveInfoEXT* toTransform);
 
 void transform_tohost_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilitiesFullScreenExclusiveEXT* toTransform);
 
 void transform_fromhost_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceCapabilitiesFullScreenExclusiveEXT* toTransform);
 
 void transform_tohost_VkSurfaceFullScreenExclusiveWin32InfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFullScreenExclusiveWin32InfoEXT* toTransform);
 
 void transform_fromhost_VkSurfaceFullScreenExclusiveWin32InfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSurfaceFullScreenExclusiveWin32InfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_headless_surface
 void transform_tohost_VkHeadlessSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkHeadlessSurfaceCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkHeadlessSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkHeadlessSurfaceCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_line_rasterization
 void transform_tohost_VkPhysicalDeviceLineRasterizationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLineRasterizationFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceLineRasterizationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLineRasterizationFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceLineRasterizationPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLineRasterizationPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceLineRasterizationPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceLineRasterizationPropertiesEXT* toTransform);
 
 void transform_tohost_VkPipelineRasterizationLineStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationLineStateCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineRasterizationLineStateCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineRasterizationLineStateCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_shader_atomic_float
 void transform_tohost_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicFloatFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicFloatFeaturesEXT* toTransform);
 
 #endif
@@ -5844,226 +7071,278 @@ DEFINE_ALIAS_FUNCTION(transform_fromhost_VkPhysicalDeviceHostQueryResetFeatures,
 #ifdef VK_EXT_index_type_uint8
 void transform_tohost_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceIndexTypeUint8FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceIndexTypeUint8FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceIndexTypeUint8FeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_extended_dynamic_state
 void transform_tohost_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExtendedDynamicStateFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExtendedDynamicStateFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExtendedDynamicStateFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_shader_atomic_float2
 void transform_tohost_VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_shader_demote_to_helper_invocation
 void transform_tohost_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_NV_device_generated_commands
 void transform_tohost_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV* toTransform);
 
 void transform_tohost_VkGraphicsShaderGroupCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsShaderGroupCreateInfoNV* toTransform);
 
 void transform_fromhost_VkGraphicsShaderGroupCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsShaderGroupCreateInfoNV* toTransform);
 
 void transform_tohost_VkGraphicsPipelineShaderGroupsCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsPipelineShaderGroupsCreateInfoNV* toTransform);
 
 void transform_fromhost_VkGraphicsPipelineShaderGroupsCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGraphicsPipelineShaderGroupsCreateInfoNV* toTransform);
 
 void transform_tohost_VkBindShaderGroupIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindShaderGroupIndirectCommandNV* toTransform);
 
 void transform_fromhost_VkBindShaderGroupIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindShaderGroupIndirectCommandNV* toTransform);
 
 void transform_tohost_VkBindIndexBufferIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindIndexBufferIndirectCommandNV* toTransform);
 
 void transform_fromhost_VkBindIndexBufferIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindIndexBufferIndirectCommandNV* toTransform);
 
 void transform_tohost_VkBindVertexBufferIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindVertexBufferIndirectCommandNV* toTransform);
 
 void transform_fromhost_VkBindVertexBufferIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBindVertexBufferIndirectCommandNV* toTransform);
 
 void transform_tohost_VkSetStateFlagsIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSetStateFlagsIndirectCommandNV* toTransform);
 
 void transform_fromhost_VkSetStateFlagsIndirectCommandNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSetStateFlagsIndirectCommandNV* toTransform);
 
 void transform_tohost_VkIndirectCommandsStreamNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsStreamNV* toTransform);
 
 void transform_fromhost_VkIndirectCommandsStreamNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsStreamNV* toTransform);
 
 void transform_tohost_VkIndirectCommandsLayoutTokenNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsLayoutTokenNV* toTransform);
 
 void transform_fromhost_VkIndirectCommandsLayoutTokenNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsLayoutTokenNV* toTransform);
 
 void transform_tohost_VkIndirectCommandsLayoutCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsLayoutCreateInfoNV* toTransform);
 
 void transform_fromhost_VkIndirectCommandsLayoutCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkIndirectCommandsLayoutCreateInfoNV* toTransform);
 
 void transform_tohost_VkGeneratedCommandsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeneratedCommandsInfoNV* toTransform);
 
 void transform_fromhost_VkGeneratedCommandsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeneratedCommandsInfoNV* toTransform);
 
 void transform_tohost_VkGeneratedCommandsMemoryRequirementsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeneratedCommandsMemoryRequirementsInfoNV* toTransform);
 
 void transform_fromhost_VkGeneratedCommandsMemoryRequirementsInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkGeneratedCommandsMemoryRequirementsInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_inherited_viewport_scissor
 void transform_tohost_VkPhysicalDeviceInheritedViewportScissorFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInheritedViewportScissorFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceInheritedViewportScissorFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInheritedViewportScissorFeaturesNV* toTransform);
 
 void transform_tohost_VkCommandBufferInheritanceViewportScissorInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceViewportScissorInfoNV* toTransform);
 
 void transform_fromhost_VkCommandBufferInheritanceViewportScissorInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceViewportScissorInfoNV* toTransform);
 
 #endif
 #ifdef VK_EXT_texel_buffer_alignment
 void transform_tohost_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_QCOM_render_pass_transform
 void transform_tohost_VkRenderPassTransformBeginInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassTransformBeginInfoQCOM* toTransform);
 
 void transform_fromhost_VkRenderPassTransformBeginInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRenderPassTransformBeginInfoQCOM* toTransform);
 
 void transform_tohost_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceRenderPassTransformInfoQCOM* toTransform);
 
 void transform_fromhost_VkCommandBufferInheritanceRenderPassTransformInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCommandBufferInheritanceRenderPassTransformInfoQCOM* toTransform);
 
 #endif
 #ifdef VK_EXT_device_memory_report
 void transform_tohost_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceMemoryReportFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDeviceMemoryReportFeaturesEXT* toTransform);
 
 void transform_tohost_VkDeviceMemoryReportCallbackDataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryReportCallbackDataEXT* toTransform);
 
 void transform_fromhost_VkDeviceMemoryReportCallbackDataEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceMemoryReportCallbackDataEXT* toTransform);
 
 void transform_tohost_VkDeviceDeviceMemoryReportCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceDeviceMemoryReportCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDeviceDeviceMemoryReportCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceDeviceMemoryReportCreateInfoEXT* toTransform);
 
 #endif
@@ -6072,44 +7351,54 @@ void transform_fromhost_VkDeviceDeviceMemoryReportCreateInfoEXT(
 #ifdef VK_EXT_robustness2
 void transform_tohost_VkPhysicalDeviceRobustness2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRobustness2FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRobustness2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRobustness2FeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceRobustness2PropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRobustness2PropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRobustness2PropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRobustness2PropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_custom_border_color
 void transform_tohost_VkSamplerCustomBorderColorCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerCustomBorderColorCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkSamplerCustomBorderColorCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerCustomBorderColorCreateInfoEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceCustomBorderColorPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCustomBorderColorPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCustomBorderColorPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCustomBorderColorPropertiesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCustomBorderColorFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceCustomBorderColorFeaturesEXT* toTransform);
 
 #endif
@@ -6118,54 +7407,66 @@ void transform_fromhost_VkPhysicalDeviceCustomBorderColorFeaturesEXT(
 #ifdef VK_EXT_private_data
 void transform_tohost_VkPhysicalDevicePrivateDataFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePrivateDataFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePrivateDataFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePrivateDataFeaturesEXT* toTransform);
 
 void transform_tohost_VkDevicePrivateDataCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDevicePrivateDataCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDevicePrivateDataCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDevicePrivateDataCreateInfoEXT* toTransform);
 
 void transform_tohost_VkPrivateDataSlotCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPrivateDataSlotCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPrivateDataSlotCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPrivateDataSlotCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_pipeline_creation_cache_control
 void transform_tohost_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_NV_device_diagnostics_config
 void transform_tohost_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDiagnosticsConfigFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDiagnosticsConfigFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDiagnosticsConfigFeaturesNV* toTransform);
 
 void transform_tohost_VkDeviceDiagnosticsConfigCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceDiagnosticsConfigCreateInfoNV* toTransform);
 
 void transform_fromhost_VkDeviceDiagnosticsConfigCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceDiagnosticsConfigCreateInfoNV* toTransform);
 
 #endif
@@ -6174,168 +7475,206 @@ void transform_fromhost_VkDeviceDiagnosticsConfigCreateInfoNV(
 #ifdef VK_NV_fragment_shading_rate_enums
 void transform_tohost_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentShadingRateEnumsPropertiesNV* toTransform);
 
 void transform_tohost_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineFragmentShadingRateEnumStateCreateInfoNV* toTransform);
 
 void transform_fromhost_VkPipelineFragmentShadingRateEnumStateCreateInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineFragmentShadingRateEnumStateCreateInfoNV* toTransform);
 
 #endif
 #ifdef VK_NV_ray_tracing_motion_blur
 void transform_tohost_VkDeviceOrHostAddressConstKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceOrHostAddressConstKHR* toTransform);
 
 void transform_fromhost_VkDeviceOrHostAddressConstKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceOrHostAddressConstKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryMotionTrianglesDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryMotionTrianglesDataNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryMotionTrianglesDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryMotionTrianglesDataNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureMotionInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInfoNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureMotionInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInfoNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureMatrixMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMatrixMotionInstanceNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureMatrixMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMatrixMotionInstanceNV* toTransform);
 
 void transform_tohost_VkSRTDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSRTDataNV* toTransform);
 
 void transform_fromhost_VkSRTDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSRTDataNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureSRTMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureSRTMotionInstanceNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureSRTMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureSRTMotionInstanceNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureMotionInstanceDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInstanceDataNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureMotionInstanceDataNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInstanceDataNV* toTransform);
 
 void transform_tohost_VkAccelerationStructureMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInstanceNV* toTransform);
 
 void transform_fromhost_VkAccelerationStructureMotionInstanceNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureMotionInstanceNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceRayTracingMotionBlurFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingMotionBlurFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRayTracingMotionBlurFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingMotionBlurFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_EXT_ycbcr_2plane_444_formats
 void transform_tohost_VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_fragment_density_map2
 void transform_tohost_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMap2FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMap2FeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMap2PropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceFragmentDensityMap2PropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_QCOM_rotated_copy_commands
 void transform_tohost_VkCopyCommandTransformInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyCommandTransformInfoQCOM* toTransform);
 
 void transform_fromhost_VkCopyCommandTransformInfoQCOM(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyCommandTransformInfoQCOM* toTransform);
 
 #endif
 #ifdef VK_EXT_image_robustness
 void transform_tohost_VkPhysicalDeviceImageRobustnessFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageRobustnessFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceImageRobustnessFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceImageRobustnessFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_4444_formats
 void transform_tohost_VkPhysicalDevice4444FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice4444FormatsFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevice4444FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevice4444FormatsFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_rgba10x6_formats
 void transform_tohost_VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT* toTransform);
 
 #endif
@@ -6344,378 +7683,464 @@ void transform_fromhost_VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT(
 #ifdef VK_EXT_directfb_surface
 void transform_tohost_VkDirectFBSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDirectFBSurfaceCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkDirectFBSurfaceCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDirectFBSurfaceCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_VALVE_mutable_descriptor_type
 void transform_tohost_VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE* toTransform);
 
 void transform_tohost_VkMutableDescriptorTypeListVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMutableDescriptorTypeListVALVE* toTransform);
 
 void transform_fromhost_VkMutableDescriptorTypeListVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMutableDescriptorTypeListVALVE* toTransform);
 
 void transform_tohost_VkMutableDescriptorTypeCreateInfoVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMutableDescriptorTypeCreateInfoVALVE* toTransform);
 
 void transform_fromhost_VkMutableDescriptorTypeCreateInfoVALVE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMutableDescriptorTypeCreateInfoVALVE* toTransform);
 
 #endif
 #ifdef VK_EXT_vertex_input_dynamic_state
 void transform_tohost_VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT* toTransform);
 
 void transform_tohost_VkVertexInputBindingDescription2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDescription2EXT* toTransform);
 
 void transform_fromhost_VkVertexInputBindingDescription2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputBindingDescription2EXT* toTransform);
 
 void transform_tohost_VkVertexInputAttributeDescription2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputAttributeDescription2EXT* toTransform);
 
 void transform_fromhost_VkVertexInputAttributeDescription2EXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkVertexInputAttributeDescription2EXT* toTransform);
 
 #endif
 #ifdef VK_EXT_physical_device_drm
 void transform_tohost_VkPhysicalDeviceDrmPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDrmPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceDrmPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceDrmPropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_primitive_topology_list_restart
 void transform_tohost_VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_FUCHSIA_external_memory
 void transform_tohost_VkImportMemoryZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkImportMemoryZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkMemoryZirconHandlePropertiesFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryZirconHandlePropertiesFUCHSIA* toTransform);
 
 void transform_fromhost_VkMemoryZirconHandlePropertiesFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryZirconHandlePropertiesFUCHSIA* toTransform);
 
 void transform_tohost_VkMemoryGetZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkMemoryGetZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetZirconHandleInfoFUCHSIA* toTransform);
 
 #endif
 #ifdef VK_FUCHSIA_external_semaphore
 void transform_tohost_VkImportSemaphoreZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkImportSemaphoreZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportSemaphoreZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkSemaphoreGetZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetZirconHandleInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkSemaphoreGetZirconHandleInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSemaphoreGetZirconHandleInfoFUCHSIA* toTransform);
 
 #endif
 #ifdef VK_FUCHSIA_buffer_collection
 void transform_tohost_VkBufferCollectionCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionCreateInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferCollectionCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionCreateInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkImportMemoryBufferCollectionFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryBufferCollectionFUCHSIA* toTransform);
 
 void transform_fromhost_VkImportMemoryBufferCollectionFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportMemoryBufferCollectionFUCHSIA* toTransform);
 
 void transform_tohost_VkBufferCollectionImageCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionImageCreateInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferCollectionImageCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionImageCreateInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkBufferCollectionConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionConstraintsInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferCollectionConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionConstraintsInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkBufferConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferConstraintsInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferConstraintsInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkBufferCollectionBufferCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionBufferCreateInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferCollectionBufferCreateInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionBufferCreateInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkSysmemColorSpaceFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSysmemColorSpaceFUCHSIA* toTransform);
 
 void transform_fromhost_VkSysmemColorSpaceFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSysmemColorSpaceFUCHSIA* toTransform);
 
 void transform_tohost_VkBufferCollectionPropertiesFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionPropertiesFUCHSIA* toTransform);
 
 void transform_fromhost_VkBufferCollectionPropertiesFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkBufferCollectionPropertiesFUCHSIA* toTransform);
 
 void transform_tohost_VkImageFormatConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatConstraintsInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkImageFormatConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageFormatConstraintsInfoFUCHSIA* toTransform);
 
 void transform_tohost_VkImageConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageConstraintsInfoFUCHSIA* toTransform);
 
 void transform_fromhost_VkImageConstraintsInfoFUCHSIA(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImageConstraintsInfoFUCHSIA* toTransform);
 
 #endif
 #ifdef VK_HUAWEI_subpass_shading
 void transform_tohost_VkSubpassShadingPipelineCreateInfoHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassShadingPipelineCreateInfoHUAWEI* toTransform);
 
 void transform_fromhost_VkSubpassShadingPipelineCreateInfoHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSubpassShadingPipelineCreateInfoHUAWEI* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSubpassShadingFeaturesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubpassShadingFeaturesHUAWEI* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSubpassShadingFeaturesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubpassShadingFeaturesHUAWEI* toTransform);
 
 void transform_tohost_VkPhysicalDeviceSubpassShadingPropertiesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubpassShadingPropertiesHUAWEI* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceSubpassShadingPropertiesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceSubpassShadingPropertiesHUAWEI* toTransform);
 
 #endif
 #ifdef VK_HUAWEI_invocation_mask
 void transform_tohost_VkPhysicalDeviceInvocationMaskFeaturesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInvocationMaskFeaturesHUAWEI* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceInvocationMaskFeaturesHUAWEI(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceInvocationMaskFeaturesHUAWEI* toTransform);
 
 #endif
 #ifdef VK_NV_external_memory_rdma
 void transform_tohost_VkMemoryGetRemoteAddressInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetRemoteAddressInfoNV* toTransform);
 
 void transform_fromhost_VkMemoryGetRemoteAddressInfoNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMemoryGetRemoteAddressInfoNV* toTransform);
 
 void transform_tohost_VkPhysicalDeviceExternalMemoryRDMAFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalMemoryRDMAFeaturesNV* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExternalMemoryRDMAFeaturesNV(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExternalMemoryRDMAFeaturesNV* toTransform);
 
 #endif
 #ifdef VK_EXT_extended_dynamic_state2
 void transform_tohost_VkPhysicalDeviceExtendedDynamicState2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExtendedDynamicState2FeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceExtendedDynamicState2FeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceExtendedDynamicState2FeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_QNX_screen_surface
 void transform_tohost_VkScreenSurfaceCreateInfoQNX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkScreenSurfaceCreateInfoQNX* toTransform);
 
 void transform_fromhost_VkScreenSurfaceCreateInfoQNX(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkScreenSurfaceCreateInfoQNX* toTransform);
 
 #endif
 #ifdef VK_EXT_color_write_enable
 void transform_tohost_VkPhysicalDeviceColorWriteEnableFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceColorWriteEnableFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceColorWriteEnableFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceColorWriteEnableFeaturesEXT* toTransform);
 
 void transform_tohost_VkPipelineColorWriteCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorWriteCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkPipelineColorWriteCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPipelineColorWriteCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_GOOGLE_gfxstream
 void transform_tohost_VkImportColorBufferGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportColorBufferGOOGLE* toTransform);
 
 void transform_fromhost_VkImportColorBufferGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportColorBufferGOOGLE* toTransform);
 
 void transform_tohost_VkImportBufferGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportBufferGOOGLE* toTransform);
 
 void transform_fromhost_VkImportBufferGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportBufferGOOGLE* toTransform);
 
 void transform_tohost_VkImportPhysicalAddressGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportPhysicalAddressGOOGLE* toTransform);
 
 void transform_fromhost_VkImportPhysicalAddressGOOGLE(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkImportPhysicalAddressGOOGLE* toTransform);
 
 #endif
 #ifdef VK_EXT_global_priority_query
 void transform_tohost_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT* toTransform);
 
 void transform_tohost_VkQueueFamilyGlobalPriorityPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyGlobalPriorityPropertiesEXT* toTransform);
 
 void transform_fromhost_VkQueueFamilyGlobalPriorityPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkQueueFamilyGlobalPriorityPropertiesEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_multi_draw
 void transform_tohost_VkPhysicalDeviceMultiDrawFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiDrawFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMultiDrawFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiDrawFeaturesEXT* toTransform);
 
 void transform_tohost_VkPhysicalDeviceMultiDrawPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiDrawPropertiesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceMultiDrawPropertiesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceMultiDrawPropertiesEXT* toTransform);
 
 void transform_tohost_VkMultiDrawInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiDrawInfoEXT* toTransform);
 
 void transform_fromhost_VkMultiDrawInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiDrawInfoEXT* toTransform);
 
 void transform_tohost_VkMultiDrawIndexedInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiDrawIndexedInfoEXT* toTransform);
 
 void transform_fromhost_VkMultiDrawIndexedInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkMultiDrawIndexedInfoEXT* toTransform);
 
 #endif
@@ -6724,242 +8149,300 @@ void transform_fromhost_VkMultiDrawIndexedInfoEXT(
 #ifdef VK_EXT_border_color_swizzle
 void transform_tohost_VkPhysicalDeviceBorderColorSwizzleFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBorderColorSwizzleFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceBorderColorSwizzleFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceBorderColorSwizzleFeaturesEXT* toTransform);
 
 void transform_tohost_VkSamplerBorderColorComponentMappingCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerBorderColorComponentMappingCreateInfoEXT* toTransform);
 
 void transform_fromhost_VkSamplerBorderColorComponentMappingCreateInfoEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkSamplerBorderColorComponentMappingCreateInfoEXT* toTransform);
 
 #endif
 #ifdef VK_EXT_pageable_device_local_memory
 void transform_tohost_VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT* toTransform);
 
 void transform_fromhost_VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT* toTransform);
 
 #endif
 #ifdef VK_KHR_acceleration_structure
 void transform_tohost_VkDeviceOrHostAddressKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceOrHostAddressKHR* toTransform);
 
 void transform_fromhost_VkDeviceOrHostAddressKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkDeviceOrHostAddressKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureBuildRangeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildRangeInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureBuildRangeInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildRangeInfoKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryTrianglesDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryTrianglesDataKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryTrianglesDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryTrianglesDataKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryAabbsDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryAabbsDataKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryAabbsDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryAabbsDataKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryInstancesDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryInstancesDataKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryInstancesDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryInstancesDataKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryDataKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryDataKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryDataKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureGeometryKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureGeometryKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureGeometryKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildGeometryInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureBuildGeometryInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildGeometryInfoKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureCreateInfoKHR* toTransform);
 
 void transform_tohost_VkWriteDescriptorSetAccelerationStructureKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetAccelerationStructureKHR* toTransform);
 
 void transform_fromhost_VkWriteDescriptorSetAccelerationStructureKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkWriteDescriptorSetAccelerationStructureKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceAccelerationStructureFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceAccelerationStructureFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceAccelerationStructureFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceAccelerationStructureFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceAccelerationStructurePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceAccelerationStructurePropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceAccelerationStructurePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceAccelerationStructurePropertiesKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureDeviceAddressInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureDeviceAddressInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureDeviceAddressInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureDeviceAddressInfoKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureVersionInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureVersionInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureVersionInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureVersionInfoKHR* toTransform);
 
 void transform_tohost_VkCopyAccelerationStructureToMemoryInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyAccelerationStructureToMemoryInfoKHR* toTransform);
 
 void transform_fromhost_VkCopyAccelerationStructureToMemoryInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyAccelerationStructureToMemoryInfoKHR* toTransform);
 
 void transform_tohost_VkCopyMemoryToAccelerationStructureInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyMemoryToAccelerationStructureInfoKHR* toTransform);
 
 void transform_fromhost_VkCopyMemoryToAccelerationStructureInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyMemoryToAccelerationStructureInfoKHR* toTransform);
 
 void transform_tohost_VkCopyAccelerationStructureInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyAccelerationStructureInfoKHR* toTransform);
 
 void transform_fromhost_VkCopyAccelerationStructureInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkCopyAccelerationStructureInfoKHR* toTransform);
 
 void transform_tohost_VkAccelerationStructureBuildSizesInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildSizesInfoKHR* toTransform);
 
 void transform_fromhost_VkAccelerationStructureBuildSizesInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkAccelerationStructureBuildSizesInfoKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_ray_tracing_pipeline
 void transform_tohost_VkRayTracingShaderGroupCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingShaderGroupCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkRayTracingShaderGroupCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingShaderGroupCreateInfoKHR* toTransform);
 
 void transform_tohost_VkRayTracingPipelineInterfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineInterfaceCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkRayTracingPipelineInterfaceCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineInterfaceCreateInfoKHR* toTransform);
 
 void transform_tohost_VkRayTracingPipelineCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineCreateInfoKHR* toTransform);
 
 void transform_fromhost_VkRayTracingPipelineCreateInfoKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkRayTracingPipelineCreateInfoKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPipelineFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRayTracingPipelineFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPipelineFeaturesKHR* toTransform);
 
 void transform_tohost_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPipelinePropertiesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRayTracingPipelinePropertiesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayTracingPipelinePropertiesKHR* toTransform);
 
 void transform_tohost_VkStridedDeviceAddressRegionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStridedDeviceAddressRegionKHR* toTransform);
 
 void transform_fromhost_VkStridedDeviceAddressRegionKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkStridedDeviceAddressRegionKHR* toTransform);
 
 void transform_tohost_VkTraceRaysIndirectCommandKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTraceRaysIndirectCommandKHR* toTransform);
 
 void transform_fromhost_VkTraceRaysIndirectCommandKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkTraceRaysIndirectCommandKHR* toTransform);
 
 #endif
 #ifdef VK_KHR_ray_query
 void transform_tohost_VkPhysicalDeviceRayQueryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayQueryFeaturesKHR* toTransform);
 
 void transform_fromhost_VkPhysicalDeviceRayQueryFeaturesKHR(
     ResourceTracker* resourceTracker,
+    BumpPool* pool,
     VkPhysicalDeviceRayQueryFeaturesKHR* toTransform);
 
 #endif
