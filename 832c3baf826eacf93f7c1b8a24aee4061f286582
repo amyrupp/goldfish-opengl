@@ -68,6 +68,24 @@
       "message": "Can we log the result if it fails? In addition, we used to retry on failure like `EINTR` and `EBUSY`. Should we do the same in the new code?",
       "revId": "832c3baf826eacf93f7c1b8a24aee4061f286582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fec24e_fc462a46",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 11
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-16T23:17:07Z",
+      "side": 1,
+      "message": "The logging does exist, but in VirtGpuDevice.cpp.\n\nIn terms of EINTR/EBUSY, I think you should only do that with `VIRTGPU_WAIT` (and that is done) since it can return those error codes.  Other commands don\u0027t return those errors, so it\u0027s not done.",
+      "parentUuid": "1bbcc0b9_03f28e49",
+      "revId": "832c3baf826eacf93f7c1b8a24aee4061f286582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
