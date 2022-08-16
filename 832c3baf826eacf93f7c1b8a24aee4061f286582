@@ -33,6 +33,23 @@
       "message": "@huans we don\u0027t use this, right?",
       "revId": "832c3baf826eacf93f7c1b8a24aee4061f286582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbcc0b9_03f28e49",
+        "filename": "shared/GoldfishAddressSpace/include/goldfish_address_space_android.impl",
+        "patchSetId": 11
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-16T23:14:49Z",
+      "side": 1,
+      "message": "Can we log the result if it fails? In addition, we used to retry on failure like `EINTR` and `EBUSY`. Should we do the same in the new code?",
+      "revId": "832c3baf826eacf93f7c1b8a24aee4061f286582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
