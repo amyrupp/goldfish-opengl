@@ -101,11 +101,11 @@ VkResult VkEncoder::vkCreateInstance(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkInstanceCreateInfo(sResourceTracker, (VkInstanceCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkInstanceCreateInfo(sResourceTracker, pool, (VkInstanceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -185,7 +185,7 @@ void VkEncoder::vkDestroyInstance(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -389,7 +389,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(
     unmarshal_VkPhysicalDeviceFeatures(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceFeatures*)(pFeatures));
     if (pFeatures)
     {
-        transform_fromhost_VkPhysicalDeviceFeatures(sResourceTracker, (VkPhysicalDeviceFeatures*)(pFeatures));
+        transform_fromhost_VkPhysicalDeviceFeatures(sResourceTracker, pool, (VkPhysicalDeviceFeatures*)(pFeatures));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -442,7 +442,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(
     unmarshal_VkFormatProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkFormatProperties*)(pFormatProperties));
     if (pFormatProperties)
     {
-        transform_fromhost_VkFormatProperties(sResourceTracker, (VkFormatProperties*)(pFormatProperties));
+        transform_fromhost_VkFormatProperties(sResourceTracker, pool, (VkFormatProperties*)(pFormatProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -519,7 +519,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     unmarshal_VkImageFormatProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkImageFormatProperties*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
-        transform_fromhost_VkImageFormatProperties(sResourceTracker, (VkImageFormatProperties*)(pImageFormatProperties));
+        transform_fromhost_VkImageFormatProperties(sResourceTracker, pool, (VkImageFormatProperties*)(pImageFormatProperties));
     }
     VkResult vkGetPhysicalDeviceImageFormatProperties_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceImageFormatProperties_VkResult_return, sizeof(VkResult));
@@ -569,7 +569,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties(
     unmarshal_VkPhysicalDeviceProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceProperties*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkPhysicalDeviceProperties(sResourceTracker, (VkPhysicalDeviceProperties*)(pProperties));
+        transform_fromhost_VkPhysicalDeviceProperties(sResourceTracker, pool, (VkPhysicalDeviceProperties*)(pProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceProperties(this, physicalDevice, pProperties);
     ++encodeCount;;
@@ -687,7 +687,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                transform_fromhost_VkQueueFamilyProperties(sResourceTracker, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i));
+                transform_fromhost_VkQueueFamilyProperties(sResourceTracker, pool, (VkQueueFamilyProperties*)(pQueueFamilyProperties + i));
             }
         }
     }
@@ -736,7 +736,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     unmarshal_VkPhysicalDeviceMemoryProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties));
     if (pMemoryProperties)
     {
-        transform_fromhost_VkPhysicalDeviceMemoryProperties(sResourceTracker, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties));
+        transform_fromhost_VkPhysicalDeviceMemoryProperties(sResourceTracker, pool, (VkPhysicalDeviceMemoryProperties*)(pMemoryProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceMemoryProperties(this, physicalDevice, pMemoryProperties);
     ++encodeCount;;
@@ -890,11 +890,11 @@ VkResult VkEncoder::vkCreateDevice(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDeviceCreateInfo(sResourceTracker, (VkDeviceCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDeviceCreateInfo(sResourceTracker, pool, (VkDeviceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -981,7 +981,7 @@ void VkEncoder::vkDestroyDevice(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -1171,7 +1171,7 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkExtensionProperties(sResourceTracker, (VkExtensionProperties*)(pProperties + i));
+                transform_fromhost_VkExtensionProperties(sResourceTracker, pool, (VkExtensionProperties*)(pProperties + i));
             }
         }
     }
@@ -1340,7 +1340,7 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkExtensionProperties(sResourceTracker, (VkExtensionProperties*)(pProperties + i));
+                transform_fromhost_VkExtensionProperties(sResourceTracker, pool, (VkExtensionProperties*)(pProperties + i));
             }
         }
     }
@@ -1453,7 +1453,7 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkLayerProperties(sResourceTracker, (VkLayerProperties*)(pProperties + i));
+                transform_fromhost_VkLayerProperties(sResourceTracker, pool, (VkLayerProperties*)(pProperties + i));
             }
         }
     }
@@ -1575,7 +1575,7 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkLayerProperties(sResourceTracker, (VkLayerProperties*)(pProperties + i));
+                transform_fromhost_VkLayerProperties(sResourceTracker, pool, (VkLayerProperties*)(pProperties + i));
             }
         }
     }
@@ -1690,7 +1690,7 @@ VkResult VkEncoder::vkQueueSubmit(
     {
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
         {
-            transform_tohost_VkSubmitInfo(sResourceTracker, (VkSubmitInfo*)(local_pSubmits + i));
+            transform_tohost_VkSubmitInfo(sResourceTracker, pool, (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
     size_t count = 0;
@@ -1856,11 +1856,11 @@ VkResult VkEncoder::vkAllocateMemory(
     local_pAllocator = nullptr;
     if (local_pAllocateInfo)
     {
-        transform_tohost_VkMemoryAllocateInfo(sResourceTracker, (VkMemoryAllocateInfo*)(local_pAllocateInfo));
+        transform_tohost_VkMemoryAllocateInfo(sResourceTracker, pool, (VkMemoryAllocateInfo*)(local_pAllocateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -2051,7 +2051,7 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
         {
-            transform_tohost_VkMappedMemoryRange(sResourceTracker, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
+            transform_tohost_VkMappedMemoryRange(sResourceTracker, pool, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
     size_t count = 0;
@@ -2144,7 +2144,7 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryRangeCount)); ++i)
         {
-            transform_tohost_VkMappedMemoryRange(sResourceTracker, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
+            transform_tohost_VkMappedMemoryRange(sResourceTracker, pool, (VkMappedMemoryRange*)(local_pMemoryRanges + i));
         }
     }
     size_t count = 0;
@@ -2440,7 +2440,7 @@ void VkEncoder::vkGetBufferMemoryRequirements(
     unmarshal_VkMemoryRequirements(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements(sResourceTracker, (VkMemoryRequirements*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements(sResourceTracker, pool, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -2496,7 +2496,7 @@ void VkEncoder::vkGetImageMemoryRequirements(
     unmarshal_VkMemoryRequirements(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements(sResourceTracker, (VkMemoryRequirements*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements(sResourceTracker, pool, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -2622,7 +2622,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                transform_fromhost_VkSparseImageMemoryRequirements(sResourceTracker, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i));
+                transform_fromhost_VkSparseImageMemoryRequirements(sResourceTracker, pool, (VkSparseImageMemoryRequirements*)(pSparseMemoryRequirements + i));
             }
         }
     }
@@ -2771,7 +2771,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkSparseImageFormatProperties(sResourceTracker, (VkSparseImageFormatProperties*)(pProperties + i));
+                transform_fromhost_VkSparseImageFormatProperties(sResourceTracker, pool, (VkSparseImageFormatProperties*)(pProperties + i));
             }
         }
     }
@@ -2817,7 +2817,7 @@ VkResult VkEncoder::vkQueueBindSparse(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindSparseInfo(sResourceTracker, (VkBindSparseInfo*)(local_pBindInfo + i));
+            transform_tohost_VkBindSparseInfo(sResourceTracker, pool, (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
     size_t count = 0;
@@ -2899,11 +2899,11 @@ VkResult VkEncoder::vkCreateFence(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkFenceCreateInfo(sResourceTracker, (VkFenceCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkFenceCreateInfo(sResourceTracker, pool, (VkFenceCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -2991,7 +2991,7 @@ void VkEncoder::vkDestroyFence(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3270,11 +3270,11 @@ VkResult VkEncoder::vkCreateSemaphore(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkSemaphoreCreateInfo(sResourceTracker, (VkSemaphoreCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkSemaphoreCreateInfo(sResourceTracker, pool, (VkSemaphoreCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3362,7 +3362,7 @@ void VkEncoder::vkDestroySemaphore(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3446,11 +3446,11 @@ VkResult VkEncoder::vkCreateEvent(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkEventCreateInfo(sResourceTracker, (VkEventCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkEventCreateInfo(sResourceTracker, pool, (VkEventCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3538,7 +3538,7 @@ void VkEncoder::vkDestroyEvent(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3775,11 +3775,11 @@ VkResult VkEncoder::vkCreateQueryPool(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkQueryPoolCreateInfo(sResourceTracker, (VkQueryPoolCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkQueryPoolCreateInfo(sResourceTracker, pool, (VkQueryPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -3867,7 +3867,7 @@ void VkEncoder::vkDestroyQueryPool(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4039,11 +4039,11 @@ VkResult VkEncoder::vkCreateBuffer(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkBufferCreateInfo(sResourceTracker, (VkBufferCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkBufferCreateInfo(sResourceTracker, pool, (VkBufferCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4131,7 +4131,7 @@ void VkEncoder::vkDestroyBuffer(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4215,11 +4215,11 @@ VkResult VkEncoder::vkCreateBufferView(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkBufferViewCreateInfo(sResourceTracker, (VkBufferViewCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkBufferViewCreateInfo(sResourceTracker, pool, (VkBufferViewCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4307,7 +4307,7 @@ void VkEncoder::vkDestroyBufferView(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4391,12 +4391,12 @@ VkResult VkEncoder::vkCreateImage(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(local_pCreateInfo, 1);
-        transform_tohost_VkImageCreateInfo(sResourceTracker, (VkImageCreateInfo*)(local_pCreateInfo));
+        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(pool, local_pCreateInfo, 1);
+        transform_tohost_VkImageCreateInfo(sResourceTracker, pool, (VkImageCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4484,7 +4484,7 @@ void VkEncoder::vkDestroyImage(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4562,7 +4562,7 @@ void VkEncoder::vkGetImageSubresourceLayout(
     }
     if (local_pSubresource)
     {
-        transform_tohost_VkImageSubresource(sResourceTracker, (VkImageSubresource*)(local_pSubresource));
+        transform_tohost_VkImageSubresource(sResourceTracker, pool, (VkImageSubresource*)(local_pSubresource));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4595,7 +4595,7 @@ void VkEncoder::vkGetImageSubresourceLayout(
     unmarshal_VkSubresourceLayout(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkSubresourceLayout*)(pLayout));
     if (pLayout)
     {
-        transform_fromhost_VkSubresourceLayout(sResourceTracker, (VkSubresourceLayout*)(pLayout));
+        transform_fromhost_VkSubresourceLayout(sResourceTracker, pool, (VkSubresourceLayout*)(pLayout));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -4638,11 +4638,11 @@ VkResult VkEncoder::vkCreateImageView(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkImageViewCreateInfo(sResourceTracker, (VkImageViewCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkImageViewCreateInfo(sResourceTracker, pool, (VkImageViewCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4730,7 +4730,7 @@ void VkEncoder::vkDestroyImageView(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4814,11 +4814,11 @@ VkResult VkEncoder::vkCreateShaderModule(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkShaderModuleCreateInfo(sResourceTracker, (VkShaderModuleCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkShaderModuleCreateInfo(sResourceTracker, pool, (VkShaderModuleCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4906,7 +4906,7 @@ void VkEncoder::vkDestroyShaderModule(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -4990,11 +4990,11 @@ VkResult VkEncoder::vkCreatePipelineCache(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkPipelineCacheCreateInfo(sResourceTracker, (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkPipelineCacheCreateInfo(sResourceTracker, pool, (VkPipelineCacheCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5082,7 +5082,7 @@ void VkEncoder::vkDestroyPipelineCache(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5364,12 +5364,12 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            transform_tohost_VkGraphicsPipelineCreateInfo(sResourceTracker, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i));
+            transform_tohost_VkGraphicsPipelineCreateInfo(sResourceTracker, pool, (VkGraphicsPipelineCreateInfo*)(local_pCreateInfos + i));
         }
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5501,12 +5501,12 @@ VkResult VkEncoder::vkCreateComputePipelines(
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            transform_tohost_VkComputePipelineCreateInfo(sResourceTracker, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i));
+            transform_tohost_VkComputePipelineCreateInfo(sResourceTracker, pool, (VkComputePipelineCreateInfo*)(local_pCreateInfos + i));
         }
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5621,7 +5621,7 @@ void VkEncoder::vkDestroyPipeline(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5705,11 +5705,11 @@ VkResult VkEncoder::vkCreatePipelineLayout(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkPipelineLayoutCreateInfo(sResourceTracker, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkPipelineLayoutCreateInfo(sResourceTracker, pool, (VkPipelineLayoutCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5797,7 +5797,7 @@ void VkEncoder::vkDestroyPipelineLayout(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5881,11 +5881,11 @@ VkResult VkEncoder::vkCreateSampler(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkSamplerCreateInfo(sResourceTracker, (VkSamplerCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkSamplerCreateInfo(sResourceTracker, pool, (VkSamplerCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -5973,7 +5973,7 @@ void VkEncoder::vkDestroySampler(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6057,11 +6057,11 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, pool, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6149,7 +6149,7 @@ void VkEncoder::vkDestroyDescriptorSetLayout(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6233,11 +6233,11 @@ VkResult VkEncoder::vkCreateDescriptorPool(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorPoolCreateInfo(sResourceTracker, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorPoolCreateInfo(sResourceTracker, pool, (VkDescriptorPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6325,7 +6325,7 @@ void VkEncoder::vkDestroyDescriptorPool(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6457,7 +6457,7 @@ VkResult VkEncoder::vkAllocateDescriptorSets(
     }
     if (local_pAllocateInfo)
     {
-        transform_tohost_VkDescriptorSetAllocateInfo(sResourceTracker, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
+        transform_tohost_VkDescriptorSetAllocateInfo(sResourceTracker, pool, (VkDescriptorSetAllocateInfo*)(local_pAllocateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6652,14 +6652,14 @@ void VkEncoder::vkUpdateDescriptorSets(
     {
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
         {
-            transform_tohost_VkWriteDescriptorSet(sResourceTracker, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
+            transform_tohost_VkWriteDescriptorSet(sResourceTracker, pool, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
     if (local_pDescriptorCopies)
     {
         for (uint32_t i = 0; i < (uint32_t)((descriptorCopyCount)); ++i)
         {
-            transform_tohost_VkCopyDescriptorSet(sResourceTracker, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i));
+            transform_tohost_VkCopyDescriptorSet(sResourceTracker, pool, (VkCopyDescriptorSet*)(local_pDescriptorCopies + i));
         }
     }
     size_t count = 0;
@@ -6744,11 +6744,11 @@ VkResult VkEncoder::vkCreateFramebuffer(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkFramebufferCreateInfo(sResourceTracker, (VkFramebufferCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkFramebufferCreateInfo(sResourceTracker, pool, (VkFramebufferCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6836,7 +6836,7 @@ void VkEncoder::vkDestroyFramebuffer(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -6920,11 +6920,11 @@ VkResult VkEncoder::vkCreateRenderPass(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkRenderPassCreateInfo(sResourceTracker, (VkRenderPassCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkRenderPassCreateInfo(sResourceTracker, pool, (VkRenderPassCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7012,7 +7012,7 @@ void VkEncoder::vkDestroyRenderPass(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7109,7 +7109,7 @@ void VkEncoder::vkGetRenderAreaGranularity(
     unmarshal_VkExtent2D(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExtent2D*)(pGranularity));
     if (pGranularity)
     {
-        transform_fromhost_VkExtent2D(sResourceTracker, (VkExtent2D*)(pGranularity));
+        transform_fromhost_VkExtent2D(sResourceTracker, pool, (VkExtent2D*)(pGranularity));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -7152,11 +7152,11 @@ VkResult VkEncoder::vkCreateCommandPool(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkCommandPoolCreateInfo(sResourceTracker, (VkCommandPoolCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkCommandPoolCreateInfo(sResourceTracker, pool, (VkCommandPoolCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7244,7 +7244,7 @@ void VkEncoder::vkDestroyCommandPool(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7376,7 +7376,7 @@ VkResult VkEncoder::vkAllocateCommandBuffers(
     }
     if (local_pAllocateInfo)
     {
-        transform_tohost_VkCommandBufferAllocateInfo(sResourceTracker, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
+        transform_tohost_VkCommandBufferAllocateInfo(sResourceTracker, pool, (VkCommandBufferAllocateInfo*)(local_pAllocateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7547,7 +7547,7 @@ VkResult VkEncoder::vkBeginCommandBuffer(
     }
     if (local_pBeginInfo)
     {
-        transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+        transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, pool, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -7766,7 +7766,7 @@ void VkEncoder::vkCmdSetViewport(
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            transform_tohost_VkViewport(sResourceTracker, (VkViewport*)(local_pViewports + i));
+            transform_tohost_VkViewport(sResourceTracker, pool, (VkViewport*)(local_pViewports + i));
         }
     }
     size_t count = 0;
@@ -7845,7 +7845,7 @@ void VkEncoder::vkCmdSetScissor(
     {
         for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
         {
-            transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pScissors + i));
+            transform_tohost_VkRect2D(sResourceTracker, pool, (VkRect2D*)(local_pScissors + i));
         }
     }
     size_t count = 0;
@@ -8918,7 +8918,7 @@ void VkEncoder::vkCmdCopyBuffer(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkBufferCopy(sResourceTracker, (VkBufferCopy*)(local_pRegions + i));
+            transform_tohost_VkBufferCopy(sResourceTracker, pool, (VkBufferCopy*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -9015,7 +9015,7 @@ void VkEncoder::vkCmdCopyImage(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkImageCopy(sResourceTracker, (VkImageCopy*)(local_pRegions + i));
+            transform_tohost_VkImageCopy(sResourceTracker, pool, (VkImageCopy*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -9121,7 +9121,7 @@ void VkEncoder::vkCmdBlitImage(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkImageBlit(sResourceTracker, (VkImageBlit*)(local_pRegions + i));
+            transform_tohost_VkImageBlit(sResourceTracker, pool, (VkImageBlit*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -9224,7 +9224,7 @@ void VkEncoder::vkCmdCopyBufferToImage(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkBufferImageCopy(sResourceTracker, (VkBufferImageCopy*)(local_pRegions + i));
+            transform_tohost_VkBufferImageCopy(sResourceTracker, pool, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -9321,7 +9321,7 @@ void VkEncoder::vkCmdCopyImageToBuffer(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkBufferImageCopy(sResourceTracker, (VkBufferImageCopy*)(local_pRegions + i));
+            transform_tohost_VkBufferImageCopy(sResourceTracker, pool, (VkBufferImageCopy*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -9558,13 +9558,13 @@ void VkEncoder::vkCmdClearColorImage(
     }
     if (local_pColor)
     {
-        transform_tohost_VkClearColorValue(sResourceTracker, (VkClearColorValue*)(local_pColor));
+        transform_tohost_VkClearColorValue(sResourceTracker, pool, (VkClearColorValue*)(local_pColor));
     }
     if (local_pRanges)
     {
         for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
         {
-            transform_tohost_VkImageSubresourceRange(sResourceTracker, (VkImageSubresourceRange*)(local_pRanges + i));
+            transform_tohost_VkImageSubresourceRange(sResourceTracker, pool, (VkImageSubresourceRange*)(local_pRanges + i));
         }
     }
     size_t count = 0;
@@ -9660,13 +9660,13 @@ void VkEncoder::vkCmdClearDepthStencilImage(
     }
     if (local_pDepthStencil)
     {
-        transform_tohost_VkClearDepthStencilValue(sResourceTracker, (VkClearDepthStencilValue*)(local_pDepthStencil));
+        transform_tohost_VkClearDepthStencilValue(sResourceTracker, pool, (VkClearDepthStencilValue*)(local_pDepthStencil));
     }
     if (local_pRanges)
     {
         for (uint32_t i = 0; i < (uint32_t)((rangeCount)); ++i)
         {
-            transform_tohost_VkImageSubresourceRange(sResourceTracker, (VkImageSubresourceRange*)(local_pRanges + i));
+            transform_tohost_VkImageSubresourceRange(sResourceTracker, pool, (VkImageSubresourceRange*)(local_pRanges + i));
         }
     }
     size_t count = 0;
@@ -9764,14 +9764,14 @@ void VkEncoder::vkCmdClearAttachments(
     {
         for (uint32_t i = 0; i < (uint32_t)((attachmentCount)); ++i)
         {
-            transform_tohost_VkClearAttachment(sResourceTracker, (VkClearAttachment*)(local_pAttachments + i));
+            transform_tohost_VkClearAttachment(sResourceTracker, pool, (VkClearAttachment*)(local_pAttachments + i));
         }
     }
     if (local_pRects)
     {
         for (uint32_t i = 0; i < (uint32_t)((rectCount)); ++i)
         {
-            transform_tohost_VkClearRect(sResourceTracker, (VkClearRect*)(local_pRects + i));
+            transform_tohost_VkClearRect(sResourceTracker, pool, (VkClearRect*)(local_pRects + i));
         }
     }
     size_t count = 0;
@@ -9867,7 +9867,7 @@ void VkEncoder::vkCmdResolveImage(
     {
         for (uint32_t i = 0; i < (uint32_t)((regionCount)); ++i)
         {
-            transform_tohost_VkImageResolve(sResourceTracker, (VkImageResolve*)(local_pRegions + i));
+            transform_tohost_VkImageResolve(sResourceTracker, pool, (VkImageResolve*)(local_pRegions + i));
         }
     }
     size_t count = 0;
@@ -10111,21 +10111,21 @@ void VkEncoder::vkCmdWaitEvents(
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
         {
-            transform_tohost_VkMemoryBarrier(sResourceTracker, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+            transform_tohost_VkMemoryBarrier(sResourceTracker, pool, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
         }
     }
     if (local_pBufferMemoryBarriers)
     {
         for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
         {
-            transform_tohost_VkBufferMemoryBarrier(sResourceTracker, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
+            transform_tohost_VkBufferMemoryBarrier(sResourceTracker, pool, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
     if (local_pImageMemoryBarriers)
     {
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
-            transform_tohost_VkImageMemoryBarrier(sResourceTracker, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+            transform_tohost_VkImageMemoryBarrier(sResourceTracker, pool, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
         }
     }
     size_t count = 0;
@@ -10280,21 +10280,21 @@ void VkEncoder::vkCmdPipelineBarrier(
     {
         for (uint32_t i = 0; i < (uint32_t)((memoryBarrierCount)); ++i)
         {
-            transform_tohost_VkMemoryBarrier(sResourceTracker, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
+            transform_tohost_VkMemoryBarrier(sResourceTracker, pool, (VkMemoryBarrier*)(local_pMemoryBarriers + i));
         }
     }
     if (local_pBufferMemoryBarriers)
     {
         for (uint32_t i = 0; i < (uint32_t)((bufferMemoryBarrierCount)); ++i)
         {
-            transform_tohost_VkBufferMemoryBarrier(sResourceTracker, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
+            transform_tohost_VkBufferMemoryBarrier(sResourceTracker, pool, (VkBufferMemoryBarrier*)(local_pBufferMemoryBarriers + i));
         }
     }
     if (local_pImageMemoryBarriers)
     {
         for (uint32_t i = 0; i < (uint32_t)((imageMemoryBarrierCount)); ++i)
         {
-            transform_tohost_VkImageMemoryBarrier(sResourceTracker, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
+            transform_tohost_VkImageMemoryBarrier(sResourceTracker, pool, (VkImageMemoryBarrier*)(local_pImageMemoryBarriers + i));
         }
     }
     size_t count = 0;
@@ -10799,7 +10799,7 @@ void VkEncoder::vkCmdBeginRenderPass(
     local_contents = contents;
     if (local_pRenderPassBegin)
     {
-        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
+        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, pool, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -11058,7 +11058,7 @@ VkResult VkEncoder::vkBindBufferMemory2(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
+            transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, pool, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
     size_t count = 0;
@@ -11132,7 +11132,7 @@ VkResult VkEncoder::vkBindImageMemory2(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindImageMemoryInfo(sResourceTracker, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
+            transform_tohost_VkBindImageMemoryInfo(sResourceTracker, pool, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
     size_t count = 0;
@@ -11468,7 +11468,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
             {
-                transform_fromhost_VkPhysicalDeviceGroupProperties(sResourceTracker, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
+                transform_fromhost_VkPhysicalDeviceGroupProperties(sResourceTracker, pool, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
             }
         }
     }
@@ -11507,7 +11507,7 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, pool, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -11534,7 +11534,7 @@ void VkEncoder::vkGetImageMemoryRequirements2(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -11568,7 +11568,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, pool, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -11595,7 +11595,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -11630,7 +11630,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, pool, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -11726,7 +11726,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
+                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, pool, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
             }
         }
     }
@@ -11775,7 +11775,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(
     unmarshal_VkPhysicalDeviceFeatures2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceFeatures2*)(pFeatures));
     if (pFeatures)
     {
-        transform_fromhost_VkPhysicalDeviceFeatures2(sResourceTracker, (VkPhysicalDeviceFeatures2*)(pFeatures));
+        transform_fromhost_VkPhysicalDeviceFeatures2(sResourceTracker, pool, (VkPhysicalDeviceFeatures2*)(pFeatures));
     }
     sResourceTracker->on_vkGetPhysicalDeviceFeatures2(this, physicalDevice, pFeatures);
     ++encodeCount;;
@@ -11823,7 +11823,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(
     unmarshal_VkPhysicalDeviceProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceProperties2*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkPhysicalDeviceProperties2(sResourceTracker, (VkPhysicalDeviceProperties2*)(pProperties));
+        transform_fromhost_VkPhysicalDeviceProperties2(sResourceTracker, pool, (VkPhysicalDeviceProperties2*)(pProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceProperties2(this, physicalDevice, pProperties);
     ++encodeCount;;
@@ -11877,7 +11877,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(
     unmarshal_VkFormatProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkFormatProperties2*)(pFormatProperties));
     if (pFormatProperties)
     {
-        transform_fromhost_VkFormatProperties2(sResourceTracker, (VkFormatProperties2*)(pFormatProperties));
+        transform_fromhost_VkFormatProperties2(sResourceTracker, pool, (VkFormatProperties2*)(pFormatProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -11911,7 +11911,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     }
     if (local_pImageFormatInfo)
     {
-        transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
+        transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, pool, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -11938,7 +11938,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     unmarshal_VkImageFormatProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkImageFormatProperties2*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
-        transform_fromhost_VkImageFormatProperties2(sResourceTracker, (VkImageFormatProperties2*)(pImageFormatProperties));
+        transform_fromhost_VkImageFormatProperties2(sResourceTracker, pool, (VkImageFormatProperties2*)(pImageFormatProperties));
     }
     VkResult vkGetPhysicalDeviceImageFormatProperties2_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceImageFormatProperties2_VkResult_return, sizeof(VkResult));
@@ -12058,7 +12058,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                transform_fromhost_VkQueueFamilyProperties2(sResourceTracker, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
+                transform_fromhost_VkQueueFamilyProperties2(sResourceTracker, pool, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
             }
         }
     }
@@ -12107,7 +12107,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     unmarshal_VkPhysicalDeviceMemoryProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     if (pMemoryProperties)
     {
-        transform_fromhost_VkPhysicalDeviceMemoryProperties2(sResourceTracker, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
+        transform_fromhost_VkPhysicalDeviceMemoryProperties2(sResourceTracker, pool, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceMemoryProperties2(this, physicalDevice, pMemoryProperties);
     ++encodeCount;;
@@ -12143,7 +12143,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     }
     if (local_pFormatInfo)
     {
-        transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
+        transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, pool, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12239,7 +12239,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkSparseImageFormatProperties2(sResourceTracker, (VkSparseImageFormatProperties2*)(pProperties + i));
+                transform_fromhost_VkSparseImageFormatProperties2(sResourceTracker, pool, (VkSparseImageFormatProperties2*)(pProperties + i));
             }
         }
     }
@@ -12330,7 +12330,7 @@ void VkEncoder::vkGetDeviceQueue2(
     }
     if (local_pQueueInfo)
     {
-        transform_tohost_VkDeviceQueueInfo2(sResourceTracker, (VkDeviceQueueInfo2*)(local_pQueueInfo));
+        transform_tohost_VkDeviceQueueInfo2(sResourceTracker, pool, (VkDeviceQueueInfo2*)(local_pQueueInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12405,11 +12405,11 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkSamplerYcbcrConversionCreateInfo(sResourceTracker, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkSamplerYcbcrConversionCreateInfo(sResourceTracker, pool, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12497,7 +12497,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12581,11 +12581,11 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorUpdateTemplateCreateInfo(sResourceTracker, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorUpdateTemplateCreateInfo(sResourceTracker, pool, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12674,7 +12674,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12827,8 +12827,8 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     }
     if (local_pExternalBufferInfo)
     {
-        sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(local_pExternalBufferInfo, 1);
-        transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
+        sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(pool, local_pExternalBufferInfo, 1);
+        transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12855,8 +12855,8 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     unmarshal_VkExternalBufferProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalBufferProperties*)(pExternalBufferProperties));
     if (pExternalBufferProperties)
     {
-        sResourceTracker->transformImpl_VkExternalBufferProperties_fromhost(pExternalBufferProperties, 1);
-        transform_fromhost_VkExternalBufferProperties(sResourceTracker, (VkExternalBufferProperties*)(pExternalBufferProperties));
+        sResourceTracker->transformImpl_VkExternalBufferProperties_fromhost(pool, pExternalBufferProperties, 1);
+        transform_fromhost_VkExternalBufferProperties(sResourceTracker, pool, (VkExternalBufferProperties*)(pExternalBufferProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -12890,7 +12890,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     }
     if (local_pExternalFenceInfo)
     {
-        transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
+        transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12917,7 +12917,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     unmarshal_VkExternalFenceProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalFenceProperties*)(pExternalFenceProperties));
     if (pExternalFenceProperties)
     {
-        transform_fromhost_VkExternalFenceProperties(sResourceTracker, (VkExternalFenceProperties*)(pExternalFenceProperties));
+        transform_fromhost_VkExternalFenceProperties(sResourceTracker, pool, (VkExternalFenceProperties*)(pExternalFenceProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -12951,7 +12951,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     }
     if (local_pExternalSemaphoreInfo)
     {
-        transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
+        transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -12978,7 +12978,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     unmarshal_VkExternalSemaphoreProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     if (pExternalSemaphoreProperties)
     {
-        transform_fromhost_VkExternalSemaphoreProperties(sResourceTracker, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
+        transform_fromhost_VkExternalSemaphoreProperties(sResourceTracker, pool, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceExternalSemaphoreProperties(this, physicalDevice, pExternalSemaphoreInfo, pExternalSemaphoreProperties);
     ++encodeCount;;
@@ -13013,7 +13013,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     }
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, pool, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13040,7 +13040,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(
     unmarshal_VkDescriptorSetLayoutSupport(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkDescriptorSetLayoutSupport*)(pSupport));
     if (pSupport)
     {
-        transform_fromhost_VkDescriptorSetLayoutSupport(sResourceTracker, (VkDescriptorSetLayoutSupport*)(pSupport));
+        transform_fromhost_VkDescriptorSetLayoutSupport(sResourceTracker, pool, (VkDescriptorSetLayoutSupport*)(pSupport));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -13251,11 +13251,11 @@ VkResult VkEncoder::vkCreateRenderPass2(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkRenderPassCreateInfo2(sResourceTracker, (VkRenderPassCreateInfo2*)(local_pCreateInfo));
+        transform_tohost_VkRenderPassCreateInfo2(sResourceTracker, pool, (VkRenderPassCreateInfo2*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13347,11 +13347,11 @@ void VkEncoder::vkCmdBeginRenderPass2(
     }
     if (local_pRenderPassBegin)
     {
-        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
+        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, pool, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
     if (local_pSubpassBeginInfo)
     {
-        transform_tohost_VkSubpassBeginInfo(sResourceTracker, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
+        transform_tohost_VkSubpassBeginInfo(sResourceTracker, pool, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13416,11 +13416,11 @@ void VkEncoder::vkCmdNextSubpass2(
     }
     if (local_pSubpassBeginInfo)
     {
-        transform_tohost_VkSubpassBeginInfo(sResourceTracker, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
+        transform_tohost_VkSubpassBeginInfo(sResourceTracker, pool, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
     }
     if (local_pSubpassEndInfo)
     {
-        transform_tohost_VkSubpassEndInfo(sResourceTracker, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
+        transform_tohost_VkSubpassEndInfo(sResourceTracker, pool, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13477,7 +13477,7 @@ void VkEncoder::vkCmdEndRenderPass2(
     }
     if (local_pSubpassEndInfo)
     {
-        transform_tohost_VkSubpassEndInfo(sResourceTracker, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
+        transform_tohost_VkSubpassEndInfo(sResourceTracker, pool, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13652,7 +13652,7 @@ VkResult VkEncoder::vkWaitSemaphores(
     local_timeout = timeout;
     if (local_pWaitInfo)
     {
-        transform_tohost_VkSemaphoreWaitInfo(sResourceTracker, (VkSemaphoreWaitInfo*)(local_pWaitInfo));
+        transform_tohost_VkSemaphoreWaitInfo(sResourceTracker, pool, (VkSemaphoreWaitInfo*)(local_pWaitInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13711,7 +13711,7 @@ VkResult VkEncoder::vkSignalSemaphore(
     }
     if (local_pSignalInfo)
     {
-        transform_tohost_VkSemaphoreSignalInfo(sResourceTracker, (VkSemaphoreSignalInfo*)(local_pSignalInfo));
+        transform_tohost_VkSemaphoreSignalInfo(sResourceTracker, pool, (VkSemaphoreSignalInfo*)(local_pSignalInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13767,7 +13767,7 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, (VkBufferDeviceAddressInfo*)(local_pInfo));
+        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, pool, (VkBufferDeviceAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13823,7 +13823,7 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, (VkBufferDeviceAddressInfo*)(local_pInfo));
+        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, pool, (VkBufferDeviceAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13879,7 +13879,7 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkDeviceMemoryOpaqueCaptureAddressInfo(sResourceTracker, (VkDeviceMemoryOpaqueCaptureAddressInfo*)(local_pInfo));
+        transform_tohost_VkDeviceMemoryOpaqueCaptureAddressInfo(sResourceTracker, pool, (VkDeviceMemoryOpaqueCaptureAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -13941,7 +13941,7 @@ void VkEncoder::vkDestroySurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -14100,7 +14100,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     unmarshal_VkSurfaceCapabilitiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
-        transform_fromhost_VkSurfaceCapabilitiesKHR(sResourceTracker, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities));
+        transform_fromhost_VkSurfaceCapabilitiesKHR(sResourceTracker, pool, (VkSurfaceCapabilitiesKHR*)(pSurfaceCapabilities));
     }
     VkResult vkGetPhysicalDeviceSurfaceCapabilitiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceSurfaceCapabilitiesKHR_VkResult_return, sizeof(VkResult));
@@ -14229,7 +14229,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
             {
-                transform_fromhost_VkSurfaceFormatKHR(sResourceTracker, (VkSurfaceFormatKHR*)(pSurfaceFormats + i));
+                transform_fromhost_VkSurfaceFormatKHR(sResourceTracker, pool, (VkSurfaceFormatKHR*)(pSurfaceFormats + i));
             }
         }
     }
@@ -14389,11 +14389,11 @@ VkResult VkEncoder::vkCreateSwapchainKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkSwapchainCreateInfoKHR(sResourceTracker, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkSwapchainCreateInfoKHR(sResourceTracker, pool, (VkSwapchainCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -14481,7 +14481,7 @@ void VkEncoder::vkDestroySwapchainKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -14764,7 +14764,7 @@ VkResult VkEncoder::vkQueuePresentKHR(
     }
     if (local_pPresentInfo)
     {
-        transform_tohost_VkPresentInfoKHR(sResourceTracker, (VkPresentInfoKHR*)(local_pPresentInfo));
+        transform_tohost_VkPresentInfoKHR(sResourceTracker, pool, (VkPresentInfoKHR*)(local_pPresentInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -14834,7 +14834,7 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     unmarshal_VkDeviceGroupPresentCapabilitiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities));
     if (pDeviceGroupPresentCapabilities)
     {
-        transform_fromhost_VkDeviceGroupPresentCapabilitiesKHR(sResourceTracker, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities));
+        transform_fromhost_VkDeviceGroupPresentCapabilitiesKHR(sResourceTracker, pool, (VkDeviceGroupPresentCapabilitiesKHR*)(pDeviceGroupPresentCapabilities));
     }
     VkResult vkGetDeviceGroupPresentCapabilitiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetDeviceGroupPresentCapabilitiesKHR_VkResult_return, sizeof(VkResult));
@@ -15042,7 +15042,7 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pRectCount)); ++i)
             {
-                transform_fromhost_VkRect2D(sResourceTracker, (VkRect2D*)(pRects + i));
+                transform_fromhost_VkRect2D(sResourceTracker, pool, (VkRect2D*)(pRects + i));
             }
         }
     }
@@ -15081,7 +15081,7 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(
     }
     if (local_pAcquireInfo)
     {
-        transform_tohost_VkAcquireNextImageInfoKHR(sResourceTracker, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
+        transform_tohost_VkAcquireNextImageInfoKHR(sResourceTracker, pool, (VkAcquireNextImageInfoKHR*)(local_pAcquireInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -15227,7 +15227,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayPropertiesKHR(sResourceTracker, (VkDisplayPropertiesKHR*)(pProperties + i));
+                transform_fromhost_VkDisplayPropertiesKHR(sResourceTracker, pool, (VkDisplayPropertiesKHR*)(pProperties + i));
             }
         }
     }
@@ -15349,7 +15349,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayPlanePropertiesKHR(sResourceTracker, (VkDisplayPlanePropertiesKHR*)(pProperties + i));
+                transform_fromhost_VkDisplayPlanePropertiesKHR(sResourceTracker, pool, (VkDisplayPlanePropertiesKHR*)(pProperties + i));
             }
         }
     }
@@ -15606,7 +15606,7 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayModePropertiesKHR(sResourceTracker, (VkDisplayModePropertiesKHR*)(pProperties + i));
+                transform_fromhost_VkDisplayModePropertiesKHR(sResourceTracker, pool, (VkDisplayModePropertiesKHR*)(pProperties + i));
             }
         }
     }
@@ -15657,11 +15657,11 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDisplayModeCreateInfoKHR(sResourceTracker, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkDisplayModeCreateInfoKHR(sResourceTracker, pool, (VkDisplayModeCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -15780,7 +15780,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(
     unmarshal_VkDisplayPlaneCapabilitiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities));
     if (pCapabilities)
     {
-        transform_fromhost_VkDisplayPlaneCapabilitiesKHR(sResourceTracker, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities));
+        transform_fromhost_VkDisplayPlaneCapabilitiesKHR(sResourceTracker, pool, (VkDisplayPlaneCapabilitiesKHR*)(pCapabilities));
     }
     VkResult vkGetDisplayPlaneCapabilitiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetDisplayPlaneCapabilitiesKHR_VkResult_return, sizeof(VkResult));
@@ -15826,11 +15826,11 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDisplaySurfaceCreateInfoKHR(sResourceTracker, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkDisplaySurfaceCreateInfoKHR(sResourceTracker, pool, (VkDisplaySurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -15932,12 +15932,12 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
         {
-            transform_tohost_VkSwapchainCreateInfoKHR(sResourceTracker, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i));
+            transform_tohost_VkSwapchainCreateInfoKHR(sResourceTracker, pool, (VkSwapchainCreateInfoKHR*)(local_pCreateInfos + i));
         }
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16052,11 +16052,11 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkXlibSurfaceCreateInfoKHR(sResourceTracker, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkXlibSurfaceCreateInfoKHR(sResourceTracker, pool, (VkXlibSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16209,11 +16209,11 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkXcbSurfaceCreateInfoKHR(sResourceTracker, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkXcbSurfaceCreateInfoKHR(sResourceTracker, pool, (VkXcbSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16366,11 +16366,11 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkWaylandSurfaceCreateInfoKHR(sResourceTracker, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkWaylandSurfaceCreateInfoKHR(sResourceTracker, pool, (VkWaylandSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16517,11 +16517,11 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkAndroidSurfaceCreateInfoKHR(sResourceTracker, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkAndroidSurfaceCreateInfoKHR(sResourceTracker, pool, (VkAndroidSurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16615,11 +16615,11 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkWin32SurfaceCreateInfoKHR(sResourceTracker, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkWin32SurfaceCreateInfoKHR(sResourceTracker, pool, (VkWin32SurfaceCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16754,7 +16754,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoCapabilitiesKHR(
     }
     if (local_pVideoProfile)
     {
-        transform_tohost_VkVideoProfileKHR(sResourceTracker, (VkVideoProfileKHR*)(local_pVideoProfile));
+        transform_tohost_VkVideoProfileKHR(sResourceTracker, pool, (VkVideoProfileKHR*)(local_pVideoProfile));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16781,7 +16781,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoCapabilitiesKHR(
     unmarshal_VkVideoCapabilitiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkVideoCapabilitiesKHR*)(pCapabilities));
     if (pCapabilities)
     {
-        transform_fromhost_VkVideoCapabilitiesKHR(sResourceTracker, (VkVideoCapabilitiesKHR*)(pCapabilities));
+        transform_fromhost_VkVideoCapabilitiesKHR(sResourceTracker, pool, (VkVideoCapabilitiesKHR*)(pCapabilities));
     }
     VkResult vkGetPhysicalDeviceVideoCapabilitiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceVideoCapabilitiesKHR_VkResult_return, sizeof(VkResult));
@@ -16819,7 +16819,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoFormatPropertiesKHR(
     }
     if (local_pVideoFormatInfo)
     {
-        transform_tohost_VkPhysicalDeviceVideoFormatInfoKHR(sResourceTracker, (VkPhysicalDeviceVideoFormatInfoKHR*)(local_pVideoFormatInfo));
+        transform_tohost_VkPhysicalDeviceVideoFormatInfoKHR(sResourceTracker, pool, (VkPhysicalDeviceVideoFormatInfoKHR*)(local_pVideoFormatInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -16915,7 +16915,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoFormatPropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pVideoFormatPropertyCount)); ++i)
             {
-                transform_fromhost_VkVideoFormatPropertiesKHR(sResourceTracker, (VkVideoFormatPropertiesKHR*)(pVideoFormatProperties + i));
+                transform_fromhost_VkVideoFormatPropertiesKHR(sResourceTracker, pool, (VkVideoFormatPropertiesKHR*)(pVideoFormatProperties + i));
             }
         }
     }
@@ -16963,11 +16963,11 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkVideoSessionCreateInfoKHR(sResourceTracker, (VkVideoSessionCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkVideoSessionCreateInfoKHR(sResourceTracker, pool, (VkVideoSessionCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17048,7 +17048,7 @@ void VkEncoder::vkDestroyVideoSessionKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17212,7 +17212,7 @@ VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pVideoSessionMemoryRequirementsCount)); ++i)
             {
-                transform_fromhost_VkVideoGetMemoryPropertiesKHR(sResourceTracker, (VkVideoGetMemoryPropertiesKHR*)(pVideoSessionMemoryRequirements + i));
+                transform_fromhost_VkVideoGetMemoryPropertiesKHR(sResourceTracker, pool, (VkVideoGetMemoryPropertiesKHR*)(pVideoSessionMemoryRequirements + i));
             }
         }
     }
@@ -17261,7 +17261,7 @@ VkResult VkEncoder::vkBindVideoSessionMemoryKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((videoSessionBindMemoryCount)); ++i)
         {
-            transform_tohost_VkVideoBindMemoryKHR(sResourceTracker, (VkVideoBindMemoryKHR*)(local_pVideoSessionBindMemories + i));
+            transform_tohost_VkVideoBindMemoryKHR(sResourceTracker, pool, (VkVideoBindMemoryKHR*)(local_pVideoSessionBindMemories + i));
         }
     }
     size_t count = 0;
@@ -17342,11 +17342,11 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkVideoSessionParametersCreateInfoKHR(sResourceTracker, (VkVideoSessionParametersCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkVideoSessionParametersCreateInfoKHR(sResourceTracker, pool, (VkVideoSessionParametersCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17426,7 +17426,7 @@ VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
     }
     if (local_pUpdateInfo)
     {
-        transform_tohost_VkVideoSessionParametersUpdateInfoKHR(sResourceTracker, (VkVideoSessionParametersUpdateInfoKHR*)(local_pUpdateInfo));
+        transform_tohost_VkVideoSessionParametersUpdateInfoKHR(sResourceTracker, pool, (VkVideoSessionParametersUpdateInfoKHR*)(local_pUpdateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17491,7 +17491,7 @@ void VkEncoder::vkDestroyVideoSessionParametersKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17563,7 +17563,7 @@ void VkEncoder::vkCmdBeginVideoCodingKHR(
     }
     if (local_pBeginInfo)
     {
-        transform_tohost_VkVideoBeginCodingInfoKHR(sResourceTracker, (VkVideoBeginCodingInfoKHR*)(local_pBeginInfo));
+        transform_tohost_VkVideoBeginCodingInfoKHR(sResourceTracker, pool, (VkVideoBeginCodingInfoKHR*)(local_pBeginInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17618,7 +17618,7 @@ void VkEncoder::vkCmdEndVideoCodingKHR(
     }
     if (local_pEndCodingInfo)
     {
-        transform_tohost_VkVideoEndCodingInfoKHR(sResourceTracker, (VkVideoEndCodingInfoKHR*)(local_pEndCodingInfo));
+        transform_tohost_VkVideoEndCodingInfoKHR(sResourceTracker, pool, (VkVideoEndCodingInfoKHR*)(local_pEndCodingInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17673,7 +17673,7 @@ void VkEncoder::vkCmdControlVideoCodingKHR(
     }
     if (local_pCodingControlInfo)
     {
-        transform_tohost_VkVideoCodingControlInfoKHR(sResourceTracker, (VkVideoCodingControlInfoKHR*)(local_pCodingControlInfo));
+        transform_tohost_VkVideoCodingControlInfoKHR(sResourceTracker, pool, (VkVideoCodingControlInfoKHR*)(local_pCodingControlInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17730,7 +17730,7 @@ void VkEncoder::vkCmdDecodeVideoKHR(
     }
     if (local_pFrameInfo)
     {
-        transform_tohost_VkVideoDecodeInfoKHR(sResourceTracker, (VkVideoDecodeInfoKHR*)(local_pFrameInfo));
+        transform_tohost_VkVideoDecodeInfoKHR(sResourceTracker, pool, (VkVideoDecodeInfoKHR*)(local_pFrameInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17787,7 +17787,7 @@ void VkEncoder::vkCmdBeginRenderingKHR(
     }
     if (local_pRenderingInfo)
     {
-        transform_tohost_VkRenderingInfoKHR(sResourceTracker, (VkRenderingInfoKHR*)(local_pRenderingInfo));
+        transform_tohost_VkRenderingInfoKHR(sResourceTracker, pool, (VkRenderingInfoKHR*)(local_pRenderingInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -17901,7 +17901,7 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(
     unmarshal_VkPhysicalDeviceFeatures2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceFeatures2*)(pFeatures));
     if (pFeatures)
     {
-        transform_fromhost_VkPhysicalDeviceFeatures2(sResourceTracker, (VkPhysicalDeviceFeatures2*)(pFeatures));
+        transform_fromhost_VkPhysicalDeviceFeatures2(sResourceTracker, pool, (VkPhysicalDeviceFeatures2*)(pFeatures));
     }
     sResourceTracker->on_vkGetPhysicalDeviceFeatures2KHR(this, physicalDevice, pFeatures);
     ++encodeCount;;
@@ -17949,7 +17949,7 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(
     unmarshal_VkPhysicalDeviceProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceProperties2*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkPhysicalDeviceProperties2(sResourceTracker, (VkPhysicalDeviceProperties2*)(pProperties));
+        transform_fromhost_VkPhysicalDeviceProperties2(sResourceTracker, pool, (VkPhysicalDeviceProperties2*)(pProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceProperties2KHR(this, physicalDevice, pProperties);
     ++encodeCount;;
@@ -18003,7 +18003,7 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(
     unmarshal_VkFormatProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkFormatProperties2*)(pFormatProperties));
     if (pFormatProperties)
     {
-        transform_fromhost_VkFormatProperties2(sResourceTracker, (VkFormatProperties2*)(pFormatProperties));
+        transform_fromhost_VkFormatProperties2(sResourceTracker, pool, (VkFormatProperties2*)(pFormatProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -18037,7 +18037,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     }
     if (local_pImageFormatInfo)
     {
-        transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
+        transform_tohost_VkPhysicalDeviceImageFormatInfo2(sResourceTracker, pool, (VkPhysicalDeviceImageFormatInfo2*)(local_pImageFormatInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -18064,7 +18064,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     unmarshal_VkImageFormatProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkImageFormatProperties2*)(pImageFormatProperties));
     if (pImageFormatProperties)
     {
-        transform_fromhost_VkImageFormatProperties2(sResourceTracker, (VkImageFormatProperties2*)(pImageFormatProperties));
+        transform_fromhost_VkImageFormatProperties2(sResourceTracker, pool, (VkImageFormatProperties2*)(pImageFormatProperties));
     }
     VkResult vkGetPhysicalDeviceImageFormatProperties2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceImageFormatProperties2KHR_VkResult_return, sizeof(VkResult));
@@ -18184,7 +18184,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pQueueFamilyPropertyCount)); ++i)
             {
-                transform_fromhost_VkQueueFamilyProperties2(sResourceTracker, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
+                transform_fromhost_VkQueueFamilyProperties2(sResourceTracker, pool, (VkQueueFamilyProperties2*)(pQueueFamilyProperties + i));
             }
         }
     }
@@ -18233,7 +18233,7 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     unmarshal_VkPhysicalDeviceMemoryProperties2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     if (pMemoryProperties)
     {
-        transform_fromhost_VkPhysicalDeviceMemoryProperties2(sResourceTracker, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
+        transform_fromhost_VkPhysicalDeviceMemoryProperties2(sResourceTracker, pool, (VkPhysicalDeviceMemoryProperties2*)(pMemoryProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceMemoryProperties2KHR(this, physicalDevice, pMemoryProperties);
     ++encodeCount;;
@@ -18269,7 +18269,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     }
     if (local_pFormatInfo)
     {
-        transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
+        transform_tohost_VkPhysicalDeviceSparseImageFormatInfo2(sResourceTracker, pool, (VkPhysicalDeviceSparseImageFormatInfo2*)(local_pFormatInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -18365,7 +18365,7 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkSparseImageFormatProperties2(sResourceTracker, (VkSparseImageFormatProperties2*)(pProperties + i));
+                transform_fromhost_VkSparseImageFormatProperties2(sResourceTracker, pool, (VkSparseImageFormatProperties2*)(pProperties + i));
             }
         }
     }
@@ -18733,7 +18733,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPhysicalDeviceGroupCount)); ++i)
             {
-                transform_fromhost_VkPhysicalDeviceGroupProperties(sResourceTracker, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
+                transform_fromhost_VkPhysicalDeviceGroupProperties(sResourceTracker, pool, (VkPhysicalDeviceGroupProperties*)(pPhysicalDeviceGroupProperties + i));
             }
         }
     }
@@ -18774,8 +18774,8 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     }
     if (local_pExternalBufferInfo)
     {
-        sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(local_pExternalBufferInfo, 1);
-        transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
+        sResourceTracker->transformImpl_VkPhysicalDeviceExternalBufferInfo_tohost(pool, local_pExternalBufferInfo, 1);
+        transform_tohost_VkPhysicalDeviceExternalBufferInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalBufferInfo*)(local_pExternalBufferInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -18802,8 +18802,8 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     unmarshal_VkExternalBufferProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalBufferProperties*)(pExternalBufferProperties));
     if (pExternalBufferProperties)
     {
-        sResourceTracker->transformImpl_VkExternalBufferProperties_fromhost(pExternalBufferProperties, 1);
-        transform_fromhost_VkExternalBufferProperties(sResourceTracker, (VkExternalBufferProperties*)(pExternalBufferProperties));
+        sResourceTracker->transformImpl_VkExternalBufferProperties_fromhost(pool, pExternalBufferProperties, 1);
+        transform_fromhost_VkExternalBufferProperties(sResourceTracker, pool, (VkExternalBufferProperties*)(pExternalBufferProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -18841,7 +18841,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     }
     if (local_pGetWin32HandleInfo)
     {
-        transform_tohost_VkMemoryGetWin32HandleInfoKHR(sResourceTracker, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
+        transform_tohost_VkMemoryGetWin32HandleInfoKHR(sResourceTracker, pool, (VkMemoryGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -18927,7 +18927,7 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     unmarshal_VkMemoryWin32HandlePropertiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties));
     if (pMemoryWin32HandleProperties)
     {
-        transform_fromhost_VkMemoryWin32HandlePropertiesKHR(sResourceTracker, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties));
+        transform_fromhost_VkMemoryWin32HandlePropertiesKHR(sResourceTracker, pool, (VkMemoryWin32HandlePropertiesKHR*)(pMemoryWin32HandleProperties));
     }
     VkResult vkGetMemoryWin32HandlePropertiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryWin32HandlePropertiesKHR_VkResult_return, sizeof(VkResult));
@@ -18966,7 +18966,7 @@ VkResult VkEncoder::vkGetMemoryFdKHR(
     }
     if (local_pGetFdInfo)
     {
-        transform_tohost_VkMemoryGetFdInfoKHR(sResourceTracker, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
+        transform_tohost_VkMemoryGetFdInfoKHR(sResourceTracker, pool, (VkMemoryGetFdInfoKHR*)(local_pGetFdInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19052,7 +19052,7 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(
     unmarshal_VkMemoryFdPropertiesKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties));
     if (pMemoryFdProperties)
     {
-        transform_fromhost_VkMemoryFdPropertiesKHR(sResourceTracker, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties));
+        transform_fromhost_VkMemoryFdPropertiesKHR(sResourceTracker, pool, (VkMemoryFdPropertiesKHR*)(pMemoryFdProperties));
     }
     VkResult vkGetMemoryFdPropertiesKHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryFdPropertiesKHR_VkResult_return, sizeof(VkResult));
@@ -19093,7 +19093,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     }
     if (local_pExternalSemaphoreInfo)
     {
-        transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
+        transform_tohost_VkPhysicalDeviceExternalSemaphoreInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalSemaphoreInfo*)(local_pExternalSemaphoreInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19120,7 +19120,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     unmarshal_VkExternalSemaphoreProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     if (pExternalSemaphoreProperties)
     {
-        transform_fromhost_VkExternalSemaphoreProperties(sResourceTracker, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
+        transform_fromhost_VkExternalSemaphoreProperties(sResourceTracker, pool, (VkExternalSemaphoreProperties*)(pExternalSemaphoreProperties));
     }
     sResourceTracker->on_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(this, physicalDevice, pExternalSemaphoreInfo, pExternalSemaphoreProperties);
     ++encodeCount;;
@@ -19158,7 +19158,7 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     }
     if (local_pImportSemaphoreWin32HandleInfo)
     {
-        transform_tohost_VkImportSemaphoreWin32HandleInfoKHR(sResourceTracker, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
+        transform_tohost_VkImportSemaphoreWin32HandleInfoKHR(sResourceTracker, pool, (VkImportSemaphoreWin32HandleInfoKHR*)(local_pImportSemaphoreWin32HandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19215,7 +19215,7 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     }
     if (local_pGetWin32HandleInfo)
     {
-        transform_tohost_VkSemaphoreGetWin32HandleInfoKHR(sResourceTracker, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
+        transform_tohost_VkSemaphoreGetWin32HandleInfoKHR(sResourceTracker, pool, (VkSemaphoreGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19277,7 +19277,7 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(
     }
     if (local_pImportSemaphoreFdInfo)
     {
-        transform_tohost_VkImportSemaphoreFdInfoKHR(sResourceTracker, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
+        transform_tohost_VkImportSemaphoreFdInfoKHR(sResourceTracker, pool, (VkImportSemaphoreFdInfoKHR*)(local_pImportSemaphoreFdInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19334,7 +19334,7 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(
     }
     if (local_pGetFdInfo)
     {
-        transform_tohost_VkSemaphoreGetFdInfoKHR(sResourceTracker, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
+        transform_tohost_VkSemaphoreGetFdInfoKHR(sResourceTracker, pool, (VkSemaphoreGetFdInfoKHR*)(local_pGetFdInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19413,7 +19413,7 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((descriptorWriteCount)); ++i)
         {
-            transform_tohost_VkWriteDescriptorSet(sResourceTracker, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
+            transform_tohost_VkWriteDescriptorSet(sResourceTracker, pool, (VkWriteDescriptorSet*)(local_pDescriptorWrites + i));
         }
     }
     size_t count = 0;
@@ -19593,11 +19593,11 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorUpdateTemplateCreateInfo(sResourceTracker, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorUpdateTemplateCreateInfo(sResourceTracker, pool, (VkDescriptorUpdateTemplateCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19686,7 +19686,7 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19852,11 +19852,11 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkRenderPassCreateInfo2(sResourceTracker, (VkRenderPassCreateInfo2*)(local_pCreateInfo));
+        transform_tohost_VkRenderPassCreateInfo2(sResourceTracker, pool, (VkRenderPassCreateInfo2*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -19948,11 +19948,11 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(
     }
     if (local_pRenderPassBegin)
     {
-        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
+        transform_tohost_VkRenderPassBeginInfo(sResourceTracker, pool, (VkRenderPassBeginInfo*)(local_pRenderPassBegin));
     }
     if (local_pSubpassBeginInfo)
     {
-        transform_tohost_VkSubpassBeginInfo(sResourceTracker, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
+        transform_tohost_VkSubpassBeginInfo(sResourceTracker, pool, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20017,11 +20017,11 @@ void VkEncoder::vkCmdNextSubpass2KHR(
     }
     if (local_pSubpassBeginInfo)
     {
-        transform_tohost_VkSubpassBeginInfo(sResourceTracker, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
+        transform_tohost_VkSubpassBeginInfo(sResourceTracker, pool, (VkSubpassBeginInfo*)(local_pSubpassBeginInfo));
     }
     if (local_pSubpassEndInfo)
     {
-        transform_tohost_VkSubpassEndInfo(sResourceTracker, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
+        transform_tohost_VkSubpassEndInfo(sResourceTracker, pool, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20078,7 +20078,7 @@ void VkEncoder::vkCmdEndRenderPass2KHR(
     }
     if (local_pSubpassEndInfo)
     {
-        transform_tohost_VkSubpassEndInfo(sResourceTracker, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
+        transform_tohost_VkSubpassEndInfo(sResourceTracker, pool, (VkSubpassEndInfo*)(local_pSubpassEndInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20189,7 +20189,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     }
     if (local_pExternalFenceInfo)
     {
-        transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
+        transform_tohost_VkPhysicalDeviceExternalFenceInfo(sResourceTracker, pool, (VkPhysicalDeviceExternalFenceInfo*)(local_pExternalFenceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20216,7 +20216,7 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     unmarshal_VkExternalFenceProperties(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalFenceProperties*)(pExternalFenceProperties));
     if (pExternalFenceProperties)
     {
-        transform_fromhost_VkExternalFenceProperties(sResourceTracker, (VkExternalFenceProperties*)(pExternalFenceProperties));
+        transform_fromhost_VkExternalFenceProperties(sResourceTracker, pool, (VkExternalFenceProperties*)(pExternalFenceProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -20253,7 +20253,7 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     }
     if (local_pImportFenceWin32HandleInfo)
     {
-        transform_tohost_VkImportFenceWin32HandleInfoKHR(sResourceTracker, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
+        transform_tohost_VkImportFenceWin32HandleInfoKHR(sResourceTracker, pool, (VkImportFenceWin32HandleInfoKHR*)(local_pImportFenceWin32HandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20310,7 +20310,7 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     }
     if (local_pGetWin32HandleInfo)
     {
-        transform_tohost_VkFenceGetWin32HandleInfoKHR(sResourceTracker, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
+        transform_tohost_VkFenceGetWin32HandleInfoKHR(sResourceTracker, pool, (VkFenceGetWin32HandleInfoKHR*)(local_pGetWin32HandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20372,7 +20372,7 @@ VkResult VkEncoder::vkImportFenceFdKHR(
     }
     if (local_pImportFenceFdInfo)
     {
-        transform_tohost_VkImportFenceFdInfoKHR(sResourceTracker, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
+        transform_tohost_VkImportFenceFdInfoKHR(sResourceTracker, pool, (VkImportFenceFdInfoKHR*)(local_pImportFenceFdInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20429,7 +20429,7 @@ VkResult VkEncoder::vkGetFenceFdKHR(
     }
     if (local_pGetFdInfo)
     {
-        transform_tohost_VkFenceGetFdInfoKHR(sResourceTracker, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
+        transform_tohost_VkFenceGetFdInfoKHR(sResourceTracker, pool, (VkFenceGetFdInfoKHR*)(local_pGetFdInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20606,7 +20606,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCounters
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCounterCount)); ++i)
             {
-                transform_fromhost_VkPerformanceCounterKHR(sResourceTracker, (VkPerformanceCounterKHR*)(pCounters + i));
+                transform_fromhost_VkPerformanceCounterKHR(sResourceTracker, pool, (VkPerformanceCounterKHR*)(pCounters + i));
             }
         }
     }
@@ -20633,7 +20633,7 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCounters
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCounterCount)); ++i)
             {
-                transform_fromhost_VkPerformanceCounterDescriptionKHR(sResourceTracker, (VkPerformanceCounterDescriptionKHR*)(pCounterDescriptions + i));
+                transform_fromhost_VkPerformanceCounterDescriptionKHR(sResourceTracker, pool, (VkPerformanceCounterDescriptionKHR*)(pCounterDescriptions + i));
             }
         }
     }
@@ -20672,7 +20672,7 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
     }
     if (local_pPerformanceQueryCreateInfo)
     {
-        transform_tohost_VkQueryPoolPerformanceCreateInfoKHR(sResourceTracker, (VkQueryPoolPerformanceCreateInfoKHR*)(local_pPerformanceQueryCreateInfo));
+        transform_tohost_VkQueryPoolPerformanceCreateInfoKHR(sResourceTracker, pool, (VkQueryPoolPerformanceCreateInfoKHR*)(local_pPerformanceQueryCreateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20729,7 +20729,7 @@ VkResult VkEncoder::vkAcquireProfilingLockKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkAcquireProfilingLockInfoKHR(sResourceTracker, (VkAcquireProfilingLockInfoKHR*)(local_pInfo));
+        transform_tohost_VkAcquireProfilingLockInfoKHR(sResourceTracker, pool, (VkAcquireProfilingLockInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20830,7 +20830,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     }
     if (local_pSurfaceInfo)
     {
-        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
+        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, pool, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20857,7 +20857,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     unmarshal_VkSurfaceCapabilities2KHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
-        transform_fromhost_VkSurfaceCapabilities2KHR(sResourceTracker, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities));
+        transform_fromhost_VkSurfaceCapabilities2KHR(sResourceTracker, pool, (VkSurfaceCapabilities2KHR*)(pSurfaceCapabilities));
     }
     VkResult vkGetPhysicalDeviceSurfaceCapabilities2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceSurfaceCapabilities2KHR_VkResult_return, sizeof(VkResult));
@@ -20895,7 +20895,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     }
     if (local_pSurfaceInfo)
     {
-        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
+        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, pool, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -20991,7 +20991,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSurfaceFormatCount)); ++i)
             {
-                transform_fromhost_VkSurfaceFormat2KHR(sResourceTracker, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i));
+                transform_fromhost_VkSurfaceFormat2KHR(sResourceTracker, pool, (VkSurfaceFormat2KHR*)(pSurfaceFormats + i));
             }
         }
     }
@@ -21117,7 +21117,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayProperties2KHR(sResourceTracker, (VkDisplayProperties2KHR*)(pProperties + i));
+                transform_fromhost_VkDisplayProperties2KHR(sResourceTracker, pool, (VkDisplayProperties2KHR*)(pProperties + i));
             }
         }
     }
@@ -21239,7 +21239,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayPlaneProperties2KHR(sResourceTracker, (VkDisplayPlaneProperties2KHR*)(pProperties + i));
+                transform_fromhost_VkDisplayPlaneProperties2KHR(sResourceTracker, pool, (VkDisplayPlaneProperties2KHR*)(pProperties + i));
             }
         }
     }
@@ -21370,7 +21370,7 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkDisplayModeProperties2KHR(sResourceTracker, (VkDisplayModeProperties2KHR*)(pProperties + i));
+                transform_fromhost_VkDisplayModeProperties2KHR(sResourceTracker, pool, (VkDisplayModeProperties2KHR*)(pProperties + i));
             }
         }
     }
@@ -21409,7 +21409,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     }
     if (local_pDisplayPlaneInfo)
     {
-        transform_tohost_VkDisplayPlaneInfo2KHR(sResourceTracker, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
+        transform_tohost_VkDisplayPlaneInfo2KHR(sResourceTracker, pool, (VkDisplayPlaneInfo2KHR*)(local_pDisplayPlaneInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21436,7 +21436,7 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     unmarshal_VkDisplayPlaneCapabilities2KHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities));
     if (pCapabilities)
     {
-        transform_fromhost_VkDisplayPlaneCapabilities2KHR(sResourceTracker, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities));
+        transform_fromhost_VkDisplayPlaneCapabilities2KHR(sResourceTracker, pool, (VkDisplayPlaneCapabilities2KHR*)(pCapabilities));
     }
     VkResult vkGetDisplayPlaneCapabilities2KHR_VkResult_return = (VkResult)0;
     stream->read(&vkGetDisplayPlaneCapabilities2KHR_VkResult_return, sizeof(VkResult));
@@ -21481,7 +21481,7 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkImageMemoryRequirementsInfo2(sResourceTracker, pool, (VkImageMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21508,7 +21508,7 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -21542,7 +21542,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkBufferMemoryRequirementsInfo2(sResourceTracker, pool, (VkBufferMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21569,7 +21569,7 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -21604,7 +21604,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
+        transform_tohost_VkImageSparseMemoryRequirementsInfo2(sResourceTracker, pool, (VkImageSparseMemoryRequirementsInfo2*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21700,7 +21700,7 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
+                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, pool, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
             }
         }
     }
@@ -21749,11 +21749,11 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkSamplerYcbcrConversionCreateInfo(sResourceTracker, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkSamplerYcbcrConversionCreateInfo(sResourceTracker, pool, (VkSamplerYcbcrConversionCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21841,7 +21841,7 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -21925,7 +21925,7 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
+            transform_tohost_VkBindBufferMemoryInfo(sResourceTracker, pool, (VkBindBufferMemoryInfo*)(local_pBindInfos + i));
         }
     }
     size_t count = 0;
@@ -21999,7 +21999,7 @@ VkResult VkEncoder::vkBindImageMemory2KHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindImageMemoryInfo(sResourceTracker, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
+            transform_tohost_VkBindImageMemoryInfo(sResourceTracker, pool, (VkBindImageMemoryInfo*)(local_pBindInfos + i));
         }
     }
     size_t count = 0;
@@ -22070,7 +22070,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     }
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkDescriptorSetLayoutCreateInfo(sResourceTracker, pool, (VkDescriptorSetLayoutCreateInfo*)(local_pCreateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22097,7 +22097,7 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     unmarshal_VkDescriptorSetLayoutSupport(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkDescriptorSetLayoutSupport*)(pSupport));
     if (pSupport)
     {
-        transform_fromhost_VkDescriptorSetLayoutSupport(sResourceTracker, (VkDescriptorSetLayoutSupport*)(pSupport));
+        transform_fromhost_VkDescriptorSetLayoutSupport(sResourceTracker, pool, (VkDescriptorSetLayoutSupport*)(pSupport));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -22375,7 +22375,7 @@ VkResult VkEncoder::vkWaitSemaphoresKHR(
     local_timeout = timeout;
     if (local_pWaitInfo)
     {
-        transform_tohost_VkSemaphoreWaitInfo(sResourceTracker, (VkSemaphoreWaitInfo*)(local_pWaitInfo));
+        transform_tohost_VkSemaphoreWaitInfo(sResourceTracker, pool, (VkSemaphoreWaitInfo*)(local_pWaitInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22434,7 +22434,7 @@ VkResult VkEncoder::vkSignalSemaphoreKHR(
     }
     if (local_pSignalInfo)
     {
-        transform_tohost_VkSemaphoreSignalInfo(sResourceTracker, (VkSemaphoreSignalInfo*)(local_pSignalInfo));
+        transform_tohost_VkSemaphoreSignalInfo(sResourceTracker, pool, (VkSemaphoreSignalInfo*)(local_pSignalInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22580,7 +22580,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pFragmentShadingRateCount)); ++i)
             {
-                transform_fromhost_VkPhysicalDeviceFragmentShadingRateKHR(sResourceTracker, (VkPhysicalDeviceFragmentShadingRateKHR*)(pFragmentShadingRates + i));
+                transform_fromhost_VkPhysicalDeviceFragmentShadingRateKHR(sResourceTracker, pool, (VkPhysicalDeviceFragmentShadingRateKHR*)(pFragmentShadingRates + i));
             }
         }
     }
@@ -22621,7 +22621,7 @@ void VkEncoder::vkCmdSetFragmentShadingRateKHR(
     memcpy(local_combinerOps, combinerOps, 2 * sizeof(const VkFragmentShadingRateCombinerOpKHR));
     if (local_pFragmentSize)
     {
-        transform_tohost_VkExtent2D(sResourceTracker, (VkExtent2D*)(local_pFragmentSize));
+        transform_tohost_VkExtent2D(sResourceTracker, pool, (VkExtent2D*)(local_pFragmentSize));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22754,7 +22754,7 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, (VkBufferDeviceAddressInfo*)(local_pInfo));
+        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, pool, (VkBufferDeviceAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22810,7 +22810,7 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, (VkBufferDeviceAddressInfo*)(local_pInfo));
+        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, pool, (VkBufferDeviceAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22866,7 +22866,7 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddressKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkDeviceMemoryOpaqueCaptureAddressInfo(sResourceTracker, (VkDeviceMemoryOpaqueCaptureAddressInfo*)(local_pInfo));
+        transform_tohost_VkDeviceMemoryOpaqueCaptureAddressInfo(sResourceTracker, pool, (VkDeviceMemoryOpaqueCaptureAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -22926,7 +22926,7 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23005,7 +23005,7 @@ void VkEncoder::vkDestroyDeferredOperationKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23231,7 +23231,7 @@ VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
     }
     if (local_pPipelineInfo)
     {
-        transform_tohost_VkPipelineInfoKHR(sResourceTracker, (VkPipelineInfoKHR*)(local_pPipelineInfo));
+        transform_tohost_VkPipelineInfoKHR(sResourceTracker, pool, (VkPipelineInfoKHR*)(local_pPipelineInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23327,7 +23327,7 @@ VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pExecutableCount)); ++i)
             {
-                transform_fromhost_VkPipelineExecutablePropertiesKHR(sResourceTracker, (VkPipelineExecutablePropertiesKHR*)(pProperties + i));
+                transform_fromhost_VkPipelineExecutablePropertiesKHR(sResourceTracker, pool, (VkPipelineExecutablePropertiesKHR*)(pProperties + i));
             }
         }
     }
@@ -23367,7 +23367,7 @@ VkResult VkEncoder::vkGetPipelineExecutableStatisticsKHR(
     }
     if (local_pExecutableInfo)
     {
-        transform_tohost_VkPipelineExecutableInfoKHR(sResourceTracker, (VkPipelineExecutableInfoKHR*)(local_pExecutableInfo));
+        transform_tohost_VkPipelineExecutableInfoKHR(sResourceTracker, pool, (VkPipelineExecutableInfoKHR*)(local_pExecutableInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23463,7 +23463,7 @@ VkResult VkEncoder::vkGetPipelineExecutableStatisticsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pStatisticCount)); ++i)
             {
-                transform_fromhost_VkPipelineExecutableStatisticKHR(sResourceTracker, (VkPipelineExecutableStatisticKHR*)(pStatistics + i));
+                transform_fromhost_VkPipelineExecutableStatisticKHR(sResourceTracker, pool, (VkPipelineExecutableStatisticKHR*)(pStatistics + i));
             }
         }
     }
@@ -23503,7 +23503,7 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
     }
     if (local_pExecutableInfo)
     {
-        transform_tohost_VkPipelineExecutableInfoKHR(sResourceTracker, (VkPipelineExecutableInfoKHR*)(local_pExecutableInfo));
+        transform_tohost_VkPipelineExecutableInfoKHR(sResourceTracker, pool, (VkPipelineExecutableInfoKHR*)(local_pExecutableInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23599,7 +23599,7 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pInternalRepresentationCount)); ++i)
             {
-                transform_fromhost_VkPipelineExecutableInternalRepresentationKHR(sResourceTracker, (VkPipelineExecutableInternalRepresentationKHR*)(pInternalRepresentations + i));
+                transform_fromhost_VkPipelineExecutableInternalRepresentationKHR(sResourceTracker, pool, (VkPipelineExecutableInternalRepresentationKHR*)(pInternalRepresentations + i));
             }
         }
     }
@@ -23647,7 +23647,7 @@ void VkEncoder::vkCmdEncodeVideoKHR(
     }
     if (local_pEncodeInfo)
     {
-        transform_tohost_VkVideoEncodeInfoKHR(sResourceTracker, (VkVideoEncodeInfoKHR*)(local_pEncodeInfo));
+        transform_tohost_VkVideoEncodeInfoKHR(sResourceTracker, pool, (VkVideoEncodeInfoKHR*)(local_pEncodeInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23707,7 +23707,7 @@ void VkEncoder::vkCmdSetEvent2KHR(
     }
     if (local_pDependencyInfo)
     {
-        transform_tohost_VkDependencyInfoKHR(sResourceTracker, (VkDependencyInfoKHR*)(local_pDependencyInfo));
+        transform_tohost_VkDependencyInfoKHR(sResourceTracker, pool, (VkDependencyInfoKHR*)(local_pDependencyInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -23836,7 +23836,7 @@ void VkEncoder::vkCmdWaitEvents2KHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((eventCount)); ++i)
         {
-            transform_tohost_VkDependencyInfoKHR(sResourceTracker, (VkDependencyInfoKHR*)(local_pDependencyInfos + i));
+            transform_tohost_VkDependencyInfoKHR(sResourceTracker, pool, (VkDependencyInfoKHR*)(local_pDependencyInfos + i));
         }
     }
     size_t count = 0;
@@ -23915,7 +23915,7 @@ void VkEncoder::vkCmdPipelineBarrier2KHR(
     }
     if (local_pDependencyInfo)
     {
-        transform_tohost_VkDependencyInfoKHR(sResourceTracker, (VkDependencyInfoKHR*)(local_pDependencyInfo));
+        transform_tohost_VkDependencyInfoKHR(sResourceTracker, pool, (VkDependencyInfoKHR*)(local_pDependencyInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24043,7 +24043,7 @@ VkResult VkEncoder::vkQueueSubmit2KHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
         {
-            transform_tohost_VkSubmitInfo2KHR(sResourceTracker, (VkSubmitInfo2KHR*)(local_pSubmits + i));
+            transform_tohost_VkSubmitInfo2KHR(sResourceTracker, pool, (VkSubmitInfo2KHR*)(local_pSubmits + i));
         }
     }
     size_t count = 0;
@@ -24267,7 +24267,7 @@ void VkEncoder::vkGetQueueCheckpointData2NV(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCheckpointDataCount)); ++i)
             {
-                transform_fromhost_VkCheckpointData2NV(sResourceTracker, (VkCheckpointData2NV*)(pCheckpointData + i));
+                transform_fromhost_VkCheckpointData2NV(sResourceTracker, pool, (VkCheckpointData2NV*)(pCheckpointData + i));
             }
         }
     }
@@ -24310,7 +24310,7 @@ void VkEncoder::vkCmdCopyBuffer2KHR(
     }
     if (local_pCopyBufferInfo)
     {
-        transform_tohost_VkCopyBufferInfo2KHR(sResourceTracker, (VkCopyBufferInfo2KHR*)(local_pCopyBufferInfo));
+        transform_tohost_VkCopyBufferInfo2KHR(sResourceTracker, pool, (VkCopyBufferInfo2KHR*)(local_pCopyBufferInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24365,7 +24365,7 @@ void VkEncoder::vkCmdCopyImage2KHR(
     }
     if (local_pCopyImageInfo)
     {
-        transform_tohost_VkCopyImageInfo2KHR(sResourceTracker, (VkCopyImageInfo2KHR*)(local_pCopyImageInfo));
+        transform_tohost_VkCopyImageInfo2KHR(sResourceTracker, pool, (VkCopyImageInfo2KHR*)(local_pCopyImageInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24420,7 +24420,7 @@ void VkEncoder::vkCmdCopyBufferToImage2KHR(
     }
     if (local_pCopyBufferToImageInfo)
     {
-        transform_tohost_VkCopyBufferToImageInfo2KHR(sResourceTracker, (VkCopyBufferToImageInfo2KHR*)(local_pCopyBufferToImageInfo));
+        transform_tohost_VkCopyBufferToImageInfo2KHR(sResourceTracker, pool, (VkCopyBufferToImageInfo2KHR*)(local_pCopyBufferToImageInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24475,7 +24475,7 @@ void VkEncoder::vkCmdCopyImageToBuffer2KHR(
     }
     if (local_pCopyImageToBufferInfo)
     {
-        transform_tohost_VkCopyImageToBufferInfo2KHR(sResourceTracker, (VkCopyImageToBufferInfo2KHR*)(local_pCopyImageToBufferInfo));
+        transform_tohost_VkCopyImageToBufferInfo2KHR(sResourceTracker, pool, (VkCopyImageToBufferInfo2KHR*)(local_pCopyImageToBufferInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24530,7 +24530,7 @@ void VkEncoder::vkCmdBlitImage2KHR(
     }
     if (local_pBlitImageInfo)
     {
-        transform_tohost_VkBlitImageInfo2KHR(sResourceTracker, (VkBlitImageInfo2KHR*)(local_pBlitImageInfo));
+        transform_tohost_VkBlitImageInfo2KHR(sResourceTracker, pool, (VkBlitImageInfo2KHR*)(local_pBlitImageInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24585,7 +24585,7 @@ void VkEncoder::vkCmdResolveImage2KHR(
     }
     if (local_pResolveImageInfo)
     {
-        transform_tohost_VkResolveImageInfo2KHR(sResourceTracker, (VkResolveImageInfo2KHR*)(local_pResolveImageInfo));
+        transform_tohost_VkResolveImageInfo2KHR(sResourceTracker, pool, (VkResolveImageInfo2KHR*)(local_pResolveImageInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24645,7 +24645,7 @@ void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkDeviceBufferMemoryRequirementsKHR(sResourceTracker, (VkDeviceBufferMemoryRequirementsKHR*)(local_pInfo));
+        transform_tohost_VkDeviceBufferMemoryRequirementsKHR(sResourceTracker, pool, (VkDeviceBufferMemoryRequirementsKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24672,7 +24672,7 @@ void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -24706,7 +24706,7 @@ void VkEncoder::vkGetDeviceImageMemoryRequirementsKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkDeviceImageMemoryRequirementsKHR(sResourceTracker, (VkDeviceImageMemoryRequirementsKHR*)(local_pInfo));
+        transform_tohost_VkDeviceImageMemoryRequirementsKHR(sResourceTracker, pool, (VkDeviceImageMemoryRequirementsKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24733,7 +24733,7 @@ void VkEncoder::vkGetDeviceImageMemoryRequirementsKHR(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -24768,7 +24768,7 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkDeviceImageMemoryRequirementsKHR(sResourceTracker, (VkDeviceImageMemoryRequirementsKHR*)(local_pInfo));
+        transform_tohost_VkDeviceImageMemoryRequirementsKHR(sResourceTracker, pool, (VkDeviceImageMemoryRequirementsKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -24864,7 +24864,7 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pSparseMemoryRequirementCount)); ++i)
             {
-                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
+                transform_fromhost_VkSparseImageMemoryRequirements2(sResourceTracker, pool, (VkSparseImageMemoryRequirements2*)(pSparseMemoryRequirements + i));
             }
         }
     }
@@ -25141,11 +25141,11 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDebugReportCallbackCreateInfoEXT(sResourceTracker, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkDebugReportCallbackCreateInfoEXT(sResourceTracker, pool, (VkDebugReportCallbackCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -25233,7 +25233,7 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -25419,7 +25419,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(
     }
     if (local_pTagInfo)
     {
-        transform_tohost_VkDebugMarkerObjectTagInfoEXT(sResourceTracker, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
+        transform_tohost_VkDebugMarkerObjectTagInfoEXT(sResourceTracker, pool, (VkDebugMarkerObjectTagInfoEXT*)(local_pTagInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -25475,7 +25475,7 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(
     }
     if (local_pNameInfo)
     {
-        transform_tohost_VkDebugMarkerObjectNameInfoEXT(sResourceTracker, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
+        transform_tohost_VkDebugMarkerObjectNameInfoEXT(sResourceTracker, pool, (VkDebugMarkerObjectNameInfoEXT*)(local_pNameInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -25531,7 +25531,7 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(
     }
     if (local_pMarkerInfo)
     {
-        transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
+        transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, pool, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -25627,7 +25627,7 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(
     }
     if (local_pMarkerInfo)
     {
-        transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
+        transform_tohost_VkDebugMarkerMarkerInfoEXT(sResourceTracker, pool, (VkDebugMarkerMarkerInfoEXT*)(local_pMarkerInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26216,11 +26216,11 @@ VkResult VkEncoder::vkCreateCuModuleNVX(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkCuModuleCreateInfoNVX(sResourceTracker, (VkCuModuleCreateInfoNVX*)(local_pCreateInfo));
+        transform_tohost_VkCuModuleCreateInfoNVX(sResourceTracker, pool, (VkCuModuleCreateInfoNVX*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26307,11 +26307,11 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkCuFunctionCreateInfoNVX(sResourceTracker, (VkCuFunctionCreateInfoNVX*)(local_pCreateInfo));
+        transform_tohost_VkCuFunctionCreateInfoNVX(sResourceTracker, pool, (VkCuFunctionCreateInfoNVX*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26392,7 +26392,7 @@ void VkEncoder::vkDestroyCuModuleNVX(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26468,7 +26468,7 @@ void VkEncoder::vkDestroyCuFunctionNVX(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26540,7 +26540,7 @@ void VkEncoder::vkCmdCuLaunchKernelNVX(
     }
     if (local_pLaunchInfo)
     {
-        transform_tohost_VkCuLaunchInfoNVX(sResourceTracker, (VkCuLaunchInfoNVX*)(local_pLaunchInfo));
+        transform_tohost_VkCuLaunchInfoNVX(sResourceTracker, pool, (VkCuLaunchInfoNVX*)(local_pLaunchInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26597,7 +26597,7 @@ uint32_t VkEncoder::vkGetImageViewHandleNVX(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkImageViewHandleInfoNVX(sResourceTracker, (VkImageViewHandleInfoNVX*)(local_pInfo));
+        transform_tohost_VkImageViewHandleInfoNVX(sResourceTracker, pool, (VkImageViewHandleInfoNVX*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -26676,7 +26676,7 @@ VkResult VkEncoder::vkGetImageViewAddressNVX(
     unmarshal_VkImageViewAddressPropertiesNVX(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkImageViewAddressPropertiesNVX*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkImageViewAddressPropertiesNVX(sResourceTracker, (VkImageViewAddressPropertiesNVX*)(pProperties));
+        transform_fromhost_VkImageViewAddressPropertiesNVX(sResourceTracker, pool, (VkImageViewAddressPropertiesNVX*)(pProperties));
     }
     VkResult vkGetImageViewAddressNVX_VkResult_return = (VkResult)0;
     stream->read(&vkGetImageViewAddressNVX_VkResult_return, sizeof(VkResult));
@@ -27034,11 +27034,11 @@ VkResult VkEncoder::vkCreateStreamDescriptorSurfaceGGP(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkStreamDescriptorSurfaceCreateInfoGGP(sResourceTracker, (VkStreamDescriptorSurfaceCreateInfoGGP*)(local_pCreateInfo));
+        transform_tohost_VkStreamDescriptorSurfaceCreateInfoGGP(sResourceTracker, pool, (VkStreamDescriptorSurfaceCreateInfoGGP*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -27176,7 +27176,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     unmarshal_VkExternalImageFormatPropertiesNV(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties));
     if (pExternalImageFormatProperties)
     {
-        transform_fromhost_VkExternalImageFormatPropertiesNV(sResourceTracker, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties));
+        transform_fromhost_VkExternalImageFormatPropertiesNV(sResourceTracker, pool, (VkExternalImageFormatPropertiesNV*)(pExternalImageFormatProperties));
     }
     VkResult vkGetPhysicalDeviceExternalImageFormatPropertiesNV_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceExternalImageFormatPropertiesNV_VkResult_return, sizeof(VkResult));
@@ -27295,11 +27295,11 @@ VkResult VkEncoder::vkCreateViSurfaceNN(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkViSurfaceCreateInfoNN(sResourceTracker, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
+        transform_tohost_VkViSurfaceCreateInfoNN(sResourceTracker, pool, (VkViSurfaceCreateInfoNN*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -27391,7 +27391,7 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     }
     if (local_pConditionalRenderingBegin)
     {
-        transform_tohost_VkConditionalRenderingBeginInfoEXT(sResourceTracker, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
+        transform_tohost_VkConditionalRenderingBeginInfoEXT(sResourceTracker, pool, (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -27500,7 +27500,7 @@ void VkEncoder::vkCmdSetViewportWScalingNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            transform_tohost_VkViewportWScalingNV(sResourceTracker, (VkViewportWScalingNV*)(local_pViewportWScalings + i));
+            transform_tohost_VkViewportWScalingNV(sResourceTracker, pool, (VkViewportWScalingNV*)(local_pViewportWScalings + i));
         }
     }
     size_t count = 0;
@@ -27769,7 +27769,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     unmarshal_VkSurfaceCapabilities2EXT(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities));
     if (pSurfaceCapabilities)
     {
-        transform_fromhost_VkSurfaceCapabilities2EXT(sResourceTracker, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities));
+        transform_fromhost_VkSurfaceCapabilities2EXT(sResourceTracker, pool, (VkSurfaceCapabilities2EXT*)(pSurfaceCapabilities));
     }
     VkResult vkGetPhysicalDeviceSurfaceCapabilities2EXT_VkResult_return = (VkResult)0;
     stream->read(&vkGetPhysicalDeviceSurfaceCapabilities2EXT_VkResult_return, sizeof(VkResult));
@@ -27810,7 +27810,7 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(
     }
     if (local_pDisplayPowerInfo)
     {
-        transform_tohost_VkDisplayPowerInfoEXT(sResourceTracker, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
+        transform_tohost_VkDisplayPowerInfoEXT(sResourceTracker, pool, (VkDisplayPowerInfoEXT*)(local_pDisplayPowerInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -27882,11 +27882,11 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(
     local_pAllocator = nullptr;
     if (local_pDeviceEventInfo)
     {
-        transform_tohost_VkDeviceEventInfoEXT(sResourceTracker, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
+        transform_tohost_VkDeviceEventInfoEXT(sResourceTracker, pool, (VkDeviceEventInfoEXT*)(local_pDeviceEventInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -27981,11 +27981,11 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(
     local_pAllocator = nullptr;
     if (local_pDisplayEventInfo)
     {
-        transform_tohost_VkDisplayEventInfoEXT(sResourceTracker, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
+        transform_tohost_VkDisplayEventInfoEXT(sResourceTracker, pool, (VkDisplayEventInfoEXT*)(local_pDisplayEventInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -28160,7 +28160,7 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     unmarshal_VkRefreshCycleDurationGOOGLE(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties));
     if (pDisplayTimingProperties)
     {
-        transform_fromhost_VkRefreshCycleDurationGOOGLE(sResourceTracker, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties));
+        transform_fromhost_VkRefreshCycleDurationGOOGLE(sResourceTracker, pool, (VkRefreshCycleDurationGOOGLE*)(pDisplayTimingProperties));
     }
     VkResult vkGetRefreshCycleDurationGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkGetRefreshCycleDurationGOOGLE_VkResult_return, sizeof(VkResult));
@@ -28289,7 +28289,7 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPresentationTimingCount)); ++i)
             {
-                transform_fromhost_VkPastPresentationTimingGOOGLE(sResourceTracker, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i));
+                transform_fromhost_VkPastPresentationTimingGOOGLE(sResourceTracker, pool, (VkPastPresentationTimingGOOGLE*)(pPresentationTimings + i));
             }
         }
     }
@@ -28350,7 +28350,7 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((discardRectangleCount)); ++i)
         {
-            transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pDiscardRectangles + i));
+            transform_tohost_VkRect2D(sResourceTracker, pool, (VkRect2D*)(local_pDiscardRectangles + i));
         }
     }
     size_t count = 0;
@@ -28438,7 +28438,7 @@ void VkEncoder::vkSetHdrMetadataEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((swapchainCount)); ++i)
         {
-            transform_tohost_VkHdrMetadataEXT(sResourceTracker, (VkHdrMetadataEXT*)(local_pMetadata + i));
+            transform_tohost_VkHdrMetadataEXT(sResourceTracker, pool, (VkHdrMetadataEXT*)(local_pMetadata + i));
         }
     }
     size_t count = 0;
@@ -28528,11 +28528,11 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkIOSSurfaceCreateInfoMVK(sResourceTracker, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
+        transform_tohost_VkIOSSurfaceCreateInfoMVK(sResourceTracker, pool, (VkIOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -28626,11 +28626,11 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkMacOSSurfaceCreateInfoMVK(sResourceTracker, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
+        transform_tohost_VkMacOSSurfaceCreateInfoMVK(sResourceTracker, pool, (VkMacOSSurfaceCreateInfoMVK*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -28990,7 +28990,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(
     }
     if (local_pNameInfo)
     {
-        transform_tohost_VkDebugUtilsObjectNameInfoEXT(sResourceTracker, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
+        transform_tohost_VkDebugUtilsObjectNameInfoEXT(sResourceTracker, pool, (VkDebugUtilsObjectNameInfoEXT*)(local_pNameInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29046,7 +29046,7 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(
     }
     if (local_pTagInfo)
     {
-        transform_tohost_VkDebugUtilsObjectTagInfoEXT(sResourceTracker, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
+        transform_tohost_VkDebugUtilsObjectTagInfoEXT(sResourceTracker, pool, (VkDebugUtilsObjectTagInfoEXT*)(local_pTagInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29102,7 +29102,7 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(
     }
     if (local_pLabelInfo)
     {
-        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, pool, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29196,7 +29196,7 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(
     }
     if (local_pLabelInfo)
     {
-        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, pool, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29250,7 +29250,7 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(
     }
     if (local_pLabelInfo)
     {
-        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, pool, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29346,7 +29346,7 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(
     }
     if (local_pLabelInfo)
     {
-        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
+        transform_tohost_VkDebugUtilsLabelEXT(sResourceTracker, pool, (VkDebugUtilsLabelEXT*)(local_pLabelInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29411,11 +29411,11 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDebugUtilsMessengerCreateInfoEXT(sResourceTracker, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkDebugUtilsMessengerCreateInfoEXT(sResourceTracker, pool, (VkDebugUtilsMessengerCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29503,7 +29503,7 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29583,7 +29583,7 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     }
     if (local_pCallbackData)
     {
-        transform_tohost_VkDebugUtilsMessengerCallbackDataEXT(sResourceTracker, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
+        transform_tohost_VkDebugUtilsMessengerCallbackDataEXT(sResourceTracker, pool, (VkDebugUtilsMessengerCallbackDataEXT*)(local_pCallbackData));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29666,7 +29666,7 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     unmarshal_VkAndroidHardwareBufferPropertiesANDROID(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkAndroidHardwareBufferPropertiesANDROID(sResourceTracker, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties));
+        transform_fromhost_VkAndroidHardwareBufferPropertiesANDROID(sResourceTracker, pool, (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties));
     }
     VkResult vkGetAndroidHardwareBufferPropertiesANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkGetAndroidHardwareBufferPropertiesANDROID_VkResult_return, sizeof(VkResult));
@@ -29703,7 +29703,7 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkMemoryGetAndroidHardwareBufferInfoANDROID(sResourceTracker, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
+        transform_tohost_VkMemoryGetAndroidHardwareBufferInfoANDROID(sResourceTracker, pool, (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29777,7 +29777,7 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(
     }
     if (local_pSampleLocationsInfo)
     {
-        transform_tohost_VkSampleLocationsInfoEXT(sResourceTracker, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
+        transform_tohost_VkSampleLocationsInfoEXT(sResourceTracker, pool, (VkSampleLocationsInfoEXT*)(local_pSampleLocationsInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -29852,7 +29852,7 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     unmarshal_VkMultisamplePropertiesEXT(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMultisamplePropertiesEXT*)(pMultisampleProperties));
     if (pMultisampleProperties)
     {
-        transform_fromhost_VkMultisamplePropertiesEXT(sResourceTracker, (VkMultisamplePropertiesEXT*)(pMultisampleProperties));
+        transform_fromhost_VkMultisamplePropertiesEXT(sResourceTracker, pool, (VkMultisamplePropertiesEXT*)(pMultisampleProperties));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -29922,7 +29922,7 @@ VkResult VkEncoder::vkGetImageDrmFormatModifierPropertiesEXT(
     unmarshal_VkImageDrmFormatModifierPropertiesEXT(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkImageDrmFormatModifierPropertiesEXT*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkImageDrmFormatModifierPropertiesEXT(sResourceTracker, (VkImageDrmFormatModifierPropertiesEXT*)(pProperties));
+        transform_fromhost_VkImageDrmFormatModifierPropertiesEXT(sResourceTracker, pool, (VkImageDrmFormatModifierPropertiesEXT*)(pProperties));
     }
     VkResult vkGetImageDrmFormatModifierPropertiesEXT_VkResult_return = (VkResult)0;
     stream->read(&vkGetImageDrmFormatModifierPropertiesEXT_VkResult_return, sizeof(VkResult));
@@ -29970,11 +29970,11 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkValidationCacheCreateInfoEXT(sResourceTracker, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkValidationCacheCreateInfoEXT(sResourceTracker, pool, (VkValidationCacheCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -30062,7 +30062,7 @@ void VkEncoder::vkDestroyValidationCacheEXT(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -30396,7 +30396,7 @@ void VkEncoder::vkCmdSetViewportShadingRatePaletteNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            transform_tohost_VkShadingRatePaletteNV(sResourceTracker, (VkShadingRatePaletteNV*)(local_pShadingRatePalettes + i));
+            transform_tohost_VkShadingRatePaletteNV(sResourceTracker, pool, (VkShadingRatePaletteNV*)(local_pShadingRatePalettes + i));
         }
     }
     size_t count = 0;
@@ -30475,7 +30475,7 @@ void VkEncoder::vkCmdSetCoarseSampleOrderNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((customSampleOrderCount)); ++i)
         {
-            transform_tohost_VkCoarseSampleOrderCustomNV(sResourceTracker, (VkCoarseSampleOrderCustomNV*)(local_pCustomSampleOrders + i));
+            transform_tohost_VkCoarseSampleOrderCustomNV(sResourceTracker, pool, (VkCoarseSampleOrderCustomNV*)(local_pCustomSampleOrders + i));
         }
     }
     size_t count = 0;
@@ -30555,11 +30555,11 @@ VkResult VkEncoder::vkCreateAccelerationStructureNV(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkAccelerationStructureCreateInfoNV(sResourceTracker, (VkAccelerationStructureCreateInfoNV*)(local_pCreateInfo));
+        transform_tohost_VkAccelerationStructureCreateInfoNV(sResourceTracker, pool, (VkAccelerationStructureCreateInfoNV*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -30647,7 +30647,7 @@ void VkEncoder::vkDestroyAccelerationStructureNV(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -30722,7 +30722,7 @@ void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkAccelerationStructureMemoryRequirementsInfoNV(sResourceTracker, (VkAccelerationStructureMemoryRequirementsInfoNV*)(local_pInfo));
+        transform_tohost_VkAccelerationStructureMemoryRequirementsInfoNV(sResourceTracker, pool, (VkAccelerationStructureMemoryRequirementsInfoNV*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -30749,7 +30749,7 @@ void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
     unmarshal_VkMemoryRequirements2KHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2KHR*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2KHR(sResourceTracker, (VkMemoryRequirements2KHR*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2KHR(sResourceTracker, pool, (VkMemoryRequirements2KHR*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -30790,7 +30790,7 @@ VkResult VkEncoder::vkBindAccelerationStructureMemoryNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindAccelerationStructureMemoryInfoNV(sResourceTracker, (VkBindAccelerationStructureMemoryInfoNV*)(local_pBindInfos + i));
+            transform_tohost_VkBindAccelerationStructureMemoryInfoNV(sResourceTracker, pool, (VkBindAccelerationStructureMemoryInfoNV*)(local_pBindInfos + i));
         }
     }
     size_t count = 0;
@@ -30877,7 +30877,7 @@ void VkEncoder::vkCmdBuildAccelerationStructureNV(
     local_scratchOffset = scratchOffset;
     if (local_pInfo)
     {
-        transform_tohost_VkAccelerationStructureInfoNV(sResourceTracker, (VkAccelerationStructureInfoNV*)(local_pInfo));
+        transform_tohost_VkAccelerationStructureInfoNV(sResourceTracker, pool, (VkAccelerationStructureInfoNV*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -31188,12 +31188,12 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            transform_tohost_VkRayTracingPipelineCreateInfoNV(sResourceTracker, (VkRayTracingPipelineCreateInfoNV*)(local_pCreateInfos + i));
+            transform_tohost_VkRayTracingPipelineCreateInfoNV(sResourceTracker, pool, (VkRayTracingPipelineCreateInfoNV*)(local_pCreateInfos + i));
         }
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -31711,7 +31711,7 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     unmarshal_VkMemoryHostPointerPropertiesEXT(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties));
     if (pMemoryHostPointerProperties)
     {
-        transform_fromhost_VkMemoryHostPointerPropertiesEXT(sResourceTracker, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties));
+        transform_fromhost_VkMemoryHostPointerPropertiesEXT(sResourceTracker, pool, (VkMemoryHostPointerPropertiesEXT*)(pMemoryHostPointerProperties));
     }
     VkResult vkGetMemoryHostPointerPropertiesEXT_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryHostPointerPropertiesEXT_VkResult_return, sizeof(VkResult));
@@ -31932,7 +31932,7 @@ VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((timestampCount)); ++i)
         {
-            transform_tohost_VkCalibratedTimestampInfoEXT(sResourceTracker, (VkCalibratedTimestampInfoEXT*)(local_pTimestampInfos + i));
+            transform_tohost_VkCalibratedTimestampInfoEXT(sResourceTracker, pool, (VkCalibratedTimestampInfoEXT*)(local_pTimestampInfos + i));
         }
     }
     size_t count = 0;
@@ -32245,7 +32245,7 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(
     {
         for (uint32_t i = 0; i < (uint32_t)((exclusiveScissorCount)); ++i)
         {
-            transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pExclusiveScissors + i));
+            transform_tohost_VkRect2D(sResourceTracker, pool, (VkRect2D*)(local_pExclusiveScissors + i));
         }
     }
     size_t count = 0;
@@ -32460,7 +32460,7 @@ void VkEncoder::vkGetQueueCheckpointDataNV(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCheckpointDataCount)); ++i)
             {
-                transform_fromhost_VkCheckpointDataNV(sResourceTracker, (VkCheckpointDataNV*)(pCheckpointData + i));
+                transform_fromhost_VkCheckpointDataNV(sResourceTracker, pool, (VkCheckpointDataNV*)(pCheckpointData + i));
             }
         }
     }
@@ -32499,7 +32499,7 @@ VkResult VkEncoder::vkInitializePerformanceApiINTEL(
     }
     if (local_pInitializeInfo)
     {
-        transform_tohost_VkInitializePerformanceApiInfoINTEL(sResourceTracker, (VkInitializePerformanceApiInfoINTEL*)(local_pInitializeInfo));
+        transform_tohost_VkInitializePerformanceApiInfoINTEL(sResourceTracker, pool, (VkInitializePerformanceApiInfoINTEL*)(local_pInitializeInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -32595,7 +32595,7 @@ VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(
     }
     if (local_pMarkerInfo)
     {
-        transform_tohost_VkPerformanceMarkerInfoINTEL(sResourceTracker, (VkPerformanceMarkerInfoINTEL*)(local_pMarkerInfo));
+        transform_tohost_VkPerformanceMarkerInfoINTEL(sResourceTracker, pool, (VkPerformanceMarkerInfoINTEL*)(local_pMarkerInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -32653,7 +32653,7 @@ VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
     }
     if (local_pMarkerInfo)
     {
-        transform_tohost_VkPerformanceStreamMarkerInfoINTEL(sResourceTracker, (VkPerformanceStreamMarkerInfoINTEL*)(local_pMarkerInfo));
+        transform_tohost_VkPerformanceStreamMarkerInfoINTEL(sResourceTracker, pool, (VkPerformanceStreamMarkerInfoINTEL*)(local_pMarkerInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -32711,7 +32711,7 @@ VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
     }
     if (local_pOverrideInfo)
     {
-        transform_tohost_VkPerformanceOverrideInfoINTEL(sResourceTracker, (VkPerformanceOverrideInfoINTEL*)(local_pOverrideInfo));
+        transform_tohost_VkPerformanceOverrideInfoINTEL(sResourceTracker, pool, (VkPerformanceOverrideInfoINTEL*)(local_pOverrideInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -32770,7 +32770,7 @@ VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
     }
     if (local_pAcquireInfo)
     {
-        transform_tohost_VkPerformanceConfigurationAcquireInfoINTEL(sResourceTracker, (VkPerformanceConfigurationAcquireInfoINTEL*)(local_pAcquireInfo));
+        transform_tohost_VkPerformanceConfigurationAcquireInfoINTEL(sResourceTracker, pool, (VkPerformanceConfigurationAcquireInfoINTEL*)(local_pAcquireInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -32952,7 +32952,7 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(
     unmarshal_VkPerformanceValueINTEL(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkPerformanceValueINTEL*)(pValue));
     if (pValue)
     {
-        transform_fromhost_VkPerformanceValueINTEL(sResourceTracker, (VkPerformanceValueINTEL*)(pValue));
+        transform_fromhost_VkPerformanceValueINTEL(sResourceTracker, pool, (VkPerformanceValueINTEL*)(pValue));
     }
     VkResult vkGetPerformanceParameterINTEL_VkResult_return = (VkResult)0;
     stream->read(&vkGetPerformanceParameterINTEL_VkResult_return, sizeof(VkResult));
@@ -33059,11 +33059,11 @@ VkResult VkEncoder::vkCreateImagePipeSurfaceFUCHSIA(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkImagePipeSurfaceCreateInfoFUCHSIA(sResourceTracker, (VkImagePipeSurfaceCreateInfoFUCHSIA*)(local_pCreateInfo));
+        transform_tohost_VkImagePipeSurfaceCreateInfoFUCHSIA(sResourceTracker, pool, (VkImagePipeSurfaceCreateInfoFUCHSIA*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -33157,11 +33157,11 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkMetalSurfaceCreateInfoEXT(sResourceTracker, (VkMetalSurfaceCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkMetalSurfaceCreateInfoEXT(sResourceTracker, pool, (VkMetalSurfaceCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -33267,7 +33267,7 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, (VkBufferDeviceAddressInfo*)(local_pInfo));
+        transform_tohost_VkBufferDeviceAddressInfo(sResourceTracker, pool, (VkBufferDeviceAddressInfo*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -33409,7 +33409,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pToolCount)); ++i)
             {
-                transform_fromhost_VkPhysicalDeviceToolPropertiesEXT(sResourceTracker, (VkPhysicalDeviceToolPropertiesEXT*)(pToolProperties + i));
+                transform_fromhost_VkPhysicalDeviceToolPropertiesEXT(sResourceTracker, pool, (VkPhysicalDeviceToolPropertiesEXT*)(pToolProperties + i));
             }
         }
     }
@@ -33537,7 +33537,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pPropertyCount)); ++i)
             {
-                transform_fromhost_VkCooperativeMatrixPropertiesNV(sResourceTracker, (VkCooperativeMatrixPropertiesNV*)(pProperties + i));
+                transform_fromhost_VkCooperativeMatrixPropertiesNV(sResourceTracker, pool, (VkCooperativeMatrixPropertiesNV*)(pProperties + i));
             }
         }
     }
@@ -33661,7 +33661,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinati
         {
             for (uint32_t i = 0; i < (uint32_t)(*(pCombinationCount)); ++i)
             {
-                transform_fromhost_VkFramebufferMixedSamplesCombinationNV(sResourceTracker, (VkFramebufferMixedSamplesCombinationNV*)(pCombinations + i));
+                transform_fromhost_VkFramebufferMixedSamplesCombinationNV(sResourceTracker, pool, (VkFramebufferMixedSamplesCombinationNV*)(pCombinations + i));
             }
         }
     }
@@ -33709,7 +33709,7 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
     }
     if (local_pSurfaceInfo)
     {
-        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
+        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, pool, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -33925,7 +33925,7 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModes2EXT(
     }
     if (local_pSurfaceInfo)
     {
-        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
+        transform_tohost_VkPhysicalDeviceSurfaceInfo2KHR(sResourceTracker, pool, (VkPhysicalDeviceSurfaceInfo2KHR*)(local_pSurfaceInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -34020,11 +34020,11 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkHeadlessSurfaceCreateInfoEXT(sResourceTracker, (VkHeadlessSurfaceCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkHeadlessSurfaceCreateInfoEXT(sResourceTracker, pool, (VkHeadlessSurfaceCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -34379,7 +34379,7 @@ void VkEncoder::vkCmdSetViewportWithCountEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((viewportCount)); ++i)
         {
-            transform_tohost_VkViewport(sResourceTracker, (VkViewport*)(local_pViewports + i));
+            transform_tohost_VkViewport(sResourceTracker, pool, (VkViewport*)(local_pViewports + i));
         }
     }
     size_t count = 0;
@@ -34452,7 +34452,7 @@ void VkEncoder::vkCmdSetScissorWithCountEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((scissorCount)); ++i)
         {
-            transform_tohost_VkRect2D(sResourceTracker, (VkRect2D*)(local_pScissors + i));
+            transform_tohost_VkRect2D(sResourceTracker, pool, (VkRect2D*)(local_pScissors + i));
         }
     }
     size_t count = 0;
@@ -34961,7 +34961,7 @@ void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkGeneratedCommandsMemoryRequirementsInfoNV(sResourceTracker, (VkGeneratedCommandsMemoryRequirementsInfoNV*)(local_pInfo));
+        transform_tohost_VkGeneratedCommandsMemoryRequirementsInfoNV(sResourceTracker, pool, (VkGeneratedCommandsMemoryRequirementsInfoNV*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -34988,7 +34988,7 @@ void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
     unmarshal_VkMemoryRequirements2(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements2*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements2(sResourceTracker, (VkMemoryRequirements2*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements2(sResourceTracker, pool, (VkMemoryRequirements2*)(pMemoryRequirements));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -35021,7 +35021,7 @@ void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
     }
     if (local_pGeneratedCommandsInfo)
     {
-        transform_tohost_VkGeneratedCommandsInfoNV(sResourceTracker, (VkGeneratedCommandsInfoNV*)(local_pGeneratedCommandsInfo));
+        transform_tohost_VkGeneratedCommandsInfoNV(sResourceTracker, pool, (VkGeneratedCommandsInfoNV*)(local_pGeneratedCommandsInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -35079,7 +35079,7 @@ void VkEncoder::vkCmdExecuteGeneratedCommandsNV(
     }
     if (local_pGeneratedCommandsInfo)
     {
-        transform_tohost_VkGeneratedCommandsInfoNV(sResourceTracker, (VkGeneratedCommandsInfoNV*)(local_pGeneratedCommandsInfo));
+        transform_tohost_VkGeneratedCommandsInfoNV(sResourceTracker, pool, (VkGeneratedCommandsInfoNV*)(local_pGeneratedCommandsInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -35209,11 +35209,11 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNV(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkIndirectCommandsLayoutCreateInfoNV(sResourceTracker, (VkIndirectCommandsLayoutCreateInfoNV*)(local_pCreateInfo));
+        transform_tohost_VkIndirectCommandsLayoutCreateInfoNV(sResourceTracker, pool, (VkIndirectCommandsLayoutCreateInfoNV*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -35301,7 +35301,7 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -35526,11 +35526,11 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkPrivateDataSlotCreateInfoEXT(sResourceTracker, (VkPrivateDataSlotCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkPrivateDataSlotCreateInfoEXT(sResourceTracker, pool, (VkPrivateDataSlotCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -35611,7 +35611,7 @@ void VkEncoder::vkDestroyPrivateDataSlotEXT(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36015,11 +36015,11 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkDirectFBSurfaceCreateInfoEXT(sResourceTracker, (VkDirectFBSurfaceCreateInfoEXT*)(local_pCreateInfo));
+        transform_tohost_VkDirectFBSurfaceCreateInfoEXT(sResourceTracker, pool, (VkDirectFBSurfaceCreateInfoEXT*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36180,14 +36180,14 @@ void VkEncoder::vkCmdSetVertexInputEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((vertexBindingDescriptionCount)); ++i)
         {
-            transform_tohost_VkVertexInputBindingDescription2EXT(sResourceTracker, (VkVertexInputBindingDescription2EXT*)(local_pVertexBindingDescriptions + i));
+            transform_tohost_VkVertexInputBindingDescription2EXT(sResourceTracker, pool, (VkVertexInputBindingDescription2EXT*)(local_pVertexBindingDescriptions + i));
         }
     }
     if (local_pVertexAttributeDescriptions)
     {
         for (uint32_t i = 0; i < (uint32_t)((vertexAttributeDescriptionCount)); ++i)
         {
-            transform_tohost_VkVertexInputAttributeDescription2EXT(sResourceTracker, (VkVertexInputAttributeDescription2EXT*)(local_pVertexAttributeDescriptions + i));
+            transform_tohost_VkVertexInputAttributeDescription2EXT(sResourceTracker, pool, (VkVertexInputAttributeDescription2EXT*)(local_pVertexAttributeDescriptions + i));
         }
     }
     size_t count = 0;
@@ -36270,7 +36270,7 @@ VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
     }
     if (local_pGetZirconHandleInfo)
     {
-        transform_tohost_VkMemoryGetZirconHandleInfoFUCHSIA(sResourceTracker, (VkMemoryGetZirconHandleInfoFUCHSIA*)(local_pGetZirconHandleInfo));
+        transform_tohost_VkMemoryGetZirconHandleInfoFUCHSIA(sResourceTracker, pool, (VkMemoryGetZirconHandleInfoFUCHSIA*)(local_pGetZirconHandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36356,7 +36356,7 @@ VkResult VkEncoder::vkGetMemoryZirconHandlePropertiesFUCHSIA(
     unmarshal_VkMemoryZirconHandlePropertiesFUCHSIA(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryZirconHandlePropertiesFUCHSIA*)(pMemoryZirconHandleProperties));
     if (pMemoryZirconHandleProperties)
     {
-        transform_fromhost_VkMemoryZirconHandlePropertiesFUCHSIA(sResourceTracker, (VkMemoryZirconHandlePropertiesFUCHSIA*)(pMemoryZirconHandleProperties));
+        transform_fromhost_VkMemoryZirconHandlePropertiesFUCHSIA(sResourceTracker, pool, (VkMemoryZirconHandlePropertiesFUCHSIA*)(pMemoryZirconHandleProperties));
     }
     VkResult vkGetMemoryZirconHandlePropertiesFUCHSIA_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryZirconHandlePropertiesFUCHSIA_VkResult_return, sizeof(VkResult));
@@ -36394,7 +36394,7 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
     }
     if (local_pImportSemaphoreZirconHandleInfo)
     {
-        transform_tohost_VkImportSemaphoreZirconHandleInfoFUCHSIA(sResourceTracker, (VkImportSemaphoreZirconHandleInfoFUCHSIA*)(local_pImportSemaphoreZirconHandleInfo));
+        transform_tohost_VkImportSemaphoreZirconHandleInfoFUCHSIA(sResourceTracker, pool, (VkImportSemaphoreZirconHandleInfoFUCHSIA*)(local_pImportSemaphoreZirconHandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36451,7 +36451,7 @@ VkResult VkEncoder::vkGetSemaphoreZirconHandleFUCHSIA(
     }
     if (local_pGetZirconHandleInfo)
     {
-        transform_tohost_VkSemaphoreGetZirconHandleInfoFUCHSIA(sResourceTracker, (VkSemaphoreGetZirconHandleInfoFUCHSIA*)(local_pGetZirconHandleInfo));
+        transform_tohost_VkSemaphoreGetZirconHandleInfoFUCHSIA(sResourceTracker, pool, (VkSemaphoreGetZirconHandleInfoFUCHSIA*)(local_pGetZirconHandleInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36523,11 +36523,11 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkBufferCollectionCreateInfoFUCHSIA(sResourceTracker, (VkBufferCollectionCreateInfoFUCHSIA*)(local_pCreateInfo));
+        transform_tohost_VkBufferCollectionCreateInfoFUCHSIA(sResourceTracker, pool, (VkBufferCollectionCreateInfoFUCHSIA*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36607,7 +36607,7 @@ VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
     }
     if (local_pImageConstraintsInfo)
     {
-        transform_tohost_VkImageConstraintsInfoFUCHSIA(sResourceTracker, (VkImageConstraintsInfoFUCHSIA*)(local_pImageConstraintsInfo));
+        transform_tohost_VkImageConstraintsInfoFUCHSIA(sResourceTracker, pool, (VkImageConstraintsInfoFUCHSIA*)(local_pImageConstraintsInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36671,7 +36671,7 @@ VkResult VkEncoder::vkSetBufferCollectionBufferConstraintsFUCHSIA(
     }
     if (local_pBufferConstraintsInfo)
     {
-        transform_tohost_VkBufferConstraintsInfoFUCHSIA(sResourceTracker, (VkBufferConstraintsInfoFUCHSIA*)(local_pBufferConstraintsInfo));
+        transform_tohost_VkBufferConstraintsInfoFUCHSIA(sResourceTracker, pool, (VkBufferConstraintsInfoFUCHSIA*)(local_pBufferConstraintsInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36736,7 +36736,7 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -36830,7 +36830,7 @@ VkResult VkEncoder::vkGetBufferCollectionPropertiesFUCHSIA(
     unmarshal_VkBufferCollectionPropertiesFUCHSIA(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkBufferCollectionPropertiesFUCHSIA*)(pProperties));
     if (pProperties)
     {
-        transform_fromhost_VkBufferCollectionPropertiesFUCHSIA(sResourceTracker, (VkBufferCollectionPropertiesFUCHSIA*)(pProperties));
+        transform_fromhost_VkBufferCollectionPropertiesFUCHSIA(sResourceTracker, pool, (VkBufferCollectionPropertiesFUCHSIA*)(pProperties));
     }
     VkResult vkGetBufferCollectionPropertiesFUCHSIA_VkResult_return = (VkResult)0;
     stream->read(&vkGetBufferCollectionPropertiesFUCHSIA_VkResult_return, sizeof(VkResult));
@@ -36891,7 +36891,7 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(
     unmarshal_VkExtent2D(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkExtent2D*)(pMaxWorkgroupSize));
     if (pMaxWorkgroupSize)
     {
-        transform_fromhost_VkExtent2D(sResourceTracker, (VkExtent2D*)(pMaxWorkgroupSize));
+        transform_fromhost_VkExtent2D(sResourceTracker, pool, (VkExtent2D*)(pMaxWorkgroupSize));
     }
     VkResult vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI_VkResult_return = (VkResult)0;
     stream->read(&vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI_VkResult_return, sizeof(VkResult));
@@ -37029,7 +37029,7 @@ VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
     }
     if (local_pMemoryGetRemoteAddressInfo)
     {
-        transform_tohost_VkMemoryGetRemoteAddressInfoNV(sResourceTracker, (VkMemoryGetRemoteAddressInfoNV*)(local_pMemoryGetRemoteAddressInfo));
+        transform_tohost_VkMemoryGetRemoteAddressInfoNV(sResourceTracker, pool, (VkMemoryGetRemoteAddressInfoNV*)(local_pMemoryGetRemoteAddressInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -37338,11 +37338,11 @@ VkResult VkEncoder::vkCreateScreenSurfaceQNX(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkScreenSurfaceCreateInfoQNX(sResourceTracker, (VkScreenSurfaceCreateInfoQNX*)(local_pCreateInfo));
+        transform_tohost_VkScreenSurfaceCreateInfoQNX(sResourceTracker, pool, (VkScreenSurfaceCreateInfoQNX*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -37778,14 +37778,14 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     {
         for (uint32_t i = 0; i < (uint32_t)((imageInfoCount)); ++i)
         {
-            transform_tohost_VkDescriptorImageInfo(sResourceTracker, (VkDescriptorImageInfo*)(local_pImageInfos + i));
+            transform_tohost_VkDescriptorImageInfo(sResourceTracker, pool, (VkDescriptorImageInfo*)(local_pImageInfos + i));
         }
     }
     if (local_pBufferInfos)
     {
         for (uint32_t i = 0; i < (uint32_t)((bufferInfoCount)); ++i)
         {
-            transform_tohost_VkDescriptorBufferInfo(sResourceTracker, (VkDescriptorBufferInfo*)(local_pBufferInfos + i));
+            transform_tohost_VkDescriptorBufferInfo(sResourceTracker, pool, (VkDescriptorBufferInfo*)(local_pBufferInfos + i));
         }
     }
     size_t count = 0;
@@ -37976,7 +37976,7 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(
     }
     if (local_pBeginInfo)
     {
-        transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
+        transform_tohost_VkCommandBufferBeginInfo(sResourceTracker, pool, (VkCommandBufferBeginInfo*)(local_pBeginInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -38184,12 +38184,12 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(local_pCreateInfo, 1);
-        transform_tohost_VkImageCreateInfo(sResourceTracker, (VkImageCreateInfo*)(local_pCreateInfo));
+        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(pool, local_pCreateInfo, 1);
+        transform_tohost_VkImageCreateInfo(sResourceTracker, pool, (VkImageCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -38244,7 +38244,7 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     unmarshal_VkMemoryRequirements(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements(sResourceTracker, (VkMemoryRequirements*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements(sResourceTracker, pool, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     VkResult vkCreateImageWithRequirementsGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkCreateImageWithRequirementsGOOGLE_VkResult_return, sizeof(VkResult));
@@ -38291,11 +38291,11 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkBufferCreateInfo(sResourceTracker, (VkBufferCreateInfo*)(local_pCreateInfo));
+        transform_tohost_VkBufferCreateInfo(sResourceTracker, pool, (VkBufferCreateInfo*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -38350,7 +38350,7 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     unmarshal_VkMemoryRequirements(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkMemoryRequirements*)(pMemoryRequirements));
     if (pMemoryRequirements)
     {
-        transform_fromhost_VkMemoryRequirements(sResourceTracker, (VkMemoryRequirements*)(pMemoryRequirements));
+        transform_fromhost_VkMemoryRequirements(sResourceTracker, pool, (VkMemoryRequirements*)(pMemoryRequirements));
     }
     VkResult vkCreateBufferWithRequirementsGOOGLE_VkResult_return = (VkResult)0;
     stream->read(&vkCreateBufferWithRequirementsGOOGLE_VkResult_return, sizeof(VkResult));
@@ -38662,7 +38662,7 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(
     {
         for (uint32_t i = 0; i < (uint32_t)((submitCount)); ++i)
         {
-            transform_tohost_VkSubmitInfo(sResourceTracker, (VkSubmitInfo*)(local_pSubmits + i));
+            transform_tohost_VkSubmitInfo(sResourceTracker, pool, (VkSubmitInfo*)(local_pSubmits + i));
         }
     }
     size_t count = 0;
@@ -38783,7 +38783,7 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(
     {
         for (uint32_t i = 0; i < (uint32_t)((bindInfoCount)); ++i)
         {
-            transform_tohost_VkBindSparseInfo(sResourceTracker, (VkBindSparseInfo*)(local_pBindInfo + i));
+            transform_tohost_VkBindSparseInfo(sResourceTracker, pool, (VkBindSparseInfo*)(local_pBindInfo + i));
         }
     }
     size_t count = 0;
@@ -38910,8 +38910,8 @@ void VkEncoder::vkGetLinearImageLayout2GOOGLE(
     }
     if (local_pCreateInfo)
     {
-        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(local_pCreateInfo, 1);
-        transform_tohost_VkImageCreateInfo(sResourceTracker, (VkImageCreateInfo*)(local_pCreateInfo));
+        sResourceTracker->transformImpl_VkImageCreateInfo_tohost(pool, local_pCreateInfo, 1);
+        transform_tohost_VkImageCreateInfo(sResourceTracker, pool, (VkImageCreateInfo*)(local_pCreateInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -39020,7 +39020,7 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
     {
         for (uint32_t i = 0; i < (uint32_t)((pendingDescriptorWriteCount)); ++i)
         {
-            transform_tohost_VkWriteDescriptorSet(sResourceTracker, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i));
+            transform_tohost_VkWriteDescriptorSet(sResourceTracker, pool, (VkWriteDescriptorSet*)(local_pPendingDescriptorWrites + i));
         }
     }
     size_t count = 0;
@@ -39321,7 +39321,7 @@ void VkEncoder::vkCmdDrawMultiEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((drawCount)); ++i)
         {
-            transform_tohost_VkMultiDrawInfoEXT(sResourceTracker, (VkMultiDrawInfoEXT*)(local_pVertexInfo + i));
+            transform_tohost_VkMultiDrawInfoEXT(sResourceTracker, pool, (VkMultiDrawInfoEXT*)(local_pVertexInfo + i));
         }
     }
     size_t count = 0;
@@ -39429,7 +39429,7 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(
     {
         for (uint32_t i = 0; i < (uint32_t)((drawCount)); ++i)
         {
-            transform_tohost_VkMultiDrawIndexedInfoEXT(sResourceTracker, (VkMultiDrawIndexedInfoEXT*)(local_pIndexInfo + i));
+            transform_tohost_VkMultiDrawIndexedInfoEXT(sResourceTracker, pool, (VkMultiDrawIndexedInfoEXT*)(local_pIndexInfo + i));
         }
     }
     size_t count = 0;
@@ -39605,11 +39605,11 @@ VkResult VkEncoder::vkCreateAccelerationStructureKHR(
     local_pAllocator = nullptr;
     if (local_pCreateInfo)
     {
-        transform_tohost_VkAccelerationStructureCreateInfoKHR(sResourceTracker, (VkAccelerationStructureCreateInfoKHR*)(local_pCreateInfo));
+        transform_tohost_VkAccelerationStructureCreateInfoKHR(sResourceTracker, pool, (VkAccelerationStructureCreateInfoKHR*)(local_pCreateInfo));
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -39697,7 +39697,7 @@ void VkEncoder::vkDestroyAccelerationStructureKHR(
     local_pAllocator = nullptr;
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -39782,7 +39782,7 @@ void VkEncoder::vkCmdBuildAccelerationStructuresKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((infoCount)); ++i)
         {
-            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
+            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, pool, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
         }
     }
     (void)local_ppBuildRangeInfos;
@@ -39869,7 +39869,7 @@ void VkEncoder::vkCmdBuildAccelerationStructuresIndirectKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((infoCount)); ++i)
         {
-            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
+            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, pool, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
         }
     }
     (void)local_ppMaxPrimitiveCounts;
@@ -39957,7 +39957,7 @@ VkResult VkEncoder::vkBuildAccelerationStructuresKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((infoCount)); ++i)
         {
-            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
+            transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, pool, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pInfos + i));
         }
     }
     (void)local_ppBuildRangeInfos;
@@ -40034,7 +40034,7 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyAccelerationStructureInfoKHR(sResourceTracker, (VkCopyAccelerationStructureInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyAccelerationStructureInfoKHR(sResourceTracker, pool, (VkCopyAccelerationStructureInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40098,7 +40098,7 @@ VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyAccelerationStructureToMemoryInfoKHR(sResourceTracker, (VkCopyAccelerationStructureToMemoryInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyAccelerationStructureToMemoryInfoKHR(sResourceTracker, pool, (VkCopyAccelerationStructureToMemoryInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40162,7 +40162,7 @@ VkResult VkEncoder::vkCopyMemoryToAccelerationStructureKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyMemoryToAccelerationStructureInfoKHR(sResourceTracker, (VkCopyMemoryToAccelerationStructureInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyMemoryToAccelerationStructureInfoKHR(sResourceTracker, pool, (VkCopyMemoryToAccelerationStructureInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40316,7 +40316,7 @@ void VkEncoder::vkCmdCopyAccelerationStructureKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyAccelerationStructureInfoKHR(sResourceTracker, (VkCopyAccelerationStructureInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyAccelerationStructureInfoKHR(sResourceTracker, pool, (VkCopyAccelerationStructureInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40371,7 +40371,7 @@ void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyAccelerationStructureToMemoryInfoKHR(sResourceTracker, (VkCopyAccelerationStructureToMemoryInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyAccelerationStructureToMemoryInfoKHR(sResourceTracker, pool, (VkCopyAccelerationStructureToMemoryInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40426,7 +40426,7 @@ void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkCopyMemoryToAccelerationStructureInfoKHR(sResourceTracker, (VkCopyMemoryToAccelerationStructureInfoKHR*)(local_pInfo));
+        transform_tohost_VkCopyMemoryToAccelerationStructureInfoKHR(sResourceTracker, pool, (VkCopyMemoryToAccelerationStructureInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40481,7 +40481,7 @@ VkDeviceAddress VkEncoder::vkGetAccelerationStructureDeviceAddressKHR(
     }
     if (local_pInfo)
     {
-        transform_tohost_VkAccelerationStructureDeviceAddressInfoKHR(sResourceTracker, (VkAccelerationStructureDeviceAddressInfoKHR*)(local_pInfo));
+        transform_tohost_VkAccelerationStructureDeviceAddressInfoKHR(sResourceTracker, pool, (VkAccelerationStructureDeviceAddressInfoKHR*)(local_pInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40624,7 +40624,7 @@ void VkEncoder::vkGetDeviceAccelerationStructureCompatibilityKHR(
     }
     if (local_pVersionInfo)
     {
-        transform_tohost_VkAccelerationStructureVersionInfoKHR(sResourceTracker, (VkAccelerationStructureVersionInfoKHR*)(local_pVersionInfo));
+        transform_tohost_VkAccelerationStructureVersionInfoKHR(sResourceTracker, pool, (VkAccelerationStructureVersionInfoKHR*)(local_pVersionInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40689,7 +40689,7 @@ void VkEncoder::vkGetAccelerationStructureBuildSizesKHR(
     local_pMaxPrimitiveCounts = (uint32_t*)pMaxPrimitiveCounts;
     if (local_pBuildInfo)
     {
-        transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pBuildInfo));
+        transform_tohost_VkAccelerationStructureBuildGeometryInfoKHR(sResourceTracker, pool, (VkAccelerationStructureBuildGeometryInfoKHR*)(local_pBuildInfo));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40735,7 +40735,7 @@ void VkEncoder::vkGetAccelerationStructureBuildSizesKHR(
     unmarshal_VkAccelerationStructureBuildSizesInfoKHR(stream, VK_STRUCTURE_TYPE_MAX_ENUM, (VkAccelerationStructureBuildSizesInfoKHR*)(pSizeInfo));
     if (pSizeInfo)
     {
-        transform_fromhost_VkAccelerationStructureBuildSizesInfoKHR(sResourceTracker, (VkAccelerationStructureBuildSizesInfoKHR*)(pSizeInfo));
+        transform_fromhost_VkAccelerationStructureBuildSizesInfoKHR(sResourceTracker, pool, (VkAccelerationStructureBuildSizesInfoKHR*)(pSizeInfo));
     }
     ++encodeCount;;
     if (0 == encodeCount % POOL_CLEAR_INTERVAL)
@@ -40803,19 +40803,19 @@ void VkEncoder::vkCmdTraceRaysKHR(
     local_depth = depth;
     if (local_pRaygenShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pRaygenShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pRaygenShaderBindingTable));
     }
     if (local_pMissShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pMissShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pMissShaderBindingTable));
     }
     if (local_pHitShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pHitShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pHitShaderBindingTable));
     }
     if (local_pCallableShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pCallableShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pCallableShaderBindingTable));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -40909,12 +40909,12 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
     {
         for (uint32_t i = 0; i < (uint32_t)((createInfoCount)); ++i)
         {
-            transform_tohost_VkRayTracingPipelineCreateInfoKHR(sResourceTracker, (VkRayTracingPipelineCreateInfoKHR*)(local_pCreateInfos + i));
+            transform_tohost_VkRayTracingPipelineCreateInfoKHR(sResourceTracker, pool, (VkRayTracingPipelineCreateInfoKHR*)(local_pCreateInfos + i));
         }
     }
     if (local_pAllocator)
     {
-        transform_tohost_VkAllocationCallbacks(sResourceTracker, (VkAllocationCallbacks*)(local_pAllocator));
+        transform_tohost_VkAllocationCallbacks(sResourceTracker, pool, (VkAllocationCallbacks*)(local_pAllocator));
     }
     size_t count = 0;
     size_t* countPtr = &count;
@@ -41131,19 +41131,19 @@ void VkEncoder::vkCmdTraceRaysIndirectKHR(
     local_indirectDeviceAddress = indirectDeviceAddress;
     if (local_pRaygenShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pRaygenShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pRaygenShaderBindingTable));
     }
     if (local_pMissShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pMissShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pMissShaderBindingTable));
     }
     if (local_pHitShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pHitShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pHitShaderBindingTable));
     }
     if (local_pCallableShaderBindingTable)
     {
-        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, (VkStridedDeviceAddressRegionKHR*)(local_pCallableShaderBindingTable));
+        transform_tohost_VkStridedDeviceAddressRegionKHR(sResourceTracker, pool, (VkStridedDeviceAddressRegionKHR*)(local_pCallableShaderBindingTable));
     }
     size_t count = 0;
     size_t* countPtr = &count;

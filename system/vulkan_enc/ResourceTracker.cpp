@@ -1114,9 +1114,9 @@ public:
         (void)typeBitsCount;
     }
 
-    void transformImpl_VkExternalMemoryProperties_fromhost(
-        VkExternalMemoryProperties* pProperties,
-        uint32_t) {
+    void transformImpl_VkExternalMemoryProperties_fromhost(BumpPool*,
+                                                           VkExternalMemoryProperties* pProperties,
+                                                           uint32_t) {
         VkExternalMemoryHandleTypeFlags supportedHandleType = 0u;
 #ifdef VK_USE_PLATFORM_FUCHSIA
         supportedHandleType |=
@@ -8487,23 +8487,22 @@ void ResourceTracker::deviceMemoryTransform_fromhost(
 }
 
 void ResourceTracker::transformImpl_VkExternalMemoryProperties_fromhost(
-    VkExternalMemoryProperties* pProperties,
-    uint32_t lenAccess) {
-    mImpl->transformImpl_VkExternalMemoryProperties_fromhost(pProperties,
-                                                             lenAccess);
+    BumpPool* allocator, VkExternalMemoryProperties* pProperties, uint32_t lenAccess) {
+    mImpl->transformImpl_VkExternalMemoryProperties_fromhost(allocator, pProperties, lenAccess);
 }
 
-void ResourceTracker::transformImpl_VkExternalMemoryProperties_tohost(
-    VkExternalMemoryProperties*, uint32_t) {}
+void ResourceTracker::transformImpl_VkExternalMemoryProperties_tohost(BumpPool*,
+                                                                      VkExternalMemoryProperties*,
+                                                                      uint32_t) {}
 
-void ResourceTracker::transformImpl_VkImageCreateInfo_fromhost(const VkImageCreateInfo*,
+void ResourceTracker::transformImpl_VkImageCreateInfo_fromhost(BumpPool*, const VkImageCreateInfo*,
                                                                uint32_t) {}
-void ResourceTracker::transformImpl_VkImageCreateInfo_tohost(const VkImageCreateInfo*,
+void ResourceTracker::transformImpl_VkImageCreateInfo_tohost(BumpPool*, const VkImageCreateInfo*,
                                                              uint32_t) {}
 
-#define DEFINE_TRANSFORMED_TYPE_IMPL(type)                                  \
-    void ResourceTracker::transformImpl_##type##_tohost(type*, uint32_t) {} \
-    void ResourceTracker::transformImpl_##type##_fromhost(type*, uint32_t) {}
+#define DEFINE_TRANSFORMED_TYPE_IMPL(type)                                             \
+    void ResourceTracker::transformImpl_##type##_tohost(BumpPool*, type*, uint32_t) {} \
+    void ResourceTracker::transformImpl_##type##_fromhost(BumpPool*, type*, uint32_t) {}
 
 LIST_TRIVIAL_TRANSFORMED_TYPES(DEFINE_TRANSFORMED_TYPE_IMPL)
 
