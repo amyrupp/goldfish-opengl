@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f113d1_044c82f3",
+        "filename": "android-emu/android/base/files/Stream.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2022-08-17T18:26:44Z",
+      "side": 1,
+      "message": "nit: unused?",
+      "revId": "edaf2d32dac0588f1580c34bb69c55aff0fadc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
