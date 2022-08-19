@@ -16,6 +16,24 @@
       "message": "nit: unused?",
       "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d364b2f_28395fac",
+        "filename": "android-emu/android/base/files/Stream.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2022-08-19T19:18:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "91408f43_8bcedced",
+      "revId": "3611f7e48ab3e9e34049183ca634926462a60d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
