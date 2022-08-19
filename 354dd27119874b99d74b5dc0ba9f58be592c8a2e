@@ -16,6 +16,40 @@
       "message": "Original topic: https://android-review.googlesource.com/q/topic:gfxstream-setprocessname",
       "revId": "354dd27119874b99d74b5dc0ba9f58be592c8a2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b422d8_fe21353c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-19T21:51:36Z",
+      "side": 1,
+      "message": "If it\u0027s convenient, can we change the protocol to transfer a kv pair and rename it to SetProcessMetadata? We may want to set process specific Vulkan feature from the guest in the future.",
+      "revId": "354dd27119874b99d74b5dc0ba9f58be592c8a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714d292b_ba073c47",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-19T21:51:36Z",
+      "side": 1,
+      "message": "Prefer to use `getprogname` for Android: http://cs/android/external/angle/src/common/system_utils.cpp?l\u003d23.",
+      "revId": "354dd27119874b99d74b5dc0ba9f58be592c8a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
