@@ -9941,6 +9941,8 @@ static void entry_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(
 #endif
 #ifdef VK_EXT_global_priority_query
 #endif
+#ifdef VK_EXT_image_view_min_lod
+#endif
 #ifdef VK_EXT_multi_draw
 static void entry_vkCmdDrawMultiEXT(
     VkCommandBuffer commandBuffer,

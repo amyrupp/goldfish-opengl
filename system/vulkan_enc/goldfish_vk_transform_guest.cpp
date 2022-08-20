@@ -19139,6 +19139,56 @@ void transform_fromhost_VkQueueFamilyGlobalPriorityPropertiesEXT(
 }
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void transform_tohost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    ResourceTracker* resourceTracker,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* toTransform)
+{
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext)
+    {
+        transform_tohost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
+void transform_fromhost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    ResourceTracker* resourceTracker,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* toTransform)
+{
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext)
+    {
+        transform_fromhost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
+void transform_tohost_VkImageViewMinLodCreateInfoEXT(
+    ResourceTracker* resourceTracker,
+    VkImageViewMinLodCreateInfoEXT* toTransform)
+{
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext)
+    {
+        transform_tohost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
+void transform_fromhost_VkImageViewMinLodCreateInfoEXT(
+    ResourceTracker* resourceTracker,
+    VkImageViewMinLodCreateInfoEXT* toTransform)
+{
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext)
+    {
+        transform_fromhost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
+#endif
 #ifdef VK_EXT_multi_draw
 void transform_tohost_VkPhysicalDeviceMultiDrawFeaturesEXT(
     ResourceTracker* resourceTracker,
@@ -22029,6 +22079,18 @@ void transform_tohost_extension_struct(
             break;
         }
 #endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            transform_tohost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(resourceTracker, reinterpret_cast<VkPhysicalDeviceImageViewMinLodFeaturesEXT*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            transform_tohost_VkImageViewMinLodCreateInfoEXT(resourceTracker, reinterpret_cast<VkImageViewMinLodCreateInfoEXT*>(structExtension_out));
+            break;
+        }
+#endif
 #ifdef VK_EXT_multi_draw
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT:
         {
@@ -24130,6 +24192,18 @@ void transform_fromhost_extension_struct(
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT:
         {
             transform_fromhost_VkQueueFamilyGlobalPriorityPropertiesEXT(resourceTracker, reinterpret_cast<VkQueueFamilyGlobalPriorityPropertiesEXT*>(structExtension_out));
+            break;
+        }
+#endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            transform_fromhost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(resourceTracker, reinterpret_cast<VkPhysicalDeviceImageViewMinLodFeaturesEXT*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            transform_fromhost_VkImageViewMinLodCreateInfoEXT(resourceTracker, reinterpret_cast<VkImageViewMinLodCreateInfoEXT*>(structExtension_out));
             break;
         }
 #endif

@@ -5031,6 +5031,20 @@ void reservedmarshal_VkQueueFamilyGlobalPriorityPropertiesEXT(
     uint8_t** ptr);
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void reservedmarshal_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    VulkanStreamGuest* vkStream,
+    VkStructureType rootType,
+    const VkPhysicalDeviceImageViewMinLodFeaturesEXT* forMarshaling,
+    uint8_t** ptr);
+
+void reservedmarshal_VkImageViewMinLodCreateInfoEXT(
+    VulkanStreamGuest* vkStream,
+    VkStructureType rootType,
+    const VkImageViewMinLodCreateInfoEXT* forMarshaling,
+    uint8_t** ptr);
+
+#endif
 #ifdef VK_EXT_multi_draw
 void reservedmarshal_VkPhysicalDeviceMultiDrawFeaturesEXT(
     VulkanStreamGuest* vkStream,

@@ -39282,6 +39282,8 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(
 #endif
 #ifdef VK_EXT_global_priority_query
 #endif
+#ifdef VK_EXT_image_view_min_lod
+#endif
 #ifdef VK_EXT_multi_draw
 void VkEncoder::vkCmdDrawMultiEXT(
     VkCommandBuffer commandBuffer,

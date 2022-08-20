@@ -5021,6 +5021,20 @@ void count_VkQueueFamilyGlobalPriorityPropertiesEXT(
     size_t* count);
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void count_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    uint32_t featureBits,
+    VkStructureType rootType,
+    const VkPhysicalDeviceImageViewMinLodFeaturesEXT* toCount,
+    size_t* count);
+
+void count_VkImageViewMinLodCreateInfoEXT(
+    uint32_t featureBits,
+    VkStructureType rootType,
+    const VkImageViewMinLodCreateInfoEXT* toCount,
+    size_t* count);
+
+#endif
 #ifdef VK_EXT_multi_draw
 void count_VkPhysicalDeviceMultiDrawFeaturesEXT(
     uint32_t featureBits,

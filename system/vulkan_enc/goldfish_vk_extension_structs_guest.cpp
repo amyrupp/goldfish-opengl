@@ -558,6 +558,8 @@ namespace goldfish_vk {
 #endif
 #ifdef VK_EXT_global_priority_query
 #endif
+#ifdef VK_EXT_image_view_min_lod
+#endif
 #ifdef VK_EXT_multi_draw
 #endif
 #ifdef VK_EXT_load_store_op_none
@@ -2317,6 +2319,16 @@ size_t goldfish_vk_extension_struct_size(
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT:
         {
             return sizeof(VkQueueFamilyGlobalPriorityPropertiesEXT);
+        }
+#endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            return sizeof(VkPhysicalDeviceImageViewMinLodFeaturesEXT);
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            return sizeof(VkImageViewMinLodCreateInfoEXT);
         }
 #endif
 #ifdef VK_EXT_multi_draw
@@ -4128,6 +4140,16 @@ size_t goldfish_vk_extension_struct_size_with_stream_features(
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT:
         {
             return sizeof(VkQueueFamilyGlobalPriorityPropertiesEXT);
+        }
+#endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            return sizeof(VkPhysicalDeviceImageViewMinLodFeaturesEXT);
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            return sizeof(VkImageViewMinLodCreateInfoEXT);
         }
 #endif
 #ifdef VK_EXT_multi_draw

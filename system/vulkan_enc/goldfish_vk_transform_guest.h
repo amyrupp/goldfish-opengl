@@ -6686,6 +6686,24 @@ void transform_fromhost_VkQueueFamilyGlobalPriorityPropertiesEXT(
     VkQueueFamilyGlobalPriorityPropertiesEXT* toTransform);
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void transform_tohost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    ResourceTracker* resourceTracker,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* toTransform);
+
+void transform_fromhost_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    ResourceTracker* resourceTracker,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* toTransform);
+
+void transform_tohost_VkImageViewMinLodCreateInfoEXT(
+    ResourceTracker* resourceTracker,
+    VkImageViewMinLodCreateInfoEXT* toTransform);
+
+void transform_fromhost_VkImageViewMinLodCreateInfoEXT(
+    ResourceTracker* resourceTracker,
+    VkImageViewMinLodCreateInfoEXT* toTransform);
+
+#endif
 #ifdef VK_EXT_multi_draw
 void transform_tohost_VkPhysicalDeviceMultiDrawFeaturesEXT(
     ResourceTracker* resourceTracker,

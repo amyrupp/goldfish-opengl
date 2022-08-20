@@ -20778,6 +20778,64 @@ void deepcopy_VkQueueFamilyGlobalPriorityPropertiesEXT(
 }
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void deepcopy_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    Allocator* alloc,
+    VkStructureType rootType,
+    const VkPhysicalDeviceImageViewMinLodFeaturesEXT* from,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* to)
+{
+    (void)alloc;
+    (void)rootType;
+    *to = *from;
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM)
+    {
+        rootType = from->sType;
+    }
+    const void* from_pNext = from;
+    size_t pNext_size = 0u;
+    while (!pNext_size && from_pNext)
+    {
+        from_pNext = static_cast<const vk_struct_common*>(from_pNext)->pNext;
+        pNext_size = goldfish_vk_extension_struct_size(rootType, from_pNext);
+    }
+    to->pNext = nullptr;
+    if (pNext_size)
+    {
+        to->pNext = (void*)alloc->alloc(pNext_size);
+        deepcopy_extension_struct(alloc, rootType, from_pNext, (void*)(to->pNext));
+    }
+}
+
+void deepcopy_VkImageViewMinLodCreateInfoEXT(
+    Allocator* alloc,
+    VkStructureType rootType,
+    const VkImageViewMinLodCreateInfoEXT* from,
+    VkImageViewMinLodCreateInfoEXT* to)
+{
+    (void)alloc;
+    (void)rootType;
+    *to = *from;
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM)
+    {
+        rootType = from->sType;
+    }
+    const void* from_pNext = from;
+    size_t pNext_size = 0u;
+    while (!pNext_size && from_pNext)
+    {
+        from_pNext = static_cast<const vk_struct_common*>(from_pNext)->pNext;
+        pNext_size = goldfish_vk_extension_struct_size(rootType, from_pNext);
+    }
+    to->pNext = nullptr;
+    if (pNext_size)
+    {
+        to->pNext = (void*)alloc->alloc(pNext_size);
+        deepcopy_extension_struct(alloc, rootType, from_pNext, (void*)(to->pNext));
+    }
+}
+
+#endif
 #ifdef VK_EXT_multi_draw
 void deepcopy_VkPhysicalDeviceMultiDrawFeaturesEXT(
     Allocator* alloc,
@@ -23772,6 +23830,18 @@ void deepcopy_extension_struct(
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT:
         {
             deepcopy_VkQueueFamilyGlobalPriorityPropertiesEXT(alloc, rootType, reinterpret_cast<const VkQueueFamilyGlobalPriorityPropertiesEXT*>(structExtension), reinterpret_cast<VkQueueFamilyGlobalPriorityPropertiesEXT*>(structExtension_out));
+            break;
+        }
+#endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            deepcopy_VkPhysicalDeviceImageViewMinLodFeaturesEXT(alloc, rootType, reinterpret_cast<const VkPhysicalDeviceImageViewMinLodFeaturesEXT*>(structExtension), reinterpret_cast<VkPhysicalDeviceImageViewMinLodFeaturesEXT*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            deepcopy_VkImageViewMinLodCreateInfoEXT(alloc, rootType, reinterpret_cast<const VkImageViewMinLodCreateInfoEXT*>(structExtension), reinterpret_cast<VkImageViewMinLodCreateInfoEXT*>(structExtension_out));
             break;
         }
 #endif

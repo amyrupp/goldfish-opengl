@@ -5031,6 +5031,20 @@ void deepcopy_VkQueueFamilyGlobalPriorityPropertiesEXT(
     VkQueueFamilyGlobalPriorityPropertiesEXT* to);
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void deepcopy_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    Allocator* alloc,
+    VkStructureType rootType,
+    const VkPhysicalDeviceImageViewMinLodFeaturesEXT* from,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* to);
+
+void deepcopy_VkImageViewMinLodCreateInfoEXT(
+    Allocator* alloc,
+    VkStructureType rootType,
+    const VkImageViewMinLodCreateInfoEXT* from,
+    VkImageViewMinLodCreateInfoEXT* to);
+
+#endif
 #ifdef VK_EXT_multi_draw
 void deepcopy_VkPhysicalDeviceMultiDrawFeaturesEXT(
     Allocator* alloc,

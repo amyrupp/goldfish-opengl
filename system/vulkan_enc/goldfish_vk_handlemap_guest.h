@@ -3623,6 +3623,16 @@ void handlemap_VkQueueFamilyGlobalPriorityPropertiesEXT(
     VkQueueFamilyGlobalPriorityPropertiesEXT* toMap);
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void handlemap_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    VulkanHandleMapping* handlemap,
+    VkPhysicalDeviceImageViewMinLodFeaturesEXT* toMap);
+
+void handlemap_VkImageViewMinLodCreateInfoEXT(
+    VulkanHandleMapping* handlemap,
+    VkImageViewMinLodCreateInfoEXT* toMap);
+
+#endif
 #ifdef VK_EXT_multi_draw
 void handlemap_VkPhysicalDeviceMultiDrawFeaturesEXT(
     VulkanHandleMapping* handlemap,

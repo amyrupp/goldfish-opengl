@@ -16756,6 +16756,46 @@ void count_VkQueueFamilyGlobalPriorityPropertiesEXT(
 }
 
 #endif
+#ifdef VK_EXT_image_view_min_lod
+void count_VkPhysicalDeviceImageViewMinLodFeaturesEXT(
+    uint32_t featureBits,
+    VkStructureType rootType,
+    const VkPhysicalDeviceImageViewMinLodFeaturesEXT* toCount,
+    size_t* count)
+{
+    (void)featureBits;
+    (void)rootType;
+    (void)toCount;
+    (void)count;
+    *count += sizeof(VkStructureType);
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM)
+    {
+        rootType = toCount->sType;
+    }
+    count_extension_struct(featureBits, rootType, toCount->pNext, count);
+    *count += sizeof(VkBool32);
+}
+
+void count_VkImageViewMinLodCreateInfoEXT(
+    uint32_t featureBits,
+    VkStructureType rootType,
+    const VkImageViewMinLodCreateInfoEXT* toCount,
+    size_t* count)
+{
+    (void)featureBits;
+    (void)rootType;
+    (void)toCount;
+    (void)count;
+    *count += sizeof(VkStructureType);
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM)
+    {
+        rootType = toCount->sType;
+    }
+    count_extension_struct(featureBits, rootType, toCount->pNext, count);
+    *count += sizeof(float);
+}
+
+#endif
 #ifdef VK_EXT_multi_draw
 void count_VkPhysicalDeviceMultiDrawFeaturesEXT(
     uint32_t featureBits,
@@ -19605,6 +19645,18 @@ void count_extension_struct(
         case VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT:
         {
             count_VkQueueFamilyGlobalPriorityPropertiesEXT(featureBits, rootType, reinterpret_cast<const VkQueueFamilyGlobalPriorityPropertiesEXT*>(structExtension), count);
+            break;
+        }
+#endif
+#ifdef VK_EXT_image_view_min_lod
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT:
+        {
+            count_VkPhysicalDeviceImageViewMinLodFeaturesEXT(featureBits, rootType, reinterpret_cast<const VkPhysicalDeviceImageViewMinLodFeaturesEXT*>(structExtension), count);
+            break;
+        }
+        case VK_STRUCTURE_TYPE_IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT:
+        {
+            count_VkImageViewMinLodCreateInfoEXT(featureBits, rootType, reinterpret_cast<const VkImageViewMinLodCreateInfoEXT*>(structExtension), count);
             break;
         }
 #endif
