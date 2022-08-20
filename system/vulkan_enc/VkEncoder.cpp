@@ -1,3 +1,4 @@
+// clang-format off
 // Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
@@ -41300,3 +41301,4 @@ void VkEncoder::vkCmdSetRayTracingPipelineStackSizeKHR(
 #endif
 
 } // namespace goldfish_vk
+// clang-format on

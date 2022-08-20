@@ -1,3 +1,4 @@
+// clang-format off
 // Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
@@ -36201,3 +36202,4 @@ const char* api_opcode_to_string(
 
 
 } // namespace goldfish_vk
+// clang-format on

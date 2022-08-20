@@ -1,3 +1,4 @@
+// clang-format off
 // Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
@@ -18565,3 +18566,4 @@ void* goldfish_vulkan_get_device_proc_address(VkDevice device, const char* name)
 }
 
 } // namespace goldfish_vk
+// clang-format on

@@ -1,3 +1,4 @@
+// clang-format off
 // Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
@@ -6965,3 +6966,4 @@ void transform_fromhost_VkPhysicalDeviceRayQueryFeaturesKHR(
 #endif
 
 } // namespace goldfish_vk
+// clang-format on

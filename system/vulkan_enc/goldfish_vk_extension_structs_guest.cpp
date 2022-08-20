@@ -1,3 +1,4 @@
+// clang-format off
 // Copyright (C) 2018 The Android Open Source Project
 // Copyright (C) 2018 Google Inc.
 //
@@ -4194,3 +4195,4 @@ size_t goldfish_vk_extension_struct_size_with_stream_features(
 
 
 } // namespace goldfish_vk
+// clang-format on
