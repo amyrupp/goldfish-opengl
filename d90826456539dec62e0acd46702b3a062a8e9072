@@ -33,6 +33,24 @@
       "message": "Not sure if this is the best way to do it. I think it would be better if we can just add the `gfxstream_vulkan_headers` target into the `target_link_libararies` call in the cmake script.",
       "revId": "d90826456539dec62e0acd46702b3a062a8e9072",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ef4d96_cfe55ce1",
+        "filename": "system/vulkan_enc/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-08-22T17:17:59Z",
+      "side": 1,
+      "message": "Alternatively you can use $(GOLDFISH_OPENGL_PATH)/../../../, or define a \"gfxstream-protocols\" or \"AOSP\" path in ./Android.mk. I would prefer a new definition in ./Android.mk but I am fine with this one.\n\nThis will be merged into the next Android system image so we need to keep the Android.mk, unless Android starts supporting CMake.",
+      "parentUuid": "559cf4ce_6a8b72e9",
+      "revId": "d90826456539dec62e0acd46702b3a062a8e9072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
