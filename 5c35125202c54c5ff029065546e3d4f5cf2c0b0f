@@ -16,6 +16,24 @@
       "message": "List of possibly affected builds:\nb/243203951 aosp-master on full-eng\nb/243216736 git_master-without-vendor on aosp_x86-eng\nb/243269381 git_master on ndk\nb/243205701 aosp-master on aosp_x86-eng\nb/243315538 git_master-without-vendor on ndk\nb/243316900 git_stage-aosp-master on aosp_arm64-eng\nb/243317848 git_master on sdk_gphone_x86_64-userdebug",
       "revId": "5c35125202c54c5ff029065546e3d4f5cf2c0b0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1991394_ea0c314e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963470
+      },
+      "writtenOn": "2022-08-22T14:10:43Z",
+      "side": 1,
+      "message": "Narrow down to those 4:\nb/243203951 aosp-master on full-eng\nb/243205701 aosp-master on aosp_x86-eng\nb/243316900 git_stage-aosp-master on aosp_arm64-eng\nb/243317848 git_master on sdk_gphone_x86_64-userdebug",
+      "parentUuid": "ebfbd7c8_dc918a44",
+      "revId": "5c35125202c54c5ff029065546e3d4f5cf2c0b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
