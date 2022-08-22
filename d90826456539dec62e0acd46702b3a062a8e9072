@@ -51,6 +51,24 @@
       "parentUuid": "559cf4ce_6a8b72e9",
       "revId": "d90826456539dec62e0acd46702b3a062a8e9072",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d947466_eafd07c2",
+        "filename": "system/vulkan_enc/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-22T19:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ef4d96_cfe55ce1",
+      "revId": "d90826456539dec62e0acd46702b3a062a8e9072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
