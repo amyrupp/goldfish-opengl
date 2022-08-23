@@ -26,6 +26,7 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
+#include "vulkan_gfxstream.h"
 
 
 #include "goldfish_vk_private_defs.h"
