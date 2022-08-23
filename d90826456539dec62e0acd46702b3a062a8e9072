@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaaf67a8_f755bd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-23T13:53:19Z",
+      "side": 1,
+      "message": "Sure. Sorry for breaking the build. I am working on CLs that fix the issue.",
+      "parentUuid": "bd63d3c0_45d4ea36",
+      "revId": "d90826456539dec62e0acd46702b3a062a8e9072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "559cf4ce_6a8b72e9",
         "filename": "system/vulkan_enc/Android.mk",
         "patchSetId": 5
