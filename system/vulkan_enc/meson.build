@@ -28,5 +28,5 @@ lib_vulkan_enc = static_library(
    include_directories: [inc_android_emu, inc_host, inc_android_compat,
                          inc_opengl_codec, inc_render_enc, inc_system,
 			 inc_goldfish_address_space],
-   dependencies: dependency('libdrm'),
+   dependencies: [dependency('libdrm'), gfxstream_protocols_dep]
 )

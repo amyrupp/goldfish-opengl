@@ -17,6 +17,7 @@ lib_vulkan_cereal = shared_library(
                          inc_vulkan_enc],
    link_with: [lib_android_compat, lib_emu_android_base, lib_stream,
                lib_vulkan_enc],
+   dependencies: gfxstream_protocols_dep,
    install: true,
 )
 

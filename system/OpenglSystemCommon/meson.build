@@ -22,5 +22,5 @@ lib_stream = static_library(
                          inc_system, inc_platform],
    link_with: [lib_codec_common, lib_goldfish_address_space, lib_qemu_pipe,
                lib_render_control_enc, lib_platform],
-   dependencies: drm_dep
+   dependencies: [drm_dep, gfxstream_protocols_dep]
 )

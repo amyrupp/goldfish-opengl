@@ -42,6 +42,8 @@ cpp_args += '-DFUCHSIA_NO_TRACE'
 # Dependencies  #
 #===============#
 
+gfxstream_protocols_proj = subproject('gfxstream-protocols')
+gfxstream_protocols_dep = gfxstream_protocols_proj.get_variable('gfxstream_protocols_dep')
 dl_dep = cc.find_library('dl', required: false)
 drm_dep = dependency('libdrm')
 thread_dep = dependency('threads')
