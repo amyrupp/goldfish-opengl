@@ -33,6 +33,24 @@
       "message": "Bundling dependencies is usually discouraged in the context of package managers:\n\nhttps://wiki.gentoo.org/wiki/Why_not_bundle_dependencies\n\nAFIACT gfxstream defines it\u0027s own \u003cvulkan.h\u003e, which is provided by khronos on other systems.  Would it be possible to codegen a \"vulkan_gfxstream.h\", with all the custom Google/gfxstream structs/enums?  That would work the best for the Meson style build.\n\n",
       "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282218e9_1e5d5a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-23T20:21:43Z",
+      "side": 1,
+      "message": "What do you think of the directory structure in https://r.android.com/2193387? For meson build, only `include/gfxstream/include/` will be added to the search include path, while for other builds, both `include/gfxstream/include/` and `include/vulkan/include/` will be added to the search path.",
+      "parentUuid": "4a64545f_1cc426f4",
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
