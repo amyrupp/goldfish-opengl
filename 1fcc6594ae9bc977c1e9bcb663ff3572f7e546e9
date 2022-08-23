@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370c47bc_6c95e443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-23T15:36:56Z",
+      "side": 1,
+      "message": "This won\u0027t build with `--wrap-mode\u003dnodownload`, but can build with `--wrap-mode\u003dnofallback`. Not sure if that\u0027s problematic.",
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
