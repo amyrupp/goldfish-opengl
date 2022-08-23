@@ -26,6 +26,7 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
+#include "vulkan_gfxstream.h"
 
 
 #include "vk_platform_compat.h"
