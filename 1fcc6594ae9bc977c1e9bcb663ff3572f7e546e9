@@ -16,6 +16,23 @@
       "message": "This won\u0027t build with `--wrap-mode\u003dnodownload`, but can build with `--wrap-mode\u003dnofallback`. Not sure if that\u0027s problematic.",
       "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a64545f_1cc426f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-23T17:09:31Z",
+      "side": 1,
+      "message": "Bundling dependencies is usually discouraged in the context of package managers:\n\nhttps://wiki.gentoo.org/wiki/Why_not_bundle_dependencies\n\nAFIACT gfxstream defines it\u0027s own \u003cvulkan.h\u003e, which is provided by khronos on other systems.  Would it be possible to codegen a \"vulkan_gfxstream.h\", with all the custom Google/gfxstream structs/enums?  That would work the best for the Meson style build.\n\n",
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
