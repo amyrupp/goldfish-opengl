@@ -69,6 +69,29 @@
       "parentUuid": "282218e9_1e5d5a44",
       "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f272881c_b92c593c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-08-24T04:10:50Z",
+      "side": 1,
+      "message": "these are also under the #else clause of \"#ifdef VK_USE_PLATFORM_ANDROID_KHR\" and I think we should delete them as well.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
