@@ -16,6 +16,24 @@
       "message": "I tried to cp it to tm-dev and got this build error:\n\nhttps://paste.googleplex.com/5745332053868544",
       "revId": "cd0f5b863f92138f933f155c66095a9a456db7eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71ed1b7_ac02b49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-08-25T17:22:02Z",
+      "side": 1,
+      "message": "So I had a similiar error once:\n\n```[ 99% 173/174] finishing build rules ...\nFAILED: \ndevice/generic/goldfish-opengl/system/hwc3/Android.mk: error: \"android.hardware.graphics.composer3-service.ranchu (EXECUTABLES android-x86) missing android.hardware.graphics.composer3-V1-ndk (SHARED_LIBRARIES android-x86)\"                                        \nYou can set ALLOW_MISSING_DEPENDENCIES\u003dtrue in your environment if this is intentional, but that may defer real problems until later in the build.\nbuild/make/core/main.mk:1125: error: exiting from previous errors.\n```\n\nWhat fixed it was repo sync \u0026\u0026 make clean \u0026\u0026 make -j32 (with revelant patch applied).  Don\u0027t know the cause of it, though.\n\nThe `git_tm-dev-plus-aosp` presubmit has been passing, so it\u0027s worth a short.",
+      "parentUuid": "2c28e043_d3b02766",
+      "revId": "cd0f5b863f92138f933f155c66095a9a456db7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
