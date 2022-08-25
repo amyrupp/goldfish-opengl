@@ -34,6 +34,24 @@
       "parentUuid": "2c28e043_d3b02766",
       "revId": "cd0f5b863f92138f933f155c66095a9a456db7eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dce1b38_24d747a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-08-25T19:30:57Z",
+      "side": 1,
+      "message": "AOSP and tm-dev has diverged too much that now it is difficult to cp the CL to tm and verify. Let\u0027s just merge it and fix it later if things go wrong",
+      "parentUuid": "f71ed1b7_ac02b49a",
+      "revId": "cd0f5b863f92138f933f155c66095a9a456db7eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
