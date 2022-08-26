@@ -22,6 +22,23 @@
       },
       "revId": "36116bc0973463229bfe76ae9d96360ca1b48f9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c199d26_9f400dd5",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-26T17:36:07Z",
+      "side": 1,
+      "message": "Optional: share the `rcEnc-\u003ercSetProcessMetadata` part for both cases:\n\n    std::string processName;\n  \n    #if defined(__ANDROID__) \u0026\u0026 __ANDROID_API__ \u003e\u003d 21\n    processName \u003d std::string(getprogname());\n    #else\n    {\n        std::ifstream stream(\"/proc/self/cmdline\");\n        if (stream.is_open()) {\n            processName \u003d std::string(std::istreambuf_iterator\u003cchar\u003e(stream),\n                                      std::istreambuf_iterator\u003cchar\u003e());\n            // The encoder does not modify the strings. The API gen does not yet\n            // handle const vars.;\n        }\n    }\n    #endif\n    rcEnc-\u003ercSetProcessMetadata(rcEnc, const_cast\u003cchar*\u003e(\"process_name\"),\n                                const_cast\u003cRenderControlByte*\u003e(processName.c_str()),\n                                strlen(processName.c_str()) + 1)",
+      "revId": "36116bc0973463229bfe76ae9d96360ca1b48f9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
