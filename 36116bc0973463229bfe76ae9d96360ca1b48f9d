@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d9261_b76aaf58",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-08-26T17:32:21Z",
+      "side": 1,
+      "message": "optional: instead of having two `rcSetProcessMetadata()` calls in the different `#if` blocks, maybe just having setting a `std::string` variable in the `#if` blocks\n\n```\n\n#if linux || android\nstd::string processName;\n\n#if android\nprocessName \u003d getprogname();\n#else\nstd::ifstream stream(\"/proc/self/cmdline\");\nprocessName \u003d std::string(std::istreambuf_iterator\u003cchar\u003e(stream) ...);\n#endif\n\nif (!processName.empty()) {\n  rcEnc-\u003ercSetProcsesName(...);\n}\n\n#endif\n```",
+      "range": {
+        "startLine": 648,
+        "startChar": 8,
+        "endLine": 648,
+        "endChar": 15
+      },
+      "revId": "36116bc0973463229bfe76ae9d96360ca1b48f9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
