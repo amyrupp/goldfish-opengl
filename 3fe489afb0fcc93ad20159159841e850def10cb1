@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32798ee7_7718230f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-08-29T23:01:16Z",
+      "side": 1,
+      "message": "Just kicked off the git_master sdk_gphone_x86_64 build.",
+      "revId": "3fe489afb0fcc93ad20159159841e850def10cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
