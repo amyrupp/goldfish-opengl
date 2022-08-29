@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8341987_f676732e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-29T15:59:31Z",
+      "side": 1,
+      "message": "Done.\n\nDoing so makes the code more complicated: the generated code of our fork of `vk.xml` will generate the `VkStructureType` for our private types, e.g. `VK_STRUCTURE_TYPE_IMPORT_BUFFER_HANDLE_GOOGLE`, while the upstream Vulkan header doesn\u0027t include those enum values. Therefore I makes many changes to generate the separate `system/vulkan_enc/vulkan_gfxstream_structure_type.h` file including:\n* Add a new cereal generator module to generate this header.\n* Add more cereal generator module options to allow header only code generation and not including standard Vulkan headers.\n* Add a separate `VK_GFXSTREAM_STRUCTURE_TYPE_EXT` macro to conditionally include the `vulkan_gfxstream_structure_type.h` file.\n\nNot sure if you would think this is over-engineer.",
+      "parentUuid": "1d67d73b_7c1d2ac5",
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f272881c_b92c593c",
@@ -84,6 +102,30 @@
       "writtenOn": "2022-08-24T04:10:50Z",
       "side": 1,
       "message": "these are also under the #else clause of \"#ifdef VK_USE_PLATFORM_ANDROID_KHR\" and I think we should delete them as well.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "1fcc6594ae9bc977c1e9bcb663ff3572f7e546e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc77f3ff_c618a6d0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-29T15:59:31Z",
+      "side": 1,
+      "message": "Done. But `#include \u003candroid/hardware_buffer.h\u003e` is kept so that we still have the definition of `AHardwareBuffer`, and don\u0027t have to change some of existing common functions that refer to the `AHardwareBuffer` type.",
+      "parentUuid": "f272881c_b92c593c",
       "range": {
         "startLine": 77,
         "startChar": 0,
