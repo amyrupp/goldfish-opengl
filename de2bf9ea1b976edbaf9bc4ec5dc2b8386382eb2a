@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c2772c_2087b512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-08-29T20:15:44Z",
+      "side": 1,
+      "message": "One minor thing. Not highest priority though, so I think it can wait for another iteration, if too much work. Thanks for tackling this!",
+      "revId": "de2bf9ea1b976edbaf9bc4ec5dc2b8386382eb2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf34070_8e251f64",
+        "filename": "system/vulkan_enc/func_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-08-29T20:15:44Z",
+      "side": 1,
+      "message": "Can we somehow force logical line breaks for clang parser on this header in this and all of the other files, while keeping the logic? Similarly to license header?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "de2bf9ea1b976edbaf9bc4ec5dc2b8386382eb2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
