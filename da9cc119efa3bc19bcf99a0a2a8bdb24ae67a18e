@@ -33,6 +33,24 @@
       "message": "Can we put this chunk of code into a separate scope to guarantee that the variable queried in this section, e.g. `it`, won\u0027t be accessed after the lock is released?\n\n    {    \n        AutoLock\u003cRecursiveLock\u003e lock(mLock);\n\n        auto it \u003d info_VkImage.find(image);\n        if (it \u003d\u003d info_VkImage.end()) {\n            if (pNativeFenceFd) *pNativeFenceFd \u003d -1;\n            return VK_ERROR_INITIALIZATION_FAILED;\n        }   \n    }\n    \n    \n    enc-\u003evkQueueSignalReleaseImageANDROIDAsyncGOOGLE(queue, waitSemaphoreCount, pWaitSemaphores, image, true /* lock */);\n    \n    \n    AutoLock\u003cRecursiveLock\u003e lock(mLock);\n    if (pNativeFenceFd) {\n        *pNativeFenceFd \u003d\n            exportSyncFdForQSRILocked(image);\n    ...",
       "revId": "da9cc119efa3bc19bcf99a0a2a8bdb24ae67a18e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d36748_a31caaac",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7010,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-08-29T22:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8f41bb_27c61879",
+      "revId": "da9cc119efa3bc19bcf99a0a2a8bdb24ae67a18e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
