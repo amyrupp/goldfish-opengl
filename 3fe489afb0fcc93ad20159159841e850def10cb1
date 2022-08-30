@@ -16,6 +16,23 @@
       "message": "Just kicked off the git_master sdk_gphone_x86_64 build.",
       "revId": "3fe489afb0fcc93ad20159159841e850def10cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ca6612_42cf948b",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-08-30T01:26:50Z",
+      "side": 1,
+      "message": "Since we have another chance, can we move the logic to send the program name out of the ifdefs?\n\n        std::string processName;\n    \n    #if defined(__ANDROID__) \u0026\u0026 __ANDROID_API__ \u003e\u003d 21\n        processName \u003d getprogname();\n    #else\n        {\n            std::ifstream stream(\"/proc/self/cmdline\");\n            if (stream.is_open()) {\n                processName \u003d std::string(std::istreambuf_iterator\u003cchar\u003e(stream),\n                                          std::istreambuf_iterator\u003cchar\u003e());\n        }\n    #endif\n        if (!processName.empty()) {\n            rcEnc-\u003ercSetProcessMetadata(\n                rcEnc, const_cast\u003cchar*\u003e(\"process_name\"),\n                const_cast\u003cRenderControlByte*\u003e(processName.c_str()),\n                strlen(processName.c_str()) + 1);\n        }",
+      "revId": "3fe489afb0fcc93ad20159159841e850def10cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
