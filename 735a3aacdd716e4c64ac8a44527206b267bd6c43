@@ -16,6 +16,24 @@
       "message": "@natsu, do you know if there is a way to conditionally include the build script based on the Android desert flavor/SDK version?",
       "revId": "735a3aacdd716e4c64ac8a44527206b267bd6c43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd0be19_22c9c107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-08-30T01:49:06Z",
+      "side": 1,
+      "message": "I am not aware of anything for that unfortunetly. I believe you might have to create and maintain branch-specific changes if you want a downstream branch to differ from aosp-master.",
+      "parentUuid": "fde98270_e4933960",
+      "revId": "735a3aacdd716e4c64ac8a44527206b267bd6c43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
