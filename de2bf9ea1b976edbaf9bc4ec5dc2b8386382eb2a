@@ -63,6 +63,30 @@
       },
       "revId": "de2bf9ea1b976edbaf9bc4ec5dc2b8386382eb2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba44a1f_3f2ed4fb",
+        "filename": "system/vulkan_enc/func_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-08-30T00:17:23Z",
+      "side": 1,
+      "message": "TBH, I\u0027m not an expert on clang-formatting, but I believe we don\u0027t have it in lines above (so copyright/license comment). For the sake of clarity, I would prefer to have it resolved the same way. But I\u0027m going to be ok with any solution suggested :)",
+      "parentUuid": "9c693cc3_66afbb43",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "de2bf9ea1b976edbaf9bc4ec5dc2b8386382eb2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
