@@ -32,7 +32,7 @@
 #include <utils/Trace.h>
 
 // Uncomment to enable additional debug logging.
-//#define DEBUG_RANCHU_HWC
+#define DEBUG_RANCHU_HWC
 
 #if defined(DEBUG_RANCHU_HWC)
 #define DEBUG_LOG ALOGE
@@ -44,8 +44,12 @@ namespace aidl::android::hardware::graphics::composer3::impl {
 
 bool IsCuttlefish();
 bool IsCuttlefishFoldable();
-bool IsNoOpMode();
-bool IsClientCompositionMode();
+
+bool IsInNoOpCompositionMode();
+bool IsInClientCompositionMode();
+
+bool IsInNoOpDisplayFinderMode();
+bool IsInDrmDisplayFinderMode();
 
 namespace HWC3 {
 enum class Error : int32_t {
