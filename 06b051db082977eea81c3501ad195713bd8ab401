@@ -16,6 +16,24 @@
       "message": "what if syncFd \u003d\u003d 0?",
       "revId": "06b051db082977eea81c3501ad195713bd8ab401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e95df6_8f17e0e3",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5833,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-09-07T23:09:00Z",
+      "side": 1,
+      "message": "It could be 0 if the semaphore was not exported/imported. In that case it will be sent to the host.",
+      "parentUuid": "1d9dad93_1b3f1d27",
+      "revId": "06b051db082977eea81c3501ad195713bd8ab401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
