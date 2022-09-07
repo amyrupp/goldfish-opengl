@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9dad93_1b3f1d27",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5833,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2022-09-07T22:54:13Z",
+      "side": 1,
+      "message": "what if syncFd \u003d\u003d 0?",
+      "revId": "06b051db082977eea81c3501ad195713bd8ab401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
