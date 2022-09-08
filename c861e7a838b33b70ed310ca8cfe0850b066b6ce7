@@ -16,6 +16,24 @@
       "message": "I am not sure if I understand the intent of this CL correctly. Please correct me if I am wrong: are we seeing `DrmBuffer` destroyed and recreated across frames for client composer because we don\u0027t keep the composition target buffer alive long enough?\n\nFor host composer, we create the composition target buffers up front at initialization, and destroy them when host compositor is destroyed, so the host composer should be irrelevant to this issue?",
       "revId": "c861e7a838b33b70ed310ca8cfe0850b066b6ce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ff9016_4e0b3fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-09-08T15:51:35Z",
+      "side": 1,
+      "message": "Correct. Updated the commit message with more details. This is only an issue with client frame composition mode.",
+      "parentUuid": "27d393f9_8233901f",
+      "revId": "c861e7a838b33b70ed310ca8cfe0850b066b6ce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
