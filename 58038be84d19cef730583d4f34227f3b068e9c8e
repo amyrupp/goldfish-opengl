@@ -81,6 +81,24 @@
       "parentUuid": "f11ece5b_cd9194e6",
       "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ad5669_dd926268",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6970,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-09T23:17:29Z",
+      "side": 1,
+      "message": "For our product, we can collect any user space crash on the guest side, and upload some logs, namely the stacks of the crash site, to our portal, so when we start to adopt `vulkan-cereal`, we tend to abort on seemingly not recoverable errors.\n\nOn the host, `GFXSTREAM_ABORT` should be used to crash. Our product relies on that to correctly collect host side crashes. `LOG_FATAL_IF` should be an Android thing.",
+      "parentUuid": "1f8e1c66_59855af1",
+      "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
