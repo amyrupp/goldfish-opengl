@@ -22,6 +22,30 @@
       },
       "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fa308e_61d3026a",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6863,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-09-09T22:24:03Z",
+      "side": 1,
+      "message": "No.  `exportSyncFdForQSRILocked` is called from `on_vkQueueSignalReleaseImageANDROID` only, which is called by Android guests only (not Linux).  Even `createFence` is called from Android/Linux only.  Fuchsia uses `zx_event_create` in lieu of goldfish_sync or virtio-gpu, though we might consider transitioning to a virtio-like interface for long-term maintaince.",
+      "parentUuid": "c8684ed3_a97671ed",
+      "range": {
+        "startLine": 6863,
+        "startChar": 0,
+        "endLine": 6863,
+        "endChar": 1
+      },
+      "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
