@@ -46,6 +46,23 @@
       },
       "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11ece5b_cd9194e6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6970,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-09T22:45:14Z",
+      "side": 1,
+      "message": "In the old code path, we abort when we hit an error. Do we need to also abort if `result` is not `VK_SUCCESS` or should we just not return `VK_SUCCES` from `on_vkQueueSignalReleaseImageANDROID` if `exportSyncFdForQSRILocked` fails?",
+      "revId": "58038be84d19cef730583d4f34227f3b068e9c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
