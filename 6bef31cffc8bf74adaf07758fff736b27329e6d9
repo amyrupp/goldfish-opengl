@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fc274b_53ed4bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-09-12T22:38:02Z",
+      "side": 1,
+      "message": "This currently breaks Fuchsia build. Please fix per the comments below.",
+      "revId": "6bef31cffc8bf74adaf07758fff736b27329e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f79b327_937e3a78",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-09-12T22:38:02Z",
+      "side": 1,
+      "message": "Now that we removed the platform-specific ifdefs, we need to move this out of the ifdef at line 107. Otherwise it will break Fuchsia build. \n\nMoving it before line 107 fixes Fuchsia build.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "6bef31cffc8bf74adaf07758fff736b27329e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
