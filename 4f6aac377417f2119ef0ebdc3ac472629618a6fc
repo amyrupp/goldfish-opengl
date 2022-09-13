@@ -34,6 +34,24 @@
       "parentUuid": "5c0177c3_e360a66d",
       "revId": "4f6aac377417f2119ef0ebdc3ac472629618a6fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d79d76b_91bdc2fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-13T23:23:40Z",
+      "side": 1,
+      "message": "My bad, I must have used a wrong image to test.",
+      "parentUuid": "46476c5b_a70a23f0",
+      "revId": "4f6aac377417f2119ef0ebdc3ac472629618a6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
