@@ -68,6 +68,24 @@
       "message": "`syncFd` is initialized to `-1`, and will always be set to `-1` after the `syncFd` is consumed. e.g.\n\n    if (info.syncFd \u003e\u003d 0) {\n        ALOGV(\"%s: resetting fence. make fd -1\\n\", __func__); \n        goldfish_sync_signal(info.syncFd);\n        close(info.syncFd);\n        info.syncFd \u003d -1;\n    }\n\nand\n\n     struct VkSemaphore_Info {\n         VkDevice device;\n         zx_handle_t eventHandle \u003d ZX_HANDLE_INVALID;\n         zx_koid_t eventKoid \u003d ZX_KOID_INVALID;\n         int syncFd \u003d -1;\n     };\n     \nWith this change, we can\u0027t tell the difference between a VkSemaphore with imported payload or not: nearly all VkSemaphores are considered to have an imported payload except those VkSemaphores that have 0 as their imported fd.\n\nI think we need to change syncFd to `std::optional\u003cint\u003e` so that we can tell the difference between a VkSemaphore with -1 fd imported and a VkSemaphore without an imported payload.",
       "revId": "06b051db082977eea81c3501ad195713bd8ab401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9399a2b8_1e10ccf2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5833,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-09-13T17:08:38Z",
+      "side": 1,
+      "message": "SGTM. Feel free to revert it first then we can work on a better fix later.",
+      "parentUuid": "89442d6c_fb265f69",
+      "revId": "06b051db082977eea81c3501ad195713bd8ab401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
