@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0177c3_e360a66d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-09-13T22:00:09Z",
+      "side": 1,
+      "message": "Hi Kaiyi, would you help to verify if this fixes the issue in B*?",
+      "revId": "4f6aac377417f2119ef0ebdc3ac472629618a6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
