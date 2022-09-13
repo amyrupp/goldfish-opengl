@@ -52,6 +52,24 @@
       "parentUuid": "46476c5b_a70a23f0",
       "revId": "4f6aac377417f2119ef0ebdc3ac472629618a6fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273a4b68_d8bf4e99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-13T23:24:23Z",
+      "side": 1,
+      "message": "This change works for our product.",
+      "parentUuid": "8d79d76b_91bdc2fa",
+      "revId": "4f6aac377417f2119ef0ebdc3ac472629618a6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
