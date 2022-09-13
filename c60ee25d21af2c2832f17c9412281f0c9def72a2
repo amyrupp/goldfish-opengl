@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812a284e_417ddcde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-13T23:30:55Z",
+      "side": 1,
+      "message": "Added the topic, so that this problematic CL won\u0027t merge on its own.",
+      "revId": "c60ee25d21af2c2832f17c9412281f0c9def72a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
