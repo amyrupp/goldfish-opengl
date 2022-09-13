@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46ad0288_2575a7f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-13T15:55:30Z",
+      "side": 1,
+      "message": "This change will prevent our product from boot. Investigating why.",
+      "revId": "06b051db082977eea81c3501ad195713bd8ab401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d9dad93_1b3f1d27",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 1
