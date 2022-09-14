@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbfc369_97cb230e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129273
+      },
+      "writtenOn": "2022-09-14T23:32:36Z",
+      "side": 1,
+      "message": "Hi Marcell,\n\nCan you check the impact to the auto emulation?\n\nThanks!\nHuan",
+      "revId": "4b71fe0eba6a9f0cacb328c6cb92967c28c512bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
