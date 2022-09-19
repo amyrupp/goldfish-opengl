@@ -27,6 +27,7 @@
 #endif
 
 #include "GoldfishVPX.h"
+#include "color_buffer_utils.h"
 
 #include <media/stagefright/foundation/ADebug.h>
 #include <media/stagefright/MediaDefs.h>
@@ -35,7 +36,6 @@
 #include <inttypes.h>
 
 #include <nativebase/nativebase.h>
-
 #include <android/hardware/graphics/allocator/3.0/IAllocator.h>
 #include <android/hardware/graphics/mapper/3.0/IMapper.h>
 #include <hidl/LegacySupport.h>
@@ -395,9 +395,9 @@ int GoldfishVPX::getHostColorBufferId(void* header) {
         return -1;
     }
     sp<ANativeWindowBuffer> nBuf = mNWBuffers[header];
-    cb_handle_t* handle = (cb_handle_t*)nBuf->handle;
-    DDD("found color buffer for header %p --> %d", header, handle->hostHandle);
-    return handle->hostHandle;
+    uint32_t hostHandle = getColorBufferHandle(nBuf->handle);
+    DDD("found color buffer for header %p --> %d", header, hostHandle);
+    return hostHandle;
 }
 
 OMX_ERRORTYPE GoldfishVPX::internalGetParameter(OMX_INDEXTYPE index,
@@ -450,16 +450,16 @@ OMX_ERRORTYPE GoldfishVPX::internalSetParameter(OMX_INDEXTYPE index,
                     (UseAndroidNativeBufferParams*)params;
             if (use_buffer_params) {
                 sp<ANativeWindowBuffer> nBuf = use_buffer_params->nativeBuffer;
-                cb_handle_t* handle = (cb_handle_t*)nBuf->handle;
+                native_handle_t* handle = (native_handle_t*)nBuf->handle;
                 void* dst = NULL;
                 DDD("kUseAndroidNativeBufferIndex with handle %p host color "
                     "handle %d "
                     "calling usebuffer",
-                    handle, handle->hostHandle);
+                    handle, getColorBufferHandle(handle));
                 useBufferCallerLockedAlready(use_buffer_params->bufferHeader,
                                              use_buffer_params->nPortIndex,
                                              use_buffer_params->pAppPrivate,
-                                             handle->allocatedSize(),
+                                             getAllocatedSize(handle),
                                              (OMX_U8*)dst);
                 mNWBuffers[*(use_buffer_params->bufferHeader)] =
                         use_buffer_params->nativeBuffer;

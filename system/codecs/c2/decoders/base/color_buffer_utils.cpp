@@ -63,6 +63,19 @@ public:
         }
     }
 
+    size_t getAllocatedSize(native_handle_t const* handle) {
+        if (m_isMinigbm) {
+            struct drm_virtgpu_resource_info info;
+            if (!getResInfo(handle, &info)) {
+                ALOGE("%s: Error gtting color buffer handle (minigbm case)", __func__);
+                return 0;
+            }
+            return info.size;
+        } else {
+            return static_cast<size_t>(cb_handle_t::from(handle)->allocatedSize());
+        }
+    }
+
 private:
 
     bool getResInfo(native_handle_t const* handle,
@@ -113,4 +126,8 @@ static ColorBufferUtilsGlobalState* getGlobals() {
 
 uint32_t getColorBufferHandle(native_handle_t const* handle) {
     return getGlobals()->getColorBufferHandle(handle);
+}
+
+size_t getAllocatedSize(native_handle_t const* handle) {
+    return getGlobals()->getAllocatedSize(handle);
 }

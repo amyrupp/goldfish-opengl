@@ -48,6 +48,7 @@ LOCAL_SHARED_LIBRARIES +=       \
         liblog                  \
         libcutils               \
         libui                   \
+	libcodec2_goldfish_common \
         android.hardware.media.omx@1.0 \
         android.hardware.graphics.allocator@3.0 \
         android.hardware.graphics.mapper@3.0 \
