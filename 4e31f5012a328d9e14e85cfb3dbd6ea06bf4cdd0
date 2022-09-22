@@ -94,6 +94,30 @@
       },
       "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2d0208_256c5867",
+        "filename": "platform/linux/VirtGpuBlob.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-09-22T20:31:31Z",
+      "side": 0,
+      "message": "sounds good.",
+      "parentUuid": "3e3d4b02_1be6d002",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
