@@ -91,13 +91,18 @@ int VirtGpuBlob::exportBlob(struct VirtGpuExternalHandle& handle) {
 }
 
 int VirtGpuBlob::wait() {
-    int ret;
+    int ret = -1;
     struct drm_virtgpu_3d_wait wait_3d = {0};
 
-    ret = -EAGAIN;
-    while (ret == -EAGAIN) {
+    errno = EBUSY;
+    int retry = 0;
+    while (ret < 0 && errno == EBUSY) {
+        if (retry > 0 && (retry % 10 == 0)) {
+            ALOGE("DRM_IOCTL_VIRTGPU_WAIT failed with EBUSY for %d times.", retry);
+        }
         wait_3d.handle = mBlobHandle;
         ret = drmIoctl(mDeviceHandle, DRM_IOCTL_VIRTGPU_WAIT, &wait_3d);
+        ++retry;
     }
 
     if (ret < 0) {
