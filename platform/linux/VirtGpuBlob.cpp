@@ -94,10 +94,14 @@ int VirtGpuBlob::wait() {
     int ret;
     struct drm_virtgpu_3d_wait wait_3d = {0};
 
-    ret = -EAGAIN;
-    while (ret == -EAGAIN) {
+    constexpr int kMaxRetry = 8;
+    for (int i = 0; i < kMaxRetry; i++) {
         wait_3d.handle = mBlobHandle;
         ret = drmIoctl(mDeviceHandle, DRM_IOCTL_VIRTGPU_WAIT, &wait_3d);
+        if (ret < 0 && errno == EBUSY) {
+            continue;
+        }
+        break;
     }
 
     if (ret < 0) {
