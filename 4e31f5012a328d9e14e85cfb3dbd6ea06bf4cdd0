@@ -70,6 +70,30 @@
       },
       "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3d4b02_1be6d002",
+        "filename": "platform/linux/VirtGpuBlob.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-22T20:19:31Z",
+      "side": 0,
+      "message": "I don\u0027t think it is guaranteed that `errno` will be set if `ioctl` successes according to [1]:\n\n\u003e The value in errno is significant only when the return value of the call indicated an error (i.e., -1 from most system calls; -1 or NULL from most library functions); a function that succeeds is allowed to change errno.  The value of errno is never set to zero by any system call or library function.\n\nwhich means checking only `errno` without testing ret may end up in a dead loop if the `ioctl` call doesn\u0027t reset the `errno` to other values.\n\nHence, I change to a do while loop to avoid setting `errno` and also check if `ret` is negative before testing `errno`. WDYT?\n\n[1] https://man7.org/linux/man-pages/man3/errno.3.html.",
+      "parentUuid": "4964fa12_4ed8a20a",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
