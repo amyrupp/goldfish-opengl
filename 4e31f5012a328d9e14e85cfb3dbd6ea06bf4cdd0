@@ -22,6 +22,30 @@
       },
       "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a134b924_b60dd551",
+        "filename": "platform/linux/VirtGpuBlob.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-22T01:24:56Z",
+      "side": 0,
+      "message": "Nice find. This line also matches the kernel we are using: https://android.googlesource.com/kernel/common-modules/virtual-device/+/refs/heads/android12-5.10/virtio_gpu/virtgpu_ioctl.c#496.\n\nI am not convinced that the error number is directly return though: `drmIoctl` is just a thin wrapper of `ioctl`[1]:\n\n    {\n      int ret;\n\n      do {\n          ret \u003d ioctl(fd, request, arg);\n      } while (ret \u003d\u003d -1 \u0026\u0026 (errno \u003d\u003d EINTR || errno \u003d\u003d EAGAIN));\n      return ret;\n    }\n\nand the Linux man page says `ioctl` returns -1 on failure and stores the error code in `errno`[2]. That\u0027s also how `libdrm` deals with the return value of `ioctl`. Not sure if I miss anything.\n\n\n[1] https://cgit.freedesktop.org/drm/libdrm/tree/xf86drm.c#n630\n[2] https://man7.org/linux/man-pages/man2/ioctl.2.html#RETURN_VALUE",
+      "parentUuid": "6dd4dd91_0704c63d",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
