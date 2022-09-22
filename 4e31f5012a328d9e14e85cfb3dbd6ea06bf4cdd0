@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd4dd91_0704c63d",
+        "filename": "platform/linux/VirtGpuBlob.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-09-22T01:12:47Z",
+      "side": 0,
+      "message": "Can you just change this to -EBUSY?\n\nhttps://github.com/torvalds/linux/blob/master/drivers/gpu/drm/virtio/virtgpu_ioctl.c#L527",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
