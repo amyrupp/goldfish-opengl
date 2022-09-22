@@ -46,6 +46,30 @@
       },
       "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4964fa12_4ed8a20a",
+        "filename": "platform/linux/VirtGpuBlob.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-09-22T18:05:55Z",
+      "side": 0,
+      "message": "Then you can probably just change \n\n```\nerrno \u003d EBUSY;\nwhile (errno \u003d\u003d EBUSY)```\n\nNot sure if kMaxRetry makes sense, seems a bit arbitary.  Perhaps just add logging in the wait loop in case it hangs forever.",
+      "parentUuid": "a134b924_b60dd551",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "4e31f5012a328d9e14e85cfb3dbd6ea06bf4cdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
