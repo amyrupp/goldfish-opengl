@@ -16,6 +16,24 @@
       "message": "I would be okay just removing this logging or demoting to a `DEBUG_LOG` as well since you can also get this information from `adb shell dumpsys SurfaceFlinger`.",
       "revId": "5519c6c8d4fc0350b982f9f6cf71ce5ff5d96d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0515c3_aac2cc46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-23T17:28:50Z",
+      "side": 1,
+      "message": "It would be cleaner if I can remove this log. I am thinking if it\u0027s possible to periodically print that information on QA machines, so that we know what happens on that specific run.",
+      "parentUuid": "69adc1fb_1b6f295a",
+      "revId": "5519c6c8d4fc0350b982f9f6cf71ce5ff5d96d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
