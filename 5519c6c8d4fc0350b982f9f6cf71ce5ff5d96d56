@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69adc1fb_1b6f295a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-09-23T16:03:35Z",
+      "side": 1,
+      "message": "I would be okay just removing this logging or demoting to a `DEBUG_LOG` as well since you can also get this information from `adb shell dumpsys SurfaceFlinger`.",
+      "revId": "5519c6c8d4fc0350b982f9f6cf71ce5ff5d96d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
