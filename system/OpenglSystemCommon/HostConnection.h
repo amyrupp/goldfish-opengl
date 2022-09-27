@@ -16,6 +16,9 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
+#include "android/base/AndroidHealthMonitor.h"
+#include "android/base/AndroidHealthMonitorConsumerBasic.h"
+
 #include "EmulatorFeatureInfo.h"
 #include "IOStream.h"
 #include "renderControl_enc.h"
@@ -37,6 +40,9 @@ struct goldfish_dma_context;
 #include <memory>
 #include <optional>
 #include <cstring>
+
+using android::base::guest::HealthMonitor;
+using android::base::guest::HealthMonitorConsumerBasic;
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -202,6 +208,12 @@ public:
 
     void setGrallocOnly(bool gralloc_only) {
         m_grallocOnly = gralloc_only;
+    }
+
+    HealthMonitor<>& getHealthMonitor() {
+        static HealthMonitorConsumerBasic sHealthMonitorConsumerBasic;
+        static HealthMonitor sHealthMonitor(sHealthMonitorConsumerBasic);
+        return sHealthMonitor;
     }
 
     bool isGrallocOnly() const { return m_grallocOnly; }
