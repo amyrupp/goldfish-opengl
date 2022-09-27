@@ -407,7 +407,9 @@ HostConnection::HostConnection() :
     m_hostExtensions(),
     m_grallocOnly(true),
     m_noHostError(true),
-    m_rendernodeFd(-1) {
+    m_rendernodeFd(-1),
+    m_logger(CreateMetricsLogger()),
+    m_healthMonitor(*m_logger) {
 #ifdef HOST_BUILD
     android::base::initializeTracing();
 #endif

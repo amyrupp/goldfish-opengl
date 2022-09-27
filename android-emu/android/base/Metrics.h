@@ -22,7 +22,7 @@
 #include <unordered_map>
 #include <variant>
 
-#include "base/threads/Thread.h"
+#include "android/base/threads/AndroidThread.h"
 
 // Library to log metrics.
 namespace android {
@@ -52,9 +52,9 @@ struct EventHangMetadata {
           function(function),
           msg(msg),
           line(line),
+          threadId(guest::getCurrentThreadId()),
           data(std::move(data)),
-          hangType(hangType),
-          threadId(getCurrentThreadId()) {}
+          hangType(hangType) {}
 
     EventHangMetadata()
         : EventHangMetadata(nullptr, nullptr, nullptr, 0, HangType::kRenderThread, nullptr) {}
