@@ -1,6 +1,6 @@
-#include "base/EintrWrapper.h"
-#include "base/StringFormat.h"
-#include "base/System.h"
+#include "android/base/EintrWrapper.h"
+#include "android/base/StringFormat.h"
+#include "android/base/System.h"
 
 #ifdef _WIN32
 #include <windows.h>
