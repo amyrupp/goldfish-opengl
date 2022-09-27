@@ -27,15 +27,18 @@
 #include <unordered_set>
 #include <variant>
 
-#include "base/ConditionVariable.h"
-#include "base/Lock.h"
-#include "base/Metrics.h"
-#include "base/Thread.h"
-#include "host-common/GfxstreamFatalError.h"
-#include "host-common/logging.h"
+#include "android/base/Metrics.h"
+#include "android/base/synchronization/AndroidConditionVariable.h"
+#include "android/base/synchronization/AndroidLock.h"
+#include "android/base/threads/AndroidThread.h"
+// #include "ThreadInfo.h"
+// #include "host-common/GfxstreamFatalError.h"
+// #include "host-common/logging.h"
+
+#include <log/log.h>
 
 using android::base::EventHangMetadata;
-using android::base::getCurrentThreadId;
+// using android::base::guest::getCurrentThreadId;
 
 #define WATCHDOG_BUILDER(healthMonitor, msg)                                                       \
     ::emugl::HealthWatchdogBuilder<std::decay_t<decltype(healthMonitor)>>(healthMonitor, __FILE__, \
@@ -43,8 +46,8 @@ using android::base::getCurrentThreadId;
 
 namespace emugl {
 
-using android::base::ConditionVariable;
-using android::base::Lock;
+using android::base::guest::ConditionVariable;
+using android::base::guest::Lock;
 using android::base::MetricsLogger;
 using std::chrono::duration;
 using std::chrono::steady_clock;
@@ -61,7 +64,7 @@ static std::chrono::nanoseconds kTimeEpsilon(1);
 // MetricsLogger, it will log hang and unhang events when it detects tasks hanging/resuming.
 // Design doc: http://go/gfxstream-health-monitor
 template <class Clock = steady_clock>
-class HealthMonitor : public android::base::Thread {
+class HealthMonitor : public android::base::guest::Thread {
    public:
     // Alias for task id.
     using Id = uint64_t;
@@ -164,7 +167,7 @@ class HealthMonitor : public android::base::Thread {
     std::unordered_map<Id, MonitoredTask> mMonitoredTasks;
 
     // Lock and cv control access to queue and id counter
-    android::base::ConditionVariable mCv;
+    ConditionVariable mCv;
     Lock mLock;
     Id mNextId = 0;
     std::queue<std::unique_ptr<MonitoredEvent>> mEventQueue;
@@ -181,7 +184,7 @@ class HealthWatchdog {
                    std::optional<std::function<std::unique_ptr<HangAnnotations>()>>
                        onHangAnnotationsCallback = std::nullopt,
                    uint64_t timeout = kDefaultTimeoutMs)
-        : mHealthMonitor(healthMonitor), mThreadId(getCurrentThreadId()) {
+        : mHealthMonitor(healthMonitor), mThreadId(android::base::guest::getCurrentThreadId()) {
         auto& threadTasks = getMonitoredThreadTasks();
         auto& stack = threadTasks[&mHealthMonitor];
         typename HealthMonitorT::Id id = mHealthMonitor.startMonitoringTask(
@@ -235,18 +238,19 @@ class HealthWatchdog {
         typename HealthMonitorT::Id id = *mId;
         auto& threadTasks = getMonitoredThreadTasks();
         auto& stack = threadTasks[&mHealthMonitor];
-        if (getCurrentThreadId() != mThreadId) {
-            GFXSTREAM_ABORT(FatalError(ABORT_REASON_OTHER))
-                << "HealthWatchdog destructor thread does not match origin. Destructor must be "
-                   "called on the same thread.";
+        if (android::base::guest::getCurrentThreadId() != mThreadId) {
+            ALOGE("HealthWatchdog destructor thread does not match origin. Destructor must be "
+                  "called on the same thread.");
+            abort();
         }
         if (stack.empty()) {
-            GFXSTREAM_ABORT(FatalError(ABORT_REASON_OTHER))
-                << "HealthWatchdog thread local stack is empty!";
+            ALOGE("HealthWatchdog thread local stack is empty!");
+            abort();
         }
         if (stack.top() != id) {
-            GFXSTREAM_ABORT(FatalError(ABORT_REASON_OTHER))
-                << "HealthWatchdog id " << id << " does not match top of stack: " << stack.top();
+            ALOGE("HealthWatchdog id %llu does not match top of stack: %llu",
+            (unsigned long long)id, (unsigned long long)stack.top());
+            abort();
         }
         stack.pop();
     }

@@ -16,6 +16,9 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
+#include "android/base/HealthMonitor.h"
+#include "android/base/Metrics.h"
+
 #include "EmulatorFeatureInfo.h"
 #include "IOStream.h"
 #include "renderControl_enc.h"
@@ -37,6 +40,10 @@ struct goldfish_dma_context;
 #include <memory>
 #include <optional>
 #include <cstring>
+
+using android::base::CreateMetricsLogger;
+using emugl::HealthMonitor;
+using emugl::MetricsLogger;
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -286,6 +293,8 @@ private:
     mutable android::Mutex m_lock;
 #endif
     int m_rendernodeFd;
+    std::unique_ptr<MetricsLogger> m_logger;
+    HealthMonitor<> m_healthMonitor;
 };
 
 #endif

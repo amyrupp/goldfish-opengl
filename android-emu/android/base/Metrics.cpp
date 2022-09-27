@@ -1,6 +1,4 @@
 // Copyright (C) 2021 Google Inc.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
@@ -12,13 +10,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "base/Metrics.h"
+#include "android/base/Metrics.h"
 
 #include <memory>
 #include <sstream>
 #include <variant>
 
-#include "host-common/logging.h"
+#include <log/log.h>
 
 namespace android {
 namespace base {
@@ -43,22 +41,23 @@ void (*MetricsLogger::add_instant_event_with_metric_callback)(int64_t event_code
 void (*MetricsLogger::set_crash_annotation_callback)(const char* key, const char* value) = nullptr;
 
 void logEventHangMetadata(const EventHangMetadata* metadata) {
-    ERR("Metadata:");
-    ERR("\t file: %s", metadata->file);
-    ERR("\t function: %s", metadata->function);
-    ERR("\t line: %d", metadata->line);
-    ERR("\t msg: %s", metadata->msg);
-    ERR("\t thread: %d (0x%08x)", metadata->threadId, metadata->threadId);
+    ALOGE("Metadata:");
+    ALOGE("\t file: %s", metadata->file);
+    ALOGE("\t function: %s", metadata->function);
+    ALOGE("\t line: %d", metadata->line);
+    ALOGE("\t msg: %s", metadata->msg);
+    ALOGE("\t thread: %lld (0x%08llx)",
+          (long long)metadata->threadId, (long long)metadata->threadId);
     if (metadata->data) {
-        ERR("\t Additional information:");
+        ALOGE("\t Additional information:");
         for (auto& [key, value] : *metadata->data) {
-            ERR("\t \t %s: %s", key.c_str(), value.c_str());
+            ALOGE("\t \t %s: %s", key.c_str(), value.c_str());
         }
     }
 }
 
 struct MetricTypeVisitor {
-    void operator()(const std::monostate /*_*/) const { ERR("MetricEventType not initialized"); }
+    void operator()(const std::monostate /*_*/) const { ALOGE("MetricEventType not initialized"); }
 
     void operator()(const MetricEventFreeze freezeEvent) const {
         if (MetricsLogger::add_instant_event_callback) {
@@ -99,7 +98,8 @@ struct MetricTypeVisitor {
             }
         }
 
-        ERR("Logging hang event. Number of tasks already hung: %d", hangEvent.otherHungTasks);
+        ALOGE("Logging hang event. Number of tasks already hung: %lld",
+              (long long)hangEvent.otherHungTasks);
         logEventHangMetadata(hangEvent.metadata);
         if (MetricsLogger::add_instant_event_with_metric_callback) {
             switch (hangEvent.metadata->hangType) {
@@ -137,7 +137,7 @@ struct MetricTypeVisitor {
     }
 
     void operator()(const MetricEventUnHang unHangEvent) const {
-        ERR("Logging unhang event. Hang time: %d ms", unHangEvent.hung_ms);
+        ALOGE("Logging unhang event. Hang time: %lld ms", (long long)unHangEvent.hung_ms);
         logEventHangMetadata(unHangEvent.metadata);
         if (MetricsLogger::add_instant_event_with_metric_callback) {
             switch (unHangEvent.metadata->hangType) {
