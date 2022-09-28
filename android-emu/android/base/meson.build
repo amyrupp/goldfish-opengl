@@ -8,6 +8,7 @@ files_lib_linux_platform = files(
   'Pool.cpp',
   'HealthMonitor.cpp',
   'Metrics.cpp',
+  'Process.cpp',
   'System.cpp',
   'Tracing.cpp',
   'ring_buffer.c',

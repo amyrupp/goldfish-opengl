@@ -14,6 +14,8 @@ shared_library("libvulkan_goldfish") {
     "android-emu/android/base/Metrics.h",
     "android-emu/android/base/Pool.cpp",
     "android-emu/android/base/Pool.h",
+    "android-emu/android/base/Process.cpp",
+    "android-emu/android/base/Process.h",
     "android-emu/android/base/System.cpp",
     "android-emu/android/base/System.h",
     "android-emu/android/base/Tracing.cpp",
