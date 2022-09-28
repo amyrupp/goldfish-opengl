@@ -66,8 +66,8 @@ struct EncoderAutoLock {
     VkEncoder* mEnc;
 };
 
-VkEncoder::VkEncoder(IOStream *stream) :
-    mImpl(new VkEncoder::Impl(stream)) { }
+VkEncoder::VkEncoder(IOStream *stream, android::base::guest::HealthMonitor<>* healthMonitor) :
+    mImpl(new VkEncoder::Impl(stream)), mHealthMonitor(healthMonitor) { }
 
 void VkEncoder::flush() {
     mImpl->flush();
@@ -91,4 +91,11 @@ bool VkEncoder::decRef() {
         return true;
     }
     return false;
+}
+
+// Copy the annotations since ownership is given to the HealthMonitor
+std::unique_ptr<EventHangMetadata::HangAnnotations> encoderOnHangCallback(
+    EventHangMetadata::HangAnnotations& annotations) {
+  auto annotations_copy = std::make_unique<EventHangMetadata::HangAnnotations>(annotations);
+  return std::move(annotations_copy);
 }
