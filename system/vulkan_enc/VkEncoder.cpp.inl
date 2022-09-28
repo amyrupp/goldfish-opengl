@@ -66,8 +66,8 @@ struct EncoderAutoLock {
     VkEncoder* mEnc;
 };
 
-VkEncoder::VkEncoder(IOStream *stream) :
-    mImpl(new VkEncoder::Impl(stream)) { }
+VkEncoder::VkEncoder(IOStream *stream, emugl::HealthMonitor<>* healthMonitor) :
+    mImpl(new VkEncoder::Impl(stream)), mHealthMonitor(healthMonitor) { }
 
 void VkEncoder::flush() {
     mImpl->flush();

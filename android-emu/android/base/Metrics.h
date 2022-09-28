@@ -22,6 +22,7 @@
 #include <unordered_map>
 #include <variant>
 
+#include "android/base/Process.h"
 #include "android/base/threads/AndroidThread.h"
 
 // Library to log metrics.
@@ -46,6 +47,8 @@ struct EventHangMetadata {
     enum class HangType { kRenderThread, kSyncThread, kOther };
     HangType hangType;
 
+    std::string processName;
+
     EventHangMetadata(const char* file, const char* function, const char* msg, int line,
                       HangType hangType, std::unique_ptr<HangAnnotations> data)
         : file(file),
@@ -54,7 +57,8 @@ struct EventHangMetadata {
           line(line),
           threadId(guest::getCurrentThreadId()),
           data(std::move(data)),
-          hangType(hangType) {}
+          hangType(hangType),
+          processName(guest::getProcessName()) {}
 
     EventHangMetadata()
         : EventHangMetadata(nullptr, nullptr, nullptr, 0, HangType::kRenderThread, nullptr) {}
