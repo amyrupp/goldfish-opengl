@@ -26,6 +26,7 @@ LOCAL_SRC_FILES := \
     android/base/threads/AndroidWorkPool.cpp \
     android/base/HealthMonitor.cpp \
     android/base/Metrics.cpp \
+    android/base/Process.cpp \
     android/base/System.cpp \
     android/base/Tracing.cpp \
     android/utils/debug.c \

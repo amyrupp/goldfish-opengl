@@ -33,6 +33,7 @@
 
 #include <memory>
 
+#include "android/base/HealthMonitor.h"
 #include "goldfish_vk_private_defs.h"
 #include "vulkan_gfxstream.h"
 class IOStream;
@@ -41,7 +42,7 @@ namespace goldfish_vk {
 
 class VkEncoder {
  public:
-  VkEncoder(IOStream* stream);
+  VkEncoder(IOStream* stream, emugl::HealthMonitor<>* healthMonitor = nullptr);
   ~VkEncoder();
 
 #include "VkEncoder.h.inl"
@@ -2105,6 +2106,7 @@ class VkEncoder {
  private:
   class Impl;
   std::unique_ptr<Impl> mImpl;
+  emugl::HealthMonitor<>* mHealthMonitor;
 };
 
 }  // namespace goldfish_vk
