@@ -33,7 +33,10 @@
 
 #include <cutils/properties.h>
 
+#include <memory>
+#include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "EncoderDebug.h"
 #include "IOStream.h"
@@ -74,6 +77,16 @@ using android::base::guest::Lock;
 VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
                                      const VkAllocationCallbacks* pAllocator, VkInstance* pInstance,
                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateInstance in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateInstance(pCreateInfo:%p, pAllocator:%p, pInstance:%p)", pCreateInfo,
                       pAllocator, pInstance);
     (void)doLock;
@@ -120,11 +133,15 @@ VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateInstance = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateInstance)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateInstance);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateInstance = OP_vkCreateInstance;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateInstance, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateInstance, sizeof(uint32_t));
@@ -172,6 +189,16 @@ VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
 
 void VkEncoder::vkDestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyInstance in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyInstance(instance:%p, pAllocator:%p)", instance, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -207,11 +234,15 @@ void VkEncoder::vkDestroyInstance(VkInstance instance, const VkAllocationCallbac
     }
     uint32_t packetSize_vkDestroyInstance =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyInstance)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyInstance);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyInstance = OP_vkDestroyInstance;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyInstance, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyInstance, sizeof(uint32_t));
@@ -248,6 +279,16 @@ void VkEncoder::vkDestroyInstance(VkInstance instance, const VkAllocationCallbac
 VkResult VkEncoder::vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pPhysicalDeviceCount,
                                                VkPhysicalDevice* pPhysicalDevices,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumeratePhysicalDevices in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDevices(instance:%p, pPhysicalDeviceCount:%p, pPhysicalDevices:%p)",
         instance, pPhysicalDeviceCount, pPhysicalDevices);
@@ -279,11 +320,16 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pP
     }
     uint32_t packetSize_vkEnumeratePhysicalDevices =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumeratePhysicalDevices)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDevices);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDevices = OP_vkEnumeratePhysicalDevices;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumeratePhysicalDevices, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumeratePhysicalDevices, sizeof(uint32_t));
@@ -364,6 +410,16 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pP
 
 void VkEncoder::vkGetPhysicalDeviceFeatures(VkPhysicalDevice physicalDevice,
                                             VkPhysicalDeviceFeatures* pFeatures, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceFeatures in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -384,11 +440,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures(VkPhysicalDevice physicalDevice,
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFeatures)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures = OP_vkGetPhysicalDeviceFeatures;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFeatures, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFeatures, sizeof(uint32_t));
@@ -422,6 +483,16 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(VkPhysicalDevice physicalDev
                                                     VkFormat format,
                                                     VkFormatProperties* pFormatProperties,
                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceFormatProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties(physicalDevice:%p, format:%d, pFormatProperties:%p)",
         physicalDevice, format, pFormatProperties);
@@ -446,11 +517,16 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(VkPhysicalDevice physicalDev
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFormatProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties = OP_vkGetPhysicalDeviceFormatProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties, sizeof(uint32_t));
@@ -486,6 +562,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     VkPhysicalDevice physicalDevice, VkFormat format, VkImageType type, VkImageTiling tiling,
     VkImageUsageFlags usage, VkImageCreateFlags flags,
     VkImageFormatProperties* pImageFormatProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceImageFormatProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties(physicalDevice:%p, format:%d, usage:%d, "
         "flags:%d, pImageFormatProperties:%p)",
@@ -523,12 +610,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceImageFormatProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties =
         OP_vkGetPhysicalDeviceImageFormatProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties, sizeof(uint32_t));
@@ -575,6 +667,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
 void VkEncoder::vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
                                               VkPhysicalDeviceProperties* pProperties,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -595,11 +697,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties = OP_vkGetPhysicalDeviceProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceProperties, sizeof(uint32_t));
@@ -634,6 +741,17 @@ void VkEncoder::vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties* pQueueFamilyProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceQueueFamilyProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice:%p, pQueueFamilyPropertyCount:%p, "
         "pQueueFamilyProperties:%p)",
@@ -670,12 +788,17 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceQueueFamilyProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties =
         OP_vkGetPhysicalDeviceQueueFamilyProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties, sizeof(uint32_t));
@@ -754,6 +877,16 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties* pMemoryProperties,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceMemoryProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -776,11 +909,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceMemoryProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties = OP_vkGetPhysicalDeviceMemoryProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties, sizeof(uint32_t));
@@ -815,6 +953,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
 
 PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(VkInstance instance, const char* pName,
                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetInstanceProcAddr in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetInstanceProcAddr(instance:%p, pName:%p)", instance, pName);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -836,11 +984,15 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(VkInstance instance, const c
     }
     uint32_t packetSize_vkGetInstanceProcAddr =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetInstanceProcAddr)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetInstanceProcAddr);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetInstanceProcAddr = OP_vkGetInstanceProcAddr;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetInstanceProcAddr, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetInstanceProcAddr, sizeof(uint32_t));
@@ -875,6 +1027,16 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(VkInstance instance, const c
 
 PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(VkDevice device, const char* pName,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeviceProcAddr in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceProcAddr(device:%p, pName:%p)", device, pName);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -896,11 +1058,15 @@ PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(VkDevice device, const char* p
     }
     uint32_t packetSize_vkGetDeviceProcAddr =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetDeviceProcAddr)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceProcAddr);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceProcAddr = OP_vkGetDeviceProcAddr;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceProcAddr, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceProcAddr, sizeof(uint32_t));
@@ -937,6 +1103,16 @@ VkResult VkEncoder::vkCreateDevice(VkPhysicalDevice physicalDevice,
                                    const VkDeviceCreateInfo* pCreateInfo,
                                    const VkAllocationCallbacks* pAllocator, VkDevice* pDevice,
                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDevice in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDevice(physicalDevice:%p, pCreateInfo:%p, pAllocator:%p, pDevice:%p)",
         physicalDevice, pCreateInfo, pAllocator, pDevice);
@@ -988,11 +1164,14 @@ VkResult VkEncoder::vkCreateDevice(VkPhysicalDevice physicalDevice,
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateDevice = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateDevice)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDevice);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDevice = OP_vkCreateDevice;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDevice, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDevice, sizeof(uint32_t));
@@ -1044,6 +1223,16 @@ VkResult VkEncoder::vkCreateDevice(VkPhysicalDevice physicalDevice,
 
 void VkEncoder::vkDestroyDevice(VkDevice device, const VkAllocationCallbacks* pAllocator,
                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDevice in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyDevice(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1079,11 +1268,14 @@ void VkEncoder::vkDestroyDevice(VkDevice device, const VkAllocationCallbacks* pA
         }
     }
     uint32_t packetSize_vkDestroyDevice = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyDevice)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDevice);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDevice = OP_vkDestroyDevice;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDevice, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDevice, sizeof(uint32_t));
@@ -1121,6 +1313,17 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(const char* pLayerNam
                                                            uint32_t* pPropertyCount,
                                                            VkExtensionProperties* pProperties,
                                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkEnumerateInstanceExtensionProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumerateInstanceExtensionProperties(pLayerName:%p, pPropertyCount:%p, pProperties:%p)",
         pLayerName, pPropertyCount, pProperties);
@@ -1164,12 +1367,17 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(const char* pLayerNam
     }
     uint32_t packetSize_vkEnumerateInstanceExtensionProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumerateInstanceExtensionProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceExtensionProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceExtensionProperties =
         OP_vkEnumerateInstanceExtensionProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumerateInstanceExtensionProperties, sizeof(uint32_t));
@@ -1273,6 +1481,16 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(VkPhysicalDevice physic
                                                          uint32_t* pPropertyCount,
                                                          VkExtensionProperties* pProperties,
                                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumerateDeviceExtensionProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumerateDeviceExtensionProperties(physicalDevice:%p, pLayerName:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -1321,11 +1539,16 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(VkPhysicalDevice physic
     }
     uint32_t packetSize_vkEnumerateDeviceExtensionProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumerateDeviceExtensionProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceExtensionProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateDeviceExtensionProperties = OP_vkEnumerateDeviceExtensionProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumerateDeviceExtensionProperties, sizeof(uint32_t));
@@ -1431,6 +1654,16 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(VkPhysicalDevice physic
 VkResult VkEncoder::vkEnumerateInstanceLayerProperties(uint32_t* pPropertyCount,
                                                        VkLayerProperties* pProperties,
                                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumerateInstanceLayerProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkEnumerateInstanceLayerProperties(pPropertyCount:%p, pProperties:%p)",
                       pPropertyCount, pProperties);
     (void)doLock;
@@ -1460,11 +1693,16 @@ VkResult VkEncoder::vkEnumerateInstanceLayerProperties(uint32_t* pPropertyCount,
     }
     uint32_t packetSize_vkEnumerateInstanceLayerProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumerateInstanceLayerProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceLayerProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceLayerProperties = OP_vkEnumerateInstanceLayerProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumerateInstanceLayerProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumerateInstanceLayerProperties, sizeof(uint32_t));
@@ -1540,6 +1778,16 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(VkPhysicalDevice physicalDe
                                                      uint32_t* pPropertyCount,
                                                      VkLayerProperties* pProperties,
                                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumerateDeviceLayerProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumerateDeviceLayerProperties(physicalDevice:%p, pPropertyCount:%p, pProperties:%p)",
         physicalDevice, pPropertyCount, pProperties);
@@ -1574,11 +1822,16 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(VkPhysicalDevice physicalDe
     }
     uint32_t packetSize_vkEnumerateDeviceLayerProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumerateDeviceLayerProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateDeviceLayerProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateDeviceLayerProperties = OP_vkEnumerateDeviceLayerProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumerateDeviceLayerProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumerateDeviceLayerProperties, sizeof(uint32_t));
@@ -1656,6 +1909,16 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(VkPhysicalDevice physicalDe
 
 void VkEncoder::vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uint32_t queueIndex,
                                  VkQueue* pQueue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeviceQueue in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceQueue(device:%p, queueFamilyIndex:%d, queueIndex:%d, pQueue:%p)",
                       device, queueFamilyIndex, queueIndex, pQueue);
     (void)doLock;
@@ -1681,11 +1944,15 @@ void VkEncoder::vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uin
         *countPtr += 8;
     }
     uint32_t packetSize_vkGetDeviceQueue = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetDeviceQueue)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceQueue = OP_vkGetDeviceQueue;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceQueue, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceQueue, sizeof(uint32_t));
@@ -1725,6 +1992,16 @@ void VkEncoder::vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uin
 
 VkResult VkEncoder::vkQueueSubmit(VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits,
                                   VkFence fence, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueSubmit in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueSubmit(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)", queue,
                       submitCount, pSubmits, fence);
     (void)doLock;
@@ -1767,11 +2044,14 @@ VkResult VkEncoder::vkQueueSubmit(VkQueue queue, uint32_t submitCount, const VkS
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueSubmit = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueSubmit)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmit);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSubmit = OP_vkQueueSubmit;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSubmit, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSubmit, sizeof(uint32_t));
@@ -1807,6 +2087,16 @@ VkResult VkEncoder::vkQueueSubmit(VkQueue queue, uint32_t submitCount, const VkS
 }
 
 VkResult VkEncoder::vkQueueWaitIdle(VkQueue queue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueWaitIdle in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueWaitIdle(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1823,11 +2113,14 @@ VkResult VkEncoder::vkQueueWaitIdle(VkQueue queue, uint32_t doLock) {
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkQueueWaitIdle = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueWaitIdle)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdle);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueWaitIdle = OP_vkQueueWaitIdle;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueWaitIdle, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueWaitIdle, sizeof(uint32_t));
@@ -1853,6 +2146,16 @@ VkResult VkEncoder::vkQueueWaitIdle(VkQueue queue, uint32_t doLock) {
 }
 
 VkResult VkEncoder::vkDeviceWaitIdle(VkDevice device, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDeviceWaitIdle in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDeviceWaitIdle(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1869,11 +2172,15 @@ VkResult VkEncoder::vkDeviceWaitIdle(VkDevice device, uint32_t doLock) {
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkDeviceWaitIdle = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDeviceWaitIdle)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDeviceWaitIdle);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDeviceWaitIdle = OP_vkDeviceWaitIdle;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDeviceWaitIdle, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDeviceWaitIdle, sizeof(uint32_t));
@@ -1901,6 +2208,16 @@ VkResult VkEncoder::vkDeviceWaitIdle(VkDevice device, uint32_t doLock) {
 VkResult VkEncoder::vkAllocateMemory(VkDevice device, const VkMemoryAllocateInfo* pAllocateInfo,
                                      const VkAllocationCallbacks* pAllocator,
                                      VkDeviceMemory* pMemory, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAllocateMemory in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAllocateMemory(device:%p, pAllocateInfo:%p, pAllocator:%p, pMemory:%p)",
                       device, pAllocateInfo, pAllocator, pMemory);
     (void)doLock;
@@ -1952,11 +2269,15 @@ VkResult VkEncoder::vkAllocateMemory(VkDevice device, const VkMemoryAllocateInfo
         *countPtr += 8;
     }
     uint32_t packetSize_vkAllocateMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAllocateMemory)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateMemory);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateMemory = OP_vkAllocateMemory;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAllocateMemory, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAllocateMemory, sizeof(uint32_t));
@@ -2008,6 +2329,16 @@ VkResult VkEncoder::vkAllocateMemory(VkDevice device, const VkMemoryAllocateInfo
 
 void VkEncoder::vkFreeMemory(VkDevice device, VkDeviceMemory memory,
                              const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkFreeMemory in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkFreeMemory(device:%p, memory:%p, pAllocator:%p)", device, memory,
                       pAllocator);
     (void)doLock;
@@ -2046,11 +2377,14 @@ void VkEncoder::vkFreeMemory(VkDevice device, VkDeviceMemory memory,
         }
     }
     uint32_t packetSize_vkFreeMemory = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkFreeMemory)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemory);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeMemory = OP_vkFreeMemory;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkFreeMemory, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkFreeMemory, sizeof(uint32_t));
@@ -2091,6 +2425,10 @@ void VkEncoder::vkFreeMemory(VkDevice device, VkDeviceMemory memory,
 VkResult VkEncoder::vkMapMemory(VkDevice device, VkDeviceMemory memory, VkDeviceSize offset,
                                 VkDeviceSize size, VkMemoryMapFlags flags, void** ppData,
                                 uint32_t doLock) {
+    auto watchdog = mHealthMonitor
+                        ? WATCHDOG_BUILDER(*mHealthMonitor, "vkMapMemory in VkEncoder").build()
+                        : nullptr;
+
     (void)doLock;
     VkResult vkMapMemory_VkResult_return = (VkResult)0;
     vkMapMemory_VkResult_return = sResourceTracker->on_vkMapMemory(this, VK_SUCCESS, device, memory,
@@ -2099,6 +2437,10 @@ VkResult VkEncoder::vkMapMemory(VkDevice device, VkDeviceMemory memory, VkDevice
 }
 
 void VkEncoder::vkUnmapMemory(VkDevice device, VkDeviceMemory memory, uint32_t doLock) {
+    auto watchdog = mHealthMonitor
+                        ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUnmapMemory in VkEncoder").build()
+                        : nullptr;
+
     (void)doLock;
     sResourceTracker->on_vkUnmapMemory(this, device, memory);
 }
@@ -2106,6 +2448,11 @@ void VkEncoder::vkUnmapMemory(VkDevice device, VkDeviceMemory memory, uint32_t d
 VkResult VkEncoder::vkFlushMappedMemoryRanges(VkDevice device, uint32_t memoryRangeCount,
                                               const VkMappedMemoryRange* pMemoryRanges,
                                               uint32_t doLock) {
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkFlushMappedMemoryRanges in VkEncoder").build()
+            : nullptr;
+
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -2211,6 +2558,16 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(VkDevice device, uint32_t memoryRa
 VkResult VkEncoder::vkInvalidateMappedMemoryRanges(VkDevice device, uint32_t memoryRangeCount,
                                                    const VkMappedMemoryRange* pMemoryRanges,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkInvalidateMappedMemoryRanges in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -2253,11 +2610,16 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(VkDevice device, uint32_t mem
     }
     uint32_t packetSize_vkInvalidateMappedMemoryRanges =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkInvalidateMappedMemoryRanges)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkInvalidateMappedMemoryRanges);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkInvalidateMappedMemoryRanges = OP_vkInvalidateMappedMemoryRanges;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkInvalidateMappedMemoryRanges, sizeof(uint32_t));
@@ -2316,6 +2678,16 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(VkDevice device, uint32_t mem
 void VkEncoder::vkGetDeviceMemoryCommitment(VkDevice device, VkDeviceMemory memory,
                                             VkDeviceSize* pCommittedMemoryInBytes,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeviceMemoryCommitment in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceMemoryCommitment(device:%p, memory:%p, pCommittedMemoryInBytes:%p)", device,
         memory, pCommittedMemoryInBytes);
@@ -2343,11 +2715,16 @@ void VkEncoder::vkGetDeviceMemoryCommitment(VkDevice device, VkDeviceMemory memo
     }
     uint32_t packetSize_vkGetDeviceMemoryCommitment =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceMemoryCommitment)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceMemoryCommitment);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceMemoryCommitment = OP_vkGetDeviceMemoryCommitment;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceMemoryCommitment, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceMemoryCommitment, sizeof(uint32_t));
@@ -2378,6 +2755,16 @@ void VkEncoder::vkGetDeviceMemoryCommitment(VkDevice device, VkDeviceMemory memo
 
 VkResult VkEncoder::vkBindBufferMemory(VkDevice device, VkBuffer buffer, VkDeviceMemory memory,
                                        VkDeviceSize memoryOffset, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindBufferMemory in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindBufferMemory(device:%p, buffer:%p, memory:%p, memoryOffset:%ld)",
                       device, buffer, memory, memoryOffset);
     (void)doLock;
@@ -2410,11 +2797,15 @@ VkResult VkEncoder::vkBindBufferMemory(VkDevice device, VkBuffer buffer, VkDevic
     }
     uint32_t packetSize_vkBindBufferMemory =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindBufferMemory)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory = OP_vkBindBufferMemory;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindBufferMemory, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindBufferMemory, sizeof(uint32_t));
@@ -2451,6 +2842,16 @@ VkResult VkEncoder::vkBindBufferMemory(VkDevice device, VkBuffer buffer, VkDevic
 
 VkResult VkEncoder::vkBindImageMemory(VkDevice device, VkImage image, VkDeviceMemory memory,
                                       VkDeviceSize memoryOffset, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindImageMemory in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindImageMemory(device:%p, image:%p, memory:%p, memoryOffset:%ld)", device,
                       image, memory, memoryOffset);
     (void)doLock;
@@ -2483,11 +2884,15 @@ VkResult VkEncoder::vkBindImageMemory(VkDevice device, VkImage image, VkDeviceMe
     }
     uint32_t packetSize_vkBindImageMemory =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindImageMemory)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory = OP_vkBindImageMemory;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindImageMemory, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindImageMemory, sizeof(uint32_t));
@@ -2525,6 +2930,16 @@ VkResult VkEncoder::vkBindImageMemory(VkDevice device, VkImage image, VkDeviceMe
 void VkEncoder::vkGetBufferMemoryRequirements(VkDevice device, VkBuffer buffer,
                                               VkMemoryRequirements* pMemoryRequirements,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferMemoryRequirements in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferMemoryRequirements(device:%p, buffer:%p, pMemoryRequirements:%p)",
                       device, buffer, pMemoryRequirements);
     (void)doLock;
@@ -2549,11 +2964,16 @@ void VkEncoder::vkGetBufferMemoryRequirements(VkDevice device, VkBuffer buffer,
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferMemoryRequirements)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements = OP_vkGetBufferMemoryRequirements;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferMemoryRequirements, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferMemoryRequirements, sizeof(uint32_t));
@@ -2591,6 +3011,16 @@ void VkEncoder::vkGetBufferMemoryRequirements(VkDevice device, VkBuffer buffer,
 void VkEncoder::vkGetImageMemoryRequirements(VkDevice device, VkImage image,
                                              VkMemoryRequirements* pMemoryRequirements,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageMemoryRequirements in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetImageMemoryRequirements(device:%p, image:%p, pMemoryRequirements:%p)",
                       device, image, pMemoryRequirements);
     (void)doLock;
@@ -2615,11 +3045,16 @@ void VkEncoder::vkGetImageMemoryRequirements(VkDevice device, VkImage image,
     }
     uint32_t packetSize_vkGetImageMemoryRequirements =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageMemoryRequirements)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements = OP_vkGetImageMemoryRequirements;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageMemoryRequirements, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageMemoryRequirements, sizeof(uint32_t));
@@ -2657,6 +3092,16 @@ void VkEncoder::vkGetImageMemoryRequirements(VkDevice device, VkImage image,
 void VkEncoder::vkGetImageSparseMemoryRequirements(
     VkDevice device, VkImage image, uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements* pSparseMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageSparseMemoryRequirements in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements(device:%p, image:%p, pSparseMemoryRequirementCount:%p, "
         "pSparseMemoryRequirements:%p)",
@@ -2698,11 +3143,16 @@ void VkEncoder::vkGetImageSparseMemoryRequirements(
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageSparseMemoryRequirements)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements = OP_vkGetImageSparseMemoryRequirements;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageSparseMemoryRequirements, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageSparseMemoryRequirements, sizeof(uint32_t));
@@ -2789,6 +3239,17 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     VkPhysicalDevice physicalDevice, VkFormat format, VkImageType type,
     VkSampleCountFlagBits samples, VkImageUsageFlags usage, VkImageTiling tiling,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSparseImageFormatProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties(physicalDevice:%p, format:%d, usage:%d, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -2840,12 +3301,18 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties =
         OP_vkGetPhysicalDeviceSparseImageFormatProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties, sizeof(uint32_t));
@@ -2933,6 +3400,16 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
 VkResult VkEncoder::vkQueueBindSparse(VkQueue queue, uint32_t bindInfoCount,
                                       const VkBindSparseInfo* pBindInfo, VkFence fence,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueBindSparse in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueBindSparse(queue:%p, bindInfoCount:%d, pBindInfo:%p, fence:%p)",
                       queue, bindInfoCount, pBindInfo, fence);
     (void)doLock;
@@ -2978,11 +3455,15 @@ VkResult VkEncoder::vkQueueBindSparse(VkQueue queue, uint32_t bindInfoCount,
     }
     uint32_t packetSize_vkQueueBindSparse =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueBindSparse)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparse);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBindSparse = OP_vkQueueBindSparse;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueBindSparse, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueBindSparse, sizeof(uint32_t));
@@ -3020,6 +3501,16 @@ VkResult VkEncoder::vkQueueBindSparse(VkQueue queue, uint32_t bindInfoCount,
 VkResult VkEncoder::vkCreateFence(VkDevice device, const VkFenceCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkFence* pFence,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateFence in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateFence(device:%p, pCreateInfo:%p, pAllocator:%p, pFence:%p)", device,
                       pCreateInfo, pAllocator, pFence);
     (void)doLock;
@@ -3070,11 +3561,14 @@ VkResult VkEncoder::vkCreateFence(VkDevice device, const VkFenceCreateInfo* pCre
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateFence = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateFence)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFence);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateFence = OP_vkCreateFence;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateFence, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateFence, sizeof(uint32_t));
@@ -3124,6 +3618,16 @@ VkResult VkEncoder::vkCreateFence(VkDevice device, const VkFenceCreateInfo* pCre
 
 void VkEncoder::vkDestroyFence(VkDevice device, VkFence fence,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyFence in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyFence(device:%p, fence:%p, pAllocator:%p)", device, fence,
                       pAllocator);
     (void)doLock;
@@ -3163,11 +3667,14 @@ void VkEncoder::vkDestroyFence(VkDevice device, VkFence fence,
         }
     }
     uint32_t packetSize_vkDestroyFence = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyFence)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFence);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyFence = OP_vkDestroyFence;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyFence, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyFence, sizeof(uint32_t));
@@ -3207,6 +3714,16 @@ void VkEncoder::vkDestroyFence(VkDevice device, VkFence fence,
 
 VkResult VkEncoder::vkResetFences(VkDevice device, uint32_t fenceCount, const VkFence* pFences,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetFences in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetFences(device:%p, fenceCount:%d, pFences:%p)", device, fenceCount,
                       pFences);
     (void)doLock;
@@ -3233,11 +3750,14 @@ VkResult VkEncoder::vkResetFences(VkDevice device, uint32_t fenceCount, const Vk
         }
     }
     uint32_t packetSize_vkResetFences = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkResetFences)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetFences);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetFences = OP_vkResetFences;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetFences, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetFences, sizeof(uint32_t));
@@ -3273,6 +3793,16 @@ VkResult VkEncoder::vkResetFences(VkDevice device, uint32_t fenceCount, const Vk
 }
 
 VkResult VkEncoder::vkGetFenceStatus(VkDevice device, VkFence fence, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetFenceStatus in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetFenceStatus(device:%p, fence:%p)", device, fence);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3293,11 +3823,15 @@ VkResult VkEncoder::vkGetFenceStatus(VkDevice device, VkFence fence, uint32_t do
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkGetFenceStatus = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetFenceStatus)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceStatus);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceStatus = OP_vkGetFenceStatus;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetFenceStatus, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetFenceStatus, sizeof(uint32_t));
@@ -3328,6 +3862,16 @@ VkResult VkEncoder::vkGetFenceStatus(VkDevice device, VkFence fence, uint32_t do
 
 VkResult VkEncoder::vkWaitForFences(VkDevice device, uint32_t fenceCount, const VkFence* pFences,
                                     VkBool32 waitAll, uint64_t timeout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkWaitForFences in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkWaitForFences(device:%p, fenceCount:%d, pFences:%p, waitAll:%d, timeout:%ld)", device,
         fenceCount, pFences, waitAll, timeout);
@@ -3361,11 +3905,14 @@ VkResult VkEncoder::vkWaitForFences(VkDevice device, uint32_t fenceCount, const 
         *countPtr += sizeof(uint64_t);
     }
     uint32_t packetSize_vkWaitForFences = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkWaitForFences)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkWaitForFences);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWaitForFences = OP_vkWaitForFences;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkWaitForFences, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkWaitForFences, sizeof(uint32_t));
@@ -3407,6 +3954,16 @@ VkResult VkEncoder::vkWaitForFences(VkDevice device, uint32_t fenceCount, const 
 VkResult VkEncoder::vkCreateSemaphore(VkDevice device, const VkSemaphoreCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator,
                                       VkSemaphore* pSemaphore, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSemaphore in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateSemaphore(device:%p, pCreateInfo:%p, pAllocator:%p, pSemaphore:%p)",
                       device, pCreateInfo, pAllocator, pSemaphore);
     (void)doLock;
@@ -3459,11 +4016,15 @@ VkResult VkEncoder::vkCreateSemaphore(VkDevice device, const VkSemaphoreCreateIn
     }
     uint32_t packetSize_vkCreateSemaphore =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateSemaphore)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSemaphore);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSemaphore = OP_vkCreateSemaphore;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSemaphore, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSemaphore, sizeof(uint32_t));
@@ -3514,6 +4075,16 @@ VkResult VkEncoder::vkCreateSemaphore(VkDevice device, const VkSemaphoreCreateIn
 
 void VkEncoder::vkDestroySemaphore(VkDevice device, VkSemaphore semaphore,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySemaphore in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroySemaphore(device:%p, semaphore:%p, pAllocator:%p)", device,
                       semaphore, pAllocator);
     (void)doLock;
@@ -3554,11 +4125,15 @@ void VkEncoder::vkDestroySemaphore(VkDevice device, VkSemaphore semaphore,
     }
     uint32_t packetSize_vkDestroySemaphore =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroySemaphore)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySemaphore);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySemaphore = OP_vkDestroySemaphore;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySemaphore, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySemaphore, sizeof(uint32_t));
@@ -3599,6 +4174,16 @@ void VkEncoder::vkDestroySemaphore(VkDevice device, VkSemaphore semaphore,
 VkResult VkEncoder::vkCreateEvent(VkDevice device, const VkEventCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkEvent* pEvent,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateEvent(device:%p, pCreateInfo:%p, pAllocator:%p, pEvent:%p)", device,
                       pCreateInfo, pAllocator, pEvent);
     (void)doLock;
@@ -3649,11 +4234,14 @@ VkResult VkEncoder::vkCreateEvent(VkDevice device, const VkEventCreateInfo* pCre
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateEvent)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateEvent = OP_vkCreateEvent;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateEvent, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateEvent, sizeof(uint32_t));
@@ -3703,6 +4291,16 @@ VkResult VkEncoder::vkCreateEvent(VkDevice device, const VkEventCreateInfo* pCre
 
 void VkEncoder::vkDestroyEvent(VkDevice device, VkEvent event,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyEvent(device:%p, event:%p, pAllocator:%p)", device, event,
                       pAllocator);
     (void)doLock;
@@ -3742,11 +4340,14 @@ void VkEncoder::vkDestroyEvent(VkDevice device, VkEvent event,
         }
     }
     uint32_t packetSize_vkDestroyEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyEvent)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyEvent = OP_vkDestroyEvent;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyEvent, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyEvent, sizeof(uint32_t));
@@ -3785,6 +4386,16 @@ void VkEncoder::vkDestroyEvent(VkDevice device, VkEvent event,
 }
 
 VkResult VkEncoder::vkGetEventStatus(VkDevice device, VkEvent event, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetEventStatus in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetEventStatus(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3805,11 +4416,15 @@ VkResult VkEncoder::vkGetEventStatus(VkDevice device, VkEvent event, uint32_t do
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkGetEventStatus = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetEventStatus)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetEventStatus);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetEventStatus = OP_vkGetEventStatus;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetEventStatus, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetEventStatus, sizeof(uint32_t));
@@ -3839,6 +4454,16 @@ VkResult VkEncoder::vkGetEventStatus(VkDevice device, VkEvent event, uint32_t do
 }
 
 VkResult VkEncoder::vkSetEvent(VkDevice device, VkEvent event, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetEvent(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3859,11 +4484,14 @@ VkResult VkEncoder::vkSetEvent(VkDevice device, VkEvent event, uint32_t doLock) 
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkSetEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkSetEvent)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetEvent = OP_vkSetEvent;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetEvent, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetEvent, sizeof(uint32_t));
@@ -3893,6 +4521,16 @@ VkResult VkEncoder::vkSetEvent(VkDevice device, VkEvent event, uint32_t doLock) 
 }
 
 VkResult VkEncoder::vkResetEvent(VkDevice device, VkEvent event, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetEvent(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3913,11 +4551,14 @@ VkResult VkEncoder::vkResetEvent(VkDevice device, VkEvent event, uint32_t doLock
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkResetEvent = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkResetEvent)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetEvent = OP_vkResetEvent;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetEvent, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetEvent, sizeof(uint32_t));
@@ -3949,6 +4590,16 @@ VkResult VkEncoder::vkResetEvent(VkDevice device, VkEvent event, uint32_t doLock
 VkResult VkEncoder::vkCreateQueryPool(VkDevice device, const VkQueryPoolCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator,
                                       VkQueryPool* pQueryPool, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateQueryPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateQueryPool(device:%p, pCreateInfo:%p, pAllocator:%p, pQueryPool:%p)",
                       device, pCreateInfo, pAllocator, pQueryPool);
     (void)doLock;
@@ -4001,11 +4652,15 @@ VkResult VkEncoder::vkCreateQueryPool(VkDevice device, const VkQueryPoolCreateIn
     }
     uint32_t packetSize_vkCreateQueryPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateQueryPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateQueryPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateQueryPool = OP_vkCreateQueryPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateQueryPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateQueryPool, sizeof(uint32_t));
@@ -4056,6 +4711,16 @@ VkResult VkEncoder::vkCreateQueryPool(VkDevice device, const VkQueryPoolCreateIn
 
 void VkEncoder::vkDestroyQueryPool(VkDevice device, VkQueryPool queryPool,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyQueryPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyQueryPool(device:%p, queryPool:%p, pAllocator:%p)", device,
                       queryPool, pAllocator);
     (void)doLock;
@@ -4096,11 +4761,15 @@ void VkEncoder::vkDestroyQueryPool(VkDevice device, VkQueryPool queryPool,
     }
     uint32_t packetSize_vkDestroyQueryPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyQueryPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyQueryPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyQueryPool = OP_vkDestroyQueryPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyQueryPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyQueryPool, sizeof(uint32_t));
@@ -4142,6 +4811,16 @@ VkResult VkEncoder::vkGetQueryPoolResults(VkDevice device, VkQueryPool queryPool
                                           uint32_t firstQuery, uint32_t queryCount, size_t dataSize,
                                           void* pData, VkDeviceSize stride,
                                           VkQueryResultFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetQueryPoolResults in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetQueryPoolResults(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d, "
         "dataSize:%ld, pData:%p, stride:%ld, flags:%d)",
@@ -4182,11 +4861,15 @@ VkResult VkEncoder::vkGetQueryPoolResults(VkDevice device, VkQueryPool queryPool
     }
     uint32_t packetSize_vkGetQueryPoolResults =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetQueryPoolResults)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueryPoolResults);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetQueryPoolResults = OP_vkGetQueryPoolResults;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetQueryPoolResults, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetQueryPoolResults, sizeof(uint32_t));
@@ -4233,6 +4916,16 @@ VkResult VkEncoder::vkGetQueryPoolResults(VkDevice device, VkQueryPool queryPool
 VkResult VkEncoder::vkCreateBuffer(VkDevice device, const VkBufferCreateInfo* pCreateInfo,
                                    const VkAllocationCallbacks* pAllocator, VkBuffer* pBuffer,
                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateBuffer(device:%p, pCreateInfo:%p, pAllocator:%p, pBuffer:%p)",
                       device, pCreateInfo, pAllocator, pBuffer);
     (void)doLock;
@@ -4283,11 +4976,14 @@ VkResult VkEncoder::vkCreateBuffer(VkDevice device, const VkBufferCreateInfo* pC
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateBuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateBuffer)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBuffer = OP_vkCreateBuffer;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateBuffer, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateBuffer, sizeof(uint32_t));
@@ -4337,6 +5033,16 @@ VkResult VkEncoder::vkCreateBuffer(VkDevice device, const VkBufferCreateInfo* pC
 
 void VkEncoder::vkDestroyBuffer(VkDevice device, VkBuffer buffer,
                                 const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyBuffer(device:%p, buffer:%p, pAllocator:%p)", device, buffer,
                       pAllocator);
     (void)doLock;
@@ -4376,11 +5082,14 @@ void VkEncoder::vkDestroyBuffer(VkDevice device, VkBuffer buffer,
         }
     }
     uint32_t packetSize_vkDestroyBuffer = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyBuffer)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyBuffer = OP_vkDestroyBuffer;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyBuffer, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyBuffer, sizeof(uint32_t));
@@ -4421,6 +5130,16 @@ void VkEncoder::vkDestroyBuffer(VkDevice device, VkBuffer buffer,
 VkResult VkEncoder::vkCreateBufferView(VkDevice device, const VkBufferViewCreateInfo* pCreateInfo,
                                        const VkAllocationCallbacks* pAllocator, VkBufferView* pView,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateBufferView in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateBufferView(device:%p, pCreateInfo:%p, pAllocator:%p, pView:%p)",
                       device, pCreateInfo, pAllocator, pView);
     (void)doLock;
@@ -4473,11 +5192,15 @@ VkResult VkEncoder::vkCreateBufferView(VkDevice device, const VkBufferViewCreate
     }
     uint32_t packetSize_vkCreateBufferView =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateBufferView)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferView);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBufferView = OP_vkCreateBufferView;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateBufferView, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateBufferView, sizeof(uint32_t));
@@ -4528,6 +5251,16 @@ VkResult VkEncoder::vkCreateBufferView(VkDevice device, const VkBufferViewCreate
 
 void VkEncoder::vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyBufferView in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyBufferView(device:%p, bufferView:%p, pAllocator:%p)", device,
                       bufferView, pAllocator);
     (void)doLock;
@@ -4568,11 +5301,15 @@ void VkEncoder::vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
     }
     uint32_t packetSize_vkDestroyBufferView =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyBufferView)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBufferView);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyBufferView = OP_vkDestroyBufferView;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyBufferView, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyBufferView, sizeof(uint32_t));
@@ -4613,6 +5350,16 @@ void VkEncoder::vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
 VkResult VkEncoder::vkCreateImage(VkDevice device, const VkImageCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkImage* pImage,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -4663,11 +5410,14 @@ VkResult VkEncoder::vkCreateImage(VkDevice device, const VkImageCreateInfo* pCre
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateImage = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateImage)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImage = OP_vkCreateImage;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateImage, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateImage, sizeof(uint32_t));
@@ -4717,6 +5467,16 @@ VkResult VkEncoder::vkCreateImage(VkDevice device, const VkImageCreateInfo* pCre
 
 void VkEncoder::vkDestroyImage(VkDevice device, VkImage image,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyImage(device:%p, image:%p, pAllocator:%p)", device, image,
                       pAllocator);
     (void)doLock;
@@ -4756,11 +5516,14 @@ void VkEncoder::vkDestroyImage(VkDevice device, VkImage image,
         }
     }
     uint32_t packetSize_vkDestroyImage = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyImage)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyImage = OP_vkDestroyImage;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyImage, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyImage, sizeof(uint32_t));
@@ -4801,6 +5564,16 @@ void VkEncoder::vkDestroyImage(VkDevice device, VkImage image,
 void VkEncoder::vkGetImageSubresourceLayout(VkDevice device, VkImage image,
                                             const VkImageSubresource* pSubresource,
                                             VkSubresourceLayout* pLayout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageSubresourceLayout in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageSubresourceLayout(device:%p, image:%p, pSubresource:%p, pLayout:%p)", device,
         image, pSubresource, pLayout);
@@ -4839,11 +5612,16 @@ void VkEncoder::vkGetImageSubresourceLayout(VkDevice device, VkImage image,
     }
     uint32_t packetSize_vkGetImageSubresourceLayout =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageSubresourceLayout)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSubresourceLayout);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSubresourceLayout = OP_vkGetImageSubresourceLayout;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageSubresourceLayout, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageSubresourceLayout, sizeof(uint32_t));
@@ -4881,6 +5659,16 @@ void VkEncoder::vkGetImageSubresourceLayout(VkDevice device, VkImage image,
 VkResult VkEncoder::vkCreateImageView(VkDevice device, const VkImageViewCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator, VkImageView* pView,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateImageView in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateImageView(device:%p, pCreateInfo:%p, pAllocator:%p, pView:%p)",
                       device, pCreateInfo, pAllocator, pView);
     (void)doLock;
@@ -4933,11 +5721,15 @@ VkResult VkEncoder::vkCreateImageView(VkDevice device, const VkImageViewCreateIn
     }
     uint32_t packetSize_vkCreateImageView =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateImageView)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageView);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImageView = OP_vkCreateImageView;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateImageView, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateImageView, sizeof(uint32_t));
@@ -4988,6 +5780,16 @@ VkResult VkEncoder::vkCreateImageView(VkDevice device, const VkImageViewCreateIn
 
 void VkEncoder::vkDestroyImageView(VkDevice device, VkImageView imageView,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyImageView in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyImageView(device:%p, imageView:%p, pAllocator:%p)", device,
                       imageView, pAllocator);
     (void)doLock;
@@ -5028,11 +5830,15 @@ void VkEncoder::vkDestroyImageView(VkDevice device, VkImageView imageView,
     }
     uint32_t packetSize_vkDestroyImageView =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyImageView)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyImageView);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyImageView = OP_vkDestroyImageView;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyImageView, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyImageView, sizeof(uint32_t));
@@ -5074,6 +5880,16 @@ VkResult VkEncoder::vkCreateShaderModule(VkDevice device,
                                          const VkShaderModuleCreateInfo* pCreateInfo,
                                          const VkAllocationCallbacks* pAllocator,
                                          VkShaderModule* pShaderModule, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateShaderModule in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateShaderModule(device:%p, pCreateInfo:%p, pAllocator:%p, pShaderModule:%p)", device,
         pCreateInfo, pAllocator, pShaderModule);
@@ -5127,11 +5943,15 @@ VkResult VkEncoder::vkCreateShaderModule(VkDevice device,
     }
     uint32_t packetSize_vkCreateShaderModule =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateShaderModule)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateShaderModule);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateShaderModule = OP_vkCreateShaderModule;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateShaderModule, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateShaderModule, sizeof(uint32_t));
@@ -5183,6 +6003,16 @@ VkResult VkEncoder::vkCreateShaderModule(VkDevice device,
 
 void VkEncoder::vkDestroyShaderModule(VkDevice device, VkShaderModule shaderModule,
                                       const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyShaderModule in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyShaderModule(device:%p, shaderModule:%p, pAllocator:%p)", device,
                       shaderModule, pAllocator);
     (void)doLock;
@@ -5223,11 +6053,15 @@ void VkEncoder::vkDestroyShaderModule(VkDevice device, VkShaderModule shaderModu
     }
     uint32_t packetSize_vkDestroyShaderModule =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyShaderModule)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyShaderModule);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyShaderModule = OP_vkDestroyShaderModule;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyShaderModule, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyShaderModule, sizeof(uint32_t));
@@ -5269,6 +6103,16 @@ VkResult VkEncoder::vkCreatePipelineCache(VkDevice device,
                                           const VkPipelineCacheCreateInfo* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkPipelineCache* pPipelineCache, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreatePipelineCache in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreatePipelineCache(device:%p, pCreateInfo:%p, pAllocator:%p, pPipelineCache:%p)",
         device, pCreateInfo, pAllocator, pPipelineCache);
@@ -5322,11 +6166,15 @@ VkResult VkEncoder::vkCreatePipelineCache(VkDevice device,
     }
     uint32_t packetSize_vkCreatePipelineCache =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreatePipelineCache)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineCache);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreatePipelineCache = OP_vkCreatePipelineCache;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreatePipelineCache, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreatePipelineCache, sizeof(uint32_t));
@@ -5378,6 +6226,16 @@ VkResult VkEncoder::vkCreatePipelineCache(VkDevice device,
 
 void VkEncoder::vkDestroyPipelineCache(VkDevice device, VkPipelineCache pipelineCache,
                                        const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyPipelineCache in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyPipelineCache(device:%p, pipelineCache:%p, pAllocator:%p)", device,
                       pipelineCache, pAllocator);
     (void)doLock;
@@ -5418,11 +6276,15 @@ void VkEncoder::vkDestroyPipelineCache(VkDevice device, VkPipelineCache pipeline
     }
     uint32_t packetSize_vkDestroyPipelineCache =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyPipelineCache)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineCache);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipelineCache = OP_vkDestroyPipelineCache;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyPipelineCache, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyPipelineCache, sizeof(uint32_t));
@@ -5463,6 +6325,16 @@ void VkEncoder::vkDestroyPipelineCache(VkDevice device, VkPipelineCache pipeline
 
 VkResult VkEncoder::vkGetPipelineCacheData(VkDevice device, VkPipelineCache pipelineCache,
                                            size_t* pDataSize, void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPipelineCacheData in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPipelineCacheData(device:%p, pipelineCache:%p, pDataSize:%p, pData:%p)",
                       device, pipelineCache, pDataSize, pData);
     (void)doLock;
@@ -5497,11 +6369,15 @@ VkResult VkEncoder::vkGetPipelineCacheData(VkDevice device, VkPipelineCache pipe
     }
     uint32_t packetSize_vkGetPipelineCacheData =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetPipelineCacheData)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPipelineCacheData);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPipelineCacheData = OP_vkGetPipelineCacheData;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPipelineCacheData, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPipelineCacheData, sizeof(uint32_t));
@@ -5571,6 +6447,16 @@ VkResult VkEncoder::vkGetPipelineCacheData(VkDevice device, VkPipelineCache pipe
 VkResult VkEncoder::vkMergePipelineCaches(VkDevice device, VkPipelineCache dstCache,
                                           uint32_t srcCacheCount, const VkPipelineCache* pSrcCaches,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkMergePipelineCaches in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkMergePipelineCaches(device:%p, dstCache:%p, srcCacheCount:%d, pSrcCaches:%p)", device,
         dstCache, srcCacheCount, pSrcCaches);
@@ -5603,11 +6489,15 @@ VkResult VkEncoder::vkMergePipelineCaches(VkDevice device, VkPipelineCache dstCa
     }
     uint32_t packetSize_vkMergePipelineCaches =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkMergePipelineCaches)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkMergePipelineCaches);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMergePipelineCaches = OP_vkMergePipelineCaches;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkMergePipelineCaches, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkMergePipelineCaches, sizeof(uint32_t));
@@ -5651,6 +6541,16 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(VkDevice device, VkPipelineCache p
                                               const VkGraphicsPipelineCreateInfo* pCreateInfos,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkPipeline* pPipelines, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateGraphicsPipelines in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateGraphicsPipelines(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -5721,11 +6621,15 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(VkDevice device, VkPipelineCache p
     }
     uint32_t packetSize_vkCreateGraphicsPipelines =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateGraphicsPipelines)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateGraphicsPipelines);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateGraphicsPipelines = OP_vkCreateGraphicsPipelines;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateGraphicsPipelines, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateGraphicsPipelines, sizeof(uint32_t));
@@ -5795,6 +6699,16 @@ VkResult VkEncoder::vkCreateComputePipelines(VkDevice device, VkPipelineCache pi
                                              const VkComputePipelineCreateInfo* pCreateInfos,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkPipeline* pPipelines, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateComputePipelines in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateComputePipelines(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -5865,11 +6779,15 @@ VkResult VkEncoder::vkCreateComputePipelines(VkDevice device, VkPipelineCache pi
     }
     uint32_t packetSize_vkCreateComputePipelines =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateComputePipelines)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateComputePipelines);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateComputePipelines = OP_vkCreateComputePipelines;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateComputePipelines, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateComputePipelines, sizeof(uint32_t));
@@ -5936,6 +6854,16 @@ VkResult VkEncoder::vkCreateComputePipelines(VkDevice device, VkPipelineCache pi
 
 void VkEncoder::vkDestroyPipeline(VkDevice device, VkPipeline pipeline,
                                   const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyPipeline in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyPipeline(device:%p, pipeline:%p, pAllocator:%p)", device, pipeline,
                       pAllocator);
     (void)doLock;
@@ -5976,11 +6904,15 @@ void VkEncoder::vkDestroyPipeline(VkDevice device, VkPipeline pipeline,
     }
     uint32_t packetSize_vkDestroyPipeline =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyPipeline)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipeline);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipeline = OP_vkDestroyPipeline;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyPipeline, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyPipeline, sizeof(uint32_t));
@@ -6022,6 +6954,16 @@ VkResult VkEncoder::vkCreatePipelineLayout(VkDevice device,
                                            const VkPipelineLayoutCreateInfo* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkPipelineLayout* pPipelineLayout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreatePipelineLayout in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreatePipelineLayout(device:%p, pCreateInfo:%p, pAllocator:%p, pPipelineLayout:%p)",
         device, pCreateInfo, pAllocator, pPipelineLayout);
@@ -6076,11 +7018,15 @@ VkResult VkEncoder::vkCreatePipelineLayout(VkDevice device,
     }
     uint32_t packetSize_vkCreatePipelineLayout =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreatePipelineLayout)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePipelineLayout);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreatePipelineLayout = OP_vkCreatePipelineLayout;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreatePipelineLayout, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreatePipelineLayout, sizeof(uint32_t));
@@ -6132,6 +7078,16 @@ VkResult VkEncoder::vkCreatePipelineLayout(VkDevice device,
 
 void VkEncoder::vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipelineLayout,
                                         const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyPipelineLayout in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyPipelineLayout(device:%p, pipelineLayout:%p, pAllocator:%p)",
                       device, pipelineLayout, pAllocator);
     (void)doLock;
@@ -6172,11 +7128,15 @@ void VkEncoder::vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipeli
     }
     uint32_t packetSize_vkDestroyPipelineLayout =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyPipelineLayout)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPipelineLayout);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPipelineLayout = OP_vkDestroyPipelineLayout;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyPipelineLayout, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyPipelineLayout, sizeof(uint32_t));
@@ -6218,6 +7178,16 @@ void VkEncoder::vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipeli
 VkResult VkEncoder::vkCreateSampler(VkDevice device, const VkSamplerCreateInfo* pCreateInfo,
                                     const VkAllocationCallbacks* pAllocator, VkSampler* pSampler,
                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSampler in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateSampler(device:%p, pCreateInfo:%p, pAllocator:%p, pSampler:%p)",
                       device, pCreateInfo, pAllocator, pSampler);
     (void)doLock;
@@ -6268,11 +7238,14 @@ VkResult VkEncoder::vkCreateSampler(VkDevice device, const VkSamplerCreateInfo* 
         *countPtr += 8;
     }
     uint32_t packetSize_vkCreateSampler = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateSampler)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSampler);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSampler = OP_vkCreateSampler;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSampler, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSampler, sizeof(uint32_t));
@@ -6322,6 +7295,16 @@ VkResult VkEncoder::vkCreateSampler(VkDevice device, const VkSamplerCreateInfo* 
 
 void VkEncoder::vkDestroySampler(VkDevice device, VkSampler sampler,
                                  const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySampler in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroySampler(device:%p, sampler:%p, pAllocator:%p)", device, sampler,
                       pAllocator);
     (void)doLock;
@@ -6361,11 +7344,15 @@ void VkEncoder::vkDestroySampler(VkDevice device, VkSampler sampler,
         }
     }
     uint32_t packetSize_vkDestroySampler = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroySampler)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySampler);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySampler = OP_vkDestroySampler;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySampler, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySampler, sizeof(uint32_t));
@@ -6408,6 +7395,16 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(VkDevice device,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 VkDescriptorSetLayout* pSetLayout,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDescriptorSetLayout in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorSetLayout(device:%p, pCreateInfo:%p, pAllocator:%p, pSetLayout:%p)",
         device, pCreateInfo, pAllocator, pSetLayout);
@@ -6463,11 +7460,16 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(VkDevice device,
     }
     uint32_t packetSize_vkCreateDescriptorSetLayout =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDescriptorSetLayout)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorSetLayout);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorSetLayout = OP_vkCreateDescriptorSetLayout;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDescriptorSetLayout, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDescriptorSetLayout, sizeof(uint32_t));
@@ -6521,6 +7523,16 @@ void VkEncoder::vkDestroyDescriptorSetLayout(VkDevice device,
                                              VkDescriptorSetLayout descriptorSetLayout,
                                              const VkAllocationCallbacks* pAllocator,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDescriptorSetLayout in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorSetLayout(device:%p, descriptorSetLayout:%p, pAllocator:%p)", device,
         descriptorSetLayout, pAllocator);
@@ -6562,11 +7574,16 @@ void VkEncoder::vkDestroyDescriptorSetLayout(VkDevice device,
     }
     uint32_t packetSize_vkDestroyDescriptorSetLayout =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDescriptorSetLayout)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorSetLayout);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorSetLayout = OP_vkDestroyDescriptorSetLayout;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDescriptorSetLayout, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDescriptorSetLayout, sizeof(uint32_t));
@@ -6609,6 +7626,16 @@ VkResult VkEncoder::vkCreateDescriptorPool(VkDevice device,
                                            const VkDescriptorPoolCreateInfo* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkDescriptorPool* pDescriptorPool, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDescriptorPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorPool(device:%p, pCreateInfo:%p, pAllocator:%p, pDescriptorPool:%p)",
         device, pCreateInfo, pAllocator, pDescriptorPool);
@@ -6663,11 +7690,15 @@ VkResult VkEncoder::vkCreateDescriptorPool(VkDevice device,
     }
     uint32_t packetSize_vkCreateDescriptorPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateDescriptorPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorPool = OP_vkCreateDescriptorPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDescriptorPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDescriptorPool, sizeof(uint32_t));
@@ -6719,6 +7750,16 @@ VkResult VkEncoder::vkCreateDescriptorPool(VkDevice device,
 
 void VkEncoder::vkDestroyDescriptorPool(VkDevice device, VkDescriptorPool descriptorPool,
                                         const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDescriptorPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyDescriptorPool(device:%p, descriptorPool:%p, pAllocator:%p)",
                       device, descriptorPool, pAllocator);
     (void)doLock;
@@ -6759,11 +7800,15 @@ void VkEncoder::vkDestroyDescriptorPool(VkDevice device, VkDescriptorPool descri
     }
     uint32_t packetSize_vkDestroyDescriptorPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyDescriptorPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorPool = OP_vkDestroyDescriptorPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDescriptorPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDescriptorPool, sizeof(uint32_t));
@@ -6804,6 +7849,16 @@ void VkEncoder::vkDestroyDescriptorPool(VkDevice device, VkDescriptorPool descri
 
 VkResult VkEncoder::vkResetDescriptorPool(VkDevice device, VkDescriptorPool descriptorPool,
                                           VkDescriptorPoolResetFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetDescriptorPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetDescriptorPool(device:%p, descriptorPool:%p, flags:%d)", device,
                       descriptorPool, flags);
     (void)doLock;
@@ -6829,11 +7884,15 @@ VkResult VkEncoder::vkResetDescriptorPool(VkDevice device, VkDescriptorPool desc
     }
     uint32_t packetSize_vkResetDescriptorPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkResetDescriptorPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetDescriptorPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetDescriptorPool = OP_vkResetDescriptorPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetDescriptorPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetDescriptorPool, sizeof(uint32_t));
@@ -6868,6 +7927,16 @@ VkResult VkEncoder::vkResetDescriptorPool(VkDevice device, VkDescriptorPool desc
 VkResult VkEncoder::vkAllocateDescriptorSets(VkDevice device,
                                              const VkDescriptorSetAllocateInfo* pAllocateInfo,
                                              VkDescriptorSet* pDescriptorSets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAllocateDescriptorSets in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAllocateDescriptorSets(device:%p, pAllocateInfo:%p, pDescriptorSets:%p)",
                       device, pAllocateInfo, pDescriptorSets);
     (void)doLock;
@@ -6904,11 +7973,15 @@ VkResult VkEncoder::vkAllocateDescriptorSets(VkDevice device,
     }
     uint32_t packetSize_vkAllocateDescriptorSets =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAllocateDescriptorSets)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateDescriptorSets);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateDescriptorSets = OP_vkAllocateDescriptorSets;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAllocateDescriptorSets, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAllocateDescriptorSets, sizeof(uint32_t));
@@ -6958,6 +8031,16 @@ VkResult VkEncoder::vkAllocateDescriptorSets(VkDevice device,
 VkResult VkEncoder::vkFreeDescriptorSets(VkDevice device, VkDescriptorPool descriptorPool,
                                          uint32_t descriptorSetCount,
                                          const VkDescriptorSet* pDescriptorSets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkFreeDescriptorSets in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkFreeDescriptorSets(device:%p, descriptorPool:%p, descriptorSetCount:%d, "
         "pDescriptorSets:%p)",
@@ -6995,11 +8078,15 @@ VkResult VkEncoder::vkFreeDescriptorSets(VkDevice device, VkDescriptorPool descr
     }
     uint32_t packetSize_vkFreeDescriptorSets =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkFreeDescriptorSets)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeDescriptorSets);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeDescriptorSets = OP_vkFreeDescriptorSets;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkFreeDescriptorSets, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkFreeDescriptorSets, sizeof(uint32_t));
@@ -7054,6 +8141,16 @@ void VkEncoder::vkUpdateDescriptorSets(VkDevice device, uint32_t descriptorWrite
                                        uint32_t descriptorCopyCount,
                                        const VkCopyDescriptorSet* pDescriptorCopies,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUpdateDescriptorSets in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSets(device:%p, descriptorWriteCount:%d, pDescriptorWrites:%p, "
         "descriptorCopyCount:%d, pDescriptorCopies:%p)",
@@ -7122,11 +8219,15 @@ void VkEncoder::vkUpdateDescriptorSets(VkDevice device, uint32_t descriptorWrite
     }
     uint32_t packetSize_vkUpdateDescriptorSets =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkUpdateDescriptorSets)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSets);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSets = OP_vkUpdateDescriptorSets;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUpdateDescriptorSets, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUpdateDescriptorSets, sizeof(uint32_t));
@@ -7166,6 +8267,16 @@ void VkEncoder::vkUpdateDescriptorSets(VkDevice device, uint32_t descriptorWrite
 VkResult VkEncoder::vkCreateFramebuffer(VkDevice device, const VkFramebufferCreateInfo* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkFramebuffer* pFramebuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateFramebuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateFramebuffer(device:%p, pCreateInfo:%p, pAllocator:%p, pFramebuffer:%p)", device,
         pCreateInfo, pAllocator, pFramebuffer);
@@ -7219,11 +8330,15 @@ VkResult VkEncoder::vkCreateFramebuffer(VkDevice device, const VkFramebufferCrea
     }
     uint32_t packetSize_vkCreateFramebuffer =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateFramebuffer)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateFramebuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateFramebuffer = OP_vkCreateFramebuffer;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateFramebuffer, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateFramebuffer, sizeof(uint32_t));
@@ -7275,6 +8390,16 @@ VkResult VkEncoder::vkCreateFramebuffer(VkDevice device, const VkFramebufferCrea
 
 void VkEncoder::vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyFramebuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyFramebuffer(device:%p, framebuffer:%p, pAllocator:%p)", device,
                       framebuffer, pAllocator);
     (void)doLock;
@@ -7315,11 +8440,15 @@ void VkEncoder::vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer,
     }
     uint32_t packetSize_vkDestroyFramebuffer =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyFramebuffer)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyFramebuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyFramebuffer = OP_vkDestroyFramebuffer;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyFramebuffer, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyFramebuffer, sizeof(uint32_t));
@@ -7360,6 +8489,16 @@ void VkEncoder::vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer,
 VkResult VkEncoder::vkCreateRenderPass(VkDevice device, const VkRenderPassCreateInfo* pCreateInfo,
                                        const VkAllocationCallbacks* pAllocator,
                                        VkRenderPass* pRenderPass, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateRenderPass in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -7413,11 +8552,15 @@ VkResult VkEncoder::vkCreateRenderPass(VkDevice device, const VkRenderPassCreate
     }
     uint32_t packetSize_vkCreateRenderPass =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateRenderPass)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRenderPass = OP_vkCreateRenderPass;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateRenderPass, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateRenderPass, sizeof(uint32_t));
@@ -7469,6 +8612,16 @@ VkResult VkEncoder::vkCreateRenderPass(VkDevice device, const VkRenderPassCreate
 
 void VkEncoder::vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyRenderPass in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyRenderPass(device:%p, renderPass:%p, pAllocator:%p)", device,
                       renderPass, pAllocator);
     (void)doLock;
@@ -7509,11 +8662,15 @@ void VkEncoder::vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
     }
     uint32_t packetSize_vkDestroyRenderPass =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyRenderPass)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyRenderPass);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyRenderPass = OP_vkDestroyRenderPass;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyRenderPass, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyRenderPass, sizeof(uint32_t));
@@ -7553,6 +8710,16 @@ void VkEncoder::vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
 
 void VkEncoder::vkGetRenderAreaGranularity(VkDevice device, VkRenderPass renderPass,
                                            VkExtent2D* pGranularity, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetRenderAreaGranularity in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetRenderAreaGranularity(device:%p, renderPass:%p, pGranularity:%p)",
                       device, renderPass, pGranularity);
     (void)doLock;
@@ -7577,11 +8744,16 @@ void VkEncoder::vkGetRenderAreaGranularity(VkDevice device, VkRenderPass renderP
     }
     uint32_t packetSize_vkGetRenderAreaGranularity =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRenderAreaGranularity)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRenderAreaGranularity);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRenderAreaGranularity = OP_vkGetRenderAreaGranularity;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRenderAreaGranularity, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRenderAreaGranularity, sizeof(uint32_t));
@@ -7616,6 +8788,16 @@ void VkEncoder::vkGetRenderAreaGranularity(VkDevice device, VkRenderPass renderP
 VkResult VkEncoder::vkCreateCommandPool(VkDevice device, const VkCommandPoolCreateInfo* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkCommandPool* pCommandPool, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateCommandPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateCommandPool(device:%p, pCreateInfo:%p, pAllocator:%p, pCommandPool:%p)", device,
         pCreateInfo, pAllocator, pCommandPool);
@@ -7669,11 +8851,15 @@ VkResult VkEncoder::vkCreateCommandPool(VkDevice device, const VkCommandPoolCrea
     }
     uint32_t packetSize_vkCreateCommandPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateCommandPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateCommandPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateCommandPool = OP_vkCreateCommandPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateCommandPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateCommandPool, sizeof(uint32_t));
@@ -7725,6 +8911,16 @@ VkResult VkEncoder::vkCreateCommandPool(VkDevice device, const VkCommandPoolCrea
 
 void VkEncoder::vkDestroyCommandPool(VkDevice device, VkCommandPool commandPool,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyCommandPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyCommandPool(device:%p, commandPool:%p, pAllocator:%p)", device,
                       commandPool, pAllocator);
     (void)doLock;
@@ -7765,11 +8961,15 @@ void VkEncoder::vkDestroyCommandPool(VkDevice device, VkCommandPool commandPool,
     }
     uint32_t packetSize_vkDestroyCommandPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyCommandPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyCommandPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyCommandPool = OP_vkDestroyCommandPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyCommandPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyCommandPool, sizeof(uint32_t));
@@ -7809,6 +9009,16 @@ void VkEncoder::vkDestroyCommandPool(VkDevice device, VkCommandPool commandPool,
 
 VkResult VkEncoder::vkResetCommandPool(VkDevice device, VkCommandPool commandPool,
                                        VkCommandPoolResetFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetCommandPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetCommandPool(device:%p, commandPool:%p, flags:%d)", device,
                       commandPool, flags);
     (void)doLock;
@@ -7834,11 +9044,15 @@ VkResult VkEncoder::vkResetCommandPool(VkDevice device, VkCommandPool commandPoo
     }
     uint32_t packetSize_vkResetCommandPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkResetCommandPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandPool = OP_vkResetCommandPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetCommandPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetCommandPool, sizeof(uint32_t));
@@ -7872,6 +9086,16 @@ VkResult VkEncoder::vkResetCommandPool(VkDevice device, VkCommandPool commandPoo
 VkResult VkEncoder::vkAllocateCommandBuffers(VkDevice device,
                                              const VkCommandBufferAllocateInfo* pAllocateInfo,
                                              VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAllocateCommandBuffers in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAllocateCommandBuffers(device:%p, pAllocateInfo:%p, pCommandBuffers:%p)",
                       device, pAllocateInfo, pCommandBuffers);
     (void)doLock;
@@ -7908,11 +9132,15 @@ VkResult VkEncoder::vkAllocateCommandBuffers(VkDevice device,
     }
     uint32_t packetSize_vkAllocateCommandBuffers =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAllocateCommandBuffers)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAllocateCommandBuffers);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAllocateCommandBuffers = OP_vkAllocateCommandBuffers;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAllocateCommandBuffers, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAllocateCommandBuffers, sizeof(uint32_t));
@@ -7962,6 +9190,16 @@ VkResult VkEncoder::vkAllocateCommandBuffers(VkDevice device,
 void VkEncoder::vkFreeCommandBuffers(VkDevice device, VkCommandPool commandPool,
                                      uint32_t commandBufferCount,
                                      const VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkFreeCommandBuffers in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkFreeCommandBuffers(device:%p, commandPool:%p, commandBufferCount:%d, "
         "pCommandBuffers:%p)",
@@ -7999,11 +9237,15 @@ void VkEncoder::vkFreeCommandBuffers(VkDevice device, VkCommandPool commandPool,
     }
     uint32_t packetSize_vkFreeCommandBuffers =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkFreeCommandBuffers)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeCommandBuffers);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeCommandBuffers = OP_vkFreeCommandBuffers;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkFreeCommandBuffers, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkFreeCommandBuffers, sizeof(uint32_t));
@@ -8054,6 +9296,16 @@ void VkEncoder::vkFreeCommandBuffers(VkDevice device, VkCommandPool commandPool,
 VkResult VkEncoder::vkBeginCommandBuffer(VkCommandBuffer commandBuffer,
                                          const VkCommandBufferBeginInfo* pBeginInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBeginCommandBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBeginCommandBuffer(commandBuffer:%p, pBeginInfo:%p)", commandBuffer,
                       pBeginInfo);
     (void)doLock;
@@ -8085,8 +9337,11 @@ VkResult VkEncoder::vkBeginCommandBuffer(VkCommandBuffer commandBuffer,
                                        (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
     }
     uint32_t packetSize_vkBeginCommandBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBeginCommandBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkBeginCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBeginCommandBuffer = OP_vkBeginCommandBuffer;
     memcpy(streamPtr, &opcode_vkBeginCommandBuffer, sizeof(uint32_t));
@@ -8115,6 +9370,16 @@ VkResult VkEncoder::vkBeginCommandBuffer(VkCommandBuffer commandBuffer,
 }
 
 VkResult VkEncoder::vkEndCommandBuffer(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEndCommandBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkEndCommandBuffer(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8131,8 +9396,11 @@ VkResult VkEncoder::vkEndCommandBuffer(VkCommandBuffer commandBuffer, uint32_t d
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkEndCommandBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkEndCommandBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkEndCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEndCommandBuffer = OP_vkEndCommandBuffer;
     memcpy(streamPtr, &opcode_vkEndCommandBuffer, sizeof(uint32_t));
@@ -8159,6 +9427,16 @@ VkResult VkEncoder::vkEndCommandBuffer(VkCommandBuffer commandBuffer, uint32_t d
 
 VkResult VkEncoder::vkResetCommandBuffer(VkCommandBuffer commandBuffer,
                                          VkCommandBufferResetFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetCommandBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetCommandBuffer(commandBuffer:%p, flags:%d)", commandBuffer, flags);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8178,8 +9456,11 @@ VkResult VkEncoder::vkResetCommandBuffer(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkCommandBufferResetFlags);
     }
     uint32_t packetSize_vkResetCommandBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkResetCommandBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkResetCommandBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandBuffer = OP_vkResetCommandBuffer;
     memcpy(streamPtr, &opcode_vkResetCommandBuffer, sizeof(uint32_t));
@@ -8210,6 +9491,16 @@ VkResult VkEncoder::vkResetCommandBuffer(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdBindPipeline(VkCommandBuffer commandBuffer,
                                   VkPipelineBindPoint pipelineBindPoint, VkPipeline pipeline,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindPipeline in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBindPipeline(commandBuffer:%p, pipeline:%p)", commandBuffer, pipeline);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8233,8 +9524,11 @@ void VkEncoder::vkCmdBindPipeline(VkCommandBuffer commandBuffer,
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdBindPipeline = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBindPipeline)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindPipeline -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindPipeline);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindPipeline = OP_vkCmdBindPipeline;
     memcpy(streamPtr, &opcode_vkCmdBindPipeline, sizeof(uint32_t));
@@ -8266,6 +9560,16 @@ void VkEncoder::vkCmdBindPipeline(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdSetViewport(VkCommandBuffer commandBuffer, uint32_t firstViewport,
                                  uint32_t viewportCount, const VkViewport* pViewports,
                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetViewport in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewport(commandBuffer:%p, firstViewport:%d, viewportCount:%d, pViewports:%p)",
         commandBuffer, firstViewport, viewportCount, pViewports);
@@ -8308,8 +9612,11 @@ void VkEncoder::vkCmdSetViewport(VkCommandBuffer commandBuffer, uint32_t firstVi
         }
     }
     uint32_t packetSize_vkCmdSetViewport = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetViewport)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewport -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewport);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewport = OP_vkCmdSetViewport;
     memcpy(streamPtr, &opcode_vkCmdSetViewport, sizeof(uint32_t));
@@ -8341,6 +9648,16 @@ void VkEncoder::vkCmdSetViewport(VkCommandBuffer commandBuffer, uint32_t firstVi
 
 void VkEncoder::vkCmdSetScissor(VkCommandBuffer commandBuffer, uint32_t firstScissor,
                                 uint32_t scissorCount, const VkRect2D* pScissors, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetScissor in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetScissor(commandBuffer:%p, firstScissor:%d, scissorCount:%d, pScissors:%p)",
         commandBuffer, firstScissor, scissorCount, pScissors);
@@ -8383,8 +9700,10 @@ void VkEncoder::vkCmdSetScissor(VkCommandBuffer commandBuffer, uint32_t firstSci
         }
     }
     uint32_t packetSize_vkCmdSetScissor = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetScissor)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetScissor -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetScissor);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetScissor = OP_vkCmdSetScissor;
     memcpy(streamPtr, &opcode_vkCmdSetScissor, sizeof(uint32_t));
@@ -8415,6 +9734,16 @@ void VkEncoder::vkCmdSetScissor(VkCommandBuffer commandBuffer, uint32_t firstSci
 }
 
 void VkEncoder::vkCmdSetLineWidth(VkCommandBuffer commandBuffer, float lineWidth, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetLineWidth in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetLineWidth(commandBuffer:%p, lineWidth:%f)", commandBuffer,
                       lineWidth);
     (void)doLock;
@@ -8435,8 +9764,11 @@ void VkEncoder::vkCmdSetLineWidth(VkCommandBuffer commandBuffer, float lineWidth
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetLineWidth = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetLineWidth)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetLineWidth -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetLineWidth);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetLineWidth = OP_vkCmdSetLineWidth;
     memcpy(streamPtr, &opcode_vkCmdSetLineWidth, sizeof(uint32_t));
@@ -8463,6 +9795,16 @@ void VkEncoder::vkCmdSetLineWidth(VkCommandBuffer commandBuffer, float lineWidth
 void VkEncoder::vkCmdSetDepthBias(VkCommandBuffer commandBuffer, float depthBiasConstantFactor,
                                   float depthBiasClamp, float depthBiasSlopeFactor,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthBias in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetDepthBias(commandBuffer:%p, depthBiasConstantFactor:%f, depthBiasClamp:%f, "
         "depthBiasSlopeFactor:%f)",
@@ -8491,8 +9833,11 @@ void VkEncoder::vkCmdSetDepthBias(VkCommandBuffer commandBuffer, float depthBias
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetDepthBias = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetDepthBias)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBias -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBias);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBias = OP_vkCmdSetDepthBias;
     memcpy(streamPtr, &opcode_vkCmdSetDepthBias, sizeof(uint32_t));
@@ -8522,6 +9867,16 @@ void VkEncoder::vkCmdSetDepthBias(VkCommandBuffer commandBuffer, float depthBias
 
 void VkEncoder::vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, const float blendConstants[4],
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetBlendConstants in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetBlendConstants(commandBuffer:%p, blendConstants:%f)", commandBuffer,
                       blendConstants);
     (void)doLock;
@@ -8542,8 +9897,11 @@ void VkEncoder::vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, const floa
         *countPtr += 4 * sizeof(float);
     }
     uint32_t packetSize_vkCmdSetBlendConstants = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetBlendConstants)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetBlendConstants -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetBlendConstants);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetBlendConstants = OP_vkCmdSetBlendConstants;
     memcpy(streamPtr, &opcode_vkCmdSetBlendConstants, sizeof(uint32_t));
@@ -8569,6 +9927,16 @@ void VkEncoder::vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, const floa
 
 void VkEncoder::vkCmdSetDepthBounds(VkCommandBuffer commandBuffer, float minDepthBounds,
                                     float maxDepthBounds, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthBounds in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDepthBounds(commandBuffer:%p, minDepthBounds:%f, maxDepthBounds:%f)",
                       commandBuffer, minDepthBounds, maxDepthBounds);
     (void)doLock;
@@ -8592,8 +9960,11 @@ void VkEncoder::vkCmdSetDepthBounds(VkCommandBuffer commandBuffer, float minDept
         *countPtr += sizeof(float);
     }
     uint32_t packetSize_vkCmdSetDepthBounds = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetDepthBounds)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBounds -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBounds);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBounds = OP_vkCmdSetDepthBounds;
     memcpy(streamPtr, &opcode_vkCmdSetDepthBounds, sizeof(uint32_t));
@@ -8622,6 +9993,16 @@ void VkEncoder::vkCmdSetDepthBounds(VkCommandBuffer commandBuffer, float minDept
 void VkEncoder::vkCmdSetStencilCompareMask(VkCommandBuffer commandBuffer,
                                            VkStencilFaceFlags faceMask, uint32_t compareMask,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetStencilCompareMask in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetStencilCompareMask(commandBuffer:%p, faceMask:%d, compareMask:%d)",
                       commandBuffer, faceMask, compareMask);
     (void)doLock;
@@ -8645,8 +10026,12 @@ void VkEncoder::vkCmdSetStencilCompareMask(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilCompareMask = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetStencilCompareMask)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilCompareMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilCompareMask);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilCompareMask = OP_vkCmdSetStencilCompareMask;
     memcpy(streamPtr, &opcode_vkCmdSetStencilCompareMask, sizeof(uint32_t));
@@ -8674,6 +10059,16 @@ void VkEncoder::vkCmdSetStencilCompareMask(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetStencilWriteMask(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask,
                                          uint32_t writeMask, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetStencilWriteMask in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetStencilWriteMask(commandBuffer:%p, faceMask:%d, writeMask:%d)",
                       commandBuffer, faceMask, writeMask);
     (void)doLock;
@@ -8697,8 +10092,11 @@ void VkEncoder::vkCmdSetStencilWriteMask(VkCommandBuffer commandBuffer, VkStenci
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilWriteMask = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetStencilWriteMask)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilWriteMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilWriteMask);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilWriteMask = OP_vkCmdSetStencilWriteMask;
     memcpy(streamPtr, &opcode_vkCmdSetStencilWriteMask, sizeof(uint32_t));
@@ -8726,6 +10124,16 @@ void VkEncoder::vkCmdSetStencilWriteMask(VkCommandBuffer commandBuffer, VkStenci
 
 void VkEncoder::vkCmdSetStencilReference(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask,
                                          uint32_t reference, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetStencilReference in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetStencilReference(commandBuffer:%p, faceMask:%d, reference:%d)",
                       commandBuffer, faceMask, reference);
     (void)doLock;
@@ -8749,8 +10157,11 @@ void VkEncoder::vkCmdSetStencilReference(VkCommandBuffer commandBuffer, VkStenci
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetStencilReference = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetStencilReference)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilReference -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilReference);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilReference = OP_vkCmdSetStencilReference;
     memcpy(streamPtr, &opcode_vkCmdSetStencilReference, sizeof(uint32_t));
@@ -8780,6 +10191,16 @@ void VkEncoder::vkCmdBindDescriptorSets(
     VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout,
     uint32_t firstSet, uint32_t descriptorSetCount, const VkDescriptorSet* pDescriptorSets,
     uint32_t dynamicOffsetCount, const uint32_t* pDynamicOffsets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindDescriptorSets in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindDescriptorSets(commandBuffer:%p, layout:%p, firstSet:%d, descriptorSetCount:%d, "
         "pDescriptorSets:%p, dynamicOffsetCount:%d, pDynamicOffsets:%p)",
@@ -8826,8 +10247,11 @@ void VkEncoder::vkCmdBindDescriptorSets(
         *countPtr += ((dynamicOffsetCount)) * sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdBindDescriptorSets = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBindDescriptorSets)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindDescriptorSets -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindDescriptorSets);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindDescriptorSets = OP_vkCmdBindDescriptorSets;
     memcpy(streamPtr, &opcode_vkCmdBindDescriptorSets, sizeof(uint32_t));
@@ -8875,6 +10299,16 @@ void VkEncoder::vkCmdBindDescriptorSets(
 
 void VkEncoder::vkCmdBindIndexBuffer(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                      VkDeviceSize offset, VkIndexType indexType, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindIndexBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBindIndexBuffer(commandBuffer:%p, buffer:%p, offset:%ld)",
                       commandBuffer, buffer, offset);
     (void)doLock;
@@ -8902,8 +10336,11 @@ void VkEncoder::vkCmdBindIndexBuffer(VkCommandBuffer commandBuffer, VkBuffer buf
         *countPtr += sizeof(VkIndexType);
     }
     uint32_t packetSize_vkCmdBindIndexBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBindIndexBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindIndexBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindIndexBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindIndexBuffer = OP_vkCmdBindIndexBuffer;
     memcpy(streamPtr, &opcode_vkCmdBindIndexBuffer, sizeof(uint32_t));
@@ -8936,6 +10373,16 @@ void VkEncoder::vkCmdBindIndexBuffer(VkCommandBuffer commandBuffer, VkBuffer buf
 void VkEncoder::vkCmdBindVertexBuffers(VkCommandBuffer commandBuffer, uint32_t firstBinding,
                                        uint32_t bindingCount, const VkBuffer* pBuffers,
                                        const VkDeviceSize* pOffsets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindVertexBuffers in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindVertexBuffers(commandBuffer:%p, firstBinding:%d, bindingCount:%d, pBuffers:%p, "
         "pOffsets:%p)",
@@ -8971,8 +10418,11 @@ void VkEncoder::vkCmdBindVertexBuffers(VkCommandBuffer commandBuffer, uint32_t f
         *countPtr += ((bindingCount)) * sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkCmdBindVertexBuffers = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBindVertexBuffers)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindVertexBuffers -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindVertexBuffers);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindVertexBuffers = OP_vkCmdBindVertexBuffers;
     memcpy(streamPtr, &opcode_vkCmdBindVertexBuffers, sizeof(uint32_t));
@@ -9011,6 +10461,16 @@ void VkEncoder::vkCmdBindVertexBuffers(VkCommandBuffer commandBuffer, uint32_t f
 void VkEncoder::vkCmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
                           uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance,
                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDraw in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDraw(commandBuffer:%p, vertexCount:%d, instanceCount:%d, firstVertex:%d, "
         "firstInstance:%d)",
@@ -9042,8 +10502,10 @@ void VkEncoder::vkCmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDraw = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDraw)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDraw -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDraw);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDraw = OP_vkCmdDraw;
     memcpy(streamPtr, &opcode_vkCmdDraw, sizeof(uint32_t));
@@ -9076,6 +10538,16 @@ void VkEncoder::vkCmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
 void VkEncoder::vkCmdDrawIndexed(VkCommandBuffer commandBuffer, uint32_t indexCount,
                                  uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset,
                                  uint32_t firstInstance, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndexed in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexed(commandBuffer:%p, indexCount:%d, instanceCount:%d, firstIndex:%d, "
         "vertexOffset:%d, firstInstance:%d)",
@@ -9110,8 +10582,11 @@ void VkEncoder::vkCmdDrawIndexed(VkCommandBuffer commandBuffer, uint32_t indexCo
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexed = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndexed)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexed -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexed);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexed = OP_vkCmdDrawIndexed;
     memcpy(streamPtr, &opcode_vkCmdDrawIndexed, sizeof(uint32_t));
@@ -9146,6 +10621,16 @@ void VkEncoder::vkCmdDrawIndexed(VkCommandBuffer commandBuffer, uint32_t indexCo
 void VkEncoder::vkCmdDrawIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                   VkDeviceSize offset, uint32_t drawCount, uint32_t stride,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndirect in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirect(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, stride:%d)",
         commandBuffer, buffer, offset, drawCount, stride);
@@ -9177,8 +10662,11 @@ void VkEncoder::vkCmdDrawIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirect = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndirect)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirect);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirect = OP_vkCmdDrawIndirect;
     memcpy(streamPtr, &opcode_vkCmdDrawIndirect, sizeof(uint32_t));
@@ -9213,6 +10701,16 @@ void VkEncoder::vkCmdDrawIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer
 void VkEncoder::vkCmdDrawIndexedIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                          VkDeviceSize offset, uint32_t drawCount, uint32_t stride,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndexedIndirect in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirect(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, "
         "stride:%d)",
@@ -9245,8 +10743,11 @@ void VkEncoder::vkCmdDrawIndexedIndirect(VkCommandBuffer commandBuffer, VkBuffer
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirect = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndexedIndirect)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirect);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirect = OP_vkCmdDrawIndexedIndirect;
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirect, sizeof(uint32_t));
@@ -9280,6 +10781,16 @@ void VkEncoder::vkCmdDrawIndexedIndirect(VkCommandBuffer commandBuffer, VkBuffer
 
 void VkEncoder::vkCmdDispatch(VkCommandBuffer commandBuffer, uint32_t groupCountX,
                               uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDispatch in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDispatch(commandBuffer:%p, groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
         commandBuffer, groupCountX, groupCountY, groupCountZ);
@@ -9307,8 +10818,10 @@ void VkEncoder::vkCmdDispatch(VkCommandBuffer commandBuffer, uint32_t groupCount
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatch = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDispatch)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatch -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatch);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatch = OP_vkCmdDispatch;
     memcpy(streamPtr, &opcode_vkCmdDispatch, sizeof(uint32_t));
@@ -9338,6 +10851,16 @@ void VkEncoder::vkCmdDispatch(VkCommandBuffer commandBuffer, uint32_t groupCount
 
 void VkEncoder::vkCmdDispatchIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                       VkDeviceSize offset, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDispatchIndirect in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDispatchIndirect(commandBuffer:%p, buffer:%p, offset:%ld)",
                       commandBuffer, buffer, offset);
     (void)doLock;
@@ -9362,8 +10885,11 @@ void VkEncoder::vkCmdDispatchIndirect(VkCommandBuffer commandBuffer, VkBuffer bu
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkCmdDispatchIndirect = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDispatchIndirect)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchIndirect -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchIndirect);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchIndirect = OP_vkCmdDispatchIndirect;
     memcpy(streamPtr, &opcode_vkCmdDispatchIndirect, sizeof(uint32_t));
@@ -9394,6 +10920,16 @@ void VkEncoder::vkCmdDispatchIndirect(VkCommandBuffer commandBuffer, VkBuffer bu
 void VkEncoder::vkCmdCopyBuffer(VkCommandBuffer commandBuffer, VkBuffer srcBuffer,
                                 VkBuffer dstBuffer, uint32_t regionCount,
                                 const VkBufferCopy* pRegions, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdCopyBuffer(commandBuffer:%p, srcBuffer:%p, dstBuffer:%p, regionCount:%d, "
         "pRegions:%p)",
@@ -9442,8 +10978,10 @@ void VkEncoder::vkCmdCopyBuffer(VkCommandBuffer commandBuffer, VkBuffer srcBuffe
         }
     }
     uint32_t packetSize_vkCmdCopyBuffer = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBuffer = OP_vkCmdCopyBuffer;
     memcpy(streamPtr, &opcode_vkCmdCopyBuffer, sizeof(uint32_t));
@@ -9483,6 +11021,16 @@ void VkEncoder::vkCmdCopyImage(VkCommandBuffer commandBuffer, VkImage srcImage,
                                VkImageLayout srcImageLayout, VkImage dstImage,
                                VkImageLayout dstImageLayout, uint32_t regionCount,
                                const VkImageCopy* pRegions, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdCopyImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -9537,8 +11085,10 @@ void VkEncoder::vkCmdCopyImage(VkCommandBuffer commandBuffer, VkImage srcImage,
         }
     }
     uint32_t packetSize_vkCmdCopyImage = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImage = OP_vkCmdCopyImage;
     memcpy(streamPtr, &opcode_vkCmdCopyImage, sizeof(uint32_t));
@@ -9582,6 +11132,16 @@ void VkEncoder::vkCmdBlitImage(VkCommandBuffer commandBuffer, VkImage srcImage,
                                VkImageLayout srcImageLayout, VkImage dstImage,
                                VkImageLayout dstImageLayout, uint32_t regionCount,
                                const VkImageBlit* pRegions, VkFilter filter, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBlitImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBlitImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -9639,8 +11199,10 @@ void VkEncoder::vkCmdBlitImage(VkCommandBuffer commandBuffer, VkImage srcImage,
         *countPtr += sizeof(VkFilter);
     }
     uint32_t packetSize_vkCmdBlitImage = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBlitImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBlitImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBlitImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBlitImage = OP_vkCmdBlitImage;
     memcpy(streamPtr, &opcode_vkCmdBlitImage, sizeof(uint32_t));
@@ -9686,6 +11248,16 @@ void VkEncoder::vkCmdCopyBufferToImage(VkCommandBuffer commandBuffer, VkBuffer s
                                        VkImage dstImage, VkImageLayout dstImageLayout,
                                        uint32_t regionCount, const VkBufferImageCopy* pRegions,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyBufferToImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdCopyBufferToImage(commandBuffer:%p, srcBuffer:%p, dstImage:%p, dstImageLayout:%d, "
         "regionCount:%d, pRegions:%p)",
@@ -9739,8 +11311,11 @@ void VkEncoder::vkCmdCopyBufferToImage(VkCommandBuffer commandBuffer, VkBuffer s
         }
     }
     uint32_t packetSize_vkCmdCopyBufferToImage = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyBufferToImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBufferToImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBufferToImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBufferToImage = OP_vkCmdCopyBufferToImage;
     memcpy(streamPtr, &opcode_vkCmdCopyBufferToImage, sizeof(uint32_t));
@@ -9782,6 +11357,16 @@ void VkEncoder::vkCmdCopyImageToBuffer(VkCommandBuffer commandBuffer, VkImage sr
                                        VkImageLayout srcImageLayout, VkBuffer dstBuffer,
                                        uint32_t regionCount, const VkBufferImageCopy* pRegions,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyImageToBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdCopyImageToBuffer(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstBuffer:%p, "
         "regionCount:%d, pRegions:%p)",
@@ -9835,8 +11420,11 @@ void VkEncoder::vkCmdCopyImageToBuffer(VkCommandBuffer commandBuffer, VkImage sr
         }
     }
     uint32_t packetSize_vkCmdCopyImageToBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyImageToBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImageToBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImageToBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImageToBuffer = OP_vkCmdCopyImageToBuffer;
     memcpy(streamPtr, &opcode_vkCmdCopyImageToBuffer, sizeof(uint32_t));
@@ -9877,6 +11465,16 @@ void VkEncoder::vkCmdCopyImageToBuffer(VkCommandBuffer commandBuffer, VkImage sr
 void VkEncoder::vkCmdUpdateBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuffer,
                                   VkDeviceSize dstOffset, VkDeviceSize dataSize, const void* pData,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdUpdateBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdUpdateBuffer(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, dataSize:%ld, pData:%p)",
         commandBuffer, dstBuffer, dstOffset, dataSize, pData);
@@ -9909,8 +11507,11 @@ void VkEncoder::vkCmdUpdateBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuf
         *countPtr += ((dataSize)) * sizeof(uint8_t);
     }
     uint32_t packetSize_vkCmdUpdateBuffer = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdUpdateBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdUpdateBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdUpdateBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdUpdateBuffer = OP_vkCmdUpdateBuffer;
     memcpy(streamPtr, &opcode_vkCmdUpdateBuffer, sizeof(uint32_t));
@@ -9945,6 +11546,16 @@ void VkEncoder::vkCmdUpdateBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuf
 void VkEncoder::vkCmdFillBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuffer,
                                 VkDeviceSize dstOffset, VkDeviceSize size, uint32_t data,
                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdFillBuffer in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdFillBuffer(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, size:%ld, data:%d)",
         commandBuffer, dstBuffer, dstOffset, size, data);
@@ -9976,8 +11587,10 @@ void VkEncoder::vkCmdFillBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuffe
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdFillBuffer = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdFillBuffer)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdFillBuffer -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdFillBuffer);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdFillBuffer = OP_vkCmdFillBuffer;
     memcpy(streamPtr, &opcode_vkCmdFillBuffer, sizeof(uint32_t));
@@ -10013,6 +11626,16 @@ void VkEncoder::vkCmdClearColorImage(VkCommandBuffer commandBuffer, VkImage imag
                                      VkImageLayout imageLayout, const VkClearColorValue* pColor,
                                      uint32_t rangeCount, const VkImageSubresourceRange* pRanges,
                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdClearColorImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdClearColorImage(commandBuffer:%p, image:%p, imageLayout:%d, pColor:%p, "
         "rangeCount:%d, pRanges:%p)",
@@ -10074,8 +11697,11 @@ void VkEncoder::vkCmdClearColorImage(VkCommandBuffer commandBuffer, VkImage imag
         }
     }
     uint32_t packetSize_vkCmdClearColorImage = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdClearColorImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearColorImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearColorImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearColorImage = OP_vkCmdClearColorImage;
     memcpy(streamPtr, &opcode_vkCmdClearColorImage, sizeof(uint32_t));
@@ -10118,6 +11744,16 @@ void VkEncoder::vkCmdClearDepthStencilImage(VkCommandBuffer commandBuffer, VkIma
                                             uint32_t rangeCount,
                                             const VkImageSubresourceRange* pRanges,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdClearDepthStencilImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdClearDepthStencilImage(commandBuffer:%p, image:%p, imageLayout:%d, pDepthStencil:%p, "
         "rangeCount:%d, pRanges:%p)",
@@ -10181,8 +11817,12 @@ void VkEncoder::vkCmdClearDepthStencilImage(VkCommandBuffer commandBuffer, VkIma
         }
     }
     uint32_t packetSize_vkCmdClearDepthStencilImage = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdClearDepthStencilImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearDepthStencilImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearDepthStencilImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearDepthStencilImage = OP_vkCmdClearDepthStencilImage;
     memcpy(streamPtr, &opcode_vkCmdClearDepthStencilImage, sizeof(uint32_t));
@@ -10223,6 +11863,16 @@ void VkEncoder::vkCmdClearDepthStencilImage(VkCommandBuffer commandBuffer, VkIma
 void VkEncoder::vkCmdClearAttachments(VkCommandBuffer commandBuffer, uint32_t attachmentCount,
                                       const VkClearAttachment* pAttachments, uint32_t rectCount,
                                       const VkClearRect* pRects, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdClearAttachments in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdClearAttachments(commandBuffer:%p, attachmentCount:%d, pAttachments:%p, "
         "rectCount:%d, pRects:%p)",
@@ -10286,8 +11936,11 @@ void VkEncoder::vkCmdClearAttachments(VkCommandBuffer commandBuffer, uint32_t at
         }
     }
     uint32_t packetSize_vkCmdClearAttachments = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdClearAttachments)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdClearAttachments -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdClearAttachments);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdClearAttachments = OP_vkCmdClearAttachments;
     memcpy(streamPtr, &opcode_vkCmdClearAttachments, sizeof(uint32_t));
@@ -10326,6 +11979,16 @@ void VkEncoder::vkCmdResolveImage(VkCommandBuffer commandBuffer, VkImage srcImag
                                   VkImageLayout srcImageLayout, VkImage dstImage,
                                   VkImageLayout dstImageLayout, uint32_t regionCount,
                                   const VkImageResolve* pRegions, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdResolveImage in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdResolveImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -10382,8 +12045,11 @@ void VkEncoder::vkCmdResolveImage(VkCommandBuffer commandBuffer, VkImage srcImag
         }
     }
     uint32_t packetSize_vkCmdResolveImage = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdResolveImage)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResolveImage -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResolveImage);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResolveImage = OP_vkCmdResolveImage;
     memcpy(streamPtr, &opcode_vkCmdResolveImage, sizeof(uint32_t));
@@ -10425,6 +12091,16 @@ void VkEncoder::vkCmdResolveImage(VkCommandBuffer commandBuffer, VkImage srcImag
 
 void VkEncoder::vkCmdSetEvent(VkCommandBuffer commandBuffer, VkEvent event,
                               VkPipelineStageFlags stageMask, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetEvent(commandBuffer:%p, event:%p, stageMask:%d)", commandBuffer,
                       event, stageMask);
     (void)doLock;
@@ -10449,8 +12125,10 @@ void VkEncoder::vkCmdSetEvent(VkCommandBuffer commandBuffer, VkEvent event,
         *countPtr += sizeof(VkPipelineStageFlags);
     }
     uint32_t packetSize_vkCmdSetEvent = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetEvent)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetEvent -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetEvent = OP_vkCmdSetEvent;
     memcpy(streamPtr, &opcode_vkCmdSetEvent, sizeof(uint32_t));
@@ -10480,6 +12158,16 @@ void VkEncoder::vkCmdSetEvent(VkCommandBuffer commandBuffer, VkEvent event,
 
 void VkEncoder::vkCmdResetEvent(VkCommandBuffer commandBuffer, VkEvent event,
                                 VkPipelineStageFlags stageMask, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdResetEvent in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdResetEvent(commandBuffer:%p, event:%p, stageMask:%d)", commandBuffer,
                       event, stageMask);
     (void)doLock;
@@ -10504,8 +12192,10 @@ void VkEncoder::vkCmdResetEvent(VkCommandBuffer commandBuffer, VkEvent event,
         *countPtr += sizeof(VkPipelineStageFlags);
     }
     uint32_t packetSize_vkCmdResetEvent = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdResetEvent)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResetEvent -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetEvent);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResetEvent = OP_vkCmdResetEvent;
     memcpy(streamPtr, &opcode_vkCmdResetEvent, sizeof(uint32_t));
@@ -10541,6 +12231,16 @@ void VkEncoder::vkCmdWaitEvents(VkCommandBuffer commandBuffer, uint32_t eventCou
                                 const VkBufferMemoryBarrier* pBufferMemoryBarriers,
                                 uint32_t imageMemoryBarrierCount,
                                 const VkImageMemoryBarrier* pImageMemoryBarriers, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWaitEvents in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWaitEvents(commandBuffer:%p, eventCount:%d, pEvents:%p, srcStageMask:%d, "
         "dstStageMask:%d, memoryBarrierCount:%d, pMemoryBarriers:%p, bufferMemoryBarrierCount:%d, "
@@ -10651,8 +12351,10 @@ void VkEncoder::vkCmdWaitEvents(VkCommandBuffer commandBuffer, uint32_t eventCou
         }
     }
     uint32_t packetSize_vkCmdWaitEvents = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdWaitEvents)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWaitEvents -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWaitEvents);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWaitEvents = OP_vkCmdWaitEvents;
     memcpy(streamPtr, &opcode_vkCmdWaitEvents, sizeof(uint32_t));
@@ -10716,6 +12418,16 @@ void VkEncoder::vkCmdPipelineBarrier(
     uint32_t bufferMemoryBarrierCount, const VkBufferMemoryBarrier* pBufferMemoryBarriers,
     uint32_t imageMemoryBarrierCount, const VkImageMemoryBarrier* pImageMemoryBarriers,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdPipelineBarrier in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdPipelineBarrier(commandBuffer:%p, srcStageMask:%d, dstStageMask:%d, "
         "dependencyFlags:%d, memoryBarrierCount:%d, pMemoryBarriers:%p, "
@@ -10821,8 +12533,11 @@ void VkEncoder::vkCmdPipelineBarrier(
         }
     }
     uint32_t packetSize_vkCmdPipelineBarrier = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdPipelineBarrier)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPipelineBarrier -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPipelineBarrier);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPipelineBarrier = OP_vkCmdPipelineBarrier;
     memcpy(streamPtr, &opcode_vkCmdPipelineBarrier, sizeof(uint32_t));
@@ -10873,6 +12588,16 @@ void VkEncoder::vkCmdPipelineBarrier(
 
 void VkEncoder::vkCmdBeginQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                 uint32_t query, VkQueryControlFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginQuery in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBeginQuery(commandBuffer:%p, queryPool:%p, query:%d, flags:%d)",
                       commandBuffer, queryPool, query, flags);
     (void)doLock;
@@ -10900,8 +12625,10 @@ void VkEncoder::vkCmdBeginQuery(VkCommandBuffer commandBuffer, VkQueryPool query
         *countPtr += sizeof(VkQueryControlFlags);
     }
     uint32_t packetSize_vkCmdBeginQuery = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginQuery)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginQuery -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginQuery);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginQuery = OP_vkCmdBeginQuery;
     memcpy(streamPtr, &opcode_vkCmdBeginQuery, sizeof(uint32_t));
@@ -10933,6 +12660,16 @@ void VkEncoder::vkCmdBeginQuery(VkCommandBuffer commandBuffer, VkQueryPool query
 
 void VkEncoder::vkCmdEndQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t query,
                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndQuery in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndQuery(commandBuffer:%p, queryPool:%p, query:%d)", commandBuffer,
                       queryPool, query);
     (void)doLock;
@@ -10957,8 +12694,10 @@ void VkEncoder::vkCmdEndQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPo
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdEndQuery = 4 + 4 + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndQuery)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndQuery -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndQuery);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndQuery = OP_vkCmdEndQuery;
     memcpy(streamPtr, &opcode_vkCmdEndQuery, sizeof(uint32_t));
@@ -10988,6 +12727,16 @@ void VkEncoder::vkCmdEndQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPo
 
 void VkEncoder::vkCmdResetQueryPool(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                     uint32_t firstQuery, uint32_t queryCount, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdResetQueryPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdResetQueryPool(commandBuffer:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
         commandBuffer, queryPool, firstQuery, queryCount);
@@ -11016,8 +12765,11 @@ void VkEncoder::vkCmdResetQueryPool(VkCommandBuffer commandBuffer, VkQueryPool q
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdResetQueryPool = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdResetQueryPool)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResetQueryPool -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetQueryPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResetQueryPool = OP_vkCmdResetQueryPool;
     memcpy(streamPtr, &opcode_vkCmdResetQueryPool, sizeof(uint32_t));
@@ -11050,6 +12802,16 @@ void VkEncoder::vkCmdResetQueryPool(VkCommandBuffer commandBuffer, VkQueryPool q
 void VkEncoder::vkCmdWriteTimestamp(VkCommandBuffer commandBuffer,
                                     VkPipelineStageFlagBits pipelineStage, VkQueryPool queryPool,
                                     uint32_t query, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWriteTimestamp in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdWriteTimestamp(commandBuffer:%p, queryPool:%p, query:%d)",
                       commandBuffer, queryPool, query);
     (void)doLock;
@@ -11077,8 +12839,11 @@ void VkEncoder::vkCmdWriteTimestamp(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteTimestamp = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdWriteTimestamp)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteTimestamp -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteTimestamp);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteTimestamp = OP_vkCmdWriteTimestamp;
     memcpy(streamPtr, &opcode_vkCmdWriteTimestamp, sizeof(uint32_t));
@@ -11114,6 +12879,16 @@ void VkEncoder::vkCmdCopyQueryPoolResults(VkCommandBuffer commandBuffer, VkQuery
                                           VkBuffer dstBuffer, VkDeviceSize dstOffset,
                                           VkDeviceSize stride, VkQueryResultFlags flags,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyQueryPoolResults in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdCopyQueryPoolResults(commandBuffer:%p, queryPool:%p, firstQuery:%d, queryCount:%d, "
         "dstBuffer:%p, dstOffset:%ld, stride:%ld, flags:%d)",
@@ -11156,8 +12931,11 @@ void VkEncoder::vkCmdCopyQueryPoolResults(VkCommandBuffer commandBuffer, VkQuery
         *countPtr += sizeof(VkQueryResultFlags);
     }
     uint32_t packetSize_vkCmdCopyQueryPoolResults = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyQueryPoolResults)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyQueryPoolResults -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyQueryPoolResults);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyQueryPoolResults = OP_vkCmdCopyQueryPoolResults;
     memcpy(streamPtr, &opcode_vkCmdCopyQueryPoolResults, sizeof(uint32_t));
@@ -11200,6 +12978,16 @@ void VkEncoder::vkCmdCopyQueryPoolResults(VkCommandBuffer commandBuffer, VkQuery
 void VkEncoder::vkCmdPushConstants(VkCommandBuffer commandBuffer, VkPipelineLayout layout,
                                    VkShaderStageFlags stageFlags, uint32_t offset, uint32_t size,
                                    const void* pValues, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdPushConstants in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdPushConstants(commandBuffer:%p, layout:%p, stageFlags:%d, offset:%d, size:%d, "
         "pValues:%p)",
@@ -11236,8 +13024,11 @@ void VkEncoder::vkCmdPushConstants(VkCommandBuffer commandBuffer, VkPipelineLayo
         *countPtr += ((size)) * sizeof(uint8_t);
     }
     uint32_t packetSize_vkCmdPushConstants = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdPushConstants)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushConstants -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushConstants);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushConstants = OP_vkCmdPushConstants;
     memcpy(streamPtr, &opcode_vkCmdPushConstants, sizeof(uint32_t));
@@ -11274,6 +13065,16 @@ void VkEncoder::vkCmdPushConstants(VkCommandBuffer commandBuffer, VkPipelineLayo
 void VkEncoder::vkCmdBeginRenderPass(VkCommandBuffer commandBuffer,
                                      const VkRenderPassBeginInfo* pRenderPassBegin,
                                      VkSubpassContents contents, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginRenderPass in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBeginRenderPass(commandBuffer:%p, pRenderPassBegin:%p)", commandBuffer,
                       pRenderPassBegin);
     (void)doLock;
@@ -11308,8 +13109,11 @@ void VkEncoder::vkCmdBeginRenderPass(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkSubpassContents);
     }
     uint32_t packetSize_vkCmdBeginRenderPass = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginRenderPass)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderPass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderPass = OP_vkCmdBeginRenderPass;
     memcpy(streamPtr, &opcode_vkCmdBeginRenderPass, sizeof(uint32_t));
@@ -11338,6 +13142,16 @@ void VkEncoder::vkCmdBeginRenderPass(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdNextSubpass(VkCommandBuffer commandBuffer, VkSubpassContents contents,
                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdNextSubpass in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdNextSubpass(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11357,8 +13171,11 @@ void VkEncoder::vkCmdNextSubpass(VkCommandBuffer commandBuffer, VkSubpassContent
         *countPtr += sizeof(VkSubpassContents);
     }
     uint32_t packetSize_vkCmdNextSubpass = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdNextSubpass)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdNextSubpass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdNextSubpass = OP_vkCmdNextSubpass;
     memcpy(streamPtr, &opcode_vkCmdNextSubpass, sizeof(uint32_t));
@@ -11383,6 +13200,16 @@ void VkEncoder::vkCmdNextSubpass(VkCommandBuffer commandBuffer, VkSubpassContent
 }
 
 void VkEncoder::vkCmdEndRenderPass(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndRenderPass in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11399,8 +13226,11 @@ void VkEncoder::vkCmdEndRenderPass(VkCommandBuffer commandBuffer, uint32_t doLoc
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndRenderPass = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndRenderPass)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderPass -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderPass = OP_vkCmdEndRenderPass;
     memcpy(streamPtr, &opcode_vkCmdEndRenderPass, sizeof(uint32_t));
@@ -11424,6 +13254,16 @@ void VkEncoder::vkCmdEndRenderPass(VkCommandBuffer commandBuffer, uint32_t doLoc
 
 void VkEncoder::vkCmdExecuteCommands(VkCommandBuffer commandBuffer, uint32_t commandBufferCount,
                                      const VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdExecuteCommands in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdExecuteCommands(commandBuffer:%p, commandBufferCount:%d, pCommandBuffers:%p)",
         commandBuffer, commandBufferCount, pCommandBuffers);
@@ -11451,8 +13291,11 @@ void VkEncoder::vkCmdExecuteCommands(VkCommandBuffer commandBuffer, uint32_t com
         }
     }
     uint32_t packetSize_vkCmdExecuteCommands = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdExecuteCommands)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdExecuteCommands -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdExecuteCommands);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdExecuteCommands = OP_vkCmdExecuteCommands;
     memcpy(streamPtr, &opcode_vkCmdExecuteCommands, sizeof(uint32_t));
@@ -11487,6 +13330,16 @@ void VkEncoder::vkCmdExecuteCommands(VkCommandBuffer commandBuffer, uint32_t com
 #endif
 #ifdef VK_VERSION_1_1
 VkResult VkEncoder::vkEnumerateInstanceVersion(uint32_t* pApiVersion, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumerateInstanceVersion in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkEnumerateInstanceVersion(pApiVersion:%p)", pApiVersion);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11499,11 +13352,16 @@ VkResult VkEncoder::vkEnumerateInstanceVersion(uint32_t* pApiVersion, uint32_t d
     { *countPtr += sizeof(uint32_t); }
     uint32_t packetSize_vkEnumerateInstanceVersion =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumerateInstanceVersion)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumerateInstanceVersion);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumerateInstanceVersion = OP_vkEnumerateInstanceVersion;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumerateInstanceVersion, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumerateInstanceVersion, sizeof(uint32_t));
@@ -11529,6 +13387,16 @@ VkResult VkEncoder::vkEnumerateInstanceVersion(uint32_t* pApiVersion, uint32_t d
 
 VkResult VkEncoder::vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount,
                                         const VkBindBufferMemoryInfo* pBindInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindBufferMemory2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindBufferMemory2(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -11570,11 +13438,15 @@ VkResult VkEncoder::vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount,
     }
     uint32_t packetSize_vkBindBufferMemory2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindBufferMemory2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory2 = OP_vkBindBufferMemory2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindBufferMemory2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindBufferMemory2, sizeof(uint32_t));
@@ -11608,6 +13480,16 @@ VkResult VkEncoder::vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount,
 
 VkResult VkEncoder::vkBindImageMemory2(VkDevice device, uint32_t bindInfoCount,
                                        const VkBindImageMemoryInfo* pBindInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindImageMemory2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindImageMemory2(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -11649,11 +13531,15 @@ VkResult VkEncoder::vkBindImageMemory2(VkDevice device, uint32_t bindInfoCount,
     }
     uint32_t packetSize_vkBindImageMemory2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindImageMemory2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory2 = OP_vkBindImageMemory2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindImageMemory2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindImageMemory2, sizeof(uint32_t));
@@ -11690,6 +13576,16 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t hea
                                                    uint32_t remoteDeviceIndex,
                                                    VkPeerMemoryFeatureFlags* pPeerMemoryFeatures,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeviceGroupPeerMemoryFeatures in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPeerMemoryFeatures(device:%p, heapIndex:%d, localDeviceIndex:%d, "
         "remoteDeviceIndex:%d, pPeerMemoryFeatures:%p)",
@@ -11720,11 +13616,16 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t hea
     }
     uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeatures =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceGroupPeerMemoryFeatures)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeatures);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeatures = OP_vkGetDeviceGroupPeerMemoryFeatures;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceGroupPeerMemoryFeatures, sizeof(uint32_t));
@@ -11758,6 +13659,16 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t hea
 
 void VkEncoder::vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t deviceMask,
                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDeviceMask in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDeviceMask(commandBuffer:%p, deviceMask:%d)", commandBuffer,
                       deviceMask);
     (void)doLock;
@@ -11778,8 +13689,11 @@ void VkEncoder::vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t devic
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetDeviceMask = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetDeviceMask)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDeviceMask -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMask);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDeviceMask = OP_vkCmdSetDeviceMask;
     memcpy(streamPtr, &opcode_vkCmdSetDeviceMask, sizeof(uint32_t));
@@ -11806,6 +13720,16 @@ void VkEncoder::vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t devic
 void VkEncoder::vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGroupX,
                                   uint32_t baseGroupY, uint32_t baseGroupZ, uint32_t groupCountX,
                                   uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDispatchBase in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDispatchBase(commandBuffer:%p, baseGroupX:%d, baseGroupY:%d, baseGroupZ:%d, "
         "groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
@@ -11843,8 +13767,11 @@ void VkEncoder::vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGr
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatchBase = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDispatchBase)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchBase -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBase);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchBase = OP_vkCmdDispatchBase;
     memcpy(streamPtr, &opcode_vkCmdDispatchBase, sizeof(uint32_t));
@@ -11881,6 +13808,16 @@ void VkEncoder::vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGr
 VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     VkInstance instance, uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumeratePhysicalDeviceGroups in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceGroups(instance:%p, pPhysicalDeviceGroupCount:%p, "
         "pPhysicalDeviceGroupProperties:%p)",
@@ -11918,11 +13855,16 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     }
     uint32_t packetSize_vkEnumeratePhysicalDeviceGroups =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumeratePhysicalDeviceGroups)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroups);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDeviceGroups = OP_vkEnumeratePhysicalDeviceGroups;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumeratePhysicalDeviceGroups, sizeof(uint32_t));
@@ -12009,6 +13951,16 @@ void VkEncoder::vkGetImageMemoryRequirements2(VkDevice device,
                                               const VkImageMemoryRequirementsInfo2* pInfo,
                                               VkMemoryRequirements2* pMemoryRequirements,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageMemoryRequirements2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetImageMemoryRequirements2(device:%p, pInfo:%p, pMemoryRequirements:%p)",
                       device, pInfo, pMemoryRequirements);
     (void)doLock;
@@ -12044,11 +13996,16 @@ void VkEncoder::vkGetImageMemoryRequirements2(VkDevice device,
     }
     uint32_t packetSize_vkGetImageMemoryRequirements2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageMemoryRequirements2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements2 = OP_vkGetImageMemoryRequirements2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageMemoryRequirements2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageMemoryRequirements2, sizeof(uint32_t));
@@ -12086,6 +14043,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2(VkDevice device,
                                                const VkBufferMemoryRequirementsInfo2* pInfo,
                                                VkMemoryRequirements2* pMemoryRequirements,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferMemoryRequirements2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferMemoryRequirements2(device:%p, pInfo:%p, pMemoryRequirements:%p)",
                       device, pInfo, pMemoryRequirements);
     (void)doLock;
@@ -12121,11 +14088,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferMemoryRequirements2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements2 = OP_vkGetBufferMemoryRequirements2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferMemoryRequirements2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferMemoryRequirements2, sizeof(uint32_t));
@@ -12163,6 +14135,16 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     VkDevice device, const VkImageSparseMemoryRequirementsInfo2* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageSparseMemoryRequirements2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements2(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -12216,11 +14198,16 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageSparseMemoryRequirements2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements2 = OP_vkGetImageSparseMemoryRequirements2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageSparseMemoryRequirements2, sizeof(uint32_t));
@@ -12305,6 +14292,16 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
 void VkEncoder::vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice,
                                              VkPhysicalDeviceFeatures2* pFeatures,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceFeatures2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures2(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -12325,11 +14322,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice,
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFeatures2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures2 = OP_vkGetPhysicalDeviceFeatures2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFeatures2, sizeof(uint32_t));
@@ -12363,6 +14365,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice,
                                                VkPhysicalDeviceProperties2* pProperties,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties2(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -12383,11 +14395,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice,
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceProperties2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties2 = OP_vkGetPhysicalDeviceProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceProperties2, sizeof(uint32_t));
@@ -12423,6 +14440,16 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDe
                                                      VkFormat format,
                                                      VkFormatProperties2* pFormatProperties,
                                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceFormatProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties2(physicalDevice:%p, format:%d, pFormatProperties:%p)",
         physicalDevice, format, pFormatProperties);
@@ -12447,11 +14474,16 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDe
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFormatProperties2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2 = OP_vkGetPhysicalDeviceFormatProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties2, sizeof(uint32_t));
@@ -12486,6 +14518,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDe
 VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceImageFormatProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties2(physicalDevice:%p, pImageFormatInfo:%p, "
         "pImageFormatProperties:%p)",
@@ -12525,12 +14568,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceImageFormatProperties2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2 =
         OP_vkGetPhysicalDeviceImageFormatProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties2, sizeof(uint32_t));
@@ -12570,6 +14618,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceQueueFamilyProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties2(physicalDevice:%p, "
         "pQueueFamilyPropertyCount:%p, pQueueFamilyProperties:%p)",
@@ -12606,12 +14665,17 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2 =
         OP_vkGetPhysicalDeviceQueueFamilyProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties2, sizeof(uint32_t));
@@ -12690,6 +14754,16 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2* pMemoryProperties,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceMemoryProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties2(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -12712,11 +14786,16 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceMemoryProperties2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2 = OP_vkGetPhysicalDeviceMemoryProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties2, sizeof(uint32_t));
@@ -12753,6 +14832,17 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
 void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSparseImageFormatInfo2* pFormatInfo,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties2* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSparseImageFormatProperties2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice:%p, pFormatInfo:%p, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -12805,13 +14895,19 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2 =
         OP_vkGetPhysicalDeviceSparseImageFormatProperties2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2,
@@ -12892,6 +14988,16 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
 
 void VkEncoder::vkTrimCommandPool(VkDevice device, VkCommandPool commandPool,
                                   VkCommandPoolTrimFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkTrimCommandPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkTrimCommandPool(device:%p, commandPool:%p, flags:%d)", device, commandPool,
                       flags);
     (void)doLock;
@@ -12917,11 +15023,15 @@ void VkEncoder::vkTrimCommandPool(VkDevice device, VkCommandPool commandPool,
     }
     uint32_t packetSize_vkTrimCommandPool =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkTrimCommandPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkTrimCommandPool = OP_vkTrimCommandPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkTrimCommandPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkTrimCommandPool, sizeof(uint32_t));
@@ -12952,6 +15062,16 @@ void VkEncoder::vkTrimCommandPool(VkDevice device, VkCommandPool commandPool,
 
 void VkEncoder::vkGetDeviceQueue2(VkDevice device, const VkDeviceQueueInfo2* pQueueInfo,
                                   VkQueue* pQueue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeviceQueue2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceQueue2(device:%p, pQueueInfo:%p, pQueue:%p)", device, pQueueInfo,
                       pQueue);
     (void)doLock;
@@ -12985,11 +15105,15 @@ void VkEncoder::vkGetDeviceQueue2(VkDevice device, const VkDeviceQueueInfo2* pQu
     }
     uint32_t packetSize_vkGetDeviceQueue2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetDeviceQueue2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceQueue2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceQueue2 = OP_vkGetDeviceQueue2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceQueue2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceQueue2, sizeof(uint32_t));
@@ -13027,6 +15151,16 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     VkDevice device, const VkSamplerYcbcrConversionCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSamplerYcbcrConversion* pYcbcrConversion,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSamplerYcbcrConversion in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateSamplerYcbcrConversion(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pYcbcrConversion:%p)",
@@ -13083,11 +15217,16 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     }
     uint32_t packetSize_vkCreateSamplerYcbcrConversion =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateSamplerYcbcrConversion)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversion);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSamplerYcbcrConversion = OP_vkCreateSamplerYcbcrConversion;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSamplerYcbcrConversion, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSamplerYcbcrConversion, sizeof(uint32_t));
@@ -13141,6 +15280,16 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(VkDevice device,
                                                 VkSamplerYcbcrConversion ycbcrConversion,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySamplerYcbcrConversion in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroySamplerYcbcrConversion(device:%p, ycbcrConversion:%p, pAllocator:%p)", device,
         ycbcrConversion, pAllocator);
@@ -13182,11 +15331,16 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(VkDevice device,
     }
     uint32_t packetSize_vkDestroySamplerYcbcrConversion =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroySamplerYcbcrConversion)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversion);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySamplerYcbcrConversion = OP_vkDestroySamplerYcbcrConversion;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySamplerYcbcrConversion, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySamplerYcbcrConversion, sizeof(uint32_t));
@@ -13229,6 +15383,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     VkDevice device, const VkDescriptorUpdateTemplateCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDescriptorUpdateTemplate in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorUpdateTemplate(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pDescriptorUpdateTemplate:%p)",
@@ -13285,11 +15449,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     }
     uint32_t packetSize_vkCreateDescriptorUpdateTemplate =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDescriptorUpdateTemplate)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplate);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorUpdateTemplate = OP_vkCreateDescriptorUpdateTemplate;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDescriptorUpdateTemplate, sizeof(uint32_t));
@@ -13345,6 +15514,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
 void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDescriptorUpdateTemplate in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorUpdateTemplate(device:%p, descriptorUpdateTemplate:%p, pAllocator:%p)",
         device, descriptorUpdateTemplate, pAllocator);
@@ -13386,11 +15565,16 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     }
     uint32_t packetSize_vkDestroyDescriptorUpdateTemplate =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDescriptorUpdateTemplate)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplate);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorUpdateTemplate = OP_vkDestroyDescriptorUpdateTemplate;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDescriptorUpdateTemplate, sizeof(uint32_t));
@@ -13432,6 +15616,16 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
 void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     VkDevice device, VkDescriptorSet descriptorSet,
     VkDescriptorUpdateTemplate descriptorUpdateTemplate, const void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUpdateDescriptorSetWithTemplate in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplate(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, pData:%p)",
@@ -13468,11 +15662,16 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplate =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkUpdateDescriptorSetWithTemplate)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplate);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplate = OP_vkUpdateDescriptorSetWithTemplate;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplate, sizeof(uint32_t));
@@ -13515,6 +15714,17 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
 void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalBufferProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalBufferProperties(physicalDevice:%p, pExternalBufferInfo:%p, "
         "pExternalBufferProperties:%p)",
@@ -13556,12 +15766,18 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalBufferProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalBufferProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferProperties =
         OP_vkGetPhysicalDeviceExternalBufferProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalBufferProperties, sizeof(uint32_t));
@@ -13600,6 +15816,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
 void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalFenceProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalFenceProperties(physicalDevice:%p, pExternalFenceInfo:%p, "
         "pExternalFenceProperties:%p)",
@@ -13639,12 +15866,18 @@ void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalFenceProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalFenceProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFenceProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalFenceProperties =
         OP_vkGetPhysicalDeviceExternalFenceProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalFenceProperties, sizeof(uint32_t));
@@ -13682,6 +15915,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalSemaphoreProperties in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalSemaphoreProperties(physicalDevice:%p, "
         "pExternalSemaphoreInfo:%p, pExternalSemaphoreProperties:%p)",
@@ -13722,12 +15966,18 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphoreProperties =
         OP_vkGetPhysicalDeviceExternalSemaphoreProperties;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalSemaphoreProperties, sizeof(uint32_t));
@@ -13768,6 +16018,16 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(VkDevice device,
                                                 const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
                                                 VkDescriptorSetLayoutSupport* pSupport,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDescriptorSetLayoutSupport in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDescriptorSetLayoutSupport(device:%p, pCreateInfo:%p, pSupport:%p)",
                       device, pCreateInfo, pSupport);
     (void)doLock;
@@ -13804,11 +16064,16 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(VkDevice device,
     }
     uint32_t packetSize_vkGetDescriptorSetLayoutSupport =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDescriptorSetLayoutSupport)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupport);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDescriptorSetLayoutSupport = OP_vkGetDescriptorSetLayoutSupport;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDescriptorSetLayoutSupport, sizeof(uint32_t));
@@ -13848,6 +16113,16 @@ void VkEncoder::vkCmdDrawIndirectCount(VkCommandBuffer commandBuffer, VkBuffer b
                                        VkDeviceSize offset, VkBuffer countBuffer,
                                        VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                        uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndirectCount in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCount(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -13887,8 +16162,11 @@ void VkEncoder::vkCmdDrawIndirectCount(VkCommandBuffer commandBuffer, VkBuffer b
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectCount = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndirectCount)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectCount -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCount);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectCount = OP_vkCmdDrawIndirectCount;
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectCount, sizeof(uint32_t));
@@ -13930,6 +16208,16 @@ void VkEncoder::vkCmdDrawIndexedIndirectCount(VkCommandBuffer commandBuffer, VkB
                                               VkDeviceSize offset, VkBuffer countBuffer,
                                               VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                               uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndexedIndirectCount in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCount(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -13969,8 +16257,12 @@ void VkEncoder::vkCmdDrawIndexedIndirectCount(VkCommandBuffer commandBuffer, VkB
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirectCount = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawIndexedIndirectCount)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirectCount -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCount);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirectCount = OP_vkCmdDrawIndexedIndirectCount;
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirectCount, sizeof(uint32_t));
@@ -14011,6 +16303,16 @@ void VkEncoder::vkCmdDrawIndexedIndirectCount(VkCommandBuffer commandBuffer, VkB
 VkResult VkEncoder::vkCreateRenderPass2(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkRenderPass* pRenderPass, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateRenderPass2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass2(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -14064,11 +16366,15 @@ VkResult VkEncoder::vkCreateRenderPass2(VkDevice device, const VkRenderPassCreat
     }
     uint32_t packetSize_vkCreateRenderPass2 =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateRenderPass2)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRenderPass2 = OP_vkCreateRenderPass2;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateRenderPass2, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateRenderPass2, sizeof(uint32_t));
@@ -14122,6 +16428,16 @@ void VkEncoder::vkCmdBeginRenderPass2(VkCommandBuffer commandBuffer,
                                       const VkRenderPassBeginInfo* pRenderPassBegin,
                                       const VkSubpassBeginInfo* pSubpassBeginInfo,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginRenderPass2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBeginRenderPass2(commandBuffer:%p, pRenderPassBegin:%p, pSubpassBeginInfo:%p)",
         commandBuffer, pRenderPassBegin, pSubpassBeginInfo);
@@ -14168,8 +16484,11 @@ void VkEncoder::vkCmdBeginRenderPass2(VkCommandBuffer commandBuffer,
                                  (VkSubpassBeginInfo*)(local_pSubpassBeginInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginRenderPass2 = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginRenderPass2)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderPass2 -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderPass2 = OP_vkCmdBeginRenderPass2;
     memcpy(streamPtr, &opcode_vkCmdBeginRenderPass2, sizeof(uint32_t));
@@ -14200,6 +16519,16 @@ void VkEncoder::vkCmdBeginRenderPass2(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdNextSubpass2(VkCommandBuffer commandBuffer,
                                   const VkSubpassBeginInfo* pSubpassBeginInfo,
                                   const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdNextSubpass2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdNextSubpass2(commandBuffer:%p, pSubpassBeginInfo:%p, pSubpassEndInfo:%p)",
         commandBuffer, pSubpassBeginInfo, pSubpassEndInfo);
@@ -14245,8 +16574,11 @@ void VkEncoder::vkCmdNextSubpass2(VkCommandBuffer commandBuffer,
                                (VkSubpassEndInfo*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdNextSubpass2 = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdNextSubpass2)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdNextSubpass2 -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdNextSubpass2 = OP_vkCmdNextSubpass2;
     memcpy(streamPtr, &opcode_vkCmdNextSubpass2, sizeof(uint32_t));
@@ -14275,6 +16607,16 @@ void VkEncoder::vkCmdNextSubpass2(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdEndRenderPass2(VkCommandBuffer commandBuffer,
                                     const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndRenderPass2 in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass2(commandBuffer:%p, pSubpassEndInfo:%p)", commandBuffer,
                       pSubpassEndInfo);
     (void)doLock;
@@ -14305,8 +16647,11 @@ void VkEncoder::vkCmdEndRenderPass2(VkCommandBuffer commandBuffer,
                                (VkSubpassEndInfo*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdEndRenderPass2 = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndRenderPass2)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderPass2 -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass2);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderPass2 = OP_vkCmdEndRenderPass2;
     memcpy(streamPtr, &opcode_vkCmdEndRenderPass2, sizeof(uint32_t));
@@ -14332,6 +16677,16 @@ void VkEncoder::vkCmdEndRenderPass2(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkResetQueryPool(VkDevice device, VkQueryPool queryPool, uint32_t firstQuery,
                                  uint32_t queryCount, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetQueryPool in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetQueryPool(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
                       device, queryPool, firstQuery, queryCount);
     (void)doLock;
@@ -14359,11 +16714,15 @@ void VkEncoder::vkResetQueryPool(VkDevice device, VkQueryPool queryPool, uint32_
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkResetQueryPool = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkResetQueryPool)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetQueryPool);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetQueryPool = OP_vkResetQueryPool;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetQueryPool, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetQueryPool, sizeof(uint32_t));
@@ -14396,6 +16755,16 @@ void VkEncoder::vkResetQueryPool(VkDevice device, VkQueryPool queryPool, uint32_
 
 VkResult VkEncoder::vkGetSemaphoreCounterValue(VkDevice device, VkSemaphore semaphore,
                                                uint64_t* pValue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSemaphoreCounterValue in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSemaphoreCounterValue(device:%p, semaphore:%p, pValue:%p)", device,
                       semaphore, pValue);
     (void)doLock;
@@ -14419,11 +16788,16 @@ VkResult VkEncoder::vkGetSemaphoreCounterValue(VkDevice device, VkSemaphore sema
     }
     uint32_t packetSize_vkGetSemaphoreCounterValue =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetSemaphoreCounterValue)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreCounterValue);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreCounterValue = OP_vkGetSemaphoreCounterValue;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSemaphoreCounterValue, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSemaphoreCounterValue, sizeof(uint32_t));
@@ -14457,6 +16831,16 @@ VkResult VkEncoder::vkGetSemaphoreCounterValue(VkDevice device, VkSemaphore sema
 
 VkResult VkEncoder::vkWaitSemaphores(VkDevice device, const VkSemaphoreWaitInfo* pWaitInfo,
                                      uint64_t timeout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkWaitSemaphores in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkWaitSemaphores(device:%p, pWaitInfo:%p, timeout:%ld)", device, pWaitInfo,
                       timeout);
     (void)doLock;
@@ -14490,11 +16874,15 @@ VkResult VkEncoder::vkWaitSemaphores(VkDevice device, const VkSemaphoreWaitInfo*
         *countPtr += sizeof(uint64_t);
     }
     uint32_t packetSize_vkWaitSemaphores = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkWaitSemaphores)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkWaitSemaphores);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWaitSemaphores = OP_vkWaitSemaphores;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkWaitSemaphores, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkWaitSemaphores, sizeof(uint32_t));
@@ -14525,6 +16913,16 @@ VkResult VkEncoder::vkWaitSemaphores(VkDevice device, const VkSemaphoreWaitInfo*
 
 VkResult VkEncoder::vkSignalSemaphore(VkDevice device, const VkSemaphoreSignalInfo* pSignalInfo,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSignalSemaphore in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSignalSemaphore(device:%p, pSignalInfo:%p)", device, pSignalInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14556,11 +16954,15 @@ VkResult VkEncoder::vkSignalSemaphore(VkDevice device, const VkSemaphoreSignalIn
     }
     uint32_t packetSize_vkSignalSemaphore =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSignalSemaphore)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSignalSemaphore);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSignalSemaphore = OP_vkSignalSemaphore;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSignalSemaphore, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSignalSemaphore, sizeof(uint32_t));
@@ -14591,6 +16993,16 @@ VkResult VkEncoder::vkSignalSemaphore(VkDevice device, const VkSemaphoreSignalIn
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(VkDevice device,
                                                     const VkBufferDeviceAddressInfo* pInfo,
                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferDeviceAddress in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14622,11 +17034,15 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferDeviceAddress =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetBufferDeviceAddress)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferDeviceAddress);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferDeviceAddress = OP_vkGetBufferDeviceAddress;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferDeviceAddress, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferDeviceAddress, sizeof(uint32_t));
@@ -14657,6 +17073,16 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(VkDevice device,
 uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(VkDevice device,
                                                     const VkBufferDeviceAddressInfo* pInfo,
                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferOpaqueCaptureAddress in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferOpaqueCaptureAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14688,11 +17114,16 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferOpaqueCaptureAddress =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferOpaqueCaptureAddress)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferOpaqueCaptureAddress);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferOpaqueCaptureAddress = OP_vkGetBufferOpaqueCaptureAddress;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferOpaqueCaptureAddress, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferOpaqueCaptureAddress, sizeof(uint32_t));
@@ -14722,6 +17153,17 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(VkDevice device,
 
 uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
     VkDevice device, const VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceMemoryOpaqueCaptureAddress in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceMemoryOpaqueCaptureAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14755,12 +17197,17 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
     }
     uint32_t packetSize_vkGetDeviceMemoryOpaqueCaptureAddress =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceMemoryOpaqueCaptureAddress)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceMemoryOpaqueCaptureAddress);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceMemoryOpaqueCaptureAddress =
         OP_vkGetDeviceMemoryOpaqueCaptureAddress;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceMemoryOpaqueCaptureAddress, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceMemoryOpaqueCaptureAddress, sizeof(uint32_t));
@@ -14792,6 +17239,16 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
 #ifdef VK_KHR_surface
 void VkEncoder::vkDestroySurfaceKHR(VkInstance instance, VkSurfaceKHR surface,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroySurfaceKHR(instance:%p, surface:%p, pAllocator:%p)", instance,
                       surface, pAllocator);
     (void)doLock;
@@ -14832,11 +17289,15 @@ void VkEncoder::vkDestroySurfaceKHR(VkInstance instance, VkSurfaceKHR surface,
     }
     uint32_t packetSize_vkDestroySurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroySurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySurfaceKHR = OP_vkDestroySurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySurfaceKHR, sizeof(uint32_t));
@@ -14878,6 +17339,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physic
                                                          uint32_t queueFamilyIndex,
                                                          VkSurfaceKHR surface, VkBool32* pSupported,
                                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceSurfaceSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, surface:%p, "
         "pSupported:%p)",
@@ -14906,11 +17377,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physic
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceSurfaceSupportKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceSupportKHR = OP_vkGetPhysicalDeviceSurfaceSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceSupportKHR, sizeof(uint32_t));
@@ -14947,6 +17423,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physic
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     VkPhysicalDevice physicalDevice, VkSurfaceKHR surface,
     VkSurfaceCapabilitiesKHR* pSurfaceCapabilities, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfaceCapabilitiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice:%p, surface:%p, "
         "pSurfaceCapabilities:%p)",
@@ -14973,12 +17460,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR =
         OP_vkGetPhysicalDeviceSurfaceCapabilitiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilitiesKHR, sizeof(uint32_t));
@@ -15021,6 +17513,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physic
                                                          uint32_t* pSurfaceFormatCount,
                                                          VkSurfaceFormatKHR* pSurfaceFormats,
                                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceSurfaceFormatsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice:%p, surface:%p, "
         "pSurfaceFormatCount:%p, pSurfaceFormats:%p)",
@@ -15060,11 +17562,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physic
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormatsKHR = OP_vkGetPhysicalDeviceSurfaceFormatsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceFormatsKHR, sizeof(uint32_t));
@@ -15150,6 +17657,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice p
                                                               uint32_t* pPresentModeCount,
                                                               VkPresentModeKHR* pPresentModes,
                                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfacePresentModesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice:%p, surface:%p, "
         "pPresentModeCount:%p, pPresentModes:%p)",
@@ -15186,12 +17704,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice p
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfacePresentModesKHR =
         OP_vkGetPhysicalDeviceSurfacePresentModesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfacePresentModesKHR, sizeof(uint32_t));
@@ -15264,6 +17787,16 @@ VkResult VkEncoder::vkCreateSwapchainKHR(VkDevice device,
                                          const VkSwapchainCreateInfoKHR* pCreateInfo,
                                          const VkAllocationCallbacks* pAllocator,
                                          VkSwapchainKHR* pSwapchain, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSwapchainKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateSwapchainKHR(device:%p, pCreateInfo:%p, pAllocator:%p, pSwapchain:%p)", device,
         pCreateInfo, pAllocator, pSwapchain);
@@ -15317,11 +17850,15 @@ VkResult VkEncoder::vkCreateSwapchainKHR(VkDevice device,
     }
     uint32_t packetSize_vkCreateSwapchainKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateSwapchainKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSwapchainKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSwapchainKHR = OP_vkCreateSwapchainKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSwapchainKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSwapchainKHR, sizeof(uint32_t));
@@ -15373,6 +17910,16 @@ VkResult VkEncoder::vkCreateSwapchainKHR(VkDevice device,
 
 void VkEncoder::vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain,
                                       const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySwapchainKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroySwapchainKHR(device:%p, swapchain:%p, pAllocator:%p)", device,
                       swapchain, pAllocator);
     (void)doLock;
@@ -15413,11 +17960,15 @@ void VkEncoder::vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain,
     }
     uint32_t packetSize_vkDestroySwapchainKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroySwapchainKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySwapchainKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySwapchainKHR = OP_vkDestroySwapchainKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySwapchainKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySwapchainKHR, sizeof(uint32_t));
@@ -15458,6 +18009,16 @@ void VkEncoder::vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain,
 VkResult VkEncoder::vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swapchain,
                                             uint32_t* pSwapchainImageCount,
                                             VkImage* pSwapchainImages, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSwapchainImagesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetSwapchainImagesKHR(device:%p, swapchain:%p, pSwapchainImageCount:%p, "
         "pSwapchainImages:%p)",
@@ -15494,11 +18055,15 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swap
     }
     uint32_t packetSize_vkGetSwapchainImagesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetSwapchainImagesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainImagesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainImagesKHR = OP_vkGetSwapchainImagesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSwapchainImagesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSwapchainImagesKHR, sizeof(uint32_t));
@@ -15582,6 +18147,16 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swap
 VkResult VkEncoder::vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchain,
                                           uint64_t timeout, VkSemaphore semaphore, VkFence fence,
                                           uint32_t* pImageIndex, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireNextImageKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkAcquireNextImageKHR(device:%p, swapchain:%p, timeout:%ld, semaphore:%p, fence:%p, "
         "pImageIndex:%p)",
@@ -15618,11 +18193,15 @@ VkResult VkEncoder::vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapch
     }
     uint32_t packetSize_vkAcquireNextImageKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireNextImageKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImageKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireNextImageKHR = OP_vkAcquireNextImageKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireNextImageKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireNextImageKHR, sizeof(uint32_t));
@@ -15666,6 +18245,16 @@ VkResult VkEncoder::vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapch
 
 VkResult VkEncoder::vkQueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPresentInfo,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueuePresentKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueuePresentKHR(queue:%p, pPresentInfo:%p)", queue, pPresentInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -15696,11 +18285,15 @@ VkResult VkEncoder::vkQueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPr
     }
     uint32_t packetSize_vkQueuePresentKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkQueuePresentKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueuePresentKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueuePresentKHR = OP_vkQueuePresentKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueuePresentKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueuePresentKHR, sizeof(uint32_t));
@@ -15730,6 +18323,17 @@ VkResult VkEncoder::vkQueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPr
 VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     VkDevice device, VkDeviceGroupPresentCapabilitiesKHR* pDeviceGroupPresentCapabilities,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceGroupPresentCapabilitiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPresentCapabilitiesKHR(device:%p, pDeviceGroupPresentCapabilities:%p)",
         device, pDeviceGroupPresentCapabilities);
@@ -15752,12 +18356,17 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     }
     uint32_t packetSize_vkGetDeviceGroupPresentCapabilitiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceGroupPresentCapabilitiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPresentCapabilitiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPresentCapabilitiesKHR =
         OP_vkGetDeviceGroupPresentCapabilitiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceGroupPresentCapabilitiesKHR, sizeof(uint32_t));
@@ -15796,6 +18405,17 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
 VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSurfaceKHR surface,
                                                            VkDeviceGroupPresentModeFlagsKHR* pModes,
                                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceGroupSurfacePresentModesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceGroupSurfacePresentModesKHR(device:%p, surface:%p, pModes:%p)",
                       device, surface, pModes);
     (void)doLock;
@@ -15823,12 +18443,17 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSu
     }
     uint32_t packetSize_vkGetDeviceGroupSurfacePresentModesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceGroupSurfacePresentModesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupSurfacePresentModesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupSurfacePresentModesKHR =
         OP_vkGetDeviceGroupSurfacePresentModesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceGroupSurfacePresentModesKHR, sizeof(uint32_t));
@@ -15881,6 +18506,17 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice phy
                                                             VkSurfaceKHR surface,
                                                             uint32_t* pRectCount, VkRect2D* pRects,
                                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDevicePresentRectanglesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDevicePresentRectanglesKHR(physicalDevice:%p, surface:%p, pRectCount:%p, "
         "pRects:%p)",
@@ -15920,12 +18556,17 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice phy
     }
     uint32_t packetSize_vkGetPhysicalDevicePresentRectanglesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDevicePresentRectanglesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDevicePresentRectanglesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDevicePresentRectanglesKHR =
         OP_vkGetPhysicalDevicePresentRectanglesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDevicePresentRectanglesKHR, sizeof(uint32_t));
@@ -16006,6 +18647,16 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice phy
 VkResult VkEncoder::vkAcquireNextImage2KHR(VkDevice device,
                                            const VkAcquireNextImageInfoKHR* pAcquireInfo,
                                            uint32_t* pImageIndex, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireNextImage2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireNextImage2KHR(device:%p, pAcquireInfo:%p, pImageIndex:%p)", device,
                       pAcquireInfo, pImageIndex);
     (void)doLock;
@@ -16039,11 +18690,15 @@ VkResult VkEncoder::vkAcquireNextImage2KHR(VkDevice device,
     }
     uint32_t packetSize_vkAcquireNextImage2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireNextImage2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireNextImage2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireNextImage2KHR = OP_vkAcquireNextImage2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireNextImage2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireNextImage2KHR, sizeof(uint32_t));
@@ -16080,6 +18735,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(VkPhysicalDevice phy
                                                             uint32_t* pPropertyCount,
                                                             VkDisplayPropertiesKHR* pProperties,
                                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceDisplayPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPropertiesKHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16116,12 +18782,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(VkPhysicalDevice phy
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPropertiesKHR =
         OP_vkGetPhysicalDeviceDisplayPropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPropertiesKHR, sizeof(uint32_t));
@@ -16201,6 +18872,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(VkPhysicalDevice phy
 VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkDisplayPlanePropertiesKHR* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceDisplayPlanePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPlanePropertiesKHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16237,12 +18919,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR =
         OP_vkGetPhysicalDeviceDisplayPlanePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPlanePropertiesKHR, sizeof(uint32_t));
@@ -16325,6 +19013,17 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(VkPhysicalDevice physi
                                                           uint32_t* pDisplayCount,
                                                           VkDisplayKHR* pDisplays,
                                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDisplayPlaneSupportedDisplaysKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneSupportedDisplaysKHR(physicalDevice:%p, planeIndex:%d, pDisplayCount:%p, "
         "pDisplays:%p)",
@@ -16360,12 +19059,17 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(VkPhysicalDevice physi
     }
     uint32_t packetSize_vkGetDisplayPlaneSupportedDisplaysKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDisplayPlaneSupportedDisplaysKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneSupportedDisplaysKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneSupportedDisplaysKHR =
         OP_vkGetDisplayPlaneSupportedDisplaysKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDisplayPlaneSupportedDisplaysKHR, sizeof(uint32_t));
@@ -16448,6 +19152,16 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(VkPhysicalDevice physicalDevic
                                                   VkDisplayKHR display, uint32_t* pPropertyCount,
                                                   VkDisplayModePropertiesKHR* pProperties,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDisplayModePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDisplayModePropertiesKHR(physicalDevice:%p, display:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16488,11 +19202,16 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(VkPhysicalDevice physicalDevic
     }
     uint32_t packetSize_vkGetDisplayModePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDisplayModePropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayModePropertiesKHR = OP_vkGetDisplayModePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDisplayModePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDisplayModePropertiesKHR, sizeof(uint32_t));
@@ -16578,6 +19297,16 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(VkPhysicalDevice physicalDevice, VkDi
                                            const VkDisplayModeCreateInfoKHR* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkDisplayModeKHR* pMode, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDisplayModeKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDisplayModeKHR(physicalDevice:%p, display:%p, pCreateInfo:%p, pAllocator:%p, "
         "pMode:%p)",
@@ -16637,11 +19366,15 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(VkPhysicalDevice physicalDevice, VkDi
     }
     uint32_t packetSize_vkCreateDisplayModeKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateDisplayModeKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayModeKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDisplayModeKHR = OP_vkCreateDisplayModeKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDisplayModeKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDisplayModeKHR, sizeof(uint32_t));
@@ -16699,6 +19432,16 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(VkPhysicalDevice physicalDe
                                                      VkDisplayModeKHR mode, uint32_t planeIndex,
                                                      VkDisplayPlaneCapabilitiesKHR* pCapabilities,
                                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDisplayPlaneCapabilitiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneCapabilitiesKHR(physicalDevice:%p, mode:%p, planeIndex:%d, "
         "pCapabilities:%p)",
@@ -16729,11 +19472,16 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(VkPhysicalDevice physicalDe
     }
     uint32_t packetSize_vkGetDisplayPlaneCapabilitiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDisplayPlaneCapabilitiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilitiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneCapabilitiesKHR = OP_vkGetDisplayPlaneCapabilitiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDisplayPlaneCapabilitiesKHR, sizeof(uint32_t));
@@ -16777,6 +19525,16 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(VkInstance instance,
                                                    const VkDisplaySurfaceCreateInfoKHR* pCreateInfo,
                                                    const VkAllocationCallbacks* pAllocator,
                                                    VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDisplayPlaneSurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDisplayPlaneSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -16831,11 +19589,16 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateDisplayPlaneSurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDisplayPlaneSurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDisplayPlaneSurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDisplayPlaneSurfaceKHR = OP_vkCreateDisplayPlaneSurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDisplayPlaneSurfaceKHR, sizeof(uint32_t));
@@ -16888,6 +19651,16 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(VkDevice device, uint32_t swapch
                                                 const VkSwapchainCreateInfoKHR* pCreateInfos,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 VkSwapchainKHR* pSwapchains, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSharedSwapchainsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateSharedSwapchainsKHR(device:%p, swapchainCount:%d, pCreateInfos:%p, pAllocator:%p, "
         "pSwapchains:%p)",
@@ -16953,11 +19726,16 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(VkDevice device, uint32_t swapch
     }
     uint32_t packetSize_vkCreateSharedSwapchainsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateSharedSwapchainsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSharedSwapchainsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSharedSwapchainsKHR = OP_vkCreateSharedSwapchainsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSharedSwapchainsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSharedSwapchainsKHR, sizeof(uint32_t));
@@ -17022,6 +19800,16 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(VkInstance instance,
                                            const VkXlibSurfaceCreateInfoKHR* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateXlibSurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateXlibSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -17076,11 +19864,15 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateXlibSurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateXlibSurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXlibSurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateXlibSurfaceKHR = OP_vkCreateXlibSurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateXlibSurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateXlibSurfaceKHR, sizeof(uint32_t));
@@ -17131,6 +19923,17 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(VkPhysicalDevi
                                                                   uint32_t queueFamilyIndex,
                                                                   Display* dpy, VisualID visualID,
                                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceXlibPresentationSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceXlibPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "dpy:%p)",
@@ -17158,12 +19961,18 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(VkPhysicalDevi
     }
     uint32_t packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR =
         OP_vkGetPhysicalDeviceXlibPresentationSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceXlibPresentationSupportKHR, sizeof(uint32_t));
@@ -17201,6 +20010,16 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(VkInstance instance,
                                           const VkXcbSurfaceCreateInfoKHR* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateXcbSurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateXcbSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -17254,11 +20073,15 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateXcbSurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateXcbSurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateXcbSurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateXcbSurfaceKHR = OP_vkCreateXcbSurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateXcbSurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateXcbSurfaceKHR, sizeof(uint32_t));
@@ -17310,6 +20133,17 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(VkPhysicalDevic
                                                                  xcb_connection_t* connection,
                                                                  xcb_visualid_t visual_id,
                                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceXcbPresentationSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceXcbPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "connection:%p)",
@@ -17337,12 +20171,18 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(VkPhysicalDevic
     }
     uint32_t packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR =
         OP_vkGetPhysicalDeviceXcbPresentationSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceXcbPresentationSupportKHR, sizeof(uint32_t));
@@ -17380,6 +20220,16 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(VkInstance instance,
                                               const VkWaylandSurfaceCreateInfoKHR* pCreateInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateWaylandSurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateWaylandSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17434,11 +20284,15 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateWaylandSurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateWaylandSurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWaylandSurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateWaylandSurfaceKHR = OP_vkCreateWaylandSurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateWaylandSurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateWaylandSurfaceKHR, sizeof(uint32_t));
@@ -17488,6 +20342,17 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(VkInstance instance,
 VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, wl_display* display,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceWaylandPresentationSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceWaylandPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "display:%p)",
@@ -17512,13 +20377,19 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR =
         OP_vkGetPhysicalDeviceWaylandPresentationSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceWaylandPresentationSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceWaylandPresentationSupportKHR,
@@ -17556,6 +20427,16 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(VkInstance instance,
                                               const VkAndroidSurfaceCreateInfoKHR* pCreateInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateAndroidSurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateAndroidSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17610,11 +20491,15 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateAndroidSurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateAndroidSurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateAndroidSurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateAndroidSurfaceKHR = OP_vkCreateAndroidSurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateAndroidSurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateAndroidSurfaceKHR, sizeof(uint32_t));
@@ -17667,6 +20552,16 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(VkInstance instance,
                                             const VkWin32SurfaceCreateInfoKHR* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateWin32SurfaceKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateWin32SurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17721,11 +20616,15 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(VkInstance instance,
     }
     uint32_t packetSize_vkCreateWin32SurfaceKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateWin32SurfaceKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateWin32SurfaceKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateWin32SurfaceKHR = OP_vkCreateWin32SurfaceKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateWin32SurfaceKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateWin32SurfaceKHR, sizeof(uint32_t));
@@ -17775,6 +20674,17 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(VkInstance instance,
 VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(VkPhysicalDevice physicalDevice,
                                                                    uint32_t queueFamilyIndex,
                                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceWin32PresentationSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceWin32PresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d)",
         physicalDevice, queueFamilyIndex);
@@ -17797,12 +20707,18 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(VkPhysicalDev
     }
     uint32_t packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR =
         OP_vkGetPhysicalDeviceWin32PresentationSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceWin32PresentationSupportKHR, sizeof(uint32_t));
@@ -17837,6 +20753,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice phy
                                                             const VkVideoProfileKHR* pVideoProfile,
                                                             VkVideoCapabilitiesKHR* pCapabilities,
                                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceVideoCapabilitiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceVideoCapabilitiesKHR(physicalDevice:%p, pVideoProfile:%p, "
         "pCapabilities:%p)",
@@ -17872,12 +20799,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice phy
     }
     uint32_t packetSize_vkGetPhysicalDeviceVideoCapabilitiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceVideoCapabilitiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceVideoCapabilitiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceVideoCapabilitiesKHR =
         OP_vkGetPhysicalDeviceVideoCapabilitiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceVideoCapabilitiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceVideoCapabilitiesKHR, sizeof(uint32_t));
@@ -17916,6 +20848,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoFormatPropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceVideoFormatInfoKHR* pVideoFormatInfo,
     uint32_t* pVideoFormatPropertyCount, VkVideoFormatPropertiesKHR* pVideoFormatProperties,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceVideoFormatPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceVideoFormatPropertiesKHR(physicalDevice:%p, pVideoFormatInfo:%p, "
         "pVideoFormatPropertyCount:%p, pVideoFormatProperties:%p)",
@@ -17968,12 +20911,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoFormatPropertiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceVideoFormatPropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceVideoFormatPropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceVideoFormatPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceVideoFormatPropertiesKHR =
         OP_vkGetPhysicalDeviceVideoFormatPropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceVideoFormatPropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceVideoFormatPropertiesKHR, sizeof(uint32_t));
@@ -18059,6 +21008,16 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(VkDevice device,
                                             const VkVideoSessionCreateInfoKHR* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkVideoSessionKHR* pVideoSession, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateVideoSessionKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateVideoSessionKHR(device:%p, pCreateInfo:%p, pAllocator:%p, pVideoSession:%p)",
         device, pCreateInfo, pAllocator, pVideoSession);
@@ -18112,11 +21071,15 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(VkDevice device,
     }
     uint32_t packetSize_vkCreateVideoSessionKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateVideoSessionKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateVideoSessionKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateVideoSessionKHR = OP_vkCreateVideoSessionKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateVideoSessionKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateVideoSessionKHR, sizeof(uint32_t));
@@ -18161,6 +21124,16 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(VkDevice device,
 
 void VkEncoder::vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR videoSession,
                                          const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyVideoSessionKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyVideoSessionKHR(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -18199,11 +21172,15 @@ void VkEncoder::vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR vide
     }
     uint32_t packetSize_vkDestroyVideoSessionKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyVideoSessionKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyVideoSessionKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyVideoSessionKHR = OP_vkDestroyVideoSessionKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyVideoSessionKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyVideoSessionKHR, sizeof(uint32_t));
@@ -18243,6 +21220,17 @@ void VkEncoder::vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR vide
 VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
     VkDevice device, VkVideoSessionKHR videoSession, uint32_t* pVideoSessionMemoryRequirementsCount,
     VkVideoGetMemoryPropertiesKHR* pVideoSessionMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetVideoSessionMemoryRequirementsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetVideoSessionMemoryRequirementsKHR(device:%p, "
         "pVideoSessionMemoryRequirementsCount:%p, pVideoSessionMemoryRequirements:%p)",
@@ -18283,12 +21271,17 @@ VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
     }
     uint32_t packetSize_vkGetVideoSessionMemoryRequirementsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetVideoSessionMemoryRequirementsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetVideoSessionMemoryRequirementsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetVideoSessionMemoryRequirementsKHR =
         OP_vkGetVideoSessionMemoryRequirementsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetVideoSessionMemoryRequirementsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetVideoSessionMemoryRequirementsKHR, sizeof(uint32_t));
@@ -18379,6 +21372,16 @@ VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
 VkResult VkEncoder::vkBindVideoSessionMemoryKHR(
     VkDevice device, VkVideoSessionKHR videoSession, uint32_t videoSessionBindMemoryCount,
     const VkVideoBindMemoryKHR* pVideoSessionBindMemories, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindVideoSessionMemoryKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkBindVideoSessionMemoryKHR(device:%p, videoSessionBindMemoryCount:%d, "
         "pVideoSessionBindMemories:%p)",
@@ -18427,11 +21430,16 @@ VkResult VkEncoder::vkBindVideoSessionMemoryKHR(
     }
     uint32_t packetSize_vkBindVideoSessionMemoryKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkBindVideoSessionMemoryKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindVideoSessionMemoryKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindVideoSessionMemoryKHR = OP_vkBindVideoSessionMemoryKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindVideoSessionMemoryKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindVideoSessionMemoryKHR, sizeof(uint32_t));
@@ -18471,6 +21479,16 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
     VkDevice device, const VkVideoSessionParametersCreateInfoKHR* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkVideoSessionParametersKHR* pVideoSessionParameters,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateVideoSessionParametersKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateVideoSessionParametersKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pVideoSessionParameters:%p)",
@@ -18526,11 +21544,16 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
     }
     uint32_t packetSize_vkCreateVideoSessionParametersKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateVideoSessionParametersKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateVideoSessionParametersKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateVideoSessionParametersKHR = OP_vkCreateVideoSessionParametersKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateVideoSessionParametersKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateVideoSessionParametersKHR, sizeof(uint32_t));
@@ -18576,6 +21599,16 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
 VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
     VkDevice device, VkVideoSessionParametersKHR videoSessionParameters,
     const VkVideoSessionParametersUpdateInfoKHR* pUpdateInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUpdateVideoSessionParametersKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkUpdateVideoSessionParametersKHR(device:%p, pUpdateInfo:%p)", device,
                       pUpdateInfo);
     (void)doLock;
@@ -18613,11 +21646,16 @@ VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
     }
     uint32_t packetSize_vkUpdateVideoSessionParametersKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkUpdateVideoSessionParametersKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateVideoSessionParametersKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateVideoSessionParametersKHR = OP_vkUpdateVideoSessionParametersKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUpdateVideoSessionParametersKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUpdateVideoSessionParametersKHR, sizeof(uint32_t));
@@ -18652,6 +21690,16 @@ VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
 void VkEncoder::vkDestroyVideoSessionParametersKHR(
     VkDevice device, VkVideoSessionParametersKHR videoSessionParameters,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyVideoSessionParametersKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyVideoSessionParametersKHR(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -18691,11 +21739,16 @@ void VkEncoder::vkDestroyVideoSessionParametersKHR(
     }
     uint32_t packetSize_vkDestroyVideoSessionParametersKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyVideoSessionParametersKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyVideoSessionParametersKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyVideoSessionParametersKHR = OP_vkDestroyVideoSessionParametersKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyVideoSessionParametersKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyVideoSessionParametersKHR, sizeof(uint32_t));
@@ -18735,6 +21788,16 @@ void VkEncoder::vkDestroyVideoSessionParametersKHR(
 void VkEncoder::vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer,
                                          const VkVideoBeginCodingInfoKHR* pBeginInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginVideoCodingKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBeginVideoCodingKHR(commandBuffer:%p, pBeginInfo:%p)", commandBuffer,
                       pBeginInfo);
     (void)doLock;
@@ -18766,8 +21829,11 @@ void VkEncoder::vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer,
                                         (VkVideoBeginCodingInfoKHR*)(local_pBeginInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginVideoCodingKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginVideoCodingKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginVideoCodingKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginVideoCodingKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginVideoCodingKHR = OP_vkCmdBeginVideoCodingKHR;
     memcpy(streamPtr, &opcode_vkCmdBeginVideoCodingKHR, sizeof(uint32_t));
@@ -18795,6 +21861,16 @@ void VkEncoder::vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer,
                                        const VkVideoEndCodingInfoKHR* pEndCodingInfo,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndVideoCodingKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndVideoCodingKHR(commandBuffer:%p, pEndCodingInfo:%p)", commandBuffer,
                       pEndCodingInfo);
     (void)doLock;
@@ -18826,8 +21902,11 @@ void VkEncoder::vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer,
                                       (VkVideoEndCodingInfoKHR*)(local_pEndCodingInfo), countPtr);
     }
     uint32_t packetSize_vkCmdEndVideoCodingKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndVideoCodingKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndVideoCodingKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndVideoCodingKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndVideoCodingKHR = OP_vkCmdEndVideoCodingKHR;
     memcpy(streamPtr, &opcode_vkCmdEndVideoCodingKHR, sizeof(uint32_t));
@@ -18855,6 +21934,16 @@ void VkEncoder::vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer,
                                            const VkVideoCodingControlInfoKHR* pCodingControlInfo,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdControlVideoCodingKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdControlVideoCodingKHR(commandBuffer:%p, pCodingControlInfo:%p)",
                       commandBuffer, pCodingControlInfo);
     (void)doLock;
@@ -18888,8 +21977,12 @@ void VkEncoder::vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer,
                                           countPtr);
     }
     uint32_t packetSize_vkCmdControlVideoCodingKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdControlVideoCodingKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdControlVideoCodingKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdControlVideoCodingKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdControlVideoCodingKHR = OP_vkCmdControlVideoCodingKHR;
     memcpy(streamPtr, &opcode_vkCmdControlVideoCodingKHR, sizeof(uint32_t));
@@ -18918,6 +22011,16 @@ void VkEncoder::vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_video_decode_queue
 void VkEncoder::vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer,
                                     const VkVideoDecodeInfoKHR* pFrameInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDecodeVideoKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDecodeVideoKHR(commandBuffer:%p, pFrameInfo:%p)", commandBuffer,
                       pFrameInfo);
     (void)doLock;
@@ -18948,8 +22051,11 @@ void VkEncoder::vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer,
                                    (VkVideoDecodeInfoKHR*)(local_pFrameInfo), countPtr);
     }
     uint32_t packetSize_vkCmdDecodeVideoKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDecodeVideoKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDecodeVideoKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDecodeVideoKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDecodeVideoKHR = OP_vkCmdDecodeVideoKHR;
     memcpy(streamPtr, &opcode_vkCmdDecodeVideoKHR, sizeof(uint32_t));
@@ -18977,6 +22083,16 @@ void VkEncoder::vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_dynamic_rendering
 void VkEncoder::vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer,
                                        const VkRenderingInfoKHR* pRenderingInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginRenderingKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBeginRenderingKHR(commandBuffer:%p, pRenderingInfo:%p)", commandBuffer,
                       pRenderingInfo);
     (void)doLock;
@@ -19007,8 +22123,11 @@ void VkEncoder::vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer,
                                  (VkRenderingInfoKHR*)(local_pRenderingInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginRenderingKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginRenderingKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderingKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderingKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderingKHR = OP_vkCmdBeginRenderingKHR;
     memcpy(streamPtr, &opcode_vkCmdBeginRenderingKHR, sizeof(uint32_t));
@@ -19033,6 +22152,16 @@ void VkEncoder::vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndRenderingKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndRenderingKHR(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -19049,8 +22178,11 @@ void VkEncoder::vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer, uint32_t doL
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndRenderingKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndRenderingKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderingKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderingKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderingKHR = OP_vkCmdEndRenderingKHR;
     memcpy(streamPtr, &opcode_vkCmdEndRenderingKHR, sizeof(uint32_t));
@@ -19079,6 +22211,16 @@ void VkEncoder::vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer, uint32_t doL
 void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice,
                                                 VkPhysicalDeviceFeatures2* pFeatures,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceFeatures2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures2KHR(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -19099,11 +22241,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice,
     }
     uint32_t packetSize_vkGetPhysicalDeviceFeatures2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFeatures2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFeatures2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFeatures2KHR = OP_vkGetPhysicalDeviceFeatures2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFeatures2KHR, sizeof(uint32_t));
@@ -19137,6 +22284,16 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevice,
                                                   VkPhysicalDeviceProperties2* pProperties,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties2KHR(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -19157,11 +22314,16 @@ void VkEncoder::vkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevic
     }
     uint32_t packetSize_vkGetPhysicalDeviceProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceProperties2KHR = OP_vkGetPhysicalDeviceProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceProperties2KHR, sizeof(uint32_t));
@@ -19197,6 +22359,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physica
                                                         VkFormat format,
                                                         VkFormatProperties2* pFormatProperties,
                                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceFormatProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties2KHR(physicalDevice:%p, format:%d, "
         "pFormatProperties:%p)",
@@ -19222,12 +22395,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physica
     }
     uint32_t packetSize_vkGetPhysicalDeviceFormatProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceFormatProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFormatProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFormatProperties2KHR =
         OP_vkGetPhysicalDeviceFormatProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFormatProperties2KHR, sizeof(uint32_t));
@@ -19262,6 +22440,17 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physica
 VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceImageFormatProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties2KHR(physicalDevice:%p, pImageFormatInfo:%p, "
         "pImageFormatProperties:%p)",
@@ -19301,12 +22490,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceImageFormatProperties2KHR =
         OP_vkGetPhysicalDeviceImageFormatProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceImageFormatProperties2KHR, sizeof(uint32_t));
@@ -19346,6 +22541,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceQueueFamilyProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties2KHR(physicalDevice:%p, "
         "pQueueFamilyPropertyCount:%p, pQueueFamilyProperties:%p)",
@@ -19382,12 +22588,18 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR =
         OP_vkGetPhysicalDeviceQueueFamilyProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceQueueFamilyProperties2KHR, sizeof(uint32_t));
@@ -19466,6 +22678,17 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2* pMemoryProperties,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceMemoryProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties2KHR(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -19488,12 +22711,17 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceMemoryProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceMemoryProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMemoryProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMemoryProperties2KHR =
         OP_vkGetPhysicalDeviceMemoryProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceMemoryProperties2KHR, sizeof(uint32_t));
@@ -19530,6 +22758,17 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSparseImageFormatInfo2* pFormatInfo,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties2* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSparseImageFormatProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties2KHR(physicalDevice:%p, pFormatInfo:%p, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -19582,13 +22821,19 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR =
         OP_vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSparseImageFormatProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSparseImageFormatProperties2KHR,
@@ -19674,6 +22919,17 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(VkDevice device, uint32_t 
                                                       uint32_t remoteDeviceIndex,
                                                       VkPeerMemoryFeatureFlags* pPeerMemoryFeatures,
                                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceGroupPeerMemoryFeaturesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPeerMemoryFeaturesKHR(device:%p, heapIndex:%d, localDeviceIndex:%d, "
         "remoteDeviceIndex:%d, pPeerMemoryFeatures:%p)",
@@ -19704,12 +22960,17 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(VkDevice device, uint32_t 
     }
     uint32_t packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR =
         OP_vkGetDeviceGroupPeerMemoryFeaturesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceGroupPeerMemoryFeaturesKHR, sizeof(uint32_t));
@@ -19743,6 +23004,16 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(VkDevice device, uint32_t 
 
 void VkEncoder::vkCmdSetDeviceMaskKHR(VkCommandBuffer commandBuffer, uint32_t deviceMask,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDeviceMaskKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDeviceMaskKHR(commandBuffer:%p, deviceMask:%d)", commandBuffer,
                       deviceMask);
     (void)doLock;
@@ -19763,8 +23034,11 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(VkCommandBuffer commandBuffer, uint32_t de
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetDeviceMaskKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetDeviceMaskKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDeviceMaskKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDeviceMaskKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDeviceMaskKHR = OP_vkCmdSetDeviceMaskKHR;
     memcpy(streamPtr, &opcode_vkCmdSetDeviceMaskKHR, sizeof(uint32_t));
@@ -19791,6 +23065,16 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(VkCommandBuffer commandBuffer, uint32_t de
 void VkEncoder::vkCmdDispatchBaseKHR(VkCommandBuffer commandBuffer, uint32_t baseGroupX,
                                      uint32_t baseGroupY, uint32_t baseGroupZ, uint32_t groupCountX,
                                      uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDispatchBaseKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDispatchBaseKHR(commandBuffer:%p, baseGroupX:%d, baseGroupY:%d, baseGroupZ:%d, "
         "groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
@@ -19828,8 +23112,11 @@ void VkEncoder::vkCmdDispatchBaseKHR(VkCommandBuffer commandBuffer, uint32_t bas
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDispatchBaseKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDispatchBaseKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDispatchBaseKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDispatchBaseKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDispatchBaseKHR = OP_vkCmdDispatchBaseKHR;
     memcpy(streamPtr, &opcode_vkCmdDispatchBaseKHR, sizeof(uint32_t));
@@ -19869,6 +23156,16 @@ void VkEncoder::vkCmdDispatchBaseKHR(VkCommandBuffer commandBuffer, uint32_t bas
 #ifdef VK_KHR_maintenance1
 void VkEncoder::vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool,
                                      VkCommandPoolTrimFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkTrimCommandPoolKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkTrimCommandPoolKHR(device:%p, commandPool:%p, flags:%d)", device,
                       commandPool, flags);
     (void)doLock;
@@ -19894,11 +23191,15 @@ void VkEncoder::vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool,
     }
     uint32_t packetSize_vkTrimCommandPoolKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkTrimCommandPoolKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkTrimCommandPoolKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkTrimCommandPoolKHR = OP_vkTrimCommandPoolKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkTrimCommandPoolKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkTrimCommandPoolKHR, sizeof(uint32_t));
@@ -19932,6 +23233,16 @@ void VkEncoder::vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool,
 VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     VkInstance instance, uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEnumeratePhysicalDeviceGroupsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceGroupsKHR(instance:%p, pPhysicalDeviceGroupCount:%p, "
         "pPhysicalDeviceGroupProperties:%p)",
@@ -19969,11 +23280,16 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     }
     uint32_t packetSize_vkEnumeratePhysicalDeviceGroupsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEnumeratePhysicalDeviceGroupsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkEnumeratePhysicalDeviceGroupsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDeviceGroupsKHR = OP_vkEnumeratePhysicalDeviceGroupsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkEnumeratePhysicalDeviceGroupsKHR, sizeof(uint32_t));
@@ -20061,6 +23377,17 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
 void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalBufferPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalBufferPropertiesKHR(physicalDevice:%p, pExternalBufferInfo:%p, "
         "pExternalBufferProperties:%p)",
@@ -20102,12 +23429,18 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR =
         OP_vkGetPhysicalDeviceExternalBufferPropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalBufferPropertiesKHR, sizeof(uint32_t));
@@ -20150,6 +23483,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
 VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     VkDevice device, const VkMemoryGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryWin32HandleKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMemoryWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -20185,11 +23528,15 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     }
     uint32_t packetSize_vkGetMemoryWin32HandleKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMemoryWin32HandleKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandleKHR = OP_vkGetMemoryWin32HandleKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryWin32HandleKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryWin32HandleKHR, sizeof(uint32_t));
@@ -20223,6 +23570,16 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
 VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, HANDLE handle,
     VkMemoryWin32HandlePropertiesKHR* pMemoryWin32HandleProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryWin32HandlePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryWin32HandlePropertiesKHR(device:%p, pMemoryWin32HandleProperties:%p)", device,
         pMemoryWin32HandleProperties);
@@ -20251,11 +23608,16 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     }
     uint32_t packetSize_vkGetMemoryWin32HandlePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryWin32HandlePropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandlePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandlePropertiesKHR = OP_vkGetMemoryWin32HandlePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryWin32HandlePropertiesKHR, sizeof(uint32_t));
@@ -20299,6 +23661,16 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
 #ifdef VK_KHR_external_memory_fd
 VkResult VkEncoder::vkGetMemoryFdKHR(VkDevice device, const VkMemoryGetFdInfoKHR* pGetFdInfo,
                                      int* pFd, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryFdKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMemoryFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo,
                       pFd);
     (void)doLock;
@@ -20330,11 +23702,15 @@ VkResult VkEncoder::vkGetMemoryFdKHR(VkDevice device, const VkMemoryGetFdInfoKHR
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetMemoryFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMemoryFdKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryFdKHR = OP_vkGetMemoryFdKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryFdKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryFdKHR, sizeof(uint32_t));
@@ -20368,6 +23744,16 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(VkDevice device,
                                                VkExternalMemoryHandleTypeFlagBits handleType,
                                                int fd, VkMemoryFdPropertiesKHR* pMemoryFdProperties,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryFdPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMemoryFdPropertiesKHR(device:%p, fd:%d, pMemoryFdProperties:%p)",
                       device, fd, pMemoryFdProperties);
     (void)doLock;
@@ -20394,11 +23780,16 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(VkDevice device,
     }
     uint32_t packetSize_vkGetMemoryFdPropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryFdPropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryFdPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryFdPropertiesKHR = OP_vkGetMemoryFdPropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryFdPropertiesKHR, sizeof(uint32_t));
@@ -20445,6 +23836,17 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalSemaphorePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(physicalDevice:%p, "
         "pExternalSemaphoreInfo:%p, pExternalSemaphoreProperties:%p)",
@@ -20485,13 +23887,19 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR =
         OP_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR,
@@ -20536,6 +23944,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
 VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     VkDevice device, const VkImportSemaphoreWin32HandleInfoKHR* pImportSemaphoreWin32HandleInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkImportSemaphoreWin32HandleKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkImportSemaphoreWin32HandleKHR(device:%p, pImportSemaphoreWin32HandleInfo:%p)", device,
         pImportSemaphoreWin32HandleInfo);
@@ -20573,11 +23991,16 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     }
     uint32_t packetSize_vkImportSemaphoreWin32HandleKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkImportSemaphoreWin32HandleKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreWin32HandleKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportSemaphoreWin32HandleKHR = OP_vkImportSemaphoreWin32HandleKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkImportSemaphoreWin32HandleKHR, sizeof(uint32_t));
@@ -20609,6 +24032,16 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
 VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     VkDevice device, const VkSemaphoreGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSemaphoreWin32HandleKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSemaphoreWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -20644,11 +24077,16 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     }
     uint32_t packetSize_vkGetSemaphoreWin32HandleKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetSemaphoreWin32HandleKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreWin32HandleKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreWin32HandleKHR = OP_vkGetSemaphoreWin32HandleKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSemaphoreWin32HandleKHR, sizeof(uint32_t));
@@ -20684,6 +24122,16 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
 VkResult VkEncoder::vkImportSemaphoreFdKHR(VkDevice device,
                                            const VkImportSemaphoreFdInfoKHR* pImportSemaphoreFdInfo,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkImportSemaphoreFdKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkImportSemaphoreFdKHR(device:%p, pImportSemaphoreFdInfo:%p)", device,
                       pImportSemaphoreFdInfo);
     (void)doLock;
@@ -20718,11 +24166,15 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(VkDevice device,
     }
     uint32_t packetSize_vkImportSemaphoreFdKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkImportSemaphoreFdKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreFdKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportSemaphoreFdKHR = OP_vkImportSemaphoreFdKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkImportSemaphoreFdKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkImportSemaphoreFdKHR, sizeof(uint32_t));
@@ -20752,6 +24204,16 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(VkDevice device,
 
 VkResult VkEncoder::vkGetSemaphoreFdKHR(VkDevice device, const VkSemaphoreGetFdInfoKHR* pGetFdInfo,
                                         int* pFd, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSemaphoreFdKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSemaphoreFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo,
                       pFd);
     (void)doLock;
@@ -20785,11 +24247,15 @@ VkResult VkEncoder::vkGetSemaphoreFdKHR(VkDevice device, const VkSemaphoreGetFdI
     }
     uint32_t packetSize_vkGetSemaphoreFdKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetSemaphoreFdKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreFdKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreFdKHR = OP_vkGetSemaphoreFdKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSemaphoreFdKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSemaphoreFdKHR, sizeof(uint32_t));
@@ -20828,6 +24294,16 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer,
                                           uint32_t descriptorWriteCount,
                                           const VkWriteDescriptorSet* pDescriptorWrites,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdPushDescriptorSetKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdPushDescriptorSetKHR(commandBuffer:%p, layout:%p, set:%d, descriptorWriteCount:%d, "
         "pDescriptorWrites:%p)",
@@ -20881,8 +24357,11 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer,
         }
     }
     uint32_t packetSize_vkCmdPushDescriptorSetKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdPushDescriptorSetKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushDescriptorSetKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushDescriptorSetKHR = OP_vkCmdPushDescriptorSetKHR;
     memcpy(streamPtr, &opcode_vkCmdPushDescriptorSetKHR, sizeof(uint32_t));
@@ -20923,6 +24402,17 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     VkCommandBuffer commandBuffer, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     VkPipelineLayout layout, uint32_t set, const void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdPushDescriptorSetWithTemplateKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdPushDescriptorSetWithTemplateKHR(commandBuffer:%p, descriptorUpdateTemplate:%p, "
         "layout:%p, set:%d, pData:%p)",
@@ -20961,8 +24451,12 @@ void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
         }
     }
     uint32_t packetSize_vkCmdPushDescriptorSetWithTemplateKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdPushDescriptorSetWithTemplateKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPushDescriptorSetWithTemplateKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPushDescriptorSetWithTemplateKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPushDescriptorSetWithTemplateKHR =
         OP_vkCmdPushDescriptorSetWithTemplateKHR;
@@ -21016,6 +24510,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     VkDevice device, const VkDescriptorUpdateTemplateCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDescriptorUpdateTemplateKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorUpdateTemplateKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pDescriptorUpdateTemplate:%p)",
@@ -21072,11 +24576,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     }
     uint32_t packetSize_vkCreateDescriptorUpdateTemplateKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDescriptorUpdateTemplateKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDescriptorUpdateTemplateKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDescriptorUpdateTemplateKHR = OP_vkCreateDescriptorUpdateTemplateKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDescriptorUpdateTemplateKHR, sizeof(uint32_t));
@@ -21132,6 +24641,16 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
 void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDescriptorUpdateTemplateKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorUpdateTemplateKHR(device:%p, descriptorUpdateTemplate:%p, "
         "pAllocator:%p)",
@@ -21174,11 +24693,16 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     }
     uint32_t packetSize_vkDestroyDescriptorUpdateTemplateKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDescriptorUpdateTemplateKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDescriptorUpdateTemplateKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDescriptorUpdateTemplateKHR = OP_vkDestroyDescriptorUpdateTemplateKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDescriptorUpdateTemplateKHR, sizeof(uint32_t));
@@ -21220,6 +24744,16 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
 void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     VkDevice device, VkDescriptorSet descriptorSet,
     VkDescriptorUpdateTemplate descriptorUpdateTemplate, const void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUpdateDescriptorSetWithTemplateKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplateKHR(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, pData:%p)",
@@ -21256,11 +24790,16 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplateKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkUpdateDescriptorSetWithTemplateKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateKHR = OP_vkUpdateDescriptorSetWithTemplateKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplateKHR, sizeof(uint32_t));
@@ -21308,6 +24847,16 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(VkDevice device,
                                            const VkRenderPassCreateInfo2* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkRenderPass* pRenderPass, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateRenderPass2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass2KHR(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -21361,11 +24910,15 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(VkDevice device,
     }
     uint32_t packetSize_vkCreateRenderPass2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateRenderPass2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRenderPass2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRenderPass2KHR = OP_vkCreateRenderPass2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateRenderPass2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateRenderPass2KHR, sizeof(uint32_t));
@@ -21419,6 +24972,16 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(VkCommandBuffer commandBuffer,
                                          const VkRenderPassBeginInfo* pRenderPassBegin,
                                          const VkSubpassBeginInfo* pSubpassBeginInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginRenderPass2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBeginRenderPass2KHR(commandBuffer:%p, pRenderPassBegin:%p, pSubpassBeginInfo:%p)",
         commandBuffer, pRenderPassBegin, pSubpassBeginInfo);
@@ -21465,8 +25028,11 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(VkCommandBuffer commandBuffer,
                                  (VkSubpassBeginInfo*)(local_pSubpassBeginInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginRenderPass2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginRenderPass2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginRenderPass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginRenderPass2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginRenderPass2KHR = OP_vkCmdBeginRenderPass2KHR;
     memcpy(streamPtr, &opcode_vkCmdBeginRenderPass2KHR, sizeof(uint32_t));
@@ -21497,6 +25063,16 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdNextSubpass2KHR(VkCommandBuffer commandBuffer,
                                      const VkSubpassBeginInfo* pSubpassBeginInfo,
                                      const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdNextSubpass2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdNextSubpass2KHR(commandBuffer:%p, pSubpassBeginInfo:%p, pSubpassEndInfo:%p)",
         commandBuffer, pSubpassBeginInfo, pSubpassEndInfo);
@@ -21542,8 +25118,11 @@ void VkEncoder::vkCmdNextSubpass2KHR(VkCommandBuffer commandBuffer,
                                (VkSubpassEndInfo*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdNextSubpass2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdNextSubpass2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdNextSubpass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdNextSubpass2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdNextSubpass2KHR = OP_vkCmdNextSubpass2KHR;
     memcpy(streamPtr, &opcode_vkCmdNextSubpass2KHR, sizeof(uint32_t));
@@ -21572,6 +25151,16 @@ void VkEncoder::vkCmdNextSubpass2KHR(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdEndRenderPass2KHR(VkCommandBuffer commandBuffer,
                                        const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndRenderPass2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass2KHR(commandBuffer:%p, pSubpassEndInfo:%p)", commandBuffer,
                       pSubpassEndInfo);
     (void)doLock;
@@ -21602,8 +25191,11 @@ void VkEncoder::vkCmdEndRenderPass2KHR(VkCommandBuffer commandBuffer,
                                (VkSubpassEndInfo*)(local_pSubpassEndInfo), countPtr);
     }
     uint32_t packetSize_vkCmdEndRenderPass2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndRenderPass2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndRenderPass2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndRenderPass2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndRenderPass2KHR = OP_vkCmdEndRenderPass2KHR;
     memcpy(streamPtr, &opcode_vkCmdEndRenderPass2KHR, sizeof(uint32_t));
@@ -21631,6 +25223,16 @@ void VkEncoder::vkCmdEndRenderPass2KHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_shared_presentable_image
 VkResult VkEncoder::vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swapchain,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSwapchainStatusKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSwapchainStatusKHR(device:%p, swapchain:%p)", device, swapchain);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -21652,11 +25254,15 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swap
     }
     uint32_t packetSize_vkGetSwapchainStatusKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetSwapchainStatusKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainStatusKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainStatusKHR = OP_vkGetSwapchainStatusKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSwapchainStatusKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSwapchainStatusKHR, sizeof(uint32_t));
@@ -21690,6 +25296,17 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swap
 void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalFencePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalFencePropertiesKHR(physicalDevice:%p, pExternalFenceInfo:%p, "
         "pExternalFenceProperties:%p)",
@@ -21729,12 +25346,18 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR =
         OP_vkGetPhysicalDeviceExternalFencePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalFencePropertiesKHR, sizeof(uint32_t));
@@ -21775,6 +25398,16 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
 VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     VkDevice device, const VkImportFenceWin32HandleInfoKHR* pImportFenceWin32HandleInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkImportFenceWin32HandleKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkImportFenceWin32HandleKHR(device:%p, pImportFenceWin32HandleInfo:%p)",
                       device, pImportFenceWin32HandleInfo);
     (void)doLock;
@@ -21810,11 +25443,16 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     }
     uint32_t packetSize_vkImportFenceWin32HandleKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkImportFenceWin32HandleKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceWin32HandleKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportFenceWin32HandleKHR = OP_vkImportFenceWin32HandleKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkImportFenceWin32HandleKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkImportFenceWin32HandleKHR, sizeof(uint32_t));
@@ -21845,6 +25483,16 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
 VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     VkDevice device, const VkFenceGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetFenceWin32HandleKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetFenceWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -21880,11 +25528,15 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     }
     uint32_t packetSize_vkGetFenceWin32HandleKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetFenceWin32HandleKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceWin32HandleKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceWin32HandleKHR = OP_vkGetFenceWin32HandleKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetFenceWin32HandleKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetFenceWin32HandleKHR, sizeof(uint32_t));
@@ -21920,6 +25572,16 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
 VkResult VkEncoder::vkImportFenceFdKHR(VkDevice device,
                                        const VkImportFenceFdInfoKHR* pImportFenceFdInfo,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkImportFenceFdKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkImportFenceFdKHR(device:%p, pImportFenceFdInfo:%p)", device,
                       pImportFenceFdInfo);
     (void)doLock;
@@ -21952,11 +25614,15 @@ VkResult VkEncoder::vkImportFenceFdKHR(VkDevice device,
     }
     uint32_t packetSize_vkImportFenceFdKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkImportFenceFdKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportFenceFdKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportFenceFdKHR = OP_vkImportFenceFdKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkImportFenceFdKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkImportFenceFdKHR, sizeof(uint32_t));
@@ -21986,6 +25652,16 @@ VkResult VkEncoder::vkImportFenceFdKHR(VkDevice device,
 
 VkResult VkEncoder::vkGetFenceFdKHR(VkDevice device, const VkFenceGetFdInfoKHR* pGetFdInfo,
                                     int* pFd, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetFenceFdKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetFenceFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo, pFd);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22016,11 +25692,14 @@ VkResult VkEncoder::vkGetFenceFdKHR(VkDevice device, const VkFenceGetFdInfoKHR* 
         *countPtr += sizeof(int);
     }
     uint32_t packetSize_vkGetFenceFdKHR = 4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog) annotations->insert({{"packetSize", std::to_string(packetSize_vkGetFenceFdKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetFenceFdKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetFenceFdKHR = OP_vkGetFenceFdKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetFenceFdKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetFenceFdKHR, sizeof(uint32_t));
@@ -22056,6 +25735,18 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCounters
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t* pCounterCount,
     VkPerformanceCounterKHR* pCounters, VkPerformanceCounterDescriptionKHR* pCounterDescriptions,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(
+                  *mHealthMonitor,
+                  "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(physicalDevice:%p, "
         "queueFamilyIndex:%d, pCounterCount:%p, pCounters:%p, pCounterDescriptions:%p)",
@@ -22106,13 +25797,20 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCounters
     }
     uint32_t packetSize_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(
+                  packetSize_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR =
         OP_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR,
            sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
@@ -22235,6 +25933,18 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
     VkPhysicalDevice physicalDevice,
     const VkQueryPoolPerformanceCreateInfoKHR* pPerformanceQueryCreateInfo, uint32_t* pNumPasses,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(
+                  *mHealthMonitor,
+                  "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(physicalDevice:%p, "
         "pPerformanceQueryCreateInfo:%p, pNumPasses:%p)",
@@ -22273,13 +25983,19 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR =
         OP_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR,
            sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
@@ -22312,6 +26028,16 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
 VkResult VkEncoder::vkAcquireProfilingLockKHR(VkDevice device,
                                               const VkAcquireProfilingLockInfoKHR* pInfo,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireProfilingLockKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireProfilingLockKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22344,11 +26070,15 @@ VkResult VkEncoder::vkAcquireProfilingLockKHR(VkDevice device,
     }
     uint32_t packetSize_vkAcquireProfilingLockKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireProfilingLockKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireProfilingLockKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireProfilingLockKHR = OP_vkAcquireProfilingLockKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireProfilingLockKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireProfilingLockKHR, sizeof(uint32_t));
@@ -22377,6 +26107,16 @@ VkResult VkEncoder::vkAcquireProfilingLockKHR(VkDevice device,
 }
 
 void VkEncoder::vkReleaseProfilingLockKHR(VkDevice device, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkReleaseProfilingLockKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkReleaseProfilingLockKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22394,11 +26134,15 @@ void VkEncoder::vkReleaseProfilingLockKHR(VkDevice device, uint32_t doLock) {
     }
     uint32_t packetSize_vkReleaseProfilingLockKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkReleaseProfilingLockKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkReleaseProfilingLockKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkReleaseProfilingLockKHR = OP_vkReleaseProfilingLockKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkReleaseProfilingLockKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkReleaseProfilingLockKHR, sizeof(uint32_t));
@@ -22428,6 +26172,17 @@ void VkEncoder::vkReleaseProfilingLockKHR(VkDevice device, uint32_t doLock) {
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     VkSurfaceCapabilities2KHR* pSurfaceCapabilities, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfaceCapabilities2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilities2KHR(physicalDevice:%p, pSurfaceInfo:%p, "
         "pSurfaceCapabilities:%p)",
@@ -22467,12 +26222,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR =
         OP_vkGetPhysicalDeviceSurfaceCapabilities2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilities2KHR, sizeof(uint32_t));
@@ -22512,6 +26273,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     uint32_t* pSurfaceFormatCount, VkSurfaceFormat2KHR* pSurfaceFormats, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfaceFormats2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceFormats2KHR(physicalDevice:%p, pSurfaceInfo:%p, "
         "pSurfaceFormatCount:%p, pSurfaceFormats:%p)",
@@ -22564,12 +26336,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceFormats2KHR =
         OP_vkGetPhysicalDeviceSurfaceFormats2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceFormats2KHR, sizeof(uint32_t));
@@ -22657,6 +26434,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice ph
                                                              uint32_t* pPropertyCount,
                                                              VkDisplayProperties2KHR* pProperties,
                                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceDisplayProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayProperties2KHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -22693,12 +26481,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice ph
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceDisplayProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayProperties2KHR =
         OP_vkGetPhysicalDeviceDisplayProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceDisplayProperties2KHR, sizeof(uint32_t));
@@ -22778,6 +26571,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice ph
 VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkDisplayPlaneProperties2KHR* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceDisplayPlaneProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPlaneProperties2KHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -22814,12 +26618,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR =
         OP_vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceDisplayPlaneProperties2KHR, sizeof(uint32_t));
@@ -22901,6 +26711,16 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevi
                                                    VkDisplayKHR display, uint32_t* pPropertyCount,
                                                    VkDisplayModeProperties2KHR* pProperties,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDisplayModeProperties2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDisplayModeProperties2KHR(physicalDevice:%p, display:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -22941,11 +26761,16 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevi
     }
     uint32_t packetSize_vkGetDisplayModeProperties2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDisplayModeProperties2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayModeProperties2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayModeProperties2KHR = OP_vkGetDisplayModeProperties2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDisplayModeProperties2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDisplayModeProperties2KHR, sizeof(uint32_t));
@@ -23030,6 +26855,16 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevi
 VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     VkPhysicalDevice physicalDevice, const VkDisplayPlaneInfo2KHR* pDisplayPlaneInfo,
     VkDisplayPlaneCapabilities2KHR* pCapabilities, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDisplayPlaneCapabilities2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneCapabilities2KHR(physicalDevice:%p, pDisplayPlaneInfo:%p, "
         "pCapabilities:%p)",
@@ -23067,11 +26902,16 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     }
     uint32_t packetSize_vkGetDisplayPlaneCapabilities2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDisplayPlaneCapabilities2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDisplayPlaneCapabilities2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDisplayPlaneCapabilities2KHR = OP_vkGetDisplayPlaneCapabilities2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDisplayPlaneCapabilities2KHR, sizeof(uint32_t));
@@ -23120,6 +26960,16 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(VkDevice device,
                                                  const VkImageMemoryRequirementsInfo2* pInfo,
                                                  VkMemoryRequirements2* pMemoryRequirements,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageMemoryRequirements2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageMemoryRequirements2KHR(device:%p, pInfo:%p, pMemoryRequirements:%p)", device,
         pInfo, pMemoryRequirements);
@@ -23156,11 +27006,16 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(VkDevice device,
     }
     uint32_t packetSize_vkGetImageMemoryRequirements2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageMemoryRequirements2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageMemoryRequirements2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageMemoryRequirements2KHR = OP_vkGetImageMemoryRequirements2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageMemoryRequirements2KHR, sizeof(uint32_t));
@@ -23198,6 +27053,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(VkDevice device,
                                                   const VkBufferMemoryRequirementsInfo2* pInfo,
                                                   VkMemoryRequirements2* pMemoryRequirements,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferMemoryRequirements2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetBufferMemoryRequirements2KHR(device:%p, pInfo:%p, pMemoryRequirements:%p)", device,
         pInfo, pMemoryRequirements);
@@ -23234,11 +27099,16 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferMemoryRequirements2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferMemoryRequirements2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferMemoryRequirements2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferMemoryRequirements2KHR = OP_vkGetBufferMemoryRequirements2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferMemoryRequirements2KHR, sizeof(uint32_t));
@@ -23276,6 +27146,17 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     VkDevice device, const VkImageSparseMemoryRequirementsInfo2* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetImageSparseMemoryRequirements2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements2KHR(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -23329,12 +27210,17 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     }
     uint32_t packetSize_vkGetImageSparseMemoryRequirements2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageSparseMemoryRequirements2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageSparseMemoryRequirements2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageSparseMemoryRequirements2KHR =
         OP_vkGetImageSparseMemoryRequirements2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageSparseMemoryRequirements2KHR, sizeof(uint32_t));
@@ -23424,6 +27310,16 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     VkDevice device, const VkSamplerYcbcrConversionCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSamplerYcbcrConversion* pYcbcrConversion,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateSamplerYcbcrConversionKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateSamplerYcbcrConversionKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pYcbcrConversion:%p)",
@@ -23480,11 +27376,16 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     }
     uint32_t packetSize_vkCreateSamplerYcbcrConversionKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateSamplerYcbcrConversionKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateSamplerYcbcrConversionKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateSamplerYcbcrConversionKHR = OP_vkCreateSamplerYcbcrConversionKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateSamplerYcbcrConversionKHR, sizeof(uint32_t));
@@ -23538,6 +27439,16 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(VkDevice device,
                                                    VkSamplerYcbcrConversion ycbcrConversion,
                                                    const VkAllocationCallbacks* pAllocator,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroySamplerYcbcrConversionKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroySamplerYcbcrConversionKHR(device:%p, ycbcrConversion:%p, pAllocator:%p)", device,
         ycbcrConversion, pAllocator);
@@ -23579,11 +27490,16 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(VkDevice device,
     }
     uint32_t packetSize_vkDestroySamplerYcbcrConversionKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroySamplerYcbcrConversionKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroySamplerYcbcrConversionKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroySamplerYcbcrConversionKHR = OP_vkDestroySamplerYcbcrConversionKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroySamplerYcbcrConversionKHR, sizeof(uint32_t));
@@ -23627,6 +27543,16 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(VkDevice device,
 VkResult VkEncoder::vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCount,
                                            const VkBindBufferMemoryInfo* pBindInfos,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindBufferMemory2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindBufferMemory2KHR(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -23668,11 +27594,15 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCou
     }
     uint32_t packetSize_vkBindBufferMemory2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindBufferMemory2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindBufferMemory2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindBufferMemory2KHR = OP_vkBindBufferMemory2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindBufferMemory2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindBufferMemory2KHR, sizeof(uint32_t));
@@ -23707,6 +27637,16 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCou
 VkResult VkEncoder::vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCount,
                                           const VkBindImageMemoryInfo* pBindInfos,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindImageMemory2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBindImageMemory2KHR(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -23748,11 +27688,15 @@ VkResult VkEncoder::vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCoun
     }
     uint32_t packetSize_vkBindImageMemory2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkBindImageMemory2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindImageMemory2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindImageMemory2KHR = OP_vkBindImageMemory2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindImageMemory2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindImageMemory2KHR, sizeof(uint32_t));
@@ -23791,6 +27735,16 @@ VkResult VkEncoder::vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCoun
 void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     VkDevice device, const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
     VkDescriptorSetLayoutSupport* pSupport, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDescriptorSetLayoutSupportKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDescriptorSetLayoutSupportKHR(device:%p, pCreateInfo:%p, pSupport:%p)",
                       device, pCreateInfo, pSupport);
     (void)doLock;
@@ -23827,11 +27781,16 @@ void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     }
     uint32_t packetSize_vkGetDescriptorSetLayoutSupportKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDescriptorSetLayoutSupportKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDescriptorSetLayoutSupportKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDescriptorSetLayoutSupportKHR = OP_vkGetDescriptorSetLayoutSupportKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDescriptorSetLayoutSupportKHR, sizeof(uint32_t));
@@ -23871,6 +27830,16 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(VkCommandBuffer commandBuffer, VkBuffe
                                           VkDeviceSize offset, VkBuffer countBuffer,
                                           VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                           uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndirectCountKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCountKHR(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -23910,8 +27879,11 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(VkCommandBuffer commandBuffer, VkBuffe
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectCountKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndirectCountKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectCountKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectCountKHR = OP_vkCmdDrawIndirectCountKHR;
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectCountKHR, sizeof(uint32_t));
@@ -23954,6 +27926,16 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(VkCommandBuffer commandBuffer, 
                                                  VkDeviceSize countBufferOffset,
                                                  uint32_t maxDrawCount, uint32_t stride,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndexedIndirectCountKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCountKHR(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -23993,8 +27975,12 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(VkCommandBuffer commandBuffer, 
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirectCountKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawIndexedIndirectCountKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirectCountKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirectCountKHR = OP_vkCmdDrawIndexedIndirectCountKHR;
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirectCountKHR, sizeof(uint32_t));
@@ -24052,6 +28038,16 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(VkCommandBuffer commandBuffer, 
 #ifdef VK_KHR_timeline_semaphore
 VkResult VkEncoder::vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore semaphore,
                                                   uint64_t* pValue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSemaphoreCounterValueKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSemaphoreCounterValueKHR(device:%p, semaphore:%p, pValue:%p)", device,
                       semaphore, pValue);
     (void)doLock;
@@ -24075,11 +28071,16 @@ VkResult VkEncoder::vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore s
     }
     uint32_t packetSize_vkGetSemaphoreCounterValueKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetSemaphoreCounterValueKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreCounterValueKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreCounterValueKHR = OP_vkGetSemaphoreCounterValueKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSemaphoreCounterValueKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSemaphoreCounterValueKHR, sizeof(uint32_t));
@@ -24113,6 +28114,16 @@ VkResult VkEncoder::vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore s
 
 VkResult VkEncoder::vkWaitSemaphoresKHR(VkDevice device, const VkSemaphoreWaitInfo* pWaitInfo,
                                         uint64_t timeout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkWaitSemaphoresKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkWaitSemaphoresKHR(device:%p, pWaitInfo:%p, timeout:%ld)", device,
                       pWaitInfo, timeout);
     (void)doLock;
@@ -24147,11 +28158,15 @@ VkResult VkEncoder::vkWaitSemaphoresKHR(VkDevice device, const VkSemaphoreWaitIn
     }
     uint32_t packetSize_vkWaitSemaphoresKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkWaitSemaphoresKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkWaitSemaphoresKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWaitSemaphoresKHR = OP_vkWaitSemaphoresKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkWaitSemaphoresKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkWaitSemaphoresKHR, sizeof(uint32_t));
@@ -24182,6 +28197,16 @@ VkResult VkEncoder::vkWaitSemaphoresKHR(VkDevice device, const VkSemaphoreWaitIn
 
 VkResult VkEncoder::vkSignalSemaphoreKHR(VkDevice device, const VkSemaphoreSignalInfo* pSignalInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSignalSemaphoreKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSignalSemaphoreKHR(device:%p, pSignalInfo:%p)", device, pSignalInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24213,11 +28238,15 @@ VkResult VkEncoder::vkSignalSemaphoreKHR(VkDevice device, const VkSemaphoreSigna
     }
     uint32_t packetSize_vkSignalSemaphoreKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSignalSemaphoreKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSignalSemaphoreKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSignalSemaphoreKHR = OP_vkSignalSemaphoreKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSignalSemaphoreKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSignalSemaphoreKHR, sizeof(uint32_t));
@@ -24254,6 +28283,17 @@ VkResult VkEncoder::vkSignalSemaphoreKHR(VkDevice device, const VkSemaphoreSigna
 VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
     VkPhysicalDevice physicalDevice, uint32_t* pFragmentShadingRateCount,
     VkPhysicalDeviceFragmentShadingRateKHR* pFragmentShadingRates, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceFragmentShadingRatesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFragmentShadingRatesKHR(physicalDevice:%p, "
         "pFragmentShadingRateCount:%p, pFragmentShadingRates:%p)",
@@ -24291,12 +28331,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
     }
     uint32_t packetSize_vkGetPhysicalDeviceFragmentShadingRatesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceFragmentShadingRatesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceFragmentShadingRatesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceFragmentShadingRatesKHR =
         OP_vkGetPhysicalDeviceFragmentShadingRatesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceFragmentShadingRatesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceFragmentShadingRatesKHR, sizeof(uint32_t));
@@ -24380,6 +28426,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
 void VkEncoder::vkCmdSetFragmentShadingRateKHR(
     VkCommandBuffer commandBuffer, const VkExtent2D* pFragmentSize,
     const VkFragmentShadingRateCombinerOpKHR combinerOps[2], uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetFragmentShadingRateKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetFragmentShadingRateKHR(commandBuffer:%p, pFragmentSize:%p)",
                       commandBuffer, pFragmentSize);
     (void)doLock;
@@ -24412,8 +28468,12 @@ void VkEncoder::vkCmdSetFragmentShadingRateKHR(
         *countPtr += 2 * sizeof(VkFragmentShadingRateCombinerOpKHR);
     }
     uint32_t packetSize_vkCmdSetFragmentShadingRateKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetFragmentShadingRateKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetFragmentShadingRateKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetFragmentShadingRateKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetFragmentShadingRateKHR = OP_vkCmdSetFragmentShadingRateKHR;
     memcpy(streamPtr, &opcode_vkCmdSetFragmentShadingRateKHR, sizeof(uint32_t));
@@ -24450,6 +28510,16 @@ void VkEncoder::vkCmdSetFragmentShadingRateKHR(
 #ifdef VK_KHR_present_wait
 VkResult VkEncoder::vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchain,
                                         uint64_t presentId, uint64_t timeout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkWaitForPresentKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkWaitForPresentKHR(device:%p, swapchain:%p, presentId:%ld, timeout:%ld)",
                       device, swapchain, presentId, timeout);
     (void)doLock;
@@ -24478,11 +28548,15 @@ VkResult VkEncoder::vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchai
     }
     uint32_t packetSize_vkWaitForPresentKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkWaitForPresentKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkWaitForPresentKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWaitForPresentKHR = OP_vkWaitForPresentKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkWaitForPresentKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkWaitForPresentKHR, sizeof(uint32_t));
@@ -24522,6 +28596,16 @@ VkResult VkEncoder::vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchai
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferDeviceAddressKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddressKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24553,11 +28637,16 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferDeviceAddressKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferDeviceAddressKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferDeviceAddressKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferDeviceAddressKHR = OP_vkGetBufferDeviceAddressKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferDeviceAddressKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferDeviceAddressKHR, sizeof(uint32_t));
@@ -24588,6 +28677,16 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(VkDevice device,
 uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferOpaqueCaptureAddressKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferOpaqueCaptureAddressKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24619,11 +28718,16 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferOpaqueCaptureAddressKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferOpaqueCaptureAddressKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferOpaqueCaptureAddressKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferOpaqueCaptureAddressKHR = OP_vkGetBufferOpaqueCaptureAddressKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferOpaqueCaptureAddressKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferOpaqueCaptureAddressKHR, sizeof(uint32_t));
@@ -24653,6 +28757,17 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(VkDevice device,
 
 uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddressKHR(
     VkDevice device, const VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceMemoryOpaqueCaptureAddressKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeviceMemoryOpaqueCaptureAddressKHR(device:%p, pInfo:%p)", device,
                       pInfo);
     (void)doLock;
@@ -24687,12 +28802,17 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddressKHR(
     }
     uint32_t packetSize_vkGetDeviceMemoryOpaqueCaptureAddressKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceMemoryOpaqueCaptureAddressKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceMemoryOpaqueCaptureAddressKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceMemoryOpaqueCaptureAddressKHR =
         OP_vkGetDeviceMemoryOpaqueCaptureAddressKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceMemoryOpaqueCaptureAddressKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceMemoryOpaqueCaptureAddressKHR, sizeof(uint32_t));
@@ -24726,6 +28846,16 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(VkDevice device,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  VkDeferredOperationKHR* pDeferredOperation,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDeferredOperationKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDeferredOperationKHR(device:%p, pAllocator:%p, pDeferredOperation:%p)", device,
         pAllocator, pDeferredOperation);
@@ -24764,11 +28894,16 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(VkDevice device,
     }
     uint32_t packetSize_vkCreateDeferredOperationKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDeferredOperationKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDeferredOperationKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDeferredOperationKHR = OP_vkCreateDeferredOperationKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDeferredOperationKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDeferredOperationKHR, sizeof(uint32_t));
@@ -24811,6 +28946,16 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(VkDevice device,
 void VkEncoder::vkDestroyDeferredOperationKHR(VkDevice device, VkDeferredOperationKHR operation,
                                               const VkAllocationCallbacks* pAllocator,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDeferredOperationKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyDeferredOperationKHR(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -24850,11 +28995,16 @@ void VkEncoder::vkDestroyDeferredOperationKHR(VkDevice device, VkDeferredOperati
     }
     uint32_t packetSize_vkDestroyDeferredOperationKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDeferredOperationKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDeferredOperationKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDeferredOperationKHR = OP_vkDestroyDeferredOperationKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDeferredOperationKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDeferredOperationKHR, sizeof(uint32_t));
@@ -24894,6 +29044,17 @@ void VkEncoder::vkDestroyDeferredOperationKHR(VkDevice device, VkDeferredOperati
 uint32_t VkEncoder::vkGetDeferredOperationMaxConcurrencyKHR(VkDevice device,
                                                             VkDeferredOperationKHR operation,
                                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeferredOperationMaxConcurrencyKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeferredOperationMaxConcurrencyKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24914,12 +29075,17 @@ uint32_t VkEncoder::vkGetDeferredOperationMaxConcurrencyKHR(VkDevice device,
     }
     uint32_t packetSize_vkGetDeferredOperationMaxConcurrencyKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeferredOperationMaxConcurrencyKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeferredOperationMaxConcurrencyKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeferredOperationMaxConcurrencyKHR =
         OP_vkGetDeferredOperationMaxConcurrencyKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeferredOperationMaxConcurrencyKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeferredOperationMaxConcurrencyKHR, sizeof(uint32_t));
@@ -24951,6 +29117,16 @@ uint32_t VkEncoder::vkGetDeferredOperationMaxConcurrencyKHR(VkDevice device,
 VkResult VkEncoder::vkGetDeferredOperationResultKHR(VkDevice device,
                                                     VkDeferredOperationKHR operation,
                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDeferredOperationResultKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDeferredOperationResultKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24971,11 +29147,16 @@ VkResult VkEncoder::vkGetDeferredOperationResultKHR(VkDevice device,
     }
     uint32_t packetSize_vkGetDeferredOperationResultKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeferredOperationResultKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeferredOperationResultKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeferredOperationResultKHR = OP_vkGetDeferredOperationResultKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeferredOperationResultKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeferredOperationResultKHR, sizeof(uint32_t));
@@ -25006,6 +29187,16 @@ VkResult VkEncoder::vkGetDeferredOperationResultKHR(VkDevice device,
 
 VkResult VkEncoder::vkDeferredOperationJoinKHR(VkDevice device, VkDeferredOperationKHR operation,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDeferredOperationJoinKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDeferredOperationJoinKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -25026,11 +29217,16 @@ VkResult VkEncoder::vkDeferredOperationJoinKHR(VkDevice device, VkDeferredOperat
     }
     uint32_t packetSize_vkDeferredOperationJoinKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDeferredOperationJoinKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDeferredOperationJoinKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDeferredOperationJoinKHR = OP_vkDeferredOperationJoinKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDeferredOperationJoinKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDeferredOperationJoinKHR, sizeof(uint32_t));
@@ -25064,6 +29260,16 @@ VkResult VkEncoder::vkDeferredOperationJoinKHR(VkDevice device, VkDeferredOperat
 VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
     VkDevice device, const VkPipelineInfoKHR* pPipelineInfo, uint32_t* pExecutableCount,
     VkPipelineExecutablePropertiesKHR* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPipelineExecutablePropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutablePropertiesKHR(device:%p, pPipelineInfo:%p, pExecutableCount:%p, "
         "pProperties:%p)",
@@ -25113,11 +29319,16 @@ VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
     }
     uint32_t packetSize_vkGetPipelineExecutablePropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPipelineExecutablePropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPipelineExecutablePropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPipelineExecutablePropertiesKHR = OP_vkGetPipelineExecutablePropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPipelineExecutablePropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPipelineExecutablePropertiesKHR, sizeof(uint32_t));
@@ -25200,6 +29411,16 @@ VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
 VkResult VkEncoder::vkGetPipelineExecutableStatisticsKHR(
     VkDevice device, const VkPipelineExecutableInfoKHR* pExecutableInfo, uint32_t* pStatisticCount,
     VkPipelineExecutableStatisticKHR* pStatistics, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPipelineExecutableStatisticsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutableStatisticsKHR(device:%p, pExecutableInfo:%p, pStatisticCount:%p, "
         "pStatistics:%p)",
@@ -25251,11 +29472,16 @@ VkResult VkEncoder::vkGetPipelineExecutableStatisticsKHR(
     }
     uint32_t packetSize_vkGetPipelineExecutableStatisticsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPipelineExecutableStatisticsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPipelineExecutableStatisticsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPipelineExecutableStatisticsKHR = OP_vkGetPipelineExecutableStatisticsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPipelineExecutableStatisticsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPipelineExecutableStatisticsKHR, sizeof(uint32_t));
@@ -25340,6 +29566,17 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
     VkDevice device, const VkPipelineExecutableInfoKHR* pExecutableInfo,
     uint32_t* pInternalRepresentationCount,
     VkPipelineExecutableInternalRepresentationKHR* pInternalRepresentations, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPipelineExecutableInternalRepresentationsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutableInternalRepresentationsKHR(device:%p, pExecutableInfo:%p, "
         "pInternalRepresentationCount:%p, pInternalRepresentations:%p)",
@@ -25393,13 +29630,19 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
     }
     uint32_t packetSize_vkGetPipelineExecutableInternalRepresentationsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPipelineExecutableInternalRepresentationsKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPipelineExecutableInternalRepresentationsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPipelineExecutableInternalRepresentationsKHR =
         OP_vkGetPipelineExecutableInternalRepresentationsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPipelineExecutableInternalRepresentationsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPipelineExecutableInternalRepresentationsKHR,
@@ -25499,6 +29742,16 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
 #ifdef VK_KHR_video_encode_queue
 void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
                                     const VkVideoEncodeInfoKHR* pEncodeInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEncodeVideoKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEncodeVideoKHR(commandBuffer:%p, pEncodeInfo:%p)", commandBuffer,
                       pEncodeInfo);
     (void)doLock;
@@ -25529,8 +29782,11 @@ void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
                                    (VkVideoEncodeInfoKHR*)(local_pEncodeInfo), countPtr);
     }
     uint32_t packetSize_vkCmdEncodeVideoKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEncodeVideoKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEncodeVideoKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEncodeVideoKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEncodeVideoKHR = OP_vkCmdEncodeVideoKHR;
     memcpy(streamPtr, &opcode_vkCmdEncodeVideoKHR, sizeof(uint32_t));
@@ -25558,6 +29814,16 @@ void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_synchronization2
 void VkEncoder::vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
                                   const VkDependencyInfoKHR* pDependencyInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetEvent2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetEvent2KHR(commandBuffer:%p, event:%p, pDependencyInfo:%p)",
                       commandBuffer, event, pDependencyInfo);
     (void)doLock;
@@ -25593,8 +29859,11 @@ void VkEncoder::vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
                                   (VkDependencyInfoKHR*)(local_pDependencyInfo), countPtr);
     }
     uint32_t packetSize_vkCmdSetEvent2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetEvent2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetEvent2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetEvent2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetEvent2KHR = OP_vkCmdSetEvent2KHR;
     memcpy(streamPtr, &opcode_vkCmdSetEvent2KHR, sizeof(uint32_t));
@@ -25625,6 +29894,16 @@ void VkEncoder::vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
 
 void VkEncoder::vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
                                     VkPipelineStageFlags2KHR stageMask, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdResetEvent2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdResetEvent2KHR(commandBuffer:%p, event:%p)", commandBuffer, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -25648,8 +29927,11 @@ void VkEncoder::vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event
         *countPtr += sizeof(VkPipelineStageFlags2KHR);
     }
     uint32_t packetSize_vkCmdResetEvent2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdResetEvent2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResetEvent2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResetEvent2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResetEvent2KHR = OP_vkCmdResetEvent2KHR;
     memcpy(streamPtr, &opcode_vkCmdResetEvent2KHR, sizeof(uint32_t));
@@ -25681,6 +29963,16 @@ void VkEncoder::vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event
 void VkEncoder::vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t eventCount,
                                     const VkEvent* pEvents,
                                     const VkDependencyInfoKHR* pDependencyInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWaitEvents2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWaitEvents2KHR(commandBuffer:%p, eventCount:%d, pEvents:%p, pDependencyInfos:%p)",
         commandBuffer, eventCount, pEvents, pDependencyInfos);
@@ -25728,8 +30020,11 @@ void VkEncoder::vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t even
         }
     }
     uint32_t packetSize_vkCmdWaitEvents2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdWaitEvents2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWaitEvents2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWaitEvents2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWaitEvents2KHR = OP_vkCmdWaitEvents2KHR;
     memcpy(streamPtr, &opcode_vkCmdWaitEvents2KHR, sizeof(uint32_t));
@@ -25769,6 +30064,16 @@ void VkEncoder::vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t even
 void VkEncoder::vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer,
                                          const VkDependencyInfoKHR* pDependencyInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdPipelineBarrier2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdPipelineBarrier2KHR(commandBuffer:%p, pDependencyInfo:%p)",
                       commandBuffer, pDependencyInfo);
     (void)doLock;
@@ -25800,8 +30105,11 @@ void VkEncoder::vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer,
                                   (VkDependencyInfoKHR*)(local_pDependencyInfo), countPtr);
     }
     uint32_t packetSize_vkCmdPipelineBarrier2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdPipelineBarrier2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPipelineBarrier2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPipelineBarrier2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPipelineBarrier2KHR = OP_vkCmdPipelineBarrier2KHR;
     memcpy(streamPtr, &opcode_vkCmdPipelineBarrier2KHR, sizeof(uint32_t));
@@ -25829,6 +30137,16 @@ void VkEncoder::vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer,
                                         VkPipelineStageFlags2KHR stage, VkQueryPool queryPool,
                                         uint32_t query, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWriteTimestamp2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdWriteTimestamp2KHR(commandBuffer:%p, queryPool:%p, query:%d)",
                       commandBuffer, queryPool, query);
     (void)doLock;
@@ -25856,8 +30174,11 @@ void VkEncoder::vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteTimestamp2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdWriteTimestamp2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteTimestamp2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteTimestamp2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteTimestamp2KHR = OP_vkCmdWriteTimestamp2KHR;
     memcpy(streamPtr, &opcode_vkCmdWriteTimestamp2KHR, sizeof(uint32_t));
@@ -25891,6 +30212,16 @@ void VkEncoder::vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer,
 VkResult VkEncoder::vkQueueSubmit2KHR(VkQueue queue, uint32_t submitCount,
                                       const VkSubmitInfo2KHR* pSubmits, VkFence fence,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueSubmit2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueSubmit2KHR(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)", queue,
                       submitCount, pSubmits, fence);
     (void)doLock;
@@ -25936,11 +30267,15 @@ VkResult VkEncoder::vkQueueSubmit2KHR(VkQueue queue, uint32_t submitCount,
     }
     uint32_t packetSize_vkQueueSubmit2KHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueSubmit2KHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmit2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSubmit2KHR = OP_vkQueueSubmit2KHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSubmit2KHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSubmit2KHR, sizeof(uint32_t));
@@ -25979,6 +30314,16 @@ void VkEncoder::vkCmdWriteBufferMarker2AMD(VkCommandBuffer commandBuffer,
                                            VkPipelineStageFlags2KHR stage, VkBuffer dstBuffer,
                                            VkDeviceSize dstOffset, uint32_t marker,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWriteBufferMarker2AMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWriteBufferMarker2AMD(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, marker:%d)",
         commandBuffer, dstBuffer, dstOffset, marker);
@@ -26010,8 +30355,12 @@ void VkEncoder::vkCmdWriteBufferMarker2AMD(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteBufferMarker2AMD = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdWriteBufferMarker2AMD)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteBufferMarker2AMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteBufferMarker2AMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteBufferMarker2AMD = OP_vkCmdWriteBufferMarker2AMD;
     memcpy(streamPtr, &opcode_vkCmdWriteBufferMarker2AMD, sizeof(uint32_t));
@@ -26046,6 +30395,16 @@ void VkEncoder::vkCmdWriteBufferMarker2AMD(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t* pCheckpointDataCount,
                                             VkCheckpointData2NV* pCheckpointData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetQueueCheckpointData2NV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetQueueCheckpointData2NV(queue:%p, pCheckpointDataCount:%p, pCheckpointData:%p)", queue,
         pCheckpointDataCount, pCheckpointData);
@@ -26081,11 +30440,16 @@ void VkEncoder::vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t* pCheckpoint
     }
     uint32_t packetSize_vkGetQueueCheckpointData2NV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetQueueCheckpointData2NV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueueCheckpointData2NV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetQueueCheckpointData2NV = OP_vkGetQueueCheckpointData2NV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetQueueCheckpointData2NV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetQueueCheckpointData2NV, sizeof(uint32_t));
@@ -26169,6 +30533,16 @@ void VkEncoder::vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t* pCheckpoint
 #ifdef VK_KHR_copy_commands2
 void VkEncoder::vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer,
                                     const VkCopyBufferInfo2KHR* pCopyBufferInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyBuffer2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyBuffer2KHR(commandBuffer:%p, pCopyBufferInfo:%p)", commandBuffer,
                       pCopyBufferInfo);
     (void)doLock;
@@ -26200,8 +30574,11 @@ void VkEncoder::vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer,
                                    (VkCopyBufferInfo2KHR*)(local_pCopyBufferInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyBuffer2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyBuffer2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBuffer2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBuffer2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBuffer2KHR = OP_vkCmdCopyBuffer2KHR;
     memcpy(streamPtr, &opcode_vkCmdCopyBuffer2KHR, sizeof(uint32_t));
@@ -26228,6 +30605,16 @@ void VkEncoder::vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer,
                                    const VkCopyImageInfo2KHR* pCopyImageInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyImage2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyImage2KHR(commandBuffer:%p, pCopyImageInfo:%p)", commandBuffer,
                       pCopyImageInfo);
     (void)doLock;
@@ -26258,8 +30645,11 @@ void VkEncoder::vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer,
                                   (VkCopyImageInfo2KHR*)(local_pCopyImageInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyImage2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCopyImage2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImage2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImage2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImage2KHR = OP_vkCmdCopyImage2KHR;
     memcpy(streamPtr, &opcode_vkCmdCopyImage2KHR, sizeof(uint32_t));
@@ -26286,6 +30676,16 @@ void VkEncoder::vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdCopyBufferToImage2KHR(
     VkCommandBuffer commandBuffer, const VkCopyBufferToImageInfo2KHR* pCopyBufferToImageInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyBufferToImage2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyBufferToImage2KHR(commandBuffer:%p, pCopyBufferToImageInfo:%p)",
                       commandBuffer, pCopyBufferToImageInfo);
     (void)doLock;
@@ -26319,8 +30719,12 @@ void VkEncoder::vkCmdCopyBufferToImage2KHR(
             (VkCopyBufferToImageInfo2KHR*)(local_pCopyBufferToImageInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyBufferToImage2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyBufferToImage2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyBufferToImage2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyBufferToImage2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyBufferToImage2KHR = OP_vkCmdCopyBufferToImage2KHR;
     memcpy(streamPtr, &opcode_vkCmdCopyBufferToImage2KHR, sizeof(uint32_t));
@@ -26348,6 +30752,16 @@ void VkEncoder::vkCmdCopyBufferToImage2KHR(
 void VkEncoder::vkCmdCopyImageToBuffer2KHR(
     VkCommandBuffer commandBuffer, const VkCopyImageToBufferInfo2KHR* pCopyImageToBufferInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyImageToBuffer2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyImageToBuffer2KHR(commandBuffer:%p, pCopyImageToBufferInfo:%p)",
                       commandBuffer, pCopyImageToBufferInfo);
     (void)doLock;
@@ -26381,8 +30795,12 @@ void VkEncoder::vkCmdCopyImageToBuffer2KHR(
             (VkCopyImageToBufferInfo2KHR*)(local_pCopyImageToBufferInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyImageToBuffer2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyImageToBuffer2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyImageToBuffer2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyImageToBuffer2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyImageToBuffer2KHR = OP_vkCmdCopyImageToBuffer2KHR;
     memcpy(streamPtr, &opcode_vkCmdCopyImageToBuffer2KHR, sizeof(uint32_t));
@@ -26409,6 +30827,16 @@ void VkEncoder::vkCmdCopyImageToBuffer2KHR(
 
 void VkEncoder::vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer,
                                    const VkBlitImageInfo2KHR* pBlitImageInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBlitImage2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBlitImage2KHR(commandBuffer:%p, pBlitImageInfo:%p)", commandBuffer,
                       pBlitImageInfo);
     (void)doLock;
@@ -26439,8 +30867,11 @@ void VkEncoder::vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer,
                                   (VkBlitImageInfo2KHR*)(local_pBlitImageInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBlitImage2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBlitImage2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBlitImage2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBlitImage2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBlitImage2KHR = OP_vkCmdBlitImage2KHR;
     memcpy(streamPtr, &opcode_vkCmdBlitImage2KHR, sizeof(uint32_t));
@@ -26467,6 +30898,16 @@ void VkEncoder::vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer,
                                       const VkResolveImageInfo2KHR* pResolveImageInfo,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdResolveImage2KHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdResolveImage2KHR(commandBuffer:%p, pResolveImageInfo:%p)",
                       commandBuffer, pResolveImageInfo);
     (void)doLock;
@@ -26498,8 +30939,11 @@ void VkEncoder::vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer,
                                      (VkResolveImageInfo2KHR*)(local_pResolveImageInfo), countPtr);
     }
     uint32_t packetSize_vkCmdResolveImage2KHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdResolveImage2KHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdResolveImage2KHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdResolveImage2KHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdResolveImage2KHR = OP_vkCmdResolveImage2KHR;
     memcpy(streamPtr, &opcode_vkCmdResolveImage2KHR, sizeof(uint32_t));
@@ -26531,6 +30975,17 @@ void VkEncoder::vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
     VkDevice device, const VkDeviceBufferMemoryRequirementsKHR* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceBufferMemoryRequirementsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceBufferMemoryRequirementsKHR(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -26568,12 +31023,17 @@ void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
     }
     uint32_t packetSize_vkGetDeviceBufferMemoryRequirementsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceBufferMemoryRequirementsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceBufferMemoryRequirementsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceBufferMemoryRequirementsKHR =
         OP_vkGetDeviceBufferMemoryRequirementsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceBufferMemoryRequirementsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceBufferMemoryRequirementsKHR, sizeof(uint32_t));
@@ -26610,6 +31070,17 @@ void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
 void VkEncoder::vkGetDeviceImageMemoryRequirementsKHR(
     VkDevice device, const VkDeviceImageMemoryRequirementsKHR* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceImageMemoryRequirementsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceImageMemoryRequirementsKHR(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -26647,12 +31118,17 @@ void VkEncoder::vkGetDeviceImageMemoryRequirementsKHR(
     }
     uint32_t packetSize_vkGetDeviceImageMemoryRequirementsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceImageMemoryRequirementsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceImageMemoryRequirementsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceImageMemoryRequirementsKHR =
         OP_vkGetDeviceImageMemoryRequirementsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceImageMemoryRequirementsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceImageMemoryRequirementsKHR, sizeof(uint32_t));
@@ -26690,6 +31166,17 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
     VkDevice device, const VkDeviceImageMemoryRequirementsKHR* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceImageSparseMemoryRequirementsKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceImageSparseMemoryRequirementsKHR(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -26743,12 +31230,18 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
     }
     uint32_t packetSize_vkGetDeviceImageSparseMemoryRequirementsKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetDeviceImageSparseMemoryRequirementsKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceImageSparseMemoryRequirementsKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceImageSparseMemoryRequirementsKHR =
         OP_vkGetDeviceImageSparseMemoryRequirementsKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceImageSparseMemoryRequirementsKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceImageSparseMemoryRequirementsKHR, sizeof(uint32_t));
@@ -26835,6 +31328,16 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
 VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(VkDevice device, VkFormat format,
                                                       VkImageUsageFlags imageUsage,
                                                       int* grallocUsage, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSwapchainGrallocUsageANDROID in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetSwapchainGrallocUsageANDROID(device:%p, format:%d, imageUsage:%d, grallocUsage:%p)",
         device, format, imageUsage, grallocUsage);
@@ -26861,11 +31364,16 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(VkDevice device, VkFormat 
     }
     uint32_t packetSize_vkGetSwapchainGrallocUsageANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetSwapchainGrallocUsageANDROID)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainGrallocUsageANDROID);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainGrallocUsageANDROID = OP_vkGetSwapchainGrallocUsageANDROID;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSwapchainGrallocUsageANDROID, sizeof(uint32_t));
@@ -26899,6 +31407,16 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(VkDevice device, VkFormat 
 
 VkResult VkEncoder::vkAcquireImageANDROID(VkDevice device, VkImage image, int nativeFenceFd,
                                           VkSemaphore semaphore, VkFence fence, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireImageANDROID in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -26932,11 +31450,15 @@ VkResult VkEncoder::vkAcquireImageANDROID(VkDevice device, VkImage image, int na
     }
     uint32_t packetSize_vkAcquireImageANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireImageANDROID)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireImageANDROID);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireImageANDROID = OP_vkAcquireImageANDROID;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireImageANDROID, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireImageANDROID, sizeof(uint32_t));
@@ -26979,6 +31501,16 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(VkQueue queue, uint32_t wai
                                                      const VkSemaphore* pWaitSemaphores,
                                                      VkImage image, int* pNativeFenceFd,
                                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueSignalReleaseImageANDROID in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkQueueSignalReleaseImageANDROID(queue:%p, waitSemaphoreCount:%d, pWaitSemaphores:%p, "
         "image:%p, pNativeFenceFd:%p)",
@@ -27017,11 +31549,16 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(VkQueue queue, uint32_t wai
     }
     uint32_t packetSize_vkQueueSignalReleaseImageANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueSignalReleaseImageANDROID)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSignalReleaseImageANDROID);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSignalReleaseImageANDROID = OP_vkQueueSignalReleaseImageANDROID;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSignalReleaseImageANDROID, sizeof(uint32_t));
@@ -27076,6 +31613,16 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(VkQueue queue, uint32_t wai
 VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     VkInstance instance, const VkDebugReportCallbackCreateInfoEXT* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDebugReportCallbackEXT* pCallback, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDebugReportCallbackEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDebugReportCallbackEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pCallback:%p)",
         instance, pCreateInfo, pAllocator, pCallback);
@@ -27131,11 +31678,16 @@ VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     }
     uint32_t packetSize_vkCreateDebugReportCallbackEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDebugReportCallbackEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugReportCallbackEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDebugReportCallbackEXT = OP_vkCreateDebugReportCallbackEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDebugReportCallbackEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDebugReportCallbackEXT, sizeof(uint32_t));
@@ -27189,6 +31741,16 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(VkInstance instance,
                                                 VkDebugReportCallbackEXT callback,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDebugReportCallbackEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyDebugReportCallbackEXT(instance:%p, callback:%p, pAllocator:%p)",
                       instance, callback, pAllocator);
     (void)doLock;
@@ -27229,11 +31791,16 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(VkInstance instance,
     }
     uint32_t packetSize_vkDestroyDebugReportCallbackEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDebugReportCallbackEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugReportCallbackEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDebugReportCallbackEXT = OP_vkDestroyDebugReportCallbackEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDebugReportCallbackEXT, sizeof(uint32_t));
@@ -27277,6 +31844,16 @@ void VkEncoder::vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsE
                                         size_t location, int32_t messageCode,
                                         const char* pLayerPrefix, const char* pMessage,
                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDebugReportMessageEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDebugReportMessageEXT(instance:%p, object:%ld, location:%ld, messageCode:%d, "
         "pLayerPrefix:%p, pMessage:%p)",
@@ -27320,11 +31897,15 @@ void VkEncoder::vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsE
     }
     uint32_t packetSize_vkDebugReportMessageEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDebugReportMessageEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugReportMessageEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugReportMessageEXT = OP_vkDebugReportMessageEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDebugReportMessageEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDebugReportMessageEXT, sizeof(uint32_t));
@@ -27393,6 +31974,16 @@ void VkEncoder::vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsE
 VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(VkDevice device,
                                                  const VkDebugMarkerObjectTagInfoEXT* pTagInfo,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDebugMarkerSetObjectTagEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDebugMarkerSetObjectTagEXT(device:%p, pTagInfo:%p)", device, pTagInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27425,11 +32016,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(VkDevice device,
     }
     uint32_t packetSize_vkDebugMarkerSetObjectTagEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDebugMarkerSetObjectTagEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectTagEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugMarkerSetObjectTagEXT = OP_vkDebugMarkerSetObjectTagEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDebugMarkerSetObjectTagEXT, sizeof(uint32_t));
@@ -27460,6 +32056,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(VkDevice device,
 VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(VkDevice device,
                                                   const VkDebugMarkerObjectNameInfoEXT* pNameInfo,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDebugMarkerSetObjectNameEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDebugMarkerSetObjectNameEXT(device:%p, pNameInfo:%p)", device, pNameInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27492,11 +32098,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(VkDevice device,
     }
     uint32_t packetSize_vkDebugMarkerSetObjectNameEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDebugMarkerSetObjectNameEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDebugMarkerSetObjectNameEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDebugMarkerSetObjectNameEXT = OP_vkDebugMarkerSetObjectNameEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDebugMarkerSetObjectNameEXT, sizeof(uint32_t));
@@ -27527,6 +32138,16 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(VkDevice device,
 void VkEncoder::vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer,
                                          const VkDebugMarkerMarkerInfoEXT* pMarkerInfo,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDebugMarkerBeginEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerBeginEXT(commandBuffer:%p, pMarkerInfo:%p)", commandBuffer,
                       pMarkerInfo);
     (void)doLock;
@@ -27559,8 +32180,11 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer,
                                          countPtr);
     }
     uint32_t packetSize_vkCmdDebugMarkerBeginEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDebugMarkerBeginEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerBeginEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerBeginEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerBeginEXT = OP_vkCmdDebugMarkerBeginEXT;
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerBeginEXT, sizeof(uint32_t));
@@ -27586,6 +32210,16 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDebugMarkerEndEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerEndEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27602,8 +32236,11 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer, uint32_t d
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdDebugMarkerEndEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDebugMarkerEndEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerEndEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerEndEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerEndEXT = OP_vkCmdDebugMarkerEndEXT;
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerEndEXT, sizeof(uint32_t));
@@ -27628,6 +32265,16 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer, uint32_t d
 void VkEncoder::vkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer,
                                           const VkDebugMarkerMarkerInfoEXT* pMarkerInfo,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDebugMarkerInsertEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerInsertEXT(commandBuffer:%p, pMarkerInfo:%p)", commandBuffer,
                       pMarkerInfo);
     (void)doLock;
@@ -27660,8 +32307,11 @@ void VkEncoder::vkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer,
                                          countPtr);
     }
     uint32_t packetSize_vkCmdDebugMarkerInsertEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDebugMarkerInsertEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDebugMarkerInsertEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDebugMarkerInsertEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDebugMarkerInsertEXT = OP_vkCmdDebugMarkerInsertEXT;
     memcpy(streamPtr, &opcode_vkCmdDebugMarkerInsertEXT, sizeof(uint32_t));
@@ -27697,6 +32347,16 @@ void VkEncoder::vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuff
                                                      const VkBuffer* pBuffers,
                                                      const VkDeviceSize* pOffsets,
                                                      const VkDeviceSize* pSizes, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindTransformFeedbackBuffersEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindTransformFeedbackBuffersEXT(commandBuffer:%p, firstBinding:%d, bindingCount:%d, "
         "pBuffers:%p, pOffsets:%p, pSizes:%p)",
@@ -27740,8 +32400,12 @@ void VkEncoder::vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuff
         }
     }
     uint32_t packetSize_vkCmdBindTransformFeedbackBuffersEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBindTransformFeedbackBuffersEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindTransformFeedbackBuffersEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindTransformFeedbackBuffersEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindTransformFeedbackBuffersEXT = OP_vkCmdBindTransformFeedbackBuffersEXT;
     memcpy(streamPtr, &opcode_vkCmdBindTransformFeedbackBuffersEXT, sizeof(uint32_t));
@@ -27789,6 +32453,16 @@ void VkEncoder::vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuff
 void VkEncoder::vkCmdBeginTransformFeedbackEXT(
     VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount,
     const VkBuffer* pCounterBuffers, const VkDeviceSize* pCounterBufferOffsets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginTransformFeedbackEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBeginTransformFeedbackEXT(commandBuffer:%p, firstCounterBuffer:%d, "
         "counterBufferCount:%d, pCounterBuffers:%p, pCounterBufferOffsets:%p)",
@@ -27833,8 +32507,12 @@ void VkEncoder::vkCmdBeginTransformFeedbackEXT(
         }
     }
     uint32_t packetSize_vkCmdBeginTransformFeedbackEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBeginTransformFeedbackEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginTransformFeedbackEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginTransformFeedbackEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginTransformFeedbackEXT = OP_vkCmdBeginTransformFeedbackEXT;
     memcpy(streamPtr, &opcode_vkCmdBeginTransformFeedbackEXT, sizeof(uint32_t));
@@ -27888,6 +32566,16 @@ void VkEncoder::vkCmdBeginTransformFeedbackEXT(
 void VkEncoder::vkCmdEndTransformFeedbackEXT(
     VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount,
     const VkBuffer* pCounterBuffers, const VkDeviceSize* pCounterBufferOffsets, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndTransformFeedbackEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdEndTransformFeedbackEXT(commandBuffer:%p, firstCounterBuffer:%d, "
         "counterBufferCount:%d, pCounterBuffers:%p, pCounterBufferOffsets:%p)",
@@ -27932,8 +32620,12 @@ void VkEncoder::vkCmdEndTransformFeedbackEXT(
         }
     }
     uint32_t packetSize_vkCmdEndTransformFeedbackEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdEndTransformFeedbackEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndTransformFeedbackEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndTransformFeedbackEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndTransformFeedbackEXT = OP_vkCmdEndTransformFeedbackEXT;
     memcpy(streamPtr, &opcode_vkCmdEndTransformFeedbackEXT, sizeof(uint32_t));
@@ -27987,6 +32679,16 @@ void VkEncoder::vkCmdEndTransformFeedbackEXT(
 void VkEncoder::vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                           uint32_t query, VkQueryControlFlags flags, uint32_t index,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginQueryIndexedEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBeginQueryIndexedEXT(commandBuffer:%p, queryPool:%p, query:%d, flags:%d, index:%d)",
         commandBuffer, queryPool, query, flags, index);
@@ -28018,8 +32720,11 @@ void VkEncoder::vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQuery
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdBeginQueryIndexedEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdBeginQueryIndexedEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginQueryIndexedEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginQueryIndexedEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginQueryIndexedEXT = OP_vkCmdBeginQueryIndexedEXT;
     memcpy(streamPtr, &opcode_vkCmdBeginQueryIndexedEXT, sizeof(uint32_t));
@@ -28053,6 +32758,16 @@ void VkEncoder::vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQuery
 
 void VkEncoder::vkCmdEndQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                         uint32_t query, uint32_t index, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndQueryIndexedEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndQueryIndexedEXT(commandBuffer:%p, queryPool:%p, query:%d, index:%d)",
                       commandBuffer, queryPool, query, index);
     (void)doLock;
@@ -28080,8 +32795,11 @@ void VkEncoder::vkCmdEndQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPo
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdEndQueryIndexedEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdEndQueryIndexedEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndQueryIndexedEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndQueryIndexedEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndQueryIndexedEXT = OP_vkCmdEndQueryIndexedEXT;
     memcpy(streamPtr, &opcode_vkCmdEndQueryIndexedEXT, sizeof(uint32_t));
@@ -28116,6 +32834,16 @@ void VkEncoder::vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uin
                                               VkDeviceSize counterBufferOffset,
                                               uint32_t counterOffset, uint32_t vertexStride,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndirectByteCountEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectByteCountEXT(commandBuffer:%p, instanceCount:%d, firstInstance:%d, "
         "counterBuffer:%p, counterBufferOffset:%ld, counterOffset:%d, vertexStride:%d)",
@@ -28155,8 +32883,12 @@ void VkEncoder::vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uin
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectByteCountEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawIndirectByteCountEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectByteCountEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectByteCountEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectByteCountEXT = OP_vkCmdDrawIndirectByteCountEXT;
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectByteCountEXT, sizeof(uint32_t));
@@ -28197,6 +32929,16 @@ void VkEncoder::vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uin
 VkResult VkEncoder::vkCreateCuModuleNVX(VkDevice device, const VkCuModuleCreateInfoNVX* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkCuModuleNVX* pModule, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateCuModuleNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCreateCuModuleNVX(device:%p, pCreateInfo:%p, pAllocator:%p, pModule:%p)",
                       device, pCreateInfo, pAllocator, pModule);
     (void)doLock;
@@ -28248,11 +32990,15 @@ VkResult VkEncoder::vkCreateCuModuleNVX(VkDevice device, const VkCuModuleCreateI
     }
     uint32_t packetSize_vkCreateCuModuleNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateCuModuleNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateCuModuleNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateCuModuleNVX = OP_vkCreateCuModuleNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateCuModuleNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateCuModuleNVX, sizeof(uint32_t));
@@ -28299,6 +33045,16 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(VkDevice device,
                                           const VkCuFunctionCreateInfoNVX* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkCuFunctionNVX* pFunction, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateCuFunctionNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateCuFunctionNVX(device:%p, pCreateInfo:%p, pAllocator:%p, pFunction:%p)", device,
         pCreateInfo, pAllocator, pFunction);
@@ -28351,11 +33107,15 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(VkDevice device,
     }
     uint32_t packetSize_vkCreateCuFunctionNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateCuFunctionNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateCuFunctionNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateCuFunctionNVX = OP_vkCreateCuFunctionNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateCuFunctionNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateCuFunctionNVX, sizeof(uint32_t));
@@ -28400,6 +33160,16 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(VkDevice device,
 
 void VkEncoder::vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyCuModuleNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyCuModuleNVX(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28438,11 +33208,15 @@ void VkEncoder::vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module,
     }
     uint32_t packetSize_vkDestroyCuModuleNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyCuModuleNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyCuModuleNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyCuModuleNVX = OP_vkDestroyCuModuleNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyCuModuleNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyCuModuleNVX, sizeof(uint32_t));
@@ -28481,6 +33255,16 @@ void VkEncoder::vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module,
 
 void VkEncoder::vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function,
                                        const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyCuFunctionNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyCuFunctionNVX(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28519,11 +33303,15 @@ void VkEncoder::vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function
     }
     uint32_t packetSize_vkDestroyCuFunctionNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDestroyCuFunctionNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyCuFunctionNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyCuFunctionNVX = OP_vkDestroyCuFunctionNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyCuFunctionNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyCuFunctionNVX, sizeof(uint32_t));
@@ -28562,6 +33350,16 @@ void VkEncoder::vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function
 
 void VkEncoder::vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer,
                                        const VkCuLaunchInfoNVX* pLaunchInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCuLaunchKernelNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCuLaunchKernelNVX(commandBuffer:%p, pLaunchInfo:%p)", commandBuffer,
                       pLaunchInfo);
     (void)doLock;
@@ -28592,8 +33390,11 @@ void VkEncoder::vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer,
                                 (VkCuLaunchInfoNVX*)(local_pLaunchInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCuLaunchKernelNVX = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdCuLaunchKernelNVX)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCuLaunchKernelNVX -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCuLaunchKernelNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCuLaunchKernelNVX = OP_vkCmdCuLaunchKernelNVX;
     memcpy(streamPtr, &opcode_vkCmdCuLaunchKernelNVX, sizeof(uint32_t));
@@ -28621,6 +33422,16 @@ void VkEncoder::vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer,
 #ifdef VK_NVX_image_view_handle
 uint32_t VkEncoder::vkGetImageViewHandleNVX(VkDevice device, const VkImageViewHandleInfoNVX* pInfo,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageViewHandleNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetImageViewHandleNVX(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28652,11 +33463,15 @@ uint32_t VkEncoder::vkGetImageViewHandleNVX(VkDevice device, const VkImageViewHa
     }
     uint32_t packetSize_vkGetImageViewHandleNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetImageViewHandleNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageViewHandleNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageViewHandleNVX = OP_vkGetImageViewHandleNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageViewHandleNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageViewHandleNVX, sizeof(uint32_t));
@@ -28686,6 +33501,16 @@ uint32_t VkEncoder::vkGetImageViewHandleNVX(VkDevice device, const VkImageViewHa
 VkResult VkEncoder::vkGetImageViewAddressNVX(VkDevice device, VkImageView imageView,
                                              VkImageViewAddressPropertiesNVX* pProperties,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetImageViewAddressNVX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetImageViewAddressNVX(device:%p, imageView:%p, pProperties:%p)", device,
                       imageView, pProperties);
     (void)doLock;
@@ -28711,11 +33536,15 @@ VkResult VkEncoder::vkGetImageViewAddressNVX(VkDevice device, VkImageView imageV
     }
     uint32_t packetSize_vkGetImageViewAddressNVX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetImageViewAddressNVX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageViewAddressNVX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageViewAddressNVX = OP_vkGetImageViewAddressNVX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageViewAddressNVX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageViewAddressNVX, sizeof(uint32_t));
@@ -28759,6 +33588,16 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(VkCommandBuffer commandBuffer, VkBuffe
                                           VkDeviceSize offset, VkBuffer countBuffer,
                                           VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                           uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndirectCountAMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCountAMD(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -28798,8 +33637,11 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(VkCommandBuffer commandBuffer, VkBuffe
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndirectCountAMD = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawIndirectCountAMD)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndirectCountAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndirectCountAMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndirectCountAMD = OP_vkCmdDrawIndirectCountAMD;
     memcpy(streamPtr, &opcode_vkCmdDrawIndirectCountAMD, sizeof(uint32_t));
@@ -28842,6 +33684,16 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(VkCommandBuffer commandBuffer, 
                                                  VkDeviceSize countBufferOffset,
                                                  uint32_t maxDrawCount, uint32_t stride,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawIndexedIndirectCountAMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCountAMD(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -28881,8 +33733,12 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(VkCommandBuffer commandBuffer, 
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawIndexedIndirectCountAMD = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawIndexedIndirectCountAMD)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawIndexedIndirectCountAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawIndexedIndirectCountAMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawIndexedIndirectCountAMD = OP_vkCmdDrawIndexedIndirectCountAMD;
     memcpy(streamPtr, &opcode_vkCmdDrawIndexedIndirectCountAMD, sizeof(uint32_t));
@@ -28940,6 +33796,16 @@ VkResult VkEncoder::vkGetShaderInfoAMD(VkDevice device, VkPipeline pipeline,
                                        VkShaderStageFlagBits shaderStage,
                                        VkShaderInfoTypeAMD infoType, size_t* pInfoSize, void* pInfo,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetShaderInfoAMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetShaderInfoAMD(device:%p, pipeline:%p, pInfoSize:%p, pInfo:%p)", device,
                       pipeline, pInfoSize, pInfo);
     (void)doLock;
@@ -28980,11 +33846,15 @@ VkResult VkEncoder::vkGetShaderInfoAMD(VkDevice device, VkPipeline pipeline,
     }
     uint32_t packetSize_vkGetShaderInfoAMD =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetShaderInfoAMD)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetShaderInfoAMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetShaderInfoAMD = OP_vkGetShaderInfoAMD;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetShaderInfoAMD, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetShaderInfoAMD, sizeof(uint32_t));
@@ -29063,6 +33933,16 @@ VkResult VkEncoder::vkGetShaderInfoAMD(VkDevice device, VkPipeline pipeline,
 VkResult VkEncoder::vkCreateStreamDescriptorSurfaceGGP(
     VkInstance instance, const VkStreamDescriptorSurfaceCreateInfoGGP* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateStreamDescriptorSurfaceGGP in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateStreamDescriptorSurfaceGGP(instance:%p, pCreateInfo:%p, pAllocator:%p, "
         "pSurface:%p)",
@@ -29119,11 +33999,16 @@ VkResult VkEncoder::vkCreateStreamDescriptorSurfaceGGP(
     }
     uint32_t packetSize_vkCreateStreamDescriptorSurfaceGGP =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateStreamDescriptorSurfaceGGP)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateStreamDescriptorSurfaceGGP);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateStreamDescriptorSurfaceGGP = OP_vkCreateStreamDescriptorSurfaceGGP;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateStreamDescriptorSurfaceGGP, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateStreamDescriptorSurfaceGGP, sizeof(uint32_t));
@@ -29181,6 +34066,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     VkImageUsageFlags usage, VkImageCreateFlags flags,
     VkExternalMemoryHandleTypeFlagsNV externalHandleType,
     VkExternalImageFormatPropertiesNV* pExternalImageFormatProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceExternalImageFormatPropertiesNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalImageFormatPropertiesNV(physicalDevice:%p, format:%d, "
         "usage:%d, flags:%d, pExternalImageFormatProperties:%p)",
@@ -29222,13 +34118,19 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     }
     uint32_t packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV =
         OP_vkGetPhysicalDeviceExternalImageFormatPropertiesNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceExternalImageFormatPropertiesNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceExternalImageFormatPropertiesNV,
@@ -29285,6 +34187,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
 VkResult VkEncoder::vkGetMemoryWin32HandleNV(VkDevice device, VkDeviceMemory memory,
                                              VkExternalMemoryHandleTypeFlagsNV handleType,
                                              HANDLE* pHandle, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryWin32HandleNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMemoryWin32HandleNV(device:%p, memory:%p, pHandle:%p)", device, memory,
                       pHandle);
     (void)doLock;
@@ -29314,11 +34226,15 @@ VkResult VkEncoder::vkGetMemoryWin32HandleNV(VkDevice device, VkDeviceMemory mem
     }
     uint32_t packetSize_vkGetMemoryWin32HandleNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMemoryWin32HandleNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryWin32HandleNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryWin32HandleNV = OP_vkGetMemoryWin32HandleNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryWin32HandleNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryWin32HandleNV, sizeof(uint32_t));
@@ -29363,6 +34279,16 @@ VkResult VkEncoder::vkCreateViSurfaceNN(VkInstance instance,
                                         const VkViSurfaceCreateInfoNN* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateViSurfaceNN in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateViSurfaceNN(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -29416,11 +34342,15 @@ VkResult VkEncoder::vkCreateViSurfaceNN(VkInstance instance,
     }
     uint32_t packetSize_vkCreateViSurfaceNN =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateViSurfaceNN)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateViSurfaceNN);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateViSurfaceNN = OP_vkCreateViSurfaceNN;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateViSurfaceNN, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateViSurfaceNN, sizeof(uint32_t));
@@ -29480,6 +34410,16 @@ VkResult VkEncoder::vkCreateViSurfaceNN(VkInstance instance,
 void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     VkCommandBuffer commandBuffer,
     const VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginConditionalRenderingEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBeginConditionalRenderingEXT(commandBuffer:%p, pConditionalRenderingBegin:%p)",
         commandBuffer, pConditionalRenderingBegin);
@@ -29515,8 +34455,12 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
             (VkConditionalRenderingBeginInfoEXT*)(local_pConditionalRenderingBegin), countPtr);
     }
     uint32_t packetSize_vkCmdBeginConditionalRenderingEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBeginConditionalRenderingEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginConditionalRenderingEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginConditionalRenderingEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginConditionalRenderingEXT = OP_vkCmdBeginConditionalRenderingEXT;
     memcpy(streamPtr, &opcode_vkCmdBeginConditionalRenderingEXT, sizeof(uint32_t));
@@ -29542,6 +34486,16 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
 }
 
 void VkEncoder::vkCmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndConditionalRenderingEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndConditionalRenderingEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -29558,8 +34512,12 @@ void VkEncoder::vkCmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer, u
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndConditionalRenderingEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdEndConditionalRenderingEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndConditionalRenderingEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndConditionalRenderingEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndConditionalRenderingEXT = OP_vkCmdEndConditionalRenderingEXT;
     memcpy(streamPtr, &opcode_vkCmdEndConditionalRenderingEXT, sizeof(uint32_t));
@@ -29587,6 +34545,16 @@ void VkEncoder::vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32
                                            uint32_t viewportCount,
                                            const VkViewportWScalingNV* pViewportWScalings,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetViewportWScalingNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportWScalingNV(commandBuffer:%p, firstViewport:%d, viewportCount:%d, "
         "pViewportWScalings:%p)",
@@ -29633,8 +34601,12 @@ void VkEncoder::vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32
         }
     }
     uint32_t packetSize_vkCmdSetViewportWScalingNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetViewportWScalingNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewportWScalingNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewportWScalingNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewportWScalingNV = OP_vkCmdSetViewportWScalingNV;
     memcpy(streamPtr, &opcode_vkCmdSetViewportWScalingNV, sizeof(uint32_t));
@@ -29669,6 +34641,16 @@ void VkEncoder::vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32
 #ifdef VK_EXT_direct_mode_display
 VkResult VkEncoder::vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDisplayKHR display,
                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkReleaseDisplayEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkReleaseDisplayEXT(physicalDevice:%p, display:%p)", physicalDevice,
                       display);
     (void)doLock;
@@ -29691,11 +34673,15 @@ VkResult VkEncoder::vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDispl
     }
     uint32_t packetSize_vkReleaseDisplayEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkReleaseDisplayEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkReleaseDisplayEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkReleaseDisplayEXT = OP_vkReleaseDisplayEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkReleaseDisplayEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkReleaseDisplayEXT, sizeof(uint32_t));
@@ -29728,6 +34714,16 @@ VkResult VkEncoder::vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDispl
 #ifdef VK_EXT_acquire_xlib_display
 VkResult VkEncoder::vkAcquireXlibDisplayEXT(VkPhysicalDevice physicalDevice, Display* dpy,
                                             VkDisplayKHR display, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireXlibDisplayEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireXlibDisplayEXT(physicalDevice:%p, dpy:%p, display:%p)",
                       physicalDevice, dpy, display);
     (void)doLock;
@@ -29751,11 +34747,15 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(VkPhysicalDevice physicalDevice, Dis
     }
     uint32_t packetSize_vkAcquireXlibDisplayEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireXlibDisplayEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireXlibDisplayEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireXlibDisplayEXT = OP_vkAcquireXlibDisplayEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireXlibDisplayEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireXlibDisplayEXT, sizeof(uint32_t));
@@ -29790,6 +34790,16 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(VkPhysicalDevice physicalDevice, Dis
 VkResult VkEncoder::vkGetRandROutputDisplayEXT(VkPhysicalDevice physicalDevice, Display* dpy,
                                                RROutput rrOutput, VkDisplayKHR* pDisplay,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetRandROutputDisplayEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetRandROutputDisplayEXT(physicalDevice:%p, dpy:%p, pDisplay:%p)",
                       physicalDevice, dpy, pDisplay);
     (void)doLock;
@@ -29814,11 +34824,16 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(VkPhysicalDevice physicalDevice, 
     }
     uint32_t packetSize_vkGetRandROutputDisplayEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRandROutputDisplayEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRandROutputDisplayEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRandROutputDisplayEXT = OP_vkGetRandROutputDisplayEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRandROutputDisplayEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRandROutputDisplayEXT, sizeof(uint32_t));
@@ -29862,6 +34877,17 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(VkPhysicalDevice physicalDevice, 
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     VkPhysicalDevice physicalDevice, VkSurfaceKHR surface,
     VkSurfaceCapabilities2EXT* pSurfaceCapabilities, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfaceCapabilities2EXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilities2EXT(physicalDevice:%p, surface:%p, "
         "pSurfaceCapabilities:%p)",
@@ -29889,12 +34915,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT =
         OP_vkGetPhysicalDeviceSurfaceCapabilities2EXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfaceCapabilities2EXT, sizeof(uint32_t));
@@ -29937,6 +34969,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
 VkResult VkEncoder::vkDisplayPowerControlEXT(VkDevice device, VkDisplayKHR display,
                                              const VkDisplayPowerInfoEXT* pDisplayPowerInfo,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDisplayPowerControlEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDisplayPowerControlEXT(device:%p, display:%p, pDisplayPowerInfo:%p)",
                       device, display, pDisplayPowerInfo);
     (void)doLock;
@@ -29973,11 +35015,15 @@ VkResult VkEncoder::vkDisplayPowerControlEXT(VkDevice device, VkDisplayKHR displ
     }
     uint32_t packetSize_vkDisplayPowerControlEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkDisplayPowerControlEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDisplayPowerControlEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDisplayPowerControlEXT = OP_vkDisplayPowerControlEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDisplayPowerControlEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDisplayPowerControlEXT, sizeof(uint32_t));
@@ -30013,6 +35059,16 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(VkDevice device,
                                              const VkDeviceEventInfoEXT* pDeviceEventInfo,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkFence* pFence, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkRegisterDeviceEventEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkRegisterDeviceEventEXT(device:%p, pDeviceEventInfo:%p, pAllocator:%p, pFence:%p)",
         device, pDeviceEventInfo, pAllocator, pFence);
@@ -30066,11 +35122,15 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(VkDevice device,
     }
     uint32_t packetSize_vkRegisterDeviceEventEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkRegisterDeviceEventEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDeviceEventEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterDeviceEventEXT = OP_vkRegisterDeviceEventEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkRegisterDeviceEventEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkRegisterDeviceEventEXT, sizeof(uint32_t));
@@ -30121,6 +35181,16 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(VkDevice device, VkDisplayKHR disp
                                               const VkDisplayEventInfoEXT* pDisplayEventInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkFence* pFence, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkRegisterDisplayEventEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkRegisterDisplayEventEXT(device:%p, display:%p, pDisplayEventInfo:%p, pAllocator:%p, "
         "pFence:%p)",
@@ -30179,11 +35249,15 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(VkDevice device, VkDisplayKHR disp
     }
     uint32_t packetSize_vkRegisterDisplayEventEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkRegisterDisplayEventEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterDisplayEventEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterDisplayEventEXT = OP_vkRegisterDisplayEventEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkRegisterDisplayEventEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkRegisterDisplayEventEXT, sizeof(uint32_t));
@@ -30237,6 +35311,16 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(VkDevice device, VkDisplayKHR disp
 VkResult VkEncoder::vkGetSwapchainCounterEXT(VkDevice device, VkSwapchainKHR swapchain,
                                              VkSurfaceCounterFlagBitsEXT counter,
                                              uint64_t* pCounterValue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSwapchainCounterEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetSwapchainCounterEXT(device:%p, swapchain:%p, pCounterValue:%p)", device,
                       swapchain, pCounterValue);
     (void)doLock;
@@ -30263,11 +35347,15 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(VkDevice device, VkSwapchainKHR swa
     }
     uint32_t packetSize_vkGetSwapchainCounterEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetSwapchainCounterEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSwapchainCounterEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSwapchainCounterEXT = OP_vkGetSwapchainCounterEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSwapchainCounterEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSwapchainCounterEXT, sizeof(uint32_t));
@@ -30307,6 +35395,16 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(VkDevice device, VkSwapchainKHR swa
 VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     VkDevice device, VkSwapchainKHR swapchain,
     VkRefreshCycleDurationGOOGLE* pDisplayTimingProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetRefreshCycleDurationGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetRefreshCycleDurationGOOGLE(device:%p, swapchain:%p, pDisplayTimingProperties:%p)",
         device, swapchain, pDisplayTimingProperties);
@@ -30333,11 +35431,16 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     }
     uint32_t packetSize_vkGetRefreshCycleDurationGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRefreshCycleDurationGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRefreshCycleDurationGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRefreshCycleDurationGOOGLE = OP_vkGetRefreshCycleDurationGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRefreshCycleDurationGOOGLE, sizeof(uint32_t));
@@ -30379,6 +35482,16 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
 VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     VkDevice device, VkSwapchainKHR swapchain, uint32_t* pPresentationTimingCount,
     VkPastPresentationTimingGOOGLE* pPresentationTimings, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPastPresentationTimingGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPastPresentationTimingGOOGLE(device:%p, swapchain:%p, pPresentationTimingCount:%p, "
         "pPresentationTimings:%p)",
@@ -30419,11 +35532,16 @@ VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     }
     uint32_t packetSize_vkGetPastPresentationTimingGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPastPresentationTimingGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPastPresentationTimingGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPastPresentationTimingGOOGLE = OP_vkGetPastPresentationTimingGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPastPresentationTimingGOOGLE, sizeof(uint32_t));
@@ -30522,6 +35640,16 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer,
                                             uint32_t firstDiscardRectangle,
                                             uint32_t discardRectangleCount,
                                             const VkRect2D* pDiscardRectangles, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDiscardRectangleEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetDiscardRectangleEXT(commandBuffer:%p, firstDiscardRectangle:%d, "
         "discardRectangleCount:%d, pDiscardRectangles:%p)",
@@ -30566,8 +35694,12 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer,
         }
     }
     uint32_t packetSize_vkCmdSetDiscardRectangleEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetDiscardRectangleEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDiscardRectangleEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDiscardRectangleEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDiscardRectangleEXT = OP_vkCmdSetDiscardRectangleEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDiscardRectangleEXT, sizeof(uint32_t));
@@ -30608,6 +35740,16 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount,
                                     const VkSwapchainKHR* pSwapchains,
                                     const VkHdrMetadataEXT* pMetadata, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetHdrMetadataEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkSetHdrMetadataEXT(device:%p, swapchainCount:%d, pSwapchains:%p, pMetadata:%p)", device,
         swapchainCount, pSwapchains, pMetadata);
@@ -30656,11 +35798,15 @@ void VkEncoder::vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount,
     }
     uint32_t packetSize_vkSetHdrMetadataEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSetHdrMetadataEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetHdrMetadataEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetHdrMetadataEXT = OP_vkSetHdrMetadataEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetHdrMetadataEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetHdrMetadataEXT, sizeof(uint32_t));
@@ -30703,6 +35849,16 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(VkInstance instance,
                                           const VkIOSSurfaceCreateInfoMVK* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateIOSSurfaceMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateIOSSurfaceMVK(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -30756,11 +35912,15 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(VkInstance instance,
     }
     uint32_t packetSize_vkCreateIOSSurfaceMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateIOSSurfaceMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIOSSurfaceMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateIOSSurfaceMVK = OP_vkCreateIOSSurfaceMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateIOSSurfaceMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateIOSSurfaceMVK, sizeof(uint32_t));
@@ -30813,6 +35973,16 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(VkInstance instance,
                                             const VkMacOSSurfaceCreateInfoMVK* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateMacOSSurfaceMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateMacOSSurfaceMVK(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -30867,11 +36037,15 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(VkInstance instance,
     }
     uint32_t packetSize_vkCreateMacOSSurfaceMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateMacOSSurfaceMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMacOSSurfaceMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateMacOSSurfaceMVK = OP_vkCreateMacOSSurfaceMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateMacOSSurfaceMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateMacOSSurfaceMVK, sizeof(uint32_t));
@@ -30922,6 +36096,16 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(VkInstance instance,
 #ifdef VK_MVK_moltenvk
 void VkEncoder::vkGetMTLDeviceMVK(VkPhysicalDevice physicalDevice, void** pMTLDevice,
                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMTLDeviceMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMTLDeviceMVK(physicalDevice:%p, pMTLDevice:%p)", physicalDevice,
                       pMTLDevice);
     (void)doLock;
@@ -30941,11 +36125,15 @@ void VkEncoder::vkGetMTLDeviceMVK(VkPhysicalDevice physicalDevice, void** pMTLDe
     }
     uint32_t packetSize_vkGetMTLDeviceMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMTLDeviceMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLDeviceMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLDeviceMVK = OP_vkGetMTLDeviceMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMTLDeviceMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMTLDeviceMVK, sizeof(uint32_t));
@@ -30971,6 +36159,16 @@ void VkEncoder::vkGetMTLDeviceMVK(VkPhysicalDevice physicalDevice, void** pMTLDe
 }
 
 VkResult VkEncoder::vkSetMTLTextureMVK(VkImage image, void* mtlTexture, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetMTLTextureMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetMTLTextureMVK(image:%p, mtlTexture:%p)", image, mtlTexture);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -30989,11 +36187,15 @@ VkResult VkEncoder::vkSetMTLTextureMVK(VkImage image, void* mtlTexture, uint32_t
     }
     uint32_t packetSize_vkSetMTLTextureMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSetMTLTextureMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetMTLTextureMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetMTLTextureMVK = OP_vkSetMTLTextureMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetMTLTextureMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetMTLTextureMVK, sizeof(uint32_t));
@@ -31022,6 +36224,16 @@ VkResult VkEncoder::vkSetMTLTextureMVK(VkImage image, void* mtlTexture, uint32_t
 }
 
 void VkEncoder::vkGetMTLTextureMVK(VkImage image, void** pMTLTexture, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMTLTextureMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMTLTextureMVK(image:%p, pMTLTexture:%p)", image, pMTLTexture);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31040,11 +36252,15 @@ void VkEncoder::vkGetMTLTextureMVK(VkImage image, void** pMTLTexture, uint32_t d
     }
     uint32_t packetSize_vkGetMTLTextureMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMTLTextureMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLTextureMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLTextureMVK = OP_vkGetMTLTextureMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMTLTextureMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMTLTextureMVK, sizeof(uint32_t));
@@ -31070,6 +36286,16 @@ void VkEncoder::vkGetMTLTextureMVK(VkImage image, void** pMTLTexture, uint32_t d
 }
 
 void VkEncoder::vkGetMTLBufferMVK(VkBuffer buffer, void** pMTLBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMTLBufferMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMTLBufferMVK(buffer:%p, pMTLBuffer:%p)", buffer, pMTLBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31088,11 +36314,15 @@ void VkEncoder::vkGetMTLBufferMVK(VkBuffer buffer, void** pMTLBuffer, uint32_t d
     }
     uint32_t packetSize_vkGetMTLBufferMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetMTLBufferMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMTLBufferMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMTLBufferMVK = OP_vkGetMTLBufferMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMTLBufferMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMTLBufferMVK, sizeof(uint32_t));
@@ -31118,6 +36348,16 @@ void VkEncoder::vkGetMTLBufferMVK(VkBuffer buffer, void** pMTLBuffer, uint32_t d
 }
 
 VkResult VkEncoder::vkUseIOSurfaceMVK(VkImage image, void* ioSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUseIOSurfaceMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkUseIOSurfaceMVK(image:%p, ioSurface:%p)", image, ioSurface);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31136,11 +36376,15 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(VkImage image, void* ioSurface, uint32_t d
     }
     uint32_t packetSize_vkUseIOSurfaceMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkUseIOSurfaceMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUseIOSurfaceMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUseIOSurfaceMVK = OP_vkUseIOSurfaceMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUseIOSurfaceMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUseIOSurfaceMVK, sizeof(uint32_t));
@@ -31169,6 +36413,16 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(VkImage image, void* ioSurface, uint32_t d
 }
 
 void VkEncoder::vkGetIOSurfaceMVK(VkImage image, void** pIOSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetIOSurfaceMVK in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetIOSurfaceMVK(image:%p, pIOSurface:%p)", image, pIOSurface);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31187,11 +36441,15 @@ void VkEncoder::vkGetIOSurfaceMVK(VkImage image, void** pIOSurface, uint32_t doL
     }
     uint32_t packetSize_vkGetIOSurfaceMVK =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetIOSurfaceMVK)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetIOSurfaceMVK);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetIOSurfaceMVK = OP_vkGetIOSurfaceMVK;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetIOSurfaceMVK, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetIOSurfaceMVK, sizeof(uint32_t));
@@ -31225,6 +36483,16 @@ void VkEncoder::vkGetIOSurfaceMVK(VkImage image, void** pIOSurface, uint32_t doL
 VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(VkDevice device,
                                                  const VkDebugUtilsObjectNameInfoEXT* pNameInfo,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetDebugUtilsObjectNameEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetDebugUtilsObjectNameEXT(device:%p, pNameInfo:%p)", device, pNameInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31257,11 +36525,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(VkDevice device,
     }
     uint32_t packetSize_vkSetDebugUtilsObjectNameEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkSetDebugUtilsObjectNameEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectNameEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetDebugUtilsObjectNameEXT = OP_vkSetDebugUtilsObjectNameEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetDebugUtilsObjectNameEXT, sizeof(uint32_t));
@@ -31292,6 +36565,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(VkDevice device,
 VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(VkDevice device,
                                                 const VkDebugUtilsObjectTagInfoEXT* pTagInfo,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetDebugUtilsObjectTagEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetDebugUtilsObjectTagEXT(device:%p, pTagInfo:%p)", device, pTagInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31324,11 +36607,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(VkDevice device,
     }
     uint32_t packetSize_vkSetDebugUtilsObjectTagEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkSetDebugUtilsObjectTagEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetDebugUtilsObjectTagEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetDebugUtilsObjectTagEXT = OP_vkSetDebugUtilsObjectTagEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetDebugUtilsObjectTagEXT, sizeof(uint32_t));
@@ -31359,6 +36647,16 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(VkDevice device,
 void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(VkQueue queue,
                                                const VkDebugUtilsLabelEXT* pLabelInfo,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueBeginDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueBeginDebugUtilsLabelEXT(queue:%p, pLabelInfo:%p)", queue, pLabelInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31389,11 +36687,16 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(VkQueue queue,
     }
     uint32_t packetSize_vkQueueBeginDebugUtilsLabelEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueBeginDebugUtilsLabelEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBeginDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBeginDebugUtilsLabelEXT = OP_vkQueueBeginDebugUtilsLabelEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueBeginDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31419,6 +36722,16 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(VkQueue queue,
 }
 
 void VkEncoder::vkQueueEndDebugUtilsLabelEXT(VkQueue queue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueEndDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueEndDebugUtilsLabelEXT(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31436,11 +36749,16 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(VkQueue queue, uint32_t doLock) {
     }
     uint32_t packetSize_vkQueueEndDebugUtilsLabelEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueEndDebugUtilsLabelEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueEndDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueEndDebugUtilsLabelEXT = OP_vkQueueEndDebugUtilsLabelEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueEndDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31466,6 +36784,16 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(VkQueue queue, uint32_t doLock) {
 void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(VkQueue queue,
                                                 const VkDebugUtilsLabelEXT* pLabelInfo,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueInsertDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueInsertDebugUtilsLabelEXT(queue:%p, pLabelInfo:%p)", queue,
                       pLabelInfo);
     (void)doLock;
@@ -31497,11 +36825,16 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(VkQueue queue,
     }
     uint32_t packetSize_vkQueueInsertDebugUtilsLabelEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueInsertDebugUtilsLabelEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueInsertDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueInsertDebugUtilsLabelEXT = OP_vkQueueInsertDebugUtilsLabelEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueInsertDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31529,6 +36862,16 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(VkQueue queue,
 void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                              const VkDebugUtilsLabelEXT* pLabelInfo,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBeginDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBeginDebugUtilsLabelEXT(commandBuffer:%p, pLabelInfo:%p)",
                       commandBuffer, pLabelInfo);
     (void)doLock;
@@ -31559,8 +36902,12 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                    (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkCmdBeginDebugUtilsLabelEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBeginDebugUtilsLabelEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBeginDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBeginDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBeginDebugUtilsLabelEXT = OP_vkCmdBeginDebugUtilsLabelEXT;
     memcpy(streamPtr, &opcode_vkCmdBeginDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31585,6 +36932,16 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdEndDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdEndDebugUtilsLabelEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31601,8 +36958,12 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, uint32
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdEndDebugUtilsLabelEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdEndDebugUtilsLabelEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdEndDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdEndDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdEndDebugUtilsLabelEXT = OP_vkCmdEndDebugUtilsLabelEXT;
     memcpy(streamPtr, &opcode_vkCmdEndDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31627,6 +36988,16 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, uint32
 void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                               const VkDebugUtilsLabelEXT* pLabelInfo,
                                               uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdInsertDebugUtilsLabelEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdInsertDebugUtilsLabelEXT(commandBuffer:%p, pLabelInfo:%p)",
                       commandBuffer, pLabelInfo);
     (void)doLock;
@@ -31657,8 +37028,12 @@ void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                    (VkDebugUtilsLabelEXT*)(local_pLabelInfo), countPtr);
     }
     uint32_t packetSize_vkCmdInsertDebugUtilsLabelEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdInsertDebugUtilsLabelEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdInsertDebugUtilsLabelEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdInsertDebugUtilsLabelEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdInsertDebugUtilsLabelEXT = OP_vkCmdInsertDebugUtilsLabelEXT;
     memcpy(streamPtr, &opcode_vkCmdInsertDebugUtilsLabelEXT, sizeof(uint32_t));
@@ -31686,6 +37061,16 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     VkInstance instance, const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDebugUtilsMessengerEXT* pMessenger,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDebugUtilsMessengerEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDebugUtilsMessengerEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pMessenger:%p)",
         instance, pCreateInfo, pAllocator, pMessenger);
@@ -31741,11 +37126,16 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     }
     uint32_t packetSize_vkCreateDebugUtilsMessengerEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDebugUtilsMessengerEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDebugUtilsMessengerEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDebugUtilsMessengerEXT = OP_vkCreateDebugUtilsMessengerEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDebugUtilsMessengerEXT, sizeof(uint32_t));
@@ -31799,6 +37189,16 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(VkInstance instance,
                                                 VkDebugUtilsMessengerEXT messenger,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyDebugUtilsMessengerEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyDebugUtilsMessengerEXT(instance:%p, messenger:%p, pAllocator:%p)",
                       instance, messenger, pAllocator);
     (void)doLock;
@@ -31839,11 +37239,16 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(VkInstance instance,
     }
     uint32_t packetSize_vkDestroyDebugUtilsMessengerEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyDebugUtilsMessengerEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyDebugUtilsMessengerEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyDebugUtilsMessengerEXT = OP_vkDestroyDebugUtilsMessengerEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyDebugUtilsMessengerEXT, sizeof(uint32_t));
@@ -31886,6 +37291,16 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     VkInstance instance, VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     VkDebugUtilsMessageTypeFlagsEXT messageTypes,
     const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSubmitDebugUtilsMessageEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSubmitDebugUtilsMessageEXT(instance:%p, pCallbackData:%p)", instance,
                       pCallbackData);
     (void)doLock;
@@ -31926,11 +37341,16 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     }
     uint32_t packetSize_vkSubmitDebugUtilsMessageEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkSubmitDebugUtilsMessageEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSubmitDebugUtilsMessageEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSubmitDebugUtilsMessageEXT = OP_vkSubmitDebugUtilsMessageEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSubmitDebugUtilsMessageEXT, sizeof(uint32_t));
@@ -31967,6 +37387,17 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
 VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     VkDevice device, const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetAndroidHardwareBufferPropertiesANDROID in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetAndroidHardwareBufferPropertiesANDROID(device:%p, buffer:%p, pProperties:%p)", device,
         buffer, pProperties);
@@ -31993,12 +37424,18 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     }
     uint32_t packetSize_vkGetAndroidHardwareBufferPropertiesANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetAndroidHardwareBufferPropertiesANDROID)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAndroidHardwareBufferPropertiesANDROID);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAndroidHardwareBufferPropertiesANDROID =
         OP_vkGetAndroidHardwareBufferPropertiesANDROID;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetAndroidHardwareBufferPropertiesANDROID, sizeof(uint32_t));
@@ -32038,6 +37475,17 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
 VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     VkDevice device, const VkMemoryGetAndroidHardwareBufferInfoANDROID* pInfo,
     AHardwareBuffer** pBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetMemoryAndroidHardwareBufferANDROID in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetMemoryAndroidHardwareBufferANDROID(device:%p, pInfo:%p, pBuffer:%p)",
                       device, pInfo, pBuffer);
     (void)doLock;
@@ -32073,12 +37521,17 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     }
     uint32_t packetSize_vkGetMemoryAndroidHardwareBufferANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryAndroidHardwareBufferANDROID)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryAndroidHardwareBufferANDROID);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryAndroidHardwareBufferANDROID =
         OP_vkGetMemoryAndroidHardwareBufferANDROID;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryAndroidHardwareBufferANDROID, sizeof(uint32_t));
@@ -32126,6 +37579,16 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
 void VkEncoder::vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer,
                                            const VkSampleLocationsInfoEXT* pSampleLocationsInfo,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetSampleLocationsEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetSampleLocationsEXT(commandBuffer:%p, pSampleLocationsInfo:%p)",
                       commandBuffer, pSampleLocationsInfo);
     (void)doLock;
@@ -32158,8 +37621,12 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer,
                                        countPtr);
     }
     uint32_t packetSize_vkCmdSetSampleLocationsEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetSampleLocationsEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetSampleLocationsEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetSampleLocationsEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetSampleLocationsEXT = OP_vkCmdSetSampleLocationsEXT;
     memcpy(streamPtr, &opcode_vkCmdSetSampleLocationsEXT, sizeof(uint32_t));
@@ -32187,6 +37654,17 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     VkPhysicalDevice physicalDevice, VkSampleCountFlagBits samples,
     VkMultisamplePropertiesEXT* pMultisampleProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceMultisamplePropertiesEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMultisamplePropertiesEXT(physicalDevice:%p, pMultisampleProperties:%p)",
         physicalDevice, pMultisampleProperties);
@@ -32212,12 +37690,18 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     }
     uint32_t packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT =
         OP_vkGetPhysicalDeviceMultisamplePropertiesEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceMultisamplePropertiesEXT, sizeof(uint32_t));
@@ -32267,6 +37751,17 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
 VkResult VkEncoder::vkGetImageDrmFormatModifierPropertiesEXT(
     VkDevice device, VkImage image, VkImageDrmFormatModifierPropertiesEXT* pProperties,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetImageDrmFormatModifierPropertiesEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetImageDrmFormatModifierPropertiesEXT(device:%p, image:%p, pProperties:%p)", device,
         image, pProperties);
@@ -32293,12 +37788,17 @@ VkResult VkEncoder::vkGetImageDrmFormatModifierPropertiesEXT(
     }
     uint32_t packetSize_vkGetImageDrmFormatModifierPropertiesEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetImageDrmFormatModifierPropertiesEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetImageDrmFormatModifierPropertiesEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetImageDrmFormatModifierPropertiesEXT =
         OP_vkGetImageDrmFormatModifierPropertiesEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetImageDrmFormatModifierPropertiesEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetImageDrmFormatModifierPropertiesEXT, sizeof(uint32_t));
@@ -32343,6 +37843,16 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(VkDevice device,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkValidationCacheEXT* pValidationCache,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateValidationCacheEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateValidationCacheEXT(device:%p, pCreateInfo:%p, pAllocator:%p, pValidationCache:%p)",
         device, pCreateInfo, pAllocator, pValidationCache);
@@ -32398,11 +37908,16 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(VkDevice device,
     }
     uint32_t packetSize_vkCreateValidationCacheEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateValidationCacheEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateValidationCacheEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateValidationCacheEXT = OP_vkCreateValidationCacheEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateValidationCacheEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateValidationCacheEXT, sizeof(uint32_t));
@@ -32455,6 +37970,16 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(VkDevice device,
 void VkEncoder::vkDestroyValidationCacheEXT(VkDevice device, VkValidationCacheEXT validationCache,
                                             const VkAllocationCallbacks* pAllocator,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyValidationCacheEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyValidationCacheEXT(device:%p, validationCache:%p, pAllocator:%p)",
                       device, validationCache, pAllocator);
     (void)doLock;
@@ -32495,11 +38020,16 @@ void VkEncoder::vkDestroyValidationCacheEXT(VkDevice device, VkValidationCacheEX
     }
     uint32_t packetSize_vkDestroyValidationCacheEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyValidationCacheEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyValidationCacheEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyValidationCacheEXT = OP_vkDestroyValidationCacheEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyValidationCacheEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyValidationCacheEXT, sizeof(uint32_t));
@@ -32542,6 +38072,16 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(VkDevice device, VkValidationCach
                                                uint32_t srcCacheCount,
                                                const VkValidationCacheEXT* pSrcCaches,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkMergeValidationCachesEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkMergeValidationCachesEXT(device:%p, dstCache:%p, srcCacheCount:%d, pSrcCaches:%p)",
         device, dstCache, srcCacheCount, pSrcCaches);
@@ -32574,11 +38114,16 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(VkDevice device, VkValidationCach
     }
     uint32_t packetSize_vkMergeValidationCachesEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkMergeValidationCachesEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkMergeValidationCachesEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMergeValidationCachesEXT = OP_vkMergeValidationCachesEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkMergeValidationCachesEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkMergeValidationCachesEXT, sizeof(uint32_t));
@@ -32620,6 +38165,16 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(VkDevice device, VkValidationCach
 VkResult VkEncoder::vkGetValidationCacheDataEXT(VkDevice device,
                                                 VkValidationCacheEXT validationCache,
                                                 size_t* pDataSize, void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetValidationCacheDataEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetValidationCacheDataEXT(device:%p, validationCache:%p, pDataSize:%p, pData:%p)",
         device, validationCache, pDataSize, pData);
@@ -32655,11 +38210,16 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(VkDevice device,
     }
     uint32_t packetSize_vkGetValidationCacheDataEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetValidationCacheDataEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetValidationCacheDataEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetValidationCacheDataEXT = OP_vkGetValidationCacheDataEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetValidationCacheDataEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetValidationCacheDataEXT, sizeof(uint32_t));
@@ -32734,6 +38294,16 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(VkDevice device,
 #ifdef VK_NV_shading_rate_image
 void VkEncoder::vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkImageView imageView,
                                             VkImageLayout imageLayout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindShadingRateImageNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdBindShadingRateImageNV(commandBuffer:%p, imageView:%p, imageLayout:%d)",
                       commandBuffer, imageView, imageLayout);
     (void)doLock;
@@ -32758,8 +38328,12 @@ void VkEncoder::vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkIma
         *countPtr += sizeof(VkImageLayout);
     }
     uint32_t packetSize_vkCmdBindShadingRateImageNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBindShadingRateImageNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindShadingRateImageNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindShadingRateImageNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindShadingRateImageNV = OP_vkCmdBindShadingRateImageNV;
     memcpy(streamPtr, &opcode_vkCmdBindShadingRateImageNV, sizeof(uint32_t));
@@ -32790,6 +38364,16 @@ void VkEncoder::vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkIma
 void VkEncoder::vkCmdSetViewportShadingRatePaletteNV(
     VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount,
     const VkShadingRatePaletteNV* pShadingRatePalettes, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetViewportShadingRatePaletteNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportShadingRatePaletteNV(commandBuffer:%p, firstViewport:%d, "
         "viewportCount:%d, pShadingRatePalettes:%p)",
@@ -32837,8 +38421,12 @@ void VkEncoder::vkCmdSetViewportShadingRatePaletteNV(
         }
     }
     uint32_t packetSize_vkCmdSetViewportShadingRatePaletteNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetViewportShadingRatePaletteNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewportShadingRatePaletteNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewportShadingRatePaletteNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewportShadingRatePaletteNV = OP_vkCmdSetViewportShadingRatePaletteNV;
     memcpy(streamPtr, &opcode_vkCmdSetViewportShadingRatePaletteNV, sizeof(uint32_t));
@@ -32874,6 +38462,16 @@ void VkEncoder::vkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer,
                                             uint32_t customSampleOrderCount,
                                             const VkCoarseSampleOrderCustomNV* pCustomSampleOrders,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetCoarseSampleOrderNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetCoarseSampleOrderNV(commandBuffer:%p, customSampleOrderCount:%d, "
         "pCustomSampleOrders:%p)",
@@ -32921,8 +38519,12 @@ void VkEncoder::vkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer,
         }
     }
     uint32_t packetSize_vkCmdSetCoarseSampleOrderNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetCoarseSampleOrderNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetCoarseSampleOrderNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetCoarseSampleOrderNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetCoarseSampleOrderNV = OP_vkCmdSetCoarseSampleOrderNV;
     memcpy(streamPtr, &opcode_vkCmdSetCoarseSampleOrderNV, sizeof(uint32_t));
@@ -32960,6 +38562,16 @@ VkResult VkEncoder::vkCreateAccelerationStructureNV(
     VkDevice device, const VkAccelerationStructureCreateInfoNV* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkAccelerationStructureNV* pAccelerationStructure,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateAccelerationStructureNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateAccelerationStructureNV(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pAccelerationStructure:%p)",
@@ -33016,11 +38628,16 @@ VkResult VkEncoder::vkCreateAccelerationStructureNV(
     }
     uint32_t packetSize_vkCreateAccelerationStructureNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateAccelerationStructureNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateAccelerationStructureNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateAccelerationStructureNV = OP_vkCreateAccelerationStructureNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateAccelerationStructureNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateAccelerationStructureNV, sizeof(uint32_t));
@@ -33074,6 +38691,16 @@ void VkEncoder::vkDestroyAccelerationStructureNV(VkDevice device,
                                                  VkAccelerationStructureNV accelerationStructure,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyAccelerationStructureNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyAccelerationStructureNV(device:%p, accelerationStructure:%p, pAllocator:%p)",
         device, accelerationStructure, pAllocator);
@@ -33115,11 +38742,16 @@ void VkEncoder::vkDestroyAccelerationStructureNV(VkDevice device,
     }
     uint32_t packetSize_vkDestroyAccelerationStructureNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyAccelerationStructureNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyAccelerationStructureNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyAccelerationStructureNV = OP_vkDestroyAccelerationStructureNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyAccelerationStructureNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyAccelerationStructureNV, sizeof(uint32_t));
@@ -33161,6 +38793,17 @@ void VkEncoder::vkDestroyAccelerationStructureNV(VkDevice device,
 void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
     VkDevice device, const VkAccelerationStructureMemoryRequirementsInfoNV* pInfo,
     VkMemoryRequirements2KHR* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetAccelerationStructureMemoryRequirementsNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureMemoryRequirementsNV(device:%p, pInfo:%p, "
         "pMemoryRequirements:%p)",
@@ -33199,12 +38842,18 @@ void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
     }
     uint32_t packetSize_vkGetAccelerationStructureMemoryRequirementsNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetAccelerationStructureMemoryRequirementsNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAccelerationStructureMemoryRequirementsNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAccelerationStructureMemoryRequirementsNV =
         OP_vkGetAccelerationStructureMemoryRequirementsNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetAccelerationStructureMemoryRequirementsNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetAccelerationStructureMemoryRequirementsNV, sizeof(uint32_t));
@@ -33241,6 +38890,16 @@ void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
 VkResult VkEncoder::vkBindAccelerationStructureMemoryNV(
     VkDevice device, uint32_t bindInfoCount,
     const VkBindAccelerationStructureMemoryInfoNV* pBindInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBindAccelerationStructureMemoryNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkBindAccelerationStructureMemoryNV(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
         bindInfoCount, pBindInfos);
@@ -33285,11 +38944,16 @@ VkResult VkEncoder::vkBindAccelerationStructureMemoryNV(
     }
     uint32_t packetSize_vkBindAccelerationStructureMemoryNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkBindAccelerationStructureMemoryNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBindAccelerationStructureMemoryNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBindAccelerationStructureMemoryNV = OP_vkBindAccelerationStructureMemoryNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBindAccelerationStructureMemoryNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBindAccelerationStructureMemoryNV, sizeof(uint32_t));
@@ -33328,6 +38992,16 @@ void VkEncoder::vkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer,
                                                   VkAccelerationStructureNV dst,
                                                   VkAccelerationStructureNV src, VkBuffer scratch,
                                                   VkDeviceSize scratchOffset, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBuildAccelerationStructureNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructureNV(commandBuffer:%p, pInfo:%p, instanceData:%p, "
         "instanceOffset:%ld, update:%d, dst:%p, src:%p, scratch:%p, scratchOffset:%ld)",
@@ -33388,8 +39062,12 @@ void VkEncoder::vkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkDeviceSize);
     }
     uint32_t packetSize_vkCmdBuildAccelerationStructureNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBuildAccelerationStructureNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBuildAccelerationStructureNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBuildAccelerationStructureNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBuildAccelerationStructureNV = OP_vkCmdBuildAccelerationStructureNV;
     memcpy(streamPtr, &opcode_vkCmdBuildAccelerationStructureNV, sizeof(uint32_t));
@@ -33441,6 +39119,16 @@ void VkEncoder::vkCmdCopyAccelerationStructureNV(VkCommandBuffer commandBuffer,
                                                  VkAccelerationStructureNV src,
                                                  VkCopyAccelerationStructureModeKHR mode,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyAccelerationStructureNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureNV(commandBuffer:%p, dst:%p, src:%p)",
                       commandBuffer, dst, src);
     (void)doLock;
@@ -33469,8 +39157,12 @@ void VkEncoder::vkCmdCopyAccelerationStructureNV(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkCopyAccelerationStructureModeKHR);
     }
     uint32_t packetSize_vkCmdCopyAccelerationStructureNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyAccelerationStructureNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyAccelerationStructureNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyAccelerationStructureNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyAccelerationStructureNV = OP_vkCmdCopyAccelerationStructureNV;
     memcpy(streamPtr, &opcode_vkCmdCopyAccelerationStructureNV, sizeof(uint32_t));
@@ -33511,6 +39203,16 @@ void VkEncoder::vkCmdTraceRaysNV(
     VkDeviceSize hitShaderBindingStride, VkBuffer callableShaderBindingTableBuffer,
     VkDeviceSize callableShaderBindingOffset, VkDeviceSize callableShaderBindingStride,
     uint32_t width, uint32_t height, uint32_t depth, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdTraceRaysNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysNV(commandBuffer:%p, raygenShaderBindingTableBuffer:%p, "
         "raygenShaderBindingOffset:%ld, missShaderBindingTableBuffer:%p, "
@@ -33584,8 +39286,11 @@ void VkEncoder::vkCmdTraceRaysNV(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdTraceRaysNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdTraceRaysNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdTraceRaysNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdTraceRaysNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdTraceRaysNV = OP_vkCmdTraceRaysNV;
     memcpy(streamPtr, &opcode_vkCmdTraceRaysNV, sizeof(uint32_t));
@@ -33647,6 +39352,16 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesNV(
     VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount,
     const VkRayTracingPipelineCreateInfoNV* pCreateInfos, const VkAllocationCallbacks* pAllocator,
     VkPipeline* pPipelines, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateRayTracingPipelinesNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateRayTracingPipelinesNV(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -33717,11 +39432,16 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesNV(
     }
     uint32_t packetSize_vkCreateRayTracingPipelinesNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateRayTracingPipelinesNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRayTracingPipelinesNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRayTracingPipelinesNV = OP_vkCreateRayTracingPipelinesNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateRayTracingPipelinesNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateRayTracingPipelinesNV, sizeof(uint32_t));
@@ -33788,6 +39508,16 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, VkPipe
                                                          uint32_t firstGroup, uint32_t groupCount,
                                                          size_t dataSize, void* pData,
                                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetRayTracingShaderGroupHandlesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingShaderGroupHandlesKHR(device:%p, pipeline:%p, firstGroup:%d, "
         "groupCount:%d, dataSize:%ld, pData:%p)",
@@ -33822,11 +39552,16 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, VkPipe
     }
     uint32_t packetSize_vkGetRayTracingShaderGroupHandlesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRayTracingShaderGroupHandlesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRayTracingShaderGroupHandlesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRayTracingShaderGroupHandlesKHR = OP_vkGetRayTracingShaderGroupHandlesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRayTracingShaderGroupHandlesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRayTracingShaderGroupHandlesKHR, sizeof(uint32_t));
@@ -33870,6 +39605,16 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipel
                                                         uint32_t firstGroup, uint32_t groupCount,
                                                         size_t dataSize, void* pData,
                                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetRayTracingShaderGroupHandlesNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingShaderGroupHandlesNV(device:%p, pipeline:%p, firstGroup:%d, groupCount:%d, "
         "dataSize:%ld, pData:%p)",
@@ -33904,11 +39649,16 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipel
     }
     uint32_t packetSize_vkGetRayTracingShaderGroupHandlesNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRayTracingShaderGroupHandlesNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRayTracingShaderGroupHandlesNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRayTracingShaderGroupHandlesNV = OP_vkGetRayTracingShaderGroupHandlesNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRayTracingShaderGroupHandlesNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRayTracingShaderGroupHandlesNV, sizeof(uint32_t));
@@ -33951,6 +39701,16 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipel
 VkResult VkEncoder::vkGetAccelerationStructureHandleNV(
     VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void* pData,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetAccelerationStructureHandleNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureHandleNV(device:%p, accelerationStructure:%p, dataSize:%ld, "
         "pData:%p)",
@@ -33979,11 +39739,16 @@ VkResult VkEncoder::vkGetAccelerationStructureHandleNV(
     }
     uint32_t packetSize_vkGetAccelerationStructureHandleNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetAccelerationStructureHandleNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAccelerationStructureHandleNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAccelerationStructureHandleNV = OP_vkGetAccelerationStructureHandleNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetAccelerationStructureHandleNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetAccelerationStructureHandleNV, sizeof(uint32_t));
@@ -34023,6 +39788,17 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesNV(
     VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount,
     const VkAccelerationStructureNV* pAccelerationStructures, VkQueryType queryType,
     VkQueryPool queryPool, uint32_t firstQuery, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdWriteAccelerationStructuresPropertiesNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWriteAccelerationStructuresPropertiesNV(commandBuffer:%p, "
         "accelerationStructureCount:%d, pAccelerationStructures:%p, queryPool:%p, firstQuery:%d)",
@@ -34061,9 +39837,14 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesNV(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteAccelerationStructuresPropertiesNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkCmdWriteAccelerationStructuresPropertiesNV)}});
     if (queueSubmitWithCommandsEnabled)
         packetSize_vkCmdWriteAccelerationStructuresPropertiesNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteAccelerationStructuresPropertiesNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteAccelerationStructuresPropertiesNV =
         OP_vkCmdWriteAccelerationStructuresPropertiesNV;
@@ -34107,6 +39888,16 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesNV(
 
 VkResult VkEncoder::vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, uint32_t shader,
                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCompileDeferredNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCompileDeferredNV(device:%p, pipeline:%p, shader:%d)", device, pipeline,
                       shader);
     (void)doLock;
@@ -34132,11 +39923,15 @@ VkResult VkEncoder::vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, ui
     }
     uint32_t packetSize_vkCompileDeferredNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCompileDeferredNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCompileDeferredNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCompileDeferredNV = OP_vkCompileDeferredNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCompileDeferredNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCompileDeferredNV, sizeof(uint32_t));
@@ -34180,6 +39975,16 @@ VkResult VkEncoder::vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, ui
 VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, const void* pHostPointer,
     VkMemoryHostPointerPropertiesEXT* pMemoryHostPointerProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryHostPointerPropertiesEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryHostPointerPropertiesEXT(device:%p, pHostPointer:%p, "
         "pMemoryHostPointerProperties:%p)",
@@ -34214,11 +40019,16 @@ VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     }
     uint32_t packetSize_vkGetMemoryHostPointerPropertiesEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryHostPointerPropertiesEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostPointerPropertiesEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryHostPointerPropertiesEXT = OP_vkGetMemoryHostPointerPropertiesEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryHostPointerPropertiesEXT, sizeof(uint32_t));
@@ -34271,6 +40081,16 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(VkCommandBuffer commandBuffer,
                                           VkPipelineStageFlagBits pipelineStage, VkBuffer dstBuffer,
                                           VkDeviceSize dstOffset, uint32_t marker,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdWriteBufferMarkerAMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWriteBufferMarkerAMD(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, marker:%d)",
         commandBuffer, dstBuffer, dstOffset, marker);
@@ -34302,8 +40122,11 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteBufferMarkerAMD = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdWriteBufferMarkerAMD)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdWriteBufferMarkerAMD -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteBufferMarkerAMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteBufferMarkerAMD = OP_vkCmdWriteBufferMarkerAMD;
     memcpy(streamPtr, &opcode_vkCmdWriteBufferMarkerAMD, sizeof(uint32_t));
@@ -34344,6 +40167,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDev
                                                                    uint32_t* pTimeDomainCount,
                                                                    VkTimeDomainEXT* pTimeDomains,
                                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(physicalDevice:%p, pTimeDomainCount:%p, "
         "pTimeDomains:%p)",
@@ -34376,12 +40210,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDev
     }
     uint32_t packetSize_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT =
         OP_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT, sizeof(uint32_t));
@@ -34447,6 +40287,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDev
 VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
     VkDevice device, uint32_t timestampCount, const VkCalibratedTimestampInfoEXT* pTimestampInfos,
     uint64_t* pTimestamps, uint64_t* pMaxDeviation, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetCalibratedTimestampsEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetCalibratedTimestampsEXT(device:%p, timestampCount:%d, pTimestampInfos:%p, "
         "pTimestamps:%p, pMaxDeviation:%p)",
@@ -34494,11 +40344,16 @@ VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
     }
     uint32_t packetSize_vkGetCalibratedTimestampsEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetCalibratedTimestampsEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetCalibratedTimestampsEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetCalibratedTimestampsEXT = OP_vkGetCalibratedTimestampsEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetCalibratedTimestampsEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetCalibratedTimestampsEXT, sizeof(uint32_t));
@@ -34556,6 +40411,16 @@ VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
 #ifdef VK_NV_mesh_shader
 void VkEncoder::vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t taskCount,
                                      uint32_t firstTask, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawMeshTasksNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdDrawMeshTasksNV(commandBuffer:%p, taskCount:%d, firstTask:%d)",
                       commandBuffer, taskCount, firstTask);
     (void)doLock;
@@ -34579,8 +40444,11 @@ void VkEncoder::vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t tas
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawMeshTasksNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawMeshTasksNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawMeshTasksNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawMeshTasksNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawMeshTasksNV = OP_vkCmdDrawMeshTasksNV;
     memcpy(streamPtr, &opcode_vkCmdDrawMeshTasksNV, sizeof(uint32_t));
@@ -34609,6 +40477,16 @@ void VkEncoder::vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t tas
 void VkEncoder::vkCmdDrawMeshTasksIndirectNV(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                              VkDeviceSize offset, uint32_t drawCount,
                                              uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawMeshTasksIndirectNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMeshTasksIndirectNV(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, "
         "stride:%d)",
@@ -34641,8 +40519,12 @@ void VkEncoder::vkCmdDrawMeshTasksIndirectNV(VkCommandBuffer commandBuffer, VkBu
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawMeshTasksIndirectNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawMeshTasksIndirectNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawMeshTasksIndirectNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawMeshTasksIndirectNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawMeshTasksIndirectNV = OP_vkCmdDrawMeshTasksIndirectNV;
     memcpy(streamPtr, &opcode_vkCmdDrawMeshTasksIndirectNV, sizeof(uint32_t));
@@ -34679,6 +40561,16 @@ void VkEncoder::vkCmdDrawMeshTasksIndirectCountNV(VkCommandBuffer commandBuffer,
                                                   VkDeviceSize countBufferOffset,
                                                   uint32_t maxDrawCount, uint32_t stride,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawMeshTasksIndirectCountNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMeshTasksIndirectCountNV(commandBuffer:%p, buffer:%p, offset:%ld, "
         "countBuffer:%p, countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -34718,8 +40610,12 @@ void VkEncoder::vkCmdDrawMeshTasksIndirectCountNV(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawMeshTasksIndirectCountNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdDrawMeshTasksIndirectCountNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawMeshTasksIndirectCountNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawMeshTasksIndirectCountNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawMeshTasksIndirectCountNV = OP_vkCmdDrawMeshTasksIndirectCountNV;
     memcpy(streamPtr, &opcode_vkCmdDrawMeshTasksIndirectCountNV, sizeof(uint32_t));
@@ -34767,6 +40663,16 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer,
                                            uint32_t firstExclusiveScissor,
                                            uint32_t exclusiveScissorCount,
                                            const VkRect2D* pExclusiveScissors, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetExclusiveScissorNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetExclusiveScissorNV(commandBuffer:%p, firstExclusiveScissor:%d, "
         "exclusiveScissorCount:%d, pExclusiveScissors:%p)",
@@ -34811,8 +40717,12 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer,
         }
     }
     uint32_t packetSize_vkCmdSetExclusiveScissorNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetExclusiveScissorNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetExclusiveScissorNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetExclusiveScissorNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetExclusiveScissorNV = OP_vkCmdSetExclusiveScissorNV;
     memcpy(streamPtr, &opcode_vkCmdSetExclusiveScissorNV, sizeof(uint32_t));
@@ -34846,6 +40756,16 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer,
 #ifdef VK_NV_device_diagnostic_checkpoints
 void VkEncoder::vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, const void* pCheckpointMarker,
                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetCheckpointNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetCheckpointNV(commandBuffer:%p, pCheckpointMarker:%p)", commandBuffer,
                       pCheckpointMarker);
     (void)doLock;
@@ -34871,8 +40791,11 @@ void VkEncoder::vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, const void* 
         }
     }
     uint32_t packetSize_vkCmdSetCheckpointNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetCheckpointNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetCheckpointNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetCheckpointNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetCheckpointNV = OP_vkCmdSetCheckpointNV;
     memcpy(streamPtr, &opcode_vkCmdSetCheckpointNV, sizeof(uint32_t));
@@ -34905,6 +40828,16 @@ void VkEncoder::vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, const void* 
 
 void VkEncoder::vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t* pCheckpointDataCount,
                                            VkCheckpointDataNV* pCheckpointData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetQueueCheckpointDataNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetQueueCheckpointDataNV(queue:%p, pCheckpointDataCount:%p, pCheckpointData:%p)", queue,
         pCheckpointDataCount, pCheckpointData);
@@ -34939,11 +40872,16 @@ void VkEncoder::vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t* pCheckpointD
     }
     uint32_t packetSize_vkGetQueueCheckpointDataNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetQueueCheckpointDataNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetQueueCheckpointDataNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetQueueCheckpointDataNV = OP_vkGetQueueCheckpointDataNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetQueueCheckpointDataNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetQueueCheckpointDataNV, sizeof(uint32_t));
@@ -35023,6 +40961,16 @@ void VkEncoder::vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t* pCheckpointD
 #ifdef VK_INTEL_performance_query
 VkResult VkEncoder::vkInitializePerformanceApiINTEL(
     VkDevice device, const VkInitializePerformanceApiInfoINTEL* pInitializeInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkInitializePerformanceApiINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkInitializePerformanceApiINTEL(device:%p, pInitializeInfo:%p)", device,
                       pInitializeInfo);
     (void)doLock;
@@ -35057,11 +41005,16 @@ VkResult VkEncoder::vkInitializePerformanceApiINTEL(
     }
     uint32_t packetSize_vkInitializePerformanceApiINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkInitializePerformanceApiINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkInitializePerformanceApiINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkInitializePerformanceApiINTEL = OP_vkInitializePerformanceApiINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkInitializePerformanceApiINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkInitializePerformanceApiINTEL, sizeof(uint32_t));
@@ -35090,6 +41043,16 @@ VkResult VkEncoder::vkInitializePerformanceApiINTEL(
 }
 
 void VkEncoder::vkUninitializePerformanceApiINTEL(VkDevice device, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkUninitializePerformanceApiINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkUninitializePerformanceApiINTEL(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35107,11 +41070,16 @@ void VkEncoder::vkUninitializePerformanceApiINTEL(VkDevice device, uint32_t doLo
     }
     uint32_t packetSize_vkUninitializePerformanceApiINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkUninitializePerformanceApiINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUninitializePerformanceApiINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUninitializePerformanceApiINTEL = OP_vkUninitializePerformanceApiINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUninitializePerformanceApiINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUninitializePerformanceApiINTEL, sizeof(uint32_t));
@@ -35137,6 +41105,16 @@ void VkEncoder::vkUninitializePerformanceApiINTEL(VkDevice device, uint32_t doLo
 VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer,
                                                    const VkPerformanceMarkerInfoINTEL* pMarkerInfo,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPerformanceMarkerINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceMarkerINTEL(commandBuffer:%p, pMarkerInfo:%p)",
                       commandBuffer, pMarkerInfo);
     (void)doLock;
@@ -35169,8 +41147,12 @@ VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer
                                            countPtr);
     }
     uint32_t packetSize_vkCmdSetPerformanceMarkerINTEL = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPerformanceMarkerINTEL)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPerformanceMarkerINTEL -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPerformanceMarkerINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPerformanceMarkerINTEL = OP_vkCmdSetPerformanceMarkerINTEL;
     memcpy(streamPtr, &opcode_vkCmdSetPerformanceMarkerINTEL, sizeof(uint32_t));
@@ -35201,6 +41183,16 @@ VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer
 VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
     VkCommandBuffer commandBuffer, const VkPerformanceStreamMarkerInfoINTEL* pMarkerInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPerformanceStreamMarkerINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceStreamMarkerINTEL(commandBuffer:%p, pMarkerInfo:%p)",
                       commandBuffer, pMarkerInfo);
     (void)doLock;
@@ -35234,8 +41226,12 @@ VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
             (VkPerformanceStreamMarkerInfoINTEL*)(local_pMarkerInfo), countPtr);
     }
     uint32_t packetSize_vkCmdSetPerformanceStreamMarkerINTEL = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPerformanceStreamMarkerINTEL)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPerformanceStreamMarkerINTEL -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPerformanceStreamMarkerINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPerformanceStreamMarkerINTEL = OP_vkCmdSetPerformanceStreamMarkerINTEL;
     memcpy(streamPtr, &opcode_vkCmdSetPerformanceStreamMarkerINTEL, sizeof(uint32_t));
@@ -35266,6 +41262,16 @@ VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
 VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
     VkCommandBuffer commandBuffer, const VkPerformanceOverrideInfoINTEL* pOverrideInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPerformanceOverrideINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceOverrideINTEL(commandBuffer:%p, pOverrideInfo:%p)",
                       commandBuffer, pOverrideInfo);
     (void)doLock;
@@ -35299,8 +41305,12 @@ VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
                                              countPtr);
     }
     uint32_t packetSize_vkCmdSetPerformanceOverrideINTEL = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPerformanceOverrideINTEL)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPerformanceOverrideINTEL -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPerformanceOverrideINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPerformanceOverrideINTEL = OP_vkCmdSetPerformanceOverrideINTEL;
     memcpy(streamPtr, &opcode_vkCmdSetPerformanceOverrideINTEL, sizeof(uint32_t));
@@ -35331,6 +41341,17 @@ VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
 VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
     VkDevice device, const VkPerformanceConfigurationAcquireInfoINTEL* pAcquireInfo,
     VkPerformanceConfigurationINTEL* pConfiguration, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkAcquirePerformanceConfigurationINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkAcquirePerformanceConfigurationINTEL(device:%p, pAcquireInfo:%p, pConfiguration:%p)",
         device, pAcquireInfo, pConfiguration);
@@ -35367,12 +41388,17 @@ VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
     }
     uint32_t packetSize_vkAcquirePerformanceConfigurationINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkAcquirePerformanceConfigurationINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquirePerformanceConfigurationINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquirePerformanceConfigurationINTEL =
         OP_vkAcquirePerformanceConfigurationINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquirePerformanceConfigurationINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquirePerformanceConfigurationINTEL, sizeof(uint32_t));
@@ -35407,6 +41433,17 @@ VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
 
 VkResult VkEncoder::vkReleasePerformanceConfigurationINTEL(
     VkDevice device, VkPerformanceConfigurationINTEL configuration, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkReleasePerformanceConfigurationINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkReleasePerformanceConfigurationINTEL(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35427,12 +41464,17 @@ VkResult VkEncoder::vkReleasePerformanceConfigurationINTEL(
     }
     uint32_t packetSize_vkReleasePerformanceConfigurationINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkReleasePerformanceConfigurationINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkReleasePerformanceConfigurationINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkReleasePerformanceConfigurationINTEL =
         OP_vkReleasePerformanceConfigurationINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkReleasePerformanceConfigurationINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkReleasePerformanceConfigurationINTEL, sizeof(uint32_t));
@@ -35463,6 +41505,17 @@ VkResult VkEncoder::vkReleasePerformanceConfigurationINTEL(
 
 VkResult VkEncoder::vkQueueSetPerformanceConfigurationINTEL(
     VkQueue queue, VkPerformanceConfigurationINTEL configuration, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkQueueSetPerformanceConfigurationINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueSetPerformanceConfigurationINTEL(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35483,12 +41536,17 @@ VkResult VkEncoder::vkQueueSetPerformanceConfigurationINTEL(
     }
     uint32_t packetSize_vkQueueSetPerformanceConfigurationINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueSetPerformanceConfigurationINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSetPerformanceConfigurationINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSetPerformanceConfigurationINTEL =
         OP_vkQueueSetPerformanceConfigurationINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSetPerformanceConfigurationINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSetPerformanceConfigurationINTEL, sizeof(uint32_t));
@@ -35521,6 +41579,16 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(VkDevice device,
                                                    VkPerformanceParameterTypeINTEL parameter,
                                                    VkPerformanceValueINTEL* pValue,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPerformanceParameterINTEL in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPerformanceParameterINTEL(device:%p, pValue:%p)", device, pValue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35543,11 +41611,16 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(VkDevice device,
     }
     uint32_t packetSize_vkGetPerformanceParameterINTEL =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPerformanceParameterINTEL)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPerformanceParameterINTEL);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPerformanceParameterINTEL = OP_vkGetPerformanceParameterINTEL;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPerformanceParameterINTEL, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPerformanceParameterINTEL, sizeof(uint32_t));
@@ -35589,6 +41662,16 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(VkDevice device,
 #ifdef VK_AMD_display_native_hdr
 void VkEncoder::vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain,
                                      VkBool32 localDimmingEnable, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetLocalDimmingAMD in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetLocalDimmingAMD(device:%p, swapChain:%p, localDimmingEnable:%d)",
                       device, swapChain, localDimmingEnable);
     (void)doLock;
@@ -35614,11 +41697,15 @@ void VkEncoder::vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain,
     }
     uint32_t packetSize_vkSetLocalDimmingAMD =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSetLocalDimmingAMD)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetLocalDimmingAMD);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetLocalDimmingAMD = OP_vkSetLocalDimmingAMD;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetLocalDimmingAMD, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetLocalDimmingAMD, sizeof(uint32_t));
@@ -35652,6 +41739,16 @@ void VkEncoder::vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain,
 VkResult VkEncoder::vkCreateImagePipeSurfaceFUCHSIA(
     VkInstance instance, const VkImagePipeSurfaceCreateInfoFUCHSIA* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateImagePipeSurfaceFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateImagePipeSurfaceFUCHSIA(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -35707,11 +41804,16 @@ VkResult VkEncoder::vkCreateImagePipeSurfaceFUCHSIA(
     }
     uint32_t packetSize_vkCreateImagePipeSurfaceFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateImagePipeSurfaceFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImagePipeSurfaceFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImagePipeSurfaceFUCHSIA = OP_vkCreateImagePipeSurfaceFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateImagePipeSurfaceFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateImagePipeSurfaceFUCHSIA, sizeof(uint32_t));
@@ -35764,6 +41866,16 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(VkInstance instance,
                                             const VkMetalSurfaceCreateInfoEXT* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateMetalSurfaceEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateMetalSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -35818,11 +41930,15 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(VkInstance instance,
     }
     uint32_t packetSize_vkCreateMetalSurfaceEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateMetalSurfaceEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateMetalSurfaceEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateMetalSurfaceEXT = OP_vkCreateMetalSurfaceEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateMetalSurfaceEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateMetalSurfaceEXT, sizeof(uint32_t));
@@ -35896,6 +42012,16 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(VkInstance instance,
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetBufferDeviceAddressEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddressEXT(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35927,11 +42053,16 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(VkDevice device,
     }
     uint32_t packetSize_vkGetBufferDeviceAddressEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferDeviceAddressEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferDeviceAddressEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferDeviceAddressEXT = OP_vkGetBufferDeviceAddressEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferDeviceAddressEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferDeviceAddressEXT, sizeof(uint32_t));
@@ -35964,6 +42095,16 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(VkDevice device,
 VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
     VkPhysicalDevice physicalDevice, uint32_t* pToolCount,
     VkPhysicalDeviceToolPropertiesEXT* pToolProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPhysicalDeviceToolPropertiesEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceToolPropertiesEXT(physicalDevice:%p, pToolCount:%p, "
         "pToolProperties:%p)",
@@ -36000,11 +42141,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
     }
     uint32_t packetSize_vkGetPhysicalDeviceToolPropertiesEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetPhysicalDeviceToolPropertiesEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceToolPropertiesEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceToolPropertiesEXT = OP_vkGetPhysicalDeviceToolPropertiesEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceToolPropertiesEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceToolPropertiesEXT, sizeof(uint32_t));
@@ -36091,6 +42237,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
 VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkCooperativeMatrixPropertiesNV* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -36127,13 +42284,19 @@ VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
     }
     uint32_t packetSize_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV =
         OP_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV,
@@ -36218,6 +42381,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
 VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
     VkPhysicalDevice physicalDevice, uint32_t* pCombinationCount,
     VkFramebufferMixedSamplesCombinationNV* pCombinations, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(
+                  *mHealthMonitor,
+                  "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(physicalDevice:%p, "
         "pCombinationCount:%p, pCombinations:%p)",
@@ -36254,13 +42429,20 @@ VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinati
     }
     uint32_t packetSize_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(
+                  packetSize_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV)}});
     uint8_t* streamPtr = stream->reserve(
         packetSize_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV =
         OP_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV,
            sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
@@ -36353,6 +42535,17 @@ VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinati
 VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     uint32_t* pPresentModeCount, VkPresentModeKHR* pPresentModes, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceSurfacePresentModes2EXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfacePresentModes2EXT(physicalDevice:%p, pSurfaceInfo:%p, "
         "pPresentModeCount:%p, pPresentModes:%p)",
@@ -36401,12 +42594,18 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
     }
     uint32_t packetSize_vkGetPhysicalDeviceSurfacePresentModes2EXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceSurfacePresentModes2EXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPhysicalDeviceSurfacePresentModes2EXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceSurfacePresentModes2EXT =
         OP_vkGetPhysicalDeviceSurfacePresentModes2EXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceSurfacePresentModes2EXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceSurfacePresentModes2EXT, sizeof(uint32_t));
@@ -36474,6 +42673,16 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
 
 VkResult VkEncoder::vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain,
                                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireFullScreenExclusiveModeEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireFullScreenExclusiveModeEXT(device:%p, swapchain:%p)", device,
                       swapchain);
     (void)doLock;
@@ -36496,11 +42705,16 @@ VkResult VkEncoder::vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
     }
     uint32_t packetSize_vkAcquireFullScreenExclusiveModeEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkAcquireFullScreenExclusiveModeEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireFullScreenExclusiveModeEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireFullScreenExclusiveModeEXT = OP_vkAcquireFullScreenExclusiveModeEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireFullScreenExclusiveModeEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireFullScreenExclusiveModeEXT, sizeof(uint32_t));
@@ -36531,6 +42745,16 @@ VkResult VkEncoder::vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
 
 VkResult VkEncoder::vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain,
                                                         uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkReleaseFullScreenExclusiveModeEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkReleaseFullScreenExclusiveModeEXT(device:%p, swapchain:%p)", device,
                       swapchain);
     (void)doLock;
@@ -36553,11 +42777,16 @@ VkResult VkEncoder::vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
     }
     uint32_t packetSize_vkReleaseFullScreenExclusiveModeEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkReleaseFullScreenExclusiveModeEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkReleaseFullScreenExclusiveModeEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkReleaseFullScreenExclusiveModeEXT = OP_vkReleaseFullScreenExclusiveModeEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkReleaseFullScreenExclusiveModeEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkReleaseFullScreenExclusiveModeEXT, sizeof(uint32_t));
@@ -36589,6 +42818,17 @@ VkResult VkEncoder::vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
 VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModes2EXT(
     VkDevice device, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     VkDeviceGroupPresentModeFlagsKHR* pModes, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceGroupSurfacePresentModes2EXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupSurfacePresentModes2EXT(device:%p, pSurfaceInfo:%p, pModes:%p)", device,
         pSurfaceInfo, pModes);
@@ -36629,12 +42869,17 @@ VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModes2EXT(
     }
     uint32_t packetSize_vkGetDeviceGroupSurfacePresentModes2EXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetDeviceGroupSurfacePresentModes2EXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDeviceGroupSurfacePresentModes2EXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceGroupSurfacePresentModes2EXT =
         OP_vkGetDeviceGroupSurfacePresentModes2EXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceGroupSurfacePresentModes2EXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceGroupSurfacePresentModes2EXT, sizeof(uint32_t));
@@ -36688,6 +42933,16 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(VkInstance instance,
                                                const VkHeadlessSurfaceCreateInfoEXT* pCreateInfo,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateHeadlessSurfaceEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateHeadlessSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -36743,11 +42998,16 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(VkInstance instance,
     }
     uint32_t packetSize_vkCreateHeadlessSurfaceEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateHeadlessSurfaceEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateHeadlessSurfaceEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateHeadlessSurfaceEXT = OP_vkCreateHeadlessSurfaceEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateHeadlessSurfaceEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateHeadlessSurfaceEXT, sizeof(uint32_t));
@@ -36798,6 +43058,16 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(VkInstance instance,
 #ifdef VK_EXT_line_rasterization
 void VkEncoder::vkCmdSetLineStippleEXT(VkCommandBuffer commandBuffer, uint32_t lineStippleFactor,
                                        uint16_t lineStipplePattern, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetLineStippleEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetLineStippleEXT(commandBuffer:%p, lineStippleFactor:%d, lineStipplePattern:%d)",
         commandBuffer, lineStippleFactor, lineStipplePattern);
@@ -36822,8 +43092,11 @@ void VkEncoder::vkCmdSetLineStippleEXT(VkCommandBuffer commandBuffer, uint32_t l
         *countPtr += sizeof(uint16_t);
     }
     uint32_t packetSize_vkCmdSetLineStippleEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetLineStippleEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetLineStippleEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetLineStippleEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetLineStippleEXT = OP_vkCmdSetLineStippleEXT;
     memcpy(streamPtr, &opcode_vkCmdSetLineStippleEXT, sizeof(uint32_t));
@@ -36855,6 +43128,16 @@ void VkEncoder::vkCmdSetLineStippleEXT(VkCommandBuffer commandBuffer, uint32_t l
 #ifdef VK_EXT_host_query_reset
 void VkEncoder::vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint32_t firstQuery,
                                     uint32_t queryCount, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetQueryPoolEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetQueryPoolEXT(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
                       device, queryPool, firstQuery, queryCount);
     (void)doLock;
@@ -36883,11 +43166,15 @@ void VkEncoder::vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint
     }
     uint32_t packetSize_vkResetQueryPoolEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkResetQueryPoolEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetQueryPoolEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetQueryPoolEXT = OP_vkResetQueryPoolEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkResetQueryPoolEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkResetQueryPoolEXT, sizeof(uint32_t));
@@ -36924,6 +43211,16 @@ void VkEncoder::vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint
 #ifdef VK_EXT_extended_dynamic_state
 void VkEncoder::vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFlags cullMode,
                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetCullModeEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetCullModeEXT(commandBuffer:%p, cullMode:%d)", commandBuffer,
                       cullMode);
     (void)doLock;
@@ -36944,8 +43241,11 @@ void VkEncoder::vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFla
         *countPtr += sizeof(VkCullModeFlags);
     }
     uint32_t packetSize_vkCmdSetCullModeEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetCullModeEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetCullModeEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetCullModeEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetCullModeEXT = OP_vkCmdSetCullModeEXT;
     memcpy(streamPtr, &opcode_vkCmdSetCullModeEXT, sizeof(uint32_t));
@@ -36971,6 +43271,16 @@ void VkEncoder::vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFla
 
 void VkEncoder::vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace frontFace,
                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetFrontFaceEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetFrontFaceEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -36990,8 +43300,11 @@ void VkEncoder::vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace 
         *countPtr += sizeof(VkFrontFace);
     }
     uint32_t packetSize_vkCmdSetFrontFaceEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetFrontFaceEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetFrontFaceEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetFrontFaceEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetFrontFaceEXT = OP_vkCmdSetFrontFaceEXT;
     memcpy(streamPtr, &opcode_vkCmdSetFrontFaceEXT, sizeof(uint32_t));
@@ -37018,6 +43331,16 @@ void VkEncoder::vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace 
 void VkEncoder::vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer,
                                              VkPrimitiveTopology primitiveTopology,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPrimitiveTopologyEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetPrimitiveTopologyEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -37037,8 +43360,12 @@ void VkEncoder::vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkPrimitiveTopology);
     }
     uint32_t packetSize_vkCmdSetPrimitiveTopologyEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPrimitiveTopologyEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPrimitiveTopologyEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPrimitiveTopologyEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPrimitiveTopologyEXT = OP_vkCmdSetPrimitiveTopologyEXT;
     memcpy(streamPtr, &opcode_vkCmdSetPrimitiveTopologyEXT, sizeof(uint32_t));
@@ -37065,6 +43392,16 @@ void VkEncoder::vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint32_t viewportCount,
                                              const VkViewport* pViewports, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetViewportWithCountEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportWithCountEXT(commandBuffer:%p, viewportCount:%d, pViewports:%p)",
         commandBuffer, viewportCount, pViewports);
@@ -37104,8 +43441,12 @@ void VkEncoder::vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint
         }
     }
     uint32_t packetSize_vkCmdSetViewportWithCountEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetViewportWithCountEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetViewportWithCountEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetViewportWithCountEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetViewportWithCountEXT = OP_vkCmdSetViewportWithCountEXT;
     memcpy(streamPtr, &opcode_vkCmdSetViewportWithCountEXT, sizeof(uint32_t));
@@ -37135,6 +43476,16 @@ void VkEncoder::vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint
 
 void VkEncoder::vkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, uint32_t scissorCount,
                                             const VkRect2D* pScissors, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetScissorWithCountEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetScissorWithCountEXT(commandBuffer:%p, scissorCount:%d, pScissors:%p)",
         commandBuffer, scissorCount, pScissors);
@@ -37174,8 +43525,12 @@ void VkEncoder::vkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, uint3
         }
     }
     uint32_t packetSize_vkCmdSetScissorWithCountEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetScissorWithCountEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetScissorWithCountEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetScissorWithCountEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetScissorWithCountEXT = OP_vkCmdSetScissorWithCountEXT;
     memcpy(streamPtr, &opcode_vkCmdSetScissorWithCountEXT, sizeof(uint32_t));
@@ -37207,6 +43562,16 @@ void VkEncoder::vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32
                                            uint32_t bindingCount, const VkBuffer* pBuffers,
                                            const VkDeviceSize* pOffsets, const VkDeviceSize* pSizes,
                                            const VkDeviceSize* pStrides, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindVertexBuffers2EXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindVertexBuffers2EXT(commandBuffer:%p, firstBinding:%d, bindingCount:%d, "
         "pBuffers:%p, pOffsets:%p, pSizes:%p, pStrides:%p)",
@@ -37262,8 +43627,12 @@ void VkEncoder::vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32
         }
     }
     uint32_t packetSize_vkCmdBindVertexBuffers2EXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBindVertexBuffers2EXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindVertexBuffers2EXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindVertexBuffers2EXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindVertexBuffers2EXT = OP_vkCmdBindVertexBuffers2EXT;
     memcpy(streamPtr, &opcode_vkCmdBindVertexBuffers2EXT, sizeof(uint32_t));
@@ -37327,6 +43696,16 @@ void VkEncoder::vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32
 
 void VkEncoder::vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthTestEnable,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthTestEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDepthTestEnableEXT(commandBuffer:%p, depthTestEnable:%d)",
                       commandBuffer, depthTestEnable);
     (void)doLock;
@@ -37347,8 +43726,12 @@ void VkEncoder::vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetDepthTestEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetDepthTestEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthTestEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthTestEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthTestEnableEXT = OP_vkCmdSetDepthTestEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDepthTestEnableEXT, sizeof(uint32_t));
@@ -37374,6 +43757,16 @@ void VkEncoder::vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool
 
 void VkEncoder::vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer,
                                             VkBool32 depthWriteEnable, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthWriteEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDepthWriteEnableEXT(commandBuffer:%p, depthWriteEnable:%d)",
                       commandBuffer, depthWriteEnable);
     (void)doLock;
@@ -37394,8 +43787,12 @@ void VkEncoder::vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetDepthWriteEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetDepthWriteEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthWriteEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthWriteEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthWriteEnableEXT = OP_vkCmdSetDepthWriteEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDepthWriteEnableEXT, sizeof(uint32_t));
@@ -37421,6 +43818,16 @@ void VkEncoder::vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompareOp depthCompareOp,
                                           uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthCompareOpEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDepthCompareOpEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -37440,8 +43847,11 @@ void VkEncoder::vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompa
         *countPtr += sizeof(VkCompareOp);
     }
     uint32_t packetSize_vkCmdSetDepthCompareOpEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetDepthCompareOpEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthCompareOpEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthCompareOpEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthCompareOpEXT = OP_vkCmdSetDepthCompareOpEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDepthCompareOpEXT, sizeof(uint32_t));
@@ -37467,6 +43877,16 @@ void VkEncoder::vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompa
 
 void VkEncoder::vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer,
                                                  VkBool32 depthBoundsTestEnable, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthBoundsTestEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetDepthBoundsTestEnableEXT(commandBuffer:%p, depthBoundsTestEnable:%d)",
         commandBuffer, depthBoundsTestEnable);
@@ -37488,8 +43908,12 @@ void VkEncoder::vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetDepthBoundsTestEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetDepthBoundsTestEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBoundsTestEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBoundsTestEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBoundsTestEnableEXT = OP_vkCmdSetDepthBoundsTestEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDepthBoundsTestEnableEXT, sizeof(uint32_t));
@@ -37515,6 +43939,16 @@ void VkEncoder::vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetStencilTestEnableEXT(VkCommandBuffer commandBuffer,
                                              VkBool32 stencilTestEnable, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetStencilTestEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetStencilTestEnableEXT(commandBuffer:%p, stencilTestEnable:%d)",
                       commandBuffer, stencilTestEnable);
     (void)doLock;
@@ -37535,8 +43969,12 @@ void VkEncoder::vkCmdSetStencilTestEnableEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetStencilTestEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetStencilTestEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilTestEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilTestEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilTestEnableEXT = OP_vkCmdSetStencilTestEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetStencilTestEnableEXT, sizeof(uint32_t));
@@ -37564,6 +44002,16 @@ void VkEncoder::vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFac
                                      VkStencilOp failOp, VkStencilOp passOp,
                                      VkStencilOp depthFailOp, VkCompareOp compareOp,
                                      uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetStencilOpEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetStencilOpEXT(commandBuffer:%p, faceMask:%d)", commandBuffer,
                       faceMask);
     (void)doLock;
@@ -37596,8 +44044,11 @@ void VkEncoder::vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFac
         *countPtr += sizeof(VkCompareOp);
     }
     uint32_t packetSize_vkCmdSetStencilOpEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetStencilOpEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetStencilOpEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetStencilOpEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetStencilOpEXT = OP_vkCmdSetStencilOpEXT;
     memcpy(streamPtr, &opcode_vkCmdSetStencilOpEXT, sizeof(uint32_t));
@@ -37638,6 +44089,17 @@ void VkEncoder::vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFac
 void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
     VkDevice device, const VkGeneratedCommandsMemoryRequirementsInfoNV* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetGeneratedCommandsMemoryRequirementsNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetGeneratedCommandsMemoryRequirementsNV(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -37675,12 +44137,18 @@ void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
     }
     uint32_t packetSize_vkGetGeneratedCommandsMemoryRequirementsNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetGeneratedCommandsMemoryRequirementsNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetGeneratedCommandsMemoryRequirementsNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetGeneratedCommandsMemoryRequirementsNV =
         OP_vkGetGeneratedCommandsMemoryRequirementsNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetGeneratedCommandsMemoryRequirementsNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetGeneratedCommandsMemoryRequirementsNV, sizeof(uint32_t));
@@ -37717,6 +44185,16 @@ void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
 void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
     VkCommandBuffer commandBuffer, const VkGeneratedCommandsInfoNV* pGeneratedCommandsInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdPreprocessGeneratedCommandsNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdPreprocessGeneratedCommandsNV(commandBuffer:%p, pGeneratedCommandsInfo:%p)",
         commandBuffer, pGeneratedCommandsInfo);
@@ -37751,8 +44229,12 @@ void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
                                         countPtr);
     }
     uint32_t packetSize_vkCmdPreprocessGeneratedCommandsNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdPreprocessGeneratedCommandsNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdPreprocessGeneratedCommandsNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdPreprocessGeneratedCommandsNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdPreprocessGeneratedCommandsNV = OP_vkCmdPreprocessGeneratedCommandsNV;
     memcpy(streamPtr, &opcode_vkCmdPreprocessGeneratedCommandsNV, sizeof(uint32_t));
@@ -37780,6 +44262,16 @@ void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
 void VkEncoder::vkCmdExecuteGeneratedCommandsNV(
     VkCommandBuffer commandBuffer, VkBool32 isPreprocessed,
     const VkGeneratedCommandsInfoNV* pGeneratedCommandsInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdExecuteGeneratedCommandsNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdExecuteGeneratedCommandsNV(commandBuffer:%p, isPreprocessed:%d, "
         "pGeneratedCommandsInfo:%p)",
@@ -37818,8 +44310,12 @@ void VkEncoder::vkCmdExecuteGeneratedCommandsNV(
                                         countPtr);
     }
     uint32_t packetSize_vkCmdExecuteGeneratedCommandsNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdExecuteGeneratedCommandsNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdExecuteGeneratedCommandsNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdExecuteGeneratedCommandsNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdExecuteGeneratedCommandsNV = OP_vkCmdExecuteGeneratedCommandsNV;
     memcpy(streamPtr, &opcode_vkCmdExecuteGeneratedCommandsNV, sizeof(uint32_t));
@@ -37850,6 +44346,16 @@ void VkEncoder::vkCmdBindPipelineShaderGroupNV(VkCommandBuffer commandBuffer,
                                                VkPipelineBindPoint pipelineBindPoint,
                                                VkPipeline pipeline, uint32_t groupIndex,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindPipelineShaderGroupNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindPipelineShaderGroupNV(commandBuffer:%p, pipeline:%p, groupIndex:%d)",
         commandBuffer, pipeline, groupIndex);
@@ -37878,8 +44384,12 @@ void VkEncoder::vkCmdBindPipelineShaderGroupNV(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdBindPipelineShaderGroupNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBindPipelineShaderGroupNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindPipelineShaderGroupNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindPipelineShaderGroupNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindPipelineShaderGroupNV = OP_vkCmdBindPipelineShaderGroupNV;
     memcpy(streamPtr, &opcode_vkCmdBindPipelineShaderGroupNV, sizeof(uint32_t));
@@ -37914,6 +44424,16 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNV(
     VkDevice device, const VkIndirectCommandsLayoutCreateInfoNV* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkIndirectCommandsLayoutNV* pIndirectCommandsLayout,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateIndirectCommandsLayoutNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateIndirectCommandsLayoutNV(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pIndirectCommandsLayout:%p)",
@@ -37970,11 +44490,16 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNV(
     }
     uint32_t packetSize_vkCreateIndirectCommandsLayoutNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateIndirectCommandsLayoutNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateIndirectCommandsLayoutNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateIndirectCommandsLayoutNV = OP_vkCreateIndirectCommandsLayoutNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateIndirectCommandsLayoutNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateIndirectCommandsLayoutNV, sizeof(uint32_t));
@@ -38028,6 +44553,16 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(VkDevice device,
                                                   VkIndirectCommandsLayoutNV indirectCommandsLayout,
                                                   const VkAllocationCallbacks* pAllocator,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyIndirectCommandsLayoutNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyIndirectCommandsLayoutNV(device:%p, indirectCommandsLayout:%p, pAllocator:%p)",
         device, indirectCommandsLayout, pAllocator);
@@ -38069,11 +44604,16 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(VkDevice device,
     }
     uint32_t packetSize_vkDestroyIndirectCommandsLayoutNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyIndirectCommandsLayoutNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyIndirectCommandsLayoutNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyIndirectCommandsLayoutNV = OP_vkDestroyIndirectCommandsLayoutNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyIndirectCommandsLayoutNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyIndirectCommandsLayoutNV, sizeof(uint32_t));
@@ -38124,6 +44664,16 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(VkDevice device,
 #ifdef VK_EXT_acquire_drm_display
 VkResult VkEncoder::vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd,
                                            VkDisplayKHR display, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireDrmDisplayEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireDrmDisplayEXT(physicalDevice:%p, drmFd:%d, display:%p)",
                       physicalDevice, drmFd, display);
     (void)doLock;
@@ -38149,11 +44699,15 @@ VkResult VkEncoder::vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int3
     }
     uint32_t packetSize_vkAcquireDrmDisplayEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireDrmDisplayEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireDrmDisplayEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireDrmDisplayEXT = OP_vkAcquireDrmDisplayEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireDrmDisplayEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireDrmDisplayEXT, sizeof(uint32_t));
@@ -38187,6 +44741,16 @@ VkResult VkEncoder::vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int3
 VkResult VkEncoder::vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd,
                                        uint32_t connectorId, VkDisplayKHR* display,
                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetDrmDisplayEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetDrmDisplayEXT(physicalDevice:%p, drmFd:%d, connectorId:%d, display:%p)",
                       physicalDevice, drmFd, connectorId, display);
     (void)doLock;
@@ -38213,11 +44777,15 @@ VkResult VkEncoder::vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t 
     }
     uint32_t packetSize_vkGetDrmDisplayEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetDrmDisplayEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetDrmDisplayEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDrmDisplayEXT = OP_vkGetDrmDisplayEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDrmDisplayEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDrmDisplayEXT, sizeof(uint32_t));
@@ -38268,6 +44836,16 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(VkDevice device,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkPrivateDataSlotEXT* pPrivateDataSlot,
                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreatePrivateDataSlotEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreatePrivateDataSlotEXT(device:%p, pCreateInfo:%p, pAllocator:%p, pPrivateDataSlot:%p)",
         device, pCreateInfo, pAllocator, pPrivateDataSlot);
@@ -38322,11 +44900,16 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(VkDevice device,
     }
     uint32_t packetSize_vkCreatePrivateDataSlotEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreatePrivateDataSlotEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreatePrivateDataSlotEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreatePrivateDataSlotEXT = OP_vkCreatePrivateDataSlotEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreatePrivateDataSlotEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreatePrivateDataSlotEXT, sizeof(uint32_t));
@@ -38372,6 +44955,16 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(VkDevice device,
 void VkEncoder::vkDestroyPrivateDataSlotEXT(VkDevice device, VkPrivateDataSlotEXT privateDataSlot,
                                             const VkAllocationCallbacks* pAllocator,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyPrivateDataSlotEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyPrivateDataSlotEXT(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -38410,11 +45003,16 @@ void VkEncoder::vkDestroyPrivateDataSlotEXT(VkDevice device, VkPrivateDataSlotEX
     }
     uint32_t packetSize_vkDestroyPrivateDataSlotEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyPrivateDataSlotEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyPrivateDataSlotEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyPrivateDataSlotEXT = OP_vkDestroyPrivateDataSlotEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyPrivateDataSlotEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyPrivateDataSlotEXT, sizeof(uint32_t));
@@ -38454,6 +45052,16 @@ void VkEncoder::vkDestroyPrivateDataSlotEXT(VkDevice device, VkPrivateDataSlotEX
 VkResult VkEncoder::vkSetPrivateDataEXT(VkDevice device, VkObjectType objectType,
                                         uint64_t objectHandle, VkPrivateDataSlotEXT privateDataSlot,
                                         uint64_t data, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetPrivateDataEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetPrivateDataEXT(device:%p, objectHandle:%ld, data:%ld)", device,
                       objectHandle, data);
     (void)doLock;
@@ -38484,11 +45092,15 @@ VkResult VkEncoder::vkSetPrivateDataEXT(VkDevice device, VkObjectType objectType
     }
     uint32_t packetSize_vkSetPrivateDataEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkSetPrivateDataEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetPrivateDataEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetPrivateDataEXT = OP_vkSetPrivateDataEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetPrivateDataEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetPrivateDataEXT, sizeof(uint32_t));
@@ -38526,6 +45138,16 @@ VkResult VkEncoder::vkSetPrivateDataEXT(VkDevice device, VkObjectType objectType
 void VkEncoder::vkGetPrivateDataEXT(VkDevice device, VkObjectType objectType, uint64_t objectHandle,
                                     VkPrivateDataSlotEXT privateDataSlot, uint64_t* pData,
                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetPrivateDataEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetPrivateDataEXT(device:%p, objectHandle:%ld, pData:%p)", device,
                       objectHandle, pData);
     (void)doLock;
@@ -38554,11 +45176,15 @@ void VkEncoder::vkGetPrivateDataEXT(VkDevice device, VkObjectType objectType, ui
     }
     uint32_t packetSize_vkGetPrivateDataEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetPrivateDataEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetPrivateDataEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPrivateDataEXT = OP_vkGetPrivateDataEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPrivateDataEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPrivateDataEXT, sizeof(uint32_t));
@@ -38602,6 +45228,16 @@ void VkEncoder::vkGetPrivateDataEXT(VkDevice device, VkObjectType objectType, ui
 void VkEncoder::vkCmdSetFragmentShadingRateEnumNV(
     VkCommandBuffer commandBuffer, VkFragmentShadingRateNV shadingRate,
     const VkFragmentShadingRateCombinerOpKHR combinerOps[2], uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetFragmentShadingRateEnumNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetFragmentShadingRateEnumNV(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -38624,8 +45260,12 @@ void VkEncoder::vkCmdSetFragmentShadingRateEnumNV(
         *countPtr += 2 * sizeof(VkFragmentShadingRateCombinerOpKHR);
     }
     uint32_t packetSize_vkCmdSetFragmentShadingRateEnumNV = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetFragmentShadingRateEnumNV)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetFragmentShadingRateEnumNV -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetFragmentShadingRateEnumNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetFragmentShadingRateEnumNV = OP_vkCmdSetFragmentShadingRateEnumNV;
     memcpy(streamPtr, &opcode_vkCmdSetFragmentShadingRateEnumNV, sizeof(uint32_t));
@@ -38671,6 +45311,16 @@ void VkEncoder::vkCmdSetFragmentShadingRateEnumNV(
 #ifdef VK_NV_acquire_winrt_display
 VkResult VkEncoder::vkAcquireWinrtDisplayNV(VkPhysicalDevice physicalDevice, VkDisplayKHR display,
                                             uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkAcquireWinrtDisplayNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkAcquireWinrtDisplayNV(physicalDevice:%p, display:%p)", physicalDevice,
                       display);
     (void)doLock;
@@ -38693,11 +45343,15 @@ VkResult VkEncoder::vkAcquireWinrtDisplayNV(VkPhysicalDevice physicalDevice, VkD
     }
     uint32_t packetSize_vkAcquireWinrtDisplayNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkAcquireWinrtDisplayNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkAcquireWinrtDisplayNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkAcquireWinrtDisplayNV = OP_vkAcquireWinrtDisplayNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkAcquireWinrtDisplayNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkAcquireWinrtDisplayNV, sizeof(uint32_t));
@@ -38728,6 +45382,16 @@ VkResult VkEncoder::vkAcquireWinrtDisplayNV(VkPhysicalDevice physicalDevice, VkD
 
 VkResult VkEncoder::vkGetWinrtDisplayNV(VkPhysicalDevice physicalDevice, uint32_t deviceRelativeId,
                                         VkDisplayKHR* pDisplay, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetWinrtDisplayNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetWinrtDisplayNV(physicalDevice:%p, deviceRelativeId:%d, pDisplay:%p)",
                       physicalDevice, deviceRelativeId, pDisplay);
     (void)doLock;
@@ -38751,11 +45415,15 @@ VkResult VkEncoder::vkGetWinrtDisplayNV(VkPhysicalDevice physicalDevice, uint32_
     }
     uint32_t packetSize_vkGetWinrtDisplayNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkGetWinrtDisplayNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetWinrtDisplayNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetWinrtDisplayNV = OP_vkGetWinrtDisplayNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetWinrtDisplayNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetWinrtDisplayNV, sizeof(uint32_t));
@@ -38797,6 +45465,16 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(VkInstance instance,
                                                const VkDirectFBSurfaceCreateInfoEXT* pCreateInfo,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateDirectFBSurfaceEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateDirectFBSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -38852,11 +45530,16 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(VkInstance instance,
     }
     uint32_t packetSize_vkCreateDirectFBSurfaceEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateDirectFBSurfaceEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateDirectFBSurfaceEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateDirectFBSurfaceEXT = OP_vkCreateDirectFBSurfaceEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateDirectFBSurfaceEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateDirectFBSurfaceEXT, sizeof(uint32_t));
@@ -38905,6 +45588,17 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(VkInstance instance,
 
 VkBool32 VkEncoder::vkGetPhysicalDeviceDirectFBPresentationSupportEXT(
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, IDirectFB* dfb, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceDirectFBPresentationSupportEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDirectFBPresentationSupportEXT(physicalDevice:%p, queueFamilyIndex:%d, "
         "dfb:%p)",
@@ -38929,13 +45623,19 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceDirectFBPresentationSupportEXT(
     }
     uint32_t packetSize_vkGetPhysicalDeviceDirectFBPresentationSupportEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceDirectFBPresentationSupportEXT)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceDirectFBPresentationSupportEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceDirectFBPresentationSupportEXT =
         OP_vkGetPhysicalDeviceDirectFBPresentationSupportEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceDirectFBPresentationSupportEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceDirectFBPresentationSupportEXT,
@@ -38976,6 +45676,16 @@ void VkEncoder::vkCmdSetVertexInputEXT(
     const VkVertexInputBindingDescription2EXT* pVertexBindingDescriptions,
     uint32_t vertexAttributeDescriptionCount,
     const VkVertexInputAttributeDescription2EXT* pVertexAttributeDescriptions, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetVertexInputEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetVertexInputEXT(commandBuffer:%p, vertexBindingDescriptionCount:%d, "
         "pVertexBindingDescriptions:%p, vertexAttributeDescriptionCount:%d, "
@@ -39052,8 +45762,11 @@ void VkEncoder::vkCmdSetVertexInputEXT(
         }
     }
     uint32_t packetSize_vkCmdSetVertexInputEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetVertexInputEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetVertexInputEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetVertexInputEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetVertexInputEXT = OP_vkCmdSetVertexInputEXT;
     memcpy(streamPtr, &opcode_vkCmdSetVertexInputEXT, sizeof(uint32_t));
@@ -39100,6 +45813,16 @@ void VkEncoder::vkCmdSetVertexInputEXT(
 VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
     VkDevice device, const VkMemoryGetZirconHandleInfoFUCHSIA* pGetZirconHandleInfo,
     zx_handle_t* pZirconHandle, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryZirconHandleFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryZirconHandleFUCHSIA(device:%p, pGetZirconHandleInfo:%p, pZirconHandle:%p)",
         device, pGetZirconHandleInfo, pZirconHandle);
@@ -39136,11 +45859,16 @@ VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
     }
     uint32_t packetSize_vkGetMemoryZirconHandleFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryZirconHandleFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryZirconHandleFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryZirconHandleFUCHSIA = OP_vkGetMemoryZirconHandleFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryZirconHandleFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryZirconHandleFUCHSIA, sizeof(uint32_t));
@@ -39174,6 +45902,17 @@ VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
 VkResult VkEncoder::vkGetMemoryZirconHandlePropertiesFUCHSIA(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, zx_handle_t zirconHandle,
     VkMemoryZirconHandlePropertiesFUCHSIA* pMemoryZirconHandleProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetMemoryZirconHandlePropertiesFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryZirconHandlePropertiesFUCHSIA(device:%p, pMemoryZirconHandleProperties:%p)",
         device, pMemoryZirconHandleProperties);
@@ -39202,12 +45941,17 @@ VkResult VkEncoder::vkGetMemoryZirconHandlePropertiesFUCHSIA(
     }
     uint32_t packetSize_vkGetMemoryZirconHandlePropertiesFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryZirconHandlePropertiesFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryZirconHandlePropertiesFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryZirconHandlePropertiesFUCHSIA =
         OP_vkGetMemoryZirconHandlePropertiesFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryZirconHandlePropertiesFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryZirconHandlePropertiesFUCHSIA, sizeof(uint32_t));
@@ -39254,6 +45998,16 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
     VkDevice device,
     const VkImportSemaphoreZirconHandleInfoFUCHSIA* pImportSemaphoreZirconHandleInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkImportSemaphoreZirconHandleFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkImportSemaphoreZirconHandleFUCHSIA(device:%p, pImportSemaphoreZirconHandleInfo:%p)",
         device, pImportSemaphoreZirconHandleInfo);
@@ -39292,11 +46046,16 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
     }
     uint32_t packetSize_vkImportSemaphoreZirconHandleFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkImportSemaphoreZirconHandleFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkImportSemaphoreZirconHandleFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkImportSemaphoreZirconHandleFUCHSIA = OP_vkImportSemaphoreZirconHandleFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkImportSemaphoreZirconHandleFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkImportSemaphoreZirconHandleFUCHSIA, sizeof(uint32_t));
@@ -39328,6 +46087,16 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
 VkResult VkEncoder::vkGetSemaphoreZirconHandleFUCHSIA(
     VkDevice device, const VkSemaphoreGetZirconHandleInfoFUCHSIA* pGetZirconHandleInfo,
     zx_handle_t* pZirconHandle, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetSemaphoreZirconHandleFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetSemaphoreZirconHandleFUCHSIA(device:%p, pGetZirconHandleInfo:%p, pZirconHandle:%p)",
         device, pGetZirconHandleInfo, pZirconHandle);
@@ -39364,11 +46133,16 @@ VkResult VkEncoder::vkGetSemaphoreZirconHandleFUCHSIA(
     }
     uint32_t packetSize_vkGetSemaphoreZirconHandleFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetSemaphoreZirconHandleFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetSemaphoreZirconHandleFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetSemaphoreZirconHandleFUCHSIA = OP_vkGetSemaphoreZirconHandleFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetSemaphoreZirconHandleFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetSemaphoreZirconHandleFUCHSIA, sizeof(uint32_t));
@@ -39405,6 +46179,16 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
     VkDevice device, const VkBufferCollectionCreateInfoFUCHSIA* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkBufferCollectionFUCHSIA* pCollection,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateBufferCollectionFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateBufferCollectionFUCHSIA(device:%p, pCreateInfo:%p, pAllocator:%p, pCollection:%p)",
         device, pCreateInfo, pAllocator, pCollection);
@@ -39459,11 +46243,16 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
     }
     uint32_t packetSize_vkCreateBufferCollectionFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateBufferCollectionFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferCollectionFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBufferCollectionFUCHSIA = OP_vkCreateBufferCollectionFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateBufferCollectionFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateBufferCollectionFUCHSIA, sizeof(uint32_t));
@@ -39509,6 +46298,17 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
 VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     const VkImageConstraintsInfoFUCHSIA* pImageConstraintsInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkSetBufferCollectionImageConstraintsFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkSetBufferCollectionImageConstraintsFUCHSIA(device:%p, pImageConstraintsInfo:%p)", device,
         pImageConstraintsInfo);
@@ -39547,12 +46347,18 @@ VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
     }
     uint32_t packetSize_vkSetBufferCollectionImageConstraintsFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkSetBufferCollectionImageConstraintsFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetBufferCollectionImageConstraintsFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetBufferCollectionImageConstraintsFUCHSIA =
         OP_vkSetBufferCollectionImageConstraintsFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetBufferCollectionImageConstraintsFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetBufferCollectionImageConstraintsFUCHSIA, sizeof(uint32_t));
@@ -39587,6 +46393,17 @@ VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
 VkResult VkEncoder::vkSetBufferCollectionBufferConstraintsFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     const VkBufferConstraintsInfoFUCHSIA* pBufferConstraintsInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkSetBufferCollectionBufferConstraintsFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkSetBufferCollectionBufferConstraintsFUCHSIA(device:%p, pBufferConstraintsInfo:%p)",
         device, pBufferConstraintsInfo);
@@ -39625,12 +46442,18 @@ VkResult VkEncoder::vkSetBufferCollectionBufferConstraintsFUCHSIA(
     }
     uint32_t packetSize_vkSetBufferCollectionBufferConstraintsFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkSetBufferCollectionBufferConstraintsFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetBufferCollectionBufferConstraintsFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetBufferCollectionBufferConstraintsFUCHSIA =
         OP_vkSetBufferCollectionBufferConstraintsFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetBufferCollectionBufferConstraintsFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetBufferCollectionBufferConstraintsFUCHSIA, sizeof(uint32_t));
@@ -39666,6 +46489,16 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(VkDevice device,
                                                  VkBufferCollectionFUCHSIA collection,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyBufferCollectionFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkDestroyBufferCollectionFUCHSIA(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -39705,11 +46538,16 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(VkDevice device,
     }
     uint32_t packetSize_vkDestroyBufferCollectionFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyBufferCollectionFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyBufferCollectionFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyBufferCollectionFUCHSIA = OP_vkDestroyBufferCollectionFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyBufferCollectionFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyBufferCollectionFUCHSIA, sizeof(uint32_t));
@@ -39749,6 +46587,17 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(VkDevice device,
 VkResult VkEncoder::vkGetBufferCollectionPropertiesFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     VkBufferCollectionPropertiesFUCHSIA* pProperties, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetBufferCollectionPropertiesFUCHSIA in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetBufferCollectionPropertiesFUCHSIA(device:%p, pProperties:%p)", device,
                       pProperties);
     (void)doLock;
@@ -39773,12 +46622,17 @@ VkResult VkEncoder::vkGetBufferCollectionPropertiesFUCHSIA(
     }
     uint32_t packetSize_vkGetBufferCollectionPropertiesFUCHSIA =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetBufferCollectionPropertiesFUCHSIA)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetBufferCollectionPropertiesFUCHSIA);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetBufferCollectionPropertiesFUCHSIA =
         OP_vkGetBufferCollectionPropertiesFUCHSIA;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetBufferCollectionPropertiesFUCHSIA, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetBufferCollectionPropertiesFUCHSIA, sizeof(uint32_t));
@@ -39822,6 +46676,17 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice dev
                                                                     VkRenderPass renderpass,
                                                                     VkExtent2D* pMaxWorkgroupSize,
                                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(device:%p, renderpass:%p, "
         "pMaxWorkgroupSize:%p)",
@@ -39848,13 +46713,19 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice dev
     }
     uint32_t packetSize_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI =
         OP_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI,
@@ -39892,6 +46763,16 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice dev
 }
 
 void VkEncoder::vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSubpassShadingHUAWEI in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSubpassShadingHUAWEI(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -39908,8 +46789,11 @@ void VkEncoder::vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer, uint32_
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkCmdSubpassShadingHUAWEI = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSubpassShadingHUAWEI)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSubpassShadingHUAWEI -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSubpassShadingHUAWEI);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSubpassShadingHUAWEI = OP_vkCmdSubpassShadingHUAWEI;
     memcpy(streamPtr, &opcode_vkCmdSubpassShadingHUAWEI, sizeof(uint32_t));
@@ -39935,6 +46819,16 @@ void VkEncoder::vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer, uint32_
 #ifdef VK_HUAWEI_invocation_mask
 void VkEncoder::vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkImageView imageView,
                                               VkImageLayout imageLayout, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBindInvocationMaskHUAWEI in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBindInvocationMaskHUAWEI(commandBuffer:%p, imageView:%p, imageLayout:%d)",
         commandBuffer, imageView, imageLayout);
@@ -39960,8 +46854,12 @@ void VkEncoder::vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkI
         *countPtr += sizeof(VkImageLayout);
     }
     uint32_t packetSize_vkCmdBindInvocationMaskHUAWEI = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBindInvocationMaskHUAWEI)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBindInvocationMaskHUAWEI -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBindInvocationMaskHUAWEI);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBindInvocationMaskHUAWEI = OP_vkCmdBindInvocationMaskHUAWEI;
     memcpy(streamPtr, &opcode_vkCmdBindInvocationMaskHUAWEI, sizeof(uint32_t));
@@ -39994,6 +46892,16 @@ void VkEncoder::vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkI
 VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
     VkDevice device, const VkMemoryGetRemoteAddressInfoNV* pMemoryGetRemoteAddressInfo,
     VkRemoteAddressNV* pAddress, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryRemoteAddressNV in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryRemoteAddressNV(device:%p, pMemoryGetRemoteAddressInfo:%p, pAddress:%p)",
         device, pMemoryGetRemoteAddressInfo, pAddress);
@@ -40030,11 +46938,16 @@ VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
     }
     uint32_t packetSize_vkGetMemoryRemoteAddressNV =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryRemoteAddressNV)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryRemoteAddressNV);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryRemoteAddressNV = OP_vkGetMemoryRemoteAddressNV;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryRemoteAddressNV, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryRemoteAddressNV, sizeof(uint32_t));
@@ -40069,6 +46982,16 @@ VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
 #ifdef VK_EXT_extended_dynamic_state2
 void VkEncoder::vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer,
                                               uint32_t patchControlPoints, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPatchControlPointsEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetPatchControlPointsEXT(commandBuffer:%p, patchControlPoints:%d)",
                       commandBuffer, patchControlPoints);
     (void)doLock;
@@ -40089,8 +47012,12 @@ void VkEncoder::vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetPatchControlPointsEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPatchControlPointsEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPatchControlPointsEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPatchControlPointsEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPatchControlPointsEXT = OP_vkCmdSetPatchControlPointsEXT;
     memcpy(streamPtr, &opcode_vkCmdSetPatchControlPointsEXT, sizeof(uint32_t));
@@ -40117,6 +47044,16 @@ void VkEncoder::vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer,
                                                    VkBool32 rasterizerDiscardEnable,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetRasterizerDiscardEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetRasterizerDiscardEnableEXT(commandBuffer:%p, rasterizerDiscardEnable:%d)",
         commandBuffer, rasterizerDiscardEnable);
@@ -40138,8 +47075,12 @@ void VkEncoder::vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetRasterizerDiscardEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetRasterizerDiscardEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetRasterizerDiscardEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetRasterizerDiscardEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetRasterizerDiscardEnableEXT = OP_vkCmdSetRasterizerDiscardEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetRasterizerDiscardEnableEXT, sizeof(uint32_t));
@@ -40165,6 +47106,16 @@ void VkEncoder::vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer
 
 void VkEncoder::vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthBiasEnable,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetDepthBiasEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetDepthBiasEnableEXT(commandBuffer:%p, depthBiasEnable:%d)",
                       commandBuffer, depthBiasEnable);
     (void)doLock;
@@ -40185,8 +47136,12 @@ void VkEncoder::vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetDepthBiasEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetDepthBiasEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetDepthBiasEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetDepthBiasEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetDepthBiasEnableEXT = OP_vkCmdSetDepthBiasEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetDepthBiasEnableEXT, sizeof(uint32_t));
@@ -40212,6 +47167,16 @@ void VkEncoder::vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool
 
 void VkEncoder::vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logicOp,
                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetLogicOpEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdSetLogicOpEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -40231,8 +47196,11 @@ void VkEncoder::vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logi
         *countPtr += sizeof(VkLogicOp);
     }
     uint32_t packetSize_vkCmdSetLogicOpEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdSetLogicOpEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetLogicOpEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetLogicOpEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetLogicOpEXT = OP_vkCmdSetLogicOpEXT;
     memcpy(streamPtr, &opcode_vkCmdSetLogicOpEXT, sizeof(uint32_t));
@@ -40259,6 +47227,16 @@ void VkEncoder::vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logi
 void VkEncoder::vkCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffer,
                                                   VkBool32 primitiveRestartEnable,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetPrimitiveRestartEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetPrimitiveRestartEnableEXT(commandBuffer:%p, primitiveRestartEnable:%d)",
         commandBuffer, primitiveRestartEnable);
@@ -40280,8 +47258,12 @@ void VkEncoder::vkCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetPrimitiveRestartEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetPrimitiveRestartEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetPrimitiveRestartEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetPrimitiveRestartEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetPrimitiveRestartEnableEXT = OP_vkCmdSetPrimitiveRestartEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetPrimitiveRestartEnableEXT, sizeof(uint32_t));
@@ -40311,6 +47293,16 @@ VkResult VkEncoder::vkCreateScreenSurfaceQNX(VkInstance instance,
                                              const VkScreenSurfaceCreateInfoQNX* pCreateInfo,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkSurfaceKHR* pSurface, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateScreenSurfaceQNX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateScreenSurfaceQNX(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -40365,11 +47357,15 @@ VkResult VkEncoder::vkCreateScreenSurfaceQNX(VkInstance instance,
     }
     uint32_t packetSize_vkCreateScreenSurfaceQNX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCreateScreenSurfaceQNX)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateScreenSurfaceQNX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateScreenSurfaceQNX = OP_vkCreateScreenSurfaceQNX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateScreenSurfaceQNX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateScreenSurfaceQNX, sizeof(uint32_t));
@@ -40420,6 +47416,17 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceScreenPresentationSupportQNX(VkPhysicalDe
                                                                     uint32_t queueFamilyIndex,
                                                                     _screen_window* window,
                                                                     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetPhysicalDeviceScreenPresentationSupportQNX in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceScreenPresentationSupportQNX(physicalDevice:%p, queueFamilyIndex:%d, "
         "window:%p)",
@@ -40444,13 +47451,19 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceScreenPresentationSupportQNX(VkPhysicalDe
     }
     uint32_t packetSize_vkGetPhysicalDeviceScreenPresentationSupportQNX =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetPhysicalDeviceScreenPresentationSupportQNX)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetPhysicalDeviceScreenPresentationSupportQNX);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetPhysicalDeviceScreenPresentationSupportQNX =
         OP_vkGetPhysicalDeviceScreenPresentationSupportQNX;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetPhysicalDeviceScreenPresentationSupportQNX, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetPhysicalDeviceScreenPresentationSupportQNX,
@@ -40486,6 +47499,16 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceScreenPresentationSupportQNX(VkPhysicalDe
 #ifdef VK_EXT_color_write_enable
 void VkEncoder::vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount,
                                             const VkBool32* pColorWriteEnables, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdSetColorWriteEnableEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetColorWriteEnableEXT(commandBuffer:%p, attachmentCount:%d, pColorWriteEnables:%p)",
         commandBuffer, attachmentCount, pColorWriteEnables);
@@ -40511,8 +47534,12 @@ void VkEncoder::vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint3
         *countPtr += ((attachmentCount)) * sizeof(VkBool32);
     }
     uint32_t packetSize_vkCmdSetColorWriteEnableEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetColorWriteEnableEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetColorWriteEnableEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetColorWriteEnableEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetColorWriteEnableEXT = OP_vkCmdSetColorWriteEnableEXT;
     memcpy(streamPtr, &opcode_vkCmdSetColorWriteEnableEXT, sizeof(uint32_t));
@@ -40543,6 +47570,16 @@ void VkEncoder::vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint3
 #ifdef VK_GOOGLE_gfxstream
 VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(VkDevice device, VkImage image,
                                                      uint32_t colorBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkRegisterImageColorBufferGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkRegisterImageColorBufferGOOGLE(device:%p, image:%p, colorBuffer:%d)",
                       device, image, colorBuffer);
     (void)doLock;
@@ -40568,11 +47605,16 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(VkDevice device, VkImage im
     }
     uint32_t packetSize_vkRegisterImageColorBufferGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkRegisterImageColorBufferGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterImageColorBufferGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterImageColorBufferGOOGLE = OP_vkRegisterImageColorBufferGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkRegisterImageColorBufferGOOGLE, sizeof(uint32_t));
@@ -40605,6 +47647,16 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(VkDevice device, VkImage im
 
 VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(VkDevice device, VkBuffer buffer,
                                                       uint32_t colorBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkRegisterBufferColorBufferGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkRegisterBufferColorBufferGOOGLE(device:%p, buffer:%p, colorBuffer:%d)",
                       device, buffer, colorBuffer);
     (void)doLock;
@@ -40630,11 +47682,16 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(VkDevice device, VkBuffer 
     }
     uint32_t packetSize_vkRegisterBufferColorBufferGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkRegisterBufferColorBufferGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkRegisterBufferColorBufferGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkRegisterBufferColorBufferGOOGLE = OP_vkRegisterBufferColorBufferGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkRegisterBufferColorBufferGOOGLE, sizeof(uint32_t));
@@ -40667,6 +47724,16 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(VkDevice device, VkBuffer 
 
 VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(VkDevice device, VkDeviceMemory memory,
                                                       uint64_t* pAddress, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkMapMemoryIntoAddressSpaceGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkMapMemoryIntoAddressSpaceGOOGLE(device:%p, memory:%p, pAddress:%p)",
                       device, memory, pAddress);
     (void)doLock;
@@ -40699,11 +47766,16 @@ VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(VkDevice device, VkDeviceM
     }
     uint32_t packetSize_vkMapMemoryIntoAddressSpaceGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkMapMemoryIntoAddressSpaceGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkMapMemoryIntoAddressSpaceGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkMapMemoryIntoAddressSpaceGOOGLE = OP_vkMapMemoryIntoAddressSpaceGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkMapMemoryIntoAddressSpaceGOOGLE, sizeof(uint32_t));
@@ -40759,6 +47831,17 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     const uint32_t* pBufferInfoEntryIndices, const uint32_t* pBufferViewEntryIndices,
     const VkDescriptorImageInfo* pImageInfos, const VkDescriptorBufferInfo* pBufferInfos,
     const VkBufferView* pBufferViews, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkUpdateDescriptorSetWithTemplateSizedGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplateSizedGOOGLE(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, imageInfoCount:%d, bufferInfoCount:%d, bufferViewCount:%d, "
@@ -40884,12 +47967,18 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     }
     uint32_t packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE =
         OP_vkUpdateDescriptorSetWithTemplateSizedGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkUpdateDescriptorSetWithTemplateSizedGOOGLE, sizeof(uint32_t));
@@ -40998,6 +48087,16 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
 void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
                                                 const VkCommandBufferBeginInfo* pBeginInfo,
                                                 uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBeginCommandBufferAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkBeginCommandBufferAsyncGOOGLE(commandBuffer:%p, pBeginInfo:%p)",
                       commandBuffer, pBeginInfo);
     (void)doLock;
@@ -41029,8 +48128,12 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
                                        (VkCommandBufferBeginInfo*)(local_pBeginInfo), countPtr);
     }
     uint32_t packetSize_vkBeginCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkBeginCommandBufferAsyncGOOGLE)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkBeginCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkBeginCommandBufferAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBeginCommandBufferAsyncGOOGLE = OP_vkBeginCommandBufferAsyncGOOGLE;
     memcpy(streamPtr, &opcode_vkBeginCommandBufferAsyncGOOGLE, sizeof(uint32_t));
@@ -41056,6 +48159,16 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkEndCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkEndCommandBufferAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkEndCommandBufferAsyncGOOGLE(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -41072,8 +48185,12 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer, uin
         *countPtr += 1 * 8;
     }
     uint32_t packetSize_vkEndCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkEndCommandBufferAsyncGOOGLE)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkEndCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkEndCommandBufferAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkEndCommandBufferAsyncGOOGLE = OP_vkEndCommandBufferAsyncGOOGLE;
     memcpy(streamPtr, &opcode_vkEndCommandBufferAsyncGOOGLE, sizeof(uint32_t));
@@ -41098,6 +48215,16 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer, uin
 
 void VkEncoder::vkResetCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
                                                 VkCommandBufferResetFlags flags, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkResetCommandBufferAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkResetCommandBufferAsyncGOOGLE(commandBuffer:%p, flags:%d)", commandBuffer,
                       flags);
     (void)doLock;
@@ -41118,8 +48245,12 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
         *countPtr += sizeof(VkCommandBufferResetFlags);
     }
     uint32_t packetSize_vkResetCommandBufferAsyncGOOGLE = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkResetCommandBufferAsyncGOOGLE)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkResetCommandBufferAsyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkResetCommandBufferAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkResetCommandBufferAsyncGOOGLE = OP_vkResetCommandBufferAsyncGOOGLE;
     memcpy(streamPtr, &opcode_vkResetCommandBufferAsyncGOOGLE, sizeof(uint32_t));
@@ -41146,6 +48277,16 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCommandBufferHostSyncGOOGLE(VkCommandBuffer commandBuffer, uint32_t needHostSync,
                                               uint32_t sequenceNumber, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCommandBufferHostSyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCommandBufferHostSyncGOOGLE(commandBuffer:%p, needHostSync:%d, sequenceNumber:%d)",
         commandBuffer, needHostSync, sequenceNumber);
@@ -41170,8 +48311,12 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(VkCommandBuffer commandBuffer, uin
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCommandBufferHostSyncGOOGLE = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCommandBufferHostSyncGOOGLE)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCommandBufferHostSyncGOOGLE -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCommandBufferHostSyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCommandBufferHostSyncGOOGLE = OP_vkCommandBufferHostSyncGOOGLE;
     memcpy(streamPtr, &opcode_vkCommandBufferHostSyncGOOGLE, sizeof(uint32_t));
@@ -41200,6 +48345,16 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(VkCommandBuffer commandBuffer, uin
 VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     VkDevice device, const VkImageCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator,
     VkImage* pImage, VkMemoryRequirements* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateImageWithRequirementsGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -41253,11 +48408,16 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     }
     uint32_t packetSize_vkCreateImageWithRequirementsGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateImageWithRequirementsGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateImageWithRequirementsGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateImageWithRequirementsGOOGLE = OP_vkCreateImageWithRequirementsGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateImageWithRequirementsGOOGLE, sizeof(uint32_t));
@@ -41317,6 +48477,16 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
 VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     VkDevice device, const VkBufferCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator,
     VkBuffer* pBuffer, VkMemoryRequirements* pMemoryRequirements, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateBufferWithRequirementsGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateBufferWithRequirementsGOOGLE(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pBuffer:%p, pMemoryRequirements:%p)",
@@ -41372,11 +48542,16 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     }
     uint32_t packetSize_vkCreateBufferWithRequirementsGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateBufferWithRequirementsGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateBufferWithRequirementsGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateBufferWithRequirementsGOOGLE = OP_vkCreateBufferWithRequirementsGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateBufferWithRequirementsGOOGLE, sizeof(uint32_t));
@@ -41436,6 +48611,16 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
 VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(VkDevice device, VkDeviceMemory memory,
                                                      uint64_t* pAddress, uint64_t* pSize,
                                                      uint64_t* pHostmemId, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetMemoryHostAddressInfoGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetMemoryHostAddressInfoGOOGLE(device:%p, memory:%p, pAddress:%p, pSize:%p, "
         "pHostmemId:%p)",
@@ -41478,11 +48663,16 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(VkDevice device, VkDeviceMe
     }
     uint32_t packetSize_vkGetMemoryHostAddressInfoGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetMemoryHostAddressInfoGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetMemoryHostAddressInfoGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetMemoryHostAddressInfoGOOGLE = OP_vkGetMemoryHostAddressInfoGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetMemoryHostAddressInfoGOOGLE, sizeof(uint32_t));
@@ -41568,6 +48758,16 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(VkDevice device, VkDeviceMe
 VkResult VkEncoder::vkFreeMemorySyncGOOGLE(VkDevice device, VkDeviceMemory memory,
                                            const VkAllocationCallbacks* pAllocator,
                                            uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkFreeMemorySyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkFreeMemorySyncGOOGLE(device:%p, memory:%p, pAllocator:%p)", device, memory,
                       pAllocator);
     (void)doLock;
@@ -41607,11 +48807,15 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(VkDevice device, VkDeviceMemory memor
     }
     uint32_t packetSize_vkFreeMemorySyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkFreeMemorySyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkFreeMemorySyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkFreeMemorySyncGOOGLE = OP_vkFreeMemorySyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkFreeMemorySyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkFreeMemorySyncGOOGLE, sizeof(uint32_t));
@@ -41653,6 +48857,16 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(VkDevice device, VkDeviceMemory memor
 
 void VkEncoder::vkQueueHostSyncGOOGLE(VkQueue queue, uint32_t needHostSync, uint32_t sequenceNumber,
                                       uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueHostSyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueHostSyncGOOGLE(queue:%p, needHostSync:%d, sequenceNumber:%d)", queue,
                       needHostSync, sequenceNumber);
     (void)doLock;
@@ -41677,11 +48891,15 @@ void VkEncoder::vkQueueHostSyncGOOGLE(VkQueue queue, uint32_t needHostSync, uint
     }
     uint32_t packetSize_vkQueueHostSyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueHostSyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueHostSyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueHostSyncGOOGLE = OP_vkQueueHostSyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueHostSyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueHostSyncGOOGLE, sizeof(uint32_t));
@@ -41711,6 +48929,16 @@ void VkEncoder::vkQueueHostSyncGOOGLE(VkQueue queue, uint32_t needHostSync, uint
 void VkEncoder::vkQueueSubmitAsyncGOOGLE(VkQueue queue, uint32_t submitCount,
                                          const VkSubmitInfo* pSubmits, VkFence fence,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueSubmitAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueSubmitAsyncGOOGLE(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)",
                       queue, submitCount, pSubmits, fence);
     (void)doLock;
@@ -41754,11 +48982,15 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(VkQueue queue, uint32_t submitCount,
     }
     uint32_t packetSize_vkQueueSubmitAsyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkQueueSubmitAsyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSubmitAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSubmitAsyncGOOGLE = OP_vkQueueSubmitAsyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSubmitAsyncGOOGLE, sizeof(uint32_t));
@@ -41792,6 +49024,16 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(VkQueue queue, uint32_t submitCount,
 }
 
 void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(VkQueue queue, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueWaitIdleAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkQueueWaitIdleAsyncGOOGLE(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -41809,11 +49051,16 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(VkQueue queue, uint32_t doLock) {
     }
     uint32_t packetSize_vkQueueWaitIdleAsyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueWaitIdleAsyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueWaitIdleAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueWaitIdleAsyncGOOGLE = OP_vkQueueWaitIdleAsyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueWaitIdleAsyncGOOGLE, sizeof(uint32_t));
@@ -41839,6 +49086,16 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(VkQueue queue, uint32_t doLock) {
 void VkEncoder::vkQueueBindSparseAsyncGOOGLE(VkQueue queue, uint32_t bindInfoCount,
                                              const VkBindSparseInfo* pBindInfo, VkFence fence,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueBindSparseAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkQueueBindSparseAsyncGOOGLE(queue:%p, bindInfoCount:%d, pBindInfo:%p, fence:%p)", queue,
         bindInfoCount, pBindInfo, fence);
@@ -41885,11 +49142,16 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(VkQueue queue, uint32_t bindInfoCou
     }
     uint32_t packetSize_vkQueueBindSparseAsyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueBindSparseAsyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueBindSparseAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueBindSparseAsyncGOOGLE = OP_vkQueueBindSparseAsyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueBindSparseAsyncGOOGLE, sizeof(uint32_t));
@@ -41925,6 +49187,16 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(VkQueue queue, uint32_t bindInfoCou
 void VkEncoder::vkGetLinearImageLayoutGOOGLE(VkDevice device, VkFormat format,
                                              VkDeviceSize* pOffset,
                                              VkDeviceSize* pRowPitchAlignment, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetLinearImageLayoutGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetLinearImageLayoutGOOGLE(device:%p, format:%d, pOffset:%p, pRowPitchAlignment:%p)",
         device, format, pOffset, pRowPitchAlignment);
@@ -41949,11 +49221,16 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(VkDevice device, VkFormat format,
     }
     uint32_t packetSize_vkGetLinearImageLayoutGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetLinearImageLayoutGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetLinearImageLayoutGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetLinearImageLayoutGOOGLE = OP_vkGetLinearImageLayoutGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetLinearImageLayoutGOOGLE, sizeof(uint32_t));
@@ -41986,6 +49263,16 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(VkDevice device, VkFormat format,
 void VkEncoder::vkGetLinearImageLayout2GOOGLE(VkDevice device, const VkImageCreateInfo* pCreateInfo,
                                               VkDeviceSize* pOffset,
                                               VkDeviceSize* pRowPitchAlignment, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkGetLinearImageLayout2GOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetLinearImageLayout2GOOGLE(device:%p, pCreateInfo:%p, pOffset:%p, "
         "pRowPitchAlignment:%p)",
@@ -42022,11 +49309,16 @@ void VkEncoder::vkGetLinearImageLayout2GOOGLE(VkDevice device, const VkImageCrea
     }
     uint32_t packetSize_vkGetLinearImageLayout2GOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetLinearImageLayout2GOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetLinearImageLayout2GOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetLinearImageLayout2GOOGLE = OP_vkGetLinearImageLayout2GOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetLinearImageLayout2GOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetLinearImageLayout2GOOGLE, sizeof(uint32_t));
@@ -42059,6 +49351,11 @@ void VkEncoder::vkGetLinearImageLayout2GOOGLE(VkDevice device, const VkImageCrea
 void VkEncoder::vkQueueFlushCommandsGOOGLE(VkQueue queue, VkCommandBuffer commandBuffer,
                                            VkDeviceSize dataSize, const void* pData,
                                            uint32_t doLock) {
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkQueueFlushCommandsGOOGLE in VkEncoder").build()
+            : nullptr;
+
 #include "vkQueueFlushCommandsGOOGLE_encode_impl.cpp.inl"
 }
 
@@ -42069,6 +49366,17 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
     const uint32_t* pDescriptorSetPendingAllocation,
     const uint32_t* pDescriptorWriteStartingIndices, uint32_t pendingDescriptorWriteCount,
     const VkWriteDescriptorSet* pPendingDescriptorWrites, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkQueueCommitDescriptorSetUpdatesGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkQueueCommitDescriptorSetUpdatesGOOGLE(queue:%p, descriptorPoolCount:%d, "
         "pDescriptorPools:%p, descriptorSetCount:%d, pSetLayouts:%p, pDescriptorSetPoolIds:%p, "
@@ -42153,12 +49461,17 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
     }
     uint32_t packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueCommitDescriptorSetUpdatesGOOGLE =
         OP_vkQueueCommitDescriptorSetUpdatesGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueCommitDescriptorSetUpdatesGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueCommitDescriptorSetUpdatesGOOGLE, sizeof(uint32_t));
@@ -42223,6 +49536,16 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
 void VkEncoder::vkCollectDescriptorPoolIdsGOOGLE(VkDevice device, VkDescriptorPool descriptorPool,
                                                  uint32_t* pPoolIdCount, uint64_t* pPoolIds,
                                                  uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCollectDescriptorPoolIdsGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCollectDescriptorPoolIdsGOOGLE(device:%p, descriptorPool:%p, pPoolIdCount:%p, "
         "pPoolIds:%p)",
@@ -42255,11 +49578,16 @@ void VkEncoder::vkCollectDescriptorPoolIdsGOOGLE(VkDevice device, VkDescriptorPo
     }
     uint32_t packetSize_vkCollectDescriptorPoolIdsGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCollectDescriptorPoolIdsGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCollectDescriptorPoolIdsGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCollectDescriptorPoolIdsGOOGLE = OP_vkCollectDescriptorPoolIdsGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCollectDescriptorPoolIdsGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCollectDescriptorPoolIdsGOOGLE, sizeof(uint32_t));
@@ -42310,6 +49638,17 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(VkQueue queue,
                                                             uint32_t waitSemaphoreCount,
                                                             const VkSemaphore* pWaitSemaphores,
                                                             VkImage image, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkQueueSignalReleaseImageANDROIDAsyncGOOGLE in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(queue:%p, waitSemaphoreCount:%d, "
         "pWaitSemaphores:%p, image:%p)",
@@ -42347,12 +49686,18 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(VkQueue queue,
     }
     uint32_t packetSize_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE =
         OP_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkQueueSignalReleaseImageANDROIDAsyncGOOGLE, sizeof(uint32_t));
@@ -42403,6 +49748,16 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(VkQueue queue,
 void VkEncoder::vkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, uint32_t drawCount,
                                   const VkMultiDrawInfoEXT* pVertexInfo, uint32_t instanceCount,
                                   uint32_t firstInstance, uint32_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawMultiEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMultiEXT(commandBuffer:%p, drawCount:%d, pVertexInfo:%p, instanceCount:%d, "
         "firstInstance:%d, stride:%d)",
@@ -42458,8 +49813,11 @@ void VkEncoder::vkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, uint32_t drawCo
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdDrawMultiEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawMultiEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawMultiEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawMultiEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawMultiEXT = OP_vkCmdDrawMultiEXT;
     memcpy(streamPtr, &opcode_vkCmdDrawMultiEXT, sizeof(uint32_t));
@@ -42506,6 +49864,16 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t
                                          uint32_t instanceCount, uint32_t firstInstance,
                                          uint32_t stride, const int32_t* pVertexOffset,
                                          uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdDrawMultiIndexedEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMultiIndexedEXT(commandBuffer:%p, drawCount:%d, pIndexInfo:%p, instanceCount:%d, "
         "firstInstance:%d, stride:%d, pVertexOffset:%p)",
@@ -42570,8 +49938,11 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t
         }
     }
     uint32_t packetSize_vkCmdDrawMultiIndexedEXT = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdDrawMultiIndexedEXT)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdDrawMultiIndexedEXT -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdDrawMultiIndexedEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdDrawMultiIndexedEXT = OP_vkCmdDrawMultiIndexedEXT;
     memcpy(streamPtr, &opcode_vkCmdDrawMultiIndexedEXT, sizeof(uint32_t));
@@ -42630,6 +50001,16 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t
 #ifdef VK_EXT_pageable_device_local_memory
 void VkEncoder::vkSetDeviceMemoryPriorityEXT(VkDevice device, VkDeviceMemory memory, float priority,
                                              uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkSetDeviceMemoryPriorityEXT in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkSetDeviceMemoryPriorityEXT(device:%p, memory:%p, priority:%f)", device,
                       memory, priority);
     (void)doLock;
@@ -42655,11 +50036,16 @@ void VkEncoder::vkSetDeviceMemoryPriorityEXT(VkDevice device, VkDeviceMemory mem
     }
     uint32_t packetSize_vkSetDeviceMemoryPriorityEXT =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkSetDeviceMemoryPriorityEXT)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkSetDeviceMemoryPriorityEXT);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkSetDeviceMemoryPriorityEXT = OP_vkSetDeviceMemoryPriorityEXT;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkSetDeviceMemoryPriorityEXT, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkSetDeviceMemoryPriorityEXT, sizeof(uint32_t));
@@ -42694,6 +50080,16 @@ VkResult VkEncoder::vkCreateAccelerationStructureKHR(
     VkDevice device, const VkAccelerationStructureCreateInfoKHR* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkAccelerationStructureKHR* pAccelerationStructure,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateAccelerationStructureKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pAccelerationStructure:%p)",
@@ -42750,11 +50146,16 @@ VkResult VkEncoder::vkCreateAccelerationStructureKHR(
     }
     uint32_t packetSize_vkCreateAccelerationStructureKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateAccelerationStructureKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateAccelerationStructureKHR = OP_vkCreateAccelerationStructureKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateAccelerationStructureKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateAccelerationStructureKHR, sizeof(uint32_t));
@@ -42808,6 +50209,16 @@ void VkEncoder::vkDestroyAccelerationStructureKHR(VkDevice device,
                                                   VkAccelerationStructureKHR accelerationStructure,
                                                   const VkAllocationCallbacks* pAllocator,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkDestroyAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkDestroyAccelerationStructureKHR(device:%p, accelerationStructure:%p, pAllocator:%p)",
         device, accelerationStructure, pAllocator);
@@ -42849,11 +50260,16 @@ void VkEncoder::vkDestroyAccelerationStructureKHR(VkDevice device,
     }
     uint32_t packetSize_vkDestroyAccelerationStructureKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkDestroyAccelerationStructureKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkDestroyAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkDestroyAccelerationStructureKHR = OP_vkDestroyAccelerationStructureKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkDestroyAccelerationStructureKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkDestroyAccelerationStructureKHR, sizeof(uint32_t));
@@ -42896,6 +50312,16 @@ void VkEncoder::vkCmdBuildAccelerationStructuresKHR(
     VkCommandBuffer commandBuffer, uint32_t infoCount,
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkAccelerationStructureBuildRangeInfoKHR* const* ppBuildRangeInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdBuildAccelerationStructuresKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructuresKHR(commandBuffer:%p, infoCount:%d, pInfos:%p, "
         "ppBuildRangeInfos:%p)",
@@ -42944,8 +50370,12 @@ void VkEncoder::vkCmdBuildAccelerationStructuresKHR(
         (void)local_ppBuildRangeInfos;
     }
     uint32_t packetSize_vkCmdBuildAccelerationStructuresKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdBuildAccelerationStructuresKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBuildAccelerationStructuresKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBuildAccelerationStructuresKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBuildAccelerationStructuresKHR = OP_vkCmdBuildAccelerationStructuresKHR;
     memcpy(streamPtr, &opcode_vkCmdBuildAccelerationStructuresKHR, sizeof(uint32_t));
@@ -42980,6 +50410,17 @@ void VkEncoder::vkCmdBuildAccelerationStructuresIndirectKHR(
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkDeviceAddress* pIndirectDeviceAddresses, const uint32_t* pIndirectStrides,
     const uint32_t* const* ppMaxPrimitiveCounts, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdBuildAccelerationStructuresIndirectKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructuresIndirectKHR(commandBuffer:%p, infoCount:%d, pInfos:%p, "
         "pIndirectDeviceAddresses:%p, pIndirectStrides:%p, ppMaxPrimitiveCounts:%p)",
@@ -43037,8 +50478,13 @@ void VkEncoder::vkCmdBuildAccelerationStructuresIndirectKHR(
         (void)local_ppMaxPrimitiveCounts;
     }
     uint32_t packetSize_vkCmdBuildAccelerationStructuresIndirectKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkCmdBuildAccelerationStructuresIndirectKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdBuildAccelerationStructuresIndirectKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdBuildAccelerationStructuresIndirectKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdBuildAccelerationStructuresIndirectKHR =
         OP_vkCmdBuildAccelerationStructuresIndirectKHR;
@@ -43078,6 +50524,16 @@ VkResult VkEncoder::vkBuildAccelerationStructuresKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount,
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkAccelerationStructureBuildRangeInfoKHR* const* ppBuildRangeInfos, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkBuildAccelerationStructuresKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkBuildAccelerationStructuresKHR(device:%p, infoCount:%d, pInfos:%p, "
         "ppBuildRangeInfos:%p)",
@@ -43130,11 +50586,16 @@ VkResult VkEncoder::vkBuildAccelerationStructuresKHR(
     }
     uint32_t packetSize_vkBuildAccelerationStructuresKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkBuildAccelerationStructuresKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkBuildAccelerationStructuresKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkBuildAccelerationStructuresKHR = OP_vkBuildAccelerationStructuresKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkBuildAccelerationStructuresKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkBuildAccelerationStructuresKHR, sizeof(uint32_t));
@@ -43175,6 +50636,16 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(VkDevice device,
                                                    VkDeferredOperationKHR deferredOperation,
                                                    const VkCopyAccelerationStructureInfoKHR* pInfo,
                                                    uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCopyAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCopyAccelerationStructureKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43211,11 +50682,16 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(VkDevice device,
     }
     uint32_t packetSize_vkCopyAccelerationStructureKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCopyAccelerationStructureKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCopyAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCopyAccelerationStructureKHR = OP_vkCopyAccelerationStructureKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCopyAccelerationStructureKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCopyAccelerationStructureKHR, sizeof(uint32_t));
@@ -43250,6 +50726,17 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(VkDevice device,
 VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation,
     const VkCopyAccelerationStructureToMemoryInfoKHR* pInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCopyAccelerationStructureToMemoryKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCopyAccelerationStructureToMemoryKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43286,12 +50773,17 @@ VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
     }
     uint32_t packetSize_vkCopyAccelerationStructureToMemoryKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCopyAccelerationStructureToMemoryKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCopyAccelerationStructureToMemoryKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCopyAccelerationStructureToMemoryKHR =
         OP_vkCopyAccelerationStructureToMemoryKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCopyAccelerationStructureToMemoryKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCopyAccelerationStructureToMemoryKHR, sizeof(uint32_t));
@@ -43326,6 +50818,17 @@ VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
 VkResult VkEncoder::vkCopyMemoryToAccelerationStructureKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation,
     const VkCopyMemoryToAccelerationStructureInfoKHR* pInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCopyMemoryToAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCopyMemoryToAccelerationStructureKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43362,12 +50865,17 @@ VkResult VkEncoder::vkCopyMemoryToAccelerationStructureKHR(
     }
     uint32_t packetSize_vkCopyMemoryToAccelerationStructureKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCopyMemoryToAccelerationStructureKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCopyMemoryToAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCopyMemoryToAccelerationStructureKHR =
         OP_vkCopyMemoryToAccelerationStructureKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCopyMemoryToAccelerationStructureKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCopyMemoryToAccelerationStructureKHR, sizeof(uint32_t));
@@ -43403,6 +50911,17 @@ VkResult VkEncoder::vkWriteAccelerationStructuresPropertiesKHR(
     VkDevice device, uint32_t accelerationStructureCount,
     const VkAccelerationStructureKHR* pAccelerationStructures, VkQueryType queryType,
     size_t dataSize, void* pData, size_t stride, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkWriteAccelerationStructuresPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkWriteAccelerationStructuresPropertiesKHR(device:%p, accelerationStructureCount:%d, "
         "pAccelerationStructures:%p, dataSize:%ld, pData:%p, stride:%ld)",
@@ -43442,12 +50961,18 @@ VkResult VkEncoder::vkWriteAccelerationStructuresPropertiesKHR(
     }
     uint32_t packetSize_vkWriteAccelerationStructuresPropertiesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkWriteAccelerationStructuresPropertiesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkWriteAccelerationStructuresPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkWriteAccelerationStructuresPropertiesKHR =
         OP_vkWriteAccelerationStructuresPropertiesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkWriteAccelerationStructuresPropertiesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkWriteAccelerationStructuresPropertiesKHR, sizeof(uint32_t));
@@ -43499,6 +51024,16 @@ VkResult VkEncoder::vkWriteAccelerationStructuresPropertiesKHR(
 void VkEncoder::vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer,
                                                   const VkCopyAccelerationStructureInfoKHR* pInfo,
                                                   uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdCopyAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43532,8 +51067,12 @@ void VkEncoder::vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer,
                                                  countPtr);
     }
     uint32_t packetSize_vkCmdCopyAccelerationStructureKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyAccelerationStructureKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyAccelerationStructureKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyAccelerationStructureKHR = OP_vkCmdCopyAccelerationStructureKHR;
     memcpy(streamPtr, &opcode_vkCmdCopyAccelerationStructureKHR, sizeof(uint32_t));
@@ -43561,6 +51100,17 @@ void VkEncoder::vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
     VkCommandBuffer commandBuffer, const VkCopyAccelerationStructureToMemoryInfoKHR* pInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdCopyAccelerationStructureToMemoryKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureToMemoryKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43594,8 +51144,12 @@ void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
             (VkCopyAccelerationStructureToMemoryInfoKHR*)(local_pInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyAccelerationStructureToMemoryKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyAccelerationStructureToMemoryKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyAccelerationStructureToMemoryKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyAccelerationStructureToMemoryKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyAccelerationStructureToMemoryKHR =
         OP_vkCmdCopyAccelerationStructureToMemoryKHR;
@@ -43624,6 +51178,17 @@ void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
 void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
     VkCommandBuffer commandBuffer, const VkCopyMemoryToAccelerationStructureInfoKHR* pInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdCopyMemoryToAccelerationStructureKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkCmdCopyMemoryToAccelerationStructureKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43657,8 +51222,12 @@ void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
             (VkCopyMemoryToAccelerationStructureInfoKHR*)(local_pInfo), countPtr);
     }
     uint32_t packetSize_vkCmdCopyMemoryToAccelerationStructureKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdCopyMemoryToAccelerationStructureKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdCopyMemoryToAccelerationStructureKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdCopyMemoryToAccelerationStructureKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdCopyMemoryToAccelerationStructureKHR =
         OP_vkCmdCopyMemoryToAccelerationStructureKHR;
@@ -43686,6 +51255,17 @@ void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
 
 VkDeviceAddress VkEncoder::vkGetAccelerationStructureDeviceAddressKHR(
     VkDevice device, const VkAccelerationStructureDeviceAddressInfoKHR* pInfo, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetAccelerationStructureDeviceAddressKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetAccelerationStructureDeviceAddressKHR(device:%p, pInfo:%p)", device,
                       pInfo);
     (void)doLock;
@@ -43720,12 +51300,18 @@ VkDeviceAddress VkEncoder::vkGetAccelerationStructureDeviceAddressKHR(
     }
     uint32_t packetSize_vkGetAccelerationStructureDeviceAddressKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetAccelerationStructureDeviceAddressKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAccelerationStructureDeviceAddressKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAccelerationStructureDeviceAddressKHR =
         OP_vkGetAccelerationStructureDeviceAddressKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetAccelerationStructureDeviceAddressKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetAccelerationStructureDeviceAddressKHR, sizeof(uint32_t));
@@ -43759,6 +51345,17 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesKHR(
     VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount,
     const VkAccelerationStructureKHR* pAccelerationStructures, VkQueryType queryType,
     VkQueryPool queryPool, uint32_t firstQuery, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdWriteAccelerationStructuresPropertiesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdWriteAccelerationStructuresPropertiesKHR(commandBuffer:%p, "
         "accelerationStructureCount:%d, pAccelerationStructures:%p, queryPool:%p, firstQuery:%d)",
@@ -43797,9 +51394,14 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdWriteAccelerationStructuresPropertiesKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkCmdWriteAccelerationStructuresPropertiesKHR)}});
     if (queueSubmitWithCommandsEnabled)
         packetSize_vkCmdWriteAccelerationStructuresPropertiesKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdWriteAccelerationStructuresPropertiesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdWriteAccelerationStructuresPropertiesKHR =
         OP_vkCmdWriteAccelerationStructuresPropertiesKHR;
@@ -43844,6 +51446,17 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesKHR(
 void VkEncoder::vkGetDeviceAccelerationStructureCompatibilityKHR(
     VkDevice device, const VkAccelerationStructureVersionInfoKHR* pVersionInfo,
     VkAccelerationStructureCompatibilityKHR* pCompatibility, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetDeviceAccelerationStructureCompatibilityKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetDeviceAccelerationStructureCompatibilityKHR(device:%p, pVersionInfo:%p, "
         "pCompatibility:%p)",
@@ -43881,13 +51494,19 @@ void VkEncoder::vkGetDeviceAccelerationStructureCompatibilityKHR(
     }
     uint32_t packetSize_vkGetDeviceAccelerationStructureCompatibilityKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetDeviceAccelerationStructureCompatibilityKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetDeviceAccelerationStructureCompatibilityKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetDeviceAccelerationStructureCompatibilityKHR =
         OP_vkGetDeviceAccelerationStructureCompatibilityKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetDeviceAccelerationStructureCompatibilityKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetDeviceAccelerationStructureCompatibilityKHR,
@@ -43923,6 +51542,17 @@ void VkEncoder::vkGetAccelerationStructureBuildSizesKHR(
     const VkAccelerationStructureBuildGeometryInfoKHR* pBuildInfo,
     const uint32_t* pMaxPrimitiveCounts, VkAccelerationStructureBuildSizesInfoKHR* pSizeInfo,
     uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetAccelerationStructureBuildSizesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureBuildSizesKHR(device:%p, pBuildInfo:%p, pMaxPrimitiveCounts:%p, "
         "pSizeInfo:%p)",
@@ -43973,12 +51603,17 @@ void VkEncoder::vkGetAccelerationStructureBuildSizesKHR(
     }
     uint32_t packetSize_vkGetAccelerationStructureBuildSizesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetAccelerationStructureBuildSizesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetAccelerationStructureBuildSizesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetAccelerationStructureBuildSizesKHR =
         OP_vkGetAccelerationStructureBuildSizesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetAccelerationStructureBuildSizesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetAccelerationStructureBuildSizesKHR, sizeof(uint32_t));
@@ -44033,6 +51668,16 @@ void VkEncoder::vkCmdTraceRaysKHR(
     const VkStridedDeviceAddressRegionKHR* pHitShaderBindingTable,
     const VkStridedDeviceAddressRegionKHR* pCallableShaderBindingTable, uint32_t width,
     uint32_t height, uint32_t depth, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdTraceRaysKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysKHR(commandBuffer:%p, pRaygenShaderBindingTable:%p, "
         "pMissShaderBindingTable:%p, pHitShaderBindingTable:%p, pCallableShaderBindingTable:%p, "
@@ -44128,8 +51773,11 @@ void VkEncoder::vkCmdTraceRaysKHR(
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdTraceRaysKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdTraceRaysKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdTraceRaysKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdTraceRaysKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdTraceRaysKHR = OP_vkCmdTraceRaysKHR;
     memcpy(streamPtr, &opcode_vkCmdTraceRaysKHR, sizeof(uint32_t));
@@ -44173,6 +51821,16 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache,
     uint32_t createInfoCount, const VkRayTracingPipelineCreateInfoKHR* pCreateInfos,
     const VkAllocationCallbacks* pAllocator, VkPipeline* pPipelines, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCreateRayTracingPipelinesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCreateRayTracingPipelinesKHR(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -44246,11 +51904,16 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
     }
     uint32_t packetSize_vkCreateRayTracingPipelinesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCreateRayTracingPipelinesKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkCreateRayTracingPipelinesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCreateRayTracingPipelinesKHR = OP_vkCreateRayTracingPipelinesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkCreateRayTracingPipelinesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkCreateRayTracingPipelinesKHR, sizeof(uint32_t));
@@ -44320,6 +51983,17 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
 VkResult VkEncoder::vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(
     VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize,
     void* pData, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetRayTracingCaptureReplayShaderGroupHandlesKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(device:%p, pipeline:%p, firstGroup:%d, "
         "groupCount:%d, dataSize:%ld, pData:%p)",
@@ -44354,13 +52028,19 @@ VkResult VkEncoder::vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(
     }
     uint32_t packetSize_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize",
+              std::to_string(packetSize_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR)}});
     uint8_t* streamPtr =
         stream->reserve(packetSize_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR =
         OP_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR,
@@ -44408,6 +52088,16 @@ void VkEncoder::vkCmdTraceRaysIndirectKHR(
     const VkStridedDeviceAddressRegionKHR* pHitShaderBindingTable,
     const VkStridedDeviceAddressRegionKHR* pCallableShaderBindingTable,
     VkDeviceAddress indirectDeviceAddress, uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor, "vkCmdTraceRaysIndirectKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysIndirectKHR(commandBuffer:%p, pRaygenShaderBindingTable:%p, "
         "pMissShaderBindingTable:%p, pHitShaderBindingTable:%p, pCallableShaderBindingTable:%p)",
@@ -44496,8 +52186,11 @@ void VkEncoder::vkCmdTraceRaysIndirectKHR(
         *countPtr += sizeof(VkDeviceAddress);
     }
     uint32_t packetSize_vkCmdTraceRaysIndirectKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert({{"packetSize", std::to_string(packetSize_vkCmdTraceRaysIndirectKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdTraceRaysIndirectKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdTraceRaysIndirectKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdTraceRaysIndirectKHR = OP_vkCmdTraceRaysIndirectKHR;
     memcpy(streamPtr, &opcode_vkCmdTraceRaysIndirectKHR, sizeof(uint32_t));
@@ -44537,6 +52230,17 @@ VkDeviceSize VkEncoder::vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, 
                                                                uint32_t group,
                                                                VkShaderGroupShaderKHR groupShader,
                                                                uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkGetRayTracingShaderGroupStackSizeKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG("vkGetRayTracingShaderGroupStackSizeKHR(device:%p, pipeline:%p, group:%d)",
                       device, pipeline, group);
     (void)doLock;
@@ -44565,12 +52269,17 @@ VkDeviceSize VkEncoder::vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, 
     }
     uint32_t packetSize_vkGetRayTracingShaderGroupStackSizeKHR =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkGetRayTracingShaderGroupStackSizeKHR)}});
     uint8_t* streamPtr = stream->reserve(packetSize_vkGetRayTracingShaderGroupStackSizeKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkGetRayTracingShaderGroupStackSizeKHR =
         OP_vkGetRayTracingShaderGroupStackSizeKHR;
     uint32_t seqno;
     if (queueSubmitWithCommandsEnabled) seqno = ResourceTracker::nextSeqno();
+    if (watchdog) annotations->insert({{"seqno", std::to_string(seqno)}});
     memcpy(streamPtr, &opcode_vkGetRayTracingShaderGroupStackSizeKHR, sizeof(uint32_t));
     streamPtr += sizeof(uint32_t);
     memcpy(streamPtr, &packetSize_vkGetRayTracingShaderGroupStackSizeKHR, sizeof(uint32_t));
@@ -44607,6 +52316,17 @@ VkDeviceSize VkEncoder::vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, 
 void VkEncoder::vkCmdSetRayTracingPipelineStackSizeKHR(VkCommandBuffer commandBuffer,
                                                        uint32_t pipelineStackSize,
                                                        uint32_t doLock) {
+    auto annotations =
+        mHealthMonitor ? std::make_unique<EventHangMetadata::HangAnnotations>() : nullptr;
+
+    auto watchdog =
+        mHealthMonitor
+            ? WATCHDOG_BUILDER(*mHealthMonitor,
+                               "vkCmdSetRayTracingPipelineStackSizeKHR in VkEncoder")
+                  .setOnHangCallback([&]() { return encoderOnHangCallback(*annotations); })
+                  .build()
+            : nullptr;
+
     ENCODER_DEBUG_LOG(
         "vkCmdSetRayTracingPipelineStackSizeKHR(commandBuffer:%p, pipelineStackSize:%d)",
         commandBuffer, pipelineStackSize);
@@ -44628,8 +52348,12 @@ void VkEncoder::vkCmdSetRayTracingPipelineStackSizeKHR(VkCommandBuffer commandBu
         *countPtr += sizeof(uint32_t);
     }
     uint32_t packetSize_vkCmdSetRayTracingPipelineStackSizeKHR = 4 + 4 + count;
+    if (watchdog)
+        annotations->insert(
+            {{"packetSize", std::to_string(packetSize_vkCmdSetRayTracingPipelineStackSizeKHR)}});
     if (queueSubmitWithCommandsEnabled) packetSize_vkCmdSetRayTracingPipelineStackSizeKHR -= 8;
     uint8_t* streamPtr = stream->reserve(packetSize_vkCmdSetRayTracingPipelineStackSizeKHR);
+    uint8_t* packetBeginPtr = streamPtr;
     uint8_t** streamPtrPtr = &streamPtr;
     uint32_t opcode_vkCmdSetRayTracingPipelineStackSizeKHR =
         OP_vkCmdSetRayTracingPipelineStackSizeKHR;

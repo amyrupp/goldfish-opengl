@@ -14,6 +14,8 @@
 
 #include "android/base/AndroidHealthMonitorConsumerBasic.h"
 
+#include "android/base/Process.h"
+
 #include <log/log.h>
 
 namespace android {
@@ -28,6 +30,7 @@ void logEventHangMetadata(const EventHangMetadata* metadata) {
     ALOGE("\t msg: %s", metadata->msg);
     ALOGE("\t thread: %lld (0x%08llx)",
           (long long)metadata->threadId, (long long)metadata->threadId);
+    ALOGE("\t process name: %s", getProcessName().c_str());
     if (metadata->data) {
         ALOGE("\t Additional information:");
         for (auto& [key, value] : *metadata->data) {
