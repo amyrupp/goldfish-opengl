@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014b2824_2c4e4bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-09-30T00:44:20Z",
+      "side": 1,
+      "message": "Thanks for taking care of that! :) One formatting nit below.",
+      "revId": "66a62760f6b5305df0e6db1a9d06bc5306c03242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c9aacd_4bbe96af",
+        "filename": "system/vulkan_enc/HostVisibleMemoryVirtualization.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-09-30T00:44:20Z",
+      "side": 1,
+      "message": "Nit: Indent seems to be changed to wrong one?",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "66a62760f6b5305df0e6db1a9d06bc5306c03242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
