@@ -37,6 +37,7 @@
 
 #include "EncoderDebug.h"
 #include "IOStream.h"
+#include "PlatformThreadInfo.h"
 #include "ResourceTracker.h"
 #include "Resources.h"
 #include "Validation.h"

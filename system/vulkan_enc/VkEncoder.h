@@ -41,7 +41,7 @@ namespace goldfish_vk {
 
 class VkEncoder {
    public:
-    VkEncoder(IOStream* stream);
+    VkEncoder(IOStream* stream, bool isThreadLocal = true);
     ~VkEncoder();
 
 #include "VkEncoder.h.inl"
@@ -2143,6 +2143,8 @@ class VkEncoder {
    private:
     class Impl;
     std::unique_ptr<Impl> mImpl;
+    int32_t mThreadId;
+    bool mIsThreadLocal;
 };
 
 }  // namespace goldfish_vk

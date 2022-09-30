@@ -66,8 +66,10 @@ struct EncoderAutoLock {
     VkEncoder* mEnc;
 };
 
-VkEncoder::VkEncoder(IOStream *stream) :
-    mImpl(new VkEncoder::Impl(stream)) { }
+VkEncoder::VkEncoder(IOStream* stream, bool isThreadLocal)
+    : mImpl(new VkEncoder::Impl(stream)),
+      mThreadId(getCurrentThreadId()),
+      mIsThreadLocal(isThreadLocal) {}
 
 void VkEncoder::flush() {
     mImpl->flush();

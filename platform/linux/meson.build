@@ -5,6 +5,7 @@ files_lib_platform = files(
   'VirtGpuDevice.cpp',
   'VirtGpuBlobMapping.cpp',
   'VirtGpuBlob.cpp',
+  'PlatformThreadInfo.cpp',
 )
 
 lib_platform = static_library(
