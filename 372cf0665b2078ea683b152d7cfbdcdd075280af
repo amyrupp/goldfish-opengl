@@ -52,6 +52,24 @@
       "parentUuid": "bb135688_6860e2e5",
       "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d21c0d1_fa74581b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-09-30T18:40:43Z",
+      "side": 1,
+      "message": "I agree having something consistent is the best option.",
+      "parentUuid": "f2887cd3_0530372d",
+      "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
