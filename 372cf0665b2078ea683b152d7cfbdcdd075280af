@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a344fc8_c67ab11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-09-30T06:05:14Z",
+      "side": 1,
+      "message": "I have just a generic question, as I missed it before:\nwhy vulkan-cereal has clang-format defined with\nIndentWidth: 4\nwhile goldfish-opengl does not define it, staying with 2?\nIt\u0027s a bit confusing, at least for me ;)",
+      "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
