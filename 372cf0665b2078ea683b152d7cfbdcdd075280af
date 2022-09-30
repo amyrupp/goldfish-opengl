@@ -70,6 +70,24 @@
       "parentUuid": "f2887cd3_0530372d",
       "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731cd758_ef867d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-30T18:46:36Z",
+      "side": 1,
+      "message": "I see, so it seems 2 votes for `indentWidth: 4`. I will modify the `.clang-format` to use the consistent `indentWidth: 4`, and reformat the files.\n\nThis will also change the behavior of codegen, so I will also rerun the codegen scripts in a following CL.",
+      "parentUuid": "9d21c0d1_fa74581b",
+      "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
