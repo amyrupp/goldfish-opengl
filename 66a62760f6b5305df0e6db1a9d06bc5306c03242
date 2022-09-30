@@ -63,6 +63,30 @@
       },
       "revId": "66a62760f6b5305df0e6db1a9d06bc5306c03242",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e120891_63bb59a8",
+        "filename": "system/vulkan_enc/HostVisibleMemoryVirtualization.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-30T01:08:23Z",
+      "side": 1,
+      "message": "Done. Uploaded https://r.android.com/c/2237207.",
+      "parentUuid": "72b266c3_9f924950",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "66a62760f6b5305df0e6db1a9d06bc5306c03242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
