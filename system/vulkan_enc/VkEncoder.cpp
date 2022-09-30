@@ -44,6 +44,7 @@
 #include "android/base/AlignedBuf.h"
 #include "android/base/BumpPool.h"
 #include "android/base/synchronization/AndroidLock.h"
+#include "android/base/threads/AndroidThread.h"
 #include "goldfish_vk_counting_guest.h"
 #include "goldfish_vk_deepcopy_guest.h"
 #include "goldfish_vk_handlemap_guest.h"
@@ -58,6 +59,7 @@ using namespace goldfish_vk;
 
 using android::base::BumpPool;
 using android::base::guest::AutoLock;
+using android::base::guest::getCurrentThreadId;
 using android::base::guest::Lock;
 
 #include "VkEncoder.cpp.inl"
