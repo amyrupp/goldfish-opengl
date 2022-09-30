@@ -16,6 +16,24 @@
       "message": "I have just a generic question, as I missed it before:\nwhy vulkan-cereal has clang-format defined with\nIndentWidth: 4\nwhile goldfish-opengl does not define it, staying with 2?\nIt\u0027s a bit confusing, at least for me ;)",
       "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb135688_6860e2e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-09-30T15:19:40Z",
+      "side": 1,
+      "message": "Because when the .clang-format is introduced, almost all code in vulkan-cereal is using `indentWidth: 4` and almost all files under `system/hwc2` in goldfish-opengl is using `indentWidth: 2`, which is the default google style. It seems that there isn\u0027t a universal aosp code style. I am Ok with changing it to `indentWidth: 4` if we find it better.",
+      "parentUuid": "7a344fc8_c67ab11a",
+      "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
