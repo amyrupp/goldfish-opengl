@@ -34,6 +34,24 @@
       "parentUuid": "7a344fc8_c67ab11a",
       "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2887cd3_0530372d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-09-30T15:30:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure what is better, but I think having unified format would be great. I believe there are already some projects in aosp that uses `IndentWidth: 4` so it wouldn\u0027t be totally strange behavior. But if the direction is to move everything to 2 spaces, I\u0027m not going to argue 😊\n@yahan@google.com @gurchetansingh@google.com any strong opinions?",
+      "parentUuid": "bb135688_6860e2e5",
+      "revId": "372cf0665b2078ea683b152d7cfbdcdd075280af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
