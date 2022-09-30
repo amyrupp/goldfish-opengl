@@ -44,6 +44,7 @@
 #include "android/base/AlignedBuf.h"
 #include "android/base/BumpPool.h"
 #include "android/base/synchronization/AndroidLock.h"
+#include "android/base/threads/AndroidThread.h"
 #include "goldfish_vk_counting_guest.h"
 #include "goldfish_vk_deepcopy_guest.h"
 #include "goldfish_vk_handlemap_guest.h"

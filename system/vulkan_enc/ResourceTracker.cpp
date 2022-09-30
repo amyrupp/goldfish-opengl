@@ -229,7 +229,7 @@ struct StagingInfo {
         VkEncoder* encoder;
         if (streams.empty()) {
             stream = new CommandBufferStagingStream;
-            encoder = new VkEncoder(stream);
+            encoder = new VkEncoder(stream, false);
         } else {
             stream = streams.back();
             encoder = encoders.back();
