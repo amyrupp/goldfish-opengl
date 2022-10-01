@@ -34,6 +34,24 @@
       "parentUuid": "4756f82e_7b092519",
       "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f835dc_0f9fb963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-01T00:04:30Z",
+      "side": 1,
+      "message": "\u003e Is there a matching change in generators provided?\n\nNo. This change exists because we change the `.clang-format` in `goldfish-opengl`, and the codegen will follow that file to format the code.",
+      "parentUuid": "ab25ad8c_581db2e2",
+      "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
