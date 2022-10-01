@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19518ce1_9d28b404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2022-10-01T10:04:27Z",
+      "side": 1,
+      "message": "Hi Googler, could you help to review this CL? Thanks.",
+      "revId": "9f05f860fff16ea5c7c1a424c51e44c4d09bb82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
