@@ -75,6 +75,13 @@ using android::base::guest::Lock;
 VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
                                      const VkAllocationCallbacks* pAllocator, VkInstance* pInstance,
                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateInstance(pCreateInfo:%p, pAllocator:%p, pInstance:%p)", pCreateInfo,
                       pAllocator, pInstance);
     (void)doLock;
@@ -173,6 +180,13 @@ VkResult VkEncoder::vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
 
 void VkEncoder::vkDestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyInstance(instance:%p, pAllocator:%p)", instance, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -249,6 +263,13 @@ void VkEncoder::vkDestroyInstance(VkInstance instance, const VkAllocationCallbac
 VkResult VkEncoder::vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pPhysicalDeviceCount,
                                                VkPhysicalDevice* pPhysicalDevices,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDevices(instance:%p, pPhysicalDeviceCount:%p, pPhysicalDevices:%p)",
         instance, pPhysicalDeviceCount, pPhysicalDevices);
@@ -365,6 +386,13 @@ VkResult VkEncoder::vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pP
 
 void VkEncoder::vkGetPhysicalDeviceFeatures(VkPhysicalDevice physicalDevice,
                                             VkPhysicalDeviceFeatures* pFeatures, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -423,6 +451,13 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties(VkPhysicalDevice physicalDev
                                                     VkFormat format,
                                                     VkFormatProperties* pFormatProperties,
                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties(physicalDevice:%p, format:%d, pFormatProperties:%p)",
         physicalDevice, format, pFormatProperties);
@@ -487,6 +522,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
     VkPhysicalDevice physicalDevice, VkFormat format, VkImageType type, VkImageTiling tiling,
     VkImageUsageFlags usage, VkImageCreateFlags flags,
     VkImageFormatProperties* pImageFormatProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties(physicalDevice:%p, format:%d, usage:%d, "
         "flags:%d, pImageFormatProperties:%p)",
@@ -576,6 +618,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties(
 void VkEncoder::vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
                                               VkPhysicalDeviceProperties* pProperties,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -635,6 +684,13 @@ void VkEncoder::vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties* pQueueFamilyProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice:%p, pQueueFamilyPropertyCount:%p, "
         "pQueueFamilyProperties:%p)",
@@ -755,6 +811,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties* pMemoryProperties,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -816,6 +879,13 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties(
 
 PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(VkInstance instance, const char* pName,
                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetInstanceProcAddr(instance:%p, pName:%p)", instance, pName);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -876,6 +946,13 @@ PFN_vkVoidFunction VkEncoder::vkGetInstanceProcAddr(VkInstance instance, const c
 
 PFN_vkVoidFunction VkEncoder::vkGetDeviceProcAddr(VkDevice device, const char* pName,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceProcAddr(device:%p, pName:%p)", device, pName);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -938,6 +1015,13 @@ VkResult VkEncoder::vkCreateDevice(VkPhysicalDevice physicalDevice,
                                    const VkDeviceCreateInfo* pCreateInfo,
                                    const VkAllocationCallbacks* pAllocator, VkDevice* pDevice,
                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDevice(physicalDevice:%p, pCreateInfo:%p, pAllocator:%p, pDevice:%p)",
         physicalDevice, pCreateInfo, pAllocator, pDevice);
@@ -1045,6 +1129,13 @@ VkResult VkEncoder::vkCreateDevice(VkPhysicalDevice physicalDevice,
 
 void VkEncoder::vkDestroyDevice(VkDevice device, const VkAllocationCallbacks* pAllocator,
                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyDevice(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1122,6 +1213,13 @@ VkResult VkEncoder::vkEnumerateInstanceExtensionProperties(const char* pLayerNam
                                                            uint32_t* pPropertyCount,
                                                            VkExtensionProperties* pProperties,
                                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumerateInstanceExtensionProperties(pLayerName:%p, pPropertyCount:%p, pProperties:%p)",
         pLayerName, pPropertyCount, pProperties);
@@ -1274,6 +1372,13 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(VkPhysicalDevice physic
                                                          uint32_t* pPropertyCount,
                                                          VkExtensionProperties* pProperties,
                                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumerateDeviceExtensionProperties(physicalDevice:%p, pLayerName:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -1432,6 +1537,13 @@ VkResult VkEncoder::vkEnumerateDeviceExtensionProperties(VkPhysicalDevice physic
 VkResult VkEncoder::vkEnumerateInstanceLayerProperties(uint32_t* pPropertyCount,
                                                        VkLayerProperties* pProperties,
                                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkEnumerateInstanceLayerProperties(pPropertyCount:%p, pProperties:%p)",
                       pPropertyCount, pProperties);
     (void)doLock;
@@ -1541,6 +1653,13 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(VkPhysicalDevice physicalDe
                                                      uint32_t* pPropertyCount,
                                                      VkLayerProperties* pProperties,
                                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumerateDeviceLayerProperties(physicalDevice:%p, pPropertyCount:%p, pProperties:%p)",
         physicalDevice, pPropertyCount, pProperties);
@@ -1657,6 +1776,13 @@ VkResult VkEncoder::vkEnumerateDeviceLayerProperties(VkPhysicalDevice physicalDe
 
 void VkEncoder::vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uint32_t queueIndex,
                                  VkQueue* pQueue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceQueue(device:%p, queueFamilyIndex:%d, queueIndex:%d, pQueue:%p)",
                       device, queueFamilyIndex, queueIndex, pQueue);
     (void)doLock;
@@ -1726,6 +1852,13 @@ void VkEncoder::vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uin
 
 VkResult VkEncoder::vkQueueSubmit(VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits,
                                   VkFence fence, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueSubmit(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)", queue,
                       submitCount, pSubmits, fence);
     (void)doLock;
@@ -1808,6 +1941,13 @@ VkResult VkEncoder::vkQueueSubmit(VkQueue queue, uint32_t submitCount, const VkS
 }
 
 VkResult VkEncoder::vkQueueWaitIdle(VkQueue queue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueWaitIdle(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1854,6 +1994,13 @@ VkResult VkEncoder::vkQueueWaitIdle(VkQueue queue, uint32_t doLock) {
 }
 
 VkResult VkEncoder::vkDeviceWaitIdle(VkDevice device, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDeviceWaitIdle(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -1902,6 +2049,13 @@ VkResult VkEncoder::vkDeviceWaitIdle(VkDevice device, uint32_t doLock) {
 VkResult VkEncoder::vkAllocateMemory(VkDevice device, const VkMemoryAllocateInfo* pAllocateInfo,
                                      const VkAllocationCallbacks* pAllocator,
                                      VkDeviceMemory* pMemory, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAllocateMemory(device:%p, pAllocateInfo:%p, pAllocator:%p, pMemory:%p)",
                       device, pAllocateInfo, pAllocator, pMemory);
     (void)doLock;
@@ -2009,6 +2163,13 @@ VkResult VkEncoder::vkAllocateMemory(VkDevice device, const VkMemoryAllocateInfo
 
 void VkEncoder::vkFreeMemory(VkDevice device, VkDeviceMemory memory,
                              const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkFreeMemory(device:%p, memory:%p, pAllocator:%p)", device, memory,
                       pAllocator);
     (void)doLock;
@@ -2092,6 +2253,13 @@ void VkEncoder::vkFreeMemory(VkDevice device, VkDeviceMemory memory,
 VkResult VkEncoder::vkMapMemory(VkDevice device, VkDeviceMemory memory, VkDeviceSize offset,
                                 VkDeviceSize size, VkMemoryMapFlags flags, void** ppData,
                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     VkResult vkMapMemory_VkResult_return = (VkResult)0;
     vkMapMemory_VkResult_return = sResourceTracker->on_vkMapMemory(this, VK_SUCCESS, device, memory,
@@ -2100,6 +2268,13 @@ VkResult VkEncoder::vkMapMemory(VkDevice device, VkDeviceMemory memory, VkDevice
 }
 
 void VkEncoder::vkUnmapMemory(VkDevice device, VkDeviceMemory memory, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     sResourceTracker->on_vkUnmapMemory(this, device, memory);
 }
@@ -2107,6 +2282,13 @@ void VkEncoder::vkUnmapMemory(VkDevice device, VkDeviceMemory memory, uint32_t d
 VkResult VkEncoder::vkFlushMappedMemoryRanges(VkDevice device, uint32_t memoryRangeCount,
                                               const VkMappedMemoryRange* pMemoryRanges,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -2212,6 +2394,13 @@ VkResult VkEncoder::vkFlushMappedMemoryRanges(VkDevice device, uint32_t memoryRa
 VkResult VkEncoder::vkInvalidateMappedMemoryRanges(VkDevice device, uint32_t memoryRangeCount,
                                                    const VkMappedMemoryRange* pMemoryRanges,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -2317,6 +2506,13 @@ VkResult VkEncoder::vkInvalidateMappedMemoryRanges(VkDevice device, uint32_t mem
 void VkEncoder::vkGetDeviceMemoryCommitment(VkDevice device, VkDeviceMemory memory,
                                             VkDeviceSize* pCommittedMemoryInBytes,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceMemoryCommitment(device:%p, memory:%p, pCommittedMemoryInBytes:%p)", device,
         memory, pCommittedMemoryInBytes);
@@ -2379,6 +2575,13 @@ void VkEncoder::vkGetDeviceMemoryCommitment(VkDevice device, VkDeviceMemory memo
 
 VkResult VkEncoder::vkBindBufferMemory(VkDevice device, VkBuffer buffer, VkDeviceMemory memory,
                                        VkDeviceSize memoryOffset, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindBufferMemory(device:%p, buffer:%p, memory:%p, memoryOffset:%ld)",
                       device, buffer, memory, memoryOffset);
     (void)doLock;
@@ -2452,6 +2655,13 @@ VkResult VkEncoder::vkBindBufferMemory(VkDevice device, VkBuffer buffer, VkDevic
 
 VkResult VkEncoder::vkBindImageMemory(VkDevice device, VkImage image, VkDeviceMemory memory,
                                       VkDeviceSize memoryOffset, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindImageMemory(device:%p, image:%p, memory:%p, memoryOffset:%ld)", device,
                       image, memory, memoryOffset);
     (void)doLock;
@@ -2526,6 +2736,13 @@ VkResult VkEncoder::vkBindImageMemory(VkDevice device, VkImage image, VkDeviceMe
 void VkEncoder::vkGetBufferMemoryRequirements(VkDevice device, VkBuffer buffer,
                                               VkMemoryRequirements* pMemoryRequirements,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferMemoryRequirements(device:%p, buffer:%p, pMemoryRequirements:%p)",
                       device, buffer, pMemoryRequirements);
     (void)doLock;
@@ -2592,6 +2809,13 @@ void VkEncoder::vkGetBufferMemoryRequirements(VkDevice device, VkBuffer buffer,
 void VkEncoder::vkGetImageMemoryRequirements(VkDevice device, VkImage image,
                                              VkMemoryRequirements* pMemoryRequirements,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetImageMemoryRequirements(device:%p, image:%p, pMemoryRequirements:%p)",
                       device, image, pMemoryRequirements);
     (void)doLock;
@@ -2658,6 +2882,13 @@ void VkEncoder::vkGetImageMemoryRequirements(VkDevice device, VkImage image,
 void VkEncoder::vkGetImageSparseMemoryRequirements(
     VkDevice device, VkImage image, uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements* pSparseMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements(device:%p, image:%p, pSparseMemoryRequirementCount:%p, "
         "pSparseMemoryRequirements:%p)",
@@ -2790,6 +3021,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
     VkPhysicalDevice physicalDevice, VkFormat format, VkImageType type,
     VkSampleCountFlagBits samples, VkImageUsageFlags usage, VkImageTiling tiling,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties(physicalDevice:%p, format:%d, usage:%d, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -2934,6 +3172,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties(
 VkResult VkEncoder::vkQueueBindSparse(VkQueue queue, uint32_t bindInfoCount,
                                       const VkBindSparseInfo* pBindInfo, VkFence fence,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueBindSparse(queue:%p, bindInfoCount:%d, pBindInfo:%p, fence:%p)",
                       queue, bindInfoCount, pBindInfo, fence);
     (void)doLock;
@@ -3021,6 +3266,13 @@ VkResult VkEncoder::vkQueueBindSparse(VkQueue queue, uint32_t bindInfoCount,
 VkResult VkEncoder::vkCreateFence(VkDevice device, const VkFenceCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkFence* pFence,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateFence(device:%p, pCreateInfo:%p, pAllocator:%p, pFence:%p)", device,
                       pCreateInfo, pAllocator, pFence);
     (void)doLock;
@@ -3125,6 +3377,13 @@ VkResult VkEncoder::vkCreateFence(VkDevice device, const VkFenceCreateInfo* pCre
 
 void VkEncoder::vkDestroyFence(VkDevice device, VkFence fence,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyFence(device:%p, fence:%p, pAllocator:%p)", device, fence,
                       pAllocator);
     (void)doLock;
@@ -3208,6 +3467,13 @@ void VkEncoder::vkDestroyFence(VkDevice device, VkFence fence,
 
 VkResult VkEncoder::vkResetFences(VkDevice device, uint32_t fenceCount, const VkFence* pFences,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetFences(device:%p, fenceCount:%d, pFences:%p)", device, fenceCount,
                       pFences);
     (void)doLock;
@@ -3274,6 +3540,13 @@ VkResult VkEncoder::vkResetFences(VkDevice device, uint32_t fenceCount, const Vk
 }
 
 VkResult VkEncoder::vkGetFenceStatus(VkDevice device, VkFence fence, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetFenceStatus(device:%p, fence:%p)", device, fence);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3329,6 +3602,13 @@ VkResult VkEncoder::vkGetFenceStatus(VkDevice device, VkFence fence, uint32_t do
 
 VkResult VkEncoder::vkWaitForFences(VkDevice device, uint32_t fenceCount, const VkFence* pFences,
                                     VkBool32 waitAll, uint64_t timeout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkWaitForFences(device:%p, fenceCount:%d, pFences:%p, waitAll:%d, timeout:%ld)", device,
         fenceCount, pFences, waitAll, timeout);
@@ -3408,6 +3688,13 @@ VkResult VkEncoder::vkWaitForFences(VkDevice device, uint32_t fenceCount, const 
 VkResult VkEncoder::vkCreateSemaphore(VkDevice device, const VkSemaphoreCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator,
                                       VkSemaphore* pSemaphore, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateSemaphore(device:%p, pCreateInfo:%p, pAllocator:%p, pSemaphore:%p)",
                       device, pCreateInfo, pAllocator, pSemaphore);
     (void)doLock;
@@ -3515,6 +3802,13 @@ VkResult VkEncoder::vkCreateSemaphore(VkDevice device, const VkSemaphoreCreateIn
 
 void VkEncoder::vkDestroySemaphore(VkDevice device, VkSemaphore semaphore,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroySemaphore(device:%p, semaphore:%p, pAllocator:%p)", device,
                       semaphore, pAllocator);
     (void)doLock;
@@ -3600,6 +3894,13 @@ void VkEncoder::vkDestroySemaphore(VkDevice device, VkSemaphore semaphore,
 VkResult VkEncoder::vkCreateEvent(VkDevice device, const VkEventCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkEvent* pEvent,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateEvent(device:%p, pCreateInfo:%p, pAllocator:%p, pEvent:%p)", device,
                       pCreateInfo, pAllocator, pEvent);
     (void)doLock;
@@ -3704,6 +4005,13 @@ VkResult VkEncoder::vkCreateEvent(VkDevice device, const VkEventCreateInfo* pCre
 
 void VkEncoder::vkDestroyEvent(VkDevice device, VkEvent event,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyEvent(device:%p, event:%p, pAllocator:%p)", device, event,
                       pAllocator);
     (void)doLock;
@@ -3786,6 +4094,13 @@ void VkEncoder::vkDestroyEvent(VkDevice device, VkEvent event,
 }
 
 VkResult VkEncoder::vkGetEventStatus(VkDevice device, VkEvent event, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetEventStatus(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3840,6 +4155,13 @@ VkResult VkEncoder::vkGetEventStatus(VkDevice device, VkEvent event, uint32_t do
 }
 
 VkResult VkEncoder::vkSetEvent(VkDevice device, VkEvent event, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetEvent(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3894,6 +4216,13 @@ VkResult VkEncoder::vkSetEvent(VkDevice device, VkEvent event, uint32_t doLock) 
 }
 
 VkResult VkEncoder::vkResetEvent(VkDevice device, VkEvent event, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetEvent(device:%p, event:%p)", device, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -3950,6 +4279,13 @@ VkResult VkEncoder::vkResetEvent(VkDevice device, VkEvent event, uint32_t doLock
 VkResult VkEncoder::vkCreateQueryPool(VkDevice device, const VkQueryPoolCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator,
                                       VkQueryPool* pQueryPool, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateQueryPool(device:%p, pCreateInfo:%p, pAllocator:%p, pQueryPool:%p)",
                       device, pCreateInfo, pAllocator, pQueryPool);
     (void)doLock;
@@ -4057,6 +4393,13 @@ VkResult VkEncoder::vkCreateQueryPool(VkDevice device, const VkQueryPoolCreateIn
 
 void VkEncoder::vkDestroyQueryPool(VkDevice device, VkQueryPool queryPool,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyQueryPool(device:%p, queryPool:%p, pAllocator:%p)", device,
                       queryPool, pAllocator);
     (void)doLock;
@@ -4143,6 +4486,13 @@ VkResult VkEncoder::vkGetQueryPoolResults(VkDevice device, VkQueryPool queryPool
                                           uint32_t firstQuery, uint32_t queryCount, size_t dataSize,
                                           void* pData, VkDeviceSize stride,
                                           VkQueryResultFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetQueryPoolResults(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d, "
         "dataSize:%ld, pData:%p, stride:%ld, flags:%d)",
@@ -4234,6 +4584,13 @@ VkResult VkEncoder::vkGetQueryPoolResults(VkDevice device, VkQueryPool queryPool
 VkResult VkEncoder::vkCreateBuffer(VkDevice device, const VkBufferCreateInfo* pCreateInfo,
                                    const VkAllocationCallbacks* pAllocator, VkBuffer* pBuffer,
                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateBuffer(device:%p, pCreateInfo:%p, pAllocator:%p, pBuffer:%p)",
                       device, pCreateInfo, pAllocator, pBuffer);
     (void)doLock;
@@ -4338,6 +4695,13 @@ VkResult VkEncoder::vkCreateBuffer(VkDevice device, const VkBufferCreateInfo* pC
 
 void VkEncoder::vkDestroyBuffer(VkDevice device, VkBuffer buffer,
                                 const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyBuffer(device:%p, buffer:%p, pAllocator:%p)", device, buffer,
                       pAllocator);
     (void)doLock;
@@ -4422,6 +4786,13 @@ void VkEncoder::vkDestroyBuffer(VkDevice device, VkBuffer buffer,
 VkResult VkEncoder::vkCreateBufferView(VkDevice device, const VkBufferViewCreateInfo* pCreateInfo,
                                        const VkAllocationCallbacks* pAllocator, VkBufferView* pView,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateBufferView(device:%p, pCreateInfo:%p, pAllocator:%p, pView:%p)",
                       device, pCreateInfo, pAllocator, pView);
     (void)doLock;
@@ -4529,6 +4900,13 @@ VkResult VkEncoder::vkCreateBufferView(VkDevice device, const VkBufferViewCreate
 
 void VkEncoder::vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyBufferView(device:%p, bufferView:%p, pAllocator:%p)", device,
                       bufferView, pAllocator);
     (void)doLock;
@@ -4614,6 +4992,13 @@ void VkEncoder::vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
 VkResult VkEncoder::vkCreateImage(VkDevice device, const VkImageCreateInfo* pCreateInfo,
                                   const VkAllocationCallbacks* pAllocator, VkImage* pImage,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -4718,6 +5103,13 @@ VkResult VkEncoder::vkCreateImage(VkDevice device, const VkImageCreateInfo* pCre
 
 void VkEncoder::vkDestroyImage(VkDevice device, VkImage image,
                                const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyImage(device:%p, image:%p, pAllocator:%p)", device, image,
                       pAllocator);
     (void)doLock;
@@ -4802,6 +5194,13 @@ void VkEncoder::vkDestroyImage(VkDevice device, VkImage image,
 void VkEncoder::vkGetImageSubresourceLayout(VkDevice device, VkImage image,
                                             const VkImageSubresource* pSubresource,
                                             VkSubresourceLayout* pLayout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageSubresourceLayout(device:%p, image:%p, pSubresource:%p, pLayout:%p)", device,
         image, pSubresource, pLayout);
@@ -4882,6 +5281,13 @@ void VkEncoder::vkGetImageSubresourceLayout(VkDevice device, VkImage image,
 VkResult VkEncoder::vkCreateImageView(VkDevice device, const VkImageViewCreateInfo* pCreateInfo,
                                       const VkAllocationCallbacks* pAllocator, VkImageView* pView,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateImageView(device:%p, pCreateInfo:%p, pAllocator:%p, pView:%p)",
                       device, pCreateInfo, pAllocator, pView);
     (void)doLock;
@@ -4989,6 +5395,13 @@ VkResult VkEncoder::vkCreateImageView(VkDevice device, const VkImageViewCreateIn
 
 void VkEncoder::vkDestroyImageView(VkDevice device, VkImageView imageView,
                                    const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyImageView(device:%p, imageView:%p, pAllocator:%p)", device,
                       imageView, pAllocator);
     (void)doLock;
@@ -5075,6 +5488,13 @@ VkResult VkEncoder::vkCreateShaderModule(VkDevice device,
                                          const VkShaderModuleCreateInfo* pCreateInfo,
                                          const VkAllocationCallbacks* pAllocator,
                                          VkShaderModule* pShaderModule, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateShaderModule(device:%p, pCreateInfo:%p, pAllocator:%p, pShaderModule:%p)", device,
         pCreateInfo, pAllocator, pShaderModule);
@@ -5184,6 +5604,13 @@ VkResult VkEncoder::vkCreateShaderModule(VkDevice device,
 
 void VkEncoder::vkDestroyShaderModule(VkDevice device, VkShaderModule shaderModule,
                                       const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyShaderModule(device:%p, shaderModule:%p, pAllocator:%p)", device,
                       shaderModule, pAllocator);
     (void)doLock;
@@ -5270,6 +5697,13 @@ VkResult VkEncoder::vkCreatePipelineCache(VkDevice device,
                                           const VkPipelineCacheCreateInfo* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkPipelineCache* pPipelineCache, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreatePipelineCache(device:%p, pCreateInfo:%p, pAllocator:%p, pPipelineCache:%p)",
         device, pCreateInfo, pAllocator, pPipelineCache);
@@ -5379,6 +5813,13 @@ VkResult VkEncoder::vkCreatePipelineCache(VkDevice device,
 
 void VkEncoder::vkDestroyPipelineCache(VkDevice device, VkPipelineCache pipelineCache,
                                        const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyPipelineCache(device:%p, pipelineCache:%p, pAllocator:%p)", device,
                       pipelineCache, pAllocator);
     (void)doLock;
@@ -5464,6 +5905,13 @@ void VkEncoder::vkDestroyPipelineCache(VkDevice device, VkPipelineCache pipeline
 
 VkResult VkEncoder::vkGetPipelineCacheData(VkDevice device, VkPipelineCache pipelineCache,
                                            size_t* pDataSize, void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPipelineCacheData(device:%p, pipelineCache:%p, pDataSize:%p, pData:%p)",
                       device, pipelineCache, pDataSize, pData);
     (void)doLock;
@@ -5572,6 +6020,13 @@ VkResult VkEncoder::vkGetPipelineCacheData(VkDevice device, VkPipelineCache pipe
 VkResult VkEncoder::vkMergePipelineCaches(VkDevice device, VkPipelineCache dstCache,
                                           uint32_t srcCacheCount, const VkPipelineCache* pSrcCaches,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkMergePipelineCaches(device:%p, dstCache:%p, srcCacheCount:%d, pSrcCaches:%p)", device,
         dstCache, srcCacheCount, pSrcCaches);
@@ -5652,6 +6107,13 @@ VkResult VkEncoder::vkCreateGraphicsPipelines(VkDevice device, VkPipelineCache p
                                               const VkGraphicsPipelineCreateInfo* pCreateInfos,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkPipeline* pPipelines, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateGraphicsPipelines(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -5796,6 +6258,13 @@ VkResult VkEncoder::vkCreateComputePipelines(VkDevice device, VkPipelineCache pi
                                              const VkComputePipelineCreateInfo* pCreateInfos,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkPipeline* pPipelines, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateComputePipelines(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -5937,6 +6406,13 @@ VkResult VkEncoder::vkCreateComputePipelines(VkDevice device, VkPipelineCache pi
 
 void VkEncoder::vkDestroyPipeline(VkDevice device, VkPipeline pipeline,
                                   const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyPipeline(device:%p, pipeline:%p, pAllocator:%p)", device, pipeline,
                       pAllocator);
     (void)doLock;
@@ -6023,6 +6499,13 @@ VkResult VkEncoder::vkCreatePipelineLayout(VkDevice device,
                                            const VkPipelineLayoutCreateInfo* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkPipelineLayout* pPipelineLayout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreatePipelineLayout(device:%p, pCreateInfo:%p, pAllocator:%p, pPipelineLayout:%p)",
         device, pCreateInfo, pAllocator, pPipelineLayout);
@@ -6133,6 +6616,13 @@ VkResult VkEncoder::vkCreatePipelineLayout(VkDevice device,
 
 void VkEncoder::vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipelineLayout,
                                         const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyPipelineLayout(device:%p, pipelineLayout:%p, pAllocator:%p)",
                       device, pipelineLayout, pAllocator);
     (void)doLock;
@@ -6219,6 +6709,13 @@ void VkEncoder::vkDestroyPipelineLayout(VkDevice device, VkPipelineLayout pipeli
 VkResult VkEncoder::vkCreateSampler(VkDevice device, const VkSamplerCreateInfo* pCreateInfo,
                                     const VkAllocationCallbacks* pAllocator, VkSampler* pSampler,
                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateSampler(device:%p, pCreateInfo:%p, pAllocator:%p, pSampler:%p)",
                       device, pCreateInfo, pAllocator, pSampler);
     (void)doLock;
@@ -6323,6 +6820,13 @@ VkResult VkEncoder::vkCreateSampler(VkDevice device, const VkSamplerCreateInfo* 
 
 void VkEncoder::vkDestroySampler(VkDevice device, VkSampler sampler,
                                  const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroySampler(device:%p, sampler:%p, pAllocator:%p)", device, sampler,
                       pAllocator);
     (void)doLock;
@@ -6409,6 +6913,13 @@ VkResult VkEncoder::vkCreateDescriptorSetLayout(VkDevice device,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 VkDescriptorSetLayout* pSetLayout,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorSetLayout(device:%p, pCreateInfo:%p, pAllocator:%p, pSetLayout:%p)",
         device, pCreateInfo, pAllocator, pSetLayout);
@@ -6522,6 +7033,13 @@ void VkEncoder::vkDestroyDescriptorSetLayout(VkDevice device,
                                              VkDescriptorSetLayout descriptorSetLayout,
                                              const VkAllocationCallbacks* pAllocator,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorSetLayout(device:%p, descriptorSetLayout:%p, pAllocator:%p)", device,
         descriptorSetLayout, pAllocator);
@@ -6610,6 +7128,13 @@ VkResult VkEncoder::vkCreateDescriptorPool(VkDevice device,
                                            const VkDescriptorPoolCreateInfo* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkDescriptorPool* pDescriptorPool, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorPool(device:%p, pCreateInfo:%p, pAllocator:%p, pDescriptorPool:%p)",
         device, pCreateInfo, pAllocator, pDescriptorPool);
@@ -6720,6 +7245,13 @@ VkResult VkEncoder::vkCreateDescriptorPool(VkDevice device,
 
 void VkEncoder::vkDestroyDescriptorPool(VkDevice device, VkDescriptorPool descriptorPool,
                                         const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyDescriptorPool(device:%p, descriptorPool:%p, pAllocator:%p)",
                       device, descriptorPool, pAllocator);
     (void)doLock;
@@ -6805,6 +7337,13 @@ void VkEncoder::vkDestroyDescriptorPool(VkDevice device, VkDescriptorPool descri
 
 VkResult VkEncoder::vkResetDescriptorPool(VkDevice device, VkDescriptorPool descriptorPool,
                                           VkDescriptorPoolResetFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetDescriptorPool(device:%p, descriptorPool:%p, flags:%d)", device,
                       descriptorPool, flags);
     (void)doLock;
@@ -6869,6 +7408,13 @@ VkResult VkEncoder::vkResetDescriptorPool(VkDevice device, VkDescriptorPool desc
 VkResult VkEncoder::vkAllocateDescriptorSets(VkDevice device,
                                              const VkDescriptorSetAllocateInfo* pAllocateInfo,
                                              VkDescriptorSet* pDescriptorSets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAllocateDescriptorSets(device:%p, pAllocateInfo:%p, pDescriptorSets:%p)",
                       device, pAllocateInfo, pDescriptorSets);
     (void)doLock;
@@ -6959,6 +7505,13 @@ VkResult VkEncoder::vkAllocateDescriptorSets(VkDevice device,
 VkResult VkEncoder::vkFreeDescriptorSets(VkDevice device, VkDescriptorPool descriptorPool,
                                          uint32_t descriptorSetCount,
                                          const VkDescriptorSet* pDescriptorSets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkFreeDescriptorSets(device:%p, descriptorPool:%p, descriptorSetCount:%d, "
         "pDescriptorSets:%p)",
@@ -7055,6 +7608,13 @@ void VkEncoder::vkUpdateDescriptorSets(VkDevice device, uint32_t descriptorWrite
                                        uint32_t descriptorCopyCount,
                                        const VkCopyDescriptorSet* pDescriptorCopies,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSets(device:%p, descriptorWriteCount:%d, pDescriptorWrites:%p, "
         "descriptorCopyCount:%d, pDescriptorCopies:%p)",
@@ -7167,6 +7727,13 @@ void VkEncoder::vkUpdateDescriptorSets(VkDevice device, uint32_t descriptorWrite
 VkResult VkEncoder::vkCreateFramebuffer(VkDevice device, const VkFramebufferCreateInfo* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkFramebuffer* pFramebuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateFramebuffer(device:%p, pCreateInfo:%p, pAllocator:%p, pFramebuffer:%p)", device,
         pCreateInfo, pAllocator, pFramebuffer);
@@ -7276,6 +7843,13 @@ VkResult VkEncoder::vkCreateFramebuffer(VkDevice device, const VkFramebufferCrea
 
 void VkEncoder::vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyFramebuffer(device:%p, framebuffer:%p, pAllocator:%p)", device,
                       framebuffer, pAllocator);
     (void)doLock;
@@ -7361,6 +7935,13 @@ void VkEncoder::vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer,
 VkResult VkEncoder::vkCreateRenderPass(VkDevice device, const VkRenderPassCreateInfo* pCreateInfo,
                                        const VkAllocationCallbacks* pAllocator,
                                        VkRenderPass* pRenderPass, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -7470,6 +8051,13 @@ VkResult VkEncoder::vkCreateRenderPass(VkDevice device, const VkRenderPassCreate
 
 void VkEncoder::vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyRenderPass(device:%p, renderPass:%p, pAllocator:%p)", device,
                       renderPass, pAllocator);
     (void)doLock;
@@ -7554,6 +8142,13 @@ void VkEncoder::vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass,
 
 void VkEncoder::vkGetRenderAreaGranularity(VkDevice device, VkRenderPass renderPass,
                                            VkExtent2D* pGranularity, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetRenderAreaGranularity(device:%p, renderPass:%p, pGranularity:%p)",
                       device, renderPass, pGranularity);
     (void)doLock;
@@ -7617,6 +8212,13 @@ void VkEncoder::vkGetRenderAreaGranularity(VkDevice device, VkRenderPass renderP
 VkResult VkEncoder::vkCreateCommandPool(VkDevice device, const VkCommandPoolCreateInfo* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkCommandPool* pCommandPool, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateCommandPool(device:%p, pCreateInfo:%p, pAllocator:%p, pCommandPool:%p)", device,
         pCreateInfo, pAllocator, pCommandPool);
@@ -7726,6 +8328,13 @@ VkResult VkEncoder::vkCreateCommandPool(VkDevice device, const VkCommandPoolCrea
 
 void VkEncoder::vkDestroyCommandPool(VkDevice device, VkCommandPool commandPool,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyCommandPool(device:%p, commandPool:%p, pAllocator:%p)", device,
                       commandPool, pAllocator);
     (void)doLock;
@@ -7810,6 +8419,13 @@ void VkEncoder::vkDestroyCommandPool(VkDevice device, VkCommandPool commandPool,
 
 VkResult VkEncoder::vkResetCommandPool(VkDevice device, VkCommandPool commandPool,
                                        VkCommandPoolResetFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetCommandPool(device:%p, commandPool:%p, flags:%d)", device,
                       commandPool, flags);
     (void)doLock;
@@ -7873,6 +8489,13 @@ VkResult VkEncoder::vkResetCommandPool(VkDevice device, VkCommandPool commandPoo
 VkResult VkEncoder::vkAllocateCommandBuffers(VkDevice device,
                                              const VkCommandBufferAllocateInfo* pAllocateInfo,
                                              VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAllocateCommandBuffers(device:%p, pAllocateInfo:%p, pCommandBuffers:%p)",
                       device, pAllocateInfo, pCommandBuffers);
     (void)doLock;
@@ -7963,6 +8586,13 @@ VkResult VkEncoder::vkAllocateCommandBuffers(VkDevice device,
 void VkEncoder::vkFreeCommandBuffers(VkDevice device, VkCommandPool commandPool,
                                      uint32_t commandBufferCount,
                                      const VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkFreeCommandBuffers(device:%p, commandPool:%p, commandBufferCount:%d, "
         "pCommandBuffers:%p)",
@@ -8055,6 +8685,13 @@ void VkEncoder::vkFreeCommandBuffers(VkDevice device, VkCommandPool commandPool,
 VkResult VkEncoder::vkBeginCommandBuffer(VkCommandBuffer commandBuffer,
                                          const VkCommandBufferBeginInfo* pBeginInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBeginCommandBuffer(commandBuffer:%p, pBeginInfo:%p)", commandBuffer,
                       pBeginInfo);
     (void)doLock;
@@ -8116,6 +8753,13 @@ VkResult VkEncoder::vkBeginCommandBuffer(VkCommandBuffer commandBuffer,
 }
 
 VkResult VkEncoder::vkEndCommandBuffer(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkEndCommandBuffer(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8160,6 +8804,13 @@ VkResult VkEncoder::vkEndCommandBuffer(VkCommandBuffer commandBuffer, uint32_t d
 
 VkResult VkEncoder::vkResetCommandBuffer(VkCommandBuffer commandBuffer,
                                          VkCommandBufferResetFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetCommandBuffer(commandBuffer:%p, flags:%d)", commandBuffer, flags);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8211,6 +8862,13 @@ VkResult VkEncoder::vkResetCommandBuffer(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdBindPipeline(VkCommandBuffer commandBuffer,
                                   VkPipelineBindPoint pipelineBindPoint, VkPipeline pipeline,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBindPipeline(commandBuffer:%p, pipeline:%p)", commandBuffer, pipeline);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -8267,6 +8925,13 @@ void VkEncoder::vkCmdBindPipeline(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdSetViewport(VkCommandBuffer commandBuffer, uint32_t firstViewport,
                                  uint32_t viewportCount, const VkViewport* pViewports,
                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewport(commandBuffer:%p, firstViewport:%d, viewportCount:%d, pViewports:%p)",
         commandBuffer, firstViewport, viewportCount, pViewports);
@@ -8342,6 +9007,13 @@ void VkEncoder::vkCmdSetViewport(VkCommandBuffer commandBuffer, uint32_t firstVi
 
 void VkEncoder::vkCmdSetScissor(VkCommandBuffer commandBuffer, uint32_t firstScissor,
                                 uint32_t scissorCount, const VkRect2D* pScissors, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetScissor(commandBuffer:%p, firstScissor:%d, scissorCount:%d, pScissors:%p)",
         commandBuffer, firstScissor, scissorCount, pScissors);
@@ -8416,6 +9088,13 @@ void VkEncoder::vkCmdSetScissor(VkCommandBuffer commandBuffer, uint32_t firstSci
 }
 
 void VkEncoder::vkCmdSetLineWidth(VkCommandBuffer commandBuffer, float lineWidth, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetLineWidth(commandBuffer:%p, lineWidth:%f)", commandBuffer,
                       lineWidth);
     (void)doLock;
@@ -8464,6 +9143,13 @@ void VkEncoder::vkCmdSetLineWidth(VkCommandBuffer commandBuffer, float lineWidth
 void VkEncoder::vkCmdSetDepthBias(VkCommandBuffer commandBuffer, float depthBiasConstantFactor,
                                   float depthBiasClamp, float depthBiasSlopeFactor,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetDepthBias(commandBuffer:%p, depthBiasConstantFactor:%f, depthBiasClamp:%f, "
         "depthBiasSlopeFactor:%f)",
@@ -8523,6 +9209,13 @@ void VkEncoder::vkCmdSetDepthBias(VkCommandBuffer commandBuffer, float depthBias
 
 void VkEncoder::vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, const float blendConstants[4],
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetBlendConstants(commandBuffer:%p, blendConstants:%f)", commandBuffer,
                       blendConstants);
     (void)doLock;
@@ -8570,6 +9263,13 @@ void VkEncoder::vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, const floa
 
 void VkEncoder::vkCmdSetDepthBounds(VkCommandBuffer commandBuffer, float minDepthBounds,
                                     float maxDepthBounds, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDepthBounds(commandBuffer:%p, minDepthBounds:%f, maxDepthBounds:%f)",
                       commandBuffer, minDepthBounds, maxDepthBounds);
     (void)doLock;
@@ -8623,6 +9323,13 @@ void VkEncoder::vkCmdSetDepthBounds(VkCommandBuffer commandBuffer, float minDept
 void VkEncoder::vkCmdSetStencilCompareMask(VkCommandBuffer commandBuffer,
                                            VkStencilFaceFlags faceMask, uint32_t compareMask,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetStencilCompareMask(commandBuffer:%p, faceMask:%d, compareMask:%d)",
                       commandBuffer, faceMask, compareMask);
     (void)doLock;
@@ -8675,6 +9382,13 @@ void VkEncoder::vkCmdSetStencilCompareMask(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetStencilWriteMask(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask,
                                          uint32_t writeMask, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetStencilWriteMask(commandBuffer:%p, faceMask:%d, writeMask:%d)",
                       commandBuffer, faceMask, writeMask);
     (void)doLock;
@@ -8727,6 +9441,13 @@ void VkEncoder::vkCmdSetStencilWriteMask(VkCommandBuffer commandBuffer, VkStenci
 
 void VkEncoder::vkCmdSetStencilReference(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask,
                                          uint32_t reference, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetStencilReference(commandBuffer:%p, faceMask:%d, reference:%d)",
                       commandBuffer, faceMask, reference);
     (void)doLock;
@@ -8781,6 +9502,13 @@ void VkEncoder::vkCmdBindDescriptorSets(
     VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout,
     uint32_t firstSet, uint32_t descriptorSetCount, const VkDescriptorSet* pDescriptorSets,
     uint32_t dynamicOffsetCount, const uint32_t* pDynamicOffsets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindDescriptorSets(commandBuffer:%p, layout:%p, firstSet:%d, descriptorSetCount:%d, "
         "pDescriptorSets:%p, dynamicOffsetCount:%d, pDynamicOffsets:%p)",
@@ -8876,6 +9604,13 @@ void VkEncoder::vkCmdBindDescriptorSets(
 
 void VkEncoder::vkCmdBindIndexBuffer(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                      VkDeviceSize offset, VkIndexType indexType, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBindIndexBuffer(commandBuffer:%p, buffer:%p, offset:%ld)",
                       commandBuffer, buffer, offset);
     (void)doLock;
@@ -8937,6 +9672,13 @@ void VkEncoder::vkCmdBindIndexBuffer(VkCommandBuffer commandBuffer, VkBuffer buf
 void VkEncoder::vkCmdBindVertexBuffers(VkCommandBuffer commandBuffer, uint32_t firstBinding,
                                        uint32_t bindingCount, const VkBuffer* pBuffers,
                                        const VkDeviceSize* pOffsets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindVertexBuffers(commandBuffer:%p, firstBinding:%d, bindingCount:%d, pBuffers:%p, "
         "pOffsets:%p)",
@@ -9012,6 +9754,13 @@ void VkEncoder::vkCmdBindVertexBuffers(VkCommandBuffer commandBuffer, uint32_t f
 void VkEncoder::vkCmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
                           uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance,
                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDraw(commandBuffer:%p, vertexCount:%d, instanceCount:%d, firstVertex:%d, "
         "firstInstance:%d)",
@@ -9077,6 +9826,13 @@ void VkEncoder::vkCmdDraw(VkCommandBuffer commandBuffer, uint32_t vertexCount,
 void VkEncoder::vkCmdDrawIndexed(VkCommandBuffer commandBuffer, uint32_t indexCount,
                                  uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset,
                                  uint32_t firstInstance, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexed(commandBuffer:%p, indexCount:%d, instanceCount:%d, firstIndex:%d, "
         "vertexOffset:%d, firstInstance:%d)",
@@ -9147,6 +9903,13 @@ void VkEncoder::vkCmdDrawIndexed(VkCommandBuffer commandBuffer, uint32_t indexCo
 void VkEncoder::vkCmdDrawIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                   VkDeviceSize offset, uint32_t drawCount, uint32_t stride,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirect(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, stride:%d)",
         commandBuffer, buffer, offset, drawCount, stride);
@@ -9214,6 +9977,13 @@ void VkEncoder::vkCmdDrawIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer
 void VkEncoder::vkCmdDrawIndexedIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                          VkDeviceSize offset, uint32_t drawCount, uint32_t stride,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirect(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, "
         "stride:%d)",
@@ -9281,6 +10051,13 @@ void VkEncoder::vkCmdDrawIndexedIndirect(VkCommandBuffer commandBuffer, VkBuffer
 
 void VkEncoder::vkCmdDispatch(VkCommandBuffer commandBuffer, uint32_t groupCountX,
                               uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDispatch(commandBuffer:%p, groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
         commandBuffer, groupCountX, groupCountY, groupCountZ);
@@ -9339,6 +10116,13 @@ void VkEncoder::vkCmdDispatch(VkCommandBuffer commandBuffer, uint32_t groupCount
 
 void VkEncoder::vkCmdDispatchIndirect(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                       VkDeviceSize offset, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDispatchIndirect(commandBuffer:%p, buffer:%p, offset:%ld)",
                       commandBuffer, buffer, offset);
     (void)doLock;
@@ -9395,6 +10179,13 @@ void VkEncoder::vkCmdDispatchIndirect(VkCommandBuffer commandBuffer, VkBuffer bu
 void VkEncoder::vkCmdCopyBuffer(VkCommandBuffer commandBuffer, VkBuffer srcBuffer,
                                 VkBuffer dstBuffer, uint32_t regionCount,
                                 const VkBufferCopy* pRegions, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdCopyBuffer(commandBuffer:%p, srcBuffer:%p, dstBuffer:%p, regionCount:%d, "
         "pRegions:%p)",
@@ -9484,6 +10275,13 @@ void VkEncoder::vkCmdCopyImage(VkCommandBuffer commandBuffer, VkImage srcImage,
                                VkImageLayout srcImageLayout, VkImage dstImage,
                                VkImageLayout dstImageLayout, uint32_t regionCount,
                                const VkImageCopy* pRegions, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdCopyImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -9583,6 +10381,13 @@ void VkEncoder::vkCmdBlitImage(VkCommandBuffer commandBuffer, VkImage srcImage,
                                VkImageLayout srcImageLayout, VkImage dstImage,
                                VkImageLayout dstImageLayout, uint32_t regionCount,
                                const VkImageBlit* pRegions, VkFilter filter, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBlitImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -9687,6 +10492,13 @@ void VkEncoder::vkCmdCopyBufferToImage(VkCommandBuffer commandBuffer, VkBuffer s
                                        VkImage dstImage, VkImageLayout dstImageLayout,
                                        uint32_t regionCount, const VkBufferImageCopy* pRegions,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdCopyBufferToImage(commandBuffer:%p, srcBuffer:%p, dstImage:%p, dstImageLayout:%d, "
         "regionCount:%d, pRegions:%p)",
@@ -9783,6 +10595,13 @@ void VkEncoder::vkCmdCopyImageToBuffer(VkCommandBuffer commandBuffer, VkImage sr
                                        VkImageLayout srcImageLayout, VkBuffer dstBuffer,
                                        uint32_t regionCount, const VkBufferImageCopy* pRegions,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdCopyImageToBuffer(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstBuffer:%p, "
         "regionCount:%d, pRegions:%p)",
@@ -9878,6 +10697,13 @@ void VkEncoder::vkCmdCopyImageToBuffer(VkCommandBuffer commandBuffer, VkImage sr
 void VkEncoder::vkCmdUpdateBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuffer,
                                   VkDeviceSize dstOffset, VkDeviceSize dataSize, const void* pData,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdUpdateBuffer(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, dataSize:%ld, pData:%p)",
         commandBuffer, dstBuffer, dstOffset, dataSize, pData);
@@ -9946,6 +10772,13 @@ void VkEncoder::vkCmdUpdateBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuf
 void VkEncoder::vkCmdFillBuffer(VkCommandBuffer commandBuffer, VkBuffer dstBuffer,
                                 VkDeviceSize dstOffset, VkDeviceSize size, uint32_t data,
                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdFillBuffer(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, size:%ld, data:%d)",
         commandBuffer, dstBuffer, dstOffset, size, data);
@@ -10014,6 +10847,13 @@ void VkEncoder::vkCmdClearColorImage(VkCommandBuffer commandBuffer, VkImage imag
                                      VkImageLayout imageLayout, const VkClearColorValue* pColor,
                                      uint32_t rangeCount, const VkImageSubresourceRange* pRanges,
                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdClearColorImage(commandBuffer:%p, image:%p, imageLayout:%d, pColor:%p, "
         "rangeCount:%d, pRanges:%p)",
@@ -10119,6 +10959,13 @@ void VkEncoder::vkCmdClearDepthStencilImage(VkCommandBuffer commandBuffer, VkIma
                                             uint32_t rangeCount,
                                             const VkImageSubresourceRange* pRanges,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdClearDepthStencilImage(commandBuffer:%p, image:%p, imageLayout:%d, pDepthStencil:%p, "
         "rangeCount:%d, pRanges:%p)",
@@ -10224,6 +11071,13 @@ void VkEncoder::vkCmdClearDepthStencilImage(VkCommandBuffer commandBuffer, VkIma
 void VkEncoder::vkCmdClearAttachments(VkCommandBuffer commandBuffer, uint32_t attachmentCount,
                                       const VkClearAttachment* pAttachments, uint32_t rectCount,
                                       const VkClearRect* pRects, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdClearAttachments(commandBuffer:%p, attachmentCount:%d, pAttachments:%p, "
         "rectCount:%d, pRects:%p)",
@@ -10327,6 +11181,13 @@ void VkEncoder::vkCmdResolveImage(VkCommandBuffer commandBuffer, VkImage srcImag
                                   VkImageLayout srcImageLayout, VkImage dstImage,
                                   VkImageLayout dstImageLayout, uint32_t regionCount,
                                   const VkImageResolve* pRegions, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdResolveImage(commandBuffer:%p, srcImage:%p, srcImageLayout:%d, dstImage:%p, "
         "dstImageLayout:%d, regionCount:%d, pRegions:%p)",
@@ -10426,6 +11287,13 @@ void VkEncoder::vkCmdResolveImage(VkCommandBuffer commandBuffer, VkImage srcImag
 
 void VkEncoder::vkCmdSetEvent(VkCommandBuffer commandBuffer, VkEvent event,
                               VkPipelineStageFlags stageMask, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetEvent(commandBuffer:%p, event:%p, stageMask:%d)", commandBuffer,
                       event, stageMask);
     (void)doLock;
@@ -10481,6 +11349,13 @@ void VkEncoder::vkCmdSetEvent(VkCommandBuffer commandBuffer, VkEvent event,
 
 void VkEncoder::vkCmdResetEvent(VkCommandBuffer commandBuffer, VkEvent event,
                                 VkPipelineStageFlags stageMask, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdResetEvent(commandBuffer:%p, event:%p, stageMask:%d)", commandBuffer,
                       event, stageMask);
     (void)doLock;
@@ -10542,6 +11417,13 @@ void VkEncoder::vkCmdWaitEvents(VkCommandBuffer commandBuffer, uint32_t eventCou
                                 const VkBufferMemoryBarrier* pBufferMemoryBarriers,
                                 uint32_t imageMemoryBarrierCount,
                                 const VkImageMemoryBarrier* pImageMemoryBarriers, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWaitEvents(commandBuffer:%p, eventCount:%d, pEvents:%p, srcStageMask:%d, "
         "dstStageMask:%d, memoryBarrierCount:%d, pMemoryBarriers:%p, bufferMemoryBarrierCount:%d, "
@@ -10717,6 +11599,13 @@ void VkEncoder::vkCmdPipelineBarrier(
     uint32_t bufferMemoryBarrierCount, const VkBufferMemoryBarrier* pBufferMemoryBarriers,
     uint32_t imageMemoryBarrierCount, const VkImageMemoryBarrier* pImageMemoryBarriers,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdPipelineBarrier(commandBuffer:%p, srcStageMask:%d, dstStageMask:%d, "
         "dependencyFlags:%d, memoryBarrierCount:%d, pMemoryBarriers:%p, "
@@ -10874,6 +11763,13 @@ void VkEncoder::vkCmdPipelineBarrier(
 
 void VkEncoder::vkCmdBeginQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                 uint32_t query, VkQueryControlFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBeginQuery(commandBuffer:%p, queryPool:%p, query:%d, flags:%d)",
                       commandBuffer, queryPool, query, flags);
     (void)doLock;
@@ -10934,6 +11830,13 @@ void VkEncoder::vkCmdBeginQuery(VkCommandBuffer commandBuffer, VkQueryPool query
 
 void VkEncoder::vkCmdEndQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t query,
                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndQuery(commandBuffer:%p, queryPool:%p, query:%d)", commandBuffer,
                       queryPool, query);
     (void)doLock;
@@ -10989,6 +11892,13 @@ void VkEncoder::vkCmdEndQuery(VkCommandBuffer commandBuffer, VkQueryPool queryPo
 
 void VkEncoder::vkCmdResetQueryPool(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                     uint32_t firstQuery, uint32_t queryCount, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdResetQueryPool(commandBuffer:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
         commandBuffer, queryPool, firstQuery, queryCount);
@@ -11051,6 +11961,13 @@ void VkEncoder::vkCmdResetQueryPool(VkCommandBuffer commandBuffer, VkQueryPool q
 void VkEncoder::vkCmdWriteTimestamp(VkCommandBuffer commandBuffer,
                                     VkPipelineStageFlagBits pipelineStage, VkQueryPool queryPool,
                                     uint32_t query, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdWriteTimestamp(commandBuffer:%p, queryPool:%p, query:%d)",
                       commandBuffer, queryPool, query);
     (void)doLock;
@@ -11115,6 +12032,13 @@ void VkEncoder::vkCmdCopyQueryPoolResults(VkCommandBuffer commandBuffer, VkQuery
                                           VkBuffer dstBuffer, VkDeviceSize dstOffset,
                                           VkDeviceSize stride, VkQueryResultFlags flags,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdCopyQueryPoolResults(commandBuffer:%p, queryPool:%p, firstQuery:%d, queryCount:%d, "
         "dstBuffer:%p, dstOffset:%ld, stride:%ld, flags:%d)",
@@ -11201,6 +12125,13 @@ void VkEncoder::vkCmdCopyQueryPoolResults(VkCommandBuffer commandBuffer, VkQuery
 void VkEncoder::vkCmdPushConstants(VkCommandBuffer commandBuffer, VkPipelineLayout layout,
                                    VkShaderStageFlags stageFlags, uint32_t offset, uint32_t size,
                                    const void* pValues, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdPushConstants(commandBuffer:%p, layout:%p, stageFlags:%d, offset:%d, size:%d, "
         "pValues:%p)",
@@ -11275,6 +12206,13 @@ void VkEncoder::vkCmdPushConstants(VkCommandBuffer commandBuffer, VkPipelineLayo
 void VkEncoder::vkCmdBeginRenderPass(VkCommandBuffer commandBuffer,
                                      const VkRenderPassBeginInfo* pRenderPassBegin,
                                      VkSubpassContents contents, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBeginRenderPass(commandBuffer:%p, pRenderPassBegin:%p)", commandBuffer,
                       pRenderPassBegin);
     (void)doLock;
@@ -11339,6 +12277,13 @@ void VkEncoder::vkCmdBeginRenderPass(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdNextSubpass(VkCommandBuffer commandBuffer, VkSubpassContents contents,
                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdNextSubpass(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11384,6 +12329,13 @@ void VkEncoder::vkCmdNextSubpass(VkCommandBuffer commandBuffer, VkSubpassContent
 }
 
 void VkEncoder::vkCmdEndRenderPass(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11425,6 +12377,13 @@ void VkEncoder::vkCmdEndRenderPass(VkCommandBuffer commandBuffer, uint32_t doLoc
 
 void VkEncoder::vkCmdExecuteCommands(VkCommandBuffer commandBuffer, uint32_t commandBufferCount,
                                      const VkCommandBuffer* pCommandBuffers, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdExecuteCommands(commandBuffer:%p, commandBufferCount:%d, pCommandBuffers:%p)",
         commandBuffer, commandBufferCount, pCommandBuffers);
@@ -11488,6 +12447,13 @@ void VkEncoder::vkCmdExecuteCommands(VkCommandBuffer commandBuffer, uint32_t com
 #endif
 #ifdef VK_VERSION_1_1
 VkResult VkEncoder::vkEnumerateInstanceVersion(uint32_t* pApiVersion, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkEnumerateInstanceVersion(pApiVersion:%p)", pApiVersion);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -11530,6 +12496,13 @@ VkResult VkEncoder::vkEnumerateInstanceVersion(uint32_t* pApiVersion, uint32_t d
 
 VkResult VkEncoder::vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount,
                                         const VkBindBufferMemoryInfo* pBindInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindBufferMemory2(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -11609,6 +12582,13 @@ VkResult VkEncoder::vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount,
 
 VkResult VkEncoder::vkBindImageMemory2(VkDevice device, uint32_t bindInfoCount,
                                        const VkBindImageMemoryInfo* pBindInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindImageMemory2(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -11691,6 +12671,13 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t hea
                                                    uint32_t remoteDeviceIndex,
                                                    VkPeerMemoryFeatureFlags* pPeerMemoryFeatures,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPeerMemoryFeatures(device:%p, heapIndex:%d, localDeviceIndex:%d, "
         "remoteDeviceIndex:%d, pPeerMemoryFeatures:%p)",
@@ -11759,6 +12746,13 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t hea
 
 void VkEncoder::vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t deviceMask,
                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDeviceMask(commandBuffer:%p, deviceMask:%d)", commandBuffer,
                       deviceMask);
     (void)doLock;
@@ -11807,6 +12801,13 @@ void VkEncoder::vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t devic
 void VkEncoder::vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGroupX,
                                   uint32_t baseGroupY, uint32_t baseGroupZ, uint32_t groupCountX,
                                   uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDispatchBase(commandBuffer:%p, baseGroupX:%d, baseGroupY:%d, baseGroupZ:%d, "
         "groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
@@ -11882,6 +12883,13 @@ void VkEncoder::vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGr
 VkResult VkEncoder::vkEnumeratePhysicalDeviceGroups(
     VkInstance instance, uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceGroups(instance:%p, pPhysicalDeviceGroupCount:%p, "
         "pPhysicalDeviceGroupProperties:%p)",
@@ -12010,6 +13018,13 @@ void VkEncoder::vkGetImageMemoryRequirements2(VkDevice device,
                                               const VkImageMemoryRequirementsInfo2* pInfo,
                                               VkMemoryRequirements2* pMemoryRequirements,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetImageMemoryRequirements2(device:%p, pInfo:%p, pMemoryRequirements:%p)",
                       device, pInfo, pMemoryRequirements);
     (void)doLock;
@@ -12087,6 +13102,13 @@ void VkEncoder::vkGetBufferMemoryRequirements2(VkDevice device,
                                                const VkBufferMemoryRequirementsInfo2* pInfo,
                                                VkMemoryRequirements2* pMemoryRequirements,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferMemoryRequirements2(device:%p, pInfo:%p, pMemoryRequirements:%p)",
                       device, pInfo, pMemoryRequirements);
     (void)doLock;
@@ -12164,6 +13186,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
     VkDevice device, const VkImageSparseMemoryRequirementsInfo2* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements2(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -12306,6 +13335,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2(
 void VkEncoder::vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice,
                                              VkPhysicalDeviceFeatures2* pFeatures,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures2(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -12364,6 +13400,13 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice,
                                                VkPhysicalDeviceProperties2* pProperties,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties2(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -12424,6 +13467,13 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDe
                                                      VkFormat format,
                                                      VkFormatProperties2* pFormatProperties,
                                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties2(physicalDevice:%p, format:%d, pFormatProperties:%p)",
         physicalDevice, format, pFormatProperties);
@@ -12487,6 +13537,13 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDe
 VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties2(physicalDevice:%p, pImageFormatInfo:%p, "
         "pImageFormatProperties:%p)",
@@ -12571,6 +13628,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2(
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties2(physicalDevice:%p, "
         "pQueueFamilyPropertyCount:%p, pQueueFamilyProperties:%p)",
@@ -12691,6 +13755,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2* pMemoryProperties,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties2(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -12754,6 +13825,13 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2(
 void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSparseImageFormatInfo2* pFormatInfo,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties2* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice:%p, pFormatInfo:%p, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -12893,6 +13971,13 @@ void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2(
 
 void VkEncoder::vkTrimCommandPool(VkDevice device, VkCommandPool commandPool,
                                   VkCommandPoolTrimFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkTrimCommandPool(device:%p, commandPool:%p, flags:%d)", device, commandPool,
                       flags);
     (void)doLock;
@@ -12953,6 +14038,13 @@ void VkEncoder::vkTrimCommandPool(VkDevice device, VkCommandPool commandPool,
 
 void VkEncoder::vkGetDeviceQueue2(VkDevice device, const VkDeviceQueueInfo2* pQueueInfo,
                                   VkQueue* pQueue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceQueue2(device:%p, pQueueInfo:%p, pQueue:%p)", device, pQueueInfo,
                       pQueue);
     (void)doLock;
@@ -13028,6 +14120,13 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversion(
     VkDevice device, const VkSamplerYcbcrConversionCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSamplerYcbcrConversion* pYcbcrConversion,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateSamplerYcbcrConversion(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pYcbcrConversion:%p)",
@@ -13142,6 +14241,13 @@ void VkEncoder::vkDestroySamplerYcbcrConversion(VkDevice device,
                                                 VkSamplerYcbcrConversion ycbcrConversion,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroySamplerYcbcrConversion(device:%p, ycbcrConversion:%p, pAllocator:%p)", device,
         ycbcrConversion, pAllocator);
@@ -13230,6 +14336,13 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
     VkDevice device, const VkDescriptorUpdateTemplateCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorUpdateTemplate(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pDescriptorUpdateTemplate:%p)",
@@ -13346,6 +14459,13 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplate(
 void VkEncoder::vkDestroyDescriptorUpdateTemplate(
     VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorUpdateTemplate(device:%p, descriptorUpdateTemplate:%p, pAllocator:%p)",
         device, descriptorUpdateTemplate, pAllocator);
@@ -13433,6 +14553,13 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplate(
 void VkEncoder::vkUpdateDescriptorSetWithTemplate(
     VkDevice device, VkDescriptorSet descriptorSet,
     VkDescriptorUpdateTemplate descriptorUpdateTemplate, const void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplate(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, pData:%p)",
@@ -13516,6 +14643,13 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplate(
 void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalBufferProperties(physicalDevice:%p, pExternalBufferInfo:%p, "
         "pExternalBufferProperties:%p)",
@@ -13601,6 +14735,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferProperties(
 void VkEncoder::vkGetPhysicalDeviceExternalFenceProperties(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalFenceProperties(physicalDevice:%p, pExternalFenceInfo:%p, "
         "pExternalFenceProperties:%p)",
@@ -13683,6 +14824,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphoreProperties(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalSemaphoreProperties(physicalDevice:%p, "
         "pExternalSemaphoreInfo:%p, pExternalSemaphoreProperties:%p)",
@@ -13769,6 +14917,13 @@ void VkEncoder::vkGetDescriptorSetLayoutSupport(VkDevice device,
                                                 const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
                                                 VkDescriptorSetLayoutSupport* pSupport,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDescriptorSetLayoutSupport(device:%p, pCreateInfo:%p, pSupport:%p)",
                       device, pCreateInfo, pSupport);
     (void)doLock;
@@ -13849,6 +15004,13 @@ void VkEncoder::vkCmdDrawIndirectCount(VkCommandBuffer commandBuffer, VkBuffer b
                                        VkDeviceSize offset, VkBuffer countBuffer,
                                        VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                        uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCount(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -13931,6 +15093,13 @@ void VkEncoder::vkCmdDrawIndexedIndirectCount(VkCommandBuffer commandBuffer, VkB
                                               VkDeviceSize offset, VkBuffer countBuffer,
                                               VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                               uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCount(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -14012,6 +15181,13 @@ void VkEncoder::vkCmdDrawIndexedIndirectCount(VkCommandBuffer commandBuffer, VkB
 VkResult VkEncoder::vkCreateRenderPass2(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkRenderPass* pRenderPass, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass2(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -14123,6 +15299,13 @@ void VkEncoder::vkCmdBeginRenderPass2(VkCommandBuffer commandBuffer,
                                       const VkRenderPassBeginInfo* pRenderPassBegin,
                                       const VkSubpassBeginInfo* pSubpassBeginInfo,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBeginRenderPass2(commandBuffer:%p, pRenderPassBegin:%p, pSubpassBeginInfo:%p)",
         commandBuffer, pRenderPassBegin, pSubpassBeginInfo);
@@ -14201,6 +15384,13 @@ void VkEncoder::vkCmdBeginRenderPass2(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdNextSubpass2(VkCommandBuffer commandBuffer,
                                   const VkSubpassBeginInfo* pSubpassBeginInfo,
                                   const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdNextSubpass2(commandBuffer:%p, pSubpassBeginInfo:%p, pSubpassEndInfo:%p)",
         commandBuffer, pSubpassBeginInfo, pSubpassEndInfo);
@@ -14276,6 +15466,13 @@ void VkEncoder::vkCmdNextSubpass2(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdEndRenderPass2(VkCommandBuffer commandBuffer,
                                     const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass2(commandBuffer:%p, pSubpassEndInfo:%p)", commandBuffer,
                       pSubpassEndInfo);
     (void)doLock;
@@ -14333,6 +15530,13 @@ void VkEncoder::vkCmdEndRenderPass2(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkResetQueryPool(VkDevice device, VkQueryPool queryPool, uint32_t firstQuery,
                                  uint32_t queryCount, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetQueryPool(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
                       device, queryPool, firstQuery, queryCount);
     (void)doLock;
@@ -14397,6 +15601,13 @@ void VkEncoder::vkResetQueryPool(VkDevice device, VkQueryPool queryPool, uint32_
 
 VkResult VkEncoder::vkGetSemaphoreCounterValue(VkDevice device, VkSemaphore semaphore,
                                                uint64_t* pValue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSemaphoreCounterValue(device:%p, semaphore:%p, pValue:%p)", device,
                       semaphore, pValue);
     (void)doLock;
@@ -14458,6 +15669,13 @@ VkResult VkEncoder::vkGetSemaphoreCounterValue(VkDevice device, VkSemaphore sema
 
 VkResult VkEncoder::vkWaitSemaphores(VkDevice device, const VkSemaphoreWaitInfo* pWaitInfo,
                                      uint64_t timeout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkWaitSemaphores(device:%p, pWaitInfo:%p, timeout:%ld)", device, pWaitInfo,
                       timeout);
     (void)doLock;
@@ -14526,6 +15744,13 @@ VkResult VkEncoder::vkWaitSemaphores(VkDevice device, const VkSemaphoreWaitInfo*
 
 VkResult VkEncoder::vkSignalSemaphore(VkDevice device, const VkSemaphoreSignalInfo* pSignalInfo,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSignalSemaphore(device:%p, pSignalInfo:%p)", device, pSignalInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14592,6 +15817,13 @@ VkResult VkEncoder::vkSignalSemaphore(VkDevice device, const VkSemaphoreSignalIn
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(VkDevice device,
                                                     const VkBufferDeviceAddressInfo* pInfo,
                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14658,6 +15890,13 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddress(VkDevice device,
 uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(VkDevice device,
                                                     const VkBufferDeviceAddressInfo* pInfo,
                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferOpaqueCaptureAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14723,6 +15962,13 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddress(VkDevice device,
 
 uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
     VkDevice device, const VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceMemoryOpaqueCaptureAddress(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -14793,6 +16039,13 @@ uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddress(
 #ifdef VK_KHR_surface
 void VkEncoder::vkDestroySurfaceKHR(VkInstance instance, VkSurfaceKHR surface,
                                     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroySurfaceKHR(instance:%p, surface:%p, pAllocator:%p)", instance,
                       surface, pAllocator);
     (void)doLock;
@@ -14879,6 +16132,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physic
                                                          uint32_t queueFamilyIndex,
                                                          VkSurfaceKHR surface, VkBool32* pSupported,
                                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, surface:%p, "
         "pSupported:%p)",
@@ -14948,6 +16208,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physic
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
     VkPhysicalDevice physicalDevice, VkSurfaceKHR surface,
     VkSurfaceCapabilitiesKHR* pSurfaceCapabilities, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice:%p, surface:%p, "
         "pSurfaceCapabilities:%p)",
@@ -15022,6 +16289,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physic
                                                          uint32_t* pSurfaceFormatCount,
                                                          VkSurfaceFormatKHR* pSurfaceFormats,
                                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice:%p, surface:%p, "
         "pSurfaceFormatCount:%p, pSurfaceFormats:%p)",
@@ -15151,6 +16425,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice p
                                                               uint32_t* pPresentModeCount,
                                                               VkPresentModeKHR* pPresentModes,
                                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice:%p, surface:%p, "
         "pPresentModeCount:%p, pPresentModes:%p)",
@@ -15265,6 +16546,13 @@ VkResult VkEncoder::vkCreateSwapchainKHR(VkDevice device,
                                          const VkSwapchainCreateInfoKHR* pCreateInfo,
                                          const VkAllocationCallbacks* pAllocator,
                                          VkSwapchainKHR* pSwapchain, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateSwapchainKHR(device:%p, pCreateInfo:%p, pAllocator:%p, pSwapchain:%p)", device,
         pCreateInfo, pAllocator, pSwapchain);
@@ -15374,6 +16662,13 @@ VkResult VkEncoder::vkCreateSwapchainKHR(VkDevice device,
 
 void VkEncoder::vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain,
                                       const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroySwapchainKHR(device:%p, swapchain:%p, pAllocator:%p)", device,
                       swapchain, pAllocator);
     (void)doLock;
@@ -15459,6 +16754,13 @@ void VkEncoder::vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain,
 VkResult VkEncoder::vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swapchain,
                                             uint32_t* pSwapchainImageCount,
                                             VkImage* pSwapchainImages, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetSwapchainImagesKHR(device:%p, swapchain:%p, pSwapchainImageCount:%p, "
         "pSwapchainImages:%p)",
@@ -15583,6 +16885,13 @@ VkResult VkEncoder::vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swap
 VkResult VkEncoder::vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchain,
                                           uint64_t timeout, VkSemaphore semaphore, VkFence fence,
                                           uint32_t* pImageIndex, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkAcquireNextImageKHR(device:%p, swapchain:%p, timeout:%ld, semaphore:%p, fence:%p, "
         "pImageIndex:%p)",
@@ -15667,6 +16976,13 @@ VkResult VkEncoder::vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapch
 
 VkResult VkEncoder::vkQueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPresentInfo,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueuePresentKHR(queue:%p, pPresentInfo:%p)", queue, pPresentInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -15731,6 +17047,13 @@ VkResult VkEncoder::vkQueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPr
 VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
     VkDevice device, VkDeviceGroupPresentCapabilitiesKHR* pDeviceGroupPresentCapabilities,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPresentCapabilitiesKHR(device:%p, pDeviceGroupPresentCapabilities:%p)",
         device, pDeviceGroupPresentCapabilities);
@@ -15797,6 +17120,13 @@ VkResult VkEncoder::vkGetDeviceGroupPresentCapabilitiesKHR(
 VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSurfaceKHR surface,
                                                            VkDeviceGroupPresentModeFlagsKHR* pModes,
                                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceGroupSurfacePresentModesKHR(device:%p, surface:%p, pModes:%p)",
                       device, surface, pModes);
     (void)doLock;
@@ -15882,6 +17212,13 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice phy
                                                             VkSurfaceKHR surface,
                                                             uint32_t* pRectCount, VkRect2D* pRects,
                                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDevicePresentRectanglesKHR(physicalDevice:%p, surface:%p, pRectCount:%p, "
         "pRects:%p)",
@@ -16007,6 +17344,13 @@ VkResult VkEncoder::vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice phy
 VkResult VkEncoder::vkAcquireNextImage2KHR(VkDevice device,
                                            const VkAcquireNextImageInfoKHR* pAcquireInfo,
                                            uint32_t* pImageIndex, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireNextImage2KHR(device:%p, pAcquireInfo:%p, pImageIndex:%p)", device,
                       pAcquireInfo, pImageIndex);
     (void)doLock;
@@ -16081,6 +17425,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(VkPhysicalDevice phy
                                                             uint32_t* pPropertyCount,
                                                             VkDisplayPropertiesKHR* pProperties,
                                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPropertiesKHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16202,6 +17553,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayPropertiesKHR(VkPhysicalDevice phy
 VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkDisplayPlanePropertiesKHR* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPlanePropertiesKHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16326,6 +17684,13 @@ VkResult VkEncoder::vkGetDisplayPlaneSupportedDisplaysKHR(VkPhysicalDevice physi
                                                           uint32_t* pDisplayCount,
                                                           VkDisplayKHR* pDisplays,
                                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneSupportedDisplaysKHR(physicalDevice:%p, planeIndex:%d, pDisplayCount:%p, "
         "pDisplays:%p)",
@@ -16449,6 +17814,13 @@ VkResult VkEncoder::vkGetDisplayModePropertiesKHR(VkPhysicalDevice physicalDevic
                                                   VkDisplayKHR display, uint32_t* pPropertyCount,
                                                   VkDisplayModePropertiesKHR* pProperties,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDisplayModePropertiesKHR(physicalDevice:%p, display:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -16579,6 +17951,13 @@ VkResult VkEncoder::vkCreateDisplayModeKHR(VkPhysicalDevice physicalDevice, VkDi
                                            const VkDisplayModeCreateInfoKHR* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkDisplayModeKHR* pMode, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDisplayModeKHR(physicalDevice:%p, display:%p, pCreateInfo:%p, pAllocator:%p, "
         "pMode:%p)",
@@ -16700,6 +18079,13 @@ VkResult VkEncoder::vkGetDisplayPlaneCapabilitiesKHR(VkPhysicalDevice physicalDe
                                                      VkDisplayModeKHR mode, uint32_t planeIndex,
                                                      VkDisplayPlaneCapabilitiesKHR* pCapabilities,
                                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneCapabilitiesKHR(physicalDevice:%p, mode:%p, planeIndex:%d, "
         "pCapabilities:%p)",
@@ -16778,6 +18164,13 @@ VkResult VkEncoder::vkCreateDisplayPlaneSurfaceKHR(VkInstance instance,
                                                    const VkDisplaySurfaceCreateInfoKHR* pCreateInfo,
                                                    const VkAllocationCallbacks* pAllocator,
                                                    VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDisplayPlaneSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -16889,6 +18282,13 @@ VkResult VkEncoder::vkCreateSharedSwapchainsKHR(VkDevice device, uint32_t swapch
                                                 const VkSwapchainCreateInfoKHR* pCreateInfos,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 VkSwapchainKHR* pSwapchains, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateSharedSwapchainsKHR(device:%p, swapchainCount:%d, pCreateInfos:%p, pAllocator:%p, "
         "pSwapchains:%p)",
@@ -17023,6 +18423,13 @@ VkResult VkEncoder::vkCreateXlibSurfaceKHR(VkInstance instance,
                                            const VkXlibSurfaceCreateInfoKHR* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateXlibSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -17132,6 +18539,13 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXlibPresentationSupportKHR(VkPhysicalDevi
                                                                   uint32_t queueFamilyIndex,
                                                                   Display* dpy, VisualID visualID,
                                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceXlibPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "dpy:%p)",
@@ -17202,6 +18616,13 @@ VkResult VkEncoder::vkCreateXcbSurfaceKHR(VkInstance instance,
                                           const VkXcbSurfaceCreateInfoKHR* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateXcbSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -17311,6 +18732,13 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceXcbPresentationSupportKHR(VkPhysicalDevic
                                                                  xcb_connection_t* connection,
                                                                  xcb_visualid_t visual_id,
                                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceXcbPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "connection:%p)",
@@ -17381,6 +18809,13 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(VkInstance instance,
                                               const VkWaylandSurfaceCreateInfoKHR* pCreateInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateWaylandSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17489,6 +18924,13 @@ VkResult VkEncoder::vkCreateWaylandSurfaceKHR(VkInstance instance,
 VkBool32 VkEncoder::vkGetPhysicalDeviceWaylandPresentationSupportKHR(
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, wl_display* display,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceWaylandPresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d, "
         "display:%p)",
@@ -17557,6 +18999,13 @@ VkResult VkEncoder::vkCreateAndroidSurfaceKHR(VkInstance instance,
                                               const VkAndroidSurfaceCreateInfoKHR* pCreateInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateAndroidSurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17668,6 +19117,13 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(VkInstance instance,
                                             const VkWin32SurfaceCreateInfoKHR* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateWin32SurfaceKHR(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -17776,6 +19232,13 @@ VkResult VkEncoder::vkCreateWin32SurfaceKHR(VkInstance instance,
 VkBool32 VkEncoder::vkGetPhysicalDeviceWin32PresentationSupportKHR(VkPhysicalDevice physicalDevice,
                                                                    uint32_t queueFamilyIndex,
                                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceWin32PresentationSupportKHR(physicalDevice:%p, queueFamilyIndex:%d)",
         physicalDevice, queueFamilyIndex);
@@ -17838,6 +19301,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice phy
                                                             const VkVideoProfileKHR* pVideoProfile,
                                                             VkVideoCapabilitiesKHR* pCapabilities,
                                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceVideoCapabilitiesKHR(physicalDevice:%p, pVideoProfile:%p, "
         "pCapabilities:%p)",
@@ -17917,6 +19387,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceVideoFormatPropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceVideoFormatInfoKHR* pVideoFormatInfo,
     uint32_t* pVideoFormatPropertyCount, VkVideoFormatPropertiesKHR* pVideoFormatProperties,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceVideoFormatPropertiesKHR(physicalDevice:%p, pVideoFormatInfo:%p, "
         "pVideoFormatPropertyCount:%p, pVideoFormatProperties:%p)",
@@ -18060,6 +19537,13 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(VkDevice device,
                                             const VkVideoSessionCreateInfoKHR* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkVideoSessionKHR* pVideoSession, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateVideoSessionKHR(device:%p, pCreateInfo:%p, pAllocator:%p, pVideoSession:%p)",
         device, pCreateInfo, pAllocator, pVideoSession);
@@ -18162,6 +19646,13 @@ VkResult VkEncoder::vkCreateVideoSessionKHR(VkDevice device,
 
 void VkEncoder::vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR videoSession,
                                          const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyVideoSessionKHR(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -18244,6 +19735,13 @@ void VkEncoder::vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR vide
 VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
     VkDevice device, VkVideoSessionKHR videoSession, uint32_t* pVideoSessionMemoryRequirementsCount,
     VkVideoGetMemoryPropertiesKHR* pVideoSessionMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetVideoSessionMemoryRequirementsKHR(device:%p, "
         "pVideoSessionMemoryRequirementsCount:%p, pVideoSessionMemoryRequirements:%p)",
@@ -18380,6 +19878,13 @@ VkResult VkEncoder::vkGetVideoSessionMemoryRequirementsKHR(
 VkResult VkEncoder::vkBindVideoSessionMemoryKHR(
     VkDevice device, VkVideoSessionKHR videoSession, uint32_t videoSessionBindMemoryCount,
     const VkVideoBindMemoryKHR* pVideoSessionBindMemories, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkBindVideoSessionMemoryKHR(device:%p, videoSessionBindMemoryCount:%d, "
         "pVideoSessionBindMemories:%p)",
@@ -18472,6 +19977,13 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
     VkDevice device, const VkVideoSessionParametersCreateInfoKHR* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkVideoSessionParametersKHR* pVideoSessionParameters,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateVideoSessionParametersKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pVideoSessionParameters:%p)",
@@ -18577,6 +20089,13 @@ VkResult VkEncoder::vkCreateVideoSessionParametersKHR(
 VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
     VkDevice device, VkVideoSessionParametersKHR videoSessionParameters,
     const VkVideoSessionParametersUpdateInfoKHR* pUpdateInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkUpdateVideoSessionParametersKHR(device:%p, pUpdateInfo:%p)", device,
                       pUpdateInfo);
     (void)doLock;
@@ -18653,6 +20172,13 @@ VkResult VkEncoder::vkUpdateVideoSessionParametersKHR(
 void VkEncoder::vkDestroyVideoSessionParametersKHR(
     VkDevice device, VkVideoSessionParametersKHR videoSessionParameters,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyVideoSessionParametersKHR(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -18736,6 +20262,13 @@ void VkEncoder::vkDestroyVideoSessionParametersKHR(
 void VkEncoder::vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer,
                                          const VkVideoBeginCodingInfoKHR* pBeginInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBeginVideoCodingKHR(commandBuffer:%p, pBeginInfo:%p)", commandBuffer,
                       pBeginInfo);
     (void)doLock;
@@ -18796,6 +20329,13 @@ void VkEncoder::vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer,
                                        const VkVideoEndCodingInfoKHR* pEndCodingInfo,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndVideoCodingKHR(commandBuffer:%p, pEndCodingInfo:%p)", commandBuffer,
                       pEndCodingInfo);
     (void)doLock;
@@ -18856,6 +20396,13 @@ void VkEncoder::vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer,
                                            const VkVideoCodingControlInfoKHR* pCodingControlInfo,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdControlVideoCodingKHR(commandBuffer:%p, pCodingControlInfo:%p)",
                       commandBuffer, pCodingControlInfo);
     (void)doLock;
@@ -18919,6 +20466,13 @@ void VkEncoder::vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_video_decode_queue
 void VkEncoder::vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer,
                                     const VkVideoDecodeInfoKHR* pFrameInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDecodeVideoKHR(commandBuffer:%p, pFrameInfo:%p)", commandBuffer,
                       pFrameInfo);
     (void)doLock;
@@ -18978,6 +20532,13 @@ void VkEncoder::vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_dynamic_rendering
 void VkEncoder::vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer,
                                        const VkRenderingInfoKHR* pRenderingInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBeginRenderingKHR(commandBuffer:%p, pRenderingInfo:%p)", commandBuffer,
                       pRenderingInfo);
     (void)doLock;
@@ -19034,6 +20595,13 @@ void VkEncoder::vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndRenderingKHR(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -19080,6 +20648,13 @@ void VkEncoder::vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer, uint32_t doL
 void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice,
                                                 VkPhysicalDeviceFeatures2* pFeatures,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceFeatures2KHR(physicalDevice:%p, pFeatures:%p)",
                       physicalDevice, pFeatures);
     (void)doLock;
@@ -19138,6 +20713,13 @@ void VkEncoder::vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice,
 void VkEncoder::vkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevice,
                                                   VkPhysicalDeviceProperties2* pProperties,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPhysicalDeviceProperties2KHR(physicalDevice:%p, pProperties:%p)",
                       physicalDevice, pProperties);
     (void)doLock;
@@ -19198,6 +20780,13 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physica
                                                         VkFormat format,
                                                         VkFormatProperties2* pFormatProperties,
                                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFormatProperties2KHR(physicalDevice:%p, format:%d, "
         "pFormatProperties:%p)",
@@ -19263,6 +20852,13 @@ void VkEncoder::vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physica
 VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceImageFormatInfo2* pImageFormatInfo,
     VkImageFormatProperties2* pImageFormatProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceImageFormatProperties2KHR(physicalDevice:%p, pImageFormatInfo:%p, "
         "pImageFormatProperties:%p)",
@@ -19347,6 +20943,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceImageFormatProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
     VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount,
     VkQueueFamilyProperties2* pQueueFamilyProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyProperties2KHR(physicalDevice:%p, "
         "pQueueFamilyPropertyCount:%p, pQueueFamilyProperties:%p)",
@@ -19467,6 +21070,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
     VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2* pMemoryProperties,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMemoryProperties2KHR(physicalDevice:%p, pMemoryProperties:%p)",
         physicalDevice, pMemoryProperties);
@@ -19531,6 +21141,13 @@ void VkEncoder::vkGetPhysicalDeviceMemoryProperties2KHR(
 void VkEncoder::vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSparseImageFormatInfo2* pFormatInfo,
     uint32_t* pPropertyCount, VkSparseImageFormatProperties2* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSparseImageFormatProperties2KHR(physicalDevice:%p, pFormatInfo:%p, "
         "pPropertyCount:%p, pProperties:%p)",
@@ -19675,6 +21292,13 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(VkDevice device, uint32_t 
                                                       uint32_t remoteDeviceIndex,
                                                       VkPeerMemoryFeatureFlags* pPeerMemoryFeatures,
                                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupPeerMemoryFeaturesKHR(device:%p, heapIndex:%d, localDeviceIndex:%d, "
         "remoteDeviceIndex:%d, pPeerMemoryFeatures:%p)",
@@ -19744,6 +21368,13 @@ void VkEncoder::vkGetDeviceGroupPeerMemoryFeaturesKHR(VkDevice device, uint32_t 
 
 void VkEncoder::vkCmdSetDeviceMaskKHR(VkCommandBuffer commandBuffer, uint32_t deviceMask,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDeviceMaskKHR(commandBuffer:%p, deviceMask:%d)", commandBuffer,
                       deviceMask);
     (void)doLock;
@@ -19792,6 +21423,13 @@ void VkEncoder::vkCmdSetDeviceMaskKHR(VkCommandBuffer commandBuffer, uint32_t de
 void VkEncoder::vkCmdDispatchBaseKHR(VkCommandBuffer commandBuffer, uint32_t baseGroupX,
                                      uint32_t baseGroupY, uint32_t baseGroupZ, uint32_t groupCountX,
                                      uint32_t groupCountY, uint32_t groupCountZ, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDispatchBaseKHR(commandBuffer:%p, baseGroupX:%d, baseGroupY:%d, baseGroupZ:%d, "
         "groupCountX:%d, groupCountY:%d, groupCountZ:%d)",
@@ -19870,6 +21508,13 @@ void VkEncoder::vkCmdDispatchBaseKHR(VkCommandBuffer commandBuffer, uint32_t bas
 #ifdef VK_KHR_maintenance1
 void VkEncoder::vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool,
                                      VkCommandPoolTrimFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkTrimCommandPoolKHR(device:%p, commandPool:%p, flags:%d)", device,
                       commandPool, flags);
     (void)doLock;
@@ -19933,6 +21578,13 @@ void VkEncoder::vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool,
 VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
     VkInstance instance, uint32_t* pPhysicalDeviceGroupCount,
     VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceGroupsKHR(instance:%p, pPhysicalDeviceGroupCount:%p, "
         "pPhysicalDeviceGroupProperties:%p)",
@@ -20062,6 +21714,13 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceGroupsKHR(
 void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalBufferInfo* pExternalBufferInfo,
     VkExternalBufferProperties* pExternalBufferProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalBufferPropertiesKHR(physicalDevice:%p, pExternalBufferInfo:%p, "
         "pExternalBufferProperties:%p)",
@@ -20151,6 +21810,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalBufferPropertiesKHR(
 VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
     VkDevice device, const VkMemoryGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMemoryWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -20224,6 +21890,13 @@ VkResult VkEncoder::vkGetMemoryWin32HandleKHR(
 VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, HANDLE handle,
     VkMemoryWin32HandlePropertiesKHR* pMemoryWin32HandleProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryWin32HandlePropertiesKHR(device:%p, pMemoryWin32HandleProperties:%p)", device,
         pMemoryWin32HandleProperties);
@@ -20300,6 +21973,13 @@ VkResult VkEncoder::vkGetMemoryWin32HandlePropertiesKHR(
 #ifdef VK_KHR_external_memory_fd
 VkResult VkEncoder::vkGetMemoryFdKHR(VkDevice device, const VkMemoryGetFdInfoKHR* pGetFdInfo,
                                      int* pFd, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMemoryFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo,
                       pFd);
     (void)doLock;
@@ -20369,6 +22049,13 @@ VkResult VkEncoder::vkGetMemoryFdPropertiesKHR(VkDevice device,
                                                VkExternalMemoryHandleTypeFlagBits handleType,
                                                int fd, VkMemoryFdPropertiesKHR* pMemoryFdProperties,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMemoryFdPropertiesKHR(device:%p, fd:%d, pMemoryFdProperties:%p)",
                       device, fd, pMemoryFdProperties);
     (void)doLock;
@@ -20446,6 +22133,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
     VkPhysicalDevice physicalDevice,
     const VkPhysicalDeviceExternalSemaphoreInfo* pExternalSemaphoreInfo,
     VkExternalSemaphoreProperties* pExternalSemaphoreProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(physicalDevice:%p, "
         "pExternalSemaphoreInfo:%p, pExternalSemaphoreProperties:%p)",
@@ -20537,6 +22231,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
 VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
     VkDevice device, const VkImportSemaphoreWin32HandleInfoKHR* pImportSemaphoreWin32HandleInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkImportSemaphoreWin32HandleKHR(device:%p, pImportSemaphoreWin32HandleInfo:%p)", device,
         pImportSemaphoreWin32HandleInfo);
@@ -20610,6 +22311,13 @@ VkResult VkEncoder::vkImportSemaphoreWin32HandleKHR(
 VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
     VkDevice device, const VkSemaphoreGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSemaphoreWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -20685,6 +22393,13 @@ VkResult VkEncoder::vkGetSemaphoreWin32HandleKHR(
 VkResult VkEncoder::vkImportSemaphoreFdKHR(VkDevice device,
                                            const VkImportSemaphoreFdInfoKHR* pImportSemaphoreFdInfo,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkImportSemaphoreFdKHR(device:%p, pImportSemaphoreFdInfo:%p)", device,
                       pImportSemaphoreFdInfo);
     (void)doLock;
@@ -20753,6 +22468,13 @@ VkResult VkEncoder::vkImportSemaphoreFdKHR(VkDevice device,
 
 VkResult VkEncoder::vkGetSemaphoreFdKHR(VkDevice device, const VkSemaphoreGetFdInfoKHR* pGetFdInfo,
                                         int* pFd, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSemaphoreFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo,
                       pFd);
     (void)doLock;
@@ -20829,6 +22551,13 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer,
                                           uint32_t descriptorWriteCount,
                                           const VkWriteDescriptorSet* pDescriptorWrites,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdPushDescriptorSetKHR(commandBuffer:%p, layout:%p, set:%d, descriptorWriteCount:%d, "
         "pDescriptorWrites:%p)",
@@ -20924,6 +22653,13 @@ void VkEncoder::vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdPushDescriptorSetWithTemplateKHR(
     VkCommandBuffer commandBuffer, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     VkPipelineLayout layout, uint32_t set, const void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdPushDescriptorSetWithTemplateKHR(commandBuffer:%p, descriptorUpdateTemplate:%p, "
         "layout:%p, set:%d, pData:%p)",
@@ -21017,6 +22753,13 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
     VkDevice device, const VkDescriptorUpdateTemplateCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDescriptorUpdateTemplate* pDescriptorUpdateTemplate,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDescriptorUpdateTemplateKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pDescriptorUpdateTemplate:%p)",
@@ -21133,6 +22876,13 @@ VkResult VkEncoder::vkCreateDescriptorUpdateTemplateKHR(
 void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
     VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate,
     const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyDescriptorUpdateTemplateKHR(device:%p, descriptorUpdateTemplate:%p, "
         "pAllocator:%p)",
@@ -21221,6 +22971,13 @@ void VkEncoder::vkDestroyDescriptorUpdateTemplateKHR(
 void VkEncoder::vkUpdateDescriptorSetWithTemplateKHR(
     VkDevice device, VkDescriptorSet descriptorSet,
     VkDescriptorUpdateTemplate descriptorUpdateTemplate, const void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplateKHR(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, pData:%p)",
@@ -21309,6 +23066,13 @@ VkResult VkEncoder::vkCreateRenderPass2KHR(VkDevice device,
                                            const VkRenderPassCreateInfo2* pCreateInfo,
                                            const VkAllocationCallbacks* pAllocator,
                                            VkRenderPass* pRenderPass, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateRenderPass2KHR(device:%p, pCreateInfo:%p, pAllocator:%p, pRenderPass:%p)", device,
         pCreateInfo, pAllocator, pRenderPass);
@@ -21420,6 +23184,13 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(VkCommandBuffer commandBuffer,
                                          const VkRenderPassBeginInfo* pRenderPassBegin,
                                          const VkSubpassBeginInfo* pSubpassBeginInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBeginRenderPass2KHR(commandBuffer:%p, pRenderPassBegin:%p, pSubpassBeginInfo:%p)",
         commandBuffer, pRenderPassBegin, pSubpassBeginInfo);
@@ -21498,6 +23269,13 @@ void VkEncoder::vkCmdBeginRenderPass2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdNextSubpass2KHR(VkCommandBuffer commandBuffer,
                                      const VkSubpassBeginInfo* pSubpassBeginInfo,
                                      const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdNextSubpass2KHR(commandBuffer:%p, pSubpassBeginInfo:%p, pSubpassEndInfo:%p)",
         commandBuffer, pSubpassBeginInfo, pSubpassEndInfo);
@@ -21573,6 +23351,13 @@ void VkEncoder::vkCmdNextSubpass2KHR(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdEndRenderPass2KHR(VkCommandBuffer commandBuffer,
                                        const VkSubpassEndInfo* pSubpassEndInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndRenderPass2KHR(commandBuffer:%p, pSubpassEndInfo:%p)", commandBuffer,
                       pSubpassEndInfo);
     (void)doLock;
@@ -21632,6 +23417,13 @@ void VkEncoder::vkCmdEndRenderPass2KHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_shared_presentable_image
 VkResult VkEncoder::vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swapchain,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSwapchainStatusKHR(device:%p, swapchain:%p)", device, swapchain);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -21691,6 +23483,13 @@ VkResult VkEncoder::vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swap
 void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceExternalFenceInfo* pExternalFenceInfo,
     VkExternalFenceProperties* pExternalFenceProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalFencePropertiesKHR(physicalDevice:%p, pExternalFenceInfo:%p, "
         "pExternalFenceProperties:%p)",
@@ -21776,6 +23575,13 @@ void VkEncoder::vkGetPhysicalDeviceExternalFencePropertiesKHR(
 VkResult VkEncoder::vkImportFenceWin32HandleKHR(
     VkDevice device, const VkImportFenceWin32HandleInfoKHR* pImportFenceWin32HandleInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkImportFenceWin32HandleKHR(device:%p, pImportFenceWin32HandleInfo:%p)",
                       device, pImportFenceWin32HandleInfo);
     (void)doLock;
@@ -21846,6 +23652,13 @@ VkResult VkEncoder::vkImportFenceWin32HandleKHR(
 VkResult VkEncoder::vkGetFenceWin32HandleKHR(
     VkDevice device, const VkFenceGetWin32HandleInfoKHR* pGetWin32HandleInfo, HANDLE* pHandle,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetFenceWin32HandleKHR(device:%p, pGetWin32HandleInfo:%p, pHandle:%p)",
                       device, pGetWin32HandleInfo, pHandle);
     (void)doLock;
@@ -21921,6 +23734,13 @@ VkResult VkEncoder::vkGetFenceWin32HandleKHR(
 VkResult VkEncoder::vkImportFenceFdKHR(VkDevice device,
                                        const VkImportFenceFdInfoKHR* pImportFenceFdInfo,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkImportFenceFdKHR(device:%p, pImportFenceFdInfo:%p)", device,
                       pImportFenceFdInfo);
     (void)doLock;
@@ -21987,6 +23807,13 @@ VkResult VkEncoder::vkImportFenceFdKHR(VkDevice device,
 
 VkResult VkEncoder::vkGetFenceFdKHR(VkDevice device, const VkFenceGetFdInfoKHR* pGetFdInfo,
                                     int* pFd, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetFenceFdKHR(device:%p, pGetFdInfo:%p, pFd:%p)", device, pGetFdInfo, pFd);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22057,6 +23884,13 @@ VkResult VkEncoder::vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCounters
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t* pCounterCount,
     VkPerformanceCounterKHR* pCounters, VkPerformanceCounterDescriptionKHR* pCounterDescriptions,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(physicalDevice:%p, "
         "queueFamilyIndex:%d, pCounterCount:%p, pCounters:%p, pCounterDescriptions:%p)",
@@ -22236,6 +24070,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
     VkPhysicalDevice physicalDevice,
     const VkQueryPoolPerformanceCreateInfoKHR* pPerformanceQueryCreateInfo, uint32_t* pNumPasses,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(physicalDevice:%p, "
         "pPerformanceQueryCreateInfo:%p, pNumPasses:%p)",
@@ -22313,6 +24154,13 @@ void VkEncoder::vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
 VkResult VkEncoder::vkAcquireProfilingLockKHR(VkDevice device,
                                               const VkAcquireProfilingLockInfoKHR* pInfo,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireProfilingLockKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22378,6 +24226,13 @@ VkResult VkEncoder::vkAcquireProfilingLockKHR(VkDevice device,
 }
 
 void VkEncoder::vkReleaseProfilingLockKHR(VkDevice device, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkReleaseProfilingLockKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -22429,6 +24284,13 @@ void VkEncoder::vkReleaseProfilingLockKHR(VkDevice device, uint32_t doLock) {
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     VkSurfaceCapabilities2KHR* pSurfaceCapabilities, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilities2KHR(physicalDevice:%p, pSurfaceInfo:%p, "
         "pSurfaceCapabilities:%p)",
@@ -22513,6 +24375,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2KHR(
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceFormats2KHR(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     uint32_t* pSurfaceFormatCount, VkSurfaceFormat2KHR* pSurfaceFormats, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceFormats2KHR(physicalDevice:%p, pSurfaceInfo:%p, "
         "pSurfaceFormatCount:%p, pSurfaceFormats:%p)",
@@ -22658,6 +24527,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice ph
                                                              uint32_t* pPropertyCount,
                                                              VkDisplayProperties2KHR* pProperties,
                                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayProperties2KHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -22779,6 +24655,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice ph
 VkResult VkEncoder::vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkDisplayPlaneProperties2KHR* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDisplayPlaneProperties2KHR(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -22902,6 +24785,13 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevi
                                                    VkDisplayKHR display, uint32_t* pPropertyCount,
                                                    VkDisplayModeProperties2KHR* pProperties,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDisplayModeProperties2KHR(physicalDevice:%p, display:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -23031,6 +24921,13 @@ VkResult VkEncoder::vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevi
 VkResult VkEncoder::vkGetDisplayPlaneCapabilities2KHR(
     VkPhysicalDevice physicalDevice, const VkDisplayPlaneInfo2KHR* pDisplayPlaneInfo,
     VkDisplayPlaneCapabilities2KHR* pCapabilities, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDisplayPlaneCapabilities2KHR(physicalDevice:%p, pDisplayPlaneInfo:%p, "
         "pCapabilities:%p)",
@@ -23121,6 +25018,13 @@ void VkEncoder::vkGetImageMemoryRequirements2KHR(VkDevice device,
                                                  const VkImageMemoryRequirementsInfo2* pInfo,
                                                  VkMemoryRequirements2* pMemoryRequirements,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageMemoryRequirements2KHR(device:%p, pInfo:%p, pMemoryRequirements:%p)", device,
         pInfo, pMemoryRequirements);
@@ -23199,6 +25103,13 @@ void VkEncoder::vkGetBufferMemoryRequirements2KHR(VkDevice device,
                                                   const VkBufferMemoryRequirementsInfo2* pInfo,
                                                   VkMemoryRequirements2* pMemoryRequirements,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetBufferMemoryRequirements2KHR(device:%p, pInfo:%p, pMemoryRequirements:%p)", device,
         pInfo, pMemoryRequirements);
@@ -23277,6 +25188,13 @@ void VkEncoder::vkGetImageSparseMemoryRequirements2KHR(
     VkDevice device, const VkImageSparseMemoryRequirementsInfo2* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageSparseMemoryRequirements2KHR(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -23425,6 +25343,13 @@ VkResult VkEncoder::vkCreateSamplerYcbcrConversionKHR(
     VkDevice device, const VkSamplerYcbcrConversionCreateInfo* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSamplerYcbcrConversion* pYcbcrConversion,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateSamplerYcbcrConversionKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pYcbcrConversion:%p)",
@@ -23539,6 +25464,13 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(VkDevice device,
                                                    VkSamplerYcbcrConversion ycbcrConversion,
                                                    const VkAllocationCallbacks* pAllocator,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroySamplerYcbcrConversionKHR(device:%p, ycbcrConversion:%p, pAllocator:%p)", device,
         ycbcrConversion, pAllocator);
@@ -23628,6 +25560,13 @@ void VkEncoder::vkDestroySamplerYcbcrConversionKHR(VkDevice device,
 VkResult VkEncoder::vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCount,
                                            const VkBindBufferMemoryInfo* pBindInfos,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindBufferMemory2KHR(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -23708,6 +25647,13 @@ VkResult VkEncoder::vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCou
 VkResult VkEncoder::vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCount,
                                           const VkBindImageMemoryInfo* pBindInfos,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBindImageMemory2KHR(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
                       bindInfoCount, pBindInfos);
     (void)doLock;
@@ -23792,6 +25738,13 @@ VkResult VkEncoder::vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCoun
 void VkEncoder::vkGetDescriptorSetLayoutSupportKHR(
     VkDevice device, const VkDescriptorSetLayoutCreateInfo* pCreateInfo,
     VkDescriptorSetLayoutSupport* pSupport, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDescriptorSetLayoutSupportKHR(device:%p, pCreateInfo:%p, pSupport:%p)",
                       device, pCreateInfo, pSupport);
     (void)doLock;
@@ -23872,6 +25825,13 @@ void VkEncoder::vkCmdDrawIndirectCountKHR(VkCommandBuffer commandBuffer, VkBuffe
                                           VkDeviceSize offset, VkBuffer countBuffer,
                                           VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                           uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCountKHR(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -23955,6 +25915,13 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(VkCommandBuffer commandBuffer, 
                                                  VkDeviceSize countBufferOffset,
                                                  uint32_t maxDrawCount, uint32_t stride,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCountKHR(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -24053,6 +26020,13 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountKHR(VkCommandBuffer commandBuffer, 
 #ifdef VK_KHR_timeline_semaphore
 VkResult VkEncoder::vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore semaphore,
                                                   uint64_t* pValue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSemaphoreCounterValueKHR(device:%p, semaphore:%p, pValue:%p)", device,
                       semaphore, pValue);
     (void)doLock;
@@ -24114,6 +26088,13 @@ VkResult VkEncoder::vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore s
 
 VkResult VkEncoder::vkWaitSemaphoresKHR(VkDevice device, const VkSemaphoreWaitInfo* pWaitInfo,
                                         uint64_t timeout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkWaitSemaphoresKHR(device:%p, pWaitInfo:%p, timeout:%ld)", device,
                       pWaitInfo, timeout);
     (void)doLock;
@@ -24183,6 +26164,13 @@ VkResult VkEncoder::vkWaitSemaphoresKHR(VkDevice device, const VkSemaphoreWaitIn
 
 VkResult VkEncoder::vkSignalSemaphoreKHR(VkDevice device, const VkSemaphoreSignalInfo* pSignalInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSignalSemaphoreKHR(device:%p, pSignalInfo:%p)", device, pSignalInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24255,6 +26243,13 @@ VkResult VkEncoder::vkSignalSemaphoreKHR(VkDevice device, const VkSemaphoreSigna
 VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
     VkPhysicalDevice physicalDevice, uint32_t* pFragmentShadingRateCount,
     VkPhysicalDeviceFragmentShadingRateKHR* pFragmentShadingRates, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceFragmentShadingRatesKHR(physicalDevice:%p, "
         "pFragmentShadingRateCount:%p, pFragmentShadingRates:%p)",
@@ -24381,6 +26376,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceFragmentShadingRatesKHR(
 void VkEncoder::vkCmdSetFragmentShadingRateKHR(
     VkCommandBuffer commandBuffer, const VkExtent2D* pFragmentSize,
     const VkFragmentShadingRateCombinerOpKHR combinerOps[2], uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetFragmentShadingRateKHR(commandBuffer:%p, pFragmentSize:%p)",
                       commandBuffer, pFragmentSize);
     (void)doLock;
@@ -24451,6 +26453,13 @@ void VkEncoder::vkCmdSetFragmentShadingRateKHR(
 #ifdef VK_KHR_present_wait
 VkResult VkEncoder::vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchain,
                                         uint64_t presentId, uint64_t timeout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkWaitForPresentKHR(device:%p, swapchain:%p, presentId:%ld, timeout:%ld)",
                       device, swapchain, presentId, timeout);
     (void)doLock;
@@ -24523,6 +26532,13 @@ VkResult VkEncoder::vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchai
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddressKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24589,6 +26605,13 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressKHR(VkDevice device,
 uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferOpaqueCaptureAddressKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24654,6 +26677,13 @@ uint64_t VkEncoder::vkGetBufferOpaqueCaptureAddressKHR(VkDevice device,
 
 uint64_t VkEncoder::vkGetDeviceMemoryOpaqueCaptureAddressKHR(
     VkDevice device, const VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeviceMemoryOpaqueCaptureAddressKHR(device:%p, pInfo:%p)", device,
                       pInfo);
     (void)doLock;
@@ -24727,6 +26757,13 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(VkDevice device,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  VkDeferredOperationKHR* pDeferredOperation,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDeferredOperationKHR(device:%p, pAllocator:%p, pDeferredOperation:%p)", device,
         pAllocator, pDeferredOperation);
@@ -24812,6 +26849,13 @@ VkResult VkEncoder::vkCreateDeferredOperationKHR(VkDevice device,
 void VkEncoder::vkDestroyDeferredOperationKHR(VkDevice device, VkDeferredOperationKHR operation,
                                               const VkAllocationCallbacks* pAllocator,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyDeferredOperationKHR(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -24895,6 +26939,13 @@ void VkEncoder::vkDestroyDeferredOperationKHR(VkDevice device, VkDeferredOperati
 uint32_t VkEncoder::vkGetDeferredOperationMaxConcurrencyKHR(VkDevice device,
                                                             VkDeferredOperationKHR operation,
                                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeferredOperationMaxConcurrencyKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -24952,6 +27003,13 @@ uint32_t VkEncoder::vkGetDeferredOperationMaxConcurrencyKHR(VkDevice device,
 VkResult VkEncoder::vkGetDeferredOperationResultKHR(VkDevice device,
                                                     VkDeferredOperationKHR operation,
                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDeferredOperationResultKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -25007,6 +27065,13 @@ VkResult VkEncoder::vkGetDeferredOperationResultKHR(VkDevice device,
 
 VkResult VkEncoder::vkDeferredOperationJoinKHR(VkDevice device, VkDeferredOperationKHR operation,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDeferredOperationJoinKHR(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -25065,6 +27130,13 @@ VkResult VkEncoder::vkDeferredOperationJoinKHR(VkDevice device, VkDeferredOperat
 VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
     VkDevice device, const VkPipelineInfoKHR* pPipelineInfo, uint32_t* pExecutableCount,
     VkPipelineExecutablePropertiesKHR* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutablePropertiesKHR(device:%p, pPipelineInfo:%p, pExecutableCount:%p, "
         "pProperties:%p)",
@@ -25201,6 +27273,13 @@ VkResult VkEncoder::vkGetPipelineExecutablePropertiesKHR(
 VkResult VkEncoder::vkGetPipelineExecutableStatisticsKHR(
     VkDevice device, const VkPipelineExecutableInfoKHR* pExecutableInfo, uint32_t* pStatisticCount,
     VkPipelineExecutableStatisticKHR* pStatistics, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutableStatisticsKHR(device:%p, pExecutableInfo:%p, pStatisticCount:%p, "
         "pStatistics:%p)",
@@ -25341,6 +27420,13 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
     VkDevice device, const VkPipelineExecutableInfoKHR* pExecutableInfo,
     uint32_t* pInternalRepresentationCount,
     VkPipelineExecutableInternalRepresentationKHR* pInternalRepresentations, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPipelineExecutableInternalRepresentationsKHR(device:%p, pExecutableInfo:%p, "
         "pInternalRepresentationCount:%p, pInternalRepresentations:%p)",
@@ -25500,6 +27586,13 @@ VkResult VkEncoder::vkGetPipelineExecutableInternalRepresentationsKHR(
 #ifdef VK_KHR_video_encode_queue
 void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
                                     const VkVideoEncodeInfoKHR* pEncodeInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEncodeVideoKHR(commandBuffer:%p, pEncodeInfo:%p)", commandBuffer,
                       pEncodeInfo);
     (void)doLock;
@@ -25559,6 +27652,13 @@ void VkEncoder::vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer,
 #ifdef VK_KHR_synchronization2
 void VkEncoder::vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
                                   const VkDependencyInfoKHR* pDependencyInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetEvent2KHR(commandBuffer:%p, event:%p, pDependencyInfo:%p)",
                       commandBuffer, event, pDependencyInfo);
     (void)doLock;
@@ -25626,6 +27726,13 @@ void VkEncoder::vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
 
 void VkEncoder::vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event,
                                     VkPipelineStageFlags2KHR stageMask, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdResetEvent2KHR(commandBuffer:%p, event:%p)", commandBuffer, event);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -25682,6 +27789,13 @@ void VkEncoder::vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event
 void VkEncoder::vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t eventCount,
                                     const VkEvent* pEvents,
                                     const VkDependencyInfoKHR* pDependencyInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWaitEvents2KHR(commandBuffer:%p, eventCount:%d, pEvents:%p, pDependencyInfos:%p)",
         commandBuffer, eventCount, pEvents, pDependencyInfos);
@@ -25770,6 +27884,13 @@ void VkEncoder::vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t even
 void VkEncoder::vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer,
                                          const VkDependencyInfoKHR* pDependencyInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdPipelineBarrier2KHR(commandBuffer:%p, pDependencyInfo:%p)",
                       commandBuffer, pDependencyInfo);
     (void)doLock;
@@ -25830,6 +27951,13 @@ void VkEncoder::vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer,
                                         VkPipelineStageFlags2KHR stage, VkQueryPool queryPool,
                                         uint32_t query, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdWriteTimestamp2KHR(commandBuffer:%p, queryPool:%p, query:%d)",
                       commandBuffer, queryPool, query);
     (void)doLock;
@@ -25892,6 +28020,13 @@ void VkEncoder::vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer,
 VkResult VkEncoder::vkQueueSubmit2KHR(VkQueue queue, uint32_t submitCount,
                                       const VkSubmitInfo2KHR* pSubmits, VkFence fence,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueSubmit2KHR(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)", queue,
                       submitCount, pSubmits, fence);
     (void)doLock;
@@ -25980,6 +28115,13 @@ void VkEncoder::vkCmdWriteBufferMarker2AMD(VkCommandBuffer commandBuffer,
                                            VkPipelineStageFlags2KHR stage, VkBuffer dstBuffer,
                                            VkDeviceSize dstOffset, uint32_t marker,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWriteBufferMarker2AMD(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, marker:%d)",
         commandBuffer, dstBuffer, dstOffset, marker);
@@ -26047,6 +28189,13 @@ void VkEncoder::vkCmdWriteBufferMarker2AMD(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t* pCheckpointDataCount,
                                             VkCheckpointData2NV* pCheckpointData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetQueueCheckpointData2NV(queue:%p, pCheckpointDataCount:%p, pCheckpointData:%p)", queue,
         pCheckpointDataCount, pCheckpointData);
@@ -26170,6 +28319,13 @@ void VkEncoder::vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t* pCheckpoint
 #ifdef VK_KHR_copy_commands2
 void VkEncoder::vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer,
                                     const VkCopyBufferInfo2KHR* pCopyBufferInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyBuffer2KHR(commandBuffer:%p, pCopyBufferInfo:%p)", commandBuffer,
                       pCopyBufferInfo);
     (void)doLock;
@@ -26229,6 +28385,13 @@ void VkEncoder::vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer,
                                    const VkCopyImageInfo2KHR* pCopyImageInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyImage2KHR(commandBuffer:%p, pCopyImageInfo:%p)", commandBuffer,
                       pCopyImageInfo);
     (void)doLock;
@@ -26287,6 +28450,13 @@ void VkEncoder::vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdCopyBufferToImage2KHR(
     VkCommandBuffer commandBuffer, const VkCopyBufferToImageInfo2KHR* pCopyBufferToImageInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyBufferToImage2KHR(commandBuffer:%p, pCopyBufferToImageInfo:%p)",
                       commandBuffer, pCopyBufferToImageInfo);
     (void)doLock;
@@ -26349,6 +28519,13 @@ void VkEncoder::vkCmdCopyBufferToImage2KHR(
 void VkEncoder::vkCmdCopyImageToBuffer2KHR(
     VkCommandBuffer commandBuffer, const VkCopyImageToBufferInfo2KHR* pCopyImageToBufferInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyImageToBuffer2KHR(commandBuffer:%p, pCopyImageToBufferInfo:%p)",
                       commandBuffer, pCopyImageToBufferInfo);
     (void)doLock;
@@ -26410,6 +28587,13 @@ void VkEncoder::vkCmdCopyImageToBuffer2KHR(
 
 void VkEncoder::vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer,
                                    const VkBlitImageInfo2KHR* pBlitImageInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBlitImage2KHR(commandBuffer:%p, pBlitImageInfo:%p)", commandBuffer,
                       pBlitImageInfo);
     (void)doLock;
@@ -26468,6 +28652,13 @@ void VkEncoder::vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer,
                                       const VkResolveImageInfo2KHR* pResolveImageInfo,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdResolveImage2KHR(commandBuffer:%p, pResolveImageInfo:%p)",
                       commandBuffer, pResolveImageInfo);
     (void)doLock;
@@ -26532,6 +28723,13 @@ void VkEncoder::vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
     VkDevice device, const VkDeviceBufferMemoryRequirementsKHR* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceBufferMemoryRequirementsKHR(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -26611,6 +28809,13 @@ void VkEncoder::vkGetDeviceBufferMemoryRequirementsKHR(
 void VkEncoder::vkGetDeviceImageMemoryRequirementsKHR(
     VkDevice device, const VkDeviceImageMemoryRequirementsKHR* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceImageMemoryRequirementsKHR(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -26691,6 +28896,13 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
     VkDevice device, const VkDeviceImageMemoryRequirementsKHR* pInfo,
     uint32_t* pSparseMemoryRequirementCount,
     VkSparseImageMemoryRequirements2* pSparseMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceImageSparseMemoryRequirementsKHR(device:%p, pInfo:%p, "
         "pSparseMemoryRequirementCount:%p, pSparseMemoryRequirements:%p)",
@@ -26836,6 +29048,13 @@ void VkEncoder::vkGetDeviceImageSparseMemoryRequirementsKHR(
 VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(VkDevice device, VkFormat format,
                                                       VkImageUsageFlags imageUsage,
                                                       int* grallocUsage, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetSwapchainGrallocUsageANDROID(device:%p, format:%d, imageUsage:%d, grallocUsage:%p)",
         device, format, imageUsage, grallocUsage);
@@ -26900,6 +29119,13 @@ VkResult VkEncoder::vkGetSwapchainGrallocUsageANDROID(VkDevice device, VkFormat 
 
 VkResult VkEncoder::vkAcquireImageANDROID(VkDevice device, VkImage image, int nativeFenceFd,
                                           VkSemaphore semaphore, VkFence fence, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -26980,6 +29206,13 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(VkQueue queue, uint32_t wai
                                                      const VkSemaphore* pWaitSemaphores,
                                                      VkImage image, int* pNativeFenceFd,
                                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkQueueSignalReleaseImageANDROID(queue:%p, waitSemaphoreCount:%d, pWaitSemaphores:%p, "
         "image:%p, pNativeFenceFd:%p)",
@@ -27077,6 +29310,13 @@ VkResult VkEncoder::vkQueueSignalReleaseImageANDROID(VkQueue queue, uint32_t wai
 VkResult VkEncoder::vkCreateDebugReportCallbackEXT(
     VkInstance instance, const VkDebugReportCallbackCreateInfoEXT* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDebugReportCallbackEXT* pCallback, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDebugReportCallbackEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pCallback:%p)",
         instance, pCreateInfo, pAllocator, pCallback);
@@ -27190,6 +29430,13 @@ void VkEncoder::vkDestroyDebugReportCallbackEXT(VkInstance instance,
                                                 VkDebugReportCallbackEXT callback,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyDebugReportCallbackEXT(instance:%p, callback:%p, pAllocator:%p)",
                       instance, callback, pAllocator);
     (void)doLock;
@@ -27278,6 +29525,13 @@ void VkEncoder::vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsE
                                         size_t location, int32_t messageCode,
                                         const char* pLayerPrefix, const char* pMessage,
                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDebugReportMessageEXT(instance:%p, object:%ld, location:%ld, messageCode:%d, "
         "pLayerPrefix:%p, pMessage:%p)",
@@ -27394,6 +29648,13 @@ void VkEncoder::vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsE
 VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(VkDevice device,
                                                  const VkDebugMarkerObjectTagInfoEXT* pTagInfo,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDebugMarkerSetObjectTagEXT(device:%p, pTagInfo:%p)", device, pTagInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27461,6 +29722,13 @@ VkResult VkEncoder::vkDebugMarkerSetObjectTagEXT(VkDevice device,
 VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(VkDevice device,
                                                   const VkDebugMarkerObjectNameInfoEXT* pNameInfo,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDebugMarkerSetObjectNameEXT(device:%p, pNameInfo:%p)", device, pNameInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27528,6 +29796,13 @@ VkResult VkEncoder::vkDebugMarkerSetObjectNameEXT(VkDevice device,
 void VkEncoder::vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer,
                                          const VkDebugMarkerMarkerInfoEXT* pMarkerInfo,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerBeginEXT(commandBuffer:%p, pMarkerInfo:%p)", commandBuffer,
                       pMarkerInfo);
     (void)doLock;
@@ -27587,6 +29862,13 @@ void VkEncoder::vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerEndEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -27629,6 +29911,13 @@ void VkEncoder::vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer, uint32_t d
 void VkEncoder::vkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer,
                                           const VkDebugMarkerMarkerInfoEXT* pMarkerInfo,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDebugMarkerInsertEXT(commandBuffer:%p, pMarkerInfo:%p)", commandBuffer,
                       pMarkerInfo);
     (void)doLock;
@@ -27698,6 +29987,13 @@ void VkEncoder::vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuff
                                                      const VkBuffer* pBuffers,
                                                      const VkDeviceSize* pOffsets,
                                                      const VkDeviceSize* pSizes, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindTransformFeedbackBuffersEXT(commandBuffer:%p, firstBinding:%d, bindingCount:%d, "
         "pBuffers:%p, pOffsets:%p, pSizes:%p)",
@@ -27790,6 +30086,13 @@ void VkEncoder::vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuff
 void VkEncoder::vkCmdBeginTransformFeedbackEXT(
     VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount,
     const VkBuffer* pCounterBuffers, const VkDeviceSize* pCounterBufferOffsets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBeginTransformFeedbackEXT(commandBuffer:%p, firstCounterBuffer:%d, "
         "counterBufferCount:%d, pCounterBuffers:%p, pCounterBufferOffsets:%p)",
@@ -27889,6 +30192,13 @@ void VkEncoder::vkCmdBeginTransformFeedbackEXT(
 void VkEncoder::vkCmdEndTransformFeedbackEXT(
     VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount,
     const VkBuffer* pCounterBuffers, const VkDeviceSize* pCounterBufferOffsets, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdEndTransformFeedbackEXT(commandBuffer:%p, firstCounterBuffer:%d, "
         "counterBufferCount:%d, pCounterBuffers:%p, pCounterBufferOffsets:%p)",
@@ -27988,6 +30298,13 @@ void VkEncoder::vkCmdEndTransformFeedbackEXT(
 void VkEncoder::vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                           uint32_t query, VkQueryControlFlags flags, uint32_t index,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBeginQueryIndexedEXT(commandBuffer:%p, queryPool:%p, query:%d, flags:%d, index:%d)",
         commandBuffer, queryPool, query, flags, index);
@@ -28054,6 +30371,13 @@ void VkEncoder::vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQuery
 
 void VkEncoder::vkCmdEndQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool,
                                         uint32_t query, uint32_t index, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndQueryIndexedEXT(commandBuffer:%p, queryPool:%p, query:%d, index:%d)",
                       commandBuffer, queryPool, query, index);
     (void)doLock;
@@ -28117,6 +30441,13 @@ void VkEncoder::vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uin
                                               VkDeviceSize counterBufferOffset,
                                               uint32_t counterOffset, uint32_t vertexStride,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectByteCountEXT(commandBuffer:%p, instanceCount:%d, firstInstance:%d, "
         "counterBuffer:%p, counterBufferOffset:%ld, counterOffset:%d, vertexStride:%d)",
@@ -28198,6 +30529,13 @@ void VkEncoder::vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uin
 VkResult VkEncoder::vkCreateCuModuleNVX(VkDevice device, const VkCuModuleCreateInfoNVX* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkCuModuleNVX* pModule, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCreateCuModuleNVX(device:%p, pCreateInfo:%p, pAllocator:%p, pModule:%p)",
                       device, pCreateInfo, pAllocator, pModule);
     (void)doLock;
@@ -28300,6 +30638,13 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(VkDevice device,
                                           const VkCuFunctionCreateInfoNVX* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkCuFunctionNVX* pFunction, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateCuFunctionNVX(device:%p, pCreateInfo:%p, pAllocator:%p, pFunction:%p)", device,
         pCreateInfo, pAllocator, pFunction);
@@ -28401,6 +30746,13 @@ VkResult VkEncoder::vkCreateCuFunctionNVX(VkDevice device,
 
 void VkEncoder::vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module,
                                      const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyCuModuleNVX(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28482,6 +30834,13 @@ void VkEncoder::vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module,
 
 void VkEncoder::vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function,
                                        const VkAllocationCallbacks* pAllocator, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyCuFunctionNVX(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28563,6 +30922,13 @@ void VkEncoder::vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function
 
 void VkEncoder::vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer,
                                        const VkCuLaunchInfoNVX* pLaunchInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCuLaunchKernelNVX(commandBuffer:%p, pLaunchInfo:%p)", commandBuffer,
                       pLaunchInfo);
     (void)doLock;
@@ -28622,6 +30988,13 @@ void VkEncoder::vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer,
 #ifdef VK_NVX_image_view_handle
 uint32_t VkEncoder::vkGetImageViewHandleNVX(VkDevice device, const VkImageViewHandleInfoNVX* pInfo,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetImageViewHandleNVX(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -28687,6 +31060,13 @@ uint32_t VkEncoder::vkGetImageViewHandleNVX(VkDevice device, const VkImageViewHa
 VkResult VkEncoder::vkGetImageViewAddressNVX(VkDevice device, VkImageView imageView,
                                              VkImageViewAddressPropertiesNVX* pProperties,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetImageViewAddressNVX(device:%p, imageView:%p, pProperties:%p)", device,
                       imageView, pProperties);
     (void)doLock;
@@ -28760,6 +31140,13 @@ void VkEncoder::vkCmdDrawIndirectCountAMD(VkCommandBuffer commandBuffer, VkBuffe
                                           VkDeviceSize offset, VkBuffer countBuffer,
                                           VkDeviceSize countBufferOffset, uint32_t maxDrawCount,
                                           uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndirectCountAMD(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -28843,6 +31230,13 @@ void VkEncoder::vkCmdDrawIndexedIndirectCountAMD(VkCommandBuffer commandBuffer, 
                                                  VkDeviceSize countBufferOffset,
                                                  uint32_t maxDrawCount, uint32_t stride,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawIndexedIndirectCountAMD(commandBuffer:%p, buffer:%p, offset:%ld, countBuffer:%p, "
         "countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -28941,6 +31335,13 @@ VkResult VkEncoder::vkGetShaderInfoAMD(VkDevice device, VkPipeline pipeline,
                                        VkShaderStageFlagBits shaderStage,
                                        VkShaderInfoTypeAMD infoType, size_t* pInfoSize, void* pInfo,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetShaderInfoAMD(device:%p, pipeline:%p, pInfoSize:%p, pInfo:%p)", device,
                       pipeline, pInfoSize, pInfo);
     (void)doLock;
@@ -29064,6 +31465,13 @@ VkResult VkEncoder::vkGetShaderInfoAMD(VkDevice device, VkPipeline pipeline,
 VkResult VkEncoder::vkCreateStreamDescriptorSurfaceGGP(
     VkInstance instance, const VkStreamDescriptorSurfaceCreateInfoGGP* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateStreamDescriptorSurfaceGGP(instance:%p, pCreateInfo:%p, pAllocator:%p, "
         "pSurface:%p)",
@@ -29182,6 +31590,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
     VkImageUsageFlags usage, VkImageCreateFlags flags,
     VkExternalMemoryHandleTypeFlagsNV externalHandleType,
     VkExternalImageFormatPropertiesNV* pExternalImageFormatProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceExternalImageFormatPropertiesNV(physicalDevice:%p, format:%d, "
         "usage:%d, flags:%d, pExternalImageFormatProperties:%p)",
@@ -29286,6 +31701,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
 VkResult VkEncoder::vkGetMemoryWin32HandleNV(VkDevice device, VkDeviceMemory memory,
                                              VkExternalMemoryHandleTypeFlagsNV handleType,
                                              HANDLE* pHandle, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMemoryWin32HandleNV(device:%p, memory:%p, pHandle:%p)", device, memory,
                       pHandle);
     (void)doLock;
@@ -29364,6 +31786,13 @@ VkResult VkEncoder::vkCreateViSurfaceNN(VkInstance instance,
                                         const VkViSurfaceCreateInfoNN* pCreateInfo,
                                         const VkAllocationCallbacks* pAllocator,
                                         VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateViSurfaceNN(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -29481,6 +31910,13 @@ VkResult VkEncoder::vkCreateViSurfaceNN(VkInstance instance,
 void VkEncoder::vkCmdBeginConditionalRenderingEXT(
     VkCommandBuffer commandBuffer,
     const VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBeginConditionalRenderingEXT(commandBuffer:%p, pConditionalRenderingBegin:%p)",
         commandBuffer, pConditionalRenderingBegin);
@@ -29543,6 +31979,13 @@ void VkEncoder::vkCmdBeginConditionalRenderingEXT(
 }
 
 void VkEncoder::vkCmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndConditionalRenderingEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -29588,6 +32031,13 @@ void VkEncoder::vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32
                                            uint32_t viewportCount,
                                            const VkViewportWScalingNV* pViewportWScalings,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportWScalingNV(commandBuffer:%p, firstViewport:%d, viewportCount:%d, "
         "pViewportWScalings:%p)",
@@ -29670,6 +32120,13 @@ void VkEncoder::vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32
 #ifdef VK_EXT_direct_mode_display
 VkResult VkEncoder::vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDisplayKHR display,
                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkReleaseDisplayEXT(physicalDevice:%p, display:%p)", physicalDevice,
                       display);
     (void)doLock;
@@ -29729,6 +32186,13 @@ VkResult VkEncoder::vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDispl
 #ifdef VK_EXT_acquire_xlib_display
 VkResult VkEncoder::vkAcquireXlibDisplayEXT(VkPhysicalDevice physicalDevice, Display* dpy,
                                             VkDisplayKHR display, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireXlibDisplayEXT(physicalDevice:%p, dpy:%p, display:%p)",
                       physicalDevice, dpy, display);
     (void)doLock;
@@ -29791,6 +32255,13 @@ VkResult VkEncoder::vkAcquireXlibDisplayEXT(VkPhysicalDevice physicalDevice, Dis
 VkResult VkEncoder::vkGetRandROutputDisplayEXT(VkPhysicalDevice physicalDevice, Display* dpy,
                                                RROutput rrOutput, VkDisplayKHR* pDisplay,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetRandROutputDisplayEXT(physicalDevice:%p, dpy:%p, pDisplay:%p)",
                       physicalDevice, dpy, pDisplay);
     (void)doLock;
@@ -29863,6 +32334,13 @@ VkResult VkEncoder::vkGetRandROutputDisplayEXT(VkPhysicalDevice physicalDevice, 
 VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
     VkPhysicalDevice physicalDevice, VkSurfaceKHR surface,
     VkSurfaceCapabilities2EXT* pSurfaceCapabilities, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfaceCapabilities2EXT(physicalDevice:%p, surface:%p, "
         "pSurfaceCapabilities:%p)",
@@ -29938,6 +32416,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfaceCapabilities2EXT(
 VkResult VkEncoder::vkDisplayPowerControlEXT(VkDevice device, VkDisplayKHR display,
                                              const VkDisplayPowerInfoEXT* pDisplayPowerInfo,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDisplayPowerControlEXT(device:%p, display:%p, pDisplayPowerInfo:%p)",
                       device, display, pDisplayPowerInfo);
     (void)doLock;
@@ -30014,6 +32499,13 @@ VkResult VkEncoder::vkRegisterDeviceEventEXT(VkDevice device,
                                              const VkDeviceEventInfoEXT* pDeviceEventInfo,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkFence* pFence, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkRegisterDeviceEventEXT(device:%p, pDeviceEventInfo:%p, pAllocator:%p, pFence:%p)",
         device, pDeviceEventInfo, pAllocator, pFence);
@@ -30122,6 +32614,13 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(VkDevice device, VkDisplayKHR disp
                                               const VkDisplayEventInfoEXT* pDisplayEventInfo,
                                               const VkAllocationCallbacks* pAllocator,
                                               VkFence* pFence, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkRegisterDisplayEventEXT(device:%p, display:%p, pDisplayEventInfo:%p, pAllocator:%p, "
         "pFence:%p)",
@@ -30238,6 +32737,13 @@ VkResult VkEncoder::vkRegisterDisplayEventEXT(VkDevice device, VkDisplayKHR disp
 VkResult VkEncoder::vkGetSwapchainCounterEXT(VkDevice device, VkSwapchainKHR swapchain,
                                              VkSurfaceCounterFlagBitsEXT counter,
                                              uint64_t* pCounterValue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetSwapchainCounterEXT(device:%p, swapchain:%p, pCounterValue:%p)", device,
                       swapchain, pCounterValue);
     (void)doLock;
@@ -30308,6 +32814,13 @@ VkResult VkEncoder::vkGetSwapchainCounterEXT(VkDevice device, VkSwapchainKHR swa
 VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
     VkDevice device, VkSwapchainKHR swapchain,
     VkRefreshCycleDurationGOOGLE* pDisplayTimingProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetRefreshCycleDurationGOOGLE(device:%p, swapchain:%p, pDisplayTimingProperties:%p)",
         device, swapchain, pDisplayTimingProperties);
@@ -30380,6 +32893,13 @@ VkResult VkEncoder::vkGetRefreshCycleDurationGOOGLE(
 VkResult VkEncoder::vkGetPastPresentationTimingGOOGLE(
     VkDevice device, VkSwapchainKHR swapchain, uint32_t* pPresentationTimingCount,
     VkPastPresentationTimingGOOGLE* pPresentationTimings, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPastPresentationTimingGOOGLE(device:%p, swapchain:%p, pPresentationTimingCount:%p, "
         "pPresentationTimings:%p)",
@@ -30523,6 +33043,13 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer,
                                             uint32_t firstDiscardRectangle,
                                             uint32_t discardRectangleCount,
                                             const VkRect2D* pDiscardRectangles, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetDiscardRectangleEXT(commandBuffer:%p, firstDiscardRectangle:%d, "
         "discardRectangleCount:%d, pDiscardRectangles:%p)",
@@ -30609,6 +33136,13 @@ void VkEncoder::vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount,
                                     const VkSwapchainKHR* pSwapchains,
                                     const VkHdrMetadataEXT* pMetadata, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkSetHdrMetadataEXT(device:%p, swapchainCount:%d, pSwapchains:%p, pMetadata:%p)", device,
         swapchainCount, pSwapchains, pMetadata);
@@ -30704,6 +33238,13 @@ VkResult VkEncoder::vkCreateIOSSurfaceMVK(VkInstance instance,
                                           const VkIOSSurfaceCreateInfoMVK* pCreateInfo,
                                           const VkAllocationCallbacks* pAllocator,
                                           VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateIOSSurfaceMVK(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)", instance,
         pCreateInfo, pAllocator, pSurface);
@@ -30814,6 +33355,13 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(VkInstance instance,
                                             const VkMacOSSurfaceCreateInfoMVK* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateMacOSSurfaceMVK(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -30923,6 +33471,13 @@ VkResult VkEncoder::vkCreateMacOSSurfaceMVK(VkInstance instance,
 #ifdef VK_MVK_moltenvk
 void VkEncoder::vkGetMTLDeviceMVK(VkPhysicalDevice physicalDevice, void** pMTLDevice,
                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMTLDeviceMVK(physicalDevice:%p, pMTLDevice:%p)", physicalDevice,
                       pMTLDevice);
     (void)doLock;
@@ -30972,6 +33527,13 @@ void VkEncoder::vkGetMTLDeviceMVK(VkPhysicalDevice physicalDevice, void** pMTLDe
 }
 
 VkResult VkEncoder::vkSetMTLTextureMVK(VkImage image, void* mtlTexture, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetMTLTextureMVK(image:%p, mtlTexture:%p)", image, mtlTexture);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31023,6 +33585,13 @@ VkResult VkEncoder::vkSetMTLTextureMVK(VkImage image, void* mtlTexture, uint32_t
 }
 
 void VkEncoder::vkGetMTLTextureMVK(VkImage image, void** pMTLTexture, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMTLTextureMVK(image:%p, pMTLTexture:%p)", image, pMTLTexture);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31071,6 +33640,13 @@ void VkEncoder::vkGetMTLTextureMVK(VkImage image, void** pMTLTexture, uint32_t d
 }
 
 void VkEncoder::vkGetMTLBufferMVK(VkBuffer buffer, void** pMTLBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMTLBufferMVK(buffer:%p, pMTLBuffer:%p)", buffer, pMTLBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31119,6 +33695,13 @@ void VkEncoder::vkGetMTLBufferMVK(VkBuffer buffer, void** pMTLBuffer, uint32_t d
 }
 
 VkResult VkEncoder::vkUseIOSurfaceMVK(VkImage image, void* ioSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkUseIOSurfaceMVK(image:%p, ioSurface:%p)", image, ioSurface);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31170,6 +33753,13 @@ VkResult VkEncoder::vkUseIOSurfaceMVK(VkImage image, void* ioSurface, uint32_t d
 }
 
 void VkEncoder::vkGetIOSurfaceMVK(VkImage image, void** pIOSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetIOSurfaceMVK(image:%p, pIOSurface:%p)", image, pIOSurface);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31226,6 +33816,13 @@ void VkEncoder::vkGetIOSurfaceMVK(VkImage image, void** pIOSurface, uint32_t doL
 VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(VkDevice device,
                                                  const VkDebugUtilsObjectNameInfoEXT* pNameInfo,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetDebugUtilsObjectNameEXT(device:%p, pNameInfo:%p)", device, pNameInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31293,6 +33890,13 @@ VkResult VkEncoder::vkSetDebugUtilsObjectNameEXT(VkDevice device,
 VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(VkDevice device,
                                                 const VkDebugUtilsObjectTagInfoEXT* pTagInfo,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetDebugUtilsObjectTagEXT(device:%p, pTagInfo:%p)", device, pTagInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31360,6 +33964,13 @@ VkResult VkEncoder::vkSetDebugUtilsObjectTagEXT(VkDevice device,
 void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(VkQueue queue,
                                                const VkDebugUtilsLabelEXT* pLabelInfo,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueBeginDebugUtilsLabelEXT(queue:%p, pLabelInfo:%p)", queue, pLabelInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31420,6 +34031,13 @@ void VkEncoder::vkQueueBeginDebugUtilsLabelEXT(VkQueue queue,
 }
 
 void VkEncoder::vkQueueEndDebugUtilsLabelEXT(VkQueue queue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueEndDebugUtilsLabelEXT(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31467,6 +34085,13 @@ void VkEncoder::vkQueueEndDebugUtilsLabelEXT(VkQueue queue, uint32_t doLock) {
 void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(VkQueue queue,
                                                 const VkDebugUtilsLabelEXT* pLabelInfo,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueInsertDebugUtilsLabelEXT(queue:%p, pLabelInfo:%p)", queue,
                       pLabelInfo);
     (void)doLock;
@@ -31530,6 +34155,13 @@ void VkEncoder::vkQueueInsertDebugUtilsLabelEXT(VkQueue queue,
 void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                              const VkDebugUtilsLabelEXT* pLabelInfo,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBeginDebugUtilsLabelEXT(commandBuffer:%p, pLabelInfo:%p)",
                       commandBuffer, pLabelInfo);
     (void)doLock;
@@ -31586,6 +34218,13 @@ void VkEncoder::vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdEndDebugUtilsLabelEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -31628,6 +34267,13 @@ void VkEncoder::vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, uint32
 void VkEncoder::vkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer,
                                               const VkDebugUtilsLabelEXT* pLabelInfo,
                                               uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdInsertDebugUtilsLabelEXT(commandBuffer:%p, pLabelInfo:%p)",
                       commandBuffer, pLabelInfo);
     (void)doLock;
@@ -31687,6 +34333,13 @@ VkResult VkEncoder::vkCreateDebugUtilsMessengerEXT(
     VkInstance instance, const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkDebugUtilsMessengerEXT* pMessenger,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDebugUtilsMessengerEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pMessenger:%p)",
         instance, pCreateInfo, pAllocator, pMessenger);
@@ -31800,6 +34453,13 @@ void VkEncoder::vkDestroyDebugUtilsMessengerEXT(VkInstance instance,
                                                 VkDebugUtilsMessengerEXT messenger,
                                                 const VkAllocationCallbacks* pAllocator,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyDebugUtilsMessengerEXT(instance:%p, messenger:%p, pAllocator:%p)",
                       instance, messenger, pAllocator);
     (void)doLock;
@@ -31887,6 +34547,13 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
     VkInstance instance, VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     VkDebugUtilsMessageTypeFlagsEXT messageTypes,
     const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSubmitDebugUtilsMessageEXT(instance:%p, pCallbackData:%p)", instance,
                       pCallbackData);
     (void)doLock;
@@ -31968,6 +34635,13 @@ void VkEncoder::vkSubmitDebugUtilsMessageEXT(
 VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     VkDevice device, const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetAndroidHardwareBufferPropertiesANDROID(device:%p, buffer:%p, pProperties:%p)", device,
         buffer, pProperties);
@@ -32039,6 +34713,13 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
 VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     VkDevice device, const VkMemoryGetAndroidHardwareBufferInfoANDROID* pInfo,
     AHardwareBuffer** pBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetMemoryAndroidHardwareBufferANDROID(device:%p, pInfo:%p, pBuffer:%p)",
                       device, pInfo, pBuffer);
     (void)doLock;
@@ -32127,6 +34808,13 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
 void VkEncoder::vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer,
                                            const VkSampleLocationsInfoEXT* pSampleLocationsInfo,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetSampleLocationsEXT(commandBuffer:%p, pSampleLocationsInfo:%p)",
                       commandBuffer, pSampleLocationsInfo);
     (void)doLock;
@@ -32188,6 +34876,13 @@ void VkEncoder::vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
     VkPhysicalDevice physicalDevice, VkSampleCountFlagBits samples,
     VkMultisamplePropertiesEXT* pMultisampleProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceMultisamplePropertiesEXT(physicalDevice:%p, pMultisampleProperties:%p)",
         physicalDevice, pMultisampleProperties);
@@ -32268,6 +34963,13 @@ void VkEncoder::vkGetPhysicalDeviceMultisamplePropertiesEXT(
 VkResult VkEncoder::vkGetImageDrmFormatModifierPropertiesEXT(
     VkDevice device, VkImage image, VkImageDrmFormatModifierPropertiesEXT* pProperties,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetImageDrmFormatModifierPropertiesEXT(device:%p, image:%p, pProperties:%p)", device,
         image, pProperties);
@@ -32344,6 +35046,13 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(VkDevice device,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkValidationCacheEXT* pValidationCache,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateValidationCacheEXT(device:%p, pCreateInfo:%p, pAllocator:%p, pValidationCache:%p)",
         device, pCreateInfo, pAllocator, pValidationCache);
@@ -32456,6 +35165,13 @@ VkResult VkEncoder::vkCreateValidationCacheEXT(VkDevice device,
 void VkEncoder::vkDestroyValidationCacheEXT(VkDevice device, VkValidationCacheEXT validationCache,
                                             const VkAllocationCallbacks* pAllocator,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyValidationCacheEXT(device:%p, validationCache:%p, pAllocator:%p)",
                       device, validationCache, pAllocator);
     (void)doLock;
@@ -32543,6 +35259,13 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(VkDevice device, VkValidationCach
                                                uint32_t srcCacheCount,
                                                const VkValidationCacheEXT* pSrcCaches,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkMergeValidationCachesEXT(device:%p, dstCache:%p, srcCacheCount:%d, pSrcCaches:%p)",
         device, dstCache, srcCacheCount, pSrcCaches);
@@ -32621,6 +35344,13 @@ VkResult VkEncoder::vkMergeValidationCachesEXT(VkDevice device, VkValidationCach
 VkResult VkEncoder::vkGetValidationCacheDataEXT(VkDevice device,
                                                 VkValidationCacheEXT validationCache,
                                                 size_t* pDataSize, void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetValidationCacheDataEXT(device:%p, validationCache:%p, pDataSize:%p, pData:%p)",
         device, validationCache, pDataSize, pData);
@@ -32735,6 +35465,13 @@ VkResult VkEncoder::vkGetValidationCacheDataEXT(VkDevice device,
 #ifdef VK_NV_shading_rate_image
 void VkEncoder::vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkImageView imageView,
                                             VkImageLayout imageLayout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdBindShadingRateImageNV(commandBuffer:%p, imageView:%p, imageLayout:%d)",
                       commandBuffer, imageView, imageLayout);
     (void)doLock;
@@ -32791,6 +35528,13 @@ void VkEncoder::vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkIma
 void VkEncoder::vkCmdSetViewportShadingRatePaletteNV(
     VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount,
     const VkShadingRatePaletteNV* pShadingRatePalettes, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportShadingRatePaletteNV(commandBuffer:%p, firstViewport:%d, "
         "viewportCount:%d, pShadingRatePalettes:%p)",
@@ -32875,6 +35619,13 @@ void VkEncoder::vkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer,
                                             uint32_t customSampleOrderCount,
                                             const VkCoarseSampleOrderCustomNV* pCustomSampleOrders,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetCoarseSampleOrderNV(commandBuffer:%p, customSampleOrderCount:%d, "
         "pCustomSampleOrders:%p)",
@@ -32961,6 +35712,13 @@ VkResult VkEncoder::vkCreateAccelerationStructureNV(
     VkDevice device, const VkAccelerationStructureCreateInfoNV* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkAccelerationStructureNV* pAccelerationStructure,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateAccelerationStructureNV(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pAccelerationStructure:%p)",
@@ -33075,6 +35833,13 @@ void VkEncoder::vkDestroyAccelerationStructureNV(VkDevice device,
                                                  VkAccelerationStructureNV accelerationStructure,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyAccelerationStructureNV(device:%p, accelerationStructure:%p, pAllocator:%p)",
         device, accelerationStructure, pAllocator);
@@ -33162,6 +35927,13 @@ void VkEncoder::vkDestroyAccelerationStructureNV(VkDevice device,
 void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
     VkDevice device, const VkAccelerationStructureMemoryRequirementsInfoNV* pInfo,
     VkMemoryRequirements2KHR* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureMemoryRequirementsNV(device:%p, pInfo:%p, "
         "pMemoryRequirements:%p)",
@@ -33242,6 +36014,13 @@ void VkEncoder::vkGetAccelerationStructureMemoryRequirementsNV(
 VkResult VkEncoder::vkBindAccelerationStructureMemoryNV(
     VkDevice device, uint32_t bindInfoCount,
     const VkBindAccelerationStructureMemoryInfoNV* pBindInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkBindAccelerationStructureMemoryNV(device:%p, bindInfoCount:%d, pBindInfos:%p)", device,
         bindInfoCount, pBindInfos);
@@ -33329,6 +36108,13 @@ void VkEncoder::vkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer,
                                                   VkAccelerationStructureNV dst,
                                                   VkAccelerationStructureNV src, VkBuffer scratch,
                                                   VkDeviceSize scratchOffset, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructureNV(commandBuffer:%p, pInfo:%p, instanceData:%p, "
         "instanceOffset:%ld, update:%d, dst:%p, src:%p, scratch:%p, scratchOffset:%ld)",
@@ -33442,6 +36228,13 @@ void VkEncoder::vkCmdCopyAccelerationStructureNV(VkCommandBuffer commandBuffer,
                                                  VkAccelerationStructureNV src,
                                                  VkCopyAccelerationStructureModeKHR mode,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureNV(commandBuffer:%p, dst:%p, src:%p)",
                       commandBuffer, dst, src);
     (void)doLock;
@@ -33512,6 +36305,13 @@ void VkEncoder::vkCmdTraceRaysNV(
     VkDeviceSize hitShaderBindingStride, VkBuffer callableShaderBindingTableBuffer,
     VkDeviceSize callableShaderBindingOffset, VkDeviceSize callableShaderBindingStride,
     uint32_t width, uint32_t height, uint32_t depth, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysNV(commandBuffer:%p, raygenShaderBindingTableBuffer:%p, "
         "raygenShaderBindingOffset:%ld, missShaderBindingTableBuffer:%p, "
@@ -33648,6 +36448,13 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesNV(
     VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount,
     const VkRayTracingPipelineCreateInfoNV* pCreateInfos, const VkAllocationCallbacks* pAllocator,
     VkPipeline* pPipelines, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateRayTracingPipelinesNV(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -33789,6 +36596,13 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, VkPipe
                                                          uint32_t firstGroup, uint32_t groupCount,
                                                          size_t dataSize, void* pData,
                                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingShaderGroupHandlesKHR(device:%p, pipeline:%p, firstGroup:%d, "
         "groupCount:%d, dataSize:%ld, pData:%p)",
@@ -33871,6 +36685,13 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipel
                                                         uint32_t firstGroup, uint32_t groupCount,
                                                         size_t dataSize, void* pData,
                                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingShaderGroupHandlesNV(device:%p, pipeline:%p, firstGroup:%d, groupCount:%d, "
         "dataSize:%ld, pData:%p)",
@@ -33952,6 +36773,13 @@ VkResult VkEncoder::vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipel
 VkResult VkEncoder::vkGetAccelerationStructureHandleNV(
     VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void* pData,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureHandleNV(device:%p, accelerationStructure:%p, dataSize:%ld, "
         "pData:%p)",
@@ -34024,6 +36852,13 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesNV(
     VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount,
     const VkAccelerationStructureNV* pAccelerationStructures, VkQueryType queryType,
     VkQueryPool queryPool, uint32_t firstQuery, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWriteAccelerationStructuresPropertiesNV(commandBuffer:%p, "
         "accelerationStructureCount:%d, pAccelerationStructures:%p, queryPool:%p, firstQuery:%d)",
@@ -34108,6 +36943,13 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesNV(
 
 VkResult VkEncoder::vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, uint32_t shader,
                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCompileDeferredNV(device:%p, pipeline:%p, shader:%d)", device, pipeline,
                       shader);
     (void)doLock;
@@ -34181,6 +37023,13 @@ VkResult VkEncoder::vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, ui
 VkResult VkEncoder::vkGetMemoryHostPointerPropertiesEXT(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, const void* pHostPointer,
     VkMemoryHostPointerPropertiesEXT* pMemoryHostPointerProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryHostPointerPropertiesEXT(device:%p, pHostPointer:%p, "
         "pMemoryHostPointerProperties:%p)",
@@ -34272,6 +37121,13 @@ void VkEncoder::vkCmdWriteBufferMarkerAMD(VkCommandBuffer commandBuffer,
                                           VkPipelineStageFlagBits pipelineStage, VkBuffer dstBuffer,
                                           VkDeviceSize dstOffset, uint32_t marker,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWriteBufferMarkerAMD(commandBuffer:%p, dstBuffer:%p, dstOffset:%ld, marker:%d)",
         commandBuffer, dstBuffer, dstOffset, marker);
@@ -34345,6 +37201,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDev
                                                                    uint32_t* pTimeDomainCount,
                                                                    VkTimeDomainEXT* pTimeDomains,
                                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(physicalDevice:%p, pTimeDomainCount:%p, "
         "pTimeDomains:%p)",
@@ -34448,6 +37311,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDev
 VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
     VkDevice device, uint32_t timestampCount, const VkCalibratedTimestampInfoEXT* pTimestampInfos,
     uint64_t* pTimestamps, uint64_t* pMaxDeviation, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetCalibratedTimestampsEXT(device:%p, timestampCount:%d, pTimestampInfos:%p, "
         "pTimestamps:%p, pMaxDeviation:%p)",
@@ -34557,6 +37427,13 @@ VkResult VkEncoder::vkGetCalibratedTimestampsEXT(
 #ifdef VK_NV_mesh_shader
 void VkEncoder::vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t taskCount,
                                      uint32_t firstTask, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdDrawMeshTasksNV(commandBuffer:%p, taskCount:%d, firstTask:%d)",
                       commandBuffer, taskCount, firstTask);
     (void)doLock;
@@ -34610,6 +37487,13 @@ void VkEncoder::vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t tas
 void VkEncoder::vkCmdDrawMeshTasksIndirectNV(VkCommandBuffer commandBuffer, VkBuffer buffer,
                                              VkDeviceSize offset, uint32_t drawCount,
                                              uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMeshTasksIndirectNV(commandBuffer:%p, buffer:%p, offset:%ld, drawCount:%d, "
         "stride:%d)",
@@ -34680,6 +37564,13 @@ void VkEncoder::vkCmdDrawMeshTasksIndirectCountNV(VkCommandBuffer commandBuffer,
                                                   VkDeviceSize countBufferOffset,
                                                   uint32_t maxDrawCount, uint32_t stride,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMeshTasksIndirectCountNV(commandBuffer:%p, buffer:%p, offset:%ld, "
         "countBuffer:%p, countBufferOffset:%ld, maxDrawCount:%d, stride:%d)",
@@ -34768,6 +37659,13 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer,
                                            uint32_t firstExclusiveScissor,
                                            uint32_t exclusiveScissorCount,
                                            const VkRect2D* pExclusiveScissors, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetExclusiveScissorNV(commandBuffer:%p, firstExclusiveScissor:%d, "
         "exclusiveScissorCount:%d, pExclusiveScissors:%p)",
@@ -34847,6 +37745,13 @@ void VkEncoder::vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer,
 #ifdef VK_NV_device_diagnostic_checkpoints
 void VkEncoder::vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, const void* pCheckpointMarker,
                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetCheckpointNV(commandBuffer:%p, pCheckpointMarker:%p)", commandBuffer,
                       pCheckpointMarker);
     (void)doLock;
@@ -34906,6 +37811,13 @@ void VkEncoder::vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, const void* 
 
 void VkEncoder::vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t* pCheckpointDataCount,
                                            VkCheckpointDataNV* pCheckpointData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetQueueCheckpointDataNV(queue:%p, pCheckpointDataCount:%p, pCheckpointData:%p)", queue,
         pCheckpointDataCount, pCheckpointData);
@@ -35024,6 +37936,13 @@ void VkEncoder::vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t* pCheckpointD
 #ifdef VK_INTEL_performance_query
 VkResult VkEncoder::vkInitializePerformanceApiINTEL(
     VkDevice device, const VkInitializePerformanceApiInfoINTEL* pInitializeInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkInitializePerformanceApiINTEL(device:%p, pInitializeInfo:%p)", device,
                       pInitializeInfo);
     (void)doLock;
@@ -35091,6 +38010,13 @@ VkResult VkEncoder::vkInitializePerformanceApiINTEL(
 }
 
 void VkEncoder::vkUninitializePerformanceApiINTEL(VkDevice device, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkUninitializePerformanceApiINTEL(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35138,6 +38064,13 @@ void VkEncoder::vkUninitializePerformanceApiINTEL(VkDevice device, uint32_t doLo
 VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer,
                                                    const VkPerformanceMarkerInfoINTEL* pMarkerInfo,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceMarkerINTEL(commandBuffer:%p, pMarkerInfo:%p)",
                       commandBuffer, pMarkerInfo);
     (void)doLock;
@@ -35202,6 +38135,13 @@ VkResult VkEncoder::vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer
 VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
     VkCommandBuffer commandBuffer, const VkPerformanceStreamMarkerInfoINTEL* pMarkerInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceStreamMarkerINTEL(commandBuffer:%p, pMarkerInfo:%p)",
                       commandBuffer, pMarkerInfo);
     (void)doLock;
@@ -35267,6 +38207,13 @@ VkResult VkEncoder::vkCmdSetPerformanceStreamMarkerINTEL(
 VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
     VkCommandBuffer commandBuffer, const VkPerformanceOverrideInfoINTEL* pOverrideInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetPerformanceOverrideINTEL(commandBuffer:%p, pOverrideInfo:%p)",
                       commandBuffer, pOverrideInfo);
     (void)doLock;
@@ -35332,6 +38279,13 @@ VkResult VkEncoder::vkCmdSetPerformanceOverrideINTEL(
 VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
     VkDevice device, const VkPerformanceConfigurationAcquireInfoINTEL* pAcquireInfo,
     VkPerformanceConfigurationINTEL* pConfiguration, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkAcquirePerformanceConfigurationINTEL(device:%p, pAcquireInfo:%p, pConfiguration:%p)",
         device, pAcquireInfo, pConfiguration);
@@ -35408,6 +38362,13 @@ VkResult VkEncoder::vkAcquirePerformanceConfigurationINTEL(
 
 VkResult VkEncoder::vkReleasePerformanceConfigurationINTEL(
     VkDevice device, VkPerformanceConfigurationINTEL configuration, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkReleasePerformanceConfigurationINTEL(device:%p)", device);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35464,6 +38425,13 @@ VkResult VkEncoder::vkReleasePerformanceConfigurationINTEL(
 
 VkResult VkEncoder::vkQueueSetPerformanceConfigurationINTEL(
     VkQueue queue, VkPerformanceConfigurationINTEL configuration, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueSetPerformanceConfigurationINTEL(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35522,6 +38490,13 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(VkDevice device,
                                                    VkPerformanceParameterTypeINTEL parameter,
                                                    VkPerformanceValueINTEL* pValue,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPerformanceParameterINTEL(device:%p, pValue:%p)", device, pValue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35590,6 +38565,13 @@ VkResult VkEncoder::vkGetPerformanceParameterINTEL(VkDevice device,
 #ifdef VK_AMD_display_native_hdr
 void VkEncoder::vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain,
                                      VkBool32 localDimmingEnable, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetLocalDimmingAMD(device:%p, swapChain:%p, localDimmingEnable:%d)",
                       device, swapChain, localDimmingEnable);
     (void)doLock;
@@ -35653,6 +38635,13 @@ void VkEncoder::vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain,
 VkResult VkEncoder::vkCreateImagePipeSurfaceFUCHSIA(
     VkInstance instance, const VkImagePipeSurfaceCreateInfoFUCHSIA* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateImagePipeSurfaceFUCHSIA(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -35765,6 +38754,13 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(VkInstance instance,
                                             const VkMetalSurfaceCreateInfoEXT* pCreateInfo,
                                             const VkAllocationCallbacks* pAllocator,
                                             VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateMetalSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -35897,6 +38893,13 @@ VkResult VkEncoder::vkCreateMetalSurfaceEXT(VkInstance instance,
 VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(VkDevice device,
                                                        const VkBufferDeviceAddressInfo* pInfo,
                                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferDeviceAddressEXT(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -35965,6 +38968,13 @@ VkDeviceAddress VkEncoder::vkGetBufferDeviceAddressEXT(VkDevice device,
 VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
     VkPhysicalDevice physicalDevice, uint32_t* pToolCount,
     VkPhysicalDeviceToolPropertiesEXT* pToolProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceToolPropertiesEXT(physicalDevice:%p, pToolCount:%p, "
         "pToolProperties:%p)",
@@ -36092,6 +39102,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceToolPropertiesEXT(
 VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
     VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount,
     VkCooperativeMatrixPropertiesNV* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(physicalDevice:%p, pPropertyCount:%p, "
         "pProperties:%p)",
@@ -36219,6 +39236,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
 VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
     VkPhysicalDevice physicalDevice, uint32_t* pCombinationCount,
     VkFramebufferMixedSamplesCombinationNV* pCombinations, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(physicalDevice:%p, "
         "pCombinationCount:%p, pCombinations:%p)",
@@ -36354,6 +39378,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinati
 VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
     VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     uint32_t* pPresentModeCount, VkPresentModeKHR* pPresentModes, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceSurfacePresentModes2EXT(physicalDevice:%p, pSurfaceInfo:%p, "
         "pPresentModeCount:%p, pPresentModes:%p)",
@@ -36475,6 +39506,13 @@ VkResult VkEncoder::vkGetPhysicalDeviceSurfacePresentModes2EXT(
 
 VkResult VkEncoder::vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain,
                                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireFullScreenExclusiveModeEXT(device:%p, swapchain:%p)", device,
                       swapchain);
     (void)doLock;
@@ -36532,6 +39570,13 @@ VkResult VkEncoder::vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
 
 VkResult VkEncoder::vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain,
                                                         uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkReleaseFullScreenExclusiveModeEXT(device:%p, swapchain:%p)", device,
                       swapchain);
     (void)doLock;
@@ -36590,6 +39635,13 @@ VkResult VkEncoder::vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapc
 VkResult VkEncoder::vkGetDeviceGroupSurfacePresentModes2EXT(
     VkDevice device, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
     VkDeviceGroupPresentModeFlagsKHR* pModes, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceGroupSurfacePresentModes2EXT(device:%p, pSurfaceInfo:%p, pModes:%p)", device,
         pSurfaceInfo, pModes);
@@ -36689,6 +39741,13 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(VkInstance instance,
                                                const VkHeadlessSurfaceCreateInfoEXT* pCreateInfo,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateHeadlessSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -36799,6 +39858,13 @@ VkResult VkEncoder::vkCreateHeadlessSurfaceEXT(VkInstance instance,
 #ifdef VK_EXT_line_rasterization
 void VkEncoder::vkCmdSetLineStippleEXT(VkCommandBuffer commandBuffer, uint32_t lineStippleFactor,
                                        uint16_t lineStipplePattern, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetLineStippleEXT(commandBuffer:%p, lineStippleFactor:%d, lineStipplePattern:%d)",
         commandBuffer, lineStippleFactor, lineStipplePattern);
@@ -36856,6 +39922,13 @@ void VkEncoder::vkCmdSetLineStippleEXT(VkCommandBuffer commandBuffer, uint32_t l
 #ifdef VK_EXT_host_query_reset
 void VkEncoder::vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint32_t firstQuery,
                                     uint32_t queryCount, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetQueryPoolEXT(device:%p, queryPool:%p, firstQuery:%d, queryCount:%d)",
                       device, queryPool, firstQuery, queryCount);
     (void)doLock;
@@ -36925,6 +39998,13 @@ void VkEncoder::vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint
 #ifdef VK_EXT_extended_dynamic_state
 void VkEncoder::vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFlags cullMode,
                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetCullModeEXT(commandBuffer:%p, cullMode:%d)", commandBuffer,
                       cullMode);
     (void)doLock;
@@ -36972,6 +40052,13 @@ void VkEncoder::vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFla
 
 void VkEncoder::vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace frontFace,
                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetFrontFaceEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -37019,6 +40106,13 @@ void VkEncoder::vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace 
 void VkEncoder::vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer,
                                              VkPrimitiveTopology primitiveTopology,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetPrimitiveTopologyEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -37066,6 +40160,13 @@ void VkEncoder::vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint32_t viewportCount,
                                              const VkViewport* pViewports, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetViewportWithCountEXT(commandBuffer:%p, viewportCount:%d, pViewports:%p)",
         commandBuffer, viewportCount, pViewports);
@@ -37136,6 +40237,13 @@ void VkEncoder::vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint
 
 void VkEncoder::vkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, uint32_t scissorCount,
                                             const VkRect2D* pScissors, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetScissorWithCountEXT(commandBuffer:%p, scissorCount:%d, pScissors:%p)",
         commandBuffer, scissorCount, pScissors);
@@ -37208,6 +40316,13 @@ void VkEncoder::vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32
                                            uint32_t bindingCount, const VkBuffer* pBuffers,
                                            const VkDeviceSize* pOffsets, const VkDeviceSize* pSizes,
                                            const VkDeviceSize* pStrides, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindVertexBuffers2EXT(commandBuffer:%p, firstBinding:%d, bindingCount:%d, "
         "pBuffers:%p, pOffsets:%p, pSizes:%p, pStrides:%p)",
@@ -37328,6 +40443,13 @@ void VkEncoder::vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32
 
 void VkEncoder::vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthTestEnable,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDepthTestEnableEXT(commandBuffer:%p, depthTestEnable:%d)",
                       commandBuffer, depthTestEnable);
     (void)doLock;
@@ -37375,6 +40497,13 @@ void VkEncoder::vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool
 
 void VkEncoder::vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer,
                                             VkBool32 depthWriteEnable, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDepthWriteEnableEXT(commandBuffer:%p, depthWriteEnable:%d)",
                       commandBuffer, depthWriteEnable);
     (void)doLock;
@@ -37422,6 +40551,13 @@ void VkEncoder::vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompareOp depthCompareOp,
                                           uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDepthCompareOpEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -37468,6 +40604,13 @@ void VkEncoder::vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompa
 
 void VkEncoder::vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer,
                                                  VkBool32 depthBoundsTestEnable, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetDepthBoundsTestEnableEXT(commandBuffer:%p, depthBoundsTestEnable:%d)",
         commandBuffer, depthBoundsTestEnable);
@@ -37516,6 +40659,13 @@ void VkEncoder::vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCmdSetStencilTestEnableEXT(VkCommandBuffer commandBuffer,
                                              VkBool32 stencilTestEnable, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetStencilTestEnableEXT(commandBuffer:%p, stencilTestEnable:%d)",
                       commandBuffer, stencilTestEnable);
     (void)doLock;
@@ -37565,6 +40715,13 @@ void VkEncoder::vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFac
                                      VkStencilOp failOp, VkStencilOp passOp,
                                      VkStencilOp depthFailOp, VkCompareOp compareOp,
                                      uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetStencilOpEXT(commandBuffer:%p, faceMask:%d)", commandBuffer,
                       faceMask);
     (void)doLock;
@@ -37639,6 +40796,13 @@ void VkEncoder::vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFac
 void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
     VkDevice device, const VkGeneratedCommandsMemoryRequirementsInfoNV* pInfo,
     VkMemoryRequirements2* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetGeneratedCommandsMemoryRequirementsNV(device:%p, pInfo:%p, pMemoryRequirements:%p)",
         device, pInfo, pMemoryRequirements);
@@ -37718,6 +40882,13 @@ void VkEncoder::vkGetGeneratedCommandsMemoryRequirementsNV(
 void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
     VkCommandBuffer commandBuffer, const VkGeneratedCommandsInfoNV* pGeneratedCommandsInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdPreprocessGeneratedCommandsNV(commandBuffer:%p, pGeneratedCommandsInfo:%p)",
         commandBuffer, pGeneratedCommandsInfo);
@@ -37781,6 +40952,13 @@ void VkEncoder::vkCmdPreprocessGeneratedCommandsNV(
 void VkEncoder::vkCmdExecuteGeneratedCommandsNV(
     VkCommandBuffer commandBuffer, VkBool32 isPreprocessed,
     const VkGeneratedCommandsInfoNV* pGeneratedCommandsInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdExecuteGeneratedCommandsNV(commandBuffer:%p, isPreprocessed:%d, "
         "pGeneratedCommandsInfo:%p)",
@@ -37851,6 +41029,13 @@ void VkEncoder::vkCmdBindPipelineShaderGroupNV(VkCommandBuffer commandBuffer,
                                                VkPipelineBindPoint pipelineBindPoint,
                                                VkPipeline pipeline, uint32_t groupIndex,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindPipelineShaderGroupNV(commandBuffer:%p, pipeline:%p, groupIndex:%d)",
         commandBuffer, pipeline, groupIndex);
@@ -37915,6 +41100,13 @@ VkResult VkEncoder::vkCreateIndirectCommandsLayoutNV(
     VkDevice device, const VkIndirectCommandsLayoutCreateInfoNV* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkIndirectCommandsLayoutNV* pIndirectCommandsLayout,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateIndirectCommandsLayoutNV(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pIndirectCommandsLayout:%p)",
@@ -38029,6 +41221,13 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(VkDevice device,
                                                   VkIndirectCommandsLayoutNV indirectCommandsLayout,
                                                   const VkAllocationCallbacks* pAllocator,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyIndirectCommandsLayoutNV(device:%p, indirectCommandsLayout:%p, pAllocator:%p)",
         device, indirectCommandsLayout, pAllocator);
@@ -38125,6 +41324,13 @@ void VkEncoder::vkDestroyIndirectCommandsLayoutNV(VkDevice device,
 #ifdef VK_EXT_acquire_drm_display
 VkResult VkEncoder::vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd,
                                            VkDisplayKHR display, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireDrmDisplayEXT(physicalDevice:%p, drmFd:%d, display:%p)",
                       physicalDevice, drmFd, display);
     (void)doLock;
@@ -38188,6 +41394,13 @@ VkResult VkEncoder::vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int3
 VkResult VkEncoder::vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd,
                                        uint32_t connectorId, VkDisplayKHR* display,
                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetDrmDisplayEXT(physicalDevice:%p, drmFd:%d, connectorId:%d, display:%p)",
                       physicalDevice, drmFd, connectorId, display);
     (void)doLock;
@@ -38269,6 +41482,13 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(VkDevice device,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkPrivateDataSlotEXT* pPrivateDataSlot,
                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreatePrivateDataSlotEXT(device:%p, pCreateInfo:%p, pAllocator:%p, pPrivateDataSlot:%p)",
         device, pCreateInfo, pAllocator, pPrivateDataSlot);
@@ -38373,6 +41593,13 @@ VkResult VkEncoder::vkCreatePrivateDataSlotEXT(VkDevice device,
 void VkEncoder::vkDestroyPrivateDataSlotEXT(VkDevice device, VkPrivateDataSlotEXT privateDataSlot,
                                             const VkAllocationCallbacks* pAllocator,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyPrivateDataSlotEXT(device:%p, pAllocator:%p)", device, pAllocator);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -38455,6 +41682,13 @@ void VkEncoder::vkDestroyPrivateDataSlotEXT(VkDevice device, VkPrivateDataSlotEX
 VkResult VkEncoder::vkSetPrivateDataEXT(VkDevice device, VkObjectType objectType,
                                         uint64_t objectHandle, VkPrivateDataSlotEXT privateDataSlot,
                                         uint64_t data, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetPrivateDataEXT(device:%p, objectHandle:%ld, data:%ld)", device,
                       objectHandle, data);
     (void)doLock;
@@ -38527,6 +41761,13 @@ VkResult VkEncoder::vkSetPrivateDataEXT(VkDevice device, VkObjectType objectType
 void VkEncoder::vkGetPrivateDataEXT(VkDevice device, VkObjectType objectType, uint64_t objectHandle,
                                     VkPrivateDataSlotEXT privateDataSlot, uint64_t* pData,
                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetPrivateDataEXT(device:%p, objectHandle:%ld, pData:%p)", device,
                       objectHandle, pData);
     (void)doLock;
@@ -38603,6 +41844,13 @@ void VkEncoder::vkGetPrivateDataEXT(VkDevice device, VkObjectType objectType, ui
 void VkEncoder::vkCmdSetFragmentShadingRateEnumNV(
     VkCommandBuffer commandBuffer, VkFragmentShadingRateNV shadingRate,
     const VkFragmentShadingRateCombinerOpKHR combinerOps[2], uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetFragmentShadingRateEnumNV(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -38672,6 +41920,13 @@ void VkEncoder::vkCmdSetFragmentShadingRateEnumNV(
 #ifdef VK_NV_acquire_winrt_display
 VkResult VkEncoder::vkAcquireWinrtDisplayNV(VkPhysicalDevice physicalDevice, VkDisplayKHR display,
                                             uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkAcquireWinrtDisplayNV(physicalDevice:%p, display:%p)", physicalDevice,
                       display);
     (void)doLock;
@@ -38729,6 +41984,13 @@ VkResult VkEncoder::vkAcquireWinrtDisplayNV(VkPhysicalDevice physicalDevice, VkD
 
 VkResult VkEncoder::vkGetWinrtDisplayNV(VkPhysicalDevice physicalDevice, uint32_t deviceRelativeId,
                                         VkDisplayKHR* pDisplay, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetWinrtDisplayNV(physicalDevice:%p, deviceRelativeId:%d, pDisplay:%p)",
                       physicalDevice, deviceRelativeId, pDisplay);
     (void)doLock;
@@ -38798,6 +42060,13 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(VkInstance instance,
                                                const VkDirectFBSurfaceCreateInfoEXT* pCreateInfo,
                                                const VkAllocationCallbacks* pAllocator,
                                                VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateDirectFBSurfaceEXT(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -38906,6 +42175,13 @@ VkResult VkEncoder::vkCreateDirectFBSurfaceEXT(VkInstance instance,
 
 VkBool32 VkEncoder::vkGetPhysicalDeviceDirectFBPresentationSupportEXT(
     VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, IDirectFB* dfb, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceDirectFBPresentationSupportEXT(physicalDevice:%p, queueFamilyIndex:%d, "
         "dfb:%p)",
@@ -38977,6 +42253,13 @@ void VkEncoder::vkCmdSetVertexInputEXT(
     const VkVertexInputBindingDescription2EXT* pVertexBindingDescriptions,
     uint32_t vertexAttributeDescriptionCount,
     const VkVertexInputAttributeDescription2EXT* pVertexAttributeDescriptions, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetVertexInputEXT(commandBuffer:%p, vertexBindingDescriptionCount:%d, "
         "pVertexBindingDescriptions:%p, vertexAttributeDescriptionCount:%d, "
@@ -39101,6 +42384,13 @@ void VkEncoder::vkCmdSetVertexInputEXT(
 VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
     VkDevice device, const VkMemoryGetZirconHandleInfoFUCHSIA* pGetZirconHandleInfo,
     zx_handle_t* pZirconHandle, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryZirconHandleFUCHSIA(device:%p, pGetZirconHandleInfo:%p, pZirconHandle:%p)",
         device, pGetZirconHandleInfo, pZirconHandle);
@@ -39175,6 +42465,13 @@ VkResult VkEncoder::vkGetMemoryZirconHandleFUCHSIA(
 VkResult VkEncoder::vkGetMemoryZirconHandlePropertiesFUCHSIA(
     VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, zx_handle_t zirconHandle,
     VkMemoryZirconHandlePropertiesFUCHSIA* pMemoryZirconHandleProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryZirconHandlePropertiesFUCHSIA(device:%p, pMemoryZirconHandleProperties:%p)",
         device, pMemoryZirconHandleProperties);
@@ -39255,6 +42552,13 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
     VkDevice device,
     const VkImportSemaphoreZirconHandleInfoFUCHSIA* pImportSemaphoreZirconHandleInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkImportSemaphoreZirconHandleFUCHSIA(device:%p, pImportSemaphoreZirconHandleInfo:%p)",
         device, pImportSemaphoreZirconHandleInfo);
@@ -39329,6 +42633,13 @@ VkResult VkEncoder::vkImportSemaphoreZirconHandleFUCHSIA(
 VkResult VkEncoder::vkGetSemaphoreZirconHandleFUCHSIA(
     VkDevice device, const VkSemaphoreGetZirconHandleInfoFUCHSIA* pGetZirconHandleInfo,
     zx_handle_t* pZirconHandle, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetSemaphoreZirconHandleFUCHSIA(device:%p, pGetZirconHandleInfo:%p, pZirconHandle:%p)",
         device, pGetZirconHandleInfo, pZirconHandle);
@@ -39406,6 +42717,13 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
     VkDevice device, const VkBufferCollectionCreateInfoFUCHSIA* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkBufferCollectionFUCHSIA* pCollection,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateBufferCollectionFUCHSIA(device:%p, pCreateInfo:%p, pAllocator:%p, pCollection:%p)",
         device, pCreateInfo, pAllocator, pCollection);
@@ -39510,6 +42828,13 @@ VkResult VkEncoder::vkCreateBufferCollectionFUCHSIA(
 VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     const VkImageConstraintsInfoFUCHSIA* pImageConstraintsInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkSetBufferCollectionImageConstraintsFUCHSIA(device:%p, pImageConstraintsInfo:%p)", device,
         pImageConstraintsInfo);
@@ -39588,6 +42913,13 @@ VkResult VkEncoder::vkSetBufferCollectionImageConstraintsFUCHSIA(
 VkResult VkEncoder::vkSetBufferCollectionBufferConstraintsFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     const VkBufferConstraintsInfoFUCHSIA* pBufferConstraintsInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkSetBufferCollectionBufferConstraintsFUCHSIA(device:%p, pBufferConstraintsInfo:%p)",
         device, pBufferConstraintsInfo);
@@ -39667,6 +42999,13 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(VkDevice device,
                                                  VkBufferCollectionFUCHSIA collection,
                                                  const VkAllocationCallbacks* pAllocator,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkDestroyBufferCollectionFUCHSIA(device:%p, pAllocator:%p)", device,
                       pAllocator);
     (void)doLock;
@@ -39750,6 +43089,13 @@ void VkEncoder::vkDestroyBufferCollectionFUCHSIA(VkDevice device,
 VkResult VkEncoder::vkGetBufferCollectionPropertiesFUCHSIA(
     VkDevice device, VkBufferCollectionFUCHSIA collection,
     VkBufferCollectionPropertiesFUCHSIA* pProperties, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetBufferCollectionPropertiesFUCHSIA(device:%p, pProperties:%p)", device,
                       pProperties);
     (void)doLock;
@@ -39823,6 +43169,13 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice dev
                                                                     VkRenderPass renderpass,
                                                                     VkExtent2D* pMaxWorkgroupSize,
                                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(device:%p, renderpass:%p, "
         "pMaxWorkgroupSize:%p)",
@@ -39893,6 +43246,13 @@ VkResult VkEncoder::vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice dev
 }
 
 void VkEncoder::vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSubpassShadingHUAWEI(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -39936,6 +43296,13 @@ void VkEncoder::vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer, uint32_
 #ifdef VK_HUAWEI_invocation_mask
 void VkEncoder::vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkImageView imageView,
                                               VkImageLayout imageLayout, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBindInvocationMaskHUAWEI(commandBuffer:%p, imageView:%p, imageLayout:%d)",
         commandBuffer, imageView, imageLayout);
@@ -39995,6 +43362,13 @@ void VkEncoder::vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkI
 VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
     VkDevice device, const VkMemoryGetRemoteAddressInfoNV* pMemoryGetRemoteAddressInfo,
     VkRemoteAddressNV* pAddress, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryRemoteAddressNV(device:%p, pMemoryGetRemoteAddressInfo:%p, pAddress:%p)",
         device, pMemoryGetRemoteAddressInfo, pAddress);
@@ -40070,6 +43444,13 @@ VkResult VkEncoder::vkGetMemoryRemoteAddressNV(
 #ifdef VK_EXT_extended_dynamic_state2
 void VkEncoder::vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer,
                                               uint32_t patchControlPoints, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetPatchControlPointsEXT(commandBuffer:%p, patchControlPoints:%d)",
                       commandBuffer, patchControlPoints);
     (void)doLock;
@@ -40118,6 +43499,13 @@ void VkEncoder::vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer,
                                                    VkBool32 rasterizerDiscardEnable,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetRasterizerDiscardEnableEXT(commandBuffer:%p, rasterizerDiscardEnable:%d)",
         commandBuffer, rasterizerDiscardEnable);
@@ -40166,6 +43554,13 @@ void VkEncoder::vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer
 
 void VkEncoder::vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthBiasEnable,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetDepthBiasEnableEXT(commandBuffer:%p, depthBiasEnable:%d)",
                       commandBuffer, depthBiasEnable);
     (void)doLock;
@@ -40213,6 +43608,13 @@ void VkEncoder::vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool
 
 void VkEncoder::vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logicOp,
                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdSetLogicOpEXT(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -40260,6 +43662,13 @@ void VkEncoder::vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logi
 void VkEncoder::vkCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffer,
                                                   VkBool32 primitiveRestartEnable,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetPrimitiveRestartEnableEXT(commandBuffer:%p, primitiveRestartEnable:%d)",
         commandBuffer, primitiveRestartEnable);
@@ -40312,6 +43721,13 @@ VkResult VkEncoder::vkCreateScreenSurfaceQNX(VkInstance instance,
                                              const VkScreenSurfaceCreateInfoQNX* pCreateInfo,
                                              const VkAllocationCallbacks* pAllocator,
                                              VkSurfaceKHR* pSurface, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateScreenSurfaceQNX(instance:%p, pCreateInfo:%p, pAllocator:%p, pSurface:%p)",
         instance, pCreateInfo, pAllocator, pSurface);
@@ -40421,6 +43837,13 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceScreenPresentationSupportQNX(VkPhysicalDe
                                                                     uint32_t queueFamilyIndex,
                                                                     _screen_window* window,
                                                                     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetPhysicalDeviceScreenPresentationSupportQNX(physicalDevice:%p, queueFamilyIndex:%d, "
         "window:%p)",
@@ -40487,6 +43910,13 @@ VkBool32 VkEncoder::vkGetPhysicalDeviceScreenPresentationSupportQNX(VkPhysicalDe
 #ifdef VK_EXT_color_write_enable
 void VkEncoder::vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount,
                                             const VkBool32* pColorWriteEnables, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetColorWriteEnableEXT(commandBuffer:%p, attachmentCount:%d, pColorWriteEnables:%p)",
         commandBuffer, attachmentCount, pColorWriteEnables);
@@ -40544,6 +43974,13 @@ void VkEncoder::vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint3
 #ifdef VK_GOOGLE_gfxstream
 VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(VkDevice device, VkImage image,
                                                      uint32_t colorBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkRegisterImageColorBufferGOOGLE(device:%p, image:%p, colorBuffer:%d)",
                       device, image, colorBuffer);
     (void)doLock;
@@ -40606,6 +44043,13 @@ VkResult VkEncoder::vkRegisterImageColorBufferGOOGLE(VkDevice device, VkImage im
 
 VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(VkDevice device, VkBuffer buffer,
                                                       uint32_t colorBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkRegisterBufferColorBufferGOOGLE(device:%p, buffer:%p, colorBuffer:%d)",
                       device, buffer, colorBuffer);
     (void)doLock;
@@ -40668,6 +44112,13 @@ VkResult VkEncoder::vkRegisterBufferColorBufferGOOGLE(VkDevice device, VkBuffer 
 
 VkResult VkEncoder::vkMapMemoryIntoAddressSpaceGOOGLE(VkDevice device, VkDeviceMemory memory,
                                                       uint64_t* pAddress, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkMapMemoryIntoAddressSpaceGOOGLE(device:%p, memory:%p, pAddress:%p)",
                       device, memory, pAddress);
     (void)doLock;
@@ -40760,6 +44211,13 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
     const uint32_t* pBufferInfoEntryIndices, const uint32_t* pBufferViewEntryIndices,
     const VkDescriptorImageInfo* pImageInfos, const VkDescriptorBufferInfo* pBufferInfos,
     const VkBufferView* pBufferViews, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkUpdateDescriptorSetWithTemplateSizedGOOGLE(device:%p, descriptorSet:%p, "
         "descriptorUpdateTemplate:%p, imageInfoCount:%d, bufferInfoCount:%d, bufferViewCount:%d, "
@@ -40999,6 +44457,13 @@ void VkEncoder::vkUpdateDescriptorSetWithTemplateSizedGOOGLE(
 void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
                                                 const VkCommandBufferBeginInfo* pBeginInfo,
                                                 uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkBeginCommandBufferAsyncGOOGLE(commandBuffer:%p, pBeginInfo:%p)",
                       commandBuffer, pBeginInfo);
     (void)doLock;
@@ -41057,6 +44522,13 @@ void VkEncoder::vkBeginCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
 }
 
 void VkEncoder::vkEndCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkEndCommandBufferAsyncGOOGLE(commandBuffer:%p)", commandBuffer);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -41099,6 +44571,13 @@ void VkEncoder::vkEndCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer, uin
 
 void VkEncoder::vkResetCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
                                                 VkCommandBufferResetFlags flags, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkResetCommandBufferAsyncGOOGLE(commandBuffer:%p, flags:%d)", commandBuffer,
                       flags);
     (void)doLock;
@@ -41147,6 +44626,13 @@ void VkEncoder::vkResetCommandBufferAsyncGOOGLE(VkCommandBuffer commandBuffer,
 
 void VkEncoder::vkCommandBufferHostSyncGOOGLE(VkCommandBuffer commandBuffer, uint32_t needHostSync,
                                               uint32_t sequenceNumber, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCommandBufferHostSyncGOOGLE(commandBuffer:%p, needHostSync:%d, sequenceNumber:%d)",
         commandBuffer, needHostSync, sequenceNumber);
@@ -41201,6 +44687,13 @@ void VkEncoder::vkCommandBufferHostSyncGOOGLE(VkCommandBuffer commandBuffer, uin
 VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
     VkDevice device, const VkImageCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator,
     VkImage* pImage, VkMemoryRequirements* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
         sFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
@@ -41318,6 +44811,13 @@ VkResult VkEncoder::vkCreateImageWithRequirementsGOOGLE(
 VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
     VkDevice device, const VkBufferCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator,
     VkBuffer* pBuffer, VkMemoryRequirements* pMemoryRequirements, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateBufferWithRequirementsGOOGLE(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pBuffer:%p, pMemoryRequirements:%p)",
@@ -41437,6 +44937,13 @@ VkResult VkEncoder::vkCreateBufferWithRequirementsGOOGLE(
 VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(VkDevice device, VkDeviceMemory memory,
                                                      uint64_t* pAddress, uint64_t* pSize,
                                                      uint64_t* pHostmemId, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetMemoryHostAddressInfoGOOGLE(device:%p, memory:%p, pAddress:%p, pSize:%p, "
         "pHostmemId:%p)",
@@ -41569,6 +45076,13 @@ VkResult VkEncoder::vkGetMemoryHostAddressInfoGOOGLE(VkDevice device, VkDeviceMe
 VkResult VkEncoder::vkFreeMemorySyncGOOGLE(VkDevice device, VkDeviceMemory memory,
                                            const VkAllocationCallbacks* pAllocator,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkFreeMemorySyncGOOGLE(device:%p, memory:%p, pAllocator:%p)", device, memory,
                       pAllocator);
     (void)doLock;
@@ -41654,6 +45168,13 @@ VkResult VkEncoder::vkFreeMemorySyncGOOGLE(VkDevice device, VkDeviceMemory memor
 
 void VkEncoder::vkQueueHostSyncGOOGLE(VkQueue queue, uint32_t needHostSync, uint32_t sequenceNumber,
                                       uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueHostSyncGOOGLE(queue:%p, needHostSync:%d, sequenceNumber:%d)", queue,
                       needHostSync, sequenceNumber);
     (void)doLock;
@@ -41712,6 +45233,13 @@ void VkEncoder::vkQueueHostSyncGOOGLE(VkQueue queue, uint32_t needHostSync, uint
 void VkEncoder::vkQueueSubmitAsyncGOOGLE(VkQueue queue, uint32_t submitCount,
                                          const VkSubmitInfo* pSubmits, VkFence fence,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueSubmitAsyncGOOGLE(queue:%p, submitCount:%d, pSubmits:%p, fence:%p)",
                       queue, submitCount, pSubmits, fence);
     (void)doLock;
@@ -41793,6 +45321,13 @@ void VkEncoder::vkQueueSubmitAsyncGOOGLE(VkQueue queue, uint32_t submitCount,
 }
 
 void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(VkQueue queue, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkQueueWaitIdleAsyncGOOGLE(queue:%p)", queue);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -41840,6 +45375,13 @@ void VkEncoder::vkQueueWaitIdleAsyncGOOGLE(VkQueue queue, uint32_t doLock) {
 void VkEncoder::vkQueueBindSparseAsyncGOOGLE(VkQueue queue, uint32_t bindInfoCount,
                                              const VkBindSparseInfo* pBindInfo, VkFence fence,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkQueueBindSparseAsyncGOOGLE(queue:%p, bindInfoCount:%d, pBindInfo:%p, fence:%p)", queue,
         bindInfoCount, pBindInfo, fence);
@@ -41926,6 +45468,13 @@ void VkEncoder::vkQueueBindSparseAsyncGOOGLE(VkQueue queue, uint32_t bindInfoCou
 void VkEncoder::vkGetLinearImageLayoutGOOGLE(VkDevice device, VkFormat format,
                                              VkDeviceSize* pOffset,
                                              VkDeviceSize* pRowPitchAlignment, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetLinearImageLayoutGOOGLE(device:%p, format:%d, pOffset:%p, pRowPitchAlignment:%p)",
         device, format, pOffset, pRowPitchAlignment);
@@ -41987,6 +45536,13 @@ void VkEncoder::vkGetLinearImageLayoutGOOGLE(VkDevice device, VkFormat format,
 void VkEncoder::vkGetLinearImageLayout2GOOGLE(VkDevice device, const VkImageCreateInfo* pCreateInfo,
                                               VkDeviceSize* pOffset,
                                               VkDeviceSize* pRowPitchAlignment, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetLinearImageLayout2GOOGLE(device:%p, pCreateInfo:%p, pOffset:%p, "
         "pRowPitchAlignment:%p)",
@@ -42060,6 +45616,13 @@ void VkEncoder::vkGetLinearImageLayout2GOOGLE(VkDevice device, const VkImageCrea
 void VkEncoder::vkQueueFlushCommandsGOOGLE(VkQueue queue, VkCommandBuffer commandBuffer,
                                            VkDeviceSize dataSize, const void* pData,
                                            uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
 #include "vkQueueFlushCommandsGOOGLE_encode_impl.cpp.inl"
 }
 
@@ -42070,6 +45633,13 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
     const uint32_t* pDescriptorSetPendingAllocation,
     const uint32_t* pDescriptorWriteStartingIndices, uint32_t pendingDescriptorWriteCount,
     const VkWriteDescriptorSet* pPendingDescriptorWrites, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkQueueCommitDescriptorSetUpdatesGOOGLE(queue:%p, descriptorPoolCount:%d, "
         "pDescriptorPools:%p, descriptorSetCount:%d, pSetLayouts:%p, pDescriptorSetPoolIds:%p, "
@@ -42224,6 +45794,13 @@ void VkEncoder::vkQueueCommitDescriptorSetUpdatesGOOGLE(
 void VkEncoder::vkCollectDescriptorPoolIdsGOOGLE(VkDevice device, VkDescriptorPool descriptorPool,
                                                  uint32_t* pPoolIdCount, uint64_t* pPoolIds,
                                                  uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCollectDescriptorPoolIdsGOOGLE(device:%p, descriptorPool:%p, pPoolIdCount:%p, "
         "pPoolIds:%p)",
@@ -42311,6 +45888,13 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(VkQueue queue,
                                                             uint32_t waitSemaphoreCount,
                                                             const VkSemaphore* pWaitSemaphores,
                                                             VkImage image, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(queue:%p, waitSemaphoreCount:%d, "
         "pWaitSemaphores:%p, image:%p)",
@@ -42404,6 +45988,13 @@ void VkEncoder::vkQueueSignalReleaseImageANDROIDAsyncGOOGLE(VkQueue queue,
 void VkEncoder::vkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, uint32_t drawCount,
                                   const VkMultiDrawInfoEXT* pVertexInfo, uint32_t instanceCount,
                                   uint32_t firstInstance, uint32_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMultiEXT(commandBuffer:%p, drawCount:%d, pVertexInfo:%p, instanceCount:%d, "
         "firstInstance:%d, stride:%d)",
@@ -42507,6 +46098,13 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t
                                          uint32_t instanceCount, uint32_t firstInstance,
                                          uint32_t stride, const int32_t* pVertexOffset,
                                          uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdDrawMultiIndexedEXT(commandBuffer:%p, drawCount:%d, pIndexInfo:%p, instanceCount:%d, "
         "firstInstance:%d, stride:%d, pVertexOffset:%p)",
@@ -42631,6 +46229,13 @@ void VkEncoder::vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t
 #ifdef VK_EXT_pageable_device_local_memory
 void VkEncoder::vkSetDeviceMemoryPriorityEXT(VkDevice device, VkDeviceMemory memory, float priority,
                                              uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkSetDeviceMemoryPriorityEXT(device:%p, memory:%p, priority:%f)", device,
                       memory, priority);
     (void)doLock;
@@ -42695,6 +46300,13 @@ VkResult VkEncoder::vkCreateAccelerationStructureKHR(
     VkDevice device, const VkAccelerationStructureCreateInfoKHR* pCreateInfo,
     const VkAllocationCallbacks* pAllocator, VkAccelerationStructureKHR* pAccelerationStructure,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateAccelerationStructureKHR(device:%p, pCreateInfo:%p, pAllocator:%p, "
         "pAccelerationStructure:%p)",
@@ -42809,6 +46421,13 @@ void VkEncoder::vkDestroyAccelerationStructureKHR(VkDevice device,
                                                   VkAccelerationStructureKHR accelerationStructure,
                                                   const VkAllocationCallbacks* pAllocator,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkDestroyAccelerationStructureKHR(device:%p, accelerationStructure:%p, pAllocator:%p)",
         device, accelerationStructure, pAllocator);
@@ -42897,6 +46516,13 @@ void VkEncoder::vkCmdBuildAccelerationStructuresKHR(
     VkCommandBuffer commandBuffer, uint32_t infoCount,
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkAccelerationStructureBuildRangeInfoKHR* const* ppBuildRangeInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructuresKHR(commandBuffer:%p, infoCount:%d, pInfos:%p, "
         "ppBuildRangeInfos:%p)",
@@ -42981,6 +46607,13 @@ void VkEncoder::vkCmdBuildAccelerationStructuresIndirectKHR(
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkDeviceAddress* pIndirectDeviceAddresses, const uint32_t* pIndirectStrides,
     const uint32_t* const* ppMaxPrimitiveCounts, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdBuildAccelerationStructuresIndirectKHR(commandBuffer:%p, infoCount:%d, pInfos:%p, "
         "pIndirectDeviceAddresses:%p, pIndirectStrides:%p, ppMaxPrimitiveCounts:%p)",
@@ -43079,6 +46712,13 @@ VkResult VkEncoder::vkBuildAccelerationStructuresKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount,
     const VkAccelerationStructureBuildGeometryInfoKHR* pInfos,
     const VkAccelerationStructureBuildRangeInfoKHR* const* ppBuildRangeInfos, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkBuildAccelerationStructuresKHR(device:%p, infoCount:%d, pInfos:%p, "
         "ppBuildRangeInfos:%p)",
@@ -43176,6 +46816,13 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(VkDevice device,
                                                    VkDeferredOperationKHR deferredOperation,
                                                    const VkCopyAccelerationStructureInfoKHR* pInfo,
                                                    uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCopyAccelerationStructureKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43251,6 +46898,13 @@ VkResult VkEncoder::vkCopyAccelerationStructureKHR(VkDevice device,
 VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation,
     const VkCopyAccelerationStructureToMemoryInfoKHR* pInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCopyAccelerationStructureToMemoryKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43327,6 +46981,13 @@ VkResult VkEncoder::vkCopyAccelerationStructureToMemoryKHR(
 VkResult VkEncoder::vkCopyMemoryToAccelerationStructureKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation,
     const VkCopyMemoryToAccelerationStructureInfoKHR* pInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCopyMemoryToAccelerationStructureKHR(device:%p, pInfo:%p)", device, pInfo);
     (void)doLock;
     bool queueSubmitWithCommandsEnabled =
@@ -43404,6 +47065,13 @@ VkResult VkEncoder::vkWriteAccelerationStructuresPropertiesKHR(
     VkDevice device, uint32_t accelerationStructureCount,
     const VkAccelerationStructureKHR* pAccelerationStructures, VkQueryType queryType,
     size_t dataSize, void* pData, size_t stride, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkWriteAccelerationStructuresPropertiesKHR(device:%p, accelerationStructureCount:%d, "
         "pAccelerationStructures:%p, dataSize:%ld, pData:%p, stride:%ld)",
@@ -43500,6 +47168,13 @@ VkResult VkEncoder::vkWriteAccelerationStructuresPropertiesKHR(
 void VkEncoder::vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer,
                                                   const VkCopyAccelerationStructureInfoKHR* pInfo,
                                                   uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43562,6 +47237,13 @@ void VkEncoder::vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer,
 void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
     VkCommandBuffer commandBuffer, const VkCopyAccelerationStructureToMemoryInfoKHR* pInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyAccelerationStructureToMemoryKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43625,6 +47307,13 @@ void VkEncoder::vkCmdCopyAccelerationStructureToMemoryKHR(
 void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
     VkCommandBuffer commandBuffer, const VkCopyMemoryToAccelerationStructureInfoKHR* pInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkCmdCopyMemoryToAccelerationStructureKHR(commandBuffer:%p, pInfo:%p)",
                       commandBuffer, pInfo);
     (void)doLock;
@@ -43687,6 +47376,13 @@ void VkEncoder::vkCmdCopyMemoryToAccelerationStructureKHR(
 
 VkDeviceAddress VkEncoder::vkGetAccelerationStructureDeviceAddressKHR(
     VkDevice device, const VkAccelerationStructureDeviceAddressInfoKHR* pInfo, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetAccelerationStructureDeviceAddressKHR(device:%p, pInfo:%p)", device,
                       pInfo);
     (void)doLock;
@@ -43760,6 +47456,13 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesKHR(
     VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount,
     const VkAccelerationStructureKHR* pAccelerationStructures, VkQueryType queryType,
     VkQueryPool queryPool, uint32_t firstQuery, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdWriteAccelerationStructuresPropertiesKHR(commandBuffer:%p, "
         "accelerationStructureCount:%d, pAccelerationStructures:%p, queryPool:%p, firstQuery:%d)",
@@ -43845,6 +47548,13 @@ void VkEncoder::vkCmdWriteAccelerationStructuresPropertiesKHR(
 void VkEncoder::vkGetDeviceAccelerationStructureCompatibilityKHR(
     VkDevice device, const VkAccelerationStructureVersionInfoKHR* pVersionInfo,
     VkAccelerationStructureCompatibilityKHR* pCompatibility, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetDeviceAccelerationStructureCompatibilityKHR(device:%p, pVersionInfo:%p, "
         "pCompatibility:%p)",
@@ -43924,6 +47634,13 @@ void VkEncoder::vkGetAccelerationStructureBuildSizesKHR(
     const VkAccelerationStructureBuildGeometryInfoKHR* pBuildInfo,
     const uint32_t* pMaxPrimitiveCounts, VkAccelerationStructureBuildSizesInfoKHR* pSizeInfo,
     uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetAccelerationStructureBuildSizesKHR(device:%p, pBuildInfo:%p, pMaxPrimitiveCounts:%p, "
         "pSizeInfo:%p)",
@@ -44034,6 +47751,13 @@ void VkEncoder::vkCmdTraceRaysKHR(
     const VkStridedDeviceAddressRegionKHR* pHitShaderBindingTable,
     const VkStridedDeviceAddressRegionKHR* pCallableShaderBindingTable, uint32_t width,
     uint32_t height, uint32_t depth, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysKHR(commandBuffer:%p, pRaygenShaderBindingTable:%p, "
         "pMissShaderBindingTable:%p, pHitShaderBindingTable:%p, pCallableShaderBindingTable:%p, "
@@ -44174,6 +47898,13 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
     VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache,
     uint32_t createInfoCount, const VkRayTracingPipelineCreateInfoKHR* pCreateInfos,
     const VkAllocationCallbacks* pAllocator, VkPipeline* pPipelines, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCreateRayTracingPipelinesKHR(device:%p, pipelineCache:%p, createInfoCount:%d, "
         "pCreateInfos:%p, pAllocator:%p, pPipelines:%p)",
@@ -44321,6 +48052,13 @@ VkResult VkEncoder::vkCreateRayTracingPipelinesKHR(
 VkResult VkEncoder::vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(
     VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize,
     void* pData, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(device:%p, pipeline:%p, firstGroup:%d, "
         "groupCount:%d, dataSize:%ld, pData:%p)",
@@ -44409,6 +48147,13 @@ void VkEncoder::vkCmdTraceRaysIndirectKHR(
     const VkStridedDeviceAddressRegionKHR* pHitShaderBindingTable,
     const VkStridedDeviceAddressRegionKHR* pCallableShaderBindingTable,
     VkDeviceAddress indirectDeviceAddress, uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdTraceRaysIndirectKHR(commandBuffer:%p, pRaygenShaderBindingTable:%p, "
         "pMissShaderBindingTable:%p, pHitShaderBindingTable:%p, pCallableShaderBindingTable:%p)",
@@ -44538,6 +48283,13 @@ VkDeviceSize VkEncoder::vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, 
                                                                uint32_t group,
                                                                VkShaderGroupShaderKHR groupShader,
                                                                uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG("vkGetRayTracingShaderGroupStackSizeKHR(device:%p, pipeline:%p, group:%d)",
                       device, pipeline, group);
     (void)doLock;
@@ -44608,6 +48360,13 @@ VkDeviceSize VkEncoder::vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, 
 void VkEncoder::vkCmdSetRayTracingPipelineStackSizeKHR(VkCommandBuffer commandBuffer,
                                                        uint32_t pipelineStackSize,
                                                        uint32_t doLock) {
+    if (mIsThreadLocal) {
+        LOG_ALWAYS_FATAL_IF(
+            mThreadId != getCurrentThreadId(),
+            "%s(%s:%d): thread local VkEncoder called on a different thread. Expected to be used "
+            "on thread %" PRIi32 ", actually used on thread %" PRIi32 ".",
+            __func__, __FILE__, static_cast<int>(__LINE__), mThreadId, getCurrentThreadId());
+    }
     ENCODER_DEBUG_LOG(
         "vkCmdSetRayTracingPipelineStackSizeKHR(commandBuffer:%p, pipelineStackSize:%d)",
         commandBuffer, pipelineStackSize);
