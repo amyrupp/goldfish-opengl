@@ -14,7 +14,8 @@ cc_library_static {
     srcs: [
         "linux/VirtGpuBlob.cpp",
         "linux/VirtGpuBlobMapping.cpp",
-        "linux/VirtGpuDevice.cpp"
+        "linux/VirtGpuDevice.cpp",
+	"linux/PlatformThreadInfo.cpp"
     ],
     shared_libs: [
         "libcutils",

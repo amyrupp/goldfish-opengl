@@ -131,9 +131,6 @@ private:
 #endif
 };
 
-// Helper function to obtain a printable id for the current thread.
-unsigned long getCurrentThreadId();
-
 // Subclass of Thread covering interruptible threads.
 class InterruptibleThread : public Thread {
     DISALLOW_COPY_ASSIGN_AND_MOVE(InterruptibleThread);

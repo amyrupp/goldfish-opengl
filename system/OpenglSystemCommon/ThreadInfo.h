@@ -16,9 +16,10 @@
 #ifndef _THREAD_INFO_H
 #define _THREAD_INFO_H
 
-#include "HostConnection.h"
-
 #include <inttypes.h>
+
+#include "HostConnection.h"
+#include "PlatformThreadInfo.h"
 
 struct EGLContext_t;
 
@@ -40,7 +41,5 @@ void setTlsDestructor(tlsDtorCallback);
 extern "C" __attribute__((visibility("default"))) EGLThreadInfo *goldfish_get_egl_tls();
 
 EGLThreadInfo* getEGLThreadInfo();
-
-int32_t getCurrentThreadId();
 
 #endif // of _THREAD_INFO_H
