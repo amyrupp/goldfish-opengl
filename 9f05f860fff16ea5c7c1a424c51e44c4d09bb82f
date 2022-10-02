@@ -16,6 +16,23 @@
       "message": "Hi Googler, could you help to review this CL? Thanks.",
       "revId": "9f05f860fff16ea5c7c1a424c51e44c4d09bb82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096e262e_bbfd6e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2022-10-02T01:50:09Z",
+      "side": 1,
+      "message": "Thank you.",
+      "revId": "9f05f860fff16ea5c7c1a424c51e44c4d09bb82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
