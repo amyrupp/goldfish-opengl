@@ -52,6 +52,24 @@
       "parentUuid": "ab25ad8c_581db2e2",
       "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f74c7f6_2d0b3bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-02T05:41:31Z",
+      "side": 1,
+      "message": "Do we have a step in our generators to apply .clang-format to the files? If not, I\u0027m not sure we should modify the files, as every regeneration would break them... But no strong opinion here. +2 beside that, so it\u0027s up to you :)",
+      "parentUuid": "70f835dc_0f9fb963",
+      "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
