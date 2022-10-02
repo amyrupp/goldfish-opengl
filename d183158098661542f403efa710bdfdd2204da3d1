@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2032a96_4e0142de",
+        "filename": "system/vulkan_enc/VkEncoder.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-02T05:56:46Z",
+      "side": 1,
+      "message": "What is  PlatformThreadInfo.h? And why do we import it here? I can\u0027t find it with code search, nor in my repo folders...",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "d183158098661542f403efa710bdfdd2204da3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
