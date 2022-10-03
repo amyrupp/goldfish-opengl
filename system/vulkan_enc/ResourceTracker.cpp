@@ -2956,15 +2956,15 @@ public:
         VkResult host_res =
         enc->vkAllocateMemory(device, &hostAllocationInfo, nullptr,
                               &mem, true /* do lock */);
-        mLock.lock();
+        if(host_res != VK_SUCCESS) {
+            return host_res;
+        }
 
+        mLock.lock();
         info.coherentMemorySize = hostAllocationInfo.allocationSize;
         info.memoryTypeIndex = hostAllocationInfo.memoryTypeIndex;
         info.device = device;
         info.dedicated = dedicated;
-
-        info_VkDeviceMemory[mem] = info;
-
         CoherentMemoryPtr coherentMemory = nullptr;
         if (mFeatureInfo->hasDirectMem) {
             VkResult vkResult;
@@ -2973,17 +2973,11 @@ public:
 
             mLock.unlock();
             vkResult = enc->vkMapMemoryIntoAddressSpaceGOOGLE(device, mem, &gpuAddr, true);
-            mLock.lock();
-
-            if (vkResult != VK_SUCCESS)
+            if (vkResult != VK_SUCCESS) {
                 return vkResult;
-
-            auto it = info_VkDeviceMemory.find(mem);
-            if (it == info_VkDeviceMemory.end()) {
-                return VK_ERROR_OUT_OF_HOST_MEMORY;
             }
 
-            auto& info = it->second;
+            mLock.lock();
             block = info.goldfishBlock;
             info.goldfishBlock = nullptr;
 
@@ -2993,12 +2987,15 @@ public:
         } else if (mFeatureInfo->hasVirtioGpuNext) {
             struct VirtGpuCreateBlob createBlob = { 0 };
             uint64_t hvaSizeId[3];
-
+            VkResult vkResult;
             mLock.unlock();
-            enc->vkGetMemoryHostAddressInfoGOOGLE(device, mem,
+            vkResult = enc->vkGetMemoryHostAddressInfoGOOGLE(device, mem,
                     &hvaSizeId[0], &hvaSizeId[1], &hvaSizeId[2], true /* do lock */);
-            mLock.lock();
+            if(vkResult != VK_SUCCESS) {
+                return vkResult;
+            }
 
+            mLock.lock();
             VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)3);
             createBlob.blobMem = kBlobMemHost3d;
             createBlob.flags = kBlobFlagMappable;
