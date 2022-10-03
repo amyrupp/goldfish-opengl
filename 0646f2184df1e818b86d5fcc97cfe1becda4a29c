@@ -16,6 +16,92 @@
       "message": "Got this presubmit error\n\n18:04:35(00:06.68) bld | CMake Error at android/build/cmake/android.cmake:1622 (message):\n18:04:35(00:06.88) bld | Checksum mismatch for\n18:04:35(00:06.56) bld | sha256(/buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/platform/Android.mk)\u003d7c5680884636f873fecd5b52e3d7d42e4374a9c0721a1cbe55ed452f94e9f533,\n18:04:35(00:06.7 ) bld | was expecting:\n18:04:35(00:06.51) bld | b2e96eaf4c7c9823b6d1846beb672c82f82465e1122b699cc91192837f93782b.  You need\n18:04:35(00:06.90) bld | to regenerate the cmake files by executing \u0027make\u0027 in\n18:04:35(00:06.28) bld | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl\n18:04:35(00:06.64) bld | Call Stack (most recent call first):\n18:04:35(00:06.99) bld | android/build/cmake/android.cmake:1604 (android_validate_sha)\n18:04:35(00:06.35) bld | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/platform/CMakeLists.txt:4 (android_validate_sha256)",
       "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267a54de_8487a74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-03T18:44:09Z",
+      "side": 1,
+      "message": "I would rename this file to `PlatformUtils` for now.  The reason is `AndroidThread` is probably the better place, since there are some plans to make the entire base repo compile for Fuchsia.  I suspect the thread Id would be folded into that as possibly a static function, so I wouldn\u0027t devote an entire file to it.\n\nFuchsia implmenents some parts of pthread:\n\nhttps://fuchsia.googlesource.com/docs/+/refs/heads/sandbox/jakehehrlich/msan/libc.md",
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f34d6e_30d01011",
+        "filename": "platform/fuchsia/PlatformThreadInfo.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-03T18:44:09Z",
+      "side": 1,
+      "message": "nit: suggest `getThreadId()` naming wise.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6f5290_4b8196b5",
+        "filename": "platform/fuchsia/PlatformThreadInfo.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-03T18:44:09Z",
+      "side": 1,
+      "message": "`zx_thread_self`?\n\nhttps://source.corp.google.com/fuchsia/zircon/system/public/zircon/process.h\nhttps://chromium.googlesource.com/chromium/src/+/HEAD/base/threading/platform_thread_posix.cc#259",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fa36c3_66c61ee7",
+        "filename": "platform/include/PlatformThreadInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-03T18:44:09Z",
+      "side": 1,
+      "message": "Perhaps defining a `PlatformThreadId` would be cleaner.  FYI, it seems Fuchsia implements some of libc headers, including pid_t.\n\nhttps://source.corp.google.com/piper///depot/google3/third_party/chromium_audio/base/threading/platform_thread.h;l\u003d27;bpv\u003d1;bpt\u003d1;rcl\u003d478263875?q\u003dPlatformThreadId\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
