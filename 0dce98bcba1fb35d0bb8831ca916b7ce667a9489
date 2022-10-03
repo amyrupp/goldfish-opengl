@@ -70,6 +70,24 @@
       "parentUuid": "70f835dc_0f9fb963",
       "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4e3156_ea547a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-03T22:10:21Z",
+      "side": 1,
+      "message": "\u003e Do we have a step in our generators to apply .clang-format to the files?\n\nYes, check https://r.android.com/2200255 for details. Some relevant snippets of that change:\n\n```\n    def end(self):\n        if self.suppress:\n            return\n\n        clang_format_command \u003d shutil.which(\u0027clang-format\u0027)\n        assert (clang_format_command is not None)\n\n        def formatFile(filename: str):\n            assert (subprocess.call([clang_format_command, \"-i\", \"--style\u003dfile\", filename]) \u003d\u003d 0)\n\n        if not self.implOnly:\n            self.headerFileHandle.write(self.headerPostamble)\n            self.headerFileHandle.close()\n            formatFile(self.headerFileHandle.name)\n\n        if not self.headerOnly:\n            self.implFileHandle.write(self.implPostamble)\n            self.implFileHandle.close()\n            formatFile(self.implFileHandle.name)\n```\nNote the `formatFile` function, and:\n```\n    if ! clang-format -i $OUT_DIR/$OUT_FILE_BASENAME; then\n        echo \"Failed to reformat gfxstream specific vulkan headers.\" 1\u003e\u00262\n        exit 1\n    fi\n```\nNote the call to clang-format executable.",
+      "parentUuid": "8f74c7f6_2d0b3bc8",
+      "revId": "0dce98bcba1fb35d0bb8831ca916b7ce667a9489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
