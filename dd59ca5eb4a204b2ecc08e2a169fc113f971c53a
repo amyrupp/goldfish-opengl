@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6a2729_9bb66f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-03T18:47:49Z",
+      "side": 1,
+      "message": "Can you avoid using `LOG_ALWAYS_FATAL_IF` -- use ALOGE + return an VK error (one less place with Android specific items -- will need to be eventually refactored)?",
+      "revId": "dd59ca5eb4a204b2ecc08e2a169fc113f971c53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
