@@ -16,6 +16,24 @@
       "message": "Is this the only function that we refer to `System.h`? If so, can we use the existing `android::base::guest::getCurrentThreadId` defined here: http://cs/android/device/generic/goldfish-opengl/android-emu/android/base/threads/AndroidThread.h?l\u003d135?\n\nIf it\u0027s possible, I hope we can remove the `System.h` and all relevant dependnecies, and only keep the HealthMonitor/Metrics files. If we have time, is it also possible to abstract Metrics APIs into a `HealthMonitorConsumer`, so that we don\u0027t even need to checkout the Metrics files on the guest. With these changes, if we have modified `HealthMonitor` in either of goldfish-opengl or vulkan-cereal, it will be easy for us to cherry-pick the change to another repo in the future.\n\nCan we also remove the explicit instantiation for the `TestClock` too and get rid of TestClock.h for the same purpose?",
       "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b26b3_a1f1ffab",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-03T23:59:08Z",
+      "side": 1,
+      "message": "These should be straightforward changes. My only concern was that in the not-too-distant future, someone (@joshuaduong?) will need to merge these files into one canonical set of files in `hardware/aemu` and I wanted to keep the code and dependencies as identical as possible. Is this at all a concern? \n\nAbstracting the Metrics API into a `HealthMonitorConsumer` is a good idea, I was considering doing that as well. I would make those changes here first and then I\u0027ll cherry-pick them to the `aemu` repo as a follow up if that sounds good.",
+      "parentUuid": "d002f995_2fbd2e4d",
+      "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
