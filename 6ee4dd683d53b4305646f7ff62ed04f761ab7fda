@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da92057f_e7b05def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-03T16:29:53Z",
+      "side": 1,
+      "message": "The 11000+ code changes in VkEncoder are all code generation, and best reviewed in the gfxstream-protocols CL",
+      "revId": "6ee4dd683d53b4305646f7ff62ed04f761ab7fda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
