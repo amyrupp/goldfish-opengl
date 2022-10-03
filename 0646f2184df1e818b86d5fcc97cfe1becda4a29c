@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675dbdbc_532bb2e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-10-03T17:12:37Z",
+      "side": 1,
+      "message": "Got this presubmit error\n\n18:04:35(00:06.68) bld | CMake Error at android/build/cmake/android.cmake:1622 (message):\n18:04:35(00:06.88) bld | Checksum mismatch for\n18:04:35(00:06.56) bld | sha256(/buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/platform/Android.mk)\u003d7c5680884636f873fecd5b52e3d7d42e4374a9c0721a1cbe55ed452f94e9f533,\n18:04:35(00:06.7 ) bld | was expecting:\n18:04:35(00:06.51) bld | b2e96eaf4c7c9823b6d1846beb672c82f82465e1122b699cc91192837f93782b.  You need\n18:04:35(00:06.90) bld | to regenerate the cmake files by executing \u0027make\u0027 in\n18:04:35(00:06.28) bld | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl\n18:04:35(00:06.64) bld | Call Stack (most recent call first):\n18:04:35(00:06.99) bld | android/build/cmake/android.cmake:1604 (android_validate_sha)\n18:04:35(00:06.35) bld | /buildbot/src/android/emu-master-dev/device/generic/goldfish-opengl/platform/CMakeLists.txt:4 (android_validate_sha256)",
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
