@@ -22,6 +22,54 @@
       },
       "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec525f71_bec90bcf",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-04T23:34:57Z",
+      "side": 0,
+      "message": "thanks Gurchetan. in case of failure. we need to remove this entry right ?",
+      "parentUuid": "627f2379_03598971",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da57501a_af6464b8",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-04T23:34:57Z",
+      "side": 0,
+      "message": "thanks Gurchetan Singh.",
+      "parentUuid": "627f2379_03598971",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
