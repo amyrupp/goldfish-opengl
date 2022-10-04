@@ -34,6 +34,24 @@
       "parentUuid": "d002f995_2fbd2e4d",
       "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dfe7ee_5e1102c4",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-04T01:51:41Z",
+      "side": 1,
+      "message": "\u003e ... `HealthMonitorConsumer` ...  I\u0027ll cherry-pick them to the `aemu` repo as a follow up if that sounds good.\n\nLGTM.\n\n\u003e ... will need to merge these files into one canonical set of files in hardware/aemu and I wanted to keep the code and dependencies as identical as possible ...  Is this at all a concern?\n\nInteresting. If that happens, should we just remove everything inside `android-emu/android/base`, so we don\u0027t even think about merging at all? If that\u0027s the case, conflicts may be unimportant.\n\nTo make it easy to review, we can just make the modification in the next CL in the chain: https://r.android.com/c/device/generic/goldfish-opengl/+/2237596/6.\n\nOnce we agree on whether we should remove `android-emu/android/base/System.h` I will +2 on this CL.",
+      "parentUuid": "a98b26b3_a1f1ffab",
+      "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
