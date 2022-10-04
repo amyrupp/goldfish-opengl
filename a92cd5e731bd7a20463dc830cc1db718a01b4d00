@@ -16,6 +16,23 @@
       "message": "hi all,\nplease help to review the changes.\n\nthanks",
       "revId": "a92cd5e731bd7a20463dc830cc1db718a01b4d00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1febd4_70bf2352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-04T18:54:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a92cd5e731bd7a20463dc830cc1db718a01b4d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
