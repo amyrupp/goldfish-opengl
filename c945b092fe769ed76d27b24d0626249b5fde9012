@@ -70,6 +70,24 @@
       "parentUuid": "70dfe7ee_5e1102c4",
       "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e29e19_1db35328",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-04T18:41:40Z",
+      "side": 1,
+      "message": "Can we remove android-emu/android/base/EintrWrapper.h, android-emu/android/base/CpuTime.h, android-emu/android/base/System.h, android-emu/android/base/System.cpp, and android-emu/android/base/testing/TestClock.h within this CL? This CL isn\u0027t meant to be compiled on its own anyway.",
+      "parentUuid": "7d792d88_bd299792",
+      "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
