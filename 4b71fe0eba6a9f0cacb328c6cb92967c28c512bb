@@ -16,6 +16,23 @@
       "message": "Hi Marcell,\n\nCan you check the impact to the auto emulation?\n\nThanks!\nHuan",
       "revId": "4b71fe0eba6a9f0cacb328c6cb92967c28c512bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0caef5_27a992d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229163
+      },
+      "writtenOn": "2022-10-04T22:58:33Z",
+      "side": 1,
+      "message": "Hi,\nI checked this change by patching it on top of master.\nIt looks like with this change the window/display IDs match the ids we use to add the displays. See screenshot: http://screen/9ezNCcyDwfGi5No (where id in window title \u003d\u003d display id as set by the extended controls UI).",
+      "revId": "4b71fe0eba6a9f0cacb328c6cb92967c28c512bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
