@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1eb375b_ef02b2d5",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-04T15:37:07Z",
+      "side": 1,
+      "message": "nit: remove these lines?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03d83db_6266157e",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-04T15:37:07Z",
+      "side": 1,
+      "message": "Can we move this line into `HealthMonitor`, and just use `getCurrentThreadId` inside the class?",
+      "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fddb038_d7c427d7",
         "filename": "system/OpenglSystemCommon/HostConnection.h",
         "patchSetId": 6
