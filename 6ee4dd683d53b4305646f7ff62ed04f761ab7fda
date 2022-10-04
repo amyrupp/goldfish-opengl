@@ -16,6 +16,23 @@
       "message": "The 11000+ code changes in VkEncoder are all code generation, and best reviewed in the gfxstream-protocols CL",
       "revId": "6ee4dd683d53b4305646f7ff62ed04f761ab7fda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b32ea26_282a0ef1",
+        "filename": "android-emu/android/base/Metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-04T19:31:38Z",
+      "side": 1,
+      "message": "For guest side code, we can gather the process metadata at the consumer side, so no need to pass that around. For the host side code, we should add the guest process metadata as part of the `HangAnnotations`, so I think we can just remove this field.",
+      "revId": "6ee4dd683d53b4305646f7ff62ed04f761ab7fda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
