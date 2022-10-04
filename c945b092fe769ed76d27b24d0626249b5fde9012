@@ -88,6 +88,24 @@
       "parentUuid": "7d792d88_bd299792",
       "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5cadd5_acc80acb",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-04T18:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e29e19_1db35328",
+      "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
