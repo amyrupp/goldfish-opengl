@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627f2379_03598971",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-04T23:18:47Z",
+      "side": 0,
+      "message": "`info_VkDeviceMemory` is looked up by `on_vkMapMemoryIntoAddressSpaceGOOGLE_pre` (goldfish only, so you won\u0027t hit this running CF-derivatives).  It\u0027s a bit clunky, but I think you\u0027ll have to add the mem to the hash table and then modify it later.",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
