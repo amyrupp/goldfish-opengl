@@ -52,6 +52,24 @@
       "parentUuid": "a98b26b3_a1f1ffab",
       "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d792d88_bd299792",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-04T18:25:53Z",
+      "side": 1,
+      "message": "From offline discussions:\n\nWe\u0027ll rename `HealthMonitor` to `AndroidHealthMonitor`, remove `System.h` and its dependencies, and abstract handling logic to a consumer (probably `AndroidHealthMonitorConsumer` or similar). \n\nModifications will go into the next CL and they\u0027ll be submitted together, so I think this comment is resolved.",
+      "parentUuid": "70dfe7ee_5e1102c4",
+      "revId": "c945b092fe769ed76d27b24d0626249b5fde9012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
