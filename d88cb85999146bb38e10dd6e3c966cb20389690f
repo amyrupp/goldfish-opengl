@@ -118,6 +118,30 @@
       },
       "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c38ab9_b818f972",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-05T07:06:20Z",
+      "side": 0,
+      "message": "I think we don\u0027t use it, and just do the multilevel cleanup after every potential failure. See getOrAllocateHostMemBlockLocked as an example. But let\u0027s hear other\u0027s voices.",
+      "parentUuid": "abb4e102_2f3ea718",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
