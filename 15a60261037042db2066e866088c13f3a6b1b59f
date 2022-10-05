@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d3ac5d_93f35382",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3008,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-05T23:53:02Z",
+      "side": 1,
+      "message": "we actually check the vkAllocateMemory result. if it is VK_SUCCESS and then continue to go.",
+      "parentUuid": "b991a115_ac024842",
+      "revId": "15a60261037042db2066e866088c13f3a6b1b59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7946e9_ec3dceeb",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-05T23:29:55Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 3722,
+        "startChar": 43,
+        "endLine": 3722,
+        "endChar": 49
+      },
+      "revId": "15a60261037042db2066e866088c13f3a6b1b59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8993e6_d9b128cb",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3722,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-05T23:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7946e9_ec3dceeb",
       "range": {
         "startLine": 3722,
         "startChar": 43,
