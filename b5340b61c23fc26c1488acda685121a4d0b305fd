@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5fa2e5_07ba92e4",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-05T22:25:02Z",
+      "side": 1,
+      "message": "With the `info` in the inner scope becoming a local variable, I think we can remove this parameter.",
+      "revId": "b5340b61c23fc26c1488acda685121a4d0b305fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b398de1_853db758",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-05T22:25:02Z",
+      "side": 1,
+      "message": "I think we should use `auto\u0026 info` here, because in the old code, the operation to write back to the `goldfishBlock` field will reflect to the original map entry.",
+      "revId": "b5340b61c23fc26c1488acda685121a4d0b305fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
