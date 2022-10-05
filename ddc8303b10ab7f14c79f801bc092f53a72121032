@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd1e271_fdd50c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-05T21:25:23Z",
+      "side": 1,
+      "message": "CC liyl@ and gurchetansingh@ since this may break Fuchsia\u0027s and meson\u0027s build",
+      "revId": "ddc8303b10ab7f14c79f801bc092f53a72121032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152c8c88_f430aa46",
+        "filename": "android-emu/android/base/AndroidHealthMonitorConsumerBasic.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-05T21:25:23Z",
+      "side": 1,
+      "message": "JFYI, `android::base::guest::getCurrentThreadId` won\u0027t return a debug friendly tid that is the same as the logcat. I am on the way to fix this issue.",
+      "range": {
+        "startLine": 30,
+        "startChar": 62,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "ddc8303b10ab7f14c79f801bc092f53a72121032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
