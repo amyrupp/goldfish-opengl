@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c1b5b2_d39f3d6e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3008,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-05T23:59:22Z",
+      "side": 1,
+      "message": "Ah yes, I see that it\u0027s changed right now, sorry for confusion!",
+      "parentUuid": "66d3ac5d_93f35382",
+      "revId": "15a60261037042db2066e866088c13f3a6b1b59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7946e9_ec3dceeb",
