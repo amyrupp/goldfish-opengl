@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e0ab0a6_cdeda66a",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2022-10-05T18:18:45Z",
+      "side": 1,
+      "message": "As pointed in the original bug, this is always `true`.",
+      "range": {
+        "startLine": 1728,
+        "startChar": 15,
+        "endLine": 1730,
+        "endChar": 72
+      },
+      "revId": "13f4461cc227616a89de8bc876978d8bd22a923a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0232b3_0a0331a9",
         "filename": "system/egl/egl.cpp",
         "patchSetId": 2
