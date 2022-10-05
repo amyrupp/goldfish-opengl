@@ -15,6 +15,7 @@
 */
 #include "HostConnection.h"
 
+#include "android/base/threads/AndroidThread.h"
 #include "cutils/properties.h"
 #include "renderControl_types.h"
 
@@ -83,6 +84,8 @@ using goldfish_vk::VkEncoder;
 #include "ThreadInfo.h"
 #include <gralloc_cb_bp.h>
 #include <unistd.h>
+
+using android::base::guest::getCurrentThreadId;
 
 #ifdef VIRTIO_GPU
 

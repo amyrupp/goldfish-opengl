@@ -79,6 +79,8 @@ static const bool isHidlGralloc = true;
 static const bool isHidlGralloc = false;
 #endif
 
+using android::base::guest::getCurrentThreadId;
+
 const uint32_t CB_HANDLE_MAGIC_OLD = CB_HANDLE_MAGIC_BASE | 0x1;
 
 struct cb_handle_old_t : public cb_handle_t {

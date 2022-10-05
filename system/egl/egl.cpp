@@ -20,8 +20,10 @@
 #endif
 
 #include <assert.h>
+
 #include "HostConnection.h"
 #include "ThreadInfo.h"
+#include "android/base/threads/AndroidThread.h"
 #include "eglDisplay.h"
 #include "eglSync.h"
 #include "egl_ftable.h"
@@ -61,6 +63,9 @@
 #include <cutils/trace.h>
 
 #include <system/window.h>
+
+using android::base::guest::getCurrentThreadId;
+
 #define DEBUG_EGL 0
 
 #if DEBUG_EGL
