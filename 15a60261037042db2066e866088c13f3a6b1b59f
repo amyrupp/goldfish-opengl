@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b991a115_ac024842",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3008,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-05T23:29:55Z",
+      "side": 1,
+      "message": "There is one thing I\u0027m worried about - we do not check status of vkAllocateMemory from host directly. If this failed, calling vkFreeMemory may cause crash on host in unbox_VkDeviceMemory, as handle in mem is potentially incorrect (there is no guarantee on content of *pMemory handle in cased of failed allocation).\n\nI\u0027m not sure if we can do anything about it in the first place, beside extending existing exception for VkFence that we have there... But I\u0027m not sure if this is way to go.",
+      "revId": "15a60261037042db2066e866088c13f3a6b1b59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7946e9_ec3dceeb",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3722,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-10-05T23:29:55Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 3722,
+        "startChar": 43,
+        "endLine": 3722,
+        "endChar": 49
+      },
+      "revId": "15a60261037042db2066e866088c13f3a6b1b59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
