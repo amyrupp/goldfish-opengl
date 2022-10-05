@@ -166,6 +166,30 @@
       },
       "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ecef2a_4e441182",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-05T20:43:44Z",
+      "side": 0,
+      "message": "@gurchetansingh@google.com @kaiyili@google.com @mprzybyl@google.com\n\ncould you help to take a look at the code again. I did a little refacting. hope not break anything.",
+      "parentUuid": "43fd4ed3_19d867c5",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
