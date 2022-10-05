@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca143f8_75ddbf98",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-10-05T18:17:09Z",
+      "side": 1,
+      "message": "if you\u0027re going to do this, you may as well just replace this whole `if` with an unconditional `context_flags \u003d attrib_val;`... (though i\u0027d recommend a comment.)",
+      "range": {
+        "startLine": 1728,
+        "startChar": 17,
+        "endLine": 1728,
+        "endChar": 62
+      },
+      "revId": "13f4461cc227616a89de8bc876978d8bd22a923a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0232b3_0a0331a9",
+        "filename": "system/egl/egl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2022-10-05T18:17:09Z",
+      "side": 1,
+      "message": "note that this one is wrong too.",
+      "range": {
+        "startLine": 1737,
+        "startChar": 17,
+        "endLine": 1737,
+        "endChar": 69
+      },
+      "revId": "13f4461cc227616a89de8bc876978d8bd22a923a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
