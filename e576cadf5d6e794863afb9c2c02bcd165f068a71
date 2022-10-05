@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c363b3c3_c926a63c",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-05T20:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1eb375b_ef02b2d5",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c03d83db_6266157e",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46caf32_84ef9a74",
+        "filename": "android-emu/android/base/HealthMonitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-05T20:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c03d83db_6266157e",
+      "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fddb038_d7c427d7",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-04T15:21:05Z",
       "side": 1,
       "message": "One guest process will create one `HostConnection` per thread. See [1]. Every `HealtheMonitor` will create its own worker thread, so the cost is high. Given that `HealtheMonitor` is thread safe, the easiest fix I could think is to create a function that returns a static `HealthMonitor\u003c\u003e` in `HostConnection.cpp`, change `m_healthMonitor` to be a reference/pointer and inject the per process `HealthMonitor\u003c\u003e` into `HostConnection` in `HostConnection::connect`.\n\n[1] http://cs/android/device/generic/goldfish-opengl/system/OpenglSystemCommon/HostConnection.cpp?l\u003d616",
+      "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb36ec08_6b80d3ed",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-05T20:39:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fddb038_d7c427d7",
       "revId": "e576cadf5d6e794863afb9c2c02bcd165f068a71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
