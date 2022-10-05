@@ -79,6 +79,8 @@ static const bool isHidlGralloc = true;
 static const bool isHidlGralloc = false;
 #endif
 
+using android::base::guest::getCurrentThreadId;
+
 const uint32_t CB_HANDLE_MAGIC_OLD = CB_HANDLE_MAGIC_BASE | 0x1;
 
 struct cb_handle_old_t : public cb_handle_t {
@@ -819,8 +821,8 @@ static int gralloc_alloc(alloc_device_t* dev,
         }
     }
 
-    D("gralloc_alloc format=%d, ashmem_size=%d, stride=%d, tid %d\n", format,
-      ashmem_size, stride, getCurrentThreadId());
+    D("gralloc_alloc format=%d, ashmem_size=%d, stride=%d, tid %lu\n", format, ashmem_size, stride,
+      getCurrentThreadId());
 
     //
     // Allocate space in ashmem if needed

@@ -25,6 +25,10 @@
 #include <unistd.h>
 #endif
 
+#ifdef __Fuchsia__
+#include <zircon/process.h>
+#endif
+
 namespace android {
 namespace base {
 namespace guest {
@@ -179,12 +183,21 @@ void Thread::yield() {
 }
 
 unsigned long getCurrentThreadId() {
-    pthread_t tid = pthread_self();
+#ifdef __linux__
+    pid_t tid = gettid();
+#elif defined(__Fuchsia__)
+    zx_handle_t tid = zx_thread_self();
+#else
+    pthread_t thread = pthread_self();
     // POSIX doesn't require pthread_t to be a numeric type.
     // Instead, just pick up the first sizeof(long) bytes as the "id".
-    static_assert(sizeof(tid) >= sizeof(long),
+    static_assert(sizeof(thread) >= sizeof(long),
                   "Expected pthread_t to be at least sizeof(long) wide");
-    return *reinterpret_cast<unsigned long*>(&tid);
+    auto tid = *reinterpret_cast<unsigned long*>(&tid);
+#endif
+    static_assert(sizeof(tid) <= sizeof(long),
+                  "Expected thread handle to be at most sizeof(long) wide");
+    return static_cast<unsigned long>(tid);
 }
 
 }  // namespace guest
