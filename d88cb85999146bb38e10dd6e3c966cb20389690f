@@ -142,6 +142,30 @@
       },
       "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fd4ed3_19d867c5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-05T17:23:30Z",
+      "side": 0,
+      "message": "ok, I will move some part to another function. if return error will do cleanup inside out function. right now I saw the lock also messy. the return value sometime inside lock. sometime out side of lock. I\u0027ll change it to small lock. only inside function. not cross function calls. will have a new version of changes.",
+      "parentUuid": "58c38ab9_b818f972",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
