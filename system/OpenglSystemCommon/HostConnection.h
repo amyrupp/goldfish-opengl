@@ -16,8 +16,6 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
-#include "android/base/AndroidHealthMonitor.h"
-
 #include "EmulatorFeatureInfo.h"
 #include "IOStream.h"
 #include "renderControl_enc.h"
@@ -39,8 +37,6 @@ struct goldfish_dma_context;
 #include <memory>
 #include <optional>
 #include <cstring>
-
-using android::base::guest::HealthMonitor;
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -227,7 +223,7 @@ private:
     // Returns NULL if connection failed.
     static std::unique_ptr<HostConnection> connect(uint32_t capset_id);
 
-    HostConnection(HealthMonitor<>& healthMonitor);
+    HostConnection();
     static gl_client_context_t  *s_getGLContext();
     static gl2_client_context_t *s_getGL2Context();
 
@@ -290,7 +286,6 @@ private:
     mutable android::Mutex m_lock;
 #endif
     int m_rendernodeFd;
-    HealthMonitor<>& m_healthMonitor;
 };
 
 #endif
