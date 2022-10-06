@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cacf5a8_6300ba73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T16:57:52Z",
+      "side": 1,
+      "message": "Move the implementation from platform to `android-emu/android/base/threads/AndroidThread_pthread.cpp`.",
+      "parentUuid": "267a54de_8487a74d",
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65877499_5bc2a5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T16:57:52Z",
+      "side": 1,
+      "message": "Done. The new change doesn\u0027t touch the build script. Hopefully it will just pass the presubmit.",
+      "parentUuid": "675dbdbc_532bb2e4",
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92f34d6e_30d01011",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-10-03T18:44:09Z",
       "side": 1,
       "message": "nit: suggest `getThreadId()` naming wise.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6db2e88_46e4190a",
+        "filename": "platform/fuchsia/PlatformThreadInfo.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T16:57:52Z",
+      "side": 1,
+      "message": "Move the implementation from platform to `android-emu/android/base/threads/AndroidThread_pthread.cpp`, and still use the old `getCurrentThreadId` name to avoid modifying existing code calling into this function.",
+      "parentUuid": "92f34d6e_30d01011",
       "range": {
         "startLine": 21,
         "startChar": 8,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e426dd8_31fb3b58",
+        "filename": "platform/fuchsia/PlatformThreadInfo.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T16:57:52Z",
+      "side": 1,
+      "message": "Done. Please refer to android-emu/android/base/threads/AndroidThread_pthread.cpp to see how it is implemented for Fuchsia.",
+      "parentUuid": "da6f5290_4b8196b5",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fa36c3_66c61ee7",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-10-03T18:44:09Z",
       "side": 1,
       "message": "Perhaps defining a `PlatformThreadId` would be cleaner.  FYI, it seems Fuchsia implements some of libc headers, including pid_t.\n\nhttps://source.corp.google.com/piper///depot/google3/third_party/chromium_audio/base/threading/platform_thread.h;l\u003d27;bpv\u003d1;bpt\u003d1;rcl\u003d478263875?q\u003dPlatformThreadId\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "0646f2184df1e818b86d5fcc97cfe1becda4a29c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4050870_c3d162f6",
+        "filename": "platform/include/PlatformThreadInfo.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T16:57:52Z",
+      "side": 1,
+      "message": "Still use the existing `unsigned long` as the return type of `getCurrentThreadId`, so that it\u0027s clear which C format specifier to use when logging the thread id. Please feel free to reopen this comment if we still want to introduce a `PlatformThreadId` type.",
+      "parentUuid": "a9fa36c3_66c61ee7",
       "range": {
         "startLine": 20,
         "startChar": 0,
