@@ -40,3 +40,11 @@
     T& operator=(T&&) = delete
 
 #endif
+
+#ifndef __predict_false
+#ifdef __GNUC__
+#define __predict_false(exp) __builtin_expect((exp) != 0, 0)
+#else
+#define __predict_false(exp) (exp)
+#endif
+#endif
