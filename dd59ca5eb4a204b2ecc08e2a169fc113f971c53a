@@ -16,6 +16,24 @@
       "message": "Can you avoid using `LOG_ALWAYS_FATAL_IF` -- use ALOGE + return an VK error (one less place with Android specific items -- will need to be eventually refactored)?",
       "revId": "dd59ca5eb4a204b2ecc08e2a169fc113f971c53a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070b3ccf_c5eb0f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T17:02:26Z",
+      "side": 1,
+      "message": "Done. Per offline discussion, changed to `ALOGE` + `abort`.",
+      "parentUuid": "0d6a2729_9bb66f6a",
+      "revId": "dd59ca5eb4a204b2ecc08e2a169fc113f971c53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
