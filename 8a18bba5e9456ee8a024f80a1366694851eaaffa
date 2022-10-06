@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8d9d4a_128102e5",
+        "filename": "system/vulkan_enc/VkEncoder.cpp.inl",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T17:49:03Z",
+      "side": 1,
+      "message": "nit: run `clang-format -i --style\u003dfile system/vulkan_enc/VkEncoder.cpp.inl` to format this file.",
+      "revId": "8a18bba5e9456ee8a024f80a1366694851eaaffa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
