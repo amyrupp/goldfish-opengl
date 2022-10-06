@@ -33,6 +33,24 @@
       "message": "For guest side code, we can gather the process metadata at the consumer side, so no need to pass that around. For the host side code, we should add the guest process metadata as part of the `HangAnnotations`, so I think we can just remove this field.",
       "revId": "6ee4dd683d53b4305646f7ff62ed04f761ab7fda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e8dea7_18de5fd5",
+        "filename": "android-emu/android/base/Metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-06T00:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b32ea26_282a0ef1",
+      "revId": "6ee4dd683d53b4305646f7ff62ed04f761ab7fda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
