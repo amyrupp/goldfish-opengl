@@ -46,6 +46,30 @@
       },
       "revId": "ebb155c00301235ca6a65e1cf0f57f31e68cfe89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e307eb6_10103fdf",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-06T17:35:18Z",
+      "side": 1,
+      "message": "nit: can we remove the call here? Singleton has a main disadvantage: it\u0027s difficult for us to configure how the singleton is created dynamically, e.g., in the future we may want to initialize `HealthMonitor` with different consumer based on some runtime flag.\n\nI suggest we only call `getGlobalHealthMonitor` once in `HostConnection::connect` and once in `HostConnection::connect`, so that when we are going to refactor, it becomes very easy.",
+      "parentUuid": "ff66ddcc_1ca7e877",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 4
+      },
+      "revId": "ebb155c00301235ca6a65e1cf0f57f31e68cfe89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
