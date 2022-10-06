@@ -190,6 +190,30 @@
       },
       "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefbdf30_f067987c",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-10-06T17:40:24Z",
+      "side": 0,
+      "message": "offline sync with Gurchetan. Gurchetan will give a local test for this change\n\n(deqp vk memory test) thanks Gurchetan.",
+      "parentUuid": "61ecef2a_4e441182",
+      "range": {
+        "startLine": 2966,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 40
+      },
+      "revId": "d88cb85999146bb38e10dd6e3c966cb20389690f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
