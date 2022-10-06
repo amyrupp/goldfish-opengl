@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fe4a05_e07f256a",
+        "filename": "system/OpenglSystemCommon/HostConnection.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2022-10-06T16:14:26Z",
+      "side": 1,
+      "message": "Since HealthMonitor usage is private, can you hide all of this in HostConnection.cpp? In other words, do not change this file, and perhaps define HealthMonitor as a static local variable in HostConnection.cpp (so we don\u0027t have to cherry-pick any of this into external/qemu).",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 4
+      },
+      "revId": "ebb155c00301235ca6a65e1cf0f57f31e68cfe89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
