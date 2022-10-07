@@ -14,55 +14,29 @@
  * limitations under the License.
  */
 
-#ifndef ANDROID_HWC_DRMPRESENTER_H
-#define ANDROID_HWC_DRMPRESENTER_H
+#pragma once
 
 #include <android-base/unique_fd.h>
 #include <cutils/native_handle.h>
-#include <utils/Thread.h>
-#include <xf86drm.h>
-#include <xf86drmMode.h>
 
-#include <map>
 #include <memory>
 #include <tuple>
 #include <vector>
 
 #include "Common.h"
+#include "DrmAtomicRequest.h"
+#include "DrmBuffer.h"
+#include "DrmConnector.h"
+#include "DrmCrtc.h"
+#include "DrmDisplay.h"
+#include "DrmEventListener.h"
+#include "DrmMode.h"
+#include "DrmPlane.h"
+#include "DrmProperty.h"
 #include "LruCache.h"
 #include "android/base/synchronization/AndroidLock.h"
 
 namespace aidl::android::hardware::graphics::composer3::impl {
-
-class DrmBuffer;
-class DrmPresenter;
-
-// A RAII object that will clear a drm framebuffer upon destruction.
-class DrmBuffer {
- public:
-  ~DrmBuffer();
-
-  DrmBuffer(const DrmBuffer&) = delete;
-  DrmBuffer& operator=(const DrmBuffer&) = delete;
-
-  DrmBuffer(DrmBuffer&&) = delete;
-  DrmBuffer& operator=(DrmBuffer&&) = delete;
-
- private:
-  friend class DrmPresenter;
-  DrmBuffer(DrmPresenter& drmPresenter);
-
-  DrmPresenter& mDrmPresenter;
-
-  uint32_t mWidth = 0;
-  uint32_t mHeight = 0;
-  uint32_t mDrmFormat = 0;
-  uint32_t mPlaneFds[4] = {0, 0, 0, 0};
-  uint32_t mPlaneHandles[4] = {0, 0, 0, 0};
-  uint32_t mPlanePitches[4] = {0, 0, 0, 0};
-  uint32_t mPlaneOffsets[4] = {0, 0, 0, 0};
-  std::optional<uint32_t> mDrmFramebuffer;
-};
 
 class DrmPresenter {
  public:
@@ -99,22 +73,18 @@ class DrmPresenter {
   HWC3::Error registerOnHotplugCallback(const HotplugCallback& cb);
   HWC3::Error unregisterOnHotplugCallback();
 
-  uint32_t refreshRate() const { return mConnectors[0].mRefreshRateAsInteger; }
+  uint32_t refreshRate() const { return mDisplays[0]->getRefreshRateUint(); }
 
-  std::tuple<HWC3::Error, std::shared_ptr<DrmBuffer>> create(
-      const native_handle_t* handle);
+  std::tuple<HWC3::Error, std::shared_ptr<DrmBuffer>> create(const native_handle_t* handle);
 
   std::tuple<HWC3::Error, ::android::base::unique_fd> flushToDisplay(
-      int display, const DrmBuffer& buffer,
+      int display, const std::shared_ptr<DrmBuffer>& buffer,
       ::android::base::borrowed_fd inWaitSyncFd);
 
   std::optional<std::vector<uint8_t>> getEdid(uint32_t id);
 
  private:
-  // TODO: make this cache per display when enabling hotplug support.
   using DrmPrimeBufferHandle = uint32_t;
-  using DrmBufferCache = LruCache<DrmPrimeBufferHandle, std::shared_ptr<DrmBuffer>>;
-  std::unique_ptr<DrmBufferCache> mBufferCache;
 
   // Grant visibility to destroyDrmFramebuffer to DrmBuffer.
   friend class DrmBuffer;
@@ -123,80 +93,17 @@ class DrmPresenter {
   // Grant visibility for handleHotplug to DrmEventListener.
   bool handleHotplug();
 
-  bool initDrmElementsLocked();
-  void resetDrmElementsLocked();
+  bool loadDrmDisplays();
 
   // Drm device.
   ::android::base::unique_fd mFd;
 
+  mutable ::android::base::guest::ReadWriteLock mDisplaysMutex;
+  std::vector<std::unique_ptr<DrmDisplay>> mDisplays;
+
   std::optional<HotplugCallback> mHotplugCallback;
 
-  // Protects access to the below drm structs.
-  mutable ::android::base::guest::ReadWriteLock mStateMutex;
-
-  struct DrmPlane {
-    uint32_t mId = -1;
-    uint32_t mCrtcPropertyId = -1;
-    uint32_t mInFenceFdPropertyId = -1;
-    uint32_t mFbPropertyId = -1;
-    uint32_t mCrtcXPropertyId = -1;
-    uint32_t mCrtcYPropertyId = -1;
-    uint32_t mCrtcWPropertyId = -1;
-    uint32_t mCrtcHPropertyId = -1;
-    uint32_t mSrcXPropertyId = -1;
-    uint32_t mSrcYPropertyId = -1;
-    uint32_t mSrcWPropertyId = -1;
-    uint32_t mSrcHPropertyId = -1;
-    uint32_t mTypePropertyId = -1;
-    uint64_t mType = -1;
-  };
-  std::map<uint32_t, DrmPlane> mPlanes;
-
-  struct DrmCrtc {
-    uint32_t mId = -1;
-    uint32_t mActivePropertyId = -1;
-    uint32_t mModePropertyId = -1;
-    uint32_t mOutFencePtrPropertyId = -1;
-    uint32_t mPlaneId = -1;
-
-    bool mDidSetCrtc = false;
-  };
-  std::vector<DrmCrtc> mCrtcs;
-
-  struct DrmConnector {
-    uint32_t mId = -1;
-    uint32_t mCrtcPropertyId = -1;
-    drmModeModeInfo mMode;
-    int32_t dpiX;
-    int32_t dpiY;
-    drmModeConnection connection;
-    uint32_t mModeBlobId = 0;
-    float mRefreshRateAsFloat;
-    uint32_t mRefreshRateAsInteger;
-    uint64_t mEdidBlobId = -1;
-  };
-  std::vector<DrmConnector> mConnectors;
-
-  class DrmEventListener : public ::android::Thread {
-   public:
-    DrmEventListener(DrmPresenter& presenter);
-    virtual ~DrmEventListener();
-
-    bool init();
-
-   private:
-    bool threadLoop() final;
-    void eventThreadLoop();
-    void processHotplug(uint64_t timestamp);
-
-    DrmPresenter& mPresenter;
-    ::android::base::unique_fd mEventFd;
-    int mMaxFd;
-    fd_set mMonitoredFds;
-  };
-  ::android::sp<DrmEventListener> mDrmEventListener;
+  std::unique_ptr<DrmEventListener> mDrmEventListener;
 };
 
 }  // namespace aidl::android::hardware::graphics::composer3::impl
-
-#endif

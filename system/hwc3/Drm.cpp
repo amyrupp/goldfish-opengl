@@ -145,8 +145,7 @@ int GetDrmFormatBytesPerPixel(uint32_t drm_format) {
     case DRM_FORMAT_R8:
       return 1;
   }
-  ALOGE("%s: format size unknown %d(%s)", __FUNCTION__, drm_format,
-        GetDrmFormatString(drm_format));
+  ALOGE("%s: format size unknown %d(%s)", __FUNCTION__, drm_format, GetDrmFormatString(drm_format));
   return 8;
 }
 

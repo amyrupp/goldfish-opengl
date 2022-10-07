@@ -84,6 +84,14 @@ LOCAL_SRC_FILES := \
     DisplayConfig.cpp \
     DisplayFinder.cpp \
     Drm.cpp \
+    DrmAtomicRequest.cpp \
+    DrmBuffer.cpp \
+    DrmConnector.cpp \
+    DrmCrtc.cpp \
+    DrmDisplay.cpp \
+    DrmEventListener.cpp \
+    DrmMode.cpp \
+    DrmPlane.cpp \
     DrmPresenter.cpp \
     Gralloc.cpp \
     GuestFrameComposer.cpp \

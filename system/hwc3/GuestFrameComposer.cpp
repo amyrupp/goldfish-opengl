@@ -497,7 +497,7 @@ HWC3::Error GuestFrameComposer::onDisplayCreate(Display* display) {
 
   if (displayId == 0) {
     auto [flushError, flushSyncFd] = mDrmPresenter.flushToDisplay(
-        displayId, *displayInfo.compositionResultDrmBuffer, -1);
+        displayId, displayInfo.compositionResultDrmBuffer, -1);
     if (flushError != HWC3::Error::None) {
       ALOGW(
           "%s: Initial display flush failed. HWComposer assuming that we are "
@@ -889,7 +889,7 @@ HWC3::Error GuestFrameComposer::presentDisplay(
             displayId);
 
   auto [error, fence] = mDrmPresenter.flushToDisplay(
-      displayId, *displayInfo.compositionResultDrmBuffer, -1);
+      displayId, displayInfo.compositionResultDrmBuffer, -1);
   if (error != HWC3::Error::None) {
     ALOGE("%s: display:%" PRIu64 " failed to flush drm buffer" PRIu64,
           __FUNCTION__, displayId);

@@ -587,7 +587,7 @@ HWC3::Error HostFrameComposer::presentDisplay(
         ::android::base::unique_fd fence = displayClientTarget.getFence();
         if (mIsMinigbm) {
           auto [_, flushCompleteFence] = mDrmPresenter->flushToDisplay(
-              displayId, *displayInfo.clientTargetDrmBuffer, fence);
+              displayId, displayInfo.clientTargetDrmBuffer, fence);
 
           *outDisplayFence = std::move(flushCompleteFence);
         } else {
@@ -731,7 +731,7 @@ HWC3::Error HostFrameComposer::presentDisplay(
 
     if (mIsMinigbm) {
       auto [_, fence] = mDrmPresenter->flushToDisplay(
-          displayId, *displayInfo.compositionResultDrmBuffer, -1);
+          displayId, displayInfo.compositionResultDrmBuffer, -1);
       retire_fd = std::move(fence);
     } else {
       int fd;
@@ -762,7 +762,7 @@ HWC3::Error HostFrameComposer::presentDisplay(
         displayClientTarget.getFence();
     if (mIsMinigbm) {
       auto [_, flushFence] = mDrmPresenter->flushToDisplay(
-          displayId, *displayInfo.compositionResultDrmBuffer,
+          displayId, displayInfo.compositionResultDrmBuffer,
           displayClientTargetFence);
       *outDisplayFence = std::move(flushFence);
     } else {
