@@ -155,7 +155,7 @@ HWC3::Error ClientFrameComposer::presentDisplay(
   ::android::base::unique_fd fence = display->getClientTarget().getFence();
 
   auto [flushError, flushCompleteFence] = mDrmPresenter.flushToDisplay(
-        displayId, *displayInfo.clientTargetDrmBuffer, fence);
+        displayId, displayInfo.clientTargetDrmBuffer, fence);
   if (flushError != HWC3::Error::None) {
     ALOGE("%s: display:%" PRIu64 " failed to flush drm buffer" PRIu64,
           __FUNCTION__, displayId);

@@ -30,6 +30,8 @@ using ::android::base::guest::ReadWriteLock;
 namespace aidl::android::hardware::graphics::composer3::impl {
 namespace {
 
+static constexpr const int32_t kUmPerInch = 25400;
+
 uint64_t addressAsUint(int* pointer) {
   return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(pointer));
 }
@@ -73,25 +75,13 @@ HWC3::Error DrmPresenter::init() {
 
   {
     AutoWriteLock lock(mStateMutex);
-    bool initDrmRet = initDrmElementsLocked();
-    if (initDrmRet) {
+    bool success = loadDrmDisplays();
+    if (success) {
       DEBUG_LOG("%s: Successfully initialized DRM backend", __FUNCTION__);
     } else {
       ALOGE("%s: Failed to initialize DRM backend", __FUNCTION__);
       return HWC3::Error::NoResources;
     }
-
-    constexpr const std::size_t kCachedBuffersPerDisplay = 3;
-    std::size_t numDisplays = 0;
-    for (const DrmConnector& connector : mConnectors) {
-      if (connector.connection == DRM_MODE_CONNECTED) {
-        ++numDisplays;
-      }
-    }
-    const std::size_t bufferCacheSize = kCachedBuffersPerDisplay * numDisplays;
-    DEBUG_LOG("%s: initializing DRM buffer cache to size %zu",
-              __FUNCTION__, bufferCacheSize);
-    mBufferCache = std::make_unique<DrmBufferCache>(bufferCacheSize);
   }
 
   mDrmEventListener = ::android::sp<DrmEventListener>::make(*this);
@@ -110,20 +100,16 @@ HWC3::Error DrmPresenter::getDisplayConfigs(std::vector<DisplayConfig>* configs)
 
   configs->clear();
 
-  for (uint32_t i = 0; i < mConnectors.size(); i++) {
-    const auto& connector = mConnectors[i];
-
-    if (connector.connection != DRM_MODE_CONNECTED) {
-      continue;
-    }
+  for (uint32_t i = 0; i < mDisplays.size(); i++) {
+    const auto& display = mDisplays[i];
 
     configs->emplace_back(DisplayConfig{
         .id = i,
-        .width = connector.mMode.hdisplay,
-        .height = connector.mMode.vdisplay,
+        .width = display->getWidth(),
+        .height = display->getHeight(),
         .dpiX = 160, //static_cast<uint32_t>(connector.dpiX),
         .dpiY = 160, //static_cast<uint32_t>(connector.dpiY),
-        .refreshRateHz = connector.mRefreshRateAsInteger,
+        .refreshRateHz = display->getRefreshRateUint(),
     });
   }
 
@@ -140,223 +126,288 @@ HWC3::Error DrmPresenter::unregisterOnHotplugCallback() {
   return HWC3::Error::None;
 }
 
-bool DrmPresenter::initDrmElementsLocked() {
-  drmModeRes* res;
-  static const int32_t kUmPerInch = 25400;
-
-  res = drmModeGetResources(mFd.get());
-  if (res == nullptr) {
-    ALOGE("%s HWC3::Error reading drm resources: %d", __FUNCTION__, errno);
-    mFd.reset();
+template <typename T>
+bool LoadDrmObjectProperties(::android::base::borrowed_fd drmFd,
+                             uint32_t objectId,
+                             uint32_t objectType,
+                             const DrmPropertyMemberMap<T>& objectPropertyMap,
+                             T* object) {
+  auto drmObjectProperties = drmModeObjectGetProperties(drmFd.get(), objectId, objectType);
+  if (!drmObjectProperties) {
+    ALOGE("%s: Failed to get object properties for obj:%d",
+          __FUNCTION__, objectId);
     return false;
   }
 
-  DEBUG_LOG(
-      "drmModeRes count fbs %d crtc %d connector %d encoder %d min w %d max w "
-      "%d min h %d max h %d",
-      res->count_fbs, res->count_crtcs, res->count_connectors,
-      res->count_encoders, res->min_width, res->max_width, res->min_height,
-      res->max_height);
+  for (uint32_t i = 0; i < drmObjectProperties->count_props; ++i) {
+    const uint32_t propertyId = drmObjectProperties->props[i];
 
-  for (uint32_t i = 0; i < res->count_crtcs; i++) {
-    DrmCrtc crtc = {};
-
-    drmModeCrtcPtr c = drmModeGetCrtc(mFd.get(), res->crtcs[i]);
-    crtc.mId = c->crtc_id;
-
-    drmModeObjectPropertiesPtr crtcProps =
-        drmModeObjectGetProperties(mFd.get(), c->crtc_id, DRM_MODE_OBJECT_CRTC);
-
-    for (uint32_t crtcPropsIndex = 0; crtcPropsIndex < crtcProps->count_props;
-         crtcPropsIndex++) {
-      drmModePropertyPtr crtcProp =
-          drmModeGetProperty(mFd.get(), crtcProps->props[crtcPropsIndex]);
-
-      if (!strcmp(crtcProp->name, "OUT_FENCE_PTR")) {
-        crtc.mOutFencePtrPropertyId = crtcProp->prop_id;
-      } else if (!strcmp(crtcProp->name, "ACTIVE")) {
-        crtc.mActivePropertyId = crtcProp->prop_id;
-      } else if (!strcmp(crtcProp->name, "MODE_ID")) {
-        crtc.mModePropertyId = crtcProp->prop_id;
-      }
-
-      drmModeFreeProperty(crtcProp);
+    auto drmObjectProperty = drmModeGetProperty(drmFd.get(), propertyId);
+    if (!drmObjectProperty) {
+      continue;
     }
 
-    drmModeFreeObjectProperties(crtcProps);
+    const std::string propertyName = drmObjectProperty->name;
+    const uint64_t propertyValue = drmObjectProperties->prop_values[i];
 
-    mCrtcs.push_back(crtc);
+    auto it = objectPropertyMap.find(propertyName);
+    if (it != objectPropertyMap.end()) {
+      DEBUG_LOG("%s: object:%" PRIu32 " property:%" PRIu32 " (%s) val:%" PRIu64,
+                __FUNCTION__, objectId, propertyId, propertyName.c_str(), propertyValue);
+
+      auto objectPointerToMember = it->second;
+      object->*objectPointerToMember = DrmProperty(propertyId, propertyValue, propertyName);
+    }
+
+    drmModeFreeProperty(drmObjectProperty);
+
   }
 
-  drmModePlaneResPtr planeRes = drmModeGetPlaneResources(mFd.get());
-  for (uint32_t i = 0; i < planeRes->count_planes; ++i) {
-    DrmPlane plane = {};
-
-    drmModePlanePtr p = drmModeGetPlane(mFd.get(), planeRes->planes[i]);
-    plane.mId = p->plane_id;
-
-    DEBUG_LOG(
-        "%s: plane id: %u crtcid %u fbid %u crtc xy %d %d xy %d %d "
-        "possible ctrcs 0x%x",
-        __FUNCTION__, p->plane_id, p->crtc_id, p->fb_id, p->crtc_x, p->crtc_y,
-        p->x, p->y, p->possible_crtcs);
-
-    drmModeObjectPropertiesPtr planeProps =
-        drmModeObjectGetProperties(mFd.get(), plane.mId, DRM_MODE_OBJECT_PLANE);
-
-    for (uint32_t planePropIndex = 0; planePropIndex < planeProps->count_props;
-         ++planePropIndex) {
-      drmModePropertyPtr planeProp =
-          drmModeGetProperty(mFd.get(), planeProps->props[planePropIndex]);
-
-      if (!strcmp(planeProp->name, "CRTC_ID")) {
-        plane.mCrtcPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "IN_FENCE_FD")) {
-        plane.mInFenceFdPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "FB_ID")) {
-        plane.mFbPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "CRTC_X")) {
-        plane.mCrtcXPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "CRTC_Y")) {
-        plane.mCrtcYPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "CRTC_W")) {
-        plane.mCrtcWPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "CRTC_H")) {
-        plane.mCrtcHPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "SRC_X")) {
-        plane.mSrcXPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "SRC_Y")) {
-        plane.mSrcYPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "SRC_W")) {
-        plane.mSrcWPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "SRC_H")) {
-        plane.mSrcHPropertyId = planeProp->prop_id;
-      } else if (!strcmp(planeProp->name, "type")) {
-        plane.mTypePropertyId = planeProp->prop_id;
-        uint64_t type = planeProp->values[0];
-        switch (type) {
-          case DRM_PLANE_TYPE_OVERLAY:
-            plane.mType = type;
-            DEBUG_LOG("%s: plane %" PRIu32 " is DRM_PLANE_TYPE_OVERLAY",
-                      __FUNCTION__, plane.mId);
-            break;
-          case DRM_PLANE_TYPE_PRIMARY:
-            plane.mType = type;
-            DEBUG_LOG("%s: plane %" PRIu32 " is DRM_PLANE_TYPE_PRIMARY",
-                      __FUNCTION__, plane.mId);
-            break;
-          default:
-            break;
-        }
-      }
-
-      drmModeFreeProperty(planeProp);
-    }
-
-    drmModeFreeObjectProperties(planeProps);
-
-    bool isPrimaryOrOverlay = plane.mType == DRM_PLANE_TYPE_OVERLAY ||
-                              plane.mType == DRM_PLANE_TYPE_PRIMARY;
-    if (isPrimaryOrOverlay) {
-      for (uint32_t j = 0; j < mCrtcs.size(); j++) {
-        if ((0x1 << j) & p->possible_crtcs) {
-          DEBUG_LOG("%s: plane %" PRIu32 " compatible with crtc mask %" PRIu32,
-                    __FUNCTION__, plane.mId, p->possible_crtcs);
-          if (mCrtcs[j].mPlaneId == -1) {
-            mCrtcs[j].mPlaneId = plane.mId;
-            DEBUG_LOG("%s: plane %" PRIu32 " associated with crtc %" PRIu32,
-                      __FUNCTION__, plane.mId, j);
-            break;
-          }
-        }
-      }
-    }
-
-    drmModeFreePlane(p);
-    mPlanes[plane.mId] = plane;
-  }
-  drmModeFreePlaneResources(planeRes);
-
-  for (uint32_t i = 0; i < res->count_connectors; ++i) {
-    DrmConnector connector = {};
-    connector.mId = res->connectors[i];
-
-    {
-      drmModeObjectPropertiesPtr connectorProps = drmModeObjectGetProperties(
-          mFd.get(), connector.mId, DRM_MODE_OBJECT_CONNECTOR);
-
-      for (uint32_t connectorPropIndex = 0;
-           connectorPropIndex < connectorProps->count_props;
-           ++connectorPropIndex) {
-        drmModePropertyPtr connectorProp = drmModeGetProperty(
-            mFd.get(), connectorProps->props[connectorPropIndex]);
-        if (!strcmp(connectorProp->name, "CRTC_ID")) {
-          connector.mCrtcPropertyId = connectorProp->prop_id;
-        } else if (!strcmp(connectorProp->name, "EDID")) {
-          connector.mEdidBlobId =
-              connectorProps->prop_values[connectorPropIndex];
-        }
-        drmModeFreeProperty(connectorProp);
-      }
-
-      drmModeFreeObjectProperties(connectorProps);
-    }
-    {
-      drmModeConnector* c = drmModeGetConnector(mFd.get(), connector.mId);
-      if (c == nullptr) {
-        ALOGE("%s: Failed to get connector %" PRIu32 ": %d", __FUNCTION__,
-              connector.mId, errno);
-        return false;
-      }
-      connector.connection = c->connection;
-      if (c->count_modes > 0) {
-        memcpy(&connector.mMode, &c->modes[0], sizeof(drmModeModeInfo));
-        drmModeCreatePropertyBlob(mFd.get(), &connector.mMode,
-                                  sizeof(connector.mMode),
-                                  &connector.mModeBlobId);
-
-        // Dots per 1000 inches
-        connector.dpiX =
-            c->mmWidth ? (c->modes[0].hdisplay * kUmPerInch) / (c->mmWidth)
-                       : -1;
-        // Dots per 1000 inches
-        connector.dpiY =
-            c->mmHeight ? (c->modes[0].vdisplay * kUmPerInch) / (c->mmHeight)
-                        : -1;
-      }
-      DEBUG_LOG("%s connector %" PRIu32 " dpiX %" PRIi32 " dpiY %" PRIi32
-                " connection %d",
-                __FUNCTION__, connector.mId, connector.dpiX, connector.dpiY,
-                connector.connection);
-
-      drmModeFreeConnector(c);
-
-      connector.mRefreshRateAsFloat =
-          1000.0f * connector.mMode.clock /
-          ((float)connector.mMode.vtotal * (float)connector.mMode.htotal);
-      connector.mRefreshRateAsInteger =
-          (uint32_t)(connector.mRefreshRateAsFloat + 0.5f);
-    }
-
-    mConnectors.push_back(connector);
-  }
-
-  drmModeFreeResources(res);
+  drmModeFreeObjectProperties(drmObjectProperties);
   return true;
 }
 
-void DrmPresenter::resetDrmElementsLocked() {
-  for (auto& c : mConnectors) {
-    if (c.mModeBlobId) {
-      if (drmModeDestroyPropertyBlob(mFd.get(), c.mModeBlobId)) {
-        ALOGE("%s: Error destroy PropertyBlob %" PRIu32, __func__,
-              c.mModeBlobId);
-      }
-    }
+std::unique_ptr<DrmPlane> DrmPlane::create(::android::base::borrowed_fd drmFd,
+                                           uint32_t planeId) {
+  std::unique_ptr<DrmPlane> plane(new DrmPlane(planeId));
+
+  DEBUG_LOG("%s: Loading properties for DRM plane:%" PRIu32, __FUNCTION__, planeId);
+  if (!LoadDrmObjectProperties(drmFd, planeId, DRM_MODE_OBJECT_PLANE, GetPropertiesMap(), plane.get())) {
+    ALOGE("%s: Failed to load plane properties.", __FUNCTION__);
+    return nullptr;
   }
-  mConnectors.clear();
-  mCrtcs.clear();
-  mPlanes.clear();
+
+  drmModePlanePtr drmPlane = drmModeGetPlane(drmFd.get(), planeId);
+  plane->mPossibleCrtcsMask = drmPlane->possible_crtcs;
+  drmModeFreePlane(drmPlane);
+
+  return plane;
+}
+
+bool DrmPlane::isPrimary() const {
+  return mType.getValue() == DRM_PLANE_TYPE_PRIMARY;
+}
+
+bool DrmPlane::isOverlay() const {
+  return mType.getValue() == DRM_PLANE_TYPE_OVERLAY;
+}
+
+bool DrmPlane::isCompatibleWith(const DrmCrtc& crtc) {
+  return ((0x1 << crtc.mIndexInResourcesArray) & mPossibleCrtcsMask);
+}
+
+std::unique_ptr<DrmCrtc> DrmCrtc::create(::android::base::borrowed_fd drmFd,
+                                         uint32_t crtcId,
+                                         uint32_t crtcIndexInResourcesArray) {
+  std::unique_ptr<DrmCrtc> crtc(new DrmCrtc(crtcId, crtcIndexInResourcesArray));
+
+  DEBUG_LOG("%s: Loading properties for crtc:%" PRIu32, __FUNCTION__, crtcId);
+  if (!LoadDrmObjectProperties(drmFd, crtcId, DRM_MODE_OBJECT_CRTC, GetPropertiesMap(), crtc.get())) {
+    ALOGE("%s: Failed to load crtc properties.", __FUNCTION__);
+    return nullptr;
+  }
+
+  return crtc;
+}
+
+std::unique_ptr<DrmMode> DrmMode::create(::android::base::borrowed_fd drmFd,
+                                         const drmModeModeInfo& info) {
+  uint32_t blobId = 0;
+
+  int ret = drmModeCreatePropertyBlob(drmFd.get(), &info, sizeof(info), &blobId);
+  if (ret != 0) {
+    ALOGE("%s: Failed to create mode blob: %s.", __FUNCTION__, strerror(errno));
+    return nullptr;
+  }
+
+  return std::unique_ptr<DrmMode>(new DrmMode(info, blobId));
+}
+
+DrmMode::~DrmMode() {
+  // TODO: don't leak the blob.
+}
+
+std::unique_ptr<DrmConnector> DrmConnector::create(::android::base::borrowed_fd drmFd,
+                                                   uint32_t connectorId) {
+  std::unique_ptr<DrmConnector> connector(new DrmConnector(connectorId));
+
+  if (!LoadDrmObjectProperties(drmFd, connectorId, DRM_MODE_OBJECT_CONNECTOR, GetPropertiesMap(), connector.get())) {
+    ALOGE("%s: Failed to load connector properties.", __FUNCTION__);
+    return nullptr;
+  }
+
+  if (!connector->update(drmFd)) {
+    return nullptr;
+  }
+
+  return connector;
+}
+
+bool DrmConnector::update(::android::base::borrowed_fd drmFd) {
+  DEBUG_LOG("%s: Loading properties for connector:%" PRIu32, __FUNCTION__, mId);
+
+  drmModeConnector* drmConnector = drmModeGetConnector(drmFd.get(), mId);
+  if (!drmConnector) {
+    ALOGE("%s: Failed to load connector.", __FUNCTION__);
+    return false;
+  }
+
+  mStatus = drmConnector->connection;
+
+  mModes.clear();
+  for (uint32_t i = 0; i < drmConnector->count_modes; i++) {
+    auto mode = DrmMode::create(drmFd, drmConnector->modes[i]);
+    if (!mode) {
+      ALOGE("%s: Failed to create mode for connector.", __FUNCTION__);
+      return false;
+    }
+
+    mModes.push_back(std::move(mode));
+  }
+
+  mWidthMillimeters = drmConnector->mmWidth;
+  mHeightMillimeters = drmConnector->mmHeight;
+
+  drmModeFreeConnector(drmConnector);
+
+  return true;
+}
+
+uint32_t DrmConnector::getWidth() const {
+  if (mModes.empty()) {
+    return 0;
+  }
+  return mModes[0]->hdisplay;
+}
+
+uint32_t DrmConnector::getHeight() const {
+  if (mModes.empty()) {
+    return 0;
+  }
+  return mModes[0]->vdisplay;
+}
+
+int32_t DrmConnector::getDpiX() const {
+  if (mModes.empty()) {
+    return -1;
+  }
+
+  const auto& mode = mModes[0];
+  if (mWidthMillimeters) {
+    return (mode->hdisplay * kUmPerInch) / mWidthMillimeters;
+  }
+
+  return -1;
+}
+
+int32_t DrmConnector::getDpiY() const {
+  if (mModes.empty()) {
+    return -1;
+  }
+
+  const auto& mode = mModes[0];
+  if (mHeightMillimeters) {
+    return (mode->hdisplay * kUmPerInch) / mHeightMillimeters;
+  }
+
+  return -1;
+}
+
+float DrmConnector::getRefreshRate() const {
+  if (!mModes.empty()) {
+    const auto& mode = mModes[0];
+    return 1000.0f * mode->clock / ((float)mode->vtotal * (float)mode->htotal);
+  }
+
+  return -1.0f;
+}
+
+bool DrmPresenter::loadDrmDisplays() {
+  DEBUG_LOG("%s", __FUNCTION__);
+
+  std::vector<std::unique_ptr<DrmCrtc>> crtcs;
+  std::vector<std::unique_ptr<DrmConnector>> connectors;
+  std::vector<std::unique_ptr<DrmPlane>> planes;
+
+  drmModePlaneResPtr drmPlaneResources = drmModeGetPlaneResources(mFd.get());
+  for (uint32_t i = 0; i < drmPlaneResources->count_planes; ++i) {
+    const uint32_t planeId = drmPlaneResources->planes[i];
+
+    auto crtc = DrmPlane::create(mFd, planeId);
+    if (!crtc) {
+      ALOGE("%s: Failed to create DRM CRTC.", __FUNCTION__);
+      return false;
+    }
+
+    planes.emplace_back(std::move(crtc));
+  }
+  drmModeFreePlaneResources(drmPlaneResources);
+
+  drmModeRes* drmResources = drmModeGetResources(mFd.get());
+  for (uint32_t crtcIndex = 0; crtcIndex < drmResources->count_crtcs; crtcIndex++) {
+    const uint32_t crtcId = drmResources->crtcs[crtcIndex];
+
+    auto crtc = DrmCrtc::create(mFd, crtcId, crtcIndex);
+    if (!crtc) {
+      ALOGE("%s: Failed to create DRM CRTC.", __FUNCTION__);
+      return false;
+    }
+
+    crtcs.emplace_back(std::move(crtc));
+  }
+
+  for (uint32_t i = 0; i < drmResources->count_connectors; ++i) {
+    const uint32_t connectorId = drmResources->connectors[i];
+
+    auto connector = DrmConnector::create(mFd, connectorId);
+    if (!connector) {
+      ALOGE("%s: Failed to create DRM CRTC.", __FUNCTION__);
+      return false;
+    }
+
+    connectors.emplace_back(std::move(connector));
+  }
+
+  drmModeFreeResources(drmResources);
+
+  if (crtcs.size() != connectors.size()) {
+    ALOGE("%s: Failed assumption mCrtcs.size():%zu equals mConnectors.size():%zu",
+          __FUNCTION__, crtcs.size(), connectors.size());
+    return false;
+  }
+
+  for (uint32_t i = 0; i < crtcs.size(); i++) {
+    std::unique_ptr<DrmCrtc> crtc = std::move(crtcs[i]);
+    std::unique_ptr<DrmConnector> connector = std::move(connectors[i]);
+
+    auto planeIt = std::find_if(planes.begin(),
+                                planes.end(),
+                                [&](const std::unique_ptr<DrmPlane>& plane) {
+                                  if (!plane->isOverlay() && !plane->isPrimary()) {
+                                    return false;
+                                  }
+                                  return plane->isCompatibleWith(*crtc);
+                                });
+    if (planeIt == planes.end()) {
+      ALOGE("%s: Failed to find plane for display:%" PRIu32, __FUNCTION__, i);
+      return false;
+    }
+
+    std::unique_ptr<DrmPlane> plane = std::move(*planeIt);
+    planes.erase(planeIt);
+
+    auto display = DrmDisplay::create(i,
+                                      mFd,
+                                      std::move(crtc),
+                                      std::move(connector),
+                                      std::move(plane));
+    if (!display) {
+      return false;
+    }
+    mDisplays.push_back(std::move(display));
+  }
+
+  return true;
 }
 
 std::tuple<HWC3::Error, std::shared_ptr<DrmBuffer>> DrmPresenter::create(
@@ -373,12 +424,6 @@ std::tuple<HWC3::Error, std::shared_ptr<DrmBuffer>> DrmPresenter::create(
     ALOGE("%s: drmPrimeFDToHandle failed: %s (errno %d)", __FUNCTION__,
           strerror(errno), errno);
     return std::make_tuple(HWC3::Error::NoResources, nullptr);
-  }
-
-  auto drmBufferPtr = mBufferCache->get(primeHandle);
-  if (drmBufferPtr != nullptr) {
-    return std::make_tuple(HWC3::Error::None,
-                           std::shared_ptr<DrmBuffer>(*drmBufferPtr));
   }
 
   auto buffer = std::shared_ptr<DrmBuffer>(new DrmBuffer(*this));
@@ -408,8 +453,6 @@ std::tuple<HWC3::Error, std::shared_ptr<DrmBuffer>> DrmPresenter::create(
   DEBUG_LOG("%s: created framebuffer:%" PRIu32, __FUNCTION__, framebuffer);
   buffer->mDrmFramebuffer = framebuffer;
 
-  mBufferCache->set(primeHandle, std::shared_ptr<DrmBuffer>(buffer));
-
   return std::make_tuple(HWC3::Error::None,
                          std::shared_ptr<DrmBuffer>(buffer));
 }
@@ -433,210 +476,303 @@ HWC3::Error DrmPresenter::destroyDrmFramebuffer(DrmBuffer* buffer) {
             strerror(errno), errno);
       return HWC3::Error::NoResources;
     }
-
-    mBufferCache->remove(buffer->mPlaneHandles[0]);
   }
 
   return HWC3::Error::None;
 }
 
+bool DrmDisplay::onConnect(::android::base::borrowed_fd drmFd) {
+  DEBUG_LOG("%s: display:%" PRIu32, __FUNCTION__, mId);
+
+  auto request = DrmAtomicRequest::create();
+  if (!request) {
+    ALOGE("%s: display:%" PRIu32 " failed to create atomic request.", __FUNCTION__, mId);
+    return false;
+  }
+
+  bool okay = true;
+  okay &= request->Set(mConnector->getId(),
+                       mConnector->getCrtcProperty(),
+                       mCrtc->getId());
+  okay &= request->Set(mCrtc->getId(),
+                       mCrtc->getActiveProperty(),
+                       1);
+  okay &= request->Set(mCrtc->getId(),
+                       mCrtc->getModeProperty(),
+                       mConnector->getDefaultMode()->getBlobId());
+
+  okay &= request->Commit(drmFd);
+  if (!okay) {
+    ALOGE("%s: display:%" PRIu32 " failed to set mode.", __FUNCTION__, mId);
+    return false;
+  }
+
+  return true;
+}
+
+bool DrmDisplay::onDisconnect(::android::base::borrowed_fd drmFd) {
+  DEBUG_LOG("%s: display:%" PRIu32, __FUNCTION__, mId);
+
+  auto request = DrmAtomicRequest::create();
+  if (!request) {
+    ALOGE("%s: display:%" PRIu32 " failed to create atomic request.", __FUNCTION__, mId);
+    return false;
+  }
+
+  bool okay = true;
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcProperty(),
+                       0);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getFbProperty(),
+                       0);
+
+  okay &= request->Commit(drmFd);
+  if (!okay) {
+    ALOGE("%s: display:%" PRIu32 " failed to set mode", __FUNCTION__, mId);
+  }
+
+  mPreviousBuffer.reset();
+
+  return okay;
+}
+
+DrmHotplugChange DrmDisplay::checkAndHandleHotplug(::android::base::borrowed_fd drmFd) {
+  DEBUG_LOG("%s: display:%" PRIu32, __FUNCTION__, mId);
+
+  const bool oldConnected = mConnector->isConnected();
+  mConnector->update(drmFd);
+  const bool newConnected = mConnector->isConnected();
+
+  if (oldConnected == newConnected) {
+    return DrmHotplugChange::kNoChange;
+  }
+
+  if (newConnected) {
+    ALOGI("%s: display:%" PRIu32 " was connected.", __FUNCTION__, mId);
+    if (!onConnect(drmFd)) {
+      ALOGE("%s: display:%" PRIu32 " failed to connect.", __FUNCTION__, mId);
+    }
+    return DrmHotplugChange::kConnected;
+  } else {
+    ALOGI("%s: display:%" PRIu32 " was disconnected.", __FUNCTION__, mId);
+    if (!onDisconnect(drmFd)) {
+      ALOGE("%s: display:%" PRIu32 " failed to disconnect.", __FUNCTION__, mId);
+    }
+    return DrmHotplugChange::kDisconnected;
+  }
+}
+
 bool DrmPresenter::handleHotplug() {
-  std::vector<DrmConnector> oldConnectors(mConnectors);
-  {
-    AutoReadLock lock(mStateMutex);
-    oldConnectors.assign(mConnectors.begin(), mConnectors.end());
-  }
-  {
-    AutoWriteLock lock(mStateMutex);
-    resetDrmElementsLocked();
-    if (!initDrmElementsLocked()) {
-      ALOGE(
-          "%s: failed to initialize drm elements during hotplug. Displays may "
-          "not function correctly!",
-          __FUNCTION__);
-      return false;
+  AutoWriteLock lock(mStateMutex);
+
+  for (auto& display : mDisplays) {
+    auto change = display->checkAndHandleHotplug(mFd);
+    if (change == DrmHotplugChange::kNoChange) {
+      continue;
     }
+
+    if (mHotplugCallback) {
+      const bool connected = (change == DrmHotplugChange::kConnected);
+      (*mHotplugCallback)(connected,                      //
+                          display->getId(),               //
+                          display->getWidth(),            //
+                          display->getHeight(),           //
+                          display->getDpiX(),             //
+                          display->getDpiY(),             //
+                          display->getRefreshRateUint());
+    }
+
   }
 
-  AutoReadLock lock(mStateMutex);
-  for (int i = 0; i < mConnectors.size(); i++) {
-    bool changed =
-        oldConnectors[i].dpiX != mConnectors[i].dpiX ||
-        oldConnectors[i].dpiY != mConnectors[i].dpiY ||
-        oldConnectors[i].connection != mConnectors[i].connection ||
-        oldConnectors[i].mMode.hdisplay != mConnectors[i].mMode.hdisplay ||
-        oldConnectors[i].mMode.vdisplay != mConnectors[i].mMode.vdisplay;
-    if (changed) {
-      if (i == 0) {
-        ALOGE(
-            "%s: Ignoring changes to display:0 which is not configurable by "
-            "multi-display interface.",
-            __FUNCTION__);
-        continue;
-      }
+  return true;
+}
 
-      const bool connected =
-          mConnectors[i].connection == DRM_MODE_CONNECTED ? true : false;
-      if (mHotplugCallback) {
-        (*mHotplugCallback)(connected,                      //
-                            i,                              //
-                            mConnectors[i].mMode.hdisplay,  //
-                            mConnectors[i].mMode.vdisplay,  //
-                            mConnectors[i].dpiX,            //
-                            mConnectors[i].dpiY,            //
-                            mConnectors[i].mRefreshRateAsInteger);
-      }
-    }
+std::unique_ptr<DrmAtomicRequest> DrmAtomicRequest::create() {
+  drmModeAtomicReqPtr request = drmModeAtomicAlloc();
+  if (!request) {
+    return nullptr;
+  }
+
+  return std::unique_ptr<DrmAtomicRequest>(new DrmAtomicRequest(request));
+}
+
+DrmAtomicRequest::~DrmAtomicRequest() {
+  if (mRequest) {
+    drmModeAtomicFree(mRequest);
+  }
+}
+
+bool DrmAtomicRequest::Set(uint32_t objectId, const DrmProperty& prop, uint64_t value) {
+  int ret = drmModeAtomicAddProperty(mRequest, objectId, prop.getId(), value);
+  if (ret < 0) {
+    ALOGE("%s: failed to set atomic request property %s to %" PRIu64 ": %s",
+          __FUNCTION__, prop.getName().c_str(), value, strerror(errno));
+    return false;
   }
   return true;
 }
 
+bool DrmAtomicRequest::Commit(::android::base::borrowed_fd drmFd) {
+  constexpr const uint32_t kCommitFlags = DRM_MODE_ATOMIC_ALLOW_MODESET;
+
+  int ret = drmModeAtomicCommit(drmFd.get(), mRequest, kCommitFlags, 0);
+  if (ret) {
+    ALOGE("%s:%d: atomic commit failed: %s\n", __FUNCTION__, __LINE__,
+          strerror(errno));
+    return false;
+  }
+
+  return true;
+}
+
+std::unique_ptr<DrmDisplay> DrmDisplay::create(uint32_t id,
+                                               ::android::base::borrowed_fd drmFd,
+                                               std::unique_ptr<DrmCrtc> crtc,
+                                               std::unique_ptr<DrmConnector> connector,
+                                               std::unique_ptr<DrmPlane> plane) {
+  if (!crtc) {
+    ALOGE("%s: invalid crtc.", __FUNCTION__);
+    return nullptr;
+  }
+  if (!connector) {
+    ALOGE("%s: invalid connector.", __FUNCTION__);
+    return nullptr;
+  }
+  if (!plane) {
+    ALOGE("%s: invalid plane.", __FUNCTION__);
+    return nullptr;
+  }
+
+  if (connector->isConnected()) {
+    auto request = DrmAtomicRequest::create();
+    if (!request) {
+      ALOGE("%s: failed to create atomic request.", __FUNCTION__);
+      return nullptr;
+    }
+
+    bool okay = true;
+    okay &= request->Set(connector->getId(),
+                         connector->getCrtcProperty(),
+                         crtc->getId());
+    okay &= request->Set(crtc->getId(),
+                         crtc->getActiveProperty(),
+                         1);
+    okay &= request->Set(crtc->getId(),
+                         crtc->getModeProperty(),
+                         connector->getDefaultMode()->getBlobId());
+    okay &= request->Commit(drmFd);
+    if (!okay) {
+      ALOGE("%s: failed to set display mode.", __FUNCTION__);
+      return nullptr;
+    }
+  }
+
+  return std::unique_ptr<DrmDisplay>(
+    new DrmDisplay(id,
+                   std::move(crtc),
+                   std::move(connector),
+                   std::move(plane)));
+}
+
+std::tuple<HWC3::Error, ::android::base::unique_fd> DrmDisplay::flush(
+      ::android::base::borrowed_fd drmFd,
+      ::android::base::borrowed_fd inSyncFd,
+      const std::shared_ptr<DrmBuffer>& buffer) {
+  std::unique_ptr<DrmAtomicRequest> request = DrmAtomicRequest::create();
+  if (!request) {
+    ALOGE("%s: failed to create atomic request.", __FUNCTION__);
+    return std::make_tuple(HWC3::Error::NoResources, ::android::base::unique_fd());
+  }
+
+  int flushFenceFd = -1;
+
+  bool okay = true;
+  okay &= request->Set(mCrtc->getId(),
+                       mCrtc->getOutFenceProperty(),
+                       addressAsUint(&flushFenceFd));
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcProperty(),
+                       mCrtc->getId());
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getInFenceProperty(),
+                       inSyncFd.get());
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getFbProperty(),
+                       *buffer->mDrmFramebuffer);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcXProperty(),
+                       0);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcYProperty(),
+                       0);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcWProperty(),
+                       buffer->mWidth);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getCrtcHProperty(),
+                       buffer->mHeight);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getSrcXProperty(),
+                       0);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getSrcYProperty(),
+                       0);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getSrcWProperty(),
+                       buffer->mWidth << 16);
+  okay &= request->Set(mPlane->getId(),
+                       mPlane->getSrcHProperty(),
+                       buffer->mHeight << 16);
+
+  okay &= request->Commit(drmFd);
+  if (!okay) {
+    ALOGE("%s: failed to flush to display.", __FUNCTION__);
+    return std::make_tuple(HWC3::Error::NoResources, ::android::base::unique_fd());
+  }
+
+  mPreviousBuffer = buffer;
+
+  DEBUG_LOG("%s: submitted atomic update, flush fence:%d\n", __FUNCTION__, flushFenceFd);
+  return std::make_tuple(HWC3::Error::None, ::android::base::unique_fd(flushFenceFd));
+}
+
 std::tuple<HWC3::Error, ::android::base::unique_fd>
-DrmPresenter::flushToDisplay(int display, const DrmBuffer& buffer,
+DrmPresenter::flushToDisplay(int displayId,
+                             const std::shared_ptr<DrmBuffer>& buffer,
                              ::android::base::borrowed_fd inSyncFd) {
   ATRACE_CALL();
 
-  if (!buffer.mDrmFramebuffer) {
+  if (!buffer->mDrmFramebuffer) {
     ALOGE("%s: failed, no framebuffer created.", __FUNCTION__);
     return std::make_tuple(HWC3::Error::NoResources,
                            ::android::base::unique_fd());
   }
 
   AutoReadLock lock(mStateMutex);
-
-  DrmConnector& connector = mConnectors[display];
-  DrmCrtc& crtc = mCrtcs[display];
-
-  HWC3::Error error = HWC3::Error::None;
-
-  drmModeAtomicReqPtr pset = drmModeAtomicAlloc();
-
-  int ret;
-
-  if (!crtc.mDidSetCrtc) {
-    DEBUG_LOG("%s: Setting crtc.\n", __FUNCTION__);
-    ret = drmModeAtomicAddProperty(pset, crtc.mId, crtc.mActivePropertyId, 1);
-    if (ret < 0) {
-      ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-    }
-    ret = drmModeAtomicAddProperty(pset, crtc.mId, crtc.mModePropertyId,
-                                   connector.mModeBlobId);
-    if (ret < 0) {
-      ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-    }
-    ret = drmModeAtomicAddProperty(pset, connector.mId,
-                                   connector.mCrtcPropertyId, crtc.mId);
-    if (ret < 0) {
-      ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-    }
-
-    crtc.mDidSetCrtc = true;
-  } else {
-    DEBUG_LOG("%s: Already set crtc\n", __FUNCTION__);
-  }
-
-  int flushFenceFd = -1;
-  ret = drmModeAtomicAddProperty(pset, crtc.mId, crtc.mOutFencePtrPropertyId,
-                                 addressAsUint(&flushFenceFd));
-  if (ret < 0) {
-    ALOGE("%s:%d: set OUT_FENCE_PTR failed %d errno %d\n", __FUNCTION__,
-          __LINE__, ret, errno);
-  }
-
-  if (crtc.mPlaneId == -1) {
-    ALOGE("%s:%d: no plane available for crtc id %" PRIu32, __FUNCTION__,
-          __LINE__, crtc.mId);
-    return std::make_tuple(HWC3::Error::NoResources,
-                           ::android::base::unique_fd());
-  }
-
-  DrmPlane& plane = mPlanes[crtc.mPlaneId];
-
-  DEBUG_LOG("%s: set plane: plane id %d crtc id %d fbid %d bo w h %d %d\n",
-            __FUNCTION__, plane.mId, crtc.mId, *buffer.mDrmFramebuffer,
-            buffer.mWidth, buffer.mHeight);
-
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mCrtcPropertyId,
-                                 crtc.mId);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mInFenceFdPropertyId,
-                                 inSyncFd.get());
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mFbPropertyId,
-                                 *buffer.mDrmFramebuffer);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mCrtcXPropertyId, 0);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mCrtcYPropertyId, 0);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mCrtcWPropertyId,
-                                 buffer.mWidth);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mCrtcHPropertyId,
-                                 buffer.mHeight);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mSrcXPropertyId, 0);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mSrcYPropertyId, 0);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mSrcWPropertyId,
-                                 buffer.mWidth << 16);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-  ret = drmModeAtomicAddProperty(pset, plane.mId, plane.mSrcHPropertyId,
-                                 buffer.mHeight << 16);
-  if (ret < 0) {
-    ALOGE("%s:%d: failed: %s\n", __FUNCTION__, __LINE__, strerror(errno));
-  }
-
-  constexpr const uint32_t kCommitFlags = DRM_MODE_ATOMIC_ALLOW_MODESET;
-  ret = drmModeAtomicCommit(mFd.get(), pset, kCommitFlags, 0);
-
-  if (ret) {
-    ALOGE("%s:%d: atomic commit failed: %s\n", __FUNCTION__, __LINE__,
-          strerror(errno));
-    error = HWC3::Error::NoResources;
-    flushFenceFd = -1;
-  }
-
-  if (pset) {
-    drmModeAtomicFree(pset);
-  }
-
-  DEBUG_LOG("%s: flush fence:%d\n", __FUNCTION__, flushFenceFd);
-  return std::make_tuple(error, ::android::base::unique_fd(flushFenceFd));
+  return mDisplays[displayId]->flush(mFd, inSyncFd, buffer);
 }
 
-std::optional<std::vector<uint8_t>> DrmPresenter::getEdid(uint32_t id) {
-  AutoReadLock lock(mStateMutex);
+std::optional<std::vector<uint8_t>> DrmDisplay::getEdid(::android::base::borrowed_fd drmFd) const {
+  DEBUG_LOG("%s: display:%" PRIu32, __FUNCTION__, mId);
 
-  if (mConnectors[id].mEdidBlobId == -1) {
-    DEBUG_LOG("%s: EDID not supported", __func__);
+  if (!mConnector) {
+    ALOGE("%s: display:%" PRIu32 " is missing connector.", __FUNCTION__, mId);
     return std::nullopt;
   }
-  drmModePropertyBlobPtr blob =
-      drmModeGetPropertyBlob(mFd.get(), mConnectors[id].mEdidBlobId);
+
+  const DrmProperty& edidProp = mConnector->getEdidProperty();
+  if (edidProp.getId() == -1) {
+    ALOGW("%s: display:%" PRIu32 " does not have EDID.", __FUNCTION__, mId);
+    return std::nullopt;
+  }
+
+  const uint64_t edidBlobId = edidProp.getValue();
+
+  auto blob = drmModeGetPropertyBlob(drmFd.get(), edidBlobId);
   if (!blob) {
-    ALOGE("%s: fail to read EDID from DRM", __func__);
+    ALOGE("%s: display:%" PRIu32 " failed to read EDID blob (%" PRIu64 "): %s",
+          __FUNCTION__, mId, edidBlobId, strerror(errno));
     return std::nullopt;
   }
 
@@ -647,6 +783,17 @@ std::optional<std::vector<uint8_t>> DrmPresenter::getEdid(uint32_t id) {
   drmModeFreePropertyBlob(blob);
 
   return edid;
+}
+
+std::optional<std::vector<uint8_t>> DrmPresenter::getEdid(uint32_t displayId) {
+  AutoReadLock lock(mStateMutex);
+
+  if (displayId >= mDisplays.size()) {
+    DEBUG_LOG("%s: invalid display:%" PRIu32, __FUNCTION__, displayId);
+    return std::nullopt;
+  }
+
+  return mDisplays[displayId]->getEdid(mFd);
 }
 
 DrmBuffer::DrmBuffer(DrmPresenter& DrmPresenter)
@@ -692,10 +839,6 @@ bool DrmPresenter::DrmEventListener::threadLoop() {
     ret = select(mMaxFd + 1, &mMonitoredFds, NULL, NULL, NULL);
   } while (ret == -1 && errno == EINTR);
 
-  // if (FD_ISSET(mPresenter.mFd, &mFds)) {
-  //   TODO: handle drm related events
-  // }
-
   if (FD_ISSET(mEventFd.get(), &mMonitoredFds)) {
     eventThreadLoop();
   }
@@ -737,14 +880,10 @@ void DrmPresenter::DrmEventListener::eventThreadLoop() {
     }
 
     if (drmEvent && hotplugEvent) {
-      processHotplug(timestamp);
+      ALOGD("DrmEventListener detected hotplug event %" PRIu64, timestamp);
+      mPresenter.handleHotplug();
     }
   }
-}
-
-void DrmPresenter::DrmEventListener::processHotplug(uint64_t timestamp) {
-  ALOGD("DrmEventListener detected hotplug event %" PRIu64, timestamp);
-  mPresenter.handleHotplug();
 }
 
 }  // namespace aidl::android::hardware::graphics::composer3::impl
