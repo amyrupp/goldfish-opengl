@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e208a2c_437f4d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-07T17:55:51Z",
+      "side": 1,
+      "message": "Following CL has Presubmit +2 containing these changes and this patchset passed presubmits earlier.",
+      "revId": "32d3d1c565ed9e12b04a917ab964fe40d5a6776d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
