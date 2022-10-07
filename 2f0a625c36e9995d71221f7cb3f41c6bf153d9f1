@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a5435a_863c5bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-07T17:57:49Z",
+      "side": 1,
+      "message": "PS 13 passed Presubmits. Trivial difference in gfxstream-protocols resulted in no change to actual generated code.",
+      "revId": "2f0a625c36e9995d71221f7cb3f41c6bf153d9f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
