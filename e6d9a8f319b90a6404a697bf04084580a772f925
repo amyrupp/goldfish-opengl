@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708d0f75_6a007e65",
+        "filename": "android-emu/android/base/AndroidHealthMonitor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-12T16:50:46Z",
+      "side": 1,
+      "message": "nit: use `1\u0027000\u0027000LL` to make the number of digits clearer.",
+      "range": {
+        "startLine": 123,
+        "startChar": 41,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "e6d9a8f319b90a6404a697bf04084580a772f925",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
