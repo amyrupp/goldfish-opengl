@@ -52,6 +52,24 @@
       "parentUuid": "c1d02b42_d7f7bd80",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d577295a_aaf2a00a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-14T19:27:16Z",
+      "side": 1,
+      "message": "I agree we could use a compiler flag to disable our current watchdog, but I still think it\u0027s more beneficial to have it always on in production ATM. The best use of the macro to disable it IMO is just during the development when the logs are spamming.\n\nThe watchdog on the host is proved in practice to efficiently catch dead locks in ASG/Vulkan decoder in the field. And that\u0027s the reason why we only add the watchdog around ASG/Vulkan encoder instead of goldfish pipe or GLES encoder.\n\nThe guest side watchdog is added to investigate why the host will receive invalid packets(packets with length \u003c 8 or 2 packets with identical sequence numbers).\n\n\u003e Also, even with Android, the HealthMonitor seems to be most useful when you have integrated with some collection server + vulkan-decoder on the host. Some projects don\u0027t have the collection server just yet.\n\nWe don\u0027t have guest side metrics collect mechanism as well, so we we rely on logs, and the QA/users to upload the logs manually.\n\n\u003e Also, vendors often have gpu watchdogs at lower-level in their stack anyways.\n\nThe watchdog is added to catch bugs in ASG/Vulkan codec not the actual hardware hang or the host driver hang.\n\nOn the performance side, I believe our current implementation only adds watchdog on paths where we actually flush the stream, e.g. we don\u0027t enable it for the guest only command buffer encoder[1], and in ASG we only add a watchdog inside a `ensureTypeXFinished` function, when `ensureTypeXFinished` is called[2]. The only exception is the ping function.\n\n[1] http://cs/android/device/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp?l\u003d232: note that we don\u0027t pass any `HealthMonitor` to the ctor of this `VkEncoder`, so the watchdog won\u0027t work for them.\n[2] https://r.android.com/c/device/generic/goldfish-opengl/+/2239857/15/system/OpenglSystemCommon/AddressSpaceStream.cpp",
+      "parentUuid": "8a74bfe4_65c5763e",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
