@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3001a3_cc551f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-14T18:08:53Z",
+      "side": 1,
+      "message": "Verified on my machine, the crash at exit time doesn\u0027t happen.",
+      "revId": "77bd593c7de1543f357459002bdbd22ab8a4f42c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
