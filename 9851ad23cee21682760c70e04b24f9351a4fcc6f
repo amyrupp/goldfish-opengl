@@ -106,6 +106,24 @@
       "parentUuid": "d577295a_aaf2a00a",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc03b95_b9ca3b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-14T21:42:49Z",
+      "side": 1,
+      "message": "`WATCHDOG_BUILDER` provides a builder interface, so a compile error will happen if the `WATCHDOG_BUILDER` macro expands to nothing, consider the following situations:\n\n```\n            auto watchdog \u003d WATCHDOG_BUILDER(FrameBuffer::getFB()-\u003egetHealthMonitor(),\n                                             \"RenderThread decode operation\")\n                                .setHangType(EventHangMetadata::HangType::kRenderThread)\n                                .setAnnotations(std::move(renderThreadData))\n                                .build();\n```\n\n```\n    auto watchdog \u003d WATCHDOG_BUILDER(m_healthMonitor, \"ASG watchdog\").build();\n```\n\nMy current thought is to allow the `WATCHDOG_BUILDER` to receive a `nullptr` as the first `healthMonitor` parameter, and when we initialize the global `HealthMonitor`, we initialize nothing, and just inject `nullptr` everywhere.\n\nThere will be still some performance cost if the compiler is not smart enough to inline all the code and eliminate the unused code. But if the problem we try to resolve now is to just get rid of the logs, this proposed way works well. Can you confirm if this change will work for you?\n\nIf we currently don\u0027t have a strong reason to implement a zero-cost `WATCHDOG_BUILDER` macro, or a finer grain switch macro(e.g. enable for VkEncoder, but disable for ASG), I prefer we don\u0027t pursuit that goal even in the near future.\n\nThe ideal situation in my mind is that: if we believe we are very unlikely to see a hang in a scope, we should just remove the `WATCHDOG_BUILDER` there; if we just want to debug, the existing `AEMU_SCOPED_TRACE` macro available both on the host and the guest side should be enough. If you do find some `WATCHDOG_BUILDER` causes performance regression, we are very happy to remove it. \n\nWDYT?",
+      "parentUuid": "cf071bd9_a5a69387",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
