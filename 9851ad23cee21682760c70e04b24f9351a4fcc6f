@@ -16,6 +16,24 @@
       "message": "Can we make the HealthMonitor optional (`std::optional\u003cHealthMonitor\u003e?`) for the guest/host?  It always gets triggered when I run gdb on the host/guest for example?\n\n10-14 10:18:09.383  2160  2521 E androidemu:     function: ensureType3Finished\n10-14 10:18:09.383  2160  2521 E androidemu:     line: 707\n10-14 10:18:09.383  2160  2521 E androidemu:     msg: ASG watchdog\n10-14 10:18:09.383  2160  2521 E androidemu:     thread: 2214 (0x000008a6)\n10-14 10:18:09.383  2160  2521 E androidemu:     process name: com.android.systemui\n10-14 10:18:09.383  2160  2521 E androidemu: Logging hang event. Number of tasks already hung: 127\n10-14 10:18:09.383  2160  2521 E androidemu: Metadata:\n10-14 10:18:09.383  2160  2521 E androidemu:     file: device/generic/goldfish-opengl/system/OpenglSystemCommon/AddressSpaceStream.",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d02b42_d7f7bd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-14T18:02:48Z",
+      "side": 1,
+      "message": "What if we change that to use a different log tag so that you can filter out the logs? If the guest is Android, the logcat filter can be easily used to filter out those logs.",
+      "parentUuid": "1a5ce4dd_f26d7e94",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
