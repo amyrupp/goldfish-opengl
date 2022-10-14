@@ -70,6 +70,42 @@
       "parentUuid": "8a74bfe4_65c5763e",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8138e3f8_9ee16c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-14T20:48:10Z",
+      "side": 1,
+      "message": "I",
+      "parentUuid": "d577295a_aaf2a00a",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf071bd9_a5a69387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-14T20:48:10Z",
+      "side": 1,
+      "message": "I don\u0027t think we should enable the watchdog in all production uses forever.\n\nAt this stage it might be beneficial - for example it\u0027s enabled in `VkEncoder`, which has `AutoLock` in many places and can deadlock.  \n\nSince it\u0027s mostly used to detect hangs in Google-owned code (ASG/VK decoder), I would like to think we\u0027ll eventually get to a point where upstream testing (especially CTS via Cuttlefish/guest ANGLE) + code quality is evolved where those are much rarer than they are now.  Then we can think about turning it off, but still leaving for debugging as perf optimization.\n\nThough those aiming for max perf via paravirtualization likely won\u0027t be using a VK decoder, but possibly a vendor optimized decoder.  Such decoders like that could be lock-less in those cases.  In particular, the calls in `AddressSpaceStream.cpp`  and `RenderThread.cpp` on the host should be optional.\n\nIt\u0027s possible via a build time macro.  `WATCHDOG_BUILDER` already exists.  It may be possible to do something like:\n\n```\n#define WATCHDOG_BUILDER(healthMonitor, msg)\n\\#ifdef ENABLE_WATCHDOG \n\\#::android::base::guest::HealthWatchdogBuilder\u003cstd::decay_t\u003cdecltype(healthMonitor)\u003e\u003e( \\\n        healthMonitor, __FILE__, __func__, msg, __LINE__)\n\\#endif\n```\n\nWDYT?",
+      "parentUuid": "d577295a_aaf2a00a",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
