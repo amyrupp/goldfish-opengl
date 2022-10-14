@@ -34,6 +34,24 @@
       "parentUuid": "1a5ce4dd_f26d7e94",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a74bfe4_65c5763e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-14T18:42:50Z",
+      "side": 1,
+      "message": "There is some interest in using goldfish-opengl outside of traditional Android setups.\n\nAlso, even with Android, the HealthMonitor seems to be most useful when you have integrated with some collection server + vulkan-decoder on the host.  Some projects don\u0027t have the collection server just yet.  \n\nBut say you have a simple decoder (say a vendor-optimized command stream such as dxgkrnl) that is unlikely to hang, it might be disabled.  Also, vendors often have gpu watchdogs at lower-level in their stack anyways.  \n\nTo cover those cases, it would be great to have `D_ENABLE_WATCHDOG` option in both guest and host.  That\u0027ll also make profiling a bit easier, since ASG (and thus the watchdog) is on the critical path and likely subject to optimization in the future.",
+      "parentUuid": "c1d02b42_d7f7bd80",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
