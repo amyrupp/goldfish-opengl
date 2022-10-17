@@ -3776,6 +3776,8 @@ public:
             enc->vkFreeMemory(device, memory, pAllocateInfo, true /* do lock */);
             return;
         }
+        auto coherentMemory = info.coherentMemory;
+        auto ptr = info.ptr;
 
         if (info.coherentMemory && info.ptr) {
             if (info.coherentMemory->getDeviceMemory() != memory) {
@@ -3783,11 +3785,15 @@ public:
             }
 
             if (info.ptr) {
-                info.coherentMemory->release(info.ptr);
                 info.ptr = nullptr;
             }
 
             info.coherentMemory = nullptr;
+
+            if (ptr) {
+                lock.unlock();
+                coherentMemory->release(ptr);
+            }
         }
     }
 
