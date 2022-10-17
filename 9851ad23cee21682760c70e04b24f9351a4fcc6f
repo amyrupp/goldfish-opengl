@@ -124,6 +124,24 @@
       "parentUuid": "cf071bd9_a5a69387",
       "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbc5393_931572fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-17T17:44:14Z",
+      "side": 1,
+      "message": "The most complex variants of `WATCHDOG_BUILDER` are used by the RenderThread + seqno detection.  For the rest of the cases, what about something like `CREATE_WATCHDOG_SIMPLE` that essentially does if you are going to modify the watchdog anyways for the logging problem:\n\n```\n#define CREATE_WATCHDOG_SIMPLE(healthMonitor, msg)\n\\#ifdef ENABLE_WATCHDOG \n\\ # auto watchdog \u003d WATCHDOG_BUILDER(mHealthMonitor, msg).build()\n\\#endif\n```\n\nFor more complex cases (especially `RenderThread` that be optimized once `Framebuffer` is cleaned up), build-time checks in a one-off manner.  That would become much easier to do if the `ENABLE_WATCHDOG` build option is available.\n\nRe: long-term utility of watchdog, I think it could be useful for 1+ plus atleast until things stabilize.  One option would be to enable on AOSP for testing/CTS, but disable on release branches.",
+      "parentUuid": "bfc03b95_b9ca3b8a",
+      "revId": "9851ad23cee21682760c70e04b24f9351a4fcc6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
