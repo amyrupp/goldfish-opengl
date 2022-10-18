@@ -16,6 +16,24 @@
       "message": "I think this is because in the GLES path, `HostConnection::createUnique` is called without a `capset_id`, and this happens before the Vulkan path calls the same with the `VIRTIO_GPU_CAPSET_GFXSTREAM` `capset_id` right?",
       "revId": "d183844aa237d309cd30df7b68069d432cec98e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e526f1_49db4c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-10-18T23:14:14Z",
+      "side": 1,
+      "message": "Yes, this is the assumption.  Once Cuttlefish/Trout are transitioned to ANGLE, this will not have any effect.",
+      "parentUuid": "3b23d04f_a82e8e8a",
+      "revId": "d183844aa237d309cd30df7b68069d432cec98e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
