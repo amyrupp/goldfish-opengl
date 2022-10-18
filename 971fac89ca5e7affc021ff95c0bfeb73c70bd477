@@ -16,6 +16,24 @@
       "message": "I think this fix is wrong. `CoherentMemory::release` is not thread safe, so should always be called with the lock held. The fix should be:\n\n```\n                 info.ptr \u003d nullptr;\n             }\n \n-            info.coherentMemory \u003d nullptr;\n+            auto coherentMemory \u003d std::move(info.coherentMemory);\n+            // We have to release the lock before we could possibly free a\n+            // CoherentMemory, because that will call into VkEncoder, which\n+            // shouldn\u0027t be called when the lock is held.\n+            lock.unlock();\n+            coherentMemory \u003d nullptr;\n         }\n     }\n\n```",
       "revId": "971fac89ca5e7affc021ff95c0bfeb73c70bd477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19253c3_4a2398f2",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3796,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-10-18T00:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa6bc45_53cfa9a2",
+      "revId": "971fac89ca5e7affc021ff95c0bfeb73c70bd477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
