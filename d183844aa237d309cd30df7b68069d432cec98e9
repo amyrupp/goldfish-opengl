@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b23d04f_a82e8e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-10-18T22:17:25Z",
+      "side": 1,
+      "message": "I think this is because in the GLES path, `HostConnection::createUnique` is called without a `capset_id`, and this happens before the Vulkan path calls the same with the `VIRTIO_GPU_CAPSET_GFXSTREAM` `capset_id` right?",
+      "revId": "d183844aa237d309cd30df7b68069d432cec98e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
