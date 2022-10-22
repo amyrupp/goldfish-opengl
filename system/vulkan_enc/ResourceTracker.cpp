@@ -331,7 +331,6 @@ public:
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         bool hasExternalFormat = false;
         unsigned androidFormat = 0;
-        std::vector<int> pendingQsriSyncFds;
 #endif
 #ifdef VK_USE_PLATFORM_FUCHSIA
         bool isSysmemBackedMemory = false;
@@ -5025,32 +5024,6 @@ public:
     void on_vkDestroyImage(
         void* context,
         VkDevice device, VkImage image, const VkAllocationCallbacks *pAllocator) {
-
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
-        {
-          AutoLock<RecursiveLock> lock(mLock); // do not guard encoder may cause
-                                               // deadlock b/243339973
-
-          // Wait for any pending QSRIs to prevent a race between the Gfxstream host
-          // potentially processing the below `vkDestroyImage()` from the VK encoder
-          // command stream before processing a previously submitted
-          // `VIRTIO_GPU_NATIVE_SYNC_VULKAN_QSRI_EXPORT` from the virtio-gpu command
-          // stream which relies on the image existing.
-          auto imageInfoIt = info_VkImage.find(image);
-          if (imageInfoIt != info_VkImage.end()) {
-            auto& imageInfo = imageInfoIt->second;
-            for (int syncFd : imageInfo.pendingQsriSyncFds) {
-                int syncWaitRet = sync_wait(syncFd, 3000);
-                if (syncWaitRet < 0) {
-                    ALOGE("%s: Failed to wait for pending QSRI sync: sterror: %s errno: %d",
-                          __func__, strerror(errno), errno);
-                }
-                close(syncFd);
-            }
-            imageInfo.pendingQsriSyncFds.clear();
-          }
-        }
-#endif
         VkEncoder* enc = (VkEncoder*)context;
         enc->vkDestroyImage(device, image, pAllocator, true /* do lock */);
     }
@@ -7000,7 +6973,6 @@ public:
 
 #if defined(VK_USE_PLATFORM_ANDROID_KHR)
     VkResult exportSyncFdForQSRILocked(VkImage image, int *fd) {
-
         ALOGV("%s: call for image %p hos timage handle 0x%llx\n", __func__, (void*)image,
               (unsigned long long)get_host_u64_VkImage(image));
 
@@ -7018,9 +6990,17 @@ public:
             exec.command = static_cast<void*>(&exportQSRI);
             exec.command_size = sizeof(exportQSRI);
             exec.flags = kFenceOut | kRingIdx;
-            if (instance.execBuffer(exec, nullptr))
+
+            auto blob =
+               ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->getConnectionBlob();
+
+            if (!blob)
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
 
+            if (instance.execBuffer(exec, blob))
+                return VK_ERROR_OUT_OF_HOST_MEMORY;
+
+            blob->wait();
             *fd = exec.handle.osHandle;
         } else {
             goldfish_sync_queue_work(
@@ -7028,38 +7008,6 @@ public:
                     get_host_u64_VkImage(image) /* the handle */,
                     GOLDFISH_SYNC_VULKAN_QSRI /* thread handle (doubling as type field) */,
                     fd);
-        }
-
-        ALOGV("%s: got fd: %d\n", __func__, *fd);
-        auto imageInfoIt = info_VkImage.find(image);
-        if (imageInfoIt != info_VkImage.end()) {
-            auto& imageInfo = imageInfoIt->second;
-
-            // Remove any pending QSRI sync fds that are already signaled.
-            auto syncFdIt = imageInfo.pendingQsriSyncFds.begin();
-            while (syncFdIt != imageInfo.pendingQsriSyncFds.end()) {
-                int syncFd = *syncFdIt;
-                int syncWaitRet = sync_wait(syncFd, /*timeout msecs*/0);
-                if (syncWaitRet == 0) {
-                    // Sync fd is signaled.
-                    syncFdIt = imageInfo.pendingQsriSyncFds.erase(syncFdIt);
-                    close(syncFd);
-                } else {
-                    if (errno != ETIME) {
-                        ALOGE("%s: Failed to wait for pending QSRI sync: sterror: %s errno: %d",
-                              __func__, strerror(errno), errno);
-                    }
-                    break;
-                }
-            }
-
-            int syncFdDup = dup(*fd);
-            if (syncFdDup < 0) {
-                ALOGE("%s: Failed to dup() QSRI sync fd : sterror: %s errno: %d",
-                      __func__, strerror(errno), errno);
-            } else {
-                imageInfo.pendingQsriSyncFds.push_back(syncFdDup);
-            }
         }
 
         return VK_SUCCESS;
