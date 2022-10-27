@@ -64,9 +64,10 @@ public:
 #include "GL2Encoder.h"
 #endif
 
+#include "AddressSpaceStream.h"
+
 #ifdef GFXSTREAM
 #include "VkEncoder.h"
-#include "AddressSpaceStream.h"
 #else
 namespace goldfish_vk {
 struct VkEncoder {
@@ -76,15 +77,6 @@ struct VkEncoder {
 };
 } // namespace goldfish_vk
 class QemuPipeStream;
-typedef QemuPipeStream AddressSpaceStream;
-AddressSpaceStream* createAddressSpaceStream(size_t bufSize, HealthMonitor<>* healthMonitor) {
-    ALOGE("%s: FATAL: Trying to create ASG stream in unsupported build\n", __func__);
-    abort();
-}
-AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor) {
-    ALOGE("%s: FATAL: Trying to create VirtioGpu ASG stream in unsupported build\n", __func__);
-    abort();
-}
 #endif
 
 using goldfish_vk::VkEncoder;
@@ -556,7 +548,7 @@ std::unique_ptr<HostConnection> HostConnection::connect(uint32_t capset_id) {
         case HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE: {
             VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)capset_id);
             auto deviceHandle = instance.getDeviceHandle();
-            auto stream = createVirtioGpuAddressSpaceStream(getGlobalHealthMonitor());
+            auto stream = createVirtioGpuAddressSpaceStream(getGlobalHealthMonitor(), con->m_blob);
             if (!stream) {
                 ALOGE("Failed to create virtgpu AddressSpaceStream\n");
                 return nullptr;

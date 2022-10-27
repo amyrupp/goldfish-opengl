@@ -20,12 +20,14 @@
 #include "IOStream.h"
 #include "renderControl_enc.h"
 #include "ChecksumCalculator.h"
+
 #ifdef __Fuchsia__
 struct goldfish_dma_context;
 #else
 #include "goldfish_dma.h"
 #endif
 
+#include "VirtGpu.h"
 #include <cutils/native_handle.h>
 
 #ifdef GFXSTREAM
@@ -191,6 +193,14 @@ public:
 
     int getRendernodeFd() { return m_rendernodeFd; }
 
+    VirtGpuBlobPtr getConnectionBlob(void) {
+        if (m_connectionType == HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE) {
+            return m_blob;
+        }
+
+        return nullptr;
+    }
+
     ChecksumCalculator *checksumHelper() { return &m_checksumHelper; }
     Gralloc *grallocHelper() { return m_grallocHelper; }
 
@@ -261,6 +271,7 @@ private:
     void queryAndSetVulkanAuxCommandBufferMemory(ExtendedRCEncoderContext* rcEnc);
     GLint queryVersion(ExtendedRCEncoderContext* rcEnc);
 
+
 private:
     HostConnectionType m_connectionType;
     GrallocType m_grallocType;
@@ -287,6 +298,7 @@ private:
     mutable android::Mutex m_lock;
 #endif
     int m_rendernodeFd;
+    VirtGpuBlobPtr m_blob = nullptr;
 };
 
 #endif

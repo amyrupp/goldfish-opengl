@@ -175,7 +175,8 @@ bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_
     return true;
 }
 
-AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor) {
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor,
+                                                      VirtGpuBlobPtr &outBlob) {
     VirtGpuBlobPtr pipe, blob;
     VirtGpuBlobMappingPtr pipeMapping, blobMapping;
     struct VirtGpuExecBuffer exec = {};
@@ -241,6 +242,7 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMon
 
     res->setMapping(blobMapping);
     res->setResourceId(contextCreate.resourceId);
+    outBlob = blob;
     return res;
 }
 

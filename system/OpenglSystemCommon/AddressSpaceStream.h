@@ -27,7 +27,8 @@ using android::base::guest::HealthMonitor;
 class AddressSpaceStream;
 
 AddressSpaceStream* createAddressSpaceStream(size_t bufSize, HealthMonitor<>* healthMonitor);
-AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor);
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor,
+                                                      VirtGpuBlobPtr &blob);
 
 class AddressSpaceStream : public IOStream {
 public:
