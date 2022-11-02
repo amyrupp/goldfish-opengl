@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e34109_17ee8613",
+        "filename": "system/vulkan_enc/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-02T23:58:50Z",
+      "side": 1,
+      "message": "Did we get confirmation that build/soong team is adding this to https://cs.android.com/android/platform/superproject/+/master:build/soong/androidmk/androidmk/android.go;drc\u003decdb9f701ad43fab7117831e52ad3db786736516;l\u003d156 or can we do so in the same topic?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "a151c40cbc70c59ced9859e33a346b51120765ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
