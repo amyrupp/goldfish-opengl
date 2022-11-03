@@ -22,6 +22,30 @@
       },
       "revId": "a151c40cbc70c59ced9859e33a346b51120765ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c198f83_a2510ede",
+        "filename": "system/vulkan_enc/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2022-11-03T03:19:34Z",
+      "side": 1,
+      "message": "It\u0027s not necessary to wait for that, that is just a helper utility for manually converting Android.mk files to Android.bp files.",
+      "parentUuid": "27e34109_17ee8613",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "a151c40cbc70c59ced9859e33a346b51120765ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
