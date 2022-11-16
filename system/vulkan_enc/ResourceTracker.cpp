@@ -29,6 +29,8 @@
 #include "../OpenglSystemCommon/HostConnection.h"
 #include "vulkan/vulkan_core.h"
 
+static uint32_t submitNum = 0;
+
 /// Use installed headers or locally defined Fuchsia-specific bits
 #ifdef VK_USE_PLATFORM_FUCHSIA
 
@@ -49,6 +51,7 @@
 #ifndef FUCHSIA_NO_TRACE
 #include <lib/trace/event.h>
 #endif
+
 
 #define GET_STATUS_SAFE(result, member) \
     ((result).ok() ? ((result)->member) : ZX_OK)
@@ -5315,6 +5318,11 @@ public:
         void *context, VkResult,
         VkDevice device, VkBuffer buffer, VkDeviceMemory memory, VkDeviceSize memoryOffset) {
         VkEncoder *enc = (VkEncoder *)context;
+
+        bufferMemoryOffsets.push_back(memoryOffset);
+        bufferMemorySizes.push_back(1216);
+        bufferMemories.push_back(memory);
+
         return enc->vkBindBufferMemory(
             device, buffer, memory, memoryOffset, true /* do lock */);
     }
@@ -5793,6 +5801,35 @@ public:
 
         AutoLock<RecursiveLock> lock(mLock);
 
+        for (uint32_t i = 0; i < bufferMemories.size(); i++) {
+           auto memory = bufferMemories[i];
+           auto offset = bufferMemoryOffsets[i];
+           auto size = bufferMemorySizes[i];
+
+           auto it = info_VkDeviceMemory.find(memory);
+           if (it == info_VkDeviceMemory.end()) {
+              ALOGE("Memory not found, aborting");
+	      abort();
+           }
+
+           const auto& info = it->second;
+           if (!info.coherentMemory) {
+              ALOGE("CoherentMemory not found, aborting");
+              abort();
+           }
+
+	   uint8_t *addr = info.ptr + offset;
+	   uint8_t access;
+	   uint64_t uniqueNumber = 0;
+	   for (uint32_t k = 0; k < size; k++) {
+               access = addr[i];
+	       addr[i] = access;
+	       uniqueNumber = uniqueNumber + access;
+	   }
+
+	   ALOGE("[%u, %llu,  %llu] The unique number is %llu", submitNum, memory, offset, uniqueNumber);
+        }
+
         for (uint32_t i = 0; i < submitCount; ++i) {
             for (uint32_t j = 0; j < pSubmits[i].waitSemaphoreCount; ++j) {
                 auto it = info_VkSemaphore.find(pSubmits[i].pWaitSemaphores[j]);
@@ -5963,6 +6000,7 @@ public:
             queueWorkItems.push_back(queueAsyncWaitHandle);
         }
 
+        submitNum++;
         return VK_SUCCESS;
     }
 
@@ -7183,6 +7221,10 @@ private:
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
     std::vector<VkExtensionProperties> mHostDeviceExtensions;
 
+    std::vector<VkDeviceSize> bufferMemoryOffsets;
+    std::vector<VkDeviceSize> bufferMemorySizes;
+    std::vector<VkDeviceMemory> bufferMemories;
+
 #if defined(VK_USE_PLATFORM_ANDROID_KHR) || defined(__linux__)
     int mSyncDeviceFd = -1;
 #endif
@@ -7620,6 +7662,7 @@ void ResourceTracker::on_vkGetBufferMemoryRequirements2KHR(
 VkResult ResourceTracker::on_vkBindBufferMemory(
     void* context, VkResult input_result,
     VkDevice device, VkBuffer buffer, VkDeviceMemory memory, VkDeviceSize memoryOffset) {
+
     return mImpl->on_vkBindBufferMemory(
         context, input_result,
         device, buffer, memory, memoryOffset);
