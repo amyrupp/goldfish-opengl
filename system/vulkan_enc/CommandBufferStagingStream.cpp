@@ -26,12 +26,45 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <vector>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
+// metadata used to synchronize read/writes to aux memory between host and guest
+static const int kAuxMemoryMetadataSize = 8;
 
-CommandBufferStagingStream::CommandBufferStagingStream() :
-    IOStream(1048576), m_buf(nullptr), m_size(1048576), m_writePos(0) { }
+CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& alloc, Free&& freeFn) :
+    IOStream(1048576), m_alloc(alloc), m_free(freeFn), m_useCustomAlloc(false), m_buf(nullptr), m_size(1048576), m_writePos(0) { 
+        if (!alloc || !freeFn) {
+            // no custom allocators provided; use malloc/free/realloc
+            m_alloc = [](size_t size) {
+                return malloc(size);
+            };
+
+            m_free = [](void* ptr) {
+                free(ptr);
+            };
+
+            m_realloc = [](void* ptr, size_t size) {
+                 return realloc(ptr, size);
+            };
+        } else {
+            m_useCustomAlloc = true;
+            m_realloc = [&](void*ptr, size_t size) {
+                size_t toCopySize = m_writePos  + kAuxMemoryMetadataSize;
+
+                unsigned char* copySrc = (unsigned char *)ptr - kAuxMemoryMetadataSize;
+
+                std::vector<unsigned char> tmp(toCopySize);
+                memcpy(tmp.data(), copySrc, toCopySize);
+                m_free(copySrc);
+
+                void* newBuf = m_alloc(size + kAuxMemoryMetadataSize);
+                memcpy(newBuf, tmp.data(), toCopySize);
+                return newBuf;
+            };
+        }
+}
 
 CommandBufferStagingStream::~CommandBufferStagingStream() { flush(); if (m_buf) free(m_buf); }
 
@@ -44,11 +77,21 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
     size_t allocSize =
         (1048576 < minSize ? minSize : 1048576);
 
+    const size_t metadataSize =
+        (m_useCustomAlloc ? kAuxMemoryMetadataSize : 0);
+
+    //TODO: add sync here
+    // read metadata to see if it is set to 0
+    // host will set it to 0
+
     // Initial case: blank
     if (!m_buf) {
-        m_buf = (unsigned char *)malloc(allocSize);
+        const size_t finalAllocSize = allocSize + metadataSize;
+        m_buf = (unsigned char *)m_alloc(finalAllocSize);
+        m_buf += metadataSize;
         m_size = allocSize;
-        return (void*)m_buf;
+        // set metadata to 0
+        memset(m_buf - metadataSize, 0x0, sizeof(uint32_t));
     }
 
     // Calculate remaining
@@ -56,8 +99,8 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
 
     if (remaining < allocSize) {
         size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
-        m_buf = p;
+        m_buf = (unsigned char *)m_realloc(m_buf, newAllocSize);
+        m_buf += metadataSize;
         m_size = newAllocSize;
         return (void*)(m_buf + m_writePos);
 
