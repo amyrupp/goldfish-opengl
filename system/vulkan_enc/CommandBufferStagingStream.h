@@ -17,10 +17,15 @@
 #define __COMMAND_BUFFER_STAGING_STREAM_H
 
 #include "IOStream.h"
+#include <functional>
 
 class CommandBufferStagingStream : public IOStream {
 public:
-    explicit CommandBufferStagingStream();
+    using Alloc = std::function<void*(size_t)>;
+    using Free = std::function<void(void*)>;
+    using Realloc = std::function<void*(void*, size_t)>;
+
+    explicit CommandBufferStagingStream(Alloc&& alloc = nullptr, Free&& free = nullptr);
     ~CommandBufferStagingStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -35,7 +40,12 @@ public:
     void reset();
 
 private:
+    Alloc m_alloc;
+    Free m_free;
+    Realloc m_realloc;
+    bool m_useCustomAlloc;
     unsigned char* m_buf;
+
     size_t m_size;
     uint32_t m_writePos;
 };
