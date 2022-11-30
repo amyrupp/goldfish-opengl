@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d261a5_8e65030f",
+        "filename": "system/OpenglSystemCommon/EmulatorFeatureInfo.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "add new emulator feature",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58ad42c_42258a56",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "used for host to indicate memory has been read, not in use anymore, so guest can overwrite if needed",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a877218f_bf17b742",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "custom alloc/free if using aux memory otherwise default to malloc/free",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b47f14_75fc1e96",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3817,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "setting VK_MAX_MEMORY_TYPES . host reads this to know to allocate aux memory",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda67285_758bea21",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6731,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "sending the VKDeviceMemory as fn parameter. Host can read it from there",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6ed707_ae676796",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8189,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-11-30T23:48:32Z",
+      "side": 1,
+      "message": "`getOrAllocateAuxiliaryHostMemLocked` doesn\u0027t exist. Can I use `getCoherentMemory`: https://source.corp.google.com/aosp-master/device/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp;l\u003d3728\n\n```\ngetCoherentMemory\n   -\u003eallocateCoherentMemory\n       -\u003e enc-\u003evkAllocateMemory\n       -\u003ecreateCoherentMemory\n```\nI have to set a flag to indicate to the host that we want to create the aux memory in the `vkAllocateMemory` call\n\nhttps://source.corp.google.com/aosp-master/device/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp;l\u003d3070\nhttps://source.corp.google.com/aosp-master/device/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp;l\u003d2985\nhttps://source.corp.google.com/aosp-master/device/generic/goldfish-opengl/system/vulkan_enc/ResourceTracker.cpp;l\u003d3001",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
