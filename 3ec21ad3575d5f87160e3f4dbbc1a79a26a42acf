@@ -47,6 +47,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179aaea2_aa29475b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2022-12-02T22:05:28Z",
+      "side": 1,
+      "message": "Thanks! LGTM % comments from Tamir.",
+      "revId": "3ec21ad3575d5f87160e3f4dbbc1a79a26a42acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79b3df0_bfa84452",
