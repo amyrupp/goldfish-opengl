@@ -23,6 +23,8 @@ namespace base {
 namespace guest {
 
 using android::base::guest::AutoLock;
+using android::base::guest::HangEvent;
+using android::base::guest::UnHangEvent;
 using std::chrono::duration_cast;
 
 template <class... Ts>
@@ -218,20 +220,25 @@ intptr_t HealthMonitor<Clock>::main() {
                         auto newAnnotations = (*task.onHangAnnotationsCallback)();
                         task.metadata->mergeAnnotations(std::move(newAnnotations));
                     }
-                    mConsumer.consumeHangEvent(task.id, task.metadata.get(), newHungTasks);
+                    mConsumer.consumeHangEvent(HangEvent{.taskId = task.id,
+                                                         .metadata = task.metadata.get(),
+                                                         .otherHungTasks = newHungTasks});
                     task.hungTimestamp = task.timeoutTimestamp;
                     newHungTasks++;
                 }
             } else {
                 // Task resumes
                 if (task.hungTimestamp.has_value()) {
+                    newHungTasks--;
                     auto hangTime = duration_cast<std::chrono::milliseconds>(
                                         task.timeoutTimestamp -
                                         (task.hungTimestamp.value() + task.timeoutThreshold))
                                         .count();
-                    mConsumer.consumeUnHangEvent(task.id, task.metadata.get(), hangTime);
+                    mConsumer.consumeUnHangEvent(UnHangEvent{.taskId = task.id,
+                                                             .metadata = task.metadata.get(),
+                                                             .hungMs = hangTime,
+                                                             .otherHungTasks = newHungTasks});
                     task.hungTimestamp = std::nullopt;
-                    newHungTasks--;
                 }
             }
             if (tasksToRemove.find(task_id) != tasksToRemove.end()) {

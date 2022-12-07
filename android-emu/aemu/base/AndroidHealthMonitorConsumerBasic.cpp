@@ -40,18 +40,25 @@ void logEventHangMetadata(const EventHangMetadata* metadata) {
 }
 
 // HealthMonitorConsumerBasic
-void HealthMonitorConsumerBasic::consumeHangEvent(uint64_t taskId,
-                                                  const EventHangMetadata* metadata,
-                                                  int64_t otherHungTasks) {
-    ALOGE("Logging hang event. Number of tasks already hung: %lld", (long long)otherHungTasks);
-    logEventHangMetadata(metadata);
+HealthMonitorConsumerBasic::HealthMonitorConsumerBasic()
+    : mHangRateLimiter("GraphicsHang", kPerMinuteRateLimit),
+      mUnHangRateLimiter("GraphicsUnHang", kPerMinuteRateLimit) {}
+
+void HealthMonitorConsumerBasic::consumeHangEvent(HangEvent hangEvent) {
+    if (!mHangRateLimiter.use()) return;
+    ALOGE("Logging hang event. Task Id: %llu Number of tasks already hung: %lld",
+          (unsigned long long)hangEvent.taskId, (long long)hangEvent.otherHungTasks);
+    logEventHangMetadata(hangEvent.metadata);
+    android::playevents::logGraphicsHang((int)hangEvent.metadata->hangType,
+                                         hangEvent.otherHungTasks);
 }
 
-void HealthMonitorConsumerBasic::consumeUnHangEvent(uint64_t taskId,
-                                                    const EventHangMetadata* metadata,
-                                                    int64_t hungMs) {
-    ALOGE("Logging unhang event. Hang time: %lld ms", (long long)hungMs);
-    logEventHangMetadata(metadata);
+void HealthMonitorConsumerBasic::consumeUnHangEvent(UnHangEvent unHangEvent) {
+    if (!mUnHangRateLimiter.use()) return;
+    ALOGE("Logging unhang event. Task Id: %llu Hang time: %lld ms",
+          (unsigned long long)unHangEvent.taskId, (long long)unHangEvent.hungMs);
+    logEventHangMetadata(unHangEvent.metadata);
+    android::playevents::logGraphicsUnHang((int)unHangEvent.metadata->hangType, unHangEvent.hungMs);
 }
 
 }  // namespace guest

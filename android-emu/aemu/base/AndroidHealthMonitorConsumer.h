@@ -30,7 +30,7 @@ namespace android {
 namespace base {
 namespace guest {
 
-// Struct for hanging events
+// Struct for hanging event metadata recorded by the watchdog
 struct EventHangMetadata {
     const char* file;
     const char* function;
@@ -69,12 +69,24 @@ struct EventHangMetadata {
     }
 };
 
+// Structs for hang/unhang events as reported by HealthMonitor
+struct HangEvent {
+    uint64_t taskId; /* From HealthMonitor */
+    EventHangMetadata* metadata;
+    int64_t otherHungTasks;
+};
+
+struct UnHangEvent {
+    uint64_t taskId; /* From HealthMonitor */
+    EventHangMetadata* metadata;
+    int64_t hungMs;
+    int64_t otherHungTasks;
+};
+
 class HealthMonitorConsumer {
-public:
-    virtual void consumeHangEvent(uint64_t taskId, const EventHangMetadata* metadata,
-                                  int64_t otherHungTasks) = 0;
-    virtual void consumeUnHangEvent(uint64_t taskId, const EventHangMetadata* metadata,
-                                    int64_t hungMs) = 0;
+   public:
+    virtual void consumeHangEvent(HangEvent hangEvent) = 0;
+    virtual void consumeUnHangEvent(UnHangEvent unHangEvent) = 0;
     virtual ~HealthMonitorConsumer() {}
 };
 

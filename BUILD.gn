@@ -15,6 +15,7 @@ shared_library("libvulkan_goldfish") {
     "android-emu/aemu/base/Pool.h",
     "android-emu/aemu/base/Process.cpp",
     "android-emu/aemu/base/Process.h",
+    "android-emu/aemu/base/RateLimiter.h",
     "android-emu/aemu/base/Tracing.cpp",
     "android-emu/aemu/base/Tracing.h",
     "android-emu/aemu/base/files/MemStream.cpp",

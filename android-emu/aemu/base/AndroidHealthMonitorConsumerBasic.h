@@ -15,17 +15,26 @@
 #pragma once
 
 #include "AndroidHealthMonitorConsumer.h"
+#include "RateLimiter.h"
 
 namespace android {
 namespace base {
 namespace guest {
+
+using android::base::RateLimiter;
+using android::base::guest::HangEvent;
+using android::base::guest::UnHangEvent;
+
 class HealthMonitorConsumerBasic: public HealthMonitorConsumer {
 public:
-    void consumeHangEvent(uint64_t taskId, const EventHangMetadata* metadata,
-                          int64_t otherHungTasks) override;
-    void consumeUnHangEvent(uint64_t taskId, const EventHangMetadata* metadata,
-                            int64_t hungMs) override;
+    HealthMonitorConsumerBasic();
+    void consumeHangEvent(HangEvent hangEvent) override;
+    void consumeUnHangEvent(UnHangEvent unHangEvent) override;
 
+   private:
+    static constexpr int64_t kPerMinuteRateLimit = 10;
+    RateLimiter mHangRateLimiter;
+    RateLimiter mUnHangRateLimiter;
 };
 }  // namespace guest
 }  // namespace base
