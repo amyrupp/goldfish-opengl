@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2642be38_a1aa6983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-08T18:54:41Z",
+      "side": 1,
+      "message": "\u003e even if mapping is possible, it currently wont work because of the tricks we\u0027re doing with AHB? \"we don\u0027t implement the map part\" ?\n\nYes. I think we can implement it for guest ANGLE stack, because we are using `VkImage` and `VkDeviceMemory` to back ColorBuffer. But for other stacks that use both GL and Vulkan on the host, and use GL texture to back a ColorBuffer, it\u0027s very difficult to implement the host visible for AHB, and host coherent is nearly impossible.\n\nThe problem we find here is that for machines that only have host visible memory types, we will return 0 in `VkAndroidHardwareBufferPropertiesANDROID::memoryTypeBits`, and ANGLE is very unhappy on that.",
+      "parentUuid": "13724d10_07680fcf",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
