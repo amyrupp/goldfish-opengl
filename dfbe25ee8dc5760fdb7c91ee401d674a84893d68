@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fe99577_b816bc14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T18:50:19Z",
+      "side": 1,
+      "message": "\"The AHB is not really used for mapping, it\u0027s requirement to be ~HOST_VISIBLE before meant that this code works without mapping, but there was a desire to make sure that the buffer won\u0027t be mapped by the guest under any circumstances (so the restriction was added).\" what is the limitation for this. \n\nI\u0027m not sure minigbm whether or not directly mapping when do lock and unlock.",
+      "parentUuid": "59a36dc5_69af7918",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
