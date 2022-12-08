@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fffefa_5d12da00",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T03:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72f8b9f_5d1f5e61",
+      "range": {
+        "startLine": 234,
+        "startChar": 34,
+        "endLine": 234,
+        "endChar": 68
+      },
+      "revId": "2e164760b7e03ad13eea35b957eca6f173a2ee78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20981f9f_5b24984c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-08T02:03:42Z",
       "side": 1,
       "message": "Can this go first, to avoid calling isHostVisible() when ahw is non-null? i.e.\n\n```\nif (ahw || !isHostVisible(...))\n```",
+      "range": {
+        "startLine": 3662,
+        "startChar": 74,
+        "endLine": 3662,
+        "endChar": 81
+      },
+      "revId": "2e164760b7e03ad13eea35b957eca6f173a2ee78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29b8ca0_3de44de5",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3662,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T03:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20981f9f_5b24984c",
       "range": {
         "startLine": 3662,
         "startChar": 74,
