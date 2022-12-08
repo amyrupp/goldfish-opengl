@@ -198,6 +198,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679f67fa_ae0b535c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T21:33:45Z",
+      "side": 1,
+      "message": "\u003e One last follow-up for future reference, after discussing with Mateusz:\n\u003e \n\u003e We know, on AMD, anything not device-local is not claimed by the driver to be able to be used as a shareable resource. So it would not be safe to make AHB out of it. In our case, we are checking the requirements in setupVkBuffer for example, and the driver will reject such types there. That\u0027s why this change appears safe, since driver requirements are still queried for the real type that the AHB will be backed by.\n\u003e \n\u003e For any future changes, we should be careful to maintain that property. Simply allowing host-visible is only ok if there is also the second check, that the driver really can export the given type.\n\nany documents about the AMD shareable resource limitation? it can only be DEVICE_LOCAL only?",
+      "parentUuid": "b6060609_026e5cfe",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55118371_e17c6bf5",
