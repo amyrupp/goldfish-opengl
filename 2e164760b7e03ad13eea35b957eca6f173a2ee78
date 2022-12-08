@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72f8b9f_5d1f5e61",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-12-08T01:53:30Z",
+      "side": 1,
+      "message": "nit: fixing space here",
+      "range": {
+        "startLine": 234,
+        "startChar": 34,
+        "endLine": 234,
+        "endChar": 68
+      },
+      "revId": "2e164760b7e03ad13eea35b957eca6f173a2ee78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
