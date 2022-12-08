@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13724d10_07680fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961885
+      },
+      "writtenOn": "2022-12-08T18:43:22Z",
+      "side": 1,
+      "message": "I see. So does this mean, even if mapping is possible, it currently wont work because of the tricks we\u0027re doing with AHB? \"we don\u0027t implement the map part\" ?",
+      "parentUuid": "365168fb_5cbdcef8",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
