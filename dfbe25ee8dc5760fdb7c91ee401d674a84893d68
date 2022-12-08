@@ -252,6 +252,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b618eb4_59202919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961885
+      },
+      "writtenOn": "2022-12-08T21:51:53Z",
+      "side": 1,
+      "message": "I imagine the result will be the same. If we have a memory that cannot be mapped attached to an AHB, we currently throw the VK_ERROR_MEMORY_MAP_FAILED. On AMD we will expect that to happen, but we decide here not to fix it, since no one is doing this kind of operation. That\u0027s what I meant earlier, we can delay the decision on what to do in this scenario, until there is a use-case for mapping the AHB.",
+      "parentUuid": "377b91a5_2f47e641",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55118371_e17c6bf5",
