@@ -230,17 +230,8 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
     if (!colorBufferHandle) {
         return VK_ERROR_INVALID_EXTERNAL_HANDLE;
     }
-
-    // Disallow host visible (hard to make actual dedicated allocs)
-    uint32_t memoryTypeBits = 0;
-    for (uint32_t i = 0; i < memProps->memoryTypeCount; ++i) {
-        if (isHostVisible(memProps, i))
-            continue;
-
-        memoryTypeBits |= (1 << i);
-    }
-
-    pProperties->memoryTypeBits = memoryTypeBits;
+    assert(memProps->memoryTypeCount < 32);
+    pProperties->memoryTypeBits = (1u << memProps->memoryTypeCount) - 1;
     pProperties->allocationSize =
         grallocHelper->getAllocatedSize(handle);
 
