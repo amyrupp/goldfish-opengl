@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf64620_bec69f96",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T04:01:02Z",
+      "side": 1,
+      "message": "do we need to create a new extension to get the host real memory type. \nalready we know this real memory type didn\u0027t used it.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 72
+      },
+      "revId": "48f2f46c582473e1ae9d1bd2a1dcc1ae124fc4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
