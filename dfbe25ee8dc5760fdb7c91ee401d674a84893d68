@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b894b501_06c24739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-12-08T18:27:32Z",
+      "side": 1,
+      "message": "Can we wrap this changes in some kind of feature-based WA? \n\nAs far as I understand, not all the memory types can be used for sharing. If we just allow all the types here, sharing may not work, for example on AMD platforms.\n\nCalling @idanr@google.com to verify it.",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55118371_e17c6bf5",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-12-08T18:27:32Z",
+      "side": 1,
+      "message": "Please use VK_MAX_MEMORY_TYPES instead: \nhttps://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VK_MAX_MEMORY_TYPES.html",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 41
+      },
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
