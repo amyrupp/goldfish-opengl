@@ -234,6 +234,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b91a5_2f47e641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T21:46:36Z",
+      "side": 1,
+      "message": "\u003e From what I know, this was said at a meeting with AMD about the guest vendor driver project that @mprzybyl@google.com attended. In general, the documentation is the driver itself. If you take any AMD machine and make an external buffer, and ask what memory types it can be bound to using vkGetBufferMemoryRequirements, it will only return DEVICE_LOCAL types. This is okay though, since all of these machines do have the DEVICE_LOCAL type, since the emulator is not running into the check that was breaking here.\n\nthat\u0027s why I asked do we need to get the host side real memory types properties.\nbut for this case. we don\u0027t use it, it just prevent not to be 0.(this will make angle unhappy).",
+      "parentUuid": "ec7ddf24_5aab62da",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55118371_e17c6bf5",
