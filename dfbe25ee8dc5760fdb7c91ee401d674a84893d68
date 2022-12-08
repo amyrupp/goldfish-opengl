@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55a1448d_0a67b1af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961885
+      },
+      "writtenOn": "2022-12-08T18:51:24Z",
+      "side": 1,
+      "message": "Yea, I also don\u0027t know, that was just a theory. Since we can\u0027t guarantee what the guest does, here is a few different options to stay conforming to spec I just thought of:\n\n1) A copy of the type we would have chosen, marked not HOST_VISIBLE, can be exposed to guest and recommended as the type to use.\n\n2) Implement the mapping operation\n\n3) Return VK_ERROR_MEMORY_MAP_FAILED when a map is attempted, from spec:\nvkMapMemory will fail if the implementation is unable to allocate an appropriately sized contiguous virtual address range, e.g. due to virtual address space fragmentation or platform limits. In such cases, vkMapMemory must return VK_ERROR_MEMORY_MAP_FAILED\nMaybe it can be justified as a \"platform limit\" for AHBs",
+      "parentUuid": "13724d10_07680fcf",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
