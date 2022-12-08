@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "365168fb_5cbdcef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-08T18:39:51Z",
+      "side": 1,
+      "message": "The memory types returned here are used only to fill the `VkAndroidHardwareBufferPropertiesANDROID::memoryTypeBits` returned by `vkGetAndroidHardwareBufferPropertiesANDROID`. This Vulkan function basically tells the caller which memory type to use when importing an AHB when calling `vkAllocateMemory`. So the valid usage for the user is to use the memory types reported here to fill the `VkMemoryAllocateInfo::memoryTypeIndex` when importing an AHB.\n\nOn the host, however, we ignore what is passed by the guest, and always use the actual memory type index for the ColorBuffer to import the external memory. See [1], so it\u0027s almost a no-op here.\n\nAbout host visible, this change will make the application think that the VkDeviceMemory imported from AHB can be host visible. However, we don\u0027t implement the map part of this function[2].\n\n[1] https://android.googlesource.com/device/generic/vulkan-cereal/+/refs/heads/master/stream-servers/vulkan/VkDecoderGlobalState.cpp#3130.\n[2] https://android.googlesource.com/device/generic/goldfish-opengl/+/refs/heads/master/system/vulkan_enc/ResourceTracker.cpp#3826",
+      "parentUuid": "b894b501_06c24739",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
