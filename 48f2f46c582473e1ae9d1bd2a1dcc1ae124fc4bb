@@ -22,6 +22,30 @@
       },
       "revId": "48f2f46c582473e1ae9d1bd2a1dcc1ae124fc4bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649cf979_042a743d",
+        "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1892436
+      },
+      "writtenOn": "2022-12-08T20:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf64620_bec69f96",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 72
+      },
+      "revId": "48f2f46c582473e1ae9d1bd2a1dcc1ae124fc4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
