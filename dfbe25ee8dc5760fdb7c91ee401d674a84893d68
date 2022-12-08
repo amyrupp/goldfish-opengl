@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb4e66f3_25564020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-08T19:13:44Z",
+      "side": 1,
+      "message": "I think we can just keep everything as is and return `VK_ERROR_MEMORY_MAP_FAILED` for now, until we see an application actually needs to map a AHB backed `VkDeviceMemory`.",
+      "parentUuid": "2642be38_a1aa6983",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55118371_e17c6bf5",
         "filename": "system/vulkan_enc/AndroidHardwareBuffer.cpp",
         "patchSetId": 5
