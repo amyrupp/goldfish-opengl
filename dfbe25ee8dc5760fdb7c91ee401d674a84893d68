@@ -270,6 +270,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfe8375_4495fb1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-12-08T21:52:11Z",
+      "side": 1,
+      "message": "\u003e  we don\u0027t use it, it just prevent not to be 0.(this will make angle unhappy).\n\nAnd that fact that we don\u0027t use it was why I wasn\u0027t insisting on my idea of having this WA enabled only for Intel\u0027s drivers :) However, this code right now may be confusing (it looks like we allow any memoryType to be used, so at least comment that it\u0027s dummy value would be useful :) ).",
+      "parentUuid": "377b91a5_2f47e641",
+      "revId": "dfbe25ee8dc5760fdb7c91ee401d674a84893d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55118371_e17c6bf5",
