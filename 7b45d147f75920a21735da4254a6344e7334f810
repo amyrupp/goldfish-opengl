@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74304925_c9dc01f4",
+        "filename": "system/vulkan_enc_tests/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-12T18:45:44Z",
+      "side": 1,
+      "message": "using `emugl-begin-module` macro, test can\u0027t be found when running `atest CommandBufferStagingStreamMacroTest`\n\n```\n atest CommandBufferStagingStreamMacroTest\n The oauth2client.contrib.multistore_file module has been deprecated and will be removed in the next release of oauth2client. Please migrate to multiprocess_file_storage.\n\n Reading config: /usr/local/google/home/shalinisen/.atest/config\n\n \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nNotice:\n   We collect usage statistics in accordance with our Content Licenses (https://source.android.com/setup/start/licenses), Contributor License Agreement (https://cla.developers.google.com/), Privacy Policy (https://policies.google.com/privacy) and Terms of Service (https://policies.google.com/terms).\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nFinding Tests...\nNo test found for: CommandBufferStagingStreamMacroTest\n\nSearching for similar module names using fuzzy search...\nNo matching result for CommandBufferStagingStreamMacroTest.\n```",
+      "revId": "7b45d147f75920a21735da4254a6344e7334f810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c38c17a_cc32a9af",
+        "filename": "system/vulkan_enc_tests/_Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-12T18:45:44Z",
+      "side": 1,
+      "message": "Running `atest CommandBufferStagingStreamTest` complains about missing header\n```\natest CommandBufferStagingStreamTest error\nIn file included from device/generic/goldfish-opengl/system/vulkan_enc_tests/CommandBufferStagingStreamTests.cpp:2:\ndevice/generic/goldfish-opengl/system/vulkan_enc/CommandBufferStagingStream.h:19:10: fatal error: \u0027IOStream.h\u0027 file not found\n#include \"IOStream.h\"\n\n```",
+      "revId": "7b45d147f75920a21735da4254a6344e7334f810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
