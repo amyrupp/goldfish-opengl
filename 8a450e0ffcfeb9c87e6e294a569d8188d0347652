@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60f19a1f_dc78c0dc",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-12T22:57:56Z",
+      "side": 1,
+      "message": "I added text fixture to write a test for the unsupported apis using a death test.\nThe gtest document suggested I should use test suites for death test. https://github.com/google/googletest/blob/main/docs/advanced.md#death-test-naming\n\nBut maybe I misunderstood. It\u0027s not clear to me if `test suite \u003d\u003d test fixture`\n\nI specifically changed it to test fixture for the death test, but maybe I don\u0027t need it",
+      "parentUuid": "7c6f04e3_f0e69275",
+      "revId": "8a450e0ffcfeb9c87e6e294a569d8188d0347652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d2ceba1_74b4a776",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2022-12-12T22:46:37Z",
       "side": 1,
       "message": "see if one of gmock\u0027s matcher\u0027s can do the work here (go/matchers)\n\nIf none work, I\u0027d suggest writing your own, it\u0027s pretty easy and will help with the message so you won\u0027t need to write the error message function",
+      "revId": "8a450e0ffcfeb9c87e6e294a569d8188d0347652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dd8c96_036a3020",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-12T22:57:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand the ask. I wanted to add the test name in the message so it\u0027s easy to understand which test failed. Why would gmock matchers help here?",
+      "parentUuid": "3d2ceba1_74b4a776",
       "revId": "8a450e0ffcfeb9c87e6e294a569d8188d0347652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
