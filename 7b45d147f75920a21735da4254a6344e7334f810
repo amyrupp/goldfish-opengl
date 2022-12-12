@@ -33,6 +33,29 @@
       "message": "Running `atest CommandBufferStagingStreamTest` complains about missing header\n```\natest CommandBufferStagingStreamTest error\nIn file included from device/generic/goldfish-opengl/system/vulkan_enc_tests/CommandBufferStagingStreamTests.cpp:2:\ndevice/generic/goldfish-opengl/system/vulkan_enc/CommandBufferStagingStream.h:19:10: fatal error: \u0027IOStream.h\u0027 file not found\n#include \"IOStream.h\"\n\n```",
       "revId": "7b45d147f75920a21735da4254a6344e7334f810",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a012ae9_8438aff4",
+        "filename": "system/vulkan_enc_tests/_Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-12-12T19:05:35Z",
+      "side": 1,
+      "message": "should be +\u003d",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "7b45d147f75920a21735da4254a6344e7334f810",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
