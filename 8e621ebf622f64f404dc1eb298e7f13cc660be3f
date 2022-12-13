@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d768461_b10d72a9",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-13T19:22:56Z",
+      "side": 1,
+      "message": "Can we use `std::string_view` to replace `OutData`, so that we don\u0027t have to declare a different struct and a different matcher? This will also help us handling strings that don\u0027t end with \u0027\\0\u0027 more gracefully.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5094bdb_b2ec3291",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 10
@@ -41,6 +58,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cdda1a_2ad6838b",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-13T19:22:56Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this function. Without this function, the test will be more explicit. But I don\u0027t feel strong on it.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce7849dd_0b2942d3",
@@ -54,6 +88,29 @@
       "writtenOn": "2022-12-13T19:05:35Z",
       "side": 1,
       "message": "FYI, you can also use `EXPECT_THAT(buffer, NotNull())`, and then you wouldn\u0027t need to write the error message because by default you;d get a nice one.\n\nBut up to you, feel free to just reply Ack to this and keep it that way if you prefer.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48386b27_e8a2e6b8",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-13T19:22:56Z",
+      "side": 1,
+      "message": "Can we also just use `commandData` here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 63
+      },
       "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
