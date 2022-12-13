@@ -16,6 +16,24 @@
       "message": "I\u0027m happy overall. I would love to see the test operating on boundary of reallocated (grown) buffer, as well as test ensuring that buffers that does not change the size (like, when we request alloc while having remaining memory available) are not changing the pointers - but those are not required to go with this review.\n\nBTW - I just realized that CommandBufferStagingStream uses realloc, aaaand I don\u0027t think I\u0027m happy with that, but this is separate issue, to be addressed separately.",
       "revId": "e9a541e78a3b85611a4b34fb77348b0304f02119",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58a39ff_e8c02c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T22:55:21Z",
+      "side": 1,
+      "message": "@mprzybyl@google.com I can definitely add the tests you are requesting. Just to confirm you want to check the behavior for\n- writing to the buffer after the size change from reallocation\n- testing no realloc happens when calling alloc when there is still memory available.",
+      "parentUuid": "34a61ce2_4db90a8b",
+      "revId": "e9a541e78a3b85611a4b34fb77348b0304f02119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
