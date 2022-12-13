@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ca24b5_9928f36a",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:55:36Z",
+      "side": 1,
+      "message": "Cool. It\u0027s just a matter of style, we usually avoid string concatenation, out of style preference and performance concerns but they don\u0027t apply here obviously. Leave it as is.",
+      "parentUuid": "fc01ebc4_5ac45f19",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 76
+      },
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a116b31_6dac7491",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "`outData.buffer` will point to the internal buffer in `CommandBufferStagingStream`. It can contain both committed and uncommited `command buffer data`. That\u0027s where the `size` is important. The `size` filled in by `getWritten` api of `CommandBufferStagingStream` takes in two arguments\n- unsigned char** to the underlying buffer\n- size_t* for the size of the data that is committed\n\nTechnically the underlying buffer could have data written to it that hasn\u0027t been yet committed. That\u0027s why I use the size here.\n\nFor this test I am just using strings as the underlying data to make my testing easier. It could very well just be random bytes too. \n\nLet me know if that makes sense. I can elaborate in comments here.\n\nIf you feel strongly about it, I can also change the comparison to just comparing the bytes in the buffer instead of doing a substring comparison.",
       "parentUuid": "2a116b31_6dac7491",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29da818_f8511d3d",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:55:36Z",
+      "side": 1,
+      "message": "I think it\u0027s fine for a test. I get how using std::string makes it easier. It\u0027s a bit hackish but whatever, let\u0027s not nitpick too much 😊",
+      "parentUuid": "05610ccf_c8cdbb98",
       "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -166,6 +208,24 @@
       "side": 1,
       "message": "I can switch to `EXPECT_THAT` if that\u0027s preferred.",
       "parentUuid": "ce7849dd_0b2942d3",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b833516_7c47e2fe",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:55:36Z",
+      "side": 1,
+      "message": "I\u0027m just pointing out your options so that you\u0027re aware of them, and their benefit. I personally prefer EXPECT_THAT but it\u0027s not something I feel like I should impose on others. Your choice.",
+      "parentUuid": "5b0f79c4_d53e0935",
       "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
