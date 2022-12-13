@@ -123,6 +123,24 @@
       "parentUuid": "91dd8c96_036a3020",
       "revId": "8a450e0ffcfeb9c87e6e294a569d8188d0347652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74caba9b_4477b658",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T02:44:20Z",
+      "side": 1,
+      "message": "I switched to a matcher to not repeat the size and data comparison for every test",
+      "parentUuid": "e33f87e7_d647ef51",
+      "revId": "8a450e0ffcfeb9c87e6e294a569d8188d0347652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
