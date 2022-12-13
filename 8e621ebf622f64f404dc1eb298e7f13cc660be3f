@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5094bdb_b2ec3291",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:05:35Z",
+      "side": 1,
+      "message": "seems like maybe we should be using absl::StrFormat but not sure. Don\u0027t quote me on this, keep it as it is if you think that\u0027s the right way to do it.",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 76
+      },
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a116b31_6dac7491",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:05:35Z",
+      "side": 1,
+      "message": "this seems like a slightly weird way to compare. Is OutData.buffer supposed to be a null terminated string or not? If yes, then what\u0027s the point of OutData.size? If not, then this would fail if it contains a null character in the middle of it, because when you convert it to a string the string will stop there.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7849dd_0b2942d3",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-13T19:05:35Z",
+      "side": 1,
+      "message": "FYI, you can also use `EXPECT_THAT(buffer, NotNull())`, and then you wouldn\u0027t need to write the error message because by default you;d get a nice one.\n\nBut up to you, feel free to just reply Ack to this and keep it that way if you prefer.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
