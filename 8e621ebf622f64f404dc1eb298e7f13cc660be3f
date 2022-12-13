@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc01ebc4_5ac45f19",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T19:50:37Z",
+      "side": 1,
+      "message": "I verified the message when the test fails. It\u0027s formatted correctly.\nhttps://paste.googleplex.com/6002044010758144 [Link in commit message]\n\nI used string concatenation with `+` instead of `absl::StrFormat`. I didn\u0027t want to spend more time figuring out how to include the library in the make file, but I am happy to spend on this if it\u0027s the preferred way of formatting.\n```\n[3/5] CommandBufferStagingStreamTest#ReallocateBufferTest: FAILED (1ms)\n \nSTACKTRACE:\ndevice/generic/goldfish-opengl/system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp:70: Failure\nValue of: outData\nExpected: data should be: \"test\", size should be : 12\n  Actual: 16-byte object \u003c00-D0 82-5A 63-78 00-00 0C-00 00-00 00-00 00-00\u003e, Unexpected data: some command vs test\ncommitted data should be in write buffer\n```",
+      "parentUuid": "e5094bdb_b2ec3291",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 76
+      },
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a116b31_6dac7491",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 10
@@ -54,6 +78,24 @@
       "writtenOn": "2022-12-13T19:05:35Z",
       "side": 1,
       "message": "this seems like a slightly weird way to compare. Is OutData.buffer supposed to be a null terminated string or not? If yes, then what\u0027s the point of OutData.size? If not, then this would fail if it contains a null character in the middle of it, because when you convert it to a string the string will stop there.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05610ccf_c8cdbb98",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T19:50:37Z",
+      "side": 1,
+      "message": "`outData.buffer` will point to the internal buffer in `CommandBufferStagingStream`. It can contain both committed and uncommited `command buffer data`. That\u0027s where the `size` is important. The `size` filled in by `getWritten` api of `CommandBufferStagingStream` takes in two arguments\n- unsigned char** to the underlying buffer\n- size_t* for the size of the data that is committed\n\nTechnically the underlying buffer could have data written to it that hasn\u0027t been yet committed. That\u0027s why I use the size here.\n\nFor this test I am just using strings as the underlying data to make my testing easier. It could very well just be random bytes too. \n\nLet me know if that makes sense. I can elaborate in comments here.\n\nIf you feel strongly about it, I can also change the comparison to just comparing the bytes in the buffer instead of doing a substring comparison.",
+      "parentUuid": "2a116b31_6dac7491",
       "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f84e866_97358952",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T19:50:37Z",
+      "side": 1,
+      "message": "I can pull the `memcpy` directly into the tests. I wasn\u0027t sure which way the reviewers would prefer. Let me know if you want me to get rid of this helper",
+      "parentUuid": "b0cdda1a_2ad6838b",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce7849dd_0b2942d3",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-12-13T19:05:35Z",
       "side": 1,
       "message": "FYI, you can also use `EXPECT_THAT(buffer, NotNull())`, and then you wouldn\u0027t need to write the error message because by default you;d get a nice one.\n\nBut up to you, feel free to just reply Ack to this and keep it that way if you prefer.",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0f79c4_d53e0935",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T19:50:37Z",
+      "side": 1,
+      "message": "I can switch to `EXPECT_THAT` if that\u0027s preferred.",
+      "parentUuid": "ce7849dd_0b2942d3",
       "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
