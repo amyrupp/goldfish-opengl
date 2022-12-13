@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a36492d_537f3643",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T20:39:43Z",
+      "side": 1,
+      "message": "that\u0027s a great idea!",
+      "parentUuid": "4d768461_b10d72a9",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5094bdb_b2ec3291",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 10
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Cool. It\u0027s just a matter of style, we usually avoid string concatenation, out of style preference and performance concerns but they don\u0027t apply here obviously. Leave it as is.",
       "parentUuid": "fc01ebc4_5ac45f19",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 76
+      },
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626601d6_8a476c3e",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T20:39:43Z",
+      "side": 1,
+      "message": "I tried to include `libabsl_strings` in the make file and looks like we don\u0027t build it for `android-x86_64`. It\u0027s only built for the linux host.\n\n```\ndevice/generic/goldfish-opengl/system/vulkan_enc_unit_tests/Android.mk: error: \"CommandBufferStagingStreamTests (NATIVE_TESTS android-x86_64) missing libabsl_strings (STATIC_LIBRARIES android-x86_64)\" \nAvailable variants:\n  libabsl_strings (STATIC_LIBRARIES linux-x86_64)\n  libabsl_strings (STATIC_LIBRARIES linux-x86)\n```\n\nI would like to not spend more time on figuring this out at this moment if that\u0027s ok",
+      "parentUuid": "07ca24b5_9928f36a",
       "range": {
         "startLine": 17,
         "startChar": 10,
@@ -261,6 +303,30 @@
       "writtenOn": "2022-12-13T19:22:56Z",
       "side": 1,
       "message": "Can we also just use `commandData` here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 63
+      },
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b69df3_82eb4df8",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-13T20:39:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48386b27_e8a2e6b8",
       "range": {
         "startLine": 59,
         "startChar": 49,
