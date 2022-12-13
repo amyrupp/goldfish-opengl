@@ -177,6 +177,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c4f0df_6987ecfd",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-13T20:16:40Z",
+      "side": 1,
+      "message": "I would prefer to directly pull the `memcpy` directly into the tests because of explicitly, but again, I don\u0027t feel strong on it.",
+      "parentUuid": "2f84e866_97358952",
+      "revId": "8e621ebf622f64f404dc1eb298e7f13cc660be3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce7849dd_0b2942d3",
