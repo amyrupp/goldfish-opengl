@@ -24,16 +24,47 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
+#include <unistd.h>
+
+#include <vector>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
-CommandBufferStagingStream::CommandBufferStagingStream() :
-    IOStream(1048576), m_buf(nullptr), m_size(1048576), m_writePos(0) { }
+CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& freeFn)
+    : IOStream(1048576),
+      m_buf(nullptr),
+      m_size(1048576),
+      m_writePos(0),
+      m_alloc(allocFn),
+      m_free(freeFn) {
+    // custom allocator/free
+    if (m_alloc && m_free) {
+        m_realloc = [&](void* ptr, size_t size) {
+            const size_t toCopySize = m_writePos;
+            // copy existing stream data
+            std::vector<unsigned char> tmp(toCopySize);
+            memcpy(tmp.data(), ptr, toCopySize);
+            m_free(ptr);
 
-CommandBufferStagingStream::~CommandBufferStagingStream() { flush(); if (m_buf) free(m_buf); }
+            // get new buffer and copy previous stream data to it
+            void* newBuf = m_alloc(size);
+            memcpy(newBuf, tmp.data(), toCopySize);
+            return newBuf;
+        };
+    } else {
+        // use default allocators
+        m_alloc = [](size_t size) { return malloc(size); };
+        m_free = [](void* ptr) { free(ptr); };
+        m_realloc = [](void* ptr, size_t size) { return realloc(ptr, size); };
+    }
+}
+
+CommandBufferStagingStream::~CommandBufferStagingStream() {
+    flush();
+    if (m_buf) m_free(m_buf);
+}
 
 size_t CommandBufferStagingStream::idealAllocSize(size_t len) {
     if (len > 1048576) return len;
@@ -46,17 +77,16 @@ void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
 
     // Initial case: blank
     if (!m_buf) {
-        m_buf = (unsigned char *)malloc(allocSize);
+        m_buf = (unsigned char*)m_alloc(allocSize);
         m_size = allocSize;
         return (void*)m_buf;
     }
 
     // Calculate remaining
     size_t remaining = m_size - m_writePos;
-
     if (remaining < allocSize) {
         size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
+        unsigned char* p = (unsigned char*)m_realloc(m_buf, newAllocSize);
         m_buf = p;
         m_size = newAllocSize;
         return (void*)(m_buf + m_writePos);
