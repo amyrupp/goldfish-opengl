@@ -398,10 +398,24 @@ std::optional<BufferSpec> GetBufferSpec(GrallocBuffer& buffer,
     bufferStrideBytes = *bufferStrideBytesOpt;
   }
 
+  const int bufferCropWidth = bufferCrop.right - bufferCrop.left;
+  if (bufferCropWidth > bufferWidth) {
+    ALOGE("%s Invalid buffer crop, buffer width %d vs crop width %d",
+          __FUNCTION__, bufferWidth, bufferCropWidth);
+    return std::nullopt;
+  }
+
+  const int bufferCropHeight = bufferCrop.bottom - bufferCrop.top;
+  if (bufferCropHeight > bufferHeight) {
+    ALOGE("%s Invalid buffer crop, buffer height %d vs crop height %d",
+          __FUNCTION__, bufferHeight, bufferCropHeight);
+    return std::nullopt;
+  }
+
   return BufferSpec(bufferData, bufferYCbCrData, bufferWidth, bufferHeight,
                     bufferCrop.left, bufferCrop.top,
-                    bufferCrop.right - bufferCrop.left,
-                    bufferCrop.bottom - bufferCrop.top, bufferFormat,
+                    bufferCropWidth,
+                    bufferCropHeight, bufferFormat,
                     bufferStrideBytes, GetDrmFormatBytesPerPixel(bufferFormat));
 }
 
