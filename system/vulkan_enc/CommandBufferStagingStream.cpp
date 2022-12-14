@@ -24,43 +24,185 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
+#include <unistd.h>
+
+#include <atomic>
+#include <vector>
 
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
-CommandBufferStagingStream::CommandBufferStagingStream() :
-    IOStream(1048576), m_buf(nullptr), m_size(1048576), m_writePos(0) { }
+CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& freeFn)
+    : IOStream(1048576),
+      m_buf(nullptr),
+      m_size(0),
+      m_writePos(0),
+      m_customAlloc(allocFn),
+      m_customFree(freeFn) {
+    // custom allocator/free
+    if (allocFn && freeFn) {
+        m_usingCustomAlloc = true;
+        // for custom allocation, allocate metadata memory at the beginning.
+        // m_alloc, m_free and m_realloc wraps sync data logic
 
-CommandBufferStagingStream::~CommandBufferStagingStream() { flush(); if (m_buf) free(m_buf); }
+        // \param size to allocate
+        // \return ptr starting at data
+        // Alloc allocation(std::move(allocFn));
+        m_alloc = [this](size_t size, size_t& allocatedDataSize) -> void* {
+            // allocation requested size includes sync data size
+
+            // <------------size------------>
+            // <---sync bytes--><----Data--->
+            // |———————————————|————————————|
+            // |0|1|2|3|4|5|6|7|............|
+            // |———————————————|————————————|
+            // ꜛ               ꜛ
+            // allocated ptr   ptr to data [dataPtr]
+            unsigned char* dataPtr = static_cast<unsigned char*>(m_customAlloc(size));
+            if (!dataPtr) {
+                ALOGE("Custom allocation (%zu bytes) failed\n", size);
+                allocatedDataSize = 0;
+                return nullptr;
+            }
+
+            // set DWORD sync data to 0
+            *(reinterpret_cast<uint32_t*>(dataPtr)) = kSyncDataReadComplete;
+
+            // pointer for data starts after sync data
+            dataPtr += kSyncDataSize;
+
+            // data size excludes sync data size
+            allocatedDataSize = size - kSyncDataSize;
+            return dataPtr;
+        };
+
+        // Free freeMemory(freeFn);
+        //  \param dataPtr to free
+        m_free = [this](void* dataPtr) {
+            // for custom allocation/free, memory holding metadata must be freed
+            // <---sync byte---><----Data--->
+            // |———————————————|————————————|
+            // |0|1|2|3|4|5|6|7|............|
+            // |———————————————|————————————|
+            // ꜛ               ꜛ
+            // ptr to free     ptr to data [dataPtr]
+            unsigned char* toFreePtr = static_cast<unsigned char*>(dataPtr);
+            toFreePtr -= kSyncDataSize;
+            m_customFree(toFreePtr);
+        };
+
+        // \param ptr is the data pointer currently allocated
+        // \param size is the size of the new buffer to be allocated
+        // \return dataPtr starting at data
+        m_realloc = [this](void* ptr, size_t size, size_t& allocatedSize) -> void* {
+            // realloc requires freeing previously allocated memory
+            // read sync DWORD to ensure host is done reading this memory
+            // before releasing it.
+
+            size_t hostWaits = 0;
+            unsigned char* syncDataStart = static_cast<unsigned char*>(ptr) - kSyncDataSize;
+            uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(syncDataStart);
+
+            while (__atomic_load_n(syncDWordPtr, __ATOMIC_ACQUIRE) != kSyncDataReadComplete) {
+                hostWaits++;
+                usleep(10);
+                if (hostWaits > 1000) {
+                    ALOGD("%s: warning, stalled on host decoding on this command buffer stream\n",
+                          __func__);
+                }
+            }
+
+            // for custom allocation/free, memory holding metadata must be copied
+            // along with stream data
+            // <------------size------------>
+            // <---sync byte---><----Data--->
+            // |———————————————|————————————|
+            // |0|1|2|3|4|5|6|7|............|
+            // |———————————————|————————————|
+            // ꜛ               ꜛ
+            // [copyLocation]  ptr to data [ptr]
+
+            const size_t toCopySize = m_writePos + kSyncDataSize;
+            unsigned char* copyLocation = static_cast<unsigned char*>(ptr) - kSyncDataSize;
+            std::vector<uint8_t> tmp(copyLocation, copyLocation + toCopySize);
+            m_free(ptr);
+
+            // get new buffer and copy previous stream data to it
+            unsigned char* newBuf = static_cast<unsigned char*>(m_alloc(size, allocatedSize));
+            if (!newBuf) {
+                ALOGE("Custom allocation (%zu bytes) failed\n", size);
+                return nullptr;
+            }
+            // custom allocator will allocate space for metadata too
+            // copy previous metadata too
+            memcpy(newBuf - kSyncDataSize, tmp.data(), toCopySize);
+
+            return newBuf;
+        };
+    } else {
+        // use default allocators
+        m_alloc = [](size_t size, size_t& allocatedDataSize) {
+            auto ptr = malloc(size);
+            if (ptr) {
+                allocatedDataSize = size;
+            }
+            return ptr;
+        };
+        m_free = [](void* ptr) { free(ptr); };
+        m_realloc = [](void* ptr, size_t size, size_t& allocatedDataSize) {
+            auto rPtr = realloc(ptr, size);
+            if (ptr) {
+                allocatedDataSize = size;
+            }
+            return rPtr;
+        };
+    }
+}
+
+CommandBufferStagingStream::~CommandBufferStagingStream() {
+    flush();
+    if (m_buf) m_free(m_buf);
+}
+
+void CommandBufferStagingStream::markFlushing() {
+    if (!m_usingCustomAlloc) {
+        return;
+    }
+    // mark read of stream buffer as pending
+    uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(m_buf - kSyncDataSize);
+    __atomic_store_n(syncDWordPtr, kSyncDataReadPending, __ATOMIC_RELEASE);
+}
 
 size_t CommandBufferStagingStream::idealAllocSize(size_t len) {
     if (len > 1048576) return len;
     return 1048576;
 }
 
-void *CommandBufferStagingStream::allocBuffer(size_t minSize) {
-    size_t allocSize =
-        (1048576 < minSize ? minSize : 1048576);
+size_t CommandBufferStagingStream::getDataAllocationSize(const size_t requestedSize) {
+    if (m_usingCustomAlloc) {
+        // account for sync data
+        return (requestedSize - kSyncDataSize);
+    }
 
+    return requestedSize;
+}
+
+void* CommandBufferStagingStream::allocBuffer(size_t requestedSize) {
+    const size_t kMinSize = 1048576;
+    size_t allocSize = kMinSize < requestedSize ? requestedSize : kMinSize;
     // Initial case: blank
     if (!m_buf) {
-        m_buf = (unsigned char *)malloc(allocSize);
-        m_size = allocSize;
+        m_buf = (unsigned char*)m_alloc(allocSize, m_size);
         return (void*)m_buf;
     }
 
     // Calculate remaining
     size_t remaining = m_size - m_writePos;
-
-    if (remaining < allocSize) {
+    if (remaining < getDataAllocationSize(allocSize)) {
         size_t newAllocSize = m_size * 2 + allocSize;
-        unsigned char *p = (unsigned char *)realloc(m_buf, newAllocSize);
-        m_buf = p;
-        m_size = newAllocSize;
+        m_buf = (unsigned char*)m_realloc(m_buf, newAllocSize, m_size);
         return (void*)(m_buf + m_writePos);
-
     }
 
     return (void*)(m_buf + m_writePos);
