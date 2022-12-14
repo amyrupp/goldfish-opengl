@@ -16,7 +16,7 @@ TEST(CommandBufferStagingStreamTest, AllocateBufferTestUnderMinSize) {
 }
 
 // test reallocate buffer remembers previously committed buffers
-TEST(CommandBufferStagingStreamTest, ReallocateBufferTest) {
+TEST(CommandBufferStagingStreamTest, ReallocateBuffer) {
     CommandBufferStagingStream stream;
     unsigned char* buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
     EXPECT_THAT(buffer, testing::NotNull());
@@ -43,7 +43,7 @@ TEST(CommandBufferStagingStreamTest, ReallocateBufferTest) {
 }
 
 // tests commitBuffer tracks the portion of the buffer to be committed
-TEST(CommandBufferStagingStreamTest, CommitBufferTest) {
+TEST(CommandBufferStagingStreamTest, CommitBuffer) {
     CommandBufferStagingStream stream;
     // allocate buffer
     unsigned char* buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
@@ -65,7 +65,8 @@ TEST(CommandBufferStagingStreamTest, CommitBufferTest) {
     EXPECT_THAT(actualData, testing::Eq(commandData));
 }
 
-TEST(CommandBufferStagingStreamTest, ResetTest) {
+// tests reset api
+TEST(CommandBufferStagingStreamTest, Reset) {
     CommandBufferStagingStream stream;
     // allocate buffer
     unsigned char* buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
@@ -88,6 +89,46 @@ TEST(CommandBufferStagingStreamTest, ResetTest) {
 
     // outSize should be 0 after reset
     EXPECT_EQ(outSize, 0) << "no data should be available for a write after a reset";
+}
+
+// tests that multiple alloc calls do not result in reallocations
+TEST(CommandBufferStagingStreamTest, MultipleAllocationCalls) {
+    CommandBufferStagingStream stream;
+    unsigned char* buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(buffer, testing::NotNull());
+
+    // another call to allocBuffer should not result in reallocations
+    unsigned char* anotherBuffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(anotherBuffer, testing::Eq(buffer));
+}
+
+// tests that data written prior to reallocation is still intact
+TEST(CommandBufferStagingStreamTest, ReallocationBoundary) {
+    CommandBufferStagingStream stream;
+    unsigned char* buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(buffer, testing::NotNull());
+
+    // split data into two batches
+    const std::string firstBatchData(kTestBufferSize, 'a');
+
+    // copy first batch of data into stream
+    memcpy(buffer, firstBatchData.data(), kTestBufferSize);
+
+    // commit first batch of data
+    stream.commitBuffer(firstBatchData.size());
+
+    // size of first batch of data brings stream buffer to capacity; this will result in a reallocation
+    buffer = static_cast<unsigned char*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(buffer, testing::NotNull());
+
+    // data written before reallocation should be intact
+    unsigned char* outBuf = nullptr;
+    size_t outSize = 0;
+    stream.getWritten(&outBuf, &outSize);
+
+    const std::string_view expectedData {firstBatchData};
+    std::string_view actualData{reinterpret_cast<char*>(outBuf), outSize};
+    EXPECT_THAT(actualData, testing::Eq(expectedData)) << actualData;
 }
 
 TEST(CommandBufferStagingStreamDeathTest, UnsupportedAPIs) {
