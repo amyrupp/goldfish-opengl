@@ -264,6 +264,17 @@ void HealthMonitor<Clock>::updateTaskParent(std::queue<std::unique_ptr<Monitored
     }
 }
 
+std::unique_ptr<HealthMonitor<>> CreateHealthMonitor(HealthMonitorConsumer& consumer,
+                                                     uint64_t heartbeatInterval) {
+#if ENABLE_ANDROID_HEALTH_MONITOR
+    ALOGE("DLTM: HealthMonitor enabled.");
+    return std::make_unique<HealthMonitor<>>(consumer, heartbeatInterval);
+#else
+    ALOGE("DLTM: HealthMonitor disabled.");
+    return nullptr;
+#endif
+}
+
 template class HealthMonitor<steady_clock>;
 
 }  // namespace guest
