@@ -17,10 +17,25 @@
 #define __COMMAND_BUFFER_STAGING_STREAM_H
 
 #include "IOStream.h"
+#include <functional>
 
 class CommandBufferStagingStream : public IOStream {
 public:
-    explicit CommandBufferStagingStream();
+    // host will write kSyncDataReadComplete to the sync byte to indicate memory is no longer being used
+    // by host
+    static const size_t kSyncDataSize = 8;
+    // indicates read is complete
+    static const uint32_t kSyncDataReadComplete = 0X0;
+    // indicates read is pending
+    static const uint32_t kSyncDataReadPending = 0X1;
+
+    using Alloc = std::function<void*(size_t)>;
+    using Free = std::function<void(void*)>;
+    // constructor
+    // \param allocFn is the allocation function provided. Default allocation function used if nullptr
+    // \param freeFn is the free function provided. Default free function used if nullptr
+    // freeFn must be provided if allocFn is provided and vice versa
+    explicit CommandBufferStagingStream(Alloc&& allocFn = nullptr, Free&& freeFn = nullptr);
     ~CommandBufferStagingStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -34,10 +49,21 @@ public:
     void getWritten(unsigned char** bufOut, size_t* sizeOut);
     void reset();
 
+    // marks the command buffer stream as flushing
+    void markFlushing();
+
 private:
     unsigned char* m_buf;
     size_t m_size;
     uint32_t m_writePos;
+
+    Alloc m_alloc;
+    Free m_free;
+
+    using Realloc = std::function<void*(void*, size_t)>;
+    Realloc m_realloc;
+
+    bool m_usingCustomAlloc = false;
 };
 
 #endif
