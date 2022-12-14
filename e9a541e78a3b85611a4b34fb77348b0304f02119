@@ -34,6 +34,24 @@
       "parentUuid": "34a61ce2_4db90a8b",
       "revId": "e9a541e78a3b85611a4b34fb77348b0304f02119",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeabbd1f_12f6eb4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2022-12-14T00:08:52Z",
+      "side": 1,
+      "message": "You can safely add those changes later. \n\nFor the first bullet, I would like to confirm that data that are written before and after reallocation (real reallocation, when we really used most of the buffer), while on reallocation boundary, are kept correctly, even if we commit them later (I can provide example offline if needed). \n\nFor the second one - yes, that was my intent.",
+      "parentUuid": "e58a39ff_e8c02c08",
+      "revId": "e9a541e78a3b85611a4b34fb77348b0304f02119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
