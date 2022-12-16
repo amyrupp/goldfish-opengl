@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55f9dc8f_53cd984e",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-16T21:36:47Z",
+      "side": 1,
+      "message": "why are we writing only 4 bytes and allocating 8 bytes for sync metadata? is it related to some alignment requirement?",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a877218f_bf17b742",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
         "patchSetId": 5
