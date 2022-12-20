@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea43af5c_718e8f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1899526
+      },
+      "writtenOn": "2022-12-20T16:32:37Z",
+      "side": 1,
+      "message": "This is a clean downstream -\u003e upstream CP of https://googleplex-android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/20666799",
+      "revId": "c33aa375222fa7fcef11ea99f77cd714b81456c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
