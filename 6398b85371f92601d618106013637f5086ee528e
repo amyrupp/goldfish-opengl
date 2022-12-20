@@ -16,6 +16,24 @@
       "message": "nit: we have .clang-format setup for the guest side code. Can we run `git clang-format --style\u003dfile` to format the code?",
       "revId": "6398b85371f92601d618106013637f5086ee528e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da36b120_2f262929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-20T19:59:50Z",
+      "side": 1,
+      "message": "@kaiyili@google.com, I only run `clang-format` on the lines I have changed. Is it recommended to format the entire file when making changes?",
+      "parentUuid": "175342b3_aa1dc868",
+      "revId": "6398b85371f92601d618106013637f5086ee528e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
