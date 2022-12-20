@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175342b3_aa1dc868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-12-20T19:08:39Z",
+      "side": 1,
+      "message": "nit: we have .clang-format setup for the guest side code. Can we run `git clang-format --style\u003dfile` to format the code?",
+      "revId": "6398b85371f92601d618106013637f5086ee528e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
