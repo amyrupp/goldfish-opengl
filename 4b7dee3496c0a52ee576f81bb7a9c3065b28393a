@@ -1,0 +1,348 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eccf313_004001b9",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "Another possible implementation would have been to use a hash map mapping the buffer pointer to a std::atomic\u003cint\u003e. Not sure if you\u0027ve considered this option? It has pros and cons, but I think maybe it would lead to simpler code?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1aff306_c06dd137",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this works - you\u0027re going to capture a reference of an r-value reference. Doesn\u0027t that mean allocFn and freeFn might go out of scope by the time you try to use them?\n\nAlso do you need to use std::move here to avoid the copy? (e.g. `[allocFn\u003dstd::move(allocFn)]`)\n\nIn any case, I would suggest being explicit about what you capture here (not just use `[\u0026]` since this can get a bit tricky)\n\n------------\nUpdate: reading the code a second time, I would question why you even need a lambda here. I think you\u0027d have more readable code if you just saved the alloc function as provided by the caller, and then move the logic here into a helper function or method.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acb47ee_10d29206",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "Note that this is not do the same thing as `__atomic_store_n` / `__atomic_load_n`. `memset` sets a char n times, so if `kSyncDataReadComplete` was equal to 1, this would actually set `01 01 01 01` in memory, whereas `__atomic_store_n` would write `01 00 00 00` (or the other way round depending on endianness).\n\nSo it only happens to work because `kSyncDataReadComplete` is 0.\n\nI would just do `*((uint32_t*)dataPtr) \u003d kSyncDataReadComplete` or similar",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe60fc8_aab18497",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "nit: `// TODO(shalinisen): `\n\nAlso, should you fail and return? Or just let it proceed? Maybe add a comment if you let it proceed.",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44f5f6f_da8a49ec",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "If you\u0027re going to use a vector, let it do the copying!\n\n`std::vector\u003cuint8_t\u003e tmp(ptr - kSyncDataSize, ptr + m_writePos)`",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d23405e_42e2b212",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "I think you should add a pair of functions to read and write the sync data and it will make things nicer :)",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702e4c93_31d7ec23",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "Maybe rephrase / explain how this is used a bit better. E.g., mention that this is only used with custom allocators, and clarify why this is needed",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc45cf2_a3d30797",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "Also, can this all be made private?",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03695454_8290ac9d",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "should this be an `enum`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc209336_ec101650",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "nit: line wrap - don\u0027t forget to run clangformat",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf81c91c_49433fb0",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "please document this better. What does that mean, flushing? Who should call it? When does it matter (ie only if custom allocators are used)",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c173c62c_51ff1bfc",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "nitpick and totally up to you but I like `uint8_t` as it\u0027s shorter and more accurate than `unsigned char`. I would change all usages of `unsigned char` in this class. Again, up to you.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079eae4d_12a1ced0",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "another nitpick: it is recommended to add `using ::testing::NotNull;` (as well as other testing functions you\u0027re using) to make the code more readable.",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98c32e6_a186e38b",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "you should not need to print the actual data, gtest matchers should handle that for you. Let me know if it\u0027s not working.",
+      "range": {
+        "startLine": 135,
+        "startChar": 54,
+        "endLine": 135,
+        "endChar": 69
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88757c12_99035d46",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "Should this just be an `else` branch, instead of else if?",
+      "range": {
+        "startLine": 232,
+        "startChar": 9,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41a7afa_92183c0f",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-27T22:48:25Z",
+      "side": 1,
+      "message": "I think this logic should be a helper function in CommandBufferStagingStream, no? Just like you have `markFlushing`, shouldn\u0027t you have `markReadCOmplete` or whatever?",
+      "range": {
+        "startLine": 491,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
