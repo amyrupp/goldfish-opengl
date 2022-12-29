@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a57e10b9_cfee8906",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:18:23Z",
+      "side": 1,
+      "message": "I will also change this to explicitly capture what\u0027s needed here to make things explicit",
+      "parentUuid": "06eec241_6694c768",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9acb47ee_10d29206",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
         "patchSetId": 14
