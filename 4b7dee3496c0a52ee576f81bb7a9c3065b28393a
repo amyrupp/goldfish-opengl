@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb13b3d_c9f83668",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-29T20:18:04Z",
+      "side": 1,
+      "message": "Cool, I rarely use r-value refs so not super familiar with the semantics, but I believe you.",
+      "parentUuid": "06eec241_6694c768",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9acb47ee_10d29206",
@@ -161,6 +185,24 @@
       "side": 1,
       "message": "From Frank\u0027s original changes, it didn\u0027t fail \u0026 return. My intention was to follow that change. However that change was not reviewed, so I am open to suggestions here. How should we handle this?",
       "parentUuid": "ebe60fc8_aab18497",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7820439_5a72c6f3",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-29T20:18:04Z",
+      "side": 1,
+      "message": "No opinion, I\u0027ll let others weight in (not sufficiently familiar with the code base here)",
+      "parentUuid": "e12a0958_a593c6df",
       "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -249,6 +291,30 @@
       "side": 1,
       "message": "I don\u0027t agree with this exactly. I find it more difficult to jump to functions that just have 1-2 lines and used only once.\n\nLet me know what you think.",
       "parentUuid": "2d23405e_42e2b212",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92917a0b_2cc3838d",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-29T20:18:04Z",
+      "side": 1,
+      "message": "Ack - I can see the argument either way.",
+      "parentUuid": "0e08a248_2c36a89f",
       "range": {
         "startLine": 138,
         "startChar": 3,
@@ -507,6 +573,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "c173c62c_51ff1bfc",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7306650d_77d946f1",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2022-12-29T20:18:04Z",
+      "side": 1,
+      "message": "Please use \"Done\" if you do the change, Ack means you\u0027re closing the comment without changes.",
+      "parentUuid": "9c6a9420_233c2c73",
       "range": {
         "startLine": 100,
         "startChar": 4,
