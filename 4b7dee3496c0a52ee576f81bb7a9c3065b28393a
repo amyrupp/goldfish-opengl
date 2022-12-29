@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50dc1168_84742264",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "I don\u0027t think that would work given this will be written by the host. Part of the task is to port an old diff : https://android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/1962243 and I am trying to maintain the original author\u0027s intent as best as possible",
+      "parentUuid": "9eccf313_004001b9",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1aff306_c06dd137",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "I\u0027m not sure how this works - you\u0027re going to capture a reference of an r-value reference. Doesn\u0027t that mean allocFn and freeFn might go out of scope by the time you try to use them?\n\nAlso do you need to use std::move here to avoid the copy? (e.g. `[allocFn\u003dstd::move(allocFn)]`)\n\nIn any case, I would suggest being explicit about what you capture here (not just use `[\u0026]` since this can get a bit tricky)\n\n------------\nUpdate: reading the code a second time, I would question why you even need a lambda here. I think you\u0027d have more readable code if you just saved the alloc function as provided by the caller, and then move the logic here into a helper function or method.",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06eec241_6694c768",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "allocFn \u0026 freeFn were passed as r-value references and have to be moved when calling this constructor, so they won\u0027t go out of scope. I believe we don\u0027t need another move here since std::function can be move-constructed from rvalue.\n\nhttps://en.cppreference.com/w/cpp/utility/functional/function/function : 4) in spec",
+      "parentUuid": "b1aff306_c06dd137",
       "range": {
         "startLine": 46,
         "startChar": 19,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd492fef_9bff7c62",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9acb47ee_10d29206",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebe60fc8_aab18497",
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e12a0958_a593c6df",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "From Frank\u0027s original changes, it didn\u0027t fail \u0026 return. My intention was to follow that change. However that change was not reviewed, so I am open to suggestions here. How should we handle this?",
+      "parentUuid": "ebe60fc8_aab18497",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e44f5f6f_da8a49ec",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
         "patchSetId": 14
@@ -94,6 +178,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "If you\u0027re going to use a vector, let it do the copying!\n\n`std::vector\u003cuint8_t\u003e tmp(ptr - kSyncDataSize, ptr + m_writePos)`",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36855430_5a3c0605",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e44f5f6f_da8a49ec",
       "range": {
         "startLine": 107,
         "startChar": 11,
@@ -129,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e08a248_2c36a89f",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "I don\u0027t agree with this exactly. I find it more difficult to jump to functions that just have 1-2 lines and used only once.\n\nLet me know what you think.",
+      "parentUuid": "2d23405e_42e2b212",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "702e4c93_31d7ec23",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
         "patchSetId": 14
@@ -140,6 +272,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "Maybe rephrase / explain how this is used a bit better. E.g., mention that this is only used with custom allocators, and clarify why this is needed",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfcd5452_06b8472b",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "702e4c93_31d7ec23",
       "range": {
         "startLine": 24,
         "startChar": 3,
@@ -175,6 +331,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8ade6cd_634b20af",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary. This allows us to\n- use it in tests instead of assuming what values we use for sync data\n- the host will use the same values so I kept them transparent here",
+      "parentUuid": "bdc45cf2_a3d30797",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03695454_8290ac9d",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
         "patchSetId": 14
@@ -186,6 +366,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "should this be an `enum`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f206f6f4_8ab5236f",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "I am ok with either way. It doesn\u0027t have to be an enum I think because on the host side we will set the first 4 bytes after the read is complete to 0 and we won\u0027t have access to the enum we set here",
+      "parentUuid": "03695454_8290ac9d",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -213,6 +417,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c44d63b_f89f93ca",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc209336_ec101650",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf81c91c_49433fb0",
@@ -230,6 +452,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d659ef25_30b7715f",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf81c91c_49433fb0",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c173c62c_51ff1bfc",
@@ -243,6 +483,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "nitpick and totally up to you but I like `uint8_t` as it\u0027s shorter and more accurate than `unsigned char`. I would change all usages of `unsigned char` in this class. Again, up to you.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6a9420_233c2c73",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c173c62c_51ff1bfc",
       "range": {
         "startLine": 100,
         "startChar": 4,
@@ -276,6 +540,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc3efc4_73d8ace6",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "079eae4d_12a1ced0",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98c32e6_a186e38b",
@@ -289,6 +577,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "you should not need to print the actual data, gtest matchers should handle that for you. Let me know if it\u0027s not working.",
+      "range": {
+        "startLine": 135,
+        "startChar": 54,
+        "endLine": 135,
+        "endChar": 69
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e76b2a0_c49bd78d",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e98c32e6_a186e38b",
       "range": {
         "startLine": 135,
         "startChar": 54,
@@ -324,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46ca03ae_6b131c03",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "I wanted to make sure there are no additional calls to allocFn and not resize if there is an additional one for this test.",
+      "parentUuid": "88757c12_99035d46",
+      "range": {
+        "startLine": 232,
+        "startChar": 9,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e41a7afa_92183c0f",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 14
@@ -335,6 +671,30 @@
       "writtenOn": "2022-12-27T22:48:25Z",
       "side": 1,
       "message": "I think this logic should be a helper function in CommandBufferStagingStream, no? Just like you have `markFlushing`, shouldn\u0027t you have `markReadCOmplete` or whatever?",
+      "range": {
+        "startLine": 491,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7b3d03_cb397d1f",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2022-12-29T20:07:34Z",
+      "side": 1,
+      "message": "`markFlushing` would be called on the stream by whoever owns the stream, but marking it as read complete will be called on the host side. Host side will has access to the shared memory and does not use this interface to read/write data",
+      "parentUuid": "e41a7afa_92183c0f",
       "range": {
         "startLine": 491,
         "startChar": 6,
