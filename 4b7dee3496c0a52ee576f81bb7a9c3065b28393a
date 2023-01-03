@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698d5cdf_a292baf2",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T18:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50dc1168_84742264",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1aff306_c06dd137",
@@ -251,6 +275,24 @@
       "side": 1,
       "message": "No opinion, I\u0027ll let others weight in (not sufficiently familiar with the code base here)",
       "parentUuid": "e12a0958_a593c6df",
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9916401_9f749685",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T18:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7820439_5a72c6f3",
       "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -467,6 +509,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ae16b4_6794ad07",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T18:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8ade6cd_634b20af",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03695454_8290ac9d",
@@ -504,6 +570,30 @@
       "side": 1,
       "message": "I am ok with either way. It doesn\u0027t have to be an enum I think because on the host side we will set the first 4 bytes after the read is complete to 0 and we won\u0027t have access to the enum we set here",
       "parentUuid": "03695454_8290ac9d",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f76c7ed_f6d18409",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T18:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f206f6f4_8ab5236f",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -833,6 +923,30 @@
       "side": 1,
       "message": "`markFlushing` would be called on the stream by whoever owns the stream, but marking it as read complete will be called on the host side. Host side will has access to the shared memory and does not use this interface to read/write data",
       "parentUuid": "e41a7afa_92183c0f",
+      "range": {
+        "startLine": 491,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "4b7dee3496c0a52ee576f81bb7a9c3065b28393a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba65466d_75a74465",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T18:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b7b3d03_cb397d1f",
       "range": {
         "startLine": 491,
         "startChar": 6,
