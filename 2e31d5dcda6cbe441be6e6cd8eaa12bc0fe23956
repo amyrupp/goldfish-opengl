@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15572e3c_4823351d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-01-03T20:07:49Z",
+      "side": 1,
+      "message": "nit: add another newline between the title of the commit and the description.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "2e31d5dcda6cbe441be6e6cd8eaa12bc0fe23956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460d7180_2d0697a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-01-03T20:07:49Z",
+      "side": 1,
+      "message": "Some test related comments, but I don\u0027t feel strong we need to do that.",
+      "revId": "2e31d5dcda6cbe441be6e6cd8eaa12bc0fe23956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
