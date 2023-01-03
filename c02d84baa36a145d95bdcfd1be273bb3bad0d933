@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "730790c4_fe1ab025",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-03T22:02:10Z",
+      "side": 1,
+      "message": "Not 100% sure if I can use this since the CommandBufferStagingStream allocFn, freeFn are rvalues. https://github.com/google/googletest/blob/d9c55a48eddbc92434454ac2b28771870750e616/googlemock/docs/cook_book.md#mock-stdfunction-mockfunction says signature needs to be either const\u0026 or std::function that will be copied.\n\nLet me try this and see what happens.",
+      "parentUuid": "01d450d4_70c3ba3f",
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfc9acda_209cf3a0",
         "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
         "patchSetId": 16
