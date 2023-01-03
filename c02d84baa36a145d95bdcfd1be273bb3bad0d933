@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a71e65_3c605632",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-01-03T19:09:50Z",
+      "side": 1,
+      "message": "This line is Ok, and we are writing similar code, but I am always in doubt. I am also not a C++ expert so my concern may not be valid:\n\n* There is no guarantee that `dataPtr` is aligned to 32 bit. In practice, for most x86 compilers, I think that will at most give us an ignorable performance issue instead of wild undefined behavior.\n\n* Can the compiler optimize this memory write in an unexpected way? e.g. optimize out this memory write completely or reorder it in a way that can introduce synchronization issues. The later use of `__atomic_load_n` and `__atomic_load_n` can prevent such issues.\n\n* How to guarantee that this write is made visible to the host? Our virtio-gpu driver should provide the details here, but I am not sure about that part.",
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3a2323_eae8f158",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-01-03T19:09:50Z",
+      "side": 1,
+      "message": "I may be missing something, but I don\u0027t think by-copy capture works here: `m_writePos` can change over the time if the client calls `commitBuffer`, while `lWritePos` will essentially be just 0.\n\nIMO, capturing `this` is better.",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 95
+      },
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
