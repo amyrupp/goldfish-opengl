@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100fec0f_8a49f36e",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T00:33:35Z",
+      "side": 1,
+      "message": "Because of that, all null checks on return from m_alloc will always pass... Should we add own null check as well, and use for all the use cases?",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c7dc33_dc14a8c3",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T00:33:35Z",
+      "side": 1,
+      "message": "nit: Technically, it\u0027s DWord, not Word.",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 146,
+        "endChar": 26
+      },
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220776d3_657ecfb1",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T00:33:35Z",
+      "side": 1,
+      "message": "For custom allocator, memory available after m_alloc is smaller than allocSize (by the size of kSyncDataSize). Shouldn\u0027t m_alloc take this parameter as reference, and modify it when using custom allocator?",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
