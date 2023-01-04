@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abedb37d_64b7bb92",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T18:18:57Z",
+      "side": 1,
+      "message": "No, on caller side, like `IOStream::alloc(...)`\n\nSo, I would like to have check for m_customAlloc returning nullptr here, and propagating nullptr down there below, without adding kSyncDataSize.",
+      "parentUuid": "1e96e079_6278104a",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84c7dc33_dc14a8c3",
         "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
         "patchSetId": 19
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "for custom allocator, we allocate an additional 8 bytes for the sync data\n```\nconst size_t totalSize \u003d size + kSyncDataSize;\n```\nand we advance the data ptr to point to start of data, so `m_size` refers to the data size.\n\nthe custom free function also takes care of accounting for the sync data size during freeing the buffer",
       "parentUuid": "220776d3_657ecfb1",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90fbf2f_1aacc8cb",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T18:18:57Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s true, I missed that :) \nHowever I\u0027m not sure I would like that approach - we are allocating more memory than expeted, loosing, for example, page alignment. I would rather subtract the kSyncDataSize from available size after allocation.",
+      "parentUuid": "19c6aa2e_b8c7c3fb",
       "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
