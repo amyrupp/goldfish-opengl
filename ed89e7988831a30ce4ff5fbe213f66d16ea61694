@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac7ebba_87e6965d",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T22:18:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand. m_size (beside initialization in initialization list) seems to be decreased by the size of kSyncDataSize, so this subtraction inside getDataAllocationSize does not seem to be needed, does it? I know that I kinda suggested it, but I\u0027m lost ;)",
+      "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2bdb7f_b381c1ff",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T22:18:41Z",
+      "side": 1,
+      "message": "Is this internal helper function, or do you plan to use it somewhere outside of this class? If no external use, let\u0027s make it private (and you can move definition here, I think).",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
