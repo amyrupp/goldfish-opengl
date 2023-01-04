@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512f3c7c_304d5b1d",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-04T20:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e96e079_6278104a",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c7dc33_dc14a8c3",
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "Yeah, that\u0027s true, I missed that :) \nHowever I\u0027m not sure I would like that approach - we are allocating more memory than expeted, loosing, for example, page alignment. I would rather subtract the kSyncDataSize from available size after allocation.",
       "parentUuid": "19c6aa2e_b8c7c3fb",
+      "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f097a2ed_7d5c7965",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-04T20:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90fbf2f_1aacc8cb",
       "revId": "37ba83a162f00e51a26a0fcbd699b91acd729256",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
