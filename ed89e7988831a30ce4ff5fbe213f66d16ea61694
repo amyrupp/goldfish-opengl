@@ -63,6 +63,30 @@
       },
       "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b959faa8_b13473a4",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-04T23:20:41Z",
+      "side": 1,
+      "message": "Argh, yeah, of course I missed that.",
+      "parentUuid": "4e262e0e_f51aa9bd",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
