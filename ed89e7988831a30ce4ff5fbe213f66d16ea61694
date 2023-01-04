@@ -39,6 +39,30 @@
       },
       "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e262e0e_f51aa9bd",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-04T22:40:24Z",
+      "side": 1,
+      "message": "this is declared under `private` already. Not sure I understand your question",
+      "parentUuid": "0e2bdb7f_b381c1ff",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
