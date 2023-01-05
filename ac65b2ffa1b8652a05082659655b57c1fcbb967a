@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a2cf9d_63681607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-05T18:16:34Z",
+      "side": 1,
+      "message": "kokoro rerun",
+      "revId": "ac65b2ffa1b8652a05082659655b57c1fcbb967a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
