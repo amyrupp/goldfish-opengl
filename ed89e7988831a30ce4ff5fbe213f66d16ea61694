@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fbb801_82ad34d3",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-05T00:00:22Z",
+      "side": 1,
+      "message": "discussed offline.",
+      "parentUuid": "aac7ebba_87e6965d",
+      "revId": "ed89e7988831a30ce4ff5fbe213f66d16ea61694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2bdb7f_b381c1ff",

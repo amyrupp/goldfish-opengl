@@ -142,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d39556_affc7944",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-05T00:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "730790c4_fe1ab025",
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc9acda_209cf3a0",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I can update it to mock functions",
       "parentUuid": "bfc9acda_209cf3a0",
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad980b5_d39489f8",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-05T00:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e406145f_76032215",
       "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -214,6 +250,30 @@
       "side": 1,
       "message": "yes I will do this.",
       "parentUuid": "48f0893e_9faceb6b",
+      "range": {
+        "startLine": 468,
+        "startChar": 24,
+        "endLine": 468,
+        "endChar": 28
+      },
+      "revId": "c02d84baa36a145d95bdcfd1be273bb3bad0d933",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628b8a0e_db92119e",
+        "filename": "system/vulkan_enc_unit_tests/CommandBufferStagingStream_test.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-05T00:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c832e74_86875e20",
       "range": {
         "startLine": 468,
         "startChar": 24,
