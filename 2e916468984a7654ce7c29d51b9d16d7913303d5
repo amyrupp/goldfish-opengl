@@ -71,6 +71,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cc34c3b_4b278711",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3610,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-09T20:58:08Z",
+      "side": 1,
+      "message": "will this ever be true?",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c21b6f_48bb5145",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-09T20:58:08Z",
+      "side": 1,
+      "message": "where is canSubAlloc?",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b711c7_254bf112",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-09T20:58:08Z",
+      "side": 1,
+      "message": "this will trigger aux memory creation on host size",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3b47f14_75fc1e96",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 5
@@ -99,6 +150,23 @@
       "writtenOn": "2022-11-30T23:48:32Z",
       "side": 1,
       "message": "sending the VKDeviceMemory as fn parameter. Host can read it from there",
+      "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83d81f6_403d26cc",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8172,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-09T20:58:08Z",
+      "side": 1,
+      "message": "called in `on_vkBeginCommandBuffer`.",
       "revId": "2e916468984a7654ce7c29d51b9d16d7913303d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
