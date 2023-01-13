@@ -16,6 +16,24 @@
       "message": "LGTM. I thought we can skip passing the memory object, having them bound to commandBuffer instead (along with the offset inside memmory object), and queryable from one of the DecoderGlobalState collections. But this is fine for now.",
       "revId": "ef8dc5741a6f80c4f92457af92fe4afbf73cb66f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ec74bf_afd1ae45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-13T20:20:15Z",
+      "side": 1,
+      "message": "I was looking through all the state there : https://source.corp.google.com/aosp-master/device/generic/vulkan-cereal/stream-servers/vulkan/VkDecoderGlobalState.cpp;l\u003d6108-6121;rcl\u003dbda7f0a0cc945c860713a1dc497919f17fad1651\n\nbut couldn\u0027t find anything appropriate where I can look up the VkDeviceMemory from the VkCommandBuffer itself. Maybe I am missing something?",
+      "parentUuid": "a56a0a00_f59d6998",
+      "revId": "ef8dc5741a6f80c4f92457af92fe4afbf73cb66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
