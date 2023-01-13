@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56a0a00_f59d6998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-13T20:03:18Z",
+      "side": 1,
+      "message": "LGTM. I thought we can skip passing the memory object, having them bound to commandBuffer instead (along with the offset inside memmory object), and queryable from one of the DecoderGlobalState collections. But this is fine for now.",
+      "revId": "ef8dc5741a6f80c4f92457af92fe4afbf73cb66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
