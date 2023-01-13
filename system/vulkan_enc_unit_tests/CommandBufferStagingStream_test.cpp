@@ -115,6 +115,20 @@ TEST(CommandBufferStagingStreamTest, MultipleAllocationCalls) {
     EXPECT_THAT(anotherBuffer, Eq(buffer));
 }
 
+// this test verifies that allocBuffer doesn't cause reallcation if buffer has available space
+TEST(CommandBufferStagingStream, NoReallocationIfBufferIsNotFull) {
+    CommandBufferStagingStream stream;
+    uint8_t* buffer = static_cast<uint8_t*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(buffer, NotNull());
+
+    // commit portion of buffer
+    const size_t writeSize = 10;
+    stream.commitBuffer(writeSize);
+
+    uint8_t* writePtr = static_cast<uint8_t*>(stream.allocBuffer(writeSize));
+    EXPECT_THAT(writePtr, buffer + writeSize);
+}
+
 // tests that data written prior to reallocation is still intact
 TEST(CommandBufferStagingStreamTest, ReallocationBoundary) {
     CommandBufferStagingStream stream;
@@ -455,6 +469,31 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocationBoundary) {
     const std::string_view expectedData{firstBatchData};
     std::string_view actualData{reinterpret_cast<char*>(outBuf), outSize};
     EXPECT_THAT(actualData, Eq(expectedData));
+}
+
+// this test verifies that allocBuffer doesn't cause reallcation if buffer has available space
+TEST(CommandBufferStagingStreamCustomAllocationTest, NoReallocationIfBufferIsNotFull) {
+    // memory source
+    std::vector<uint8_t> memorySrc(kTestBufferSize * 3);
+
+    MockFunction<void*(size_t)> allocFn;
+    EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize)))
+        .Times(1)
+        .WillRepeatedly(Return(memorySrc.data()));
+
+    // no expectations needed for freeFn for this test
+    MockFunction<void(void*)> freeFn;
+
+    CommandBufferStagingStream stream(allocFn.AsStdFunction(), freeFn.AsStdFunction());
+    uint8_t* buffer = static_cast<uint8_t*>(stream.allocBuffer(kTestBufferSize));
+    EXPECT_THAT(buffer, NotNull());
+
+    // commit portion of buffer
+    const size_t writeSize = 10;
+    stream.commitBuffer(writeSize);
+
+    uint8_t* writePtr = static_cast<uint8_t*>(stream.allocBuffer(writeSize));
+    EXPECT_THAT(writePtr, buffer + writeSize);
 }
 
 // this test verifies that CommandBufferStagingStream accounts for metadata in the
