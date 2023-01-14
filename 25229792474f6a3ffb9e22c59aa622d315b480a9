@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca38ea3_e88f32b8",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1883347
+      },
+      "writtenOn": "2023-01-14T02:03:59Z",
+      "side": 1,
+      "message": "I would prefer this to be something more \"reasonable\", like `max(m_size * 2, align(allocSize, 1MB))`. WDYT?",
+      "revId": "25229792474f6a3ffb9e22c59aa622d315b480a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
