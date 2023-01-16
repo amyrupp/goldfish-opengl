@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1128d3_f4d27638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1571059
+      },
+      "writtenOn": "2023-01-16T23:14:31Z",
+      "side": 1,
+      "message": "Will +2 once we finish rolling the [1/2] CL",
+      "revId": "336fb5dcf4a3c1e38a89eb7873e279443aba4cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
