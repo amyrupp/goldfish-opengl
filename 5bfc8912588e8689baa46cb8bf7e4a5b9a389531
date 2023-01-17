@@ -16,6 +16,23 @@
       "message": "The soft transition CL stack in the Fuchsia codebase starts at https://fxrev.dev/785462",
       "revId": "5bfc8912588e8689baa46cb8bf7e4a5b9a389531",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a231e1fe_c4a8b268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1984455
+      },
+      "writtenOn": "2023-01-17T23:12:33Z",
+      "side": 1,
+      "message": "This should not have landed yet. The change in the Fuchsia tree needs to land first.",
+      "revId": "5bfc8912588e8689baa46cb8bf7e4a5b9a389531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
