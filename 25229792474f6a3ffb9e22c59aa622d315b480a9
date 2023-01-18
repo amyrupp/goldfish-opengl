@@ -16,6 +16,24 @@
       "message": "I would prefer this to be something more \"reasonable\", like `max(m_size * 2, align(allocSize, 1MB))`. WDYT?",
       "revId": "25229792474f6a3ffb9e22c59aa622d315b480a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5cbec9_4c43a069",
+        "filename": "system/vulkan_enc/CommandBufferStagingStream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-01-18T17:46:35Z",
+      "side": 1,
+      "message": "I can address this with the changes that  are upcoming for the custom allocation. Want to get this fix in without changing original sizing logic first.",
+      "parentUuid": "bca38ea3_e88f32b8",
+      "revId": "25229792474f6a3ffb9e22c59aa622d315b480a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
