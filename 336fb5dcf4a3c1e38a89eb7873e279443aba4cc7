@@ -16,6 +16,23 @@
       "message": "Will +2 once we finish rolling the [1/2] CL",
       "revId": "336fb5dcf4a3c1e38a89eb7873e279443aba4cc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f9a325_be635a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1984455
+      },
+      "writtenOn": "2023-01-20T16:28:50Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be submitted until https://fxrev.dev/787224 has rolled through",
+      "revId": "336fb5dcf4a3c1e38a89eb7873e279443aba4cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
