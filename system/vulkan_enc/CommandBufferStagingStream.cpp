@@ -33,18 +33,26 @@
 static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
-CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& freeFn)
-    : IOStream(1048576),
-      m_buf(nullptr),
-      m_size(0),
-      m_writePos(0),
-      m_customAlloc(allocFn),
-      m_customFree(freeFn) {
-    // custom allocator/free
-    if (allocFn && freeFn) {
-        m_usingCustomAlloc = true;
-        // for custom allocation, allocate metadata memory at the beginning.
-        // m_alloc, m_free and m_realloc wraps sync data logic
+CommandBufferStagingStream::CommandBufferStagingStream()
+    : IOStream(1048576), m_size(0), m_writePos(0) {
+    // use default allocators
+    m_alloc = [](size_t size) -> Memory {
+        return {
+            .deviceMemory = nullptr,  // no device memory for malloc
+            .ptr = malloc(size),
+        };
+    };
+    m_free = [](const Memory& mem) { free(mem.ptr); };
+    m_realloc = [](const Memory& mem, size_t size) -> Memory {
+        return {.deviceMemory = nullptr, .ptr = realloc(mem.ptr, size)};
+    };
+}
+
+CommandBufferStagingStream::CommandBufferStagingStream(const Alloc& allocFn, const Free& freeFn)
+    : CommandBufferStagingStream() {
+    m_usingCustomAlloc = true;
+    // for custom allocation, allocate metadata memory at the beginning.
+    // m_alloc, m_free and m_realloc wraps sync data logic
 
         // \param size to allocate
         // \return ptr starting at data
@@ -65,14 +73,11 @@ CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& f
                 return nullptr;
             }
 
-            // set DWORD sync data to 0
-            *(reinterpret_cast<uint32_t*>(dataPtr)) = kSyncDataReadComplete;
-
-            // pointer for data starts after sync data
-            dataPtr += kSyncDataSize;
-
-            return dataPtr;
-        };
+        // set sync data to read complete
+        uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(memory.ptr);
+        __atomic_store_n(syncDWordPtr, kSyncDataReadComplete, __ATOMIC_RELEASE);
+        return memory;
+    };
 
         // Free freeMemory(freeFn);
         //  \param dataPtr to free
@@ -100,14 +105,15 @@ CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& f
             unsigned char* syncDataStart = static_cast<unsigned char*>(ptr) - kSyncDataSize;
             uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(syncDataStart);
 
-            while (__atomic_load_n(syncDWordPtr, __ATOMIC_ACQUIRE) != kSyncDataReadComplete) {
-                hostWaits++;
-                usleep(10);
-                if (hostWaits > 1000) {
-                    ALOGD("%s: warning, stalled on host decoding on this command buffer stream\n",
-                          __func__);
-                }
+        uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(mem.ptr);
+        while (__atomic_load_n(syncDWordPtr, __ATOMIC_ACQUIRE) != kSyncDataReadComplete) {
+            hostWaits++;
+            usleep(10);
+            if (hostWaits > 1000) {
+                ALOGD("%s: warning, stalled on host decoding on this command buffer stream\n",
+                      __func__);
             }
+        }
 
             // for custom allocation/free, memory holding metadata must be copied
             // along with stream data
@@ -123,15 +129,15 @@ CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& f
             std::vector<uint8_t> tmp(copyLocation, copyLocation + toCopySize);
             m_free(ptr);
 
-            // get new buffer and copy previous stream data to it
-            unsigned char* newBuf = static_cast<unsigned char*>(m_alloc(size));
-            if (!newBuf) {
-                ALOGE("Custom allocation (%zu bytes) failed\n", size);
-                return nullptr;
-            }
-            // custom allocator will allocate space for metadata too
-            // copy previous metadata too
-            memcpy(newBuf - kSyncDataSize, tmp.data(), toCopySize);
+        // get new buffer and copy previous stream data to it
+        Memory newMemory = m_alloc(size);
+        unsigned char* newBuf = static_cast<unsigned char*>(newMemory.ptr);
+        if (!newBuf) {
+            ALOGE("Custom allocation (%zu bytes) failed\n", size);
+            return newMemory;
+        }
+        // copy previous data
+        memcpy(newBuf, tmp.data(), toCopySize);
 
             return newBuf;
         };
@@ -152,8 +158,7 @@ void CommandBufferStagingStream::markFlushing() {
     if (!m_usingCustomAlloc) {
         return;
     }
-    // mark read of stream buffer as pending
-    uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(m_buf - kSyncDataSize);
+    uint32_t* syncDWordPtr = reinterpret_cast<uint32_t*>(m_mem.ptr);
     __atomic_store_n(syncDWordPtr, kSyncDataReadPending, __ATOMIC_RELEASE);
 }
 
