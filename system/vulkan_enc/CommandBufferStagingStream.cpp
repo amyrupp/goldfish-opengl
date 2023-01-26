@@ -44,12 +44,7 @@ static uint32_t readMetadataAtomic(void* ptr) {
 }
 
 CommandBufferStagingStream::CommandBufferStagingStream(Alloc&& allocFn, Free&& freeFn)
-    : IOStream(1048576),
-      //   m_buf(nullptr),
-      m_size(0),
-      m_writePos(0),
-      m_customAlloc(allocFn),
-      m_customFree(freeFn) {
+    : IOStream(1048576), m_size(0), m_writePos(0), m_customAlloc(allocFn), m_customFree(freeFn) {
     // custom allocator/free
     if (allocFn && freeFn) {
         m_usingCustomAlloc = true;
