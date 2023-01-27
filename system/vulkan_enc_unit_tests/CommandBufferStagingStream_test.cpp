@@ -175,8 +175,9 @@ static std::function<void(const CommandBufferStagingStream::Memory&)> EmptyFree 
 TEST(CommandBufferStagingStreamCustomAllocationTest, AllocateBufferTest) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called once
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
@@ -197,8 +198,8 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, AllocateBufferFailure) {
     // memory source for initial allocation
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
     CommandBufferStagingStream::Memory memory{
-        .deviceMemory = nullptr,  // not needed for this test
-        .ptr = nullptr,           // to test alloc call failing
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = nullptr,                  // to test alloc call failing
     };
     MockAlloc allocFn;
     // alloc function should be called once
@@ -219,8 +220,8 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, DeviceMemoryPointerIsPassed
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
     // device memory for test purposes. The test just needs a pointer
-    uint32_t deviceMem = 0;
-    uint32_t* deviceMemPtr = &deviceMem;
+    uint64_t deviceMem = 0;
+    VkDeviceMemory deviceMemPtr = (VkDeviceMemory)(&deviceMem);
     CommandBufferStagingStream::Memory memory{.deviceMemory = deviceMemPtr,
                                               .ptr = memorySrc.data()};
     MockAlloc allocFn;
@@ -265,10 +266,11 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocateBuffer) {
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
     // memory source after reallocation
     std::vector<uint8_t> reallocatedMemorySrc(kTestBufferSize * 3);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     CommandBufferStagingStream::Memory reallocatedMemory{
-        .deviceMemory = nullptr,  // not needed for this test
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
         .ptr = reallocatedMemorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called twice
@@ -317,8 +319,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocateBuffer) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, CommitBuffer) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called once
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
@@ -343,8 +346,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, CommitBuffer) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, Reset) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called once
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
@@ -370,8 +374,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, Reset) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, MultipleAllocationCalls) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called once, no reallocation
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
@@ -387,8 +392,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, MultipleAllocationCalls) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocationBoundary) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 3);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     // alloc function should be called twice
     {
@@ -434,8 +440,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocationBoundary) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, NoReallocationIfBufferIsNotFull) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 3);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
     auto allocStdFn = allocFn.AsStdFunction();
@@ -453,8 +460,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, NoReallocationIfBufferIsNot
 TEST(CommandBufferStagingStreamCustomAllocationTest, MetadataCheck) {
     // memory source
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     // CommandBufferStagingStream allocates metadata when using custom allocators
     static const size_t expectedMetadataSize = 8;
     MockAlloc allocFn;
@@ -471,8 +479,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, MetadataCheck) {
 TEST(CommandBufferStagingStreamCustomAllocationTest, MarkFlushing) {
     // memory source for  allocation
     std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     MockAlloc allocFn;
     EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
     auto allocStdFn = allocFn.AsStdFunction();
@@ -494,8 +503,9 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocNotCalledTillBufferI
     // memory source for  allocation
     // allocate a big enough buffer to avoid resizes in test
     std::vector<uint8_t> memorySrc(kTestBufferSize * 3);
-    CommandBufferStagingStream::Memory memory{.deviceMemory = nullptr,  // not needed for this test
-                                              .ptr = memorySrc.data()};
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
     std::condition_variable memoryFlushedCondition;
     std::mutex mutex;
     MockAlloc allocFn;
@@ -542,4 +552,22 @@ TEST(CommandBufferStagingStreamCustomAllocationTest, ReallocNotCalledTillBufferI
     (void)stream.allocBuffer(kTestBufferSize);
     // wait for read thread to finish
     consumer.join();
+}
+// this test verifies that allocBuffer() cannot be called on a stream
+// that is currently being read by the host
+TEST(CommandBufferStagingStreamCustomAllocationTest, AllocBufferFailsIfReadPending) {
+    // memory source for  allocation
+    std::vector<uint8_t> memorySrc(kTestBufferSize * 2);
+    CommandBufferStagingStream::Memory memory{
+        .deviceMemory = VK_NULL_HANDLE,  // not needed for this test
+        .ptr = memorySrc.data()};
+    MockAlloc allocFn;
+    EXPECT_CALL(allocFn, Call(Ge(kTestBufferSize))).Times(1).WillRepeatedly(Return(memory));
+    auto allocStdFn = allocFn.AsStdFunction();
+    CommandBufferStagingStream stream(allocStdFn, EmptyFree);
+    (void)stream.allocBuffer(kTestBufferSize);
+    // will set metadata of the stream buffer to pending read
+    stream.markFlushing();
+    EXPECT_DEATH({ (void)stream.allocBuffer(kTestBufferSize); }, "")
+        << "allocBuffer() should not be called while previous data is being flushed";
 }
