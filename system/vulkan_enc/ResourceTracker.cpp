@@ -5099,9 +5099,12 @@ public:
         VkDeviceSize memoryOffset) {
         VkEncoder* enc = (VkEncoder*)context;
         // Do not forward calls with invalid handles to host.
-        if (info_VkDeviceMemory.find(memory) == info_VkDeviceMemory.end() ||
-            info_VkImage.find(image) == info_VkImage.end()) {
-            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        {
+            AutoLock<RecursiveLock> lock(mLock);
+            if (info_VkDeviceMemory.find(memory) == info_VkDeviceMemory.end() ||
+                info_VkImage.find(image) == info_VkImage.end()) {
+                return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+            }
         }
         return enc->vkBindImageMemory(device, image, memory, memoryOffset, true /* do lock */);
     }
@@ -5111,11 +5114,13 @@ public:
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
         // Do not forward calls with invalid handles to host.
-        if (!pBindInfos ||
-            info_VkDeviceMemory.find(pBindInfos->memory) ==
-                info_VkDeviceMemory.end() ||
-            info_VkImage.find(pBindInfos->image) == info_VkImage.end()) {
-            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        {
+            AutoLock<RecursiveLock> lock(mLock);
+            if (!pBindInfos ||
+                info_VkDeviceMemory.find(pBindInfos->memory) == info_VkDeviceMemory.end() ||
+                info_VkImage.find(pBindInfos->image) == info_VkImage.end()) {
+                return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+            }
         }
         return enc->vkBindImageMemory2(device, bindingCount, pBindInfos, true /* do lock */);
     }
@@ -5125,11 +5130,13 @@ public:
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
         // Do not forward calls with invalid handles to host.
-        if (!pBindInfos ||
-            info_VkDeviceMemory.find(pBindInfos->memory) ==
-                info_VkDeviceMemory.end() ||
-            info_VkImage.find(pBindInfos->image) == info_VkImage.end()) {
-            return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+        {
+            AutoLock<RecursiveLock> lock(mLock);
+            if (!pBindInfos ||
+                info_VkDeviceMemory.find(pBindInfos->memory) == info_VkDeviceMemory.end() ||
+                info_VkImage.find(pBindInfos->image) == info_VkImage.end()) {
+                return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+            }
         }
         return enc->vkBindImageMemory2KHR(device, bindingCount, pBindInfos, true /* do lock */);
     }
