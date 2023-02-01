@@ -1,0 +1,34 @@
+# Copyright 2023 Android Open Source Project
+# SPDX-License-Identifier: MIT
+
+files_lib_magma_enc = files(
+    'magma.cc',
+    'magma_enc_util.cc',
+    'magma_enc.cpp',
+    'magma_entry.cpp',
+    'magma_client_context.cpp',
+  )
+
+inc_magma_enc = include_directories('include')
+
+lib_magma_enc = static_library(
+   'magma_enc',
+   files_lib_magma_enc,
+   cpp_args: cpp_args + [
+      '-Wno-misleading-indentation',
+      '-Wno-unused-function',
+      # '-DALOGE=printf',
+   ],
+   include_directories: [inc_magma_enc, inc_android_emu, inc_host, inc_android_compat,
+                         inc_opengl_codec, inc_opengl_system, inc_render_enc, inc_system,
+			 inc_goldfish_address_space, inc_platform],
+   link_with: [lib_platform, lib_codec_common, lib_android_compat],
+   dependencies: [
+    dependency('libdrm')
+   ],
+)
+
+lib_magma_gfxstream_dep = declare_dependency(
+   include_directories: [inc_magma_enc],
+   link_with: [lib_magma_enc],
+)
