@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1933ac_653eb9a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-02-01T19:02:10Z",
+      "side": 1,
+      "message": "after all the gralloc CLs, would you help to run CtsGraphicsTestCases to make sure there is no regression?",
+      "revId": "6ae7e5fa891c1e2d6f3f8c5a30e55a8497b62207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
