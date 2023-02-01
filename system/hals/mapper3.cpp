@@ -242,11 +242,12 @@ private:  // **** impl ****
         }
 
         if (cb->mmapedSize > 0) {
+            LOG_ALWAYS_FATAL_IF(cb->cpuFdIndex < 0);
             void* ptr;
             const int res = GoldfishAddressSpaceBlock::memoryMap(
                 cb->getBufferPtr(),
                 cb->mmapedSize,
-                cb->bufferFd,
+                cb->fds[cb->cpuFdIndex],
                 cb->getMmapedOffset(),
                 &ptr);
             if (res) {
