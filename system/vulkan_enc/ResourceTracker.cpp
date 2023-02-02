@@ -7001,6 +7001,7 @@ public:
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
 
             blob->wait();
+            ALOGE("Sucessfully waited for blob!!");
             *fd = exec.handle.osHandle;
         } else {
             goldfish_sync_queue_work(
