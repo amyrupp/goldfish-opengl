@@ -16,6 +16,24 @@
       "message": "I think you need to apply the http://ag/c/device/generic/goldfish-opengl/+/21106311/4..7 diff before submit this CL.",
       "revId": "87f5ae2d0f411db066d20c3360e10796c6817090",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56143e7e_a01c496c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978418
+      },
+      "writtenOn": "2023-02-06T18:09:44Z",
+      "side": 1,
+      "message": "fixed the cherry-pick and also cherry-picked rest of the changes for this feature.",
+      "parentUuid": "24984f5d_4d193498",
+      "revId": "87f5ae2d0f411db066d20c3360e10796c6817090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
