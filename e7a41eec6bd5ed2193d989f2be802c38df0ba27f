@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a68952d_5c7e3023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1891430
+      },
+      "writtenOn": "2023-02-07T19:24:08Z",
+      "side": 1,
+      "message": "Rubber stamping +2, assuming it\u0027s a clean cherry pick from the original CL at https://googleplex-android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/21128825",
+      "revId": "e7a41eec6bd5ed2193d989f2be802c38df0ba27f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
