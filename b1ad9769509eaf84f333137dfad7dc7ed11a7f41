@@ -16,6 +16,24 @@
       "message": "thanks but it is probably better to just remove them, if they are not used",
       "revId": "b1ad9769509eaf84f333137dfad7dc7ed11a7f41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29083232_506d9d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-02-16T18:37:49Z",
+      "side": 1,
+      "message": "+1 to remove them. Thank you for your patch.",
+      "parentUuid": "00729b6c_e9af8745",
+      "revId": "b1ad9769509eaf84f333137dfad7dc7ed11a7f41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
