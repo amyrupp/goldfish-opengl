@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00729b6c_e9af8745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2023-02-16T17:21:09Z",
+      "side": 1,
+      "message": "thanks but it is probably better to just remove them, if they are not used",
+      "revId": "b1ad9769509eaf84f333137dfad7dc7ed11a7f41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
