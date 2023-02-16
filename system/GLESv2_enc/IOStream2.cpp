@@ -39,7 +39,7 @@ void IOStream::readbackPixels(void* context, int width, int height, unsigned int
         readback(&paddingToDiscard[0], startOffset);
         readback((char*)pixels + startOffset, pixelDataSize - startOffset);
     } else {
-        int totalReadback = 0;
+        volatile int totalReadback = 0;
 
         if (startOffset > 0) {
             std::vector<char> paddingToDiscard(startOffset, 0);
@@ -105,7 +105,7 @@ void IOStream::uploadPixels(void* context, int width, int height, int depth, uns
             writeFully(&paddingToDiscard[0], startOffset);
             writeFully((char*)pixels + startOffset, pixelDataSize - startOffset);
         } else {
-            int totalReadback = 0;
+            volatile int totalReadback = 0;
 
             if (startOffset > 0) {
                 std::vector<char> paddingToDiscard(startOffset, 0);
@@ -161,7 +161,7 @@ void IOStream::uploadPixels(void* context, int width, int height, int depth, uns
             ctx->state()->pixelDataSize(
                     width, height, depth, format, type, 0 /* is unpack */);
 
-        size_t sent = 0;
+        volatile size_t sent = 0;
 
         if (startOffset == 0 &&
             pixelRowSize == totalRowSize &&
@@ -178,7 +178,7 @@ void IOStream::uploadPixels(void* context, int width, int height, int depth, uns
             writeFully((char*)pixels + startOffset, pixelDataSize - startOffset);
             sent += pixelDataSize;
         } else {
-            int totalReadback = 0;
+            volatile int totalReadback = 0;
 
             if (startOffset > 0) {
                 std::vector<char> paddingToDiscard(startOffset, 0);

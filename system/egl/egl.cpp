@@ -984,7 +984,7 @@ static std::vector<std::string> getExtStringArray() {
     // find the number of extensions
     int extStart = 0;
     int extEnd = 0;
-    int currentExtIndex = 0;
+    volatile int currentExtIndex = 0;
 
     if (sWantES30OrAbove(hostStr) &&
         !strstr(hostStr, kOESEGLImageExternalEssl3)) {
