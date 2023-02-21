@@ -34,6 +34,24 @@
       "parentUuid": "00729b6c_e9af8745",
       "revId": "b1ad9769509eaf84f333137dfad7dc7ed11a7f41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb8bf93_116ffcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983882
+      },
+      "writtenOn": "2023-02-21T01:22:25Z",
+      "side": 1,
+      "message": "ok, I remove them as requested.",
+      "parentUuid": "29083232_506d9d91",
+      "revId": "b1ad9769509eaf84f333137dfad7dc7ed11a7f41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
