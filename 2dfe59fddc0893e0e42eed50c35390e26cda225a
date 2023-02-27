@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824739f9_c111a23e",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-02-27T19:20:14Z",
+      "side": 1,
+      "message": "Suggest using the `VirtGpu.h` header in `platform/include/VirtGpu.h`.\n\nAlso, should we create a guest resource for every single memory that the guest wants to allocate?  Many times, textures are never across the process or mapped.  Suggest deferring resource creation until magma_map_buffer is received or magma_export is received.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ce0481_0577e98d",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-02-27T19:20:14Z",
+      "side": 1,
+      "message": "I\u0027m thinking we should define a Magma Capset, which will be provided by gfxstream?  WDYT?",
+      "range": {
+        "startLine": 306,
+        "startChar": 68,
+        "endLine": 306,
+        "endChar": 84
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
