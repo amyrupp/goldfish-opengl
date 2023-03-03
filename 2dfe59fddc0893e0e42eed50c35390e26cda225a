@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f2f1b4f_f2eb47bb",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "Let\u0027s keep as-is for now.  Mesa/Anvil tends to reference every allocated device memory for each command submission.",
+      "parentUuid": "fcf884ee_a26d37c5",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ce0481_0577e98d",
         "filename": "system/magma_enc/magma.cc",
         "patchSetId": 11

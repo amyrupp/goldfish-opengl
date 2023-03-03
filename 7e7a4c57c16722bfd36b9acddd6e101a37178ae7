@@ -16,6 +16,217 @@
       "message": "I also moved some files around to match the vulkan-cereal cl, i.e. codegen in a subdirectory and magma headers in third-party.",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a086fda_699bd5b8",
+        "filename": "platform/include/VirtGpu.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "Are these changes needed for this patch?",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3844041_908e6a8c",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "should we/can we clang-format the non auto generated files like this one?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6158bc81_a5ed0104",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "needed?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9bc611e_7d6eee75",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "As part of the magma API calibration, we\u0027ve removed magma_buffer_get_id and magma_get_buffer_size, so the id and size are returned now in various places.  We\u0027re close to finishing the API changes; should we revamp this implementation according to the API updates before moving forward, or handle the updates later?",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1be3e7_e440d2ec",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "Can we answer this and remove the TODO?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72c7c25_60c18ee6",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "ALOG is used in other places; should we use OS independent logging instead?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876a26e1_06954d63",
+        "filename": "system/magma/magma_enc_util.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "remove trailing whitespace",
+      "range": {
+        "startLine": 28,
+        "startChar": 136,
+        "endLine": 28,
+        "endChar": 140
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90caa8b7_9801a245",
+        "filename": "system/magma/meson.build",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "see previous logging comment",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df42cd57_f9e1ca5c",
+        "filename": "third-party/fuchsia/LICENSE",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e368538_8a52f59d",
+        "filename": "third-party/fuchsia/README",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "We\u0027re not planning to include vendor specific headers in the SDK",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755b91b6_5fc09b82",
+        "filename": "third-party/fuchsia/magma/include/magma_intel_gen_defs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019788
+      },
+      "writtenOn": "2023-03-03T23:24:25Z",
+      "side": 1,
+      "message": "Where are these definitions used?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
