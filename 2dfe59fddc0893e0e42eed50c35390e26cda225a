@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcf884ee_a26d37c5",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-03T22:28:09Z",
+      "side": 1,
+      "message": "Re. VirtGpu: Done.\n\nI\u0027ve added a to-do to investigate deferred guest creation. The intent of magma is to provide an interface that maps directly to what the client driver really needs to communicate to the system side, so I\u0027m hesitant to add defer-until-use. I have added a TODO to evaluate the cost and potential wins.\n\nCraig, any thoughts?",
+      "parentUuid": "824739f9_c111a23e",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ce0481_0577e98d",
         "filename": "system/magma_enc/magma.cc",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-27T19:20:14Z",
       "side": 1,
       "message": "I\u0027m thinking we should define a Magma Capset, which will be provided by gfxstream?  WDYT?",
+      "range": {
+        "startLine": 306,
+        "startChar": 68,
+        "endLine": 306,
+        "endChar": 84
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c785434_1fabcb69",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-03T22:28:09Z",
+      "side": 1,
+      "message": "These are virtio-gpu context type IDs, right? If so, I would avoid adding extra caps and leave support detection of the specific set of gfxstream backends within gfxstream context itself. It might not even be necessary to do that - if magma_device_import / vkCreateInstance fails, the client shouldn\u0027t need to distinguish whether it\u0027s because the host device doesn\u0027t support the protocol vs. the gfxstream server doesn\u0027t support the protocol.",
+      "parentUuid": "25ce0481_0577e98d",
       "range": {
         "startLine": 306,
         "startChar": 68,

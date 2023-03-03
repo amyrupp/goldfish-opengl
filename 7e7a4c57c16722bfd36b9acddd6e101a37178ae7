@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22f084e_d2f2b58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-03T22:28:09Z",
+      "side": 1,
+      "message": "I also moved some files around to match the vulkan-cereal cl, i.e. codegen in a subdirectory and magma headers in third-party.",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
