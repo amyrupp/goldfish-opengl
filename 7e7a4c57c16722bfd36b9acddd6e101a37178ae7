@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae1dab8_30351d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-03-06T23:30:15Z",
+      "side": 1,
+      "message": "I would suggest using the \".cpp\" prefix rather than (.cc) [this repo isn\u0027t entirely consistent, but generally uses \".cpp\"].",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a086fda_699bd5b8",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "Are these changes needed for this patch?",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bba2d0_0eff60ab",
+        "filename": "platform/include/VirtGpu.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-03-06T23:30:15Z",
+      "side": 1,
+      "message": "Could add it as a separate CL.",
+      "parentUuid": "3a086fda_699bd5b8",
       "range": {
         "startLine": 145,
         "startChar": 30,

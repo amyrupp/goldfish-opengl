@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b044606_ca496a82",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-03-06T23:30:15Z",
+      "side": 1,
+      "message": "Ack, we can always benchmark later if it\u0027s an issue.",
+      "parentUuid": "1f2f1b4f_f2eb47bb",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ce0481_0577e98d",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "These are virtio-gpu context type IDs, right? If so, I would avoid adding extra caps and leave support detection of the specific set of gfxstream backends within gfxstream context itself. It might not even be necessary to do that - if magma_device_import / vkCreateInstance fails, the client shouldn\u0027t need to distinguish whether it\u0027s because the host device doesn\u0027t support the protocol vs. the gfxstream server doesn\u0027t support the protocol.",
       "parentUuid": "25ce0481_0577e98d",
+      "range": {
+        "startLine": 306,
+        "startChar": 68,
+        "endLine": 306,
+        "endChar": 84
+      },
+      "revId": "2dfe59fddc0893e0e42eed50c35390e26cda225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c0a153_cc0344b3",
+        "filename": "system/magma_enc/magma.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-03-06T23:30:15Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "1c785434_1fabcb69",
       "range": {
         "startLine": 306,
         "startChar": 68,
