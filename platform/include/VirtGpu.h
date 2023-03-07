@@ -110,7 +110,7 @@ class VirtGpuBlob : public std::enable_shared_from_this<VirtGpuBlob> {
     int wait(void);
 
     VirtGpuBlobMappingPtr createMapping(void);
-    int exportBlob(struct VirtGpuExternalHandle& handle);
+    int exportBlob(const struct VirtGpuExternalHandle& handle);
 
   private:
     // Not owned.  Really should use a ScopedFD for this, but doesn't matter since we have a
@@ -142,11 +142,11 @@ class VirtGpuDevice {
 
     uint64_t getParam(enum VirtGpuParamId param);
 
-    VirtGpuBlobPtr createBlob(struct VirtGpuCreateBlob& blobCreate);
+    VirtGpuBlobPtr createBlob(const struct VirtGpuCreateBlob& blobCreate);
     VirtGpuBlobPtr createPipeBlob(uint32_t size);
-    VirtGpuBlobPtr importBlob(struct VirtGpuExternalHandle& handle);
+    VirtGpuBlobPtr importBlob(const struct VirtGpuExternalHandle& handle);
 
-    int execBuffer(struct VirtGpuExecBuffer& execbuffer, VirtGpuBlobPtr blob);
+    int execBuffer(const struct VirtGpuExecBuffer& execbuffer, VirtGpuBlobPtr blob);
 
   private:
     VirtGpuDevice(enum VirtGpuCapset capset);

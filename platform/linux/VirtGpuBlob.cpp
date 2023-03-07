@@ -76,7 +76,7 @@ VirtGpuBlobMappingPtr VirtGpuBlob::createMapping(void) {
     return std::make_shared<VirtGpuBlobMapping>(shared_from_this(), ptr, mSize);
 }
 
-int VirtGpuBlob::exportBlob(struct VirtGpuExternalHandle& handle) {
+int VirtGpuBlob::exportBlob(const struct VirtGpuExternalHandle& handle) {
     int ret, fd;
 
     ret = drmPrimeHandleToFD(mDeviceHandle, mBlobHandle, DRM_CLOEXEC | DRM_RDWR, &fd);
