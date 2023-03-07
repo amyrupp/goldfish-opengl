@@ -65,4 +65,9 @@ struct gfxstreamCreateQSRIExportVK {
     uint32_t imageHandleHi;
 };
 
+struct gfxstreamCapset {
+    uint32_t protocolVersion;
+    uint32_t pad;
+};
+
 #endif
