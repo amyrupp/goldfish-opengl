@@ -53,6 +53,13 @@ typedef struct VkImportPhysicalAddressGOOGLE {
     uint32_t tilingParameter;
 } VkImportPhysicalAddressGOOGLE;
 
+typedef struct VkAndroidHardwareBufferHostHandleInfoGOOGLE {
+    VkStructureType sType;
+    void* pNext;
+    uint64_t bufferHandle;
+    uint64_t colorBufferHandle;
+} VkAndroidHardwareBufferHostHandleInfoGOOGLE;
+
 typedef VkResult(VKAPI_PTR* PFN_vkRegisterImageColorBufferGOOGLE)(VkDevice device, VkImage image,
                                                                   uint32_t colorBuffer);
 typedef VkResult(VKAPI_PTR* PFN_vkRegisterBufferColorBufferGOOGLE)(VkDevice device, VkBuffer buffer,

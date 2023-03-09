@@ -5572,6 +5572,12 @@ void transform_tohost_VkImportPhysicalAddressGOOGLE(ResourceTracker* resourceTra
 void transform_fromhost_VkImportPhysicalAddressGOOGLE(ResourceTracker* resourceTracker,
                                                       VkImportPhysicalAddressGOOGLE* toTransform);
 
+void transform_tohost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    ResourceTracker* resourceTracker, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toTransform);
+
+void transform_fromhost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    ResourceTracker* resourceTracker, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toTransform);
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void transform_tohost_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(

@@ -3419,6 +3419,10 @@ void count_VkImportPhysicalAddressGOOGLE(uint32_t featureBits, VkStructureType r
                                          const VkImportPhysicalAddressGOOGLE* toCount,
                                          size_t* count);
 
+void count_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    uint32_t featureBits, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* toCount, size_t* count);
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void count_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(

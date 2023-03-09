@@ -9480,7 +9480,8 @@ void count_VkImportAndroidHardwareBufferInfoANDROID(
         rootType = toCount->sType;
     }
     count_extension_struct(featureBits, rootType, toCount->pNext, count);
-    *count += sizeof(AHardwareBuffer);
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
+    (void)toCount->buffer;
 }
 
 void count_VkMemoryGetAndroidHardwareBufferInfoANDROID(
@@ -13774,6 +13775,22 @@ void count_VkImportPhysicalAddressGOOGLE(uint32_t featureBits, VkStructureType r
     *count += sizeof(uint32_t);
 }
 
+void count_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    uint32_t featureBits, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* toCount, size_t* count) {
+    (void)featureBits;
+    (void)rootType;
+    (void)toCount;
+    (void)count;
+    *count += sizeof(VkStructureType);
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM) {
+        rootType = toCount->sType;
+    }
+    count_extension_struct(featureBits, rootType, toCount->pNext, count);
+    *count += sizeof(uint64_t);
+    *count += sizeof(uint64_t);
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void count_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -17288,6 +17305,14 @@ void count_extension_struct(uint32_t featureBits, VkStructureType rootType,
             count_VkImportPhysicalAddressGOOGLE(
                 featureBits, rootType,
                 reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension), count);
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            count_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                featureBits, rootType,
+                reinterpret_cast<const VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension),
+                count);
             break;
         }
 #endif

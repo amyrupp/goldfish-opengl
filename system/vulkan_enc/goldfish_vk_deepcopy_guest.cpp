@@ -11425,10 +11425,7 @@ void deepcopy_VkImportAndroidHardwareBufferInfoANDROID(
         to->pNext = (void*)alloc->alloc(pNext_size);
         deepcopy_extension_struct(alloc, rootType, from_pNext, (void*)(to->pNext));
     }
-    to->buffer = nullptr;
-    if (from->buffer) {
-        to->buffer = (AHardwareBuffer*)alloc->dupArray(from->buffer, sizeof(AHardwareBuffer));
-    }
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
 }
 
 void deepcopy_VkMemoryGetAndroidHardwareBufferInfoANDROID(
@@ -17046,6 +17043,29 @@ void deepcopy_VkImportPhysicalAddressGOOGLE(Allocator* alloc, VkStructureType ro
     }
 }
 
+void deepcopy_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    Allocator* alloc, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* from,
+    VkAndroidHardwareBufferHostHandleInfoGOOGLE* to) {
+    (void)alloc;
+    (void)rootType;
+    *to = *from;
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM) {
+        rootType = from->sType;
+    }
+    const void* from_pNext = from;
+    size_t pNext_size = 0u;
+    while (!pNext_size && from_pNext) {
+        from_pNext = static_cast<const vk_struct_common*>(from_pNext)->pNext;
+        pNext_size = goldfish_vk_extension_struct_size(rootType, from_pNext);
+    }
+    to->pNext = nullptr;
+    if (pNext_size) {
+        to->pNext = (void*)alloc->alloc(pNext_size);
+        deepcopy_extension_struct(alloc, rootType, from_pNext, (void*)(to->pNext));
+    }
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void deepcopy_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -20925,6 +20945,15 @@ void deepcopy_extension_struct(Allocator* alloc, VkStructureType rootType,
                 alloc, rootType,
                 reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension),
                 reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            deepcopy_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                alloc, rootType,
+                reinterpret_cast<const VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension),
+                reinterpret_cast<VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension_out));
             break;
         }
 #endif

@@ -15272,6 +15272,24 @@ void transform_fromhost_VkImportPhysicalAddressGOOGLE(ResourceTracker* resourceT
     }
 }
 
+void transform_tohost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    ResourceTracker* resourceTracker, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toTransform) {
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext) {
+        transform_tohost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
+void transform_fromhost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    ResourceTracker* resourceTracker, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toTransform) {
+    (void)resourceTracker;
+    (void)toTransform;
+    if (toTransform->pNext) {
+        transform_fromhost_extension_struct(resourceTracker, (void*)(toTransform->pNext));
+    }
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void transform_tohost_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -18418,6 +18436,12 @@ void transform_tohost_extension_struct(ResourceTracker* resourceTracker,
                 reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out));
             break;
         }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            transform_tohost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                resourceTracker, reinterpret_cast<VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                                     structExtension_out));
+            break;
+        }
 #endif
 #ifdef VK_EXT_global_priority_query
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT: {
@@ -20912,6 +20936,12 @@ void transform_fromhost_extension_struct(ResourceTracker* resourceTracker,
             transform_fromhost_VkImportPhysicalAddressGOOGLE(
                 resourceTracker,
                 reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            transform_fromhost_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                resourceTracker, reinterpret_cast<VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                                     structExtension_out));
             break;
         }
 #endif

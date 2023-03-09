@@ -17458,7 +17458,7 @@ void marshal_VkImportAndroidHardwareBufferInfoANDROID(
         rootType = forMarshaling->sType;
     }
     marshal_extension_struct(vkStream, rootType, forMarshaling->pNext);
-    vkStream->write((AHardwareBuffer*)forMarshaling->buffer, sizeof(AHardwareBuffer));
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
 }
 
 void unmarshal_VkImportAndroidHardwareBufferInfoANDROID(
@@ -17470,7 +17470,7 @@ void unmarshal_VkImportAndroidHardwareBufferInfoANDROID(
         rootType = forUnmarshaling->sType;
     }
     unmarshal_extension_struct(vkStream, rootType, (void*)(forUnmarshaling->pNext));
-    vkStream->read((AHardwareBuffer*)forUnmarshaling->buffer, sizeof(AHardwareBuffer));
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
 }
 
 void marshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
@@ -24907,6 +24907,32 @@ void unmarshal_VkImportPhysicalAddressGOOGLE(VulkanStreamGuest* vkStream, VkStru
     vkStream->read((uint32_t*)&forUnmarshaling->tilingParameter, sizeof(uint32_t));
 }
 
+void marshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanStreamGuest* vkStream, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* forMarshaling) {
+    (void)rootType;
+    vkStream->write((VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM) {
+        rootType = forMarshaling->sType;
+    }
+    marshal_extension_struct(vkStream, rootType, forMarshaling->pNext);
+    vkStream->write((uint64_t*)&forMarshaling->bufferHandle, sizeof(uint64_t));
+    vkStream->write((uint64_t*)&forMarshaling->colorBufferHandle, sizeof(uint64_t));
+}
+
+void unmarshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanStreamGuest* vkStream, VkStructureType rootType,
+    VkAndroidHardwareBufferHostHandleInfoGOOGLE* forUnmarshaling) {
+    (void)rootType;
+    vkStream->read((VkStructureType*)&forUnmarshaling->sType, sizeof(VkStructureType));
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM) {
+        rootType = forUnmarshaling->sType;
+    }
+    unmarshal_extension_struct(vkStream, rootType, (void*)(forUnmarshaling->pNext));
+    vkStream->read((uint64_t*)&forUnmarshaling->bufferHandle, sizeof(uint64_t));
+    vkStream->read((uint64_t*)&forUnmarshaling->colorBufferHandle, sizeof(uint64_t));
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void marshal_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -28749,6 +28775,13 @@ void marshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureType rootT
                 reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension));
             break;
         }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            marshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                vkStream, rootType,
+                reinterpret_cast<const VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension));
+            break;
+        }
 #endif
 #ifdef VK_EXT_global_priority_query
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT: {
@@ -31427,6 +31460,13 @@ void unmarshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureType roo
             unmarshal_VkImportPhysicalAddressGOOGLE(
                 vkStream, rootType,
                 reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            unmarshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                vkStream, rootType,
+                reinterpret_cast<VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension_out));
             break;
         }
 #endif

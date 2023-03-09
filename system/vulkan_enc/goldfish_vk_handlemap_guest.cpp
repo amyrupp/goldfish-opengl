@@ -7803,6 +7803,15 @@ void handlemap_VkImportPhysicalAddressGOOGLE(VulkanHandleMapping* handlemap,
     }
 }
 
+void handlemap_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanHandleMapping* handlemap, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toMap) {
+    (void)handlemap;
+    (void)toMap;
+    if (toMap->pNext) {
+        handlemap_extension_struct(handlemap, (void*)(toMap->pNext));
+    }
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void handlemap_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -10487,6 +10496,12 @@ void handlemap_extension_struct(VulkanHandleMapping* handlemap, void* structExte
         case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE: {
             handlemap_VkImportPhysicalAddressGOOGLE(
                 handlemap, reinterpret_cast<VkImportPhysicalAddressGOOGLE*>(structExtension_out));
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            handlemap_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                handlemap, reinterpret_cast<VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                               structExtension_out));
             break;
         }
 #endif

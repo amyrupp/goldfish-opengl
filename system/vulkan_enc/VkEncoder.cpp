@@ -45841,7 +45841,8 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     {
         uint64_t cgen_var_0;
         *countPtr += 1 * 8;
-        *countPtr += sizeof(AHardwareBuffer);
+        /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
+        (void)local_buffer;
         count_VkAndroidHardwareBufferPropertiesANDROID(
             sFeatureBits, VK_STRUCTURE_TYPE_MAX_ENUM,
             (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), countPtr);
@@ -45870,8 +45871,7 @@ VkResult VkEncoder::vkGetAndroidHardwareBufferPropertiesANDROID(
     *&cgen_var_0 = get_host_u64_VkDevice((*&local_device));
     memcpy(*streamPtrPtr, (uint64_t*)&cgen_var_0, 1 * 8);
     *streamPtrPtr += 1 * 8;
-    memcpy(*streamPtrPtr, (AHardwareBuffer*)local_buffer, sizeof(AHardwareBuffer));
-    *streamPtrPtr += sizeof(AHardwareBuffer);
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
     reservedmarshal_VkAndroidHardwareBufferPropertiesANDROID(
         stream, VK_STRUCTURE_TYPE_MAX_ENUM,
         (VkAndroidHardwareBufferPropertiesANDROID*)(pProperties), streamPtrPtr);
@@ -45962,7 +45962,8 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
         count_VkMemoryGetAndroidHardwareBufferInfoANDROID(
             sFeatureBits, VK_STRUCTURE_TYPE_MAX_ENUM,
             (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo), countPtr);
-        *countPtr += sizeof(AHardwareBuffer*);
+        /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
+        (void)pBuffer;
     }
     uint32_t packetSize_vkGetMemoryAndroidHardwareBufferANDROID =
         4 + 4 + (queueSubmitWithCommandsEnabled ? 4 : 0) + count;
@@ -45991,8 +45992,7 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
     reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
         stream, VK_STRUCTURE_TYPE_MAX_ENUM,
         (VkMemoryGetAndroidHardwareBufferInfoANDROID*)(local_pInfo), streamPtrPtr);
-    memcpy(*streamPtrPtr, (AHardwareBuffer**)pBuffer, sizeof(AHardwareBuffer*));
-    *streamPtrPtr += sizeof(AHardwareBuffer*);
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
     if (watchdog) {
         size_t watchdogBufSize = std::min<size_t>(
             static_cast<size_t>(packetSize_vkGetMemoryAndroidHardwareBufferANDROID),
@@ -46000,7 +46000,7 @@ VkResult VkEncoder::vkGetMemoryAndroidHardwareBufferANDROID(
         healthMonitorAnnotation_packetContents.resize(watchdogBufSize);
         memcpy(&healthMonitorAnnotation_packetContents[0], packetBeginPtr, watchdogBufSize);
     }
-    stream->read((AHardwareBuffer**)pBuffer, sizeof(AHardwareBuffer*));
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
     VkResult vkGetMemoryAndroidHardwareBufferANDROID_VkResult_return = (VkResult)0;
     stream->read(&vkGetMemoryAndroidHardwareBufferANDROID_VkResult_return, sizeof(VkResult));
     ++encodeCount;

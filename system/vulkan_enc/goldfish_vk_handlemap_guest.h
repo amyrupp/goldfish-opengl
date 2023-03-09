@@ -40,7 +40,6 @@
 // required extensions, but the approach will be to
 // implement them completely on the guest side.
 #undef VK_KHR_android_surface
-#undef VK_ANDROID_external_memory_android_hardware_buffer
 
 namespace goldfish_vk {
 #ifdef VK_VERSION_1_0
@@ -2885,6 +2884,9 @@ void handlemap_VkImportBufferGOOGLE(VulkanHandleMapping* handlemap, VkImportBuff
 
 void handlemap_VkImportPhysicalAddressGOOGLE(VulkanHandleMapping* handlemap,
                                              VkImportPhysicalAddressGOOGLE* toMap);
+
+void handlemap_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanHandleMapping* handlemap, VkAndroidHardwareBufferHostHandleInfoGOOGLE* toMap);
 
 #endif
 #ifdef VK_EXT_global_priority_query
