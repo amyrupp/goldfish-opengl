@@ -99,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "972793b2_e7dac94f",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3844041_908e6a8c",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6158bc81_a5ed0104",
@@ -112,6 +130,24 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "needed?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62cedd9_b86380b8",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Nope; removed.",
+      "parentUuid": "6158bc81_a5ed0104",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -139,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ebe26d_c1ab8a66",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Added and linked to tracking bug.",
+      "parentUuid": "a9bc611e_7d6eee75",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b1be3e7_e440d2ec",
@@ -156,6 +216,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "777e3a48_69d5a1a8",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Done; it\u0027s because generic platform handles might be 64 bits.",
+      "parentUuid": "0b1be3e7_e440d2ec",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72c7c25_60c18ee6",
@@ -169,6 +247,24 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "ALOG is used in other places; should we use OS independent logging instead?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95cfe9c_9dd16072",
+        "filename": "system/magma/magma.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72c7c25_60c18ee6",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -196,6 +292,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccac305_ffc95fb1",
+        "filename": "system/magma/magma_enc_util.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Done; fixed by clang-format",
+      "parentUuid": "876a26e1_06954d63",
+      "range": {
+        "startLine": 28,
+        "startChar": 136,
+        "endLine": 28,
+        "endChar": 140
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90caa8b7_9801a245",
@@ -209,6 +329,24 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "see previous logging comment",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e69ede8_af60ff76",
+        "filename": "system/magma/meson.build",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "90caa8b7_9801a245",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -238,6 +376,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0ed2759_2071db04",
+        "filename": "third-party/fuchsia/LICENSE",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "This is the verbatim LICENSE file from fuchsia root. Since the magma files are copied from there, AFAIK it needs to be identical.",
+      "parentUuid": "df42cd57_f9e1ca5c",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e368538_8a52f59d",
         "filename": "third-party/fuchsia/README",
         "patchSetId": 14
@@ -249,6 +411,24 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "We\u0027re not planning to include vendor specific headers in the SDK",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd2ba4e_d82de521",
+        "filename": "third-party/fuchsia/README",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-09T21:06:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e368538_8a52f59d",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
