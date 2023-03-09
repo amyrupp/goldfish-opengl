@@ -62,12 +62,9 @@ getAndroidHardwareBufferUsageFromVkUsage(const VkImageCreateFlags vk_create,
 }
 
 VkResult getAndroidHardwareBufferPropertiesANDROID(
-    Gralloc* grallocHelper,
-    const VkPhysicalDeviceMemoryProperties* memProps,
-    VkDevice,
-    const AHardwareBuffer* buffer,
-    VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
-
+        Gralloc* grallocHelper,
+        const AHardwareBuffer* buffer,
+        VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
     const native_handle_t *handle =
        AHardwareBuffer_getNativeHandle(buffer);
 
@@ -226,15 +223,11 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
         ahbFormatProps->suggestedYChromaOffset = VK_CHROMA_LOCATION_MIDPOINT;
     }
 
-    uint32_t colorBufferHandle =
-        grallocHelper->getHostHandle(handle);
+    uint32_t colorBufferHandle = grallocHelper->getHostHandle(handle);
     if (!colorBufferHandle) {
         return VK_ERROR_INVALID_EXTERNAL_HANDLE;
     }
-    assert(memProps->memoryTypeCount < VK_MAX_MEMORY_TYPES);
-    pProperties->memoryTypeBits = (1u << memProps->memoryTypeCount) - 1;
-    pProperties->allocationSize =
-        grallocHelper->getAllocatedSize(handle);
+    pProperties->allocationSize = grallocHelper->getAllocatedSize(handle);
 
     return VK_SUCCESS;
 }

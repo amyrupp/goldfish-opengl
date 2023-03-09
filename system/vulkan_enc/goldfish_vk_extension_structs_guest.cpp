@@ -1946,6 +1946,9 @@ size_t goldfish_vk_extension_struct_size(VkStructureType rootType, const void* s
         case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE: {
             return sizeof(VkImportPhysicalAddressGOOGLE);
         }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            return sizeof(VkAndroidHardwareBufferHostHandleInfoGOOGLE);
+        }
 #endif
 #ifdef VK_EXT_global_priority_query
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT: {
@@ -3377,6 +3380,9 @@ size_t goldfish_vk_extension_struct_size_with_stream_features(uint32_t streamFea
         }
         case VK_STRUCTURE_TYPE_IMPORT_PHYSICAL_ADDRESS_GOOGLE: {
             return sizeof(VkImportPhysicalAddressGOOGLE);
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            return sizeof(VkAndroidHardwareBufferHostHandleInfoGOOGLE);
         }
 #endif
 #ifdef VK_EXT_global_priority_query

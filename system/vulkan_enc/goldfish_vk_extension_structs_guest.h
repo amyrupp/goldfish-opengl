@@ -39,7 +39,6 @@
 // required extensions, but the approach will be to
 // implement them completely on the guest side.
 #undef VK_KHR_android_surface
-#undef VK_ANDROID_external_memory_android_hardware_buffer
 
 namespace goldfish_vk {
 uint32_t goldfish_vk_struct_type(const void* structExtension);

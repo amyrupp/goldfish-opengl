@@ -42,7 +42,6 @@
 // required extensions, but the approach will be to
 // implement them completely on the guest side.
 #undef VK_KHR_android_surface
-#undef VK_ANDROID_external_memory_android_hardware_buffer
 
 namespace goldfish_vk {
 #ifdef VK_VERSION_1_0
@@ -3708,6 +3707,10 @@ void reservedmarshal_VkImportBufferGOOGLE(VulkanStreamGuest* vkStream, VkStructu
 void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     VulkanStreamGuest* vkStream, VkStructureType rootType,
     const VkImportPhysicalAddressGOOGLE* forMarshaling, uint8_t** ptr);
+
+void reservedmarshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanStreamGuest* vkStream, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* forMarshaling, uint8_t** ptr);
 
 #endif
 #ifdef VK_EXT_global_priority_query

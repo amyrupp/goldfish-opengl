@@ -11753,8 +11753,7 @@ void reservedmarshal_VkImportAndroidHardwareBufferInfoANDROID(
         rootType = forMarshaling->sType;
     }
     reservedmarshal_extension_struct(vkStream, rootType, forMarshaling->pNext, ptr);
-    memcpy(*ptr, (AHardwareBuffer*)forMarshaling->buffer, sizeof(AHardwareBuffer));
-    *ptr += sizeof(AHardwareBuffer);
+    /*AHardwareBuffer is not transported. Use VkAndroidHardwareBufferHostHandleGOOGLE.*/
 }
 
 void reservedmarshal_VkMemoryGetAndroidHardwareBufferInfoANDROID(
@@ -16582,6 +16581,23 @@ void reservedmarshal_VkImportPhysicalAddressGOOGLE(
     *ptr += sizeof(uint32_t);
 }
 
+void reservedmarshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    VulkanStreamGuest* vkStream, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* forMarshaling, uint8_t** ptr) {
+    (void)vkStream;
+    (void)rootType;
+    memcpy(*ptr, (VkStructureType*)&forMarshaling->sType, sizeof(VkStructureType));
+    *ptr += sizeof(VkStructureType);
+    if (rootType == VK_STRUCTURE_TYPE_MAX_ENUM) {
+        rootType = forMarshaling->sType;
+    }
+    reservedmarshal_extension_struct(vkStream, rootType, forMarshaling->pNext, ptr);
+    memcpy(*ptr, (uint64_t*)&forMarshaling->bufferHandle, sizeof(uint64_t));
+    *ptr += sizeof(uint64_t);
+    memcpy(*ptr, (uint64_t*)&forMarshaling->colorBufferHandle, sizeof(uint64_t));
+    *ptr += sizeof(uint64_t);
+}
+
 #endif
 #ifdef VK_EXT_global_priority_query
 void reservedmarshal_VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(
@@ -20193,6 +20209,14 @@ void reservedmarshal_extension_struct(VulkanStreamGuest* vkStream, VkStructureTy
             reservedmarshal_VkImportPhysicalAddressGOOGLE(
                 vkStream, rootType,
                 reinterpret_cast<const VkImportPhysicalAddressGOOGLE*>(structExtension), ptr);
+            break;
+        }
+        case VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE: {
+            reservedmarshal_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+                vkStream, rootType,
+                reinterpret_cast<const VkAndroidHardwareBufferHostHandleInfoGOOGLE*>(
+                    structExtension),
+                ptr);
             break;
         }
 #endif

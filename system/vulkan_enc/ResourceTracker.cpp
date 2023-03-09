@@ -1652,16 +1652,53 @@ public:
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
     VkResult on_vkGetAndroidHardwareBufferPropertiesANDROID(
-        void*, VkResult,
-        VkDevice device,
-        const AHardwareBuffer* buffer,
-        VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
-        auto grallocHelper =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper();
-        return getAndroidHardwareBufferPropertiesANDROID(
-            grallocHelper,
-            &mMemoryProps,
-            device, buffer, pProperties);
+            void* context,
+            VkResult,
+            VkDevice device,
+            const AHardwareBuffer* buffer,
+            VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
+        auto grallocHelper = ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper();
+
+        const uint32_t hostHandle = grallocHelper->getHostHandle(AHardwareBuffer_getNativeHandle(buffer));
+        if (!hostHandle) {
+            ALOGE("Failed to find host handle for AHardwareBuffer:%p", buffer);
+            return VK_ERROR_INVALID_EXTERNAL_HANDLE_KHR;
+        }
+
+        VkAndroidHardwareBufferHostHandleInfoGOOGLE hostHandleInfo = {
+            .sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_HOST_HANDLE_INFO_GOOGLE,
+            .pNext = nullptr,
+            .bufferHandle = 0,
+            .colorBufferHandle = 0,
+        };
+
+        AHardwareBuffer_Desc desc;
+        AHardwareBuffer_describe(buffer, &desc);
+        if (desc.format == AHARDWAREBUFFER_FORMAT_BLOB) {
+            hostHandleInfo.bufferHandle = hostHandle;
+        } else {
+            hostHandleInfo.colorBufferHandle = hostHandle;
+        }
+
+        VkAndroidHardwareBufferPropertiesANDROID localProperties = vk_make_orphan_copy(*pProperties);
+        vk_struct_chain_iterator localPropertiesChainIter = vk_make_chain_iterator(&localProperties);
+        vk_append_struct(&localPropertiesChainIter, &hostHandleInfo);
+
+        VkEncoder* enc = (VkEncoder*)context;
+        VkResult hostResult = enc->vkGetAndroidHardwareBufferPropertiesANDROID(device, buffer, &localProperties, true /* do lock */);
+        if (hostResult != VK_SUCCESS) {
+            ALOGE("Failed to vkGetAndroidHardwareBufferPropertiesANDROID() for host resource:%d", hostHandle);
+            return hostResult;
+        }
+
+        VkResult result = getAndroidHardwareBufferPropertiesANDROID(grallocHelper, buffer, pProperties);
+        if (result != VK_SUCCESS) {
+            ALOGE("Failed to getAndroidHardwareBufferPropertiesANDROID().");
+            return result;
+        }
+
+        pProperties->memoryTypeBits = localProperties.memoryTypeBits;
+        return VK_SUCCESS;
     }
 
     VkResult on_vkGetMemoryAndroidHardwareBufferANDROID(

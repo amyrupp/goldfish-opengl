@@ -42,7 +42,6 @@ using android::base::BumpPool;
 // required extensions, but the approach will be to
 // implement them completely on the guest side.
 #undef VK_KHR_android_surface
-#undef VK_ANDROID_external_memory_android_hardware_buffer
 
 namespace goldfish_vk {
 #ifdef VK_VERSION_1_0
@@ -3777,6 +3776,11 @@ void deepcopy_VkImportBufferGOOGLE(Allocator* alloc, VkStructureType rootType,
 void deepcopy_VkImportPhysicalAddressGOOGLE(Allocator* alloc, VkStructureType rootType,
                                             const VkImportPhysicalAddressGOOGLE* from,
                                             VkImportPhysicalAddressGOOGLE* to);
+
+void deepcopy_VkAndroidHardwareBufferHostHandleInfoGOOGLE(
+    Allocator* alloc, VkStructureType rootType,
+    const VkAndroidHardwareBufferHostHandleInfoGOOGLE* from,
+    VkAndroidHardwareBufferHostHandleInfoGOOGLE* to);
 
 #endif
 #ifdef VK_EXT_global_priority_query
