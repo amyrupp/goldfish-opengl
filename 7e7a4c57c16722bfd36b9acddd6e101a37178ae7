@@ -82,6 +82,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5c92f8_8b02e23d",
+        "filename": "platform/include/VirtGpu.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-10T00:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bba2d0_0eff60ab",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9713e28c_9b7ba353",
+        "filename": "platform/include/VirtGpu.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-10T00:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bba2d0_0eff60ab",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3844041_908e6a8c",
@@ -446,6 +494,24 @@
       "writtenOn": "2023-03-03T23:24:25Z",
       "side": 1,
       "message": "Where are these definitions used?",
+      "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b792aaa6_f12ac2bb",
+        "filename": "third-party/fuchsia/magma/include/magma_intel_gen_defs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-03-10T00:07:31Z",
+      "side": 1,
+      "message": "removed; though they will be visible again after the gfxstream merge.",
+      "parentUuid": "755b91b6_5fc09b82",
       "revId": "7e7a4c57c16722bfd36b9acddd6e101a37178ae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
