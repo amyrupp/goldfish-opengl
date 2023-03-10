@@ -136,6 +136,8 @@ struct BufferSpec {
   int strideBytes;
   int sampleBytes;
 
+  BufferSpec() = default;
+
   BufferSpec(uint8_t* buffer, std::optional<android_ycbcr> buffer_ycbcr,
              int width, int height, int cropX, int cropY, int cropWidth,
              int cropHeight, uint32_t drmFormat, int strideBytes,
@@ -162,6 +164,28 @@ struct BufferSpec {
                    /*drmFormat=*/DRM_FORMAT_ABGR8888, strideBytes,
                    /*sampleBytes=*/4) {}
 };
+
+int DoFill(const BufferSpec& dst, const Color& color) {
+  ATRACE_CALL();
+
+  const uint8_t r = static_cast<uint8_t>(color.r * 255.0f);
+  const uint8_t g = static_cast<uint8_t>(color.g * 255.0f);
+  const uint8_t b = static_cast<uint8_t>(color.b * 255.0f);
+  const uint8_t a = static_cast<uint8_t>(color.a * 255.0f);
+
+  const uint32_t rgba = r | g << 8 | b << 16 | a << 24;
+
+  // Point to the upper left corner of the crop rectangle.
+  uint8_t* dstBuffer =
+      dst.buffer + dst.cropY * dst.strideBytes + dst.cropX * dst.sampleBytes;
+
+  libyuv::SetPlane(dstBuffer,
+                   dst.strideBytes,
+                   dst.cropWidth,
+                   dst.cropHeight,
+                   rgba);
+  return 0;
+}
 
 int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst,
                       bool vFlip) {
@@ -635,8 +659,7 @@ HWC3::Error GuestFrameComposer::validateDisplay(Display* display,
 
     if (layerCompositionType == Composition::CLIENT ||
         layerCompositionType == Composition::CURSOR ||
-        layerCompositionType == Composition::SIDEBAND ||
-        layerCompositionType == Composition::SOLID_COLOR) {
+        layerCompositionType == Composition::SIDEBAND) {
       DEBUG_LOG("%s: display:%" PRIu64 " layer:%" PRIu64
                 " has composition type %s, falling back to client composition",
                 __FUNCTION__, displayId, layerId,
@@ -853,7 +876,8 @@ HWC3::Error GuestFrameComposer::presentDisplay(
     for (Layer* layer : layers) {
       const auto layerId = layer->getId();
       const auto layerCompositionType = layer->getCompositionType();
-      if (layerCompositionType != Composition::DEVICE) {
+      if (layerCompositionType != Composition::DEVICE &&
+          layerCompositionType != Composition::SOLID_COLOR) {
         continue;
       }
 
@@ -900,6 +924,15 @@ HWC3::Error GuestFrameComposer::presentDisplay(
 }
 
 bool GuestFrameComposer::canComposeLayer(Layer* layer) {
+  const auto layerCompositionType = layer->getCompositionType();
+  if (layerCompositionType == Composition::SOLID_COLOR) {
+    return true;
+  }
+
+  if (layerCompositionType != Composition::DEVICE) {
+    return false;
+  }
+
   buffer_handle_t bufferHandle = layer->getBuffer().getBuffer();
   if (bufferHandle == nullptr) {
     ALOGW("%s received a layer with a null handle", __FUNCTION__);
@@ -939,30 +972,42 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
   libyuv::RotationMode rotation =
       GetRotationFromTransform(srcLayer->getTransform());
 
-  auto srcBufferOpt = mGralloc.Import(srcLayer->waitAndGetBuffer());
-  if (!srcBufferOpt) {
-    ALOGE("%s: failed to import layer buffer.", __FUNCTION__);
-    return HWC3::Error::NoResources;
-  }
-  GrallocBuffer& srcBuffer = *srcBufferOpt;
-
-  auto srcBufferViewOpt = srcBuffer.Lock();
-  if (!srcBufferViewOpt) {
-    ALOGE("%s: failed to lock import layer buffer.", __FUNCTION__);
-    return HWC3::Error::NoResources;
-  }
-  GrallocBufferView& srcBufferView = *srcBufferViewOpt;
-
   common::Rect srcLayerCrop = srcLayer->getSourceCropInt();
   common::Rect srcLayerDisplayFrame = srcLayer->getDisplayFrame();
 
-  auto srcLayerSpecOpt = GetBufferSpec(srcBuffer, srcBufferView, srcLayerCrop);
-  if (!srcLayerSpecOpt) {
-    return HWC3::Error::NoResources;
+  BufferSpec srcLayerSpec;
+
+  std::optional<GrallocBuffer> srcBufferOpt;
+  std::optional<GrallocBufferView> srcBufferViewOpt;
+
+  const auto srcLayerCompositionType = srcLayer->getCompositionType();
+  if (srcLayerCompositionType == Composition::DEVICE) {
+    srcBufferOpt = mGralloc.Import(srcLayer->waitAndGetBuffer());
+    if (!srcBufferOpt) {
+      ALOGE("%s: failed to import layer buffer.", __FUNCTION__);
+      return HWC3::Error::NoResources;
+    }
+    GrallocBuffer& srcBuffer = *srcBufferOpt;
+
+    srcBufferViewOpt = srcBuffer.Lock();
+    if (!srcBufferViewOpt) {
+      ALOGE("%s: failed to lock import layer buffer.", __FUNCTION__);
+      return HWC3::Error::NoResources;
+    }
+    GrallocBufferView& srcBufferView = *srcBufferViewOpt;
+
+    auto srcLayerSpecOpt = GetBufferSpec(srcBuffer, srcBufferView, srcLayerCrop);
+    if (!srcLayerSpecOpt) {
+      return HWC3::Error::NoResources;
+    }
+
+    srcLayerSpec = *srcLayerSpecOpt;
+  } else if (srcLayerCompositionType == Composition::SOLID_COLOR) {
+    // srcLayerSpec not used by `needsFill` below.
   }
-  BufferSpec srcLayerSpec = *srcLayerSpecOpt;
 
   // TODO(jemoreira): Remove the hardcoded fomat.
+  bool needsFill = srcLayerCompositionType == Composition::SOLID_COLOR;
   bool needsConversion = srcLayerSpec.drmFormat != DRM_FORMAT_XBGR8888 &&
                          srcLayerSpec.drmFormat != DRM_FORMAT_ABGR8888;
   bool needsScaling = LayerNeedsScaling(*srcLayer);
@@ -992,7 +1037,8 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
   // framebuffer) is one of them, so only N-1 temporary buffers are needed.
   // Vertical flip is not taken into account because it can be done together
   // with any other operation.
-  int neededScratchBuffers = (needsConversion ? 1 : 0) +
+  int neededScratchBuffers = (needsFill ? 1 : 0) +
+                             (needsConversion ? 1 : 0) +
                              (needsScaling ? 1 : 0) + (needsRotation ? 1 : 0) +
                              (needsAttenuation ? 1 : 0) +
                              (needsBlending ? 1 : 0) + (needsCopy ? 1 : 0) - 1;
@@ -1011,6 +1057,18 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
         getRotatingScratchBuffer(mScratchBufferSizeBytes, i),
         mScratchBufferWidth, mScratchBufferHeight, mScratchBufferStrideBytes);
     dstBufferStack.push_back(mScratchBufferspec);
+  }
+
+  if (needsFill) {
+    BufferSpec& dstBufferSpec = dstBufferStack.back();
+
+    int retval = DoFill(dstBufferSpec, srcLayer->getColor());
+    if (retval) {
+      ALOGE("Got error code %d from DoFill function", retval);
+    }
+
+    srcLayerSpec = dstBufferSpec;
+    dstBufferStack.pop_back();
   }
 
   // Conversion and scaling should always be the first operations, so that every
