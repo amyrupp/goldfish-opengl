@@ -67,7 +67,7 @@ struct gfxstreamCreateQSRIExportVK {
 
 struct gfxstreamCapset {
     uint32_t protocolVersion;
-    uint32_t pad;
+    uint32_t colorBufferMemoryIndex;
 };
 
 #endif
