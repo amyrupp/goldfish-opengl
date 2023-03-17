@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5894853_ec93e3d6",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5190,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-03-17T23:16:55Z",
+      "side": 1,
+      "message": "I may be wrong, but I think we have already applied the map on the host side at [1], and the same applies to the image case, so we don\u0027t need this CL at all.\n\n[1]: https://r.android.com/c/device/generic/vulkan-cereal/+/2492187/4/stream-servers/vulkan/VkDecoderGlobalState.cpp#4222",
+      "revId": "4d68da2b2472cdd3071c0ea66538758e5637baa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
