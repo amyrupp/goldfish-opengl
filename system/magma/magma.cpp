@@ -110,6 +110,7 @@ thread_local std::unique_lock<std::mutex>* MagmaClientContext::t_lock;
 
 MagmaClientContext::MagmaClientContext(AddressSpaceStream* stream)
     : magma_encoder_context_t(stream, new ChecksumCalculator) {
+    ALOGE("HERE");
     magma_device_import_enc_ = magma_client_context_t::magma_device_import;
     magma_device_query_enc_ = magma_client_context_t::magma_device_query;
     magma_poll_enc_ = magma_client_context_t::magma_poll;
@@ -128,6 +129,7 @@ MagmaClientContext::MagmaClientContext(AddressSpaceStream* stream)
 // static
 magma_status_t MagmaClientContext::magma_device_import(void* self, magma_handle_t device_channel,
                                                        magma_device_t* device_out) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     magma_handle_t placeholder = 0xacbd1234;  // not used
@@ -138,10 +140,13 @@ magma_status_t MagmaClientContext::magma_device_import(void* self, magma_handle_
     int fd = device_channel;
     close(fd);
 
+    ALOGE("returning status %d\n", status);
+
     return status;
 }
 
 magma_status_t MagmaClientContext::get_fd_for_buffer(magma_buffer_t buffer, int* fd_out) {
+    ALOGE("HERE");
     *fd_out = -1;
 
     auto it = buffer_info_.find(buffer);
@@ -175,6 +180,7 @@ magma_status_t MagmaClientContext::get_fd_for_buffer(magma_buffer_t buffer, int*
 magma_status_t MagmaClientContext::magma_device_query(void* self, magma_device_t device,
                                                       uint64_t id, magma_handle_t* handle_out,
                                                       uint64_t* value_out) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     magma_buffer_t buffer = 0;
@@ -215,6 +221,7 @@ magma_status_t MagmaClientContext::magma_device_query(void* self, magma_device_t
 
 magma_status_t MagmaClientContext::magma_buffer_export(void* self, magma_buffer_t buffer,
                                                        magma_handle_t* handle_out) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     int fd;
@@ -231,6 +238,7 @@ magma_status_t MagmaClientContext::magma_buffer_export(void* self, magma_buffer_
 // block, gfxstream would busy wait for the response anyway.
 magma_status_t MagmaClientContext::magma_poll(void* self, magma_poll_item_t* items, uint32_t count,
                                               uint64_t timeout_ns) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     int64_t time_start = static_cast<int64_t>(get_ns_monotonic(false));
@@ -276,6 +284,7 @@ magma_status_t MagmaClientContext::magma_connection_create_buffer(void* self,
                                                                   uint64_t size, uint64_t* size_out,
                                                                   magma_buffer_t* buffer_out,
                                                                   magma_buffer_id_t* id_out) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     magma_status_t status = context->magma_connection_create_buffer_enc_(
@@ -294,6 +303,7 @@ magma_status_t MagmaClientContext::magma_connection_create_buffer(void* self,
 
 void MagmaClientContext::magma_connection_release_buffer(void* self, magma_connection_t connection,
                                                          magma_buffer_t buffer) {
+    ALOGE("HERE");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     context->magma_connection_release_buffer_enc_(self, connection, buffer);
@@ -325,6 +335,7 @@ static T SafeCast(const U& value) {
 // We have a singleton client context for all threads.  We want all client
 // threads served by a single server RenderThread.
 MagmaClientContext* GetMagmaContext() {
+    ALOGE("HERE");
     static MagmaClientContext* s_context;
     static std::once_flag once_flag;
 
