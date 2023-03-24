@@ -65,6 +65,11 @@ class MagmaClientContext : public magma_encoder_context_t {
                                                          magma_buffer_id_t* id_out);
     static void magma_connection_release_buffer(void* self, magma_connection_t connection,
                                                 magma_buffer_t buffer);
+    static magma_status_t magma_connection_import_buffer(void* self, magma_connection_t connection,
+                                                         magma_handle_t buffer_handle,
+                                                         uint64_t* size_out,
+                                                         magma_buffer_t* buffer_out,
+                                                         magma_buffer_id_t* id_out);
 
     static void set_thread_local_context_lock(std::unique_lock<std::mutex>* lock) { t_lock = lock; }
 
@@ -75,6 +80,7 @@ class MagmaClientContext : public magma_encoder_context_t {
     magma_poll_client_proc_t magma_poll_enc_;
     magma_connection_create_buffer_client_proc_t magma_connection_create_buffer_enc_;
     magma_connection_release_buffer_client_proc_t magma_connection_release_buffer_enc_;
+    magma_connection_import_buffer_client_proc_t magma_connection_import_buffer_enc_;
 
     int render_node_fd_;
 
@@ -110,10 +116,13 @@ thread_local std::unique_lock<std::mutex>* MagmaClientContext::t_lock;
 
 MagmaClientContext::MagmaClientContext(AddressSpaceStream* stream)
     : magma_encoder_context_t(stream, new ChecksumCalculator) {
+    ALOGE("HERE\n");
     magma_device_import_enc_ = magma_client_context_t::magma_device_import;
     magma_device_query_enc_ = magma_client_context_t::magma_device_query;
     magma_poll_enc_ = magma_client_context_t::magma_poll;
     magma_connection_create_buffer_enc_ = magma_client_context_t::magma_connection_create_buffer;
+    magma_connection_release_buffer_enc_ = magma_client_context_t::magma_connection_release_buffer;
+    magma_connection_import_buffer_enc_ = magma_client_context_t::magma_connection_import_buffer;
 
     magma_client_context_t::magma_device_import = &MagmaClientContext::magma_device_import;
     magma_client_context_t::magma_device_query = &MagmaClientContext::magma_device_query;
@@ -123,11 +132,14 @@ MagmaClientContext::MagmaClientContext(AddressSpaceStream* stream)
         &MagmaClientContext::magma_connection_create_buffer;
     magma_client_context_t::magma_connection_release_buffer =
         &MagmaClientContext::magma_connection_release_buffer;
+    magma_client_context_t::magma_connection_import_buffer =
+        &MagmaClientContext::magma_connection_import_buffer;
 }
 
 // static
 magma_status_t MagmaClientContext::magma_device_import(void* self, magma_handle_t device_channel,
                                                        magma_device_t* device_out) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     magma_handle_t placeholder = 0xacbd1234;  // not used
@@ -138,15 +150,18 @@ magma_status_t MagmaClientContext::magma_device_import(void* self, magma_handle_
     int fd = device_channel;
     close(fd);
 
+    ALOGE("returning status %d\n", status);
+
     return status;
 }
 
 magma_status_t MagmaClientContext::get_fd_for_buffer(magma_buffer_t buffer, int* fd_out) {
+    ALOGE("HERE\n");
     *fd_out = -1;
 
     auto it = buffer_info_.find(buffer);
     if (it == buffer_info_.end()) {
-        ALOGE("%s: buffer (%lu) not found in map", __func__, buffer);
+        ALOGE("%s: buffer (%lu) not found in map\n", __func__, buffer);
         return MAGMA_STATUS_INVALID_ARGS;
     }
     auto& info = it->second;
@@ -175,46 +190,57 @@ magma_status_t MagmaClientContext::get_fd_for_buffer(magma_buffer_t buffer, int*
 magma_status_t MagmaClientContext::magma_device_query(void* self, magma_device_t device,
                                                       uint64_t id, magma_handle_t* handle_out,
                                                       uint64_t* value_out) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
-    magma_buffer_t buffer = 0;
+    magma_handle_t handle = 0;
     uint64_t value = 0;
-    {
-        magma_handle_t handle;
-        magma_status_t status = context->magma_device_query_enc_(self, device, id, &handle, &value);
-        if (status != MAGMA_STATUS_OK) {
-            ALOGE("magma_device_query_enc failed: %d\n", status);
-            return status;
-        }
-        // magma_buffer_t and magma_handle_t are both gem_handles on the server.
-        buffer = handle;
+    magma_status_t status = context->magma_device_query_enc_(self, device, id, &handle, &value);
+    if (status != MAGMA_STATUS_OK) {
+        ALOGE("QUERY FAILED: %d\n", status);
+        return status;
     }
-
-    if (!buffer) {
-        if (!value_out) return MAGMA_STATUS_INVALID_ARGS;
-
+    // TODO(b/275923641): use correct nullability semantics
+    if (handle_out) {
+        *handle_out = handle;
+    }
+    if (value_out) {
         *value_out = value;
-
-        if (handle_out) {
-            *handle_out = -1;
-        }
-
-        return MAGMA_STATUS_OK;
     }
 
-    if (!handle_out) return MAGMA_STATUS_INVALID_ARGS;
+    if (handle != 0) {
+        if (!handle_out) {
+            return MAGMA_STATUS_INVALID_ARGS;
+        }
+        // buffer returned; need to get blob using handle
+        auto blob = VirtGpuDevice::getInstance(VirtGpuCapset::kCapsetGfxStream)
+                        .createBlob({.size = value,
+                                    .flags = kBlobFlagMappable | kBlobFlagShareable,
+                                    .blobMem = kBlobMemHost3d,
+                                    .blobId = handle});
+        if (!blob) {
+            return MAGMA_STATUS_INTERNAL_ERROR;
+        }
 
-    int fd;
-    magma_status_t status = context->get_fd_for_buffer(buffer, &fd);
-    if (status != MAGMA_STATUS_OK) return status;
+        VirtGpuExternalHandle exthandle{};
+        int result = blob->exportBlob(exthandle);
+        if (result != 0 || exthandle.osHandle < 0) {
+            return MAGMA_STATUS_INTERNAL_ERROR;
+        }
 
-    *handle_out = fd;
+        // TODO: safe_cast
+        *handle_out = exthandle.osHandle;
 
+        ALOGW("successfully mapped blob id %u size %d -> fd %llu\n", handle, value, exthandle.osHandle);
+    }
+
+    ALOGE("QUERY(%lu) succeeded\n", id);
     return MAGMA_STATUS_OK;
 }
 
 magma_status_t MagmaClientContext::magma_buffer_export(void* self, magma_buffer_t buffer,
                                                        magma_handle_t* handle_out) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     int fd;
@@ -231,6 +257,7 @@ magma_status_t MagmaClientContext::magma_buffer_export(void* self, magma_buffer_
 // block, gfxstream would busy wait for the response anyway.
 magma_status_t MagmaClientContext::magma_poll(void* self, magma_poll_item_t* items, uint32_t count,
                                               uint64_t timeout_ns) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     int64_t time_start = static_cast<int64_t>(get_ns_monotonic(false));
@@ -258,7 +285,7 @@ magma_status_t MagmaClientContext::magma_poll(void* self, magma_poll_item_t* ite
         // TODO(fxb/122604): Add back-off to the busy loop, ideally based on recent sleep
         // patterns (e.g. start polling shortly before next expected burst).
         if (!warned_for_long_poll && time_now - time_start > 5000000000) {
-            ALOGE("magma_poll: long poll detected (%lu us)", (time_now - time_start) / 1000);
+            ALOGE("magma_poll: long poll detected (%lu us)\n", (time_now - time_start) / 1000);
             warned_for_long_poll = true;
         }
 
@@ -276,6 +303,7 @@ magma_status_t MagmaClientContext::magma_connection_create_buffer(void* self,
                                                                   uint64_t size, uint64_t* size_out,
                                                                   magma_buffer_t* buffer_out,
                                                                   magma_buffer_id_t* id_out) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     // TODO(b/277219980): support guest-allocated buffers
@@ -286,7 +314,7 @@ magma_status_t MagmaClientContext::magma_connection_create_buffer(void* self,
     auto [_, inserted] = context->buffer_info_.emplace(
         *buffer_out, BufferInfo{.connection = connection, .size = *size_out, .id = *id_out});
     if (!inserted) {
-        ALOGE("magma_connection_create_buffer: duplicate entry in buffer info map");
+        ALOGE("magma_connection_create_buffer: duplicate entry in buffer info map\n");
         return MAGMA_STATUS_INTERNAL_ERROR;
     }
 
@@ -295,6 +323,7 @@ magma_status_t MagmaClientContext::magma_connection_create_buffer(void* self,
 
 void MagmaClientContext::magma_connection_release_buffer(void* self, magma_connection_t connection,
                                                          magma_buffer_t buffer) {
+    ALOGE("HERE\n");
     auto context = reinterpret_cast<MagmaClientContext*>(self);
 
     context->magma_connection_release_buffer_enc_(self, connection, buffer);
@@ -302,17 +331,38 @@ void MagmaClientContext::magma_connection_release_buffer(void* self, magma_conne
     // Invalid buffer or connection is treated as no-op by magma, so only log as verbose.
     auto it = context->buffer_info_.find(buffer);
     if (it == context->buffer_info_.end()) {
-        ALOGV("magma_connection_release_buffer: buffer (%lu) not found in map", buffer);
+        ALOGV("magma_connection_release_buffer: buffer (%lu) not found in map\n", buffer);
         return;
     }
     if (it->second.connection != connection) {
         ALOGV(
             "magma_connection_release_buffer: buffer (%lu) attempted release using wrong "
-            "connection (expected %lu, received %lu)",
+            "connection (expected %lu, received %lu)\n",
             buffer, it->second.connection, connection);
         return;
     }
     context->buffer_info_.erase(it);
+}
+
+magma_status_t MagmaClientContext::magma_connection_import_buffer(
+    void* self, magma_connection_t connection, magma_handle_t buffer_handle, uint64_t* size_out,
+    magma_buffer_t* buffer_out, magma_buffer_id_t* id_out) {
+    ALOGE("HERE\n");
+    auto context = reinterpret_cast<MagmaClientContext*>(self);
+
+    magma_status_t status = context->magma_connection_import_buffer_enc_(
+        self, connection, buffer_handle, size_out, buffer_out, id_out);
+
+    if (status != MAGMA_STATUS_OK) return status;
+
+    auto [_, inserted] = context->buffer_info_.insert(std::make_pair(
+        *buffer_out, BufferInfo{.connection = connection, .size = *size_out, .id = *id_out}));
+    if (!inserted) {
+        ALOGE("magma_connection_import_buffer: duplicate entry in buffer info map\n");
+        return MAGMA_STATUS_INTERNAL_ERROR;
+    }
+
+    return MAGMA_STATUS_OK;
 }
 
 template <typename T, typename U>
