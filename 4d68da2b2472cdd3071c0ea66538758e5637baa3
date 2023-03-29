@@ -16,6 +16,24 @@
       "message": "I may be wrong, but I think we have already applied the map on the host side at [1], and the same applies to the image case, so we don\u0027t need this CL at all.\n\n[1]: https://r.android.com/c/device/generic/vulkan-cereal/+/2492187/4/stream-servers/vulkan/VkDecoderGlobalState.cpp#4222",
       "revId": "4d68da2b2472cdd3071c0ea66538758e5637baa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccaa195_15782246",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5190,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-03-29T20:59:36Z",
+      "side": 1,
+      "message": "This is still needed. `vkGetImageMemoryRequirements` and `vkGetBufferMemoryRequirements` both perform the `host memory type` to `guest memory type` mapping but do not perform the `if (ahb) return memory type index 0;`. \n\nThis could be performed on the host instead of the guest. I just saw that there was already some additional transforming here and `getAndroidHardwareBufferPropertiesANDROID()` was previously where this was decided.",
+      "parentUuid": "e5894853_ec93e3d6",
+      "revId": "4d68da2b2472cdd3071c0ea66538758e5637baa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
