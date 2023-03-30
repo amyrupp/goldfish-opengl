@@ -69,13 +69,13 @@ VirtGpuDevice::VirtGpuDevice(enum VirtGpuCapset capset) {
             ALOGE("virtgpu backend not enabling %s", params[i].name);
         }
 
-        mParams[i] = params[i];
+        mCaps.params[i] = params[i].value;
     }
 
     get_caps.cap_set_id = static_cast<uint32_t>(capset);
     if (capset == kCapsetGfxStream) {
         get_caps.size = sizeof(struct gfxstreamCapset);
-        get_caps.addr = (unsigned long long)&mGfxstreamCapset;
+        get_caps.addr = (unsigned long long)&mCaps.gfxstreamCapset;
     }
 
     ret = drmIoctl(mDeviceHandle, DRM_IOCTL_VIRTGPU_GET_CAPS, &get_caps);
@@ -104,13 +104,8 @@ VirtGpuDevice::VirtGpuDevice(enum VirtGpuCapset capset) {
     }
 }
 
-uint64_t VirtGpuDevice::getParam(enum VirtGpuParamId param) {
-    if (param >= kParamMax) {
-        ALOGE("Invalid parameter");
-        return false;
-    }
-
-    return mParams[param].value;
+struct VirtGpuCaps VirtGpuDevice::getCaps(void) {
+    return mCaps;
 }
 
 int64_t VirtGpuDevice::getDeviceHandle(void) {
