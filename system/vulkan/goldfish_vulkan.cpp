@@ -356,34 +356,35 @@ int CloseDevice(struct hw_device_t* /*device*/) {
 
 #endif
 
-#define VK_HOST_CONNECTION(ret) \
-    HostConnection *hostCon = HostConnection::getOrCreate(VIRTIO_GPU_CAPSET_GFXSTREAM); \
-    if (!hostCon) { \
-        ALOGE("vulkan: Failed to get host connection\n"); \
-        return ret; \
-    } \
-    ExtendedRCEncoderContext *rcEnc = hostCon->rcEncoder(); \
-    if (!rcEnc) { \
-        ALOGE("vulkan: Failed to get renderControl encoder context\n"); \
-        return ret; \
-    } \
-    goldfish_vk::ResourceTracker::ThreadingCallbacks threadingCallbacks = { \
-        [] { \
-          auto hostCon = HostConnection::get(); \
-          hostCon->rcEncoder(); \
-          return hostCon; \
-        }, \
-        [](HostConnection* hostCon) { return hostCon->vkEncoder(); }, \
-    }; \
-    goldfish_vk::ResourceTracker::get()->setThreadingCallbacks(threadingCallbacks); \
-    goldfish_vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const()); \
-    goldfish_vk::ResourceTracker::get()->setSeqnoPtr(getSeqnoPtrForProcess()); \
+#define VK_HOST_CONNECTION(ret)                                                          \
+    HostConnection* hostCon = HostConnection::getOrCreate(VIRTIO_GPU_CAPSET_GFXSTREAM);  \
+    if (!hostCon) {                                                                      \
+        ALOGE("vulkan: Failed to get host connection\n");                                \
+        return ret;                                                                      \
+    }                                                                                    \
+    ExtendedRCEncoderContext* rcEnc = hostCon->rcEncoder();                              \
+    if (!rcEnc) {                                                                        \
+        ALOGE("vulkan: Failed to get renderControl encoder context\n");                  \
+        return ret;                                                                      \
+    }                                                                                    \
+    goldfish_vk::ResourceTracker::ThreadingCallbacks threadingCallbacks = {              \
+        [] {                                                                             \
+            auto hostCon = HostConnection::get();                                        \
+            hostCon->rcEncoder();                                                        \
+            return hostCon;                                                              \
+        },                                                                               \
+        [](HostConnection* hostCon) { return hostCon->vkEncoder(); },                    \
+    };                                                                                   \
+    goldfish_vk::ResourceTracker::get()->setThreadingCallbacks(threadingCallbacks);      \
+    goldfish_vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const());      \
+    goldfish_vk::ResourceTracker::get()->setupCaps();                                    \
+    goldfish_vk::ResourceTracker::get()->setSeqnoPtr(getSeqnoPtrForProcess());           \
     auto hostSupportsVulkan = goldfish_vk::ResourceTracker::get()->hostSupportsVulkan(); \
-    goldfish_vk::VkEncoder *vkEnc = hostCon->vkEncoder(); \
-    if (!vkEnc) { \
-        ALOGE("vulkan: Failed to get Vulkan encoder\n"); \
-        return ret; \
-    } \
+    goldfish_vk::VkEncoder* vkEnc = hostCon->vkEncoder();                                \
+    if (!vkEnc) {                                                                        \
+        ALOGE("vulkan: Failed to get Vulkan encoder\n");                                 \
+        return ret;                                                                      \
+    }
 
 VKAPI_ATTR
 VkResult EnumerateInstanceExtensionProperties(
