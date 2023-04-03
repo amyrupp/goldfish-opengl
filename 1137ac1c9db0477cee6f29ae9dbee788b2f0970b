@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a18ac7_e8bbf362",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-04-03T20:26:08Z",
+      "side": 1,
+      "message": "Can we just use \"kCapsetGfxStream\"?",
+      "revId": "1137ac1c9db0477cee6f29ae9dbee788b2f0970b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
