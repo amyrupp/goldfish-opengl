@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6021391_2467cec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-04T18:07:00Z",
+      "side": 1,
+      "message": "Bypass lint due to typo in SDK file.",
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
