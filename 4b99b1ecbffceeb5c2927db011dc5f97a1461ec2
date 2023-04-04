@@ -16,6 +16,75 @@
       "message": "Bypass lint due to typo in SDK file.",
       "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce6bc61_3c03ec5c",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-04T19:55:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure if you\u0027ve seen, but for:\n\nhttps://android-review.git.corp.google.com/q/topic:%22gfxstream-guest-mem%22\n\nwe\u0027re interested in using guest memory for AAOS.  It\u0027s fine to use host mem for Fuchsia hosts.  For the Vulkan part, I\u0027m creating the id guest side and using it for lookup on the host.  It\u0027s not completely robust, since currently I just tested with a single process and didn\u0027t worry about namespace collisions -- but that fixed by a `ctx_id, blob_id` tuple on the host side.\n\nWDYT of using guest generated IDs, even with host mem?",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9ffec5_fd55e4fb",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-04T19:55:52Z",
+      "side": 1,
+      "message": "Would `buffer_info.emplace_` work?",
+      "range": {
+        "startLine": 285,
+        "startChar": 34,
+        "endLine": 285,
+        "endChar": 53
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e4afff_d6500f09",
+        "filename": "system/magma/magma_enc_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-04T19:55:52Z",
+      "side": 1,
+      "message": "Any reason why `lib/magma/magma_common_defs.h` instead of `magma/magma_common_defs.h` (you can modify the meson include path for both)?  If we ever get to a point where libmagma_linux is packaged in the traditional Linux distro manner, it should probably be `magma/magma_common_defs.h`?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
