@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88fd9b1e_203cf6e0",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-04-05T16:08:34Z",
+      "side": 1,
+      "message": "We may want to move this block inside a `#ifdef VK_USE_PLATFORM_ANDROID_KHR` guard - I am not sure if Fuchsia build has the definition of `updateMemoryTypeBitsForAndroidHardwareBuffers`. The same applies for the change in `on_vkCreateBuffer`.",
+      "revId": "4d68da2b2472cdd3071c0ea66538758e5637baa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5894853_ec93e3d6",
         "filename": "system/vulkan_enc/ResourceTracker.cpp",
         "patchSetId": 7
