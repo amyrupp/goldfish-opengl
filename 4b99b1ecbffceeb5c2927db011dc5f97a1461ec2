@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83907960_b66d79a8",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-05T17:36:40Z",
+      "side": 1,
+      "message": "I\u0027m curious to understand more about the security implications of that approach. I\u0027ll start a thread in chat.",
+      "parentUuid": "7ce6bc61_3c03ec5c",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd9ffec5_fd55e4fb",
         "filename": "system/magma/magma.cpp",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-04T19:55:52Z",
       "side": 1,
       "message": "Would `buffer_info.emplace_` work?",
+      "range": {
+        "startLine": 285,
+        "startChar": 34,
+        "endLine": 285,
+        "endChar": 53
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba06f6e_7e4aa9fb",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-05T17:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9ffec5_fd55e4fb",
       "range": {
         "startLine": 285,
         "startChar": 34,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-04T19:55:52Z",
       "side": 1,
       "message": "Any reason why `lib/magma/magma_common_defs.h` instead of `magma/magma_common_defs.h` (you can modify the meson include path for both)?  If we ever get to a point where libmagma_linux is packaged in the traditional Linux distro manner, it should probably be `magma/magma_common_defs.h`?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542556ef_4c3fe49f",
+        "filename": "system/magma/magma_enc_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-05T17:36:40Z",
+      "side": 1,
+      "message": "This is meant to match where it will be in the fuchsia SDK proper. In Fuchsia, the canonical public surface area is defined by FIDL, whose c/cpp bindings end up at a path defined by their fq name. So `fuchsia.gpu.magma` protocol ends up at `\u003cfuchsia/gpu/magma/...\u003e`. The `\u003clib/` prefix is used for SDK-provided client libs, which are generally discouraged but have exceptions (mostly for gfx). Because `magma*.h` is a client lib (not produced by fidlc), that\u0027s where it resides in the SDK. I agree that if we end up shipping magma as a standard linux library, we\u0027d want to follow established conventions.",
+      "parentUuid": "07e4afff_d6500f09",
       "range": {
         "startLine": 18,
         "startChar": 10,
