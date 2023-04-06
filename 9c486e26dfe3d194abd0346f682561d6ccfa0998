@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5c2be6_d39dead4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-06T17:03:49Z",
+      "side": 1,
+      "message": "bypass lint due to typo in verbatim SDK headers",
+      "revId": "9c486e26dfe3d194abd0346f682561d6ccfa0998",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
