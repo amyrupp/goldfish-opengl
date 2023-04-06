@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20a1cad2_8c6861cb",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-04-06T16:51:10Z",
+      "side": 1,
+      "message": "Thanks for elaborating in chat. I\u0027ve added a bug to support guest-allocated buffers, but let\u0027s keep that in a subsequent CL. The existing impl still used host-allocated buffers; the hook is only added here because of the removal of `magma_buffer_get_id` (which previously returned the host-allocated mapping id).",
+      "parentUuid": "83907960_b66d79a8",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd9ffec5_fd55e4fb",
         "filename": "system/magma/magma.cpp",
         "patchSetId": 5
