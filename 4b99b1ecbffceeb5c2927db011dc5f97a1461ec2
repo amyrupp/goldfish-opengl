@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ae1cee_14f15726",
+        "filename": "system/magma/magma.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-06T17:01:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "20a1cad2_8c6861cb",
+      "range": {
+        "startLine": 282,
+        "startChar": 54,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9ffec5_fd55e4fb",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "This is meant to match where it will be in the fuchsia SDK proper. In Fuchsia, the canonical public surface area is defined by FIDL, whose c/cpp bindings end up at a path defined by their fq name. So `fuchsia.gpu.magma` protocol ends up at `\u003cfuchsia/gpu/magma/...\u003e`. The `\u003clib/` prefix is used for SDK-provided client libs, which are generally discouraged but have exceptions (mostly for gfx). Because `magma*.h` is a client lib (not produced by fidlc), that\u0027s where it resides in the SDK. I agree that if we end up shipping magma as a standard linux library, we\u0027d want to follow established conventions.",
       "parentUuid": "07e4afff_d6500f09",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "4b99b1ecbffceeb5c2927db011dc5f97a1461ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bbd27a_fa542b4c",
+        "filename": "system/magma/magma_enc_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-06T17:01:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "542556ef_4c3fe49f",
       "range": {
         "startLine": 18,
         "startChar": 10,
