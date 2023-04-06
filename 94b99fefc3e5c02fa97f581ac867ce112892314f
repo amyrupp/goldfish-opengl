@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2167d6a0_7b61dd45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-04-06T16:33:25Z",
+      "side": 1,
+      "message": "I still don\u0027t think we have implemented the support for host visible + external memory (+ dedicated allocation), so the warning is still valuable. What am I missing here?",
+      "revId": "94b99fefc3e5c02fa97f581ac867ce112892314f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
