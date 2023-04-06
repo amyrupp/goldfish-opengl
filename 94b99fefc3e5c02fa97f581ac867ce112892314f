@@ -16,6 +16,24 @@
       "message": "I still don\u0027t think we have implemented the support for host visible + external memory (+ dedicated allocation), so the warning is still valuable. What am I missing here?",
       "revId": "94b99fefc3e5c02fa97f581ac867ce112892314f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a815573a_7dd75318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-06T16:44:59Z",
+      "side": 1,
+      "message": "The checks really don\u0027t make any sense.  The first checks `importBufferCollectionInfoPtr || importVmoInfoPtr` (Fuchsia extensions) inside a `VK_USE_PLATFORM_ANDROID_KHR) || defined(__linux__)` block.\n\nThe second one is redundant, since with `remove ahb buffer host not visible limitation` we\u0027ll never hit that case.\n\nLong-term, I think we can nuke `goldfish_vk_transform_guest.cpp` since that seemed to be created to mostly transform memory indices and external memory structs (I think, not sure).",
+      "parentUuid": "2167d6a0_7b61dd45",
+      "revId": "94b99fefc3e5c02fa97f581ac867ce112892314f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
