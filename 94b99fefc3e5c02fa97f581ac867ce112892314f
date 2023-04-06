@@ -34,6 +34,24 @@
       "parentUuid": "2167d6a0_7b61dd45",
       "revId": "94b99fefc3e5c02fa97f581ac867ce112892314f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d9aafe_01ba716b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2023-04-06T17:11:47Z",
+      "side": 1,
+      "message": "Ah, you are correct. Thanks for the explanation.\n\n`goldfish_vk_transform_guest.cpp` can be useful in transforming guest memory types[1], and Android external formats. However, we can handle that on the host as well.",
+      "parentUuid": "a815573a_7dd75318",
+      "revId": "94b99fefc3e5c02fa97f581ac867ce112892314f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
