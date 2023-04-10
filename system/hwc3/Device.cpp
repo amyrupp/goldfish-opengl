@@ -97,7 +97,8 @@ HWC3::Error Device::getComposer(FrameComposer** outComposer) {
     if (IsInNoOpCompositionMode()) {
       DEBUG_LOG("%s: using NoOpFrameComposer", __FUNCTION__);
       mComposer = std::make_unique<NoOpFrameComposer>();
-    } else if (IsInClientCompositionMode()) {
+    } else if (IsInClientCompositionMode() || IsTrout()) {
+      ALOGE("SUPER-HACK: FORCE CLIENT COMPOSITION FOR TROUT");
       DEBUG_LOG("%s: using ClientFrameComposer", __FUNCTION__);
       mComposer = std::make_unique<ClientFrameComposer>();
     } else if (shouldUseGuestComposer()) {
