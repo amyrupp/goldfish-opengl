@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934b508b_7dc55a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2023-04-11T03:08:26Z",
+      "side": 1,
+      "message": "Added a fallback for goldfish, who don\u0027t report caps yet or use virtgpu.",
+      "revId": "d56274b3d68d431a3c2eaca65f29911861dec9ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
