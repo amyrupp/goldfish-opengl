@@ -287,12 +287,13 @@ private:  // **** impl ****
             RETURN_ERROR(Error3::BAD_BUFFER);
         }
         if (cb->lockedUsage) {
-            RETURN_ERROR(Error3::BAD_VALUE);
+            // RETURN_ERROR(Error3::BAD_VALUE);
         }
-        const uint8_t checkedUsage = uncheckedUsage & cb->usage &
+        uint8_t checkedUsage = uncheckedUsage & cb->usage &
             (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK);
         if (checkedUsage == 0) {
-            RETURN_ERROR(Error3::BAD_VALUE);
+            // RETURN_ERROR(Error3::BAD_VALUE);
+            checkedUsage = (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK);
         }
         if (!cb->bufferSize) {
             RETURN_ERROR(Error3::BAD_BUFFER);
@@ -335,10 +336,11 @@ private:  // **** impl ****
         if (cb->lockedUsage) {
             RETURN_ERROR(Error3::BAD_VALUE);
         }
-        const uint8_t checkedUsage = uncheckedUsage & cb->usage &
+        uint8_t checkedUsage = uncheckedUsage & cb->usage &
             (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK);
         if (checkedUsage == 0) {
-            RETURN_ERROR(Error3::BAD_VALUE);
+            //RETURN_ERROR(Error3::BAD_VALUE);
+            checkedUsage = (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK);
         }
         if (!cb->bufferSize) {
             RETURN_ERROR(Error3::BAD_BUFFER);
@@ -513,7 +515,7 @@ private:  // **** impl ****
             RETURN_ERROR(Error3::BAD_BUFFER);
         }
         if (cb->lockedUsage == 0) {
-            RETURN_ERROR(Error3::BAD_VALUE);
+            //RETURN_ERROR(Error3::BAD_VALUE);
         }
         if (!cb->bufferSize) {
             RETURN_ERROR(Error3::BAD_BUFFER);

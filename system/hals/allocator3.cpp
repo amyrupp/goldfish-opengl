@@ -216,7 +216,7 @@ private:
         size_t bufferSize;
         uint32_t stride;
 
-        if (usage & (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK)) {
+        if (true || usage & (BufferUsage::CPU_READ_MASK | BufferUsage::CPU_WRITE_MASK)) {
             const size_t align1 = align - 1;
             if (yuv_format) {
                 const size_t yStride = (width * bpp + align1) & ~align1;
