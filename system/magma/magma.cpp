@@ -67,6 +67,10 @@ class MagmaClientContext : public magma_encoder_context_t {
                                                          magma_buffer_id_t* id_out);
     static void magma_connection_release_buffer(void* self, magma_connection_t connection,
                                                 magma_buffer_t buffer);
+    static magma_status_t magma_connection_execute_command(void* self,
+                                                           magma_connection_t connection,
+                                                           uint32_t context_id,
+                                                           magma_command_descriptor_t* descriptor);
 
     static void set_thread_local_context_lock(std::unique_lock<std::mutex>* lock) { t_lock = lock; }
 
@@ -126,6 +130,8 @@ MagmaClientContext::MagmaClientContext(AddressSpaceStream* stream)
         &MagmaClientContext::magma_connection_create_buffer;
     magma_client_context_t::magma_connection_release_buffer =
         &MagmaClientContext::magma_connection_release_buffer;
+    magma_client_context_t::magma_connection_execute_command =
+        &MagmaClientContext::magma_connection_execute_command;
 }
 
 // static
@@ -359,6 +365,40 @@ void MagmaClientContext::magma_connection_release_buffer(void* self, magma_conne
         return;
     }
     context->buffer_info_.erase(it);
+}
+
+template <typename T>
+void AppendPacked(std::vector<uint8_t>& data, const T& element) {
+    size_t offset = data.size();
+    data.resize(data.size() + sizeof(T));
+    memcpy(data.data() + offset, &element, sizeof(element));
+}
+
+template <typename T>
+void AppendPacked(std::vector<uint8_t>& data, const T* elements, size_t count) {
+    if (count == 0) {
+        return;
+    }
+    size_t offset = data.size();
+    data.resize(data.size() + sizeof(T) * count);
+    memcpy(data.data() + offset, elements, sizeof(T) * count);
+}
+
+magma_status_t MagmaClientContext::magma_connection_execute_command(
+    void* self, magma_connection_t connection, uint32_t context_id,
+    magma_command_descriptor_t* descriptor) {
+    auto context = reinterpret_cast<MagmaClientContext*>(self);
+    std::vector<uint8_t> packed_descriptor;
+    AppendPacked(packed_descriptor, descriptor->resource_count);
+    AppendPacked(packed_descriptor, descriptor->command_buffer_count);
+    AppendPacked(packed_descriptor, descriptor->wait_semaphore_count);
+    AppendPacked(packed_descriptor, descriptor->signal_semaphore_count);
+    AppendPacked(packed_descriptor, descriptor->flags);
+    AppendPacked(packed_descriptor, descriptor->resources, descriptor->resource_count);
+    AppendPacked(packed_descriptor, descriptor->command_buffers, descriptor->command_buffer_count);
+    AppendPacked(packed_descriptor, descriptor->semaphore_ids, descriptor->signal_semaphore_count);
+    context->magma_connection_execute_command_fudge(
+        self, connection, context_id, packed_descriptor.data(), packed_descriptor.size());
 }
 
 template <typename T, typename U>
