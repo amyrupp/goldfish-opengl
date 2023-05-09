@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb19a02c_6d3c0880",
+        "filename": "system/OpenglSystemCommon/HostConnection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-05-09T16:52:09Z",
+      "side": 1,
+      "message": "Can we use `kCapsetGfxStream` ?",
+      "range": {
+        "startLine": 560,
+        "startChar": 85,
+        "endLine": 560,
+        "endChar": 86
+      },
+      "revId": "91f3737e68f1ae26008f5e1861049a44c6026167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
