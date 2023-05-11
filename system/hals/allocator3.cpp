@@ -56,6 +56,13 @@ bool needGpuBuffer(const uint32_t usage) {
 }
 }  // namespace
 
+#define DEBUG 1
+#if DEBUG
+#define DDD(fmt, ...) ALOGD("%s %d: " fmt, __func__, __LINE__, ##__VA_ARGS__)
+#else
+#define DDD(...) ((void)0)
+#endif
+
 class GoldfishAllocator : public IAllocator3 {
 public:
     GoldfishAllocator() : m_hostConn(HostConnection::createUnique()) {}
@@ -291,6 +298,64 @@ private:
         }
     }
 
+    static void debugUsage(uint32_t usage) {
+        DDD("usage is 0x%x", (int)(usage));
+        static char* names[32] = {
+    "CPU_READ_RARELY_0", // 0
+    "CPU_READ_OFTEN_1", // 1
+    "CPU_READ__2", // 2
+    "CPU_READ__3", // 3
+
+    "CPU_WRITE_RARELY_4", // 4
+    "CPU_WRITE_OFTEN_5", // 5
+    "CPU_WRITE_6", // 6
+    "CPU_WRITE_7", // 7
+
+
+    "GPU_TEXTURE_8", // 8
+
+    "GPU_RENDER_TARGET_9", // 9
+    "10_SOMETHING_WRONG", // 10
+    "COMPOSER_OVERLAY_11", // 11
+    "COMPOSER_CLIENT_TARGET_12", // 12
+    "13_SOMETHING_WRONG", // 13
+
+
+    "PROTECTED_14", // 14
+
+    "COMPOSER_CURSOR_15", // 15
+
+    "VIDEO_ENCODER_16", // 16
+
+    "CAMERA_OUTPUT_17", // 17
+
+    "CAMERA_INPUT_18", // 18
+
+    "19_SOMETHING_WRONG", // 19
+
+    "RENDERSCRIPT_20", // 20
+
+    "21_SOMETHING_WRONG", // 21
+    "VIDEO_DECODER_22", // 22
+
+    "SENSOR_DIRECT_DATA_23", //23
+
+    "GPU_DATA_BUFFER_24", // 24
+    "25_SOMETHING_WRONG", // 25
+    "26_SOMETHING_WRONG", // 26
+    "27_SOMETHING_WRONG", // 27
+    "28_SOMETHING_WRONG", // 28
+    "29_SOMETHING_WRONG", // 29
+    "30_SOMETHING_WRONG", // 30
+    "31_SOMETHING_WRONG", // 31
+        };
+        for (int i=0; i < 32; ++i) {
+            if (usage & 1 << i) {
+                DDD("uage has bit %d set, it means %s", i, names[i]);
+            }
+        }
+    }
+
     static Error3 getBufferFormat(const PixelFormat frameworkFormat, uint32_t* pusage,
                                   PixelFormat* format) {
         uint32_t& usage = *pusage;
@@ -302,9 +367,13 @@ private:
             ALOGW("gralloc_alloc: Requested OMX_COLOR_FormatYUV420Planar, given "
               "YCbCr_420_888, taking experimental path. "
               "usage=%x", usage);
+            DDD("old usage :");
+            debugUsage(usage);
             *format = PixelFormat::YCBCR_420_888;
             usage = static_cast<typeof(usage)>(usage | BufferUsage::CPU_READ_OFTEN);
             usage = static_cast<typeof(usage)>(usage | BufferUsage::CPU_WRITE_OFTEN);
+            DDD("new usage :");
+            debugUsage(usage);
             RETURN(Error3::NONE);
         } else {
             *format = frameworkFormat;
