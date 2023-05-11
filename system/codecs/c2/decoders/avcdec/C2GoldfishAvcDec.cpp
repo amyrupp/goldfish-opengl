@@ -44,7 +44,7 @@
 
 #include <mutex>
 
-#define DEBUG 0
+#define DEBUG 1
 #if DEBUG
 #define DDD(...) ALOGD(__VA_ARGS__)
 #else
@@ -538,8 +538,12 @@ status_t C2GoldfishAvcDec::createDecoder() {
     DDD("creating avc context now w %d h %d", mWidth, mHeight);
     if (mEnableAndroidNativeBuffers) {
         mContext.reset(new MediaH264Decoder(RenderMode::RENDER_BY_HOST_GPU));
+        ALOGW("%s %d using host gpu to render, will **not** read back pixels",
+                __func__, __LINE__);
     } else {
         mContext.reset(new MediaH264Decoder(RenderMode::RENDER_BY_GUEST_CPU));
+        ALOGW("%s %d using gust cpu to render, will read back pixels",
+                __func__, __LINE__);
     }
     mContext->initH264Context(mWidth, mHeight, mWidth, mHeight,
                               MediaH264Decoder::PixelFormat::YUV420P);
@@ -615,6 +619,9 @@ void C2GoldfishAvcDec::resetPlugin() {
     mSignalledOutputEos = false;
     gettimeofday(&mTimeStart, nullptr);
     gettimeofday(&mTimeEnd, nullptr);
+    if (mOutBlock) {
+        mOutBlock.reset();
+    }
 }
 
 void C2GoldfishAvcDec::deleteContext() {
@@ -718,7 +725,8 @@ C2GoldfishAvcDec::ensureDecoderState(const std::shared_ptr<C2BlockPool> &pool) {
         uint32_t format = HAL_PIXEL_FORMAT_YCBCR_420_888;
         C2MemoryUsage usage = {C2MemoryUsage::CPU_READ,
                                C2MemoryUsage::CPU_WRITE};
-        usage.expected = (uint64_t)(BufferUsage::VIDEO_DECODER);
+        usage.expected = (uint64_t)(BufferUsage::VIDEO_DECODER 
+                | BufferUsage::CPU_READ_OFTEN | BufferUsage::CPU_WRITE_OFTEN);
         // C2MemoryUsage usage = {(unsigned
         // int)(BufferUsage::GPU_DATA_BUFFER)};// { C2MemoryUsage::CPU_READ,
         // C2MemoryUsage::CPU_WRITE };
@@ -745,11 +753,40 @@ C2GoldfishAvcDec::ensureDecoderState(const std::shared_ptr<C2BlockPool> &pool) {
 void C2GoldfishAvcDec::checkMode(const std::shared_ptr<C2BlockPool> &pool) {
     mWidth = mIntf->width();
     mHeight = mIntf->height();
-    const bool isGraphic = (pool->getAllocatorId() & C2Allocator::GRAPHIC);
-    DDD("buffer id %d", (int)(pool->getAllocatorId()));
+//    const bool isGraphic = (pool->getAllocatorId() == C2PlatformAllocatorStore::GRALLOC);
+//    const bool isGraphic = (pool->getAllocatorId() == C2PlatformAllocatorStore::GRALLOC);
+    const bool isGraphic = (pool->getLocalId() == C2PlatformAllocatorStore::GRALLOC);
+    DDD("buffer allocator id %x %d ",  (int)(pool->getAllocatorId()), (int)(pool->getAllocatorId()));
+    DDD("buffer pool id %x %d ",  (int)(pool->getLocalId()), (int)(pool->getLocalId()));
+    DDD("C2PlatformAllocatorStore::ION %x %d"
+            , C2PlatformAllocatorStore::ION
+            , C2PlatformAllocatorStore::ION
+       );
+    DDD("C2PlatformAllocatorStore::PLATFORM_START %x %d"
+            , C2PlatformAllocatorStore::PLATFORM_START
+            , C2PlatformAllocatorStore::PLATFORM_START
+       );
+    DDD("C2PlatformAllocatorStore::GRALLOC %x %d"
+            , C2PlatformAllocatorStore::GRALLOC
+            , C2PlatformAllocatorStore::GRALLOC
+       );
+    DDD("C2PlatformAllocatorStore::BUFFERQUEUE %x %d"
+            , C2PlatformAllocatorStore::BUFFERQUEUE
+            , C2PlatformAllocatorStore::BUFFERQUEUE
+       );
+    DDD("C2PlatformAllocatorStore::BLOB %x %d"
+            , C2PlatformAllocatorStore::BLOB
+            , C2PlatformAllocatorStore::BLOB
+       );
+    DDD("C2PlatformAllocatorStore::PLATFORM_END %x %d"
+            , C2PlatformAllocatorStore::PLATFORM_END
+            , C2PlatformAllocatorStore::PLATFORM_END
+       );
     if (isGraphic) {
         DDD("decoding to host color buffer");
         mEnableAndroidNativeBuffers = true;
+//        DDD("faking decoding to guest byte buffer");
+//        mEnableAndroidNativeBuffers = false;
     } else {
         DDD("decoding to guest byte buffer");
         mEnableAndroidNativeBuffers = false;
@@ -793,6 +830,7 @@ void C2GoldfishAvcDec::copyImageData(h264_image_t &img) {
     if (mEnableAndroidNativeBuffers)
         return;
 
+    ALOGW("begin %s %d coping back to guest from host", __func__, __LINE__);
     auto writeView = mOutBlock->map().get();
     if (writeView.error()) {
         ALOGE("graphic view map failed %d", writeView.error());
@@ -817,6 +855,7 @@ void C2GoldfishAvcDec::copyImageData(h264_image_t &img) {
                img.data + mWidth * mHeight * 5 / 4 + i * mWidth / 2,
                mWidth / 2);
     }
+    ALOGW("done: %s %d coping back to guest from host", __func__, __LINE__);
 }
 
 uint64_t C2GoldfishAvcDec::getWorkIndex(uint64_t pts) {
