@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda65dea_9e49a8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373493
+      },
+      "writtenOn": "2023-05-12T17:17:53Z",
+      "side": 1,
+      "message": "Note that this was not the cause of the failure I saw locally.",
+      "revId": "ad1a68f4805090e78a5b86074a1f0c7d806ed7bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
