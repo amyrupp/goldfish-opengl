@@ -16,6 +16,8 @@ endif
 
 LOCAL_SRC_FILES := \
     FormatConversions.cpp \
+    GrallocGoldfish.cpp \
+    GrallocMinigbm.cpp \
     HostConnection.cpp \
     QemuPipeStream.cpp \
     ProcessPipe.cpp    \
