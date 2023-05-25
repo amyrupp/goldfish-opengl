@@ -14,18 +14,25 @@
  * limitations under the License.
  */
 
-#include <sys/mman.h>
+ #include "VirtGpu.h"
 
-#include "VirtGpu.h"
+namespace {
 
-VirtGpuBlobMapping::VirtGpuBlobMapping(VirtGpuBlobPtr blob, uint8_t* ptr, uint64_t size)
-    : mBlob(blob), mPtr(ptr), mSize(size) {}
+static VirtGpuDevice* sDevice = nullptr;
 
-VirtGpuBlobMapping::~VirtGpuBlobMapping(void) {
-    munmap(mPtr, mSize);
+}  // namespace
+
+VirtGpuDevice* getVirtGpuDeviceInstance(enum VirtGpuCapset capset) {
+    if (!sDevice) {
+        sDevice = platform_internal::getPlatformVirtGpuDeviceInstance(capset);
+    }
+    return sDevice;
 }
 
-uint8_t* VirtGpuBlobMapping::asRawPtr(void) {
-    return mPtr;
+#ifdef GFXSTREAM_TEST
+
+void setVirtioGpuDeviceInstanceForTesting(VirtGpuDevice* device) {
+    sDevice = device;
 }
 
+#endif
