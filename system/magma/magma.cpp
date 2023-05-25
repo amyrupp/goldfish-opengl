@@ -416,6 +416,9 @@ MagmaClientContext* GetMagmaContext() {
     static std::once_flag once_flag;
 
     std::call_once(once_flag, []() {
+        auto render_node_fd =
+            VirtGpuDevice::getInstance(VirtGpuCapset::kCapsetGfxStream).getDeviceHandle();
+        assert(render_node_fd != 0);
         auto stream = createVirtioGpuAddressSpaceStream(nullptr);
         assert(stream);
 
@@ -428,8 +431,6 @@ MagmaClientContext* GetMagmaContext() {
         }
 
         s_context = new MagmaClientContext(stream);
-        auto render_node_fd =
-            VirtGpuDevice::getInstance(VirtGpuCapset::kCapsetGfxStream).getDeviceHandle();
         s_context->render_node_fd_ = SafeCast<int>(render_node_fd);
 
         ALOGE("Created new context\n");
