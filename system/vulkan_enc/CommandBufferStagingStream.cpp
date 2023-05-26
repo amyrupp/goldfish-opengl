@@ -37,7 +37,7 @@ namespace gfxstream {
 namespace vk {
 
 CommandBufferStagingStream::CommandBufferStagingStream()
-    : IOStream(1048576), m_size(0), m_writePos(0) {
+    : GuestIOStream(1048576), m_size(0), m_writePos(0) {
     // use default allocators
     m_alloc = [](size_t size) -> Memory {
         return {
@@ -248,7 +248,7 @@ void CommandBufferStagingStream::getWritten(unsigned char** bufOut, size_t* size
 
 void CommandBufferStagingStream::reset() {
     m_writePos = 0;
-    IOStream::rewind();
+    GuestIOStream::rewind();
 }
 
 VkDeviceMemory CommandBufferStagingStream::getDeviceMemory() { return m_mem.deviceMemory; }

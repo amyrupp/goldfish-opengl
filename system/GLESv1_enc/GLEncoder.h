@@ -26,7 +26,7 @@
 class GLEncoder : public gl_encoder_context_t {
 
 public:
-    GLEncoder(gfxstream::IOStream *stream, ChecksumCalculator* protocol);
+    GLEncoder(gfxstream::GuestIOStream *stream, ChecksumCalculator* protocol);
     virtual ~GLEncoder();
     void setClientState(GLClientState *state) {
         m_state = state;

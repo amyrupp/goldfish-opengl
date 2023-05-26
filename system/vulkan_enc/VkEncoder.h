@@ -38,7 +38,7 @@
 #include "vulkan_gfxstream.h"
 
 namespace gfxstream {
-class IOStream;
+class GuestIOStream;
 }
 
 namespace gfxstream {
@@ -48,7 +48,7 @@ using android::base::guest::HealthMonitor;
 
 class VkEncoder {
    public:
-    VkEncoder(IOStream* stream, HealthMonitor<>* healthMonitor = nullptr);
+    VkEncoder(GuestIOStream* stream, HealthMonitor<>* healthMonitor = nullptr);
     ~VkEncoder();
 
 #include "VkEncoder.h.inl"

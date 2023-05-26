@@ -26,12 +26,14 @@ package {
 cc_library_headers {
     name: "libqemupipe-types.ranchu",
     vendor_available: true,
+    host_supported: true,
     export_include_dirs: ["include-types"],
 }
 
 cc_library {
     name: "libqemupipe.ranchu",
     vendor_available: true,
+    host_supported: true,
     srcs: [
         "qemu_pipe_common.cpp",
         "qemu_pipe_guest.cpp",

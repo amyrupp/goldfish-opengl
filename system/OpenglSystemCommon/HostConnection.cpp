@@ -40,7 +40,7 @@ using android::base::guest::CreateHealthMonitor;
 using android::base::guest::HealthMonitor;
 using android::base::guest::HealthMonitorConsumerBasic;
 using gfxstream::GoldfishGralloc;
-using gfxstream::IOStream;
+using gfxstream::GuestIOStream;
 using gfxstream::MinigbmGralloc;
 
 #ifdef GOLDFISH_NO_GL
@@ -49,7 +49,7 @@ struct gl_client_context_t {
 };
 class GLEncoder : public gl_client_context_t {
 public:
-    GLEncoder(IOStream*, ChecksumCalculator*) { }
+    GLEncoder(GuestIOStream*, ChecksumCalculator*) { }
     void setContextAccessor(gl_client_context_t *()) { }
 };
 struct gl2_client_context_t {
@@ -57,7 +57,7 @@ struct gl2_client_context_t {
 };
 class GL2Encoder : public gl2_client_context_t {
 public:
-    GL2Encoder(IOStream*, ChecksumCalculator*) { }
+    GL2Encoder(GuestIOStream*, ChecksumCalculator*) { }
     void setContextAccessor(gl2_client_context_t *()) { }
     void setNoHostError(bool) { }
     void setDrawCallFlushInterval(uint32_t) { }
@@ -76,7 +76,7 @@ public:
 namespace gfxstream {
 namespace vk {
 struct VkEncoder {
-    VkEncoder(IOStream* stream, HealthMonitor<>* healthMonitor = nullptr) { }
+    VkEncoder(GuestIOStream* stream, HealthMonitor<>* healthMonitor = nullptr) { }
     void decRef() { }
     int placeholder;
 };
@@ -332,9 +332,9 @@ std::unique_ptr<HostConnection> HostConnection::connect(uint32_t capset_id) {
             break;
         }
         case HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE: {
-            VirtGpuDevice& instance =
-                VirtGpuDevice::getInstance((enum VirtGpuCapset)kCapsetGfxStream);
-            auto deviceHandle = instance.getDeviceHandle();
+            VirtGpuDevice* instance =
+                getVirtGpuDeviceInstance((enum VirtGpuCapset)kCapsetGfxStream);
+            auto deviceHandle = instance->getDeviceHandle();
             auto stream = createVirtioGpuAddressSpaceStream(getGlobalHealthMonitor());
             if (!stream) {
                 ALOGE("Failed to create virtgpu AddressSpaceStream\n");
