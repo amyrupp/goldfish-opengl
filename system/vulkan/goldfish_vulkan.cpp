@@ -371,9 +371,12 @@ int CloseDevice(struct hw_device_t* /*device*/) {
         [] { \
           auto hostCon = HostConnection::get(); \
           hostCon->rcEncoder(); \
-          return hostCon; \
+          return hostCon->grallocHelper(); \
         }, \
-        [](HostConnection* hostCon) { return hostCon->vkEncoder(); }, \
+        []() { \
+            auto hostCon = HostConnection::get(); \
+            return hostCon->vkEncoder(); \
+        }, \
     }; \
     gfxstream::vk::ResourceTracker::get()->setThreadingCallbacks(threadingCallbacks); \
     gfxstream::vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const()); \
@@ -637,7 +640,7 @@ struct FrameTracingState {
     bool tracingEnabled = false;
     void onSwapBuffersSuccessful(ExtendedRCEncoderContext* rcEnc) {
 #ifdef GFXSTREAM
-        bool current = android::base::isTracingEnabled();
+        bool current = gfxstream::guest::isTracingEnabled();
         // edge trigger
         if (current && !tracingEnabled) {
             if (rcEnc->hasHostSideTracing()) {
@@ -943,3 +946,8 @@ vk_icdNegotiateLoaderICDInterfaceVersion(uint32_t* pSupportedVersion) {
 #endif
 
 } // namespace
+
+extern "C" __attribute__((visibility("default")))
+void* GfxstreamGuestVulkanGetInstanceProcAddrForTesting() {
+    return (void*)GetInstanceProcAddr;
+}

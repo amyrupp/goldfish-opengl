@@ -158,9 +158,11 @@ void virtgpu_address_space_close(address_space_handle_t fd) {
 }
 
 bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_ping* info) {
+    ALOGE("jasonjason doing virtgpu_address_space_ping ping.");
+
     int ret;
     struct VirtGpuExecBuffer exec = {};
-    VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+    VirtGpuDevice* instance = getVirtGpuDeviceInstance();
     struct gfxstreamContextPing ping = {};
 
     ping.hdr.opCode = GFXSTREAM_CONTEXT_PING;
@@ -169,7 +171,7 @@ bool virtgpu_address_space_ping(address_space_handle_t fd, struct address_space_
     exec.command = static_cast<void*>(&ping);
     exec.command_size = sizeof(ping);
 
-    ret = instance.execBuffer(exec, nullptr);
+    ret = instance->execBuffer(exec, nullptr);
     if (ret)
         return false;
 
@@ -186,15 +188,15 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMon
     char* blobAddr, *bufferPtr;
     int ret;
 
-    VirtGpuDevice& instance = VirtGpuDevice::getInstance();
-    VirtGpuCaps caps = instance.getCaps();
+    VirtGpuDevice* instance = getVirtGpuDeviceInstance();
+    VirtGpuCaps caps = instance->getCaps();
 
     blobCreate.blobId = 0;
     blobCreate.blobMem = kBlobMemHost3d;
     blobCreate.flags = kBlobFlagMappable;
     blobCreate.size = ALIGN(caps.gfxstreamCapset.ringSize + caps.gfxstreamCapset.bufferSize,
                             caps.gfxstreamCapset.blobAlignment);
-    blob = instance.createBlob(blobCreate);
+    blob = instance->createBlob(blobCreate);
     if (!blob)
         return nullptr;
 
@@ -205,7 +207,7 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMon
     exec.command = static_cast<void*>(&contextCreate);
     exec.command_size = sizeof(contextCreate);
 
-    ret = instance.execBuffer(exec, blob);
+    ret = instance->execBuffer(exec, blob);
     if (ret)
         return nullptr;
 
@@ -213,6 +215,8 @@ AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMon
     ret = blob->wait();
     if (ret)
         return nullptr;
+
+    ALOGE("jasonjason finished waiting for create context execbuf");
 
     blobMapping = blob->createMapping();
     if (!blobMapping)
@@ -250,7 +254,7 @@ AddressSpaceStream::AddressSpaceStream(
     uint64_t writeBufferOffset,
     struct address_space_ops ops,
     HealthMonitor<>* healthMonitor) :
-    IOStream(context.ring_config->flush_interval),
+    GuestIOStream(context.ring_config->flush_interval),
     m_ops(ops),
     m_tmpBuf(0),
     m_tmpBufSize(0),
@@ -456,6 +460,8 @@ int AddressSpaceStream::writeFully(const void *buf, size_t size)
     AEMU_SCOPED_TRACE("writeFully");
     ensureType3Finished();
     ensureType1Finished();
+
+    ALOGE("jasonjason AddressSpaceStream::writeFully() size:%d", (int)size);
 
     m_context.ring_config->transfer_size = size;
     m_context.ring_config->transfer_mode = 3;

@@ -31,7 +31,7 @@ static const size_t kReadSize = 512 * 1024;
 static const size_t kWriteOffset = kReadSize;
 
 QemuPipeStream::QemuPipeStream(size_t bufSize) :
-    IOStream(bufSize),
+    GuestIOStream(bufSize),
     m_sock((QEMU_PIPE_HANDLE)(-1)),
     m_bufsize(bufSize),
     m_buf(NULL),
@@ -41,7 +41,7 @@ QemuPipeStream::QemuPipeStream(size_t bufSize) :
 }
 
 QemuPipeStream::QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize) :
-    IOStream(bufSize),
+    GuestIOStream(bufSize),
     m_sock(sock),
     m_bufsize(bufSize),
     m_buf(NULL),
