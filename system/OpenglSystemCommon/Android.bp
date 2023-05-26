@@ -18,11 +18,52 @@ package {
     default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
 }
 
+cc_library_static {
+    name: "libgfxstream_guest_gralloc",
+    vendor: true,
+    host_supported: true,
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
+    header_libs: [
+        "libgfxstream_guest_iostream",
+        "libgralloc_cb.ranchu",
+    ],
+    export_header_lib_headers: [
+        "libgfxstream_guest_iostream",
+        "libgralloc_cb.ranchu",
+    ],
+    shared_libs: [
+        "lib_renderControl_enc",
+    ],
+    export_shared_lib_headers: [
+        "lib_renderControl_enc",
+    ],
+    srcs: [
+        "GrallocGoldfish.cpp",
+        "GrallocMinigbm.cpp",
+    ],
+    export_include_dirs: [
+        "."
+    ],
+    target: {
+        android: {
+            shared_libs: [
+                "libnativewindow",
+            ],
+            export_shared_lib_headers: [
+                "libnativewindow",
+            ],
+        }
+    }
+}
+
 cc_library_shared {
     name: "libOpenglSystemCommon",
     vendor: true,
+    host_supported: true,
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     header_libs: [
         "gfxstream_vulkan_headers",
@@ -39,8 +80,8 @@ cc_library_shared {
         "libnativebase_headers",
     ],
     shared_libs: [
-        "lib_renderControl_enc",
         "libandroidemu",
+        "lib_renderControl_enc",
         "libcutils",
         "libGLESv1_enc",
         "libGLESv2_enc",
@@ -58,6 +99,10 @@ cc_library_shared {
         "libringbuffer",
         "libGoldfishAddressSpace",
         "libqemupipe.ranchu",
+        "libgfxstream_guest_gralloc",
+    ],
+    export_static_lib_headers: [
+        "libgfxstream_guest_gralloc",
     ],
     cflags: [
         "-DVIRTIO_GPU",
@@ -68,8 +113,6 @@ cc_library_shared {
     srcs: [
         "AddressSpaceStream.cpp",
         "FormatConversions.cpp",
-        "GrallocGoldfish.cpp",
-        "GrallocMinigbm.cpp",
         "HostConnection.cpp",
         "ProcessPipe.cpp",
         "QemuPipeStream.cpp",
@@ -79,4 +122,14 @@ cc_library_shared {
     export_include_dirs: [
         "."
     ],
+    target: {
+        android: {
+            shared_libs: [
+                "libnativewindow",
+            ],
+            export_shared_lib_headers: [
+                "libnativewindow",
+            ],
+        }
+    }
 }

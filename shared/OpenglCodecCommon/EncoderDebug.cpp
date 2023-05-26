@@ -65,7 +65,7 @@ void encoderLog(const char* format, ...) {
     vsnprintf(buffer, 2048, format, args);
     va_end(args);
 
-    __android_log_write(ANDROID_LOG_DEBUG, "gfxstream", buffer);
+    __android_log_write(ANDROID_LOG_ERROR, "gfxstream", buffer);
 #else
     (void)format;
 #endif

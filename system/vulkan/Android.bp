@@ -21,9 +21,9 @@ package {
 cc_library_shared {
     name: "vulkan.ranchu",
     vendor: true,
-    relative_install_path: "hw",
+    host_supported: true,
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     header_libs: [
         "gfxstream_vulkan_headers",
@@ -50,4 +50,12 @@ cc_library_shared {
     srcs: [
         "goldfish_vulkan.cpp",
     ],
+    export_include_dirs: [
+        "include",
+    ],
+    target: {
+        android: {
+            relative_install_path: "hw",
+        },
+    },
 }

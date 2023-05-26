@@ -111,3 +111,13 @@ int LinuxVirtGpuBlob::wait() {
 
     return 0;
 }
+
+int LinuxVirtGpuBlob::transferToHost(uint32_t size) {
+    ALOGE("Unimplemented.");
+    return -1;
+}
+
+int LinuxVirtGpuBlob::transferFromHost(uint32_t size) {
+    ALOGE("Unimplemented.");
+    return -1;
+}

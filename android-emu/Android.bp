@@ -10,7 +10,11 @@ package {
 
 cc_library_shared {
     name: "libandroidemu",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor: true,
+    host_supported: true,
     srcs: [
         "aemu/base/AlignedBuf.cpp",
         "aemu/base/files/MemStream.cpp",
@@ -49,6 +53,7 @@ cc_library_shared {
 cc_library_static {
     name: "libringbuffer",
     vendor: true,
+    host_supported: true,
     srcs: [
         "aemu/base/ring_buffer.c",
     ],
@@ -65,5 +70,22 @@ cc_library_static {
         "-Wno-missing-field-initializers",
         "-fvisibility=default",
         "-fstrict-aliasing",
+    ],
+}
+
+cc_library_static {
+    name: "libgfxstream_base_workerpool",
+    host_supported: true,
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+    ],
+    srcs: [
+        "aemu/base/synchronization/AndroidMessageChannel.cpp",
+        "aemu/base/threads/AndroidWorkPool.cpp",
+    ],
+    export_include_dirs: [
+        ".",
     ],
 }

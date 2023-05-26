@@ -24,10 +24,10 @@
 
 namespace gfxstream {
 
-class IOStream {
+class GuestIOStream {
 public:
 
-    IOStream(size_t bufSize) {
+    GuestIOStream(size_t bufSize) {
         m_iostreamBuf = NULL;
         m_bufsizeOrig = bufSize;
         m_bufsize = bufSize;
@@ -61,13 +61,12 @@ public:
         return writeFully(buf, len);
     }
 
-    virtual ~IOStream() {
+    virtual ~GuestIOStream() {
 
         // NOTE: m_iostreamBuf is 'owned' by the child class thus we expect it to be released by it
     }
 
     virtual unsigned char *alloc(size_t len) {
-
         if (m_iostreamBuf && len > m_free) {
             if (flush() < 0) {
                 ERR("Failed to flush in alloc\n");

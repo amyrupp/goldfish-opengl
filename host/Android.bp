@@ -20,7 +20,11 @@ package {
 
 cc_library_headers {
     name: "libgfxstream_guest_iostream",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor_available: true,
+    host_supported: true,
     header_libs: [
         "libgfxstream_guest_errorlog_headers",
     ],
