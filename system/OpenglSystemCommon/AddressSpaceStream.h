@@ -22,15 +22,15 @@
 #include "aemu/base/AndroidHealthMonitor.h"
 #include "goldfish_address_space.h"
 
-using android::base::guest::HealthMonitor;
-using gfxstream::IOStream;
+using gfxstream::guest::HealthMonitor;
+using gfxstream::GuestIOStream;
 
 class AddressSpaceStream;
 
 AddressSpaceStream* createAddressSpaceStream(size_t bufSize, HealthMonitor<>* healthMonitor);
 AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor);
 
-class AddressSpaceStream : public IOStream {
+class AddressSpaceStream : public GuestIOStream {
 public:
     explicit AddressSpaceStream(
         address_space_handle_t handle,

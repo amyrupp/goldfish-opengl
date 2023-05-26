@@ -22,7 +22,7 @@ cc_test {
     name: "CommandBufferStagingStreamTests",
     vendor: true,
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     srcs: [
         "CommandBufferStagingStream_test.cpp",

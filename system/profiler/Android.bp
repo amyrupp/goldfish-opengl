@@ -20,7 +20,11 @@ package {
 
 cc_library_shared {
     name: "libGoldfishProfiler",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor: true,
+    host_supported: true,
     shared_libs: [
         "libbase",
         "liblog",

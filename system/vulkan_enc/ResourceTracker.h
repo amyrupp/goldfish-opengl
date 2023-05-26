@@ -20,14 +20,14 @@
 #include <memory>
 
 #include "CommandBufferStagingStream.h"
+#include "Gralloc.h"
+#include "Sync.h"
 #include "VulkanHandleMapping.h"
 #include "VulkanHandles.h"
 #include "aemu/base/Tracing.h"
 #include "goldfish_vk_transform_guest.h"
 
 struct EmulatorFeatureInfo;
-
-class HostConnection;
 
 namespace gfxstream {
 namespace vk {
@@ -45,13 +45,15 @@ public:
     VulkanHandleMapping* destroyMapping();
     VulkanHandleMapping* defaultMapping();
 
-    using HostConnectionGetFunc = HostConnection* (*)();
-    using VkEncoderGetFunc = VkEncoder* (*)(HostConnection*);
+    using GetGrallocFunc = std::function<Gralloc*(void)>;
+    using GetSyncFunc = std::function<SyncHelper*(void)>;
+    using GetVkEncoderFunc = std::function<VkEncoder*(void)>;
     using CleanupCallback = std::function<void()>;
 
     struct ThreadingCallbacks {
-        HostConnectionGetFunc hostConnectionGetFunc = 0;
-        VkEncoderGetFunc vkEncoderGetFunc = 0;
+        GetGrallocFunc getGralloc = 0;
+        GetSyncFunc getSync = 0;
+        GetVkEncoderFunc getVkEncoder = 0;
     };
 
     static uint32_t streamFeatureBits;

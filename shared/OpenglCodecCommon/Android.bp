@@ -21,6 +21,7 @@ package {
 cc_library_headers {
     name: "libgfxstream_guest_errorlog_headers",
     vendor_available: true,
+    host_supported: true,
     export_include_dirs: [
         ".",
     ],
@@ -29,8 +30,9 @@ cc_library_headers {
 cc_library_shared {
     name: "libOpenglCodecCommon",
     vendor: true,
+    host_supported: true,
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     header_libs: [
         "libgfxstream_guest_graphics_headers",

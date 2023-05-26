@@ -20,23 +20,20 @@ package {
 
 cc_library_shared {
     name: "libEGL_emulation",
-    vendor: true,
-    relative_install_path: "egl",
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
+    vendor: true,
+    host_supported: true,
     header_libs: [
         "libgfxstream_guest_graphics_headers",
         "libnativebase_headers",
-        "libui_headers",
     ],
     shared_libs: [
         "libandroidemu",
         "libcutils",
-        "libdl",
         "libdrm",
         "liblog",
-        "libnativewindow",
         "libGoldfishProfiler",
         "libOpenglCodecCommon",
         "libOpenglSystemCommon",
@@ -50,6 +47,7 @@ cc_library_shared {
         "-DEGL_EGLEXT_PROTOTYPES",
         "-DLOG_TAG=\"EGL_emulation\"",
         "-DVIRTIO_GPU",
+        "-DPLATFORM_SDK_VERSION=26",
         "-DWITH_GLES2",
         "-Wno-gnu-designator",
     ],
@@ -58,4 +56,19 @@ cc_library_shared {
         "egl.cpp",
         "ClientAPIExts.cpp",
     ],
+    export_include_dirs: [
+        "include",
+    ],
+    target: {
+        android: {
+            relative_install_path: "egl",
+            header_libs: [
+                "libui_headers",
+            ],
+            shared_libs: [
+                "libdl",
+                "libnativewindow",
+            ],
+        },
+    },
 }

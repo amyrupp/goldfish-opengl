@@ -30,7 +30,7 @@
 #endif
 
 SocketStream::SocketStream(size_t bufSize) :
-    IOStream(bufSize),
+    GuestIOStream(bufSize),
     m_sock(-1),
     m_bufsize(bufSize),
     m_buf(NULL)
@@ -38,7 +38,7 @@ SocketStream::SocketStream(size_t bufSize) :
 }
 
 SocketStream::SocketStream(int sock, size_t bufSize) :
-    IOStream(bufSize),
+    GuestIOStream(bufSize),
     m_sock(sock),
     m_bufsize(bufSize),
     m_buf(NULL)
