@@ -14,10 +14,10 @@
 
 struct gl_encoder_context_t : public gl_client_context_t {
 
-	gfxstream::IOStream *m_stream;
+	gfxstream::GuestIOStream *m_stream;
 	ChecksumCalculator *m_checksumCalculator;
 
-	gl_encoder_context_t(gfxstream::IOStream *stream, ChecksumCalculator *checksumCalculator);
+	gl_encoder_context_t(gfxstream::GuestIOStream *stream, ChecksumCalculator *checksumCalculator);
 	virtual uint64_t lockAndWriteDma(void*, uint32_t) { return 0; }
 };
 

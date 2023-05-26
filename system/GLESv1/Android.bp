@@ -20,11 +20,12 @@ package {
 
 cc_library_shared {
     name: "libGLESv1_CM_emulation",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor: true,
     relative_install_path: "egl",
-    defaults: [
-        "libgfxstream_guest_cc_defaults",
-    ],
+    host_supported: true,
     shared_libs: [
         "liblog",
         "lib_renderControl_enc",

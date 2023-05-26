@@ -29,10 +29,6 @@ VirtGpuDevice* getVirtGpuDeviceInstance(enum VirtGpuCapset capset) {
     return sDevice;
 }
 
-#ifdef GFXSTREAM_TEST
-
 void setVirtioGpuDeviceInstanceForTesting(VirtGpuDevice* device) {
     sDevice = device;
 }
-
-#endif

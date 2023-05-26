@@ -156,8 +156,6 @@ ifeq (true,$(GFXSTREAM)) # Vulkan libs
     include $(GOLDFISH_OPENGL_PATH)/system/vulkan_enc/Android.mk
 endif
 
-include $(GOLDFISH_OPENGL_PATH)/system/OpenglSystemCommon/Android.mk
-
 # Profiler library
 include $(GOLDFISH_OPENGL_PATH)/system/profiler/Android.mk
 
