@@ -23,7 +23,7 @@
 #include <functional>
 
 namespace gfxstream {
-class IOStream;
+class GuestIOStream;
 namespace vk {
 class VkEncoder;
 struct DescriptorPoolAllocationInfo;
@@ -47,7 +47,7 @@ struct goldfish_vk_object_list {
         gfxstream::vk::VkEncoder* lastUsedEncoder; \
         uint32_t sequenceNumber; \
         gfxstream::vk::VkEncoder* privateEncoder; \
-        gfxstream::IOStream* privateStream; \
+        gfxstream::GuestIOStream* privateStream; \
         uint32_t flags; \
         struct goldfish_vk_object_list* poolObjects; \
         struct goldfish_vk_object_list* subObjects; \
@@ -124,7 +124,7 @@ struct goldfish_VkCommandBuffer {
     gfxstream::vk::VkEncoder* lastUsedEncoder;
     uint32_t sequenceNumber;
     gfxstream::vk::VkEncoder* privateEncoder;
-    gfxstream::IOStream* privateStream;
+    gfxstream::GuestIOStream* privateStream;
     uint32_t flags;
     struct goldfish_vk_object_list* poolObjects;
     struct goldfish_vk_object_list* subObjects;

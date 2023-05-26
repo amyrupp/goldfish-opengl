@@ -26,6 +26,7 @@ package {
 cc_library_headers {
     name: "libgralloc_cb.ranchu",
     vendor_available: true,
+    host_supported: true,
     export_include_dirs: ["include"],
     header_libs: [
         "libcutils_headers",

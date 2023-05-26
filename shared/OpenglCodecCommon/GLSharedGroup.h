@@ -41,8 +41,8 @@
 #include "IndexRangeCache.h"
 #include "StateTrackingSupport.h"
 
-using android::base::guest::AutoLock;
-using android::base::guest::Lock;
+using gfxstream::guest::AutoLock;
+using gfxstream::guest::Lock;
 
 struct BufferData {
     BufferData();
@@ -211,7 +211,7 @@ public:
 
     bool    isProgram(GLuint program);
     bool    isProgramInitialized(GLuint program);
-    void    addProgramData(GLuint program); 
+    void    addProgramData(GLuint program);
     void    initProgramData(GLuint program, GLuint numIndexes, GLuint numAttributes);
     void    refProgramData(GLuint program);
     void    onUseProgram(GLuint previous, GLuint next);

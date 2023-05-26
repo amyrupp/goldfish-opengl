@@ -20,11 +20,11 @@ package {
 
 cc_library_shared {
     name: "libGLESv1_CM_emulation",
-    vendor: true,
-    relative_install_path: "egl",
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
+    vendor: true,
+    host_supported: true,
     shared_libs: [
         "liblog",
         "lib_renderControl_enc",
@@ -39,4 +39,9 @@ cc_library_shared {
     srcs: [
         "gl.cpp",
     ],
+    target: {
+        android: {
+            relative_install_path: "egl",
+        },
+    },
 }

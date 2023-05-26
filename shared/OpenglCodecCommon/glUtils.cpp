@@ -20,7 +20,7 @@
 
 #include <GLES3/gl31.h>
 
-using gfxstream::IOStream;
+using gfxstream::GuestIOStream;
 
 bool isSamplerType(GLenum type) {
     switch (type) {
@@ -902,7 +902,7 @@ void glUtilsWritePackPointerData(void* _stream, unsigned char *src,
                                  int size, GLenum type, unsigned int stride,
                                  unsigned int datalen)
 {
-    IOStream* stream = reinterpret_cast<IOStream*>(_stream);
+    GuestIOStream* stream = reinterpret_cast<GuestIOStream*>(_stream);
 
     unsigned int  vsize = size * glSizeof(type);
     if (stride == 0) stride = vsize;

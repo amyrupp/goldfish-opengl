@@ -16,7 +16,7 @@
 #ifndef __QEMU_PIPE_STREAM_H
 #define __QEMU_PIPE_STREAM_H
 
-/* This file implements an IOStream that uses a QEMU fast-pipe
+/* This file implements an GuestIOStream that uses a QEMU fast-pipe
  * to communicate with the emulator's 'opengles' service. See
  * <hardware/qemu_pipe.h> for more details.
  */
@@ -32,7 +32,7 @@
 #include <lib/zx/vmo.h>
 #endif
 
-class QemuPipeStream : public gfxstream::IOStream {
+class QemuPipeStream : public gfxstream::GuestIOStream {
 public:
     typedef enum { ERR_INVALID_SOCKET = -1000 } QemuPipeStreamError;
 

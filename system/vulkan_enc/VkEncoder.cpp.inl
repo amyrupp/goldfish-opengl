@@ -4,7 +4,7 @@ static constexpr uint32_t kWatchdogBufferMax = 1'000;
 
 class VkEncoder::Impl {
    public:
-    Impl(IOStream* stream) : m_stream(stream), m_logEncodes(false) {
+    Impl(GuestIOStream* stream) : m_stream(stream), m_logEncodes(false) {
         if (!sResourceTracker) sResourceTracker = ResourceTracker::get();
         m_stream.incStreamRef();
         const char* emuVkLogEncodesPropName = "qemu.vk.log";
@@ -60,7 +60,7 @@ struct EncoderAutoLock {
     VkEncoder* mEnc;
 };
 
-VkEncoder::VkEncoder(IOStream* stream, android::base::guest::HealthMonitor<>* healthMonitor)
+VkEncoder::VkEncoder(GuestIOStream* stream, HealthMonitor<>* healthMonitor)
     : mImpl(new VkEncoder::Impl(stream)), mHealthMonitor(healthMonitor) {}
 
 void VkEncoder::flush() { mImpl->flush(); }
