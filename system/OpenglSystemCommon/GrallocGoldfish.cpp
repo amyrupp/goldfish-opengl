@@ -14,25 +14,108 @@
 
 #include "GrallocGoldfish.h"
 
+#if defined(__ANDROID__)
 #include <gralloc_cb_bp.h>
+#include <vndk/hardware_buffer.h>
+#endif
 
 namespace gfxstream {
+
+#if defined(__ANDROID__)
 
 uint32_t GoldfishGralloc::createColorBuffer(renderControl_client_context_t* rcEnc, int width,
                                             int height, uint32_t glformat) {
     return rcEnc->rcCreateColorBuffer(rcEnc, width, height, glformat);
 }
 
+int GoldfishGralloc::allocate(uint32_t width,
+                              uint32_t height,
+                              uint32_t format,
+                              uint64_t usage,
+                              AHardwareBuffer** outputAhb)  {
+
+    struct AHardwareBuffer_Desc desc = {
+        .width = width,
+        .height = height,
+        .layers = 1,
+        .format = format,
+        .usage = usage,
+    };
+
+    return AHardwareBuffer_allocate(&desc, outputAhb);
+}
+
+void GoldfishGralloc::acquire(AHardwareBuffer* ahb) {
+    AHardwareBuffer_acquire(ahb);
+}
+
+void GoldfishGralloc::release(AHardwareBuffer* ahb) {
+    AHardwareBuffer_release(ahb);
+}
+
 uint32_t GoldfishGralloc::getHostHandle(native_handle_t const* handle) {
     return cb_handle_t::from(handle)->hostHandle;
 }
 
-int GoldfishGralloc::getFormat(native_handle_t const* handle) {
+uint32_t GoldfishGralloc::getHostHandle(const AHardwareBuffer* ahb) {
+    const native_handle_t* handle = AHardwareBuffer_getNativeHandle(ahb);
+
+    return cb_handle_t::from(handle)->hostHandle;
+}
+
+int GoldfishGralloc::getFormat(const native_handle_t* handle) {
     return cb_handle_t::from(handle)->format;
 }
 
-size_t GoldfishGralloc::getAllocatedSize(native_handle_t const* handle) {
+int GoldfishGralloc::getFormat(const AHardwareBuffer* ahb) {
+    const native_handle_t* handle = AHardwareBuffer_getNativeHandle(ahb);
+
+    return cb_handle_t::from(handle)->format;
+}
+
+size_t GoldfishGralloc::getAllocatedSize(const AHardwareBuffer* ahb) {
+    const native_handle_t* handle = AHardwareBuffer_getNativeHandle(ahb);
+
     return static_cast<size_t>(cb_handle_t::from(handle)->allocatedSize());
 }
+
+#else
+
+uint32_t GoldfishGralloc::createColorBuffer(renderControl_client_context_t*, int, int, uint32_t) {
+    return -1;
+}
+
+int GoldfishGralloc::allocate(uint32_t, uint32_t, uint32_t, uint64_t, AHardwareBuffer**) {
+    return -1;
+}
+
+void GoldfishGralloc::acquire(AHardwareBuffer* ahb) {
+}
+
+void GoldfishGralloc::release(AHardwareBuffer* ahb) {
+}
+
+uint32_t GoldfishGralloc::getHostHandle(native_handle_t const*) {
+    return -1;
+}
+
+
+uint32_t GoldfishGralloc::getHostHandle(const AHardwareBuffer*) {
+    return -1;
+}
+
+int GoldfishGralloc::getFormat(const native_handle_t*) {
+    return -1;
+}
+
+int GoldfishGralloc::getFormat(const AHardwareBuffer*) {
+    return -1;
+}
+
+size_t GoldfishGralloc::getAllocatedSize(const AHardwareBuffer*) {
+    return -1;
+}
+
+#endif  // defined(__ANDROID__)
 
 }  // namespace gfxstream

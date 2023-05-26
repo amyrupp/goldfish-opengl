@@ -9,7 +9,8 @@ package {
 
 cc_library_static {
     name: "libGoldfishAddressSpace",
-    vendor: true,
+    vendor_available: true,
+    host_supported: true,
     srcs: [
         "goldfish_address_space.cpp",
     ],
