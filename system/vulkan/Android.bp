@@ -1,0 +1,44 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "device_generic_goldfish-opengl_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    //   SPDX-license-identifier-GPL-2.0
+    default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
+}
+
+cc_library_static {
+    name: "libgfxstream_guest_vulkan_for_testing",
+    host_supported: true,
+    srcs: [
+        "goldfish_vulkan.cpp",
+    ],
+    header_libs: [
+        "gfxstream_vulkan_headers",
+        "hwvulkan_headers",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libutils",
+	"libdrm",
+        "liblog",
+    ],
+    local_include_dirs: [
+        "include"
+    ],
+    export_include_dirs: [
+        "include"
+    ],
+    cflags: [
+        "-DGFXSTREAM_TEST",
+        "-DLOG_TAG=\"gfxstream_vulkan\"",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+        "-DVK_NO_PROTOTYPES",
+        "-Wno-missing-field-initializers",
+        "-Wno-unused-parameter",
+        "-Wno-unused-function",
+        "-fvisibility=default",
+        "-fstrict-aliasing",
+    ],
+}

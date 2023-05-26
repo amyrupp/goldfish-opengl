@@ -20,9 +20,9 @@
 #include <map>
 #include <memory>
 
-#include "aemu/base/synchronization/AndroidLock.h"
+#include "aemu/base/synchronization/Lock.h"
 
-using android::base::guest::ReadWriteLock;
+using android::base::ReadWriteLock;
 
 struct TextureDims {
     std::map<GLsizei, GLsizei> widths;

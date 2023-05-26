@@ -17,7 +17,7 @@
 #define _STATE_TRACKING_SUPPORT_H_
 
 #include "aemu/base/containers/HybridComponentManager.h"
-#include "aemu/base/synchronization/AndroidLock.h"
+#include "aemu/base/synchronization/Lock.h"
 
 #include <GLES2/gl2.h>
 #include <memory>
@@ -130,7 +130,7 @@ protected:
 };
 
 struct RenderbufferInfo {
-    android::base::guest::Lock infoLock;
+    android::base::Lock infoLock;
     android::base::HybridComponentManager<1000, uint32_t, std::shared_ptr<RboProps>> component;
 
     void lock() { infoLock.lock(); }
@@ -202,7 +202,7 @@ struct RenderbufferInfo {
 };
 
 struct SamplerInfo {
-    android::base::guest::Lock infoLock;
+    android::base::Lock infoLock;
     android::base::HybridComponentManager<1000, uint32_t, SamplerProps> component;
 
     void lock() { infoLock.lock(); }

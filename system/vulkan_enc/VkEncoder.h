@@ -33,7 +33,7 @@
 
 #include <memory>
 
-#include "aemu/base/AndroidHealthMonitor.h"
+#include "aemu/base/HealthMonitor.h"
 #include "goldfish_vk_private_defs.h"
 #include "vulkan_gfxstream.h"
 
@@ -44,7 +44,7 @@ class IOStream;
 namespace gfxstream {
 namespace vk {
 
-using android::base::guest::HealthMonitor;
+using emugl::HealthMonitor;
 
 class VkEncoder {
    public:

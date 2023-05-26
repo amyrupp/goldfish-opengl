@@ -10,8 +10,8 @@ package {
 
 cc_library_static {
     name: "libplatform",
+    vendor_available: true,
     host_supported: true,
-    vendor: true,
     srcs: [
         "VirtGpu.cpp",
         "linux/LinuxVirtGpuBlob.cpp",
@@ -39,9 +39,8 @@ cc_library_static {
 }
 
 cc_library_static {
-    name: "libgfxstream_platform_test",
+    name: "libgfxstream_platform_for_testing",
     host_supported: true,
-    vendor: true,
     srcs: [
         "VirtGpu.cpp",
         "linux/LinuxVirtGpuBlob.cpp",
@@ -61,6 +60,7 @@ cc_library_static {
         "include"
     ],
     cflags: [
+        "-DGFXSTREAM",
         "-DGFXSTREAM_TEST",
         "-DLOG_TAG=\"platform\"",
         "-Wno-missing-field-initializers",

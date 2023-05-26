@@ -1,0 +1,68 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "device_generic_goldfish-opengl_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    //   SPDX-license-identifier-GPL-2.0
+    default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
+}
+
+cc_library_static {
+    name: "libgfxstream_guest_vulkan_encoder_for_testing",
+    host_supported: true,
+    srcs: [
+        "AndroidHardwareBuffer.cpp",
+        "CommandBufferStagingStream.cpp",
+        "DescriptorSetVirtualization.cpp",
+        "HostVisibleMemoryVirtualization.cpp",
+        "Resources.cpp",
+        "Validation.cpp",
+        "VulkanStreamGuest.cpp",
+        "VulkanHandleMapping.cpp",
+        "ResourceTracker.cpp",
+        "VkEncoder.cpp",
+        "goldfish_vk_extension_structs_guest.cpp",
+        "goldfish_vk_marshaling_guest.cpp",
+        "goldfish_vk_reserved_marshaling_guest.cpp",
+        "goldfish_vk_deepcopy_guest.cpp",
+        "goldfish_vk_counting_guest.cpp",
+        "goldfish_vk_handlemap_guest.cpp",
+        "goldfish_vk_transform_guest.cpp",
+        "func_table.cpp",
+    ],
+    header_libs: [
+        "gfxstream_vulkan_headers",
+        "hwvulkan_headers",
+        "libgfxstream_guest_iostream",
+        "libnativewindow_headers",
+    ],
+    static_libs: [
+        "libarect",
+        "libdrm",
+        "libgfxstream_base_healthmonitor",
+        "libgfxstream_base_workerpool",
+        "libgfxstream_guest_codec_common_for_testing",
+        "libgfxstream_guest_gralloc",
+        "libgfxstream_platform_for_testing",
+        "libGoldfishAddressSpace",
+    ],
+    export_static_lib_headers: [
+        "libgfxstream_guest_codec_common_for_testing",
+    ],
+    export_include_dirs: [
+        ".",
+    ],
+    cflags: [
+        "-DGFXSTREAM",
+        "-DGFXSTREAM_TEST",
+        "-DLOG_TAG=\"gfxstream\"",
+        "-DVIRTIO_GPU",
+        "-DVK_ANDROID_native_buffer",
+        "-DVK_EXT_device_memory_report",
+        "-DVK_GOOGLE_gfxstream",
+        "-DVK_NO_PROTOTYPES",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+        "-Wno-unused-function",
+    ],
+}

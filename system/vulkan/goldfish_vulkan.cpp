@@ -371,9 +371,12 @@ int CloseDevice(struct hw_device_t* /*device*/) {
         [] { \
           auto hostCon = HostConnection::get(); \
           hostCon->rcEncoder(); \
-          return hostCon; \
+          return hostCon->grallocHelper(); \
         }, \
-        [](HostConnection* hostCon) { return hostCon->vkEncoder(); }, \
+        [](HostConnection* hostCon) { \
+            auto hostCon = HostConnection::get(); \
+            return hostCon->vkEncoder(); \
+        }, \
     }; \
     gfxstream::vk::ResourceTracker::get()->setThreadingCallbacks(threadingCallbacks); \
     gfxstream::vk::ResourceTracker::get()->setupFeatures(rcEnc->featureInfo_const()); \
@@ -943,3 +946,15 @@ vk_icdNegotiateLoaderICDInterfaceVersion(uint32_t* pSupportedVersion) {
 #endif
 
 } // namespace
+
+#ifdef GFXSTREAM_TEST
+
+namespace gfxstream_vulkan_testing {
+
+void* GetInstanceProcAddrForTesting() {
+
+}
+
+}  // namespace gfxstream_vulkan_testing
+
+#endif

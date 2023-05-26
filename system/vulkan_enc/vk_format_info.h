@@ -35,6 +35,7 @@ enum {
     HAL_PIXEL_FORMAT_YV12 = 842094169,
 };
 #endif
+#include <log/log.h>
 #include <vulkan/vulkan.h>
 #include <vndk/hardware_buffer.h>
 

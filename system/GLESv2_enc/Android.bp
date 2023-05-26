@@ -1,0 +1,39 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "device_generic_goldfish-opengl_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    //   SPDX-license-identifier-GPL-2.0
+    default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
+}
+
+cc_library_static {
+    name: "libgfxstream_guest_gles2_encoder_for_testing",
+    host_supported: true,
+    srcs: [
+        "GL2EncoderUtils.cpp",
+        "GL2Encoder.cpp",
+        "GLESv2Validation.cpp",
+        "gl2_client_context.cpp",
+        "gl2_enc.cpp",
+        "gl2_entry.cpp",
+        "IOStream2.cpp",
+    ],
+    static_libs: [
+        "libgfxstream_base_tracing",
+        "libgfxstream_guest_codec_common_for_testing",
+    ],
+    export_static_lib_headers: [
+        "libgfxstream_guest_codec_common_for_testing",
+    ],
+    export_include_dirs: [
+        ".",
+    ],
+    cflags: [
+        "-DGFXSTREAM",
+        "-DGFXSTREAM_TEST",
+        "-DLOG_TAG=\"gfxstream\"",
+        "-Wno-unused-function",
+    ],
+}

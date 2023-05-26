@@ -17,16 +17,15 @@
 
 #include "GrallocGoldfish.h"
 #include "GrallocMinigbm.h"
-#include "aemu/base/AndroidHealthMonitor.h"
-#include "aemu/base/AndroidHealthMonitorConsumerBasic.h"
-#include "aemu/base/threads/AndroidThread.h"
+#include "aemu/base/HealthMonitor.h"
+#include "aemu/base/Metrics.h"
+#include "aemu/base/threads/Thread.h"
 #include "cutils/properties.h"
 #include "renderControl_types.h"
 
 #ifdef HOST_BUILD
 #include "aemu/base/Tracing.h"
 #endif
-#include "aemu/base/Process.h"
 
 #define DEBUG_HOSTCONNECTION 0
 
@@ -36,9 +35,6 @@
 #define DPRINT(...)
 #endif
 
-using android::base::guest::CreateHealthMonitor;
-using android::base::guest::HealthMonitor;
-using android::base::guest::HealthMonitorConsumerBasic;
 using gfxstream::GoldfishGralloc;
 using gfxstream::IOStream;
 using gfxstream::MinigbmGralloc;
@@ -134,7 +130,8 @@ HealthMonitor<>* getGlobalHealthMonitor() {
     // Rather than inject as a construct arg, we keep it as a static variable in the .cpp
     // to avoid setting up dependencies in other repos (external/qemu)
     static HealthMonitorConsumerBasic sHealthMonitorConsumerBasic;
-    static std::unique_ptr<HealthMonitor<>> sHealthMonitor = CreateHealthMonitor(sHealthMonitorConsumerBasic);
+    statci std::unique_ptr<MetricsLogger> sMetricsLogger = android::base::CreateMetricsLogger();
+    static std::unique_ptr<HealthMonitor<>> sHealthMonitor = emugl::CreateHealthMonitor(*sMetricsLogger.get());
     return sHealthMonitor.get();
 }
 

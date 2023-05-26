@@ -67,3 +67,20 @@ cc_library_static {
         "-fstrict-aliasing",
     ],
 }
+
+cc_library_static {
+    name: "libgfxstream_base_workerpool",
+    host_supported: true,
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+    ],
+    srcs: [
+        "aemu/base/synchronization/AndroidMessageChannel.cpp",
+        "aemu/base/threads/AndroidWorkPool.cpp",
+    ],
+    export_include_dirs: [
+        ".",
+    ],
+}

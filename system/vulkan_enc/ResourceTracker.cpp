@@ -16,7 +16,6 @@
 #include "ResourceTracker.h"
 
 #include "../OpenglSystemCommon/EmulatorFeatureInfo.h"
-#include "../OpenglSystemCommon/HostConnection.h"
 #include "CommandBufferStagingStream.h"
 #include "DescriptorSetVirtualization.h"
 #include "Resources.h"
@@ -100,7 +99,10 @@ void zx_event_create(int, zx_handle_t*) { }
 #include <vndk/hardware_buffer.h>
 #include <log/log.h>
 #include <stdlib.h>
+
+#if !defined(GFXSTREAM_TEST)
 #include <sync/sync.h>
+#endif
 
 #if defined(__ANDROID__) || defined(__linux__) || defined(__APPLE__)
 
@@ -114,10 +116,13 @@ void zx_event_create(int, zx_handle_t*) { }
 
 static inline int
 inline_memfd_create(const char *name, unsigned int flags) {
-#ifdef HOST_BUILD
+#if defined(HOST_BUILD)
     TempFile* tmpFile = tempfile_create();
     return open(tempfile_path(tmpFile), O_RDWR);
     // TODO: Windows is not suppose to support VkSemaphoreGetFdInfoKHR
+#elif defined(GFXSTREAM_TEST)
+    ALOGE("Not yet supported.");
+    abort();
 #else
     return syscall(SYS_memfd_create, name, flags);
 #endif
@@ -909,8 +914,8 @@ public:
     }
 
     void setupCaps(void) {
-        VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)3);
-        mCaps = instance.getCaps();
+        VirtGpuDevice* instance = getVirtGpuDeviceInstance((enum VirtGpuCapset)3);
+        mCaps = instance->getCaps();
 
         // Delete once goldfish Linux drivers are gone
         if (mCaps.gfxstreamCapset.protocolVersion == 0) {
@@ -1665,8 +1670,7 @@ public:
             VkDevice device,
             const AHardwareBuffer* buffer,
             VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
-        auto grallocHelper =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper();
+        auto grallocHelper = ResourceTracker::threadingCallbacks.getGralloc();
 
         // Delete once goldfish Linux drivers are gone
 	if (mCaps.gfxstreamCapset.colorBufferMemoryIndex == 0xFFFFFFFF) {
@@ -2939,13 +2943,13 @@ public:
             }
             {
                 AutoLock<RecursiveLock> lock(mLock);
-                VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)3);
+                VirtGpuDevice* instance = getVirtGpuDeviceInstance((enum VirtGpuCapset)3);
                 createBlob.blobMem = kBlobMemHost3d;
                 createBlob.flags = kBlobFlagMappable;
                 createBlob.blobId = hvaSizeId[2];
                 createBlob.size = hostAllocationInfo.allocationSize;
 
-                auto blob = instance.createBlob(createBlob);
+                auto blob = instance->createBlob(createBlob);
                 if (!blob) {
                     res = VK_ERROR_OUT_OF_DEVICE_MEMORY;
                     return coherentMemory;
@@ -3030,7 +3034,7 @@ public:
         if (mCaps.params[kParamCreateGuestHandle]) {
             struct VirtGpuCreateBlob createBlob = {0};
             struct VirtGpuExecBuffer exec = {};
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
             struct gfxstreamPlaceholderCommandVk placeholderCmd = {};
 
             createBlobInfo.blobId = ++mBlobId;
@@ -3043,7 +3047,7 @@ public:
             createBlob.blobId = createBlobInfo.blobId;
             createBlob.size = hostAllocationInfo.allocationSize;
 
-            guestBlob = instance.createBlob(createBlob);
+            guestBlob = instance->createBlob(createBlob);
             if (!guestBlob) return VK_ERROR_OUT_OF_DEVICE_MEMORY;
 
             placeholderCmd.hdr.opCode = GFXSTREAM_PLACEHOLDER_COMMAND_VK;
@@ -3051,7 +3055,7 @@ public:
             exec.command_size = sizeof(placeholderCmd);
             exec.flags = kRingIdx;
             exec.ring_idx = 1;
-            if (instance.execBuffer(exec, guestBlob)) return VK_ERROR_OUT_OF_HOST_MEMORY;
+            if (instance->execBuffer(exec, guestBlob)) return VK_ERROR_OUT_OF_HOST_MEMORY;
 
             guestBlob->wait();
         } else if (mCaps.gfxstreamCapset.deferredMapping) {
@@ -3433,14 +3437,14 @@ public:
             ahw = importAhbInfoPtr->buffer;
             // We still need to acquire the AHardwareBuffer.
             importAndroidHardwareBuffer(
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper(),
+                ResourceTracker::threadingCallbacks.getGralloc(),
                 importAhbInfoPtr, nullptr);
         }
 
         if (ahw) {
             D("%s: Import AHardwareBuffer", __func__);
             const uint32_t hostHandle =
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()
+                ResourceTracker::threadingCallbacks.getGralloc()
                     ->getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
 
             AHardwareBuffer_Desc ahbDesc = {};
@@ -3927,7 +3931,7 @@ public:
         if (info.blobId && !info.coherentMemory && !mCaps.params[kParamCreateGuestHandle]) {
             VkEncoder* enc = (VkEncoder*)context;
             VirtGpuBlobMappingPtr mapping;
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
             uint64_t offset;
             uint8_t* ptr;
@@ -3941,7 +3945,7 @@ public:
             createBlob.blobId = info.blobId;
             createBlob.size = info.coherentMemorySize;
 
-            auto blob = instance.createBlob(createBlob);
+            auto blob = instance->createBlob(createBlob);
             if (!blob) return VK_ERROR_OUT_OF_DEVICE_MEMORY;
 
             mapping = blob->createMapping();
@@ -4593,7 +4597,7 @@ public:
     VkResult createFence(VkDevice device, uint64_t hostFenceHandle, int64_t& osHandle) {
         struct VirtGpuExecBuffer exec = { };
         struct gfxstreamCreateExportSyncVK exportSync = { };
-        VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+        VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
         uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
 
@@ -4606,7 +4610,7 @@ public:
         exec.command = static_cast<void*>(&exportSync);
         exec.command_size = sizeof(exportSync);
         exec.flags = kFenceOut | kRingIdx;
-        if (instance.execBuffer(exec, nullptr))
+        if (instance->execBuffer(exec, nullptr))
             return VK_ERROR_OUT_OF_HOST_MEMORY;
 
         osHandle = exec.handle.osHandle;
@@ -4751,7 +4755,12 @@ public:
             for (auto fd : fencesExternalWaitFds) {
                 ALOGV("%s: wait on %d\n", __func__, fd);
                 tasks.push_back([fd] {
+#if !defined(GFXSTREAM_TEST)
                     sync_wait(fd, 3000);
+#else
+                    ALOGE("Emulated sync support not yet available.");
+                    abort();
+#endif
                     ALOGV("done waiting on fd %d\n", fd);
                 });
             }
@@ -4760,8 +4769,7 @@ public:
                 tasks.push_back([this,
                                  fencesNonExternal /* copy of vector */,
                                  device, waitAll, timeout] {
-                    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+                    auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
                     ALOGV("%s: vkWaitForFences to host\n", __func__);
                     vkEncoder->vkWaitForFences(device, fencesNonExternal.size(), fencesNonExternal.data(), waitAll, timeout, true /* do lock */);
                 });
@@ -5082,7 +5090,14 @@ public:
           if (imageInfoIt != info_VkImage.end()) {
             auto& imageInfo = imageInfoIt->second;
             for (int syncFd : imageInfo.pendingQsriSyncFds) {
-                int syncWaitRet = sync_wait(syncFd, 3000);
+                int syncWaitRet = -1;
+#if !defined(GFXSTREAM_TEST)
+                syncWaitRet = sync_wait(syncFd, 3000);
+#else
+                ALOGE("Emulated sync support not yet available.");
+                abort();
+#endif
+
                 if (syncWaitRet < 0) {
                     ALOGE("%s: Failed to wait for pending QSRI sync: sterror: %s errno: %d",
                           __func__, strerror(errno), errno);
@@ -5973,7 +5988,12 @@ public:
                 // fd == -1 is treated as already signaled
                 if (fd != -1) {
                     preSignalTasks.push_back([fd] {
-                        sync_wait(fd, 3000);
+#if !defined(GFXSTREAM_TEST)
+                    sync_wait(fd, 3000);
+#else
+                    ALOGE("Emulated sync support not yet available.");
+                    abort();
+#endif
                     });
                 }
             }
@@ -6030,8 +6050,7 @@ public:
             tasks.push_back([queue, externalFenceFdToSignal,
                              post_wait_events /* copy of zx handles */,
                              post_wait_sync_fds /* copy of sync fds */] {
-                auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+                auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
                 auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue, true /* do lock */);
 #ifdef VK_USE_PLATFORM_FUCHSIA
                 AEMU_SCOPED_TRACE("on_vkQueueSubmit::SignalSemaphores");
@@ -6118,8 +6137,7 @@ public:
         }
 
         *(uint32_t*)(nativeInfoOut->handle) =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->
-                grallocHelper()->getHostHandle(
+            ResourceTracker::threadingCallbacks.getGralloc()->getHostHandle(
                     (const native_handle_t*)nativeInfo->handle);
     }
 
@@ -6127,7 +6145,12 @@ public:
         if (fd != -1) {
             AEMU_SCOPED_TRACE("waitNativeFenceInAcquire");
             // Implicit Synchronization
+#if !defined(GFXSTREAM_TEST)
             sync_wait(fd, 3000);
+#else
+            ALOGE("Emulated sync support not yet available.");
+            abort();
+#endif
             // From libvulkan's swapchain.cpp:
             // """
             // NOTE: we're relying on AcquireImageANDROID to close fence_clone,
@@ -7054,7 +7077,7 @@ public:
         if (mFeatureInfo->hasVirtioGpuNativeSync) {
             struct VirtGpuExecBuffer exec = { };
             struct gfxstreamCreateQSRIExportVK exportQSRI = { };
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
             uint64_t hostImageHandle = get_host_u64_VkImage(image);
 
@@ -7065,7 +7088,7 @@ public:
             exec.command = static_cast<void*>(&exportQSRI);
             exec.command_size = sizeof(exportQSRI);
             exec.flags = kFenceOut | kRingIdx;
-            if (instance.execBuffer(exec, nullptr))
+            if (instance->execBuffer(exec, nullptr))
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
 
             *fd = exec.handle.osHandle;
@@ -7086,7 +7109,13 @@ public:
             auto syncFdIt = imageInfo.pendingQsriSyncFds.begin();
             while (syncFdIt != imageInfo.pendingQsriSyncFds.end()) {
                 int syncFd = *syncFdIt;
-                int syncWaitRet = sync_wait(syncFd, /*timeout msecs*/0);
+                int syncWaitRet = -1;
+#if !defined(GFXSTREAM_TEST)
+                syncWaitRet = sync_wait(syncFd, /*timeout msecs*/0);
+#else
+                ALOGE("Emulated sync support not yet available.");
+                abort();
+#endif
                 if (syncWaitRet == 0) {
                     // Sync fd is signaled.
                     syncFdIt = imageInfo.pendingQsriSyncFds.erase(syncFdIt);
@@ -7520,8 +7549,7 @@ ALWAYS_INLINE VkEncoder* ResourceTracker::getQueueEncoder(VkQueue queue) {
 
 // static
 ALWAYS_INLINE VkEncoder* ResourceTracker::getThreadLocalEncoder() {
-    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+    auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
     return vkEncoder;
 }
 

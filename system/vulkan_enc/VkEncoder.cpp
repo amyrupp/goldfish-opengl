@@ -47,7 +47,8 @@
 #include "VulkanStreamGuest.h"
 #include "aemu/base/AlignedBuf.h"
 #include "aemu/base/BumpPool.h"
-#include "aemu/base/synchronization/AndroidLock.h"
+#include "aemu/base/HealthMonitor.h"
+#include "aemu/base/synchronization/Lock.h"
 #include "goldfish_vk_counting_guest.h"
 #include "goldfish_vk_deepcopy_guest.h"
 #include "goldfish_vk_handlemap_guest.h"
@@ -62,8 +63,8 @@ namespace vk {
 using namespace gfxstream::vk;
 
 using android::base::BumpPool;
-using android::base::guest::AutoLock;
-using android::base::guest::Lock;
+using android::base::AutoLock;
+using android::base::Lock;
 
 #include "VkEncoder.cpp.inl"
 
