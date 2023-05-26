@@ -16,7 +16,6 @@
 #include "ResourceTracker.h"
 
 #include "../OpenglSystemCommon/EmulatorFeatureInfo.h"
-#include "../OpenglSystemCommon/HostConnection.h"
 #include "CommandBufferStagingStream.h"
 #include "DescriptorSetVirtualization.h"
 #include "Resources.h"
@@ -100,7 +99,10 @@ void zx_event_create(int, zx_handle_t*) { }
 #include <vndk/hardware_buffer.h>
 #include <log/log.h>
 #include <stdlib.h>
+
+#if defined(__ANDROID__)
 #include <sync/sync.h>
+#endif
 
 #if defined(__ANDROID__) || defined(__linux__) || defined(__APPLE__)
 
@@ -114,10 +116,15 @@ void zx_event_create(int, zx_handle_t*) { }
 
 static inline int
 inline_memfd_create(const char *name, unsigned int flags) {
-#ifdef HOST_BUILD
+#if defined(HOST_BUILD)
     TempFile* tmpFile = tempfile_create();
     return open(tempfile_path(tmpFile), O_RDWR);
     // TODO: Windows is not suppose to support VkSemaphoreGetFdInfoKHR
+#elif !defined(__ANDROID__)
+    (void)name;
+    (void)flags;
+    ALOGE("Not yet supported.");
+    abort();
 #else
     return syscall(SYS_memfd_create, name, flags);
 #endif
@@ -137,11 +144,11 @@ inline_memfd_create(const char *name, unsigned int flags) {
 #endif
 #endif
 
-using android::base::Optional;
-using android::base::guest::AutoLock;
-using android::base::guest::RecursiveLock;
-using android::base::guest::Lock;
-using android::base::guest::WorkPool;
+using gfxstream::guest::Optional;
+using gfxstream::guest::AutoLock;
+using gfxstream::guest::RecursiveLock;
+using gfxstream::guest::Lock;
+using gfxstream::guest::WorkPool;
 
 namespace gfxstream {
 namespace vk {
@@ -407,10 +414,10 @@ public:
 
     struct VkBufferCollectionFUCHSIA_Info {
 #ifdef VK_USE_PLATFORM_FUCHSIA
-        android::base::Optional<
+        gfxstream::guest::Optional<
             fuchsia_sysmem::wire::BufferCollectionConstraints>
             constraints;
-        android::base::Optional<VkBufferCollectionPropertiesFUCHSIA> properties;
+        gfxstream::guest::Optional<VkBufferCollectionPropertiesFUCHSIA> properties;
 
         // the index of corresponding createInfo for each image format
         // constraints in |constraints|.
@@ -511,7 +518,8 @@ public:
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         if (memInfo.ahw) {
-            AHardwareBuffer_release(memInfo.ahw);
+            auto* gralloc = ResourceTracker::threadingCallbacks.getGralloc();
+            gralloc->release(memInfo.ahw);
         }
 #endif
 
@@ -909,8 +917,8 @@ public:
     }
 
     void setupCaps(void) {
-        VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)3);
-        mCaps = instance.getCaps();
+        VirtGpuDevice* instance = getVirtGpuDeviceInstance((enum VirtGpuCapset)3);
+        mCaps = instance->getCaps();
 
         // Delete once goldfish Linux drivers are gone
         if (mCaps.gfxstreamCapset.protocolVersion == 0) {
@@ -1665,8 +1673,7 @@ public:
             VkDevice device,
             const AHardwareBuffer* buffer,
             VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
-        auto grallocHelper =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper();
+        auto grallocHelper = ResourceTracker::threadingCallbacks.getGralloc();
 
         // Delete once goldfish Linux drivers are gone
 	if (mCaps.gfxstreamCapset.colorBufferMemoryIndex == 0xFFFFFFFF) {
@@ -1709,8 +1716,8 @@ public:
 
         auto& info = memoryIt->second;
 
-        VkResult queryRes =
-            getMemoryAndroidHardwareBufferANDROID(&info.ahw);
+
+        VkResult queryRes = getMemoryAndroidHardwareBufferANDROID(ResourceTracker::threadingCallbacks.getGralloc(), &info.ahw);
 
         if (queryRes != VK_SUCCESS) return queryRes;
 
@@ -2567,7 +2574,7 @@ public:
         if (info_VkBufferCollectionFUCHSIA.find(buffer_collection) !=
             info_VkBufferCollectionFUCHSIA.end()) {
             info_VkBufferCollectionFUCHSIA[buffer_collection].constraints =
-                android::base::makeOptional(
+                gfxstream::guest::makeOptional(
                     std::move(setConstraintsResult.constraints));
             info_VkBufferCollectionFUCHSIA[buffer_collection].createInfoIndex =
                 std::move(setConstraintsResult.createInfoIndex);
@@ -2633,7 +2640,7 @@ public:
         if (info_VkBufferCollectionFUCHSIA.find(buffer_collection) !=
             info_VkBufferCollectionFUCHSIA.end()) {
             info_VkBufferCollectionFUCHSIA[buffer_collection].constraints =
-                android::base::makeOptional(setConstraintsResult.constraints);
+                gfxstream::guest::makeOptional(setConstraintsResult.constraints);
         }
 
         return VK_SUCCESS;
@@ -2807,7 +2814,7 @@ public:
             }
 
             info_VkBufferCollectionFUCHSIA[collection].properties =
-                android::base::makeOptional(*pProperties);
+                gfxstream::guest::makeOptional(*pProperties);
 
             // We only do a shallow copy so we should remove all pNext pointers.
             info_VkBufferCollectionFUCHSIA[collection].properties->pNext =
@@ -2939,13 +2946,13 @@ public:
             }
             {
                 AutoLock<RecursiveLock> lock(mLock);
-                VirtGpuDevice& instance = VirtGpuDevice::getInstance((enum VirtGpuCapset)3);
+                VirtGpuDevice* instance = getVirtGpuDeviceInstance((enum VirtGpuCapset)3);
                 createBlob.blobMem = kBlobMemHost3d;
                 createBlob.flags = kBlobFlagMappable;
                 createBlob.blobId = hvaSizeId[2];
                 createBlob.size = hostAllocationInfo.allocationSize;
 
-                auto blob = instance.createBlob(createBlob);
+                auto blob = instance->createBlob(createBlob);
                 if (!blob) {
                     res = VK_ERROR_OUT_OF_DEVICE_MEMORY;
                     return coherentMemory;
@@ -3030,7 +3037,7 @@ public:
         if (mCaps.params[kParamCreateGuestHandle]) {
             struct VirtGpuCreateBlob createBlob = {0};
             struct VirtGpuExecBuffer exec = {};
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
             struct gfxstreamPlaceholderCommandVk placeholderCmd = {};
 
             createBlobInfo.blobId = ++mBlobId;
@@ -3043,7 +3050,7 @@ public:
             createBlob.blobId = createBlobInfo.blobId;
             createBlob.size = hostAllocationInfo.allocationSize;
 
-            guestBlob = instance.createBlob(createBlob);
+            guestBlob = instance->createBlob(createBlob);
             if (!guestBlob) return VK_ERROR_OUT_OF_DEVICE_MEMORY;
 
             placeholderCmd.hdr.opCode = GFXSTREAM_PLACEHOLDER_COMMAND_VK;
@@ -3051,7 +3058,7 @@ public:
             exec.command_size = sizeof(placeholderCmd);
             exec.flags = kRingIdx;
             exec.ring_idx = 1;
-            if (instance.execBuffer(exec, guestBlob)) return VK_ERROR_OUT_OF_HOST_MEMORY;
+            if (instance->execBuffer(exec, guestBlob)) return VK_ERROR_OUT_OF_HOST_MEMORY;
 
             guestBlob->wait();
         } else if (mCaps.gfxstreamCapset.deferredMapping) {
@@ -3183,7 +3190,9 @@ public:
     uint64_t getAHardwareBufferId(AHardwareBuffer* ahw) {
         uint64_t id = 0;
 #if defined(PLATFORM_SDK_VERSION) && PLATFORM_SDK_VERSION >= 31
+#if defined(__ANDROID__)
         AHardwareBuffer_getId(ahw, &id);
+#endif
 #else
         (void)ahw;
 #endif
@@ -3413,6 +3422,7 @@ public:
 
             VkResult ahbCreateRes =
                 createAndroidHardwareBuffer(
+                    ResourceTracker::threadingCallbacks.getGralloc(),
                     hasDedicatedImage,
                     hasDedicatedBuffer,
                     imageExtent,
@@ -3433,19 +3443,16 @@ public:
             ahw = importAhbInfoPtr->buffer;
             // We still need to acquire the AHardwareBuffer.
             importAndroidHardwareBuffer(
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper(),
+                ResourceTracker::threadingCallbacks.getGralloc(),
                 importAhbInfoPtr, nullptr);
         }
 
         if (ahw) {
             D("%s: Import AHardwareBuffer", __func__);
-            const uint32_t hostHandle =
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()
-                    ->getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
+            auto* gralloc = ResourceTracker::threadingCallbacks.getGralloc();
 
-            AHardwareBuffer_Desc ahbDesc = {};
-            AHardwareBuffer_describe(ahw, &ahbDesc);
-            if (ahbDesc.format == AHARDWAREBUFFER_FORMAT_BLOB) {
+            const uint32_t hostHandle = gralloc->getHostHandle(ahw);
+            if (gralloc->getFormat(ahw) == AHARDWAREBUFFER_FORMAT_BLOB) {
                 importBufferInfo.buffer = hostHandle;
                 vk_append_struct(&structChainIter, &importBufferInfo);
             } else {
@@ -3927,7 +3934,7 @@ public:
         if (info.blobId && !info.coherentMemory && !mCaps.params[kParamCreateGuestHandle]) {
             VkEncoder* enc = (VkEncoder*)context;
             VirtGpuBlobMappingPtr mapping;
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
             uint64_t offset;
             uint8_t* ptr;
@@ -3941,7 +3948,7 @@ public:
             createBlob.blobId = info.blobId;
             createBlob.size = info.coherentMemorySize;
 
-            auto blob = instance.createBlob(createBlob);
+            auto blob = instance->createBlob(createBlob);
             if (!blob) return VK_ERROR_OUT_OF_DEVICE_MEMORY;
 
             mapping = blob->createMapping();
@@ -4593,7 +4600,7 @@ public:
     VkResult createFence(VkDevice device, uint64_t hostFenceHandle, int64_t& osHandle) {
         struct VirtGpuExecBuffer exec = { };
         struct gfxstreamCreateExportSyncVK exportSync = { };
-        VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+        VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
         uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
 
@@ -4606,7 +4613,7 @@ public:
         exec.command = static_cast<void*>(&exportSync);
         exec.command_size = sizeof(exportSync);
         exec.flags = kFenceOut | kRingIdx;
-        if (instance.execBuffer(exec, nullptr))
+        if (instance->execBuffer(exec, nullptr))
             return VK_ERROR_OUT_OF_HOST_MEMORY;
 
         osHandle = exec.handle.osHandle;
@@ -4751,7 +4758,8 @@ public:
             for (auto fd : fencesExternalWaitFds) {
                 ALOGV("%s: wait on %d\n", __func__, fd);
                 tasks.push_back([fd] {
-                    sync_wait(fd, 3000);
+                    auto syncHelper = ResourceTracker::threadingCallbacks.getSync();
+                    syncHelper->wait(fd, 3000);
                     ALOGV("done waiting on fd %d\n", fd);
                 });
             }
@@ -4760,8 +4768,7 @@ public:
                 tasks.push_back([this,
                                  fencesNonExternal /* copy of vector */,
                                  device, waitAll, timeout] {
-                    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+                    auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
                     ALOGV("%s: vkWaitForFences to host\n", __func__);
                     vkEncoder->vkWaitForFences(device, fencesNonExternal.size(), fencesNonExternal.data(), waitAll, timeout, true /* do lock */);
                 });
@@ -5082,12 +5089,13 @@ public:
           if (imageInfoIt != info_VkImage.end()) {
             auto& imageInfo = imageInfoIt->second;
             for (int syncFd : imageInfo.pendingQsriSyncFds) {
-                int syncWaitRet = sync_wait(syncFd, 3000);
+                auto syncHelper = ResourceTracker::threadingCallbacks.getSync();
+                int syncWaitRet = syncHelper->wait(syncFd, 3000);
                 if (syncWaitRet < 0) {
                     ALOGE("%s: Failed to wait for pending QSRI sync: sterror: %s errno: %d",
                           __func__, strerror(errno), errno);
                 }
-                close(syncFd);
+                syncHelper->close(syncFd);
             }
             imageInfo.pendingQsriSyncFds.clear();
           }
@@ -5251,7 +5259,7 @@ public:
             if (result.ok() && result->status == ZX_OK) {
                 auto& info = result->buffer_collection_info;
                 if (index < info.buffer_count) {
-                    vmo = android::base::makeOptional(
+                    vmo = gfxstream::guest::makeOptional(
                             std::move(info.buffers[index].vmo));
                 }
             } else {
@@ -5973,7 +5981,8 @@ public:
                 // fd == -1 is treated as already signaled
                 if (fd != -1) {
                     preSignalTasks.push_back([fd] {
-                        sync_wait(fd, 3000);
+                        auto syncHelper = ResourceTracker::threadingCallbacks.getSync();
+                        syncHelper->wait(fd, 3000);
                     });
                 }
             }
@@ -6030,8 +6039,7 @@ public:
             tasks.push_back([queue, externalFenceFdToSignal,
                              post_wait_events /* copy of zx handles */,
                              post_wait_sync_fds /* copy of sync fds */] {
-                auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+                auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
                 auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue, true /* do lock */);
 #ifdef VK_USE_PLATFORM_FUCHSIA
                 AEMU_SCOPED_TRACE("on_vkQueueSubmit::SignalSemaphores");
@@ -6117,17 +6125,18 @@ public:
             abort();
         }
 
+        auto* gralloc = ResourceTracker::threadingCallbacks.getGralloc();
         *(uint32_t*)(nativeInfoOut->handle) =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->
-                grallocHelper()->getHostHandle(
-                    (const native_handle_t*)nativeInfo->handle);
+            gralloc->getHostHandle((const native_handle_t*)nativeInfo->handle);
     }
 
     void unwrap_vkAcquireImageANDROID_nativeFenceFd(int fd, int*) {
         if (fd != -1) {
             AEMU_SCOPED_TRACE("waitNativeFenceInAcquire");
             // Implicit Synchronization
-            sync_wait(fd, 3000);
+            auto syncHelper = ResourceTracker::threadingCallbacks.getSync();
+            syncHelper->wait(fd, 3000);
+
             // From libvulkan's swapchain.cpp:
             // """
             // NOTE: we're relying on AcquireImageANDROID to close fence_clone,
@@ -6139,7 +6148,7 @@ public:
             // failure, or *never* closes it on failure.
             // """
             // Therefore, assume contract where we need to close fd in this driver
-            close(fd);
+            syncHelper->close(fd);
         }
     }
 #endif
@@ -7054,7 +7063,7 @@ public:
         if (mFeatureInfo->hasVirtioGpuNativeSync) {
             struct VirtGpuExecBuffer exec = { };
             struct gfxstreamCreateQSRIExportVK exportQSRI = { };
-            VirtGpuDevice& instance = VirtGpuDevice::getInstance();
+            VirtGpuDevice* instance = getVirtGpuDeviceInstance();
 
             uint64_t hostImageHandle = get_host_u64_VkImage(image);
 
@@ -7065,7 +7074,7 @@ public:
             exec.command = static_cast<void*>(&exportQSRI);
             exec.command_size = sizeof(exportQSRI);
             exec.flags = kFenceOut | kRingIdx;
-            if (instance.execBuffer(exec, nullptr))
+            if (instance->execBuffer(exec, nullptr))
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
 
             *fd = exec.handle.osHandle;
@@ -7086,11 +7095,13 @@ public:
             auto syncFdIt = imageInfo.pendingQsriSyncFds.begin();
             while (syncFdIt != imageInfo.pendingQsriSyncFds.end()) {
                 int syncFd = *syncFdIt;
-                int syncWaitRet = sync_wait(syncFd, /*timeout msecs*/0);
+
+                auto syncHelper = ResourceTracker::threadingCallbacks.getSync();
+                int syncWaitRet = syncHelper->wait(syncFd, 3000);
                 if (syncWaitRet == 0) {
                     // Sync fd is signaled.
                     syncFdIt = imageInfo.pendingQsriSyncFds.erase(syncFdIt);
-                    close(syncFd);
+                    syncHelper->close(syncFd);
                 } else {
                     if (errno != ETIME) {
                         ALOGE("%s: Failed to wait for pending QSRI sync: sterror: %s errno: %d",
@@ -7520,8 +7531,7 @@ ALWAYS_INLINE VkEncoder* ResourceTracker::getQueueEncoder(VkQueue queue) {
 
 // static
 ALWAYS_INLINE VkEncoder* ResourceTracker::getThreadLocalEncoder() {
-    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+    auto vkEncoder = ResourceTracker::threadingCallbacks.getVkEncoder();
     return vkEncoder;
 }
 

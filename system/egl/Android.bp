@@ -20,11 +20,11 @@ package {
 
 cc_library_shared {
     name: "libEGL_emulation",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor: true,
     relative_install_path: "egl",
-    defaults: [
-        "libgfxstream_guest_cc_defaults",
-    ],
     header_libs: [
         "libgfxstream_guest_graphics_headers",
         "libnativebase_headers",
@@ -50,6 +50,7 @@ cc_library_shared {
         "-DEGL_EGLEXT_PROTOTYPES",
         "-DLOG_TAG=\"EGL_emulation\"",
         "-DVIRTIO_GPU",
+        "-DPLATFORM_SDK_VERSION=26",
         "-DWITH_GLES2",
         "-Wno-gnu-designator",
     ],

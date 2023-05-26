@@ -24,8 +24,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#if defined(__ANDROID__)
 #include <linux/vm_sockets.h>
+#endif
 #include <qemu_pipe_bp.h>
+
+#if defined(__ANDROID__)
 
 namespace {
 enum class VsockPort {
@@ -215,3 +219,37 @@ void qemu_pipe_print_error(int pipe) {
 }
 
 }  // extern "C"
+
+#else
+
+extern "C" {
+
+int qemu_pipe_open_ns(const char*, const char*, int) {
+    return -1;
+}
+
+int qemu_pipe_open(const char*) {
+    return -1;
+}
+
+void qemu_pipe_close(int) {
+}
+
+int qemu_pipe_read(int, void*, int) {
+    return -1;
+}
+
+int qemu_pipe_write(int, const void*, int) {
+    return -1;
+}
+
+int qemu_pipe_try_again(int) {
+    return -1;
+}
+
+void qemu_pipe_print_error(int) {
+}
+
+}  // extern "C"
+
+#endif // defined(__ANDROID__)

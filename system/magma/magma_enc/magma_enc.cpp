@@ -18,7 +18,7 @@
 
 #include "EncoderDebug.h"
 
-using gfxstream::IOStream;
+using gfxstream::GuestIOStream;
 
 namespace {
 
@@ -33,7 +33,7 @@ magma_status_t magma_device_import_enc(void *self , magma_handle_t device_channe
 	AEMU_SCOPED_TRACE("magma_device_import encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -79,7 +79,7 @@ void magma_device_release_enc(void *self , magma_device_t device)
 	AEMU_SCOPED_TRACE("magma_device_release encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -106,7 +106,7 @@ magma_status_t magma_device_query_enc(void *self , magma_device_t device, uint64
 	AEMU_SCOPED_TRACE("magma_device_query encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -157,7 +157,7 @@ magma_status_t magma_device_create_connection_enc(void *self , magma_device_t de
 	AEMU_SCOPED_TRACE("magma_device_create_connection encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -203,7 +203,7 @@ void magma_connection_release_enc(void *self , magma_connection_t connection)
 	AEMU_SCOPED_TRACE("magma_connection_release encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -230,7 +230,7 @@ magma_status_t magma_connection_get_error_enc(void *self , magma_connection_t co
 	AEMU_SCOPED_TRACE("magma_connection_get_error encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -272,7 +272,7 @@ magma_status_t magma_connection_create_context_enc(void *self , magma_connection
 	AEMU_SCOPED_TRACE("magma_connection_create_context encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -318,7 +318,7 @@ void magma_connection_release_context_enc(void *self , magma_connection_t connec
 	AEMU_SCOPED_TRACE("magma_connection_release_context encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -346,7 +346,7 @@ magma_status_t magma_connection_create_buffer_enc(void *self , magma_connection_
 	AEMU_SCOPED_TRACE("magma_connection_create_buffer encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -401,7 +401,7 @@ void magma_connection_release_buffer_enc(void *self , magma_connection_t connect
 	AEMU_SCOPED_TRACE("magma_connection_release_buffer encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -429,7 +429,7 @@ magma_status_t magma_connection_import_buffer_enc(void *self , magma_connection_
 	AEMU_SCOPED_TRACE("magma_connection_import_buffer encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -484,7 +484,7 @@ magma_status_t magma_connection_create_semaphore_enc(void *self , magma_connecti
 	AEMU_SCOPED_TRACE("magma_connection_create_semaphore encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -534,7 +534,7 @@ void magma_connection_release_semaphore_enc(void *self , magma_connection_t conn
 	AEMU_SCOPED_TRACE("magma_connection_release_semaphore encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -562,7 +562,7 @@ magma_status_t magma_connection_import_semaphore_enc(void *self , magma_connecti
 	AEMU_SCOPED_TRACE("magma_connection_import_semaphore encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -613,7 +613,7 @@ magma_status_t magma_connection_perform_buffer_op_enc(void *self , magma_connect
 	AEMU_SCOPED_TRACE("magma_connection_perform_buffer_op encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -659,7 +659,7 @@ magma_status_t magma_connection_map_buffer_enc(void *self , magma_connection_t c
 	AEMU_SCOPED_TRACE("magma_connection_map_buffer encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -706,7 +706,7 @@ void magma_connection_unmap_buffer_enc(void *self , magma_connection_t connectio
 	AEMU_SCOPED_TRACE("magma_connection_unmap_buffer encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -735,7 +735,7 @@ magma_status_t magma_connection_execute_command_enc(void *self , magma_connectio
 	AEMU_SCOPED_TRACE("magma_connection_execute_command encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -781,7 +781,7 @@ magma_status_t magma_connection_execute_command_fudge_enc(void *self , magma_con
 	AEMU_SCOPED_TRACE("magma_connection_execute_command_fudge encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -828,7 +828,7 @@ magma_status_t magma_connection_execute_immediate_commands_enc(void *self , magm
 	AEMU_SCOPED_TRACE("magma_connection_execute_immediate_commands encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -875,7 +875,7 @@ magma_status_t magma_connection_execute_immediate_commands_fudge_enc(void *self 
 	AEMU_SCOPED_TRACE("magma_connection_execute_immediate_commands_fudge encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -926,7 +926,7 @@ magma_status_t magma_connection_flush_enc(void *self , magma_connection_t connec
 	AEMU_SCOPED_TRACE("magma_connection_flush encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -968,7 +968,7 @@ magma_handle_t magma_connection_get_notification_channel_handle_enc(void *self ,
 	AEMU_SCOPED_TRACE("magma_connection_get_notification_channel_handle encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1010,7 +1010,7 @@ magma_status_t magma_connection_read_notification_channel_enc(void *self , magma
 	AEMU_SCOPED_TRACE("magma_connection_read_notification_channel encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1065,7 +1065,7 @@ magma_status_t magma_buffer_clean_cache_enc(void *self , magma_buffer_t buffer, 
 	AEMU_SCOPED_TRACE("magma_buffer_clean_cache encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1110,7 +1110,7 @@ magma_status_t magma_buffer_set_cache_policy_enc(void *self , magma_buffer_t buf
 	AEMU_SCOPED_TRACE("magma_buffer_set_cache_policy encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1153,7 +1153,7 @@ magma_status_t magma_buffer_get_cache_policy_enc(void *self , magma_buffer_t buf
 	AEMU_SCOPED_TRACE("magma_buffer_get_cache_policy encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1199,7 +1199,7 @@ magma_status_t magma_buffer_set_name_enc(void *self , magma_buffer_t buffer, con
 	AEMU_SCOPED_TRACE("magma_buffer_set_name encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1244,7 +1244,7 @@ magma_status_t magma_buffer_set_name_fudge_enc(void *self , magma_buffer_t buffe
 	AEMU_SCOPED_TRACE("magma_buffer_set_name_fudge encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1290,7 +1290,7 @@ magma_status_t magma_buffer_get_info_enc(void *self , magma_buffer_t buffer, mag
 	AEMU_SCOPED_TRACE("magma_buffer_get_info encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1336,7 +1336,7 @@ magma_status_t magma_buffer_get_handle_enc(void *self , magma_buffer_t buffer, m
 	AEMU_SCOPED_TRACE("magma_buffer_get_handle encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1382,7 +1382,7 @@ magma_status_t magma_buffer_export_enc(void *self , magma_buffer_t buffer, magma
 	AEMU_SCOPED_TRACE("magma_buffer_export encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1428,7 +1428,7 @@ void magma_semaphore_signal_enc(void *self , magma_semaphore_t semaphore)
 	AEMU_SCOPED_TRACE("magma_semaphore_signal encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1455,7 +1455,7 @@ void magma_semaphore_reset_enc(void *self , magma_semaphore_t semaphore)
 	AEMU_SCOPED_TRACE("magma_semaphore_reset encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1482,7 +1482,7 @@ magma_status_t magma_semaphore_export_enc(void *self , magma_semaphore_t semapho
 	AEMU_SCOPED_TRACE("magma_semaphore_export encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1528,7 +1528,7 @@ magma_status_t magma_poll_enc(void *self , magma_poll_item_t* items, uint32_t co
 	AEMU_SCOPED_TRACE("magma_poll encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1576,7 +1576,7 @@ magma_status_t magma_initialize_tracing_enc(void *self , magma_handle_t channel)
 	AEMU_SCOPED_TRACE("magma_initialize_tracing encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1618,7 +1618,7 @@ magma_status_t magma_initialize_logging_enc(void *self , magma_handle_t channel)
 	AEMU_SCOPED_TRACE("magma_initialize_logging encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1660,7 +1660,7 @@ magma_status_t magma_connection_enable_performance_counter_access_enc(void *self
 	AEMU_SCOPED_TRACE("magma_connection_enable_performance_counter_access encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1703,7 +1703,7 @@ magma_status_t magma_connection_enable_performance_counters_enc(void *self , mag
 	AEMU_SCOPED_TRACE("magma_connection_enable_performance_counters encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1749,7 +1749,7 @@ magma_status_t magma_connection_create_performance_counter_buffer_pool_enc(void 
 	AEMU_SCOPED_TRACE("magma_connection_create_performance_counter_buffer_pool encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1799,7 +1799,7 @@ magma_status_t magma_connection_release_performance_counter_buffer_pool_enc(void
 	AEMU_SCOPED_TRACE("magma_connection_release_performance_counter_buffer_pool encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1842,7 +1842,7 @@ magma_status_t magma_connection_add_performance_counter_buffer_offsets_to_pool_e
 	AEMU_SCOPED_TRACE("magma_connection_add_performance_counter_buffer_offsets_to_pool encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1889,7 +1889,7 @@ magma_status_t magma_connection_remove_performance_counter_buffer_from_pool_enc(
 	AEMU_SCOPED_TRACE("magma_connection_remove_performance_counter_buffer_from_pool encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1933,7 +1933,7 @@ magma_status_t magma_connection_dump_performance_counters_enc(void *self , magma
 	AEMU_SCOPED_TRACE("magma_connection_dump_performance_counters encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -1977,7 +1977,7 @@ magma_status_t magma_connection_clear_performance_counters_enc(void *self , magm
 	AEMU_SCOPED_TRACE("magma_connection_clear_performance_counters encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -2023,7 +2023,7 @@ magma_status_t magma_connection_read_performance_counter_completion_enc(void *se
 	AEMU_SCOPED_TRACE("magma_connection_read_performance_counter_completion encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -2086,7 +2086,7 @@ magma_status_t magma_virt_connection_create_image_enc(void *self , magma_connect
 	AEMU_SCOPED_TRACE("magma_virt_connection_create_image encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -2143,7 +2143,7 @@ magma_status_t magma_virt_connection_get_image_info_enc(void *self , magma_conne
 	AEMU_SCOPED_TRACE("magma_virt_connection_get_image_info encode");
 
 	magma_encoder_context_t *ctx = (magma_encoder_context_t *)self;
-	IOStream *stream = ctx->m_stream;
+	GuestIOStream *stream = ctx->m_stream;
 	ChecksumCalculator *checksumCalculator = ctx->m_checksumCalculator;
 	bool useChecksum = checksumCalculator->getVersion() > 0;
 
@@ -2186,7 +2186,7 @@ magma_status_t magma_virt_connection_get_image_info_enc(void *self , magma_conne
 
 }  // namespace
 
-magma_encoder_context_t::magma_encoder_context_t(IOStream *stream, ChecksumCalculator *checksumCalculator)
+magma_encoder_context_t::magma_encoder_context_t(GuestIOStream *stream, ChecksumCalculator *checksumCalculator)
 {
 	m_stream = stream;
 	m_checksumCalculator = checksumCalculator;

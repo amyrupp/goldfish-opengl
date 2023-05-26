@@ -17,16 +17,15 @@
 #include <stddef.h>
 #include <string.h>
 
-namespace android {
-namespace base {
+namespace gfxstream {
+namespace guest {
 
 class Stream;
 
 } // namespace base
 } // namespace android
 
-namespace android {
-namespace base {
+namespace gfxstream {
 namespace guest {
 
 
@@ -99,5 +98,4 @@ private:
 };
 
 } // namespace guest
-} // namespace base
-} // namespace android
+} // namespace gfxstream
