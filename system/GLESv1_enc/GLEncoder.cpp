@@ -19,7 +19,7 @@
 #include <assert.h>
 #include <vector>
 
-using gfxstream::IOStream;
+using gfxstream::GuestIOStream;
 
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -1022,7 +1022,7 @@ void GLEncoder::s_glGetFramebufferAttachmentParameterivOES(void* self,
     ctx->m_glGetFramebufferAttachmentParameterivOES_enc(self, target, attachment, pname, params);
 }
 
-GLEncoder::GLEncoder(IOStream *stream, ChecksumCalculator *protocol)
+GLEncoder::GLEncoder(GuestIOStream *stream, ChecksumCalculator *protocol)
         : gl_encoder_context_t(stream, protocol)
 {
     m_initialized = false;

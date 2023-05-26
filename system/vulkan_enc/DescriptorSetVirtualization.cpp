@@ -15,6 +15,8 @@
 #include "DescriptorSetVirtualization.h"
 #include "Resources.h"
 
+#include <log/log.h>
+
 namespace gfxstream {
 namespace vk {
 

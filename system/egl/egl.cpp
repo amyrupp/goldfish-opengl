@@ -62,9 +62,14 @@
 #endif
 #include <cutils/trace.h>
 
+#if defined(__ANDROID__)
 #include <system/window.h>
+#else
+// TODO: Wrap in interface that can be stubbed out during tests.
+struct ANativeWindow {};
+#endif
 
-using android::base::guest::getCurrentThreadId;
+using gfxstream::guest::getCurrentThreadId;
 
 #define DEBUG_EGL 0
 
@@ -479,13 +484,15 @@ egl_window_surface_t::egl_window_surface_t (
     collectingTimestamps(false)
 {
     // keep a reference on the window
+#if defined(__ANDROID__)
     nativeWindow->common.incRef(&nativeWindow->common);
+#endif
 }
 
 
 EGLBoolean egl_window_surface_t::init()
 {
-#ifndef HOST_BUILD
+#if defined(__ANDROID__)
     int consumerUsage = 0;
     if (nativeWindow->query(nativeWindow, NATIVE_WINDOW_CONSUMER_USAGE_BITS, &consumerUsage) != 0) {
         setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
@@ -495,15 +502,19 @@ EGLBoolean egl_window_surface_t::init()
     }
 #endif
 
+#if defined(__ANDROID__)
     if (nativeWindow->dequeueBuffer_DEPRECATED(nativeWindow, &buffer) != 0) {
         setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
     }
+#endif
     setWidth(buffer->width);
     setHeight(buffer->height);
 
     int nativeWidth, nativeHeight;
-          nativeWindow->query(nativeWindow, NATIVE_WINDOW_WIDTH, &nativeWidth);
-          nativeWindow->query(nativeWindow, NATIVE_WINDOW_HEIGHT, &nativeHeight);
+#if defined(__ANDROID__)
+    nativeWindow->query(nativeWindow, NATIVE_WINDOW_WIDTH, &nativeWidth);
+    nativeWindow->query(nativeWindow, NATIVE_WINDOW_HEIGHT, &nativeHeight);
+#endif
 
     setNativeWidth(nativeWidth);
     setNativeHeight(nativeHeight);
@@ -541,15 +552,19 @@ egl_window_surface_t::~egl_window_surface_t() {
         rcEnc->rcDestroyWindowSurface(rcEnc, rcSurface);
     }
 
+#if defined(__ANDROID__)
     if (buffer) {
         nativeWindow->cancelBuffer_DEPRECATED(nativeWindow, buffer);
     }
     nativeWindow->common.decRef(&nativeWindow->common);
+#endif
 }
 
 void egl_window_surface_t::setSwapInterval(int interval)
 {
+#if defined(__ANDROID__)
     nativeWindow->setSwapInterval(nativeWindow, interval);
+#endif
 }
 
 // createNativeSync() creates an OpenGL sync object on the host
@@ -711,17 +726,17 @@ struct FrameTracingState {
     void onSwapBuffersSuccesful(ExtendedRCEncoderContext* rcEnc) {
 #ifdef GFXSTREAM
         // edge trigger
-        if (android::base::isTracingEnabled() && !tracingEnabled) {
+        if (gfxstream::guest::isTracingEnabled() && !tracingEnabled) {
             if (rcEnc->hasHostSideTracing()) {
                 rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 1, currGuestTimeNs());
             }
         }
-        if (!android::base::isTracingEnabled() && tracingEnabled) {
+        if (!gfxstream::guest::isTracingEnabled() && tracingEnabled) {
             if (rcEnc->hasHostSideTracing()) {
                 rcEnc->rcSetTracingForPuid(rcEnc, getPuid(), 0, currGuestTimeNs());
             }
         }
-        tracingEnabled = android::base::isTracingEnabled();
+        tracingEnabled = gfxstream::guest::isTracingEnabled();
 #endif
         ++frameNumber;
     }
@@ -788,17 +803,21 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         sFrameTracingState.frameNumber, &presentFenceFd);
 
     DPRINT("queueBuffer with fence %d", presentFenceFd);
+#if defined(__ANDROID__)
     nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
+#endif
 
     appTimeMetric.onQueueBufferReturn();
 
     DPRINT("calling dequeueBuffer...");
 
     int acquireFenceFd = -1;
+#if defined(__ANDROID__)
     if (nativeWindow->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
         buffer = NULL;
         setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
+#endif
 
     DPRINT("dequeueBuffer with fence %d", acquireFenceFd);
 
@@ -1278,9 +1297,11 @@ EGLSurface eglCreateWindowSurface(EGLDisplay dpy, EGLConfig config, EGLNativeWin
         setErrorReturn(EGL_BAD_MATCH, EGL_NO_SURFACE);
     }
 
+#if defined(__ANDROID__)
     if (reinterpret_cast<ANativeWindow*>(win)->common.magic != ANDROID_NATIVE_WINDOW_MAGIC) {
         setErrorReturn(EGL_BAD_NATIVE_WINDOW, EGL_NO_SURFACE);
     }
+#endif
 
     egl_surface_t* surface = egl_window_surface_t::create(
             &s_display, config, EGL_WINDOW_BIT, reinterpret_cast<ANativeWindow*>(win));
@@ -2576,4 +2597,9 @@ EGLint eglWaitSyncKHR(EGLDisplay dpy, EGLSyncKHR eglsync, EGLint flags) {
     }
 
     return EGL_TRUE;
+}
+
+extern "C" __attribute__((visibility("default")))
+void* GfxstreamGuestEglGetProcAddrForTesting() {
+    return (void*)eglGetProcAddress;
 }

@@ -31,7 +31,7 @@
 #include <GLES3/gl3.h>
 #include <GLES3/gl31.h>
 
-using gfxstream::IOStream;
+using gfxstream::GuestIOStream;
 
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -70,7 +70,7 @@ static GLubyte *gExtensionsString= (GLubyte *) "GL_OES_EGL_image_external ";
         return ret; \
     } \
 
-GL2Encoder::GL2Encoder(IOStream *stream, ChecksumCalculator *protocol)
+GL2Encoder::GL2Encoder(GuestIOStream *stream, ChecksumCalculator *protocol)
         : gl2_encoder_context_t(stream, protocol)
 {
     m_currMajorVersion = 2;

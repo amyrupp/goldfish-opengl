@@ -120,6 +120,10 @@ class VirtGpuBlob {
 
     virtual VirtGpuBlobMappingPtr createMapping(void) = 0;
     virtual int exportBlob(struct VirtGpuExternalHandle& handle) = 0;
+
+    // For pipe resources.
+    virtual int transferToHost(uint32_t offset, uint32_t size) = 0;
+    virtual int transferFromHost(uint32_t offset, uint32_t size) = 0;
 };
 
 class VirtGpuBlobMapping {
@@ -146,9 +150,8 @@ class VirtGpuDevice {
 
 VirtGpuDevice* getVirtGpuDeviceInstance(enum VirtGpuCapset capset = kCapsetNone);
 
-#ifdef GFXSTREAM_TEST
+
 void setVirtioGpuDeviceInstanceForTesting(VirtGpuDevice* device);
-#endif
 
 namespace platform_internal {
 

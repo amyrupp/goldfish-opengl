@@ -20,6 +20,7 @@
 #include "EmulatorFeatureInfo.h"
 #include "Gralloc.h"
 #include "IOStream.h"
+#include "Sync.h"
 #include "renderControl_enc.h"
 #ifdef __Fuchsia__
 struct goldfish_dma_context;
@@ -54,7 +55,7 @@ class VkEncoder;
 // that will be used to track available emulator features.
 class ExtendedRCEncoderContext : public renderControl_encoder_context_t {
 public:
-    ExtendedRCEncoderContext(gfxstream::IOStream *stream, ChecksumCalculator *checksumCalculator)
+    ExtendedRCEncoderContext(gfxstream::GuestIOStream *stream, ChecksumCalculator *checksumCalculator)
         : renderControl_encoder_context_t(stream, checksumCalculator),
           m_dmaCxt(NULL), m_dmaPtr(NULL), m_dmaPhysAddr(0) { }
     void setSyncImpl(SyncImpl syncImpl) { m_featureInfo.syncImpl = syncImpl; }
@@ -180,7 +181,12 @@ public:
     int getRendernodeFd() { return m_rendernodeFd; }
 
     ChecksumCalculator *checksumHelper() { return &m_checksumHelper; }
+
     gfxstream::Gralloc* grallocHelper() { return m_grallocHelper; }
+    void setGrallocHelperForTesting(gfxstream::Gralloc* gralloc) { m_grallocHelper = gralloc; }
+
+    gfxstream::SyncHelper* syncHelper() { return m_syncHelper; }
+    void setSyncHelperForTesting(gfxstream::SyncHelper* sync) { m_syncHelper = sync;}
 
     void flush() {
         if (m_stream) {
@@ -248,7 +254,7 @@ private:
     GrallocType m_grallocType;
 
     // intrusively refcounted
-    gfxstream::IOStream* m_stream = nullptr;
+    gfxstream::GuestIOStream* m_stream = nullptr;
 
     std::unique_ptr<GLEncoder> m_glEnc;
     std::unique_ptr<GL2Encoder> m_gl2Enc;
@@ -259,6 +265,7 @@ private:
 
     ChecksumCalculator m_checksumHelper;
     gfxstream::Gralloc* m_grallocHelper = nullptr;
+    gfxstream::SyncHelper* m_syncHelper;
     ProcessPipe* m_processPipe = nullptr;
     std::string m_hostExtensions;
     bool m_noHostError;

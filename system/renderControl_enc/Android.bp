@@ -21,15 +21,13 @@ package {
 cc_library_shared {
     name: "lib_renderControl_enc",
     vendor: true,
+    host_supported: true,
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     header_libs: [
         "libgfxstream_guest_graphics_headers",
         "libgfxstream_guest_iostream",
-    ],
-    export_header_lib_headers: [
-        "libgfxstream_guest_graphics_headers",
     ],
     shared_libs: [
         "libandroidemu",

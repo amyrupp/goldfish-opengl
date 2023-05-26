@@ -20,11 +20,11 @@ package {
 
 cc_library_shared {
     name: "gralloc.goldfish",
+    defaults: [
+        "gfxstream_cc_defaults",
+    ],
     vendor: true,
     relative_install_path: "hw",
-    defaults: [
-        "libgfxstream_guest_cc_defaults",
-    ],
     shared_libs: [
         "libcutils",
         "libdl",
@@ -55,7 +55,7 @@ cc_library_shared {
     vendor: true,
     relative_install_path: "hw",
     defaults: [
-        "libgfxstream_guest_cc_defaults",
+        "gfxstream_cc_defaults",
     ],
     shared_libs: [
         "libcutils",
