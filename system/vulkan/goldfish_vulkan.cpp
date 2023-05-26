@@ -943,3 +943,15 @@ vk_icdNegotiateLoaderICDInterfaceVersion(uint32_t* pSupportedVersion) {
 #endif
 
 } // namespace
+
+#ifdef GFXSTREAM_TEST
+
+namespace gfxstream_vulkan_testing {
+
+void* GetInstanceProcAddrForTesting() {
+
+}
+
+}  // namespace gfxstream_vulkan_testing
+
+#endif

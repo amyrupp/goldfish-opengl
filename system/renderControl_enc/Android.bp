@@ -1,0 +1,31 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "device_generic_goldfish-opengl_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    //   SPDX-license-identifier-GPL-2.0
+    default_applicable_licenses: ["device_generic_goldfish-opengl_license"],
+}
+
+cc_library_static {
+    name: "libgfxstream_guest_rendercontrol",
+    host_supported: true,
+    srcs: [
+        "renderControl_client_context.cpp",
+        "renderControl_enc.cpp",
+        "renderControl_entry.cpp",
+    ],
+    static_libs: [
+        "libgfxstream_base_tracing",
+        "libgfxstream_guest_iostream",
+    ],
+    export_include_dirs: [
+        ".",
+    ],
+    cflags: [
+        "-DGFXSTREAM_TEST",
+        "-DLOG_TAG=\"gfxstream\"",
+        "-Wno-unused-function",
+    ],
+}
