@@ -17,10 +17,13 @@ cc_library_static {
         "linux/VirtGpuDevice.cpp"
     ],
     shared_libs: [
+	    "libdrm",
         "libcutils",
-        "libutils",
-	"libdrm",
         "liblog",
+        "libutils",
+    ],
+    export_shared_lib_headers: [
+        "libdrm",
     ],
     export_include_dirs: [
         "include"
