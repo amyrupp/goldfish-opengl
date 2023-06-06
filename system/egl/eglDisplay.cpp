@@ -295,7 +295,7 @@ EGLClient_glesInterface *eglDisplay::loadGLESClientAPI(const char *basename,
 #endif
 
     if (!lib) {
-        ALOGE("Failed to dlopen %s", basename);
+        ALOGE("Failed to dlopen %s", path.c_str());
         return NULL;
     }
 
