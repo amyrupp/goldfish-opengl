@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d57b7e1_e1a1758d",
+        "filename": "rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-06-07T20:21:22Z",
+      "side": 1,
+      "message": "Hi Gurchetan, please help to add a input parameter for the output artifact directory. The buildbots will send %dist_dir%, then collect the folder and present it in go/ab.\n\nSee cl/490366798 for a sample buildbot script.",
+      "revId": "21cb0f8539bba4710b7d5632c80c4256bf511d02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
