@@ -98,7 +98,13 @@ ndk::ScopedAStatus Composer::getCapabilities(std::vector<Capability>* caps) {
   DEBUG_LOG("%s", __FUNCTION__);
 
   caps->clear();
-  caps->emplace_back(Capability::PRESENT_FENCE_IS_NOT_RELIABLE);
+  // Emulators don't really present at "vysnc", its just a simulated monitor. So
+  // display timestamps aren't properly honored, hence the flag below. In
+  // Android Remote Rendering's case, we aren't using the emulator monitor, we
+  // are streaming it out over the internet, and require display timestamps to
+  // match color and depth streams. We womment out the below line to re-enable
+  // VK_GOOGLE_display_timing
+  //  caps->emplace_back(Capability::PRESENT_FENCE_IS_NOT_RELIABLE);
   caps->emplace_back(Capability::BOOT_DISPLAY_CONFIG);
 
   return ndk::ScopedAStatus::ok();
