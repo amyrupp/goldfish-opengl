@@ -24,6 +24,7 @@
 #include "MediaH264Decoder.h"
 #include "GoldfishH264Helper.h"
 #include <SimpleC2Component.h>
+#include <cb_handle_30.h>
 #include <atomic>
 #include <map>
 
