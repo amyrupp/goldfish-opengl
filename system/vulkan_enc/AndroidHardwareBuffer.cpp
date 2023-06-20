@@ -67,7 +67,7 @@ void updateMemoryTypeBits(uint32_t* memoryTypeBits, uint32_t colorBufferMemoryIn
 }
 
 VkResult getAndroidHardwareBufferPropertiesANDROID(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
 
@@ -228,7 +228,7 @@ VkResult getAndroidHardwareBufferPropertiesANDROID(
 
 // Based on Intel ANV implementation.
 VkResult getMemoryAndroidHardwareBufferANDROID(
-    Gralloc* gralloc,
+    GrallocHelper* gralloc,
     struct AHardwareBuffer **pBuffer) {
 
    /* Some quotes from Vulkan spec:
@@ -251,7 +251,7 @@ VkResult getMemoryAndroidHardwareBufferANDROID(
 }
 
 VkResult importAndroidHardwareBuffer(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     const VkImportAndroidHardwareBufferInfoANDROID* info,
     struct AHardwareBuffer **importOut) {
 
@@ -274,7 +274,7 @@ VkResult importAndroidHardwareBuffer(
 }
 
 VkResult createAndroidHardwareBuffer(
-    Gralloc* gralloc,
+    GrallocHelper* gralloc,
     bool hasDedicatedImage,
     bool hasDedicatedBuffer,
     const VkExtent3D& imageExtent,

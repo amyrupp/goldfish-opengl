@@ -16,6 +16,7 @@
 #ifndef __COMMON_HOST_CONNECTION_H
 #define __COMMON_HOST_CONNECTION_H
 
+#include "ANativeWindowHelper.h"
 #include "ChecksumCalculator.h"
 #include "EmulatorFeatureInfo.h"
 #include "Gralloc.h"
@@ -182,11 +183,14 @@ public:
 
     ChecksumCalculator *checksumHelper() { return &m_checksumHelper; }
 
-    gfxstream::Gralloc* grallocHelper() { return m_grallocHelper; }
-    void setGrallocHelperForTesting(gfxstream::Gralloc* gralloc) { m_grallocHelper = gralloc; }
+    gfxstream::GrallocHelper* grallocHelper() { return m_grallocHelper; }
+    void setGrallocHelperForTesting(gfxstream::GrallocHelper* gralloc) { m_grallocHelper = gralloc; }
 
     gfxstream::SyncHelper* syncHelper() { return m_syncHelper; }
     void setSyncHelperForTesting(gfxstream::SyncHelper* sync) { m_syncHelper = sync;}
+
+    gfxstream::ANativeWindowHelper* anwHelper() { return m_anwHelper; }
+    void setANativeWindowHelper(gfxstream::ANativeWindowHelper* anw) { m_anwHelper = anw; }
 
     void flush() {
         if (m_stream) {
@@ -264,7 +268,8 @@ private:
     std::unique_ptr<ExtendedRCEncoderContext> m_rcEnc;
 
     ChecksumCalculator m_checksumHelper;
-    gfxstream::Gralloc* m_grallocHelper = nullptr;
+    gfxstream::ANativeWindowHelper* m_anwHelper = nullptr;
+    gfxstream::GrallocHelper* m_grallocHelper = nullptr;
     gfxstream::SyncHelper* m_syncHelper;
     ProcessPipe* m_processPipe = nullptr;
     std::string m_hostExtensions;

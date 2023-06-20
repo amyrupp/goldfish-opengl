@@ -18,7 +18,7 @@
 
 namespace gfxstream {
 
-class GoldfishGralloc : public Gralloc {
+class GoldfishGralloc : public GrallocHelper {
    public:
     uint32_t createColorBuffer(renderControl_client_context_t* rcEnc, int width, int height,
                                uint32_t glformat) override;
