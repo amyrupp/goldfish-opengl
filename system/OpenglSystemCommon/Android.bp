@@ -117,6 +117,7 @@ cc_library_shared {
     ],
     srcs: [
         "AddressSpaceStream.cpp",
+        "ANativeWindowHelperAndroid.cpp",
         "FormatConversions.cpp",
         "HostConnection.cpp",
         "ProcessPipe.cpp",

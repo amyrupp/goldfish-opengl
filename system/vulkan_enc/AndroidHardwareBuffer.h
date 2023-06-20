@@ -22,7 +22,7 @@
 // Structure similar to
 // https://github.com/mesa3d/mesa/blob/master/src/intel/vulkan/anv_android.c
 
-class Gralloc;
+class GrallocHelper;
 
 namespace gfxstream {
 namespace vk {
@@ -35,21 +35,21 @@ getAndroidHardwareBufferUsageFromVkUsage(
 void updateMemoryTypeBits(uint32_t* memoryTypeBits, uint32_t colorBufferMemoryIndex);
 
 VkResult getAndroidHardwareBufferPropertiesANDROID(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties);
 
 VkResult getMemoryAndroidHardwareBufferANDROID(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     struct AHardwareBuffer **pBuffer);
 
 VkResult importAndroidHardwareBuffer(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     const VkImportAndroidHardwareBufferInfoANDROID* info,
     struct AHardwareBuffer **importOut);
 
 VkResult createAndroidHardwareBuffer(
-    Gralloc* grallocHelper,
+    GrallocHelper* grallocHelper,
     bool hasDedicatedImage,
     bool hasDedicatedBuffer,
     const VkExtent3D& imageExtent,

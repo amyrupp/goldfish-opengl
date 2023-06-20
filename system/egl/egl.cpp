@@ -62,13 +62,6 @@
 #endif
 #include <cutils/trace.h>
 
-#if defined(__ANDROID__)
-#include <system/window.h>
-#else
-// TODO: Wrap in interface that can be stubbed out during tests.
-struct ANativeWindow {};
-#endif
-
 using gfxstream::guest::getCurrentThreadId;
 
 #define DEBUG_EGL 0
@@ -169,6 +162,11 @@ const char *  eglStrError(EGLint err)
     if (!grallocHelper) {                                            \
         ALOGE("egl: Failed to get grallocHelper\n");                 \
         return ret;                                                  \
+    }                                                                \
+    auto* anwHelper = hostCon->anwHelper();                          \
+    if (!anwHelper) {                                                \
+        ALOGE("egl: Failed to get anwHelper\n");                     \
+        return ret;                                                  \
     }
 
 #define DEFINE_AND_VALIDATE_HOST_CONNECTION_FOR_TLS(ret, tls)         \
@@ -185,6 +183,11 @@ const char *  eglStrError(EGLint err)
     auto const* grallocHelper = hostCon->grallocHelper();             \
     if (!grallocHelper) {                                             \
         ALOGE("egl: Failed to get grallocHelper\n");                  \
+        return ret;                                                   \
+    }                                                                 \
+    auto* anwHelper = hostCon->anwHelper();                           \
+    if (!anwHelper) {                                                 \
+        ALOGE("egl: Failed to get anwHelper\n");                      \
         return ret;                                                   \
     }
 
@@ -452,7 +455,7 @@ egl_surface_t::~egl_surface_t()
 struct egl_window_surface_t : public egl_surface_t {
     static egl_window_surface_t* create(
             EGLDisplay dpy, EGLConfig config, EGLint surfType,
-            ANativeWindow* window);
+            EGLNativeWindowType window);
 
     virtual ~egl_window_surface_t();
 
@@ -467,59 +470,61 @@ struct egl_window_surface_t : public egl_surface_t {
 private:
     egl_window_surface_t(
             EGLDisplay dpy, EGLConfig config, EGLint surfType,
-            ANativeWindow* window);
+            EGLNativeWindowType window);
     EGLBoolean init();
 
-    ANativeWindow*              nativeWindow;
-    android_native_buffer_t*    buffer;
+    EGLNativeWindowType              nativeWindow;
+    EGLClientBuffer                  buffer;
     bool collectingTimestamps;
 };
 
 egl_window_surface_t::egl_window_surface_t (
         EGLDisplay dpy, EGLConfig config, EGLint surfType,
-        ANativeWindow* window)
+        EGLNativeWindowType window)
 :   egl_surface_t(dpy, config, surfType),
     nativeWindow(window),
     buffer(NULL),
     collectingTimestamps(false)
 {
-    // keep a reference on the window
-#if defined(__ANDROID__)
-    nativeWindow->common.incRef(&nativeWindow->common);
-#endif
 }
 
 
 EGLBoolean egl_window_surface_t::init()
 {
-#if defined(__ANDROID__)
+    DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
+
+    // keep a reference on the window
+    anwHelper->acquire(nativeWindow);
+
     int consumerUsage = 0;
-    if (nativeWindow->query(nativeWindow, NATIVE_WINDOW_CONSUMER_USAGE_BITS, &consumerUsage) != 0) {
+    if (anwHelper->getConsumerUsage(nativeWindow, &consumerUsage) != 0) {
         setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
     } else {
         int producerUsage = GRALLOC_USAGE_HW_RENDER;
-        native_window_set_usage(nativeWindow, consumerUsage | producerUsage);
+        anwHelper->setUsage(nativeWindow, consumerUsage | producerUsage);
     }
-#endif
 
-#if defined(__ANDROID__)
-    if (nativeWindow->dequeueBuffer_DEPRECATED(nativeWindow, &buffer) != 0) {
+    int acquireFenceFd = -1;
+    if (anwHelper->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd) != 0) {
         setErrorReturn(EGL_BAD_ALLOC, EGL_FALSE);
     }
-#endif
-    setWidth(buffer->width);
-    setHeight(buffer->height);
 
-    int nativeWidth, nativeHeight;
-#if defined(__ANDROID__)
-    nativeWindow->query(nativeWindow, NATIVE_WINDOW_WIDTH, &nativeWidth);
-    nativeWindow->query(nativeWindow, NATIVE_WINDOW_HEIGHT, &nativeHeight);
-#endif
+    if (acquireFenceFd > 0) {
+        close(acquireFenceFd);
+    }
+
+    int bufferWidth = anwHelper->getWidth(buffer);
+    int bufferHeight = anwHelper->getHeight(buffer);
+
+    setWidth(bufferWidth);
+    setHeight(bufferHeight);
+
+    int nativeWidth = anwHelper->getWidth(nativeWindow);
+    int nativeHeight = anwHelper->getHeight(nativeWindow);
 
     setNativeWidth(nativeWidth);
     setNativeHeight(nativeHeight);
 
-    DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
     rcSurface = rcEnc->rcCreateWindowSurface(rcEnc, (uintptr_t)s_display.getIndexOfConfig(config),
             getWidth(), getHeight());
 
@@ -527,15 +532,16 @@ EGLBoolean egl_window_surface_t::init()
         ALOGE("rcCreateWindowSurface returned 0");
         return EGL_FALSE;
     }
-    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
-            grallocHelper->getHostHandle(buffer->handle));
+
+    const int hostHandle = anwHelper->getHostHandle(buffer, grallocHelper);
+    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface, hostHandle);
 
     return EGL_TRUE;
 }
 
 egl_window_surface_t* egl_window_surface_t::create(
         EGLDisplay dpy, EGLConfig config, EGLint surfType,
-        ANativeWindow* window)
+        EGLNativeWindowType window)
 {
     egl_window_surface_t* wnd = new egl_window_surface_t(
             dpy, config, surfType, window);
@@ -552,19 +558,17 @@ egl_window_surface_t::~egl_window_surface_t() {
         rcEnc->rcDestroyWindowSurface(rcEnc, rcSurface);
     }
 
-#if defined(__ANDROID__)
+    auto* anwHelper = hostCon->anwHelper();
     if (buffer) {
-        nativeWindow->cancelBuffer_DEPRECATED(nativeWindow, buffer);
+        anwHelper->cancelBuffer(nativeWindow, buffer);
     }
-    nativeWindow->common.decRef(&nativeWindow->common);
-#endif
+    anwHelper->release(nativeWindow);
 }
 
 void egl_window_surface_t::setSwapInterval(int interval)
 {
-#if defined(__ANDROID__)
-    nativeWindow->setSwapInterval(nativeWindow, interval);
-#endif
+    DEFINE_HOST_CONNECTION;
+    hostCon->anwHelper()->setSwapInterval(nativeWindow, interval);
 }
 
 // createNativeSync() creates an OpenGL sync object on the host
@@ -803,21 +807,17 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         sFrameTracingState.frameNumber, &presentFenceFd);
 
     DPRINT("queueBuffer with fence %d", presentFenceFd);
-#if defined(__ANDROID__)
-    nativeWindow->queueBuffer(nativeWindow, buffer, presentFenceFd);
-#endif
+    anwHelper->queueBuffer(nativeWindow, buffer, presentFenceFd);
 
     appTimeMetric.onQueueBufferReturn();
 
     DPRINT("calling dequeueBuffer...");
 
     int acquireFenceFd = -1;
-#if defined(__ANDROID__)
-    if (nativeWindow->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
+    if (anwHelper->dequeueBuffer(nativeWindow, &buffer, &acquireFenceFd)) {
         buffer = NULL;
         setErrorReturn(EGL_BAD_SURFACE, EGL_FALSE);
     }
-#endif
 
     DPRINT("dequeueBuffer with fence %d", acquireFenceFd);
 
@@ -825,11 +825,11 @@ EGLBoolean egl_window_surface_t::swapBuffers()
         close(acquireFenceFd);
     }
 
-    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface,
-            grallocHelper->getHostHandle(buffer->handle));
+    const int hostHandle = anwHelper->getHostHandle(buffer, grallocHelper);
+    rcEnc->rcSetWindowColorBuffer(rcEnc, rcSurface, hostHandle);
 
-    setWidth(buffer->width);
-    setHeight(buffer->height);
+    setWidth(anwHelper->getWidth(buffer));
+    setHeight(anwHelper->getHeight(buffer));
 
     sFrameTracingState.onSwapBuffersSuccesful(rcEnc);
     appTimeMetric.onSwapBuffersReturn();
@@ -1297,14 +1297,12 @@ EGLSurface eglCreateWindowSurface(EGLDisplay dpy, EGLConfig config, EGLNativeWin
         setErrorReturn(EGL_BAD_MATCH, EGL_NO_SURFACE);
     }
 
-#if defined(__ANDROID__)
-    if (reinterpret_cast<ANativeWindow*>(win)->common.magic != ANDROID_NATIVE_WINDOW_MAGIC) {
+    DEFINE_HOST_CONNECTION;
+    if (!hostCon->anwHelper()->isValid(win)) {
         setErrorReturn(EGL_BAD_NATIVE_WINDOW, EGL_NO_SURFACE);
     }
-#endif
 
-    egl_surface_t* surface = egl_window_surface_t::create(
-            &s_display, config, EGL_WINDOW_BIT, reinterpret_cast<ANativeWindow*>(win));
+    egl_surface_t* surface = egl_window_surface_t::create(&s_display, config, EGL_WINDOW_BIT, win);
     if (!surface) {
         setErrorReturn(EGL_BAD_ALLOC, EGL_NO_SURFACE);
     }
@@ -2225,19 +2223,13 @@ EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EG
             setErrorReturn(EGL_BAD_CONTEXT, EGL_NO_IMAGE_KHR);
         }
 
-        android_native_buffer_t* native_buffer = (android_native_buffer_t*)buffer;
-
-        if (native_buffer->common.magic != ANDROID_NATIVE_BUFFER_MAGIC)
-            setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
-
-        if (native_buffer->common.version != sizeof(android_native_buffer_t))
-            setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
-
-        if (native_buffer->handle == NULL)
-            setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
-
         DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
-        int format = grallocHelper->getFormat(native_buffer->handle);
+
+        if (!anwHelper->isValid(buffer)) {
+            setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
+        }
+
+        int format = anwHelper->getFormat(buffer, grallocHelper);
         switch (format) {
             case HAL_PIXEL_FORMAT_R8:
             case HAL_PIXEL_FORMAT_RGBA_8888:
@@ -2265,14 +2257,14 @@ EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EG
                 setErrorReturn(EGL_BAD_PARAMETER, EGL_NO_IMAGE_KHR);
         }
 
-        native_buffer->common.incRef(&native_buffer->common);
+        anwHelper->acquire(buffer);
 
         EGLImage_t *image = new EGLImage_t();
         image->dpy = dpy;
         image->target = target;
-        image->native_buffer = native_buffer;
-        image->width = native_buffer->width;
-        image->height = native_buffer->width;
+        image->buffer = buffer;
+        image->width = anwHelper->getWidth(buffer);
+        image->height = anwHelper->getHeight(buffer);
 
         return (EGLImageKHR)image;
     }
@@ -2307,16 +2299,15 @@ EGLBoolean eglDestroyImageKHR(EGLDisplay dpy, EGLImageKHR img)
         RETURN_ERROR(EGL_FALSE, EGL_BAD_PARAMETER);
     }
 
+    DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
+
     if (image->target == EGL_NATIVE_BUFFER_ANDROID) {
-        android_native_buffer_t* native_buffer = image->native_buffer;
-
-        if (native_buffer->common.magic != ANDROID_NATIVE_BUFFER_MAGIC)
+        EGLClientBuffer buffer = image->buffer;
+        if (!anwHelper->isValid(buffer)) {
             setErrorReturn(EGL_BAD_PARAMETER, EGL_FALSE);
+        }
 
-        if (native_buffer->common.version != sizeof(android_native_buffer_t))
-            setErrorReturn(EGL_BAD_PARAMETER, EGL_FALSE);
-
-        native_buffer->common.decRef(&native_buffer->common);
+        anwHelper->release(buffer);
         delete image;
 
         return EGL_TRUE;
@@ -2324,7 +2315,7 @@ EGLBoolean eglDestroyImageKHR(EGLDisplay dpy, EGLImageKHR img)
     else if (image->target == EGL_GL_TEXTURE_2D_KHR) {
         uint32_t host_egl_image = image->host_egl_image;
         delete image;
-        DEFINE_AND_VALIDATE_HOST_CONNECTION(EGL_FALSE);
+
         return rcEnc->rcDestroyClientImage(rcEnc, host_egl_image);
     }
 

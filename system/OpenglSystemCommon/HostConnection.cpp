@@ -15,6 +15,7 @@
 */
 #include "HostConnection.h"
 
+#include "ANativeWindowHelperAndroid.h"
 #include "GrallocGoldfish.h"
 #include "GrallocMinigbm.h"
 #include "SyncAndroid.h"
@@ -367,6 +368,7 @@ std::unique_ptr<HostConnection> HostConnection::connect(uint32_t capset_id) {
             break;
     }
 
+    con->m_anwHelper = new gfxstream::ANativeWindowHelperAndroid();
     con->m_syncHelper = new gfxstream::SyncHelperAndroid();
 
     // send zero 'clientFlags' to the host.

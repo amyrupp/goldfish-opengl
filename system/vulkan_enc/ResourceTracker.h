@@ -45,7 +45,7 @@ public:
     VulkanHandleMapping* destroyMapping();
     VulkanHandleMapping* defaultMapping();
 
-    using GetGrallocFunc = std::function<Gralloc*(void)>;
+    using GetGrallocFunc = std::function<GrallocHelper*(void)>;
     using GetSyncFunc = std::function<SyncHelper*(void)>;
     using GetVkEncoderFunc = std::function<VkEncoder*(void)>;
     using CleanupCallback = std::function<void()>;
