@@ -127,12 +127,28 @@ HWC3::Error findGoldfishSecondaryDisplays(
     std::vector<DisplayMultiConfigs>* outDisplays) {
   DEBUG_LOG("%s", __FUNCTION__);
 
-  static constexpr const char kExternalDisplayProp[] =
-      "hwservicemanager.external.displays";
+  static constexpr const char* kExternalDisplayProp[] = {
+      "hwservicemanager.external.displays",
+      "ro.boot.qemu.external.displays",
+  };
 
-  const auto propString =
-      ::android::base::GetProperty(kExternalDisplayProp, "");
-  DEBUG_LOG("%s: prop value is: %s", __FUNCTION__, propString.c_str());
+  std::string propString;
+
+  for (auto propName: kExternalDisplayProp) {
+      const std::string propVal = ::android::base::GetProperty(propName, "");
+      if (propVal.empty()) {
+            ALOGW("%s: prop name is: %s, prop value is: empty", __FUNCTION__,
+              propName);
+          continue;
+      }
+      ALOGW("%s: prop name is: %s, prop value is: %s", __FUNCTION__,
+              propName, propVal.c_str());
+      if(propString.empty()) {
+          propString = propVal;
+      } else {
+          propString += std::string(",") + propVal;
+      }
+  }
 
   if (propString.empty()) {
     return HWC3::Error::None;
@@ -142,7 +158,7 @@ HWC3::Error findGoldfishSecondaryDisplays(
       ::android::base::Split(propString, ",");
   if (propStringParts.size() % 5 != 0) {
     ALOGE("%s: Invalid syntax for system prop %s which is %s", __FUNCTION__,
-          kExternalDisplayProp, propString.c_str());
+          kExternalDisplayProp[0], propString.c_str());
     return HWC3::Error::BadParameter;
   }
 
@@ -151,7 +167,7 @@ HWC3::Error findGoldfishSecondaryDisplays(
     int propIntPart;
     if (!::android::base::ParseInt(propStringPart, &propIntPart)) {
       ALOGE("%s: Invalid syntax for system prop %s which is %s", __FUNCTION__,
-            kExternalDisplayProp, propString.c_str());
+            kExternalDisplayProp[0], propString.c_str());
       return HWC3::Error::BadParameter;
     }
     propIntParts.push_back(propIntPart);
