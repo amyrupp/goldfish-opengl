@@ -145,7 +145,7 @@ include $(GOLDFISH_OPENGL_PATH)/shared/GoldfishAddressSpace/Android.mk
 include $(HARDWARE_GOOGLE_GFXSTREAM_PATH)/guest/platform/Android.mk
 
 ifeq (true,$(GFXSTREAM)) # android-emu
-    include $(GOLDFISH_OPENGL_PATH)/android-emu/Android.mk
+    include $(HARDWARE_GOOGLE_GFXSTREAM_PATH)/guest/android-emu/Android.mk
 endif
 
 include $(GOLDFISH_OPENGL_PATH)/shared/OpenglCodecCommon/Android.mk
