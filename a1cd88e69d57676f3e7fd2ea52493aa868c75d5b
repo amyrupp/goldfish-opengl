@@ -22,6 +22,30 @@
       },
       "revId": "a1cd88e69d57676f3e7fd2ea52493aa868c75d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb5360b_5c4538a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-07-19T22:38:02Z",
+      "side": 1,
+      "message": "Thank you for the reminder. I will add it to both.",
+      "parentUuid": "2e01eb16_f7e2e6c2",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "a1cd88e69d57676f3e7fd2ea52493aa868c75d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
