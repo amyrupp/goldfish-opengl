@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e01eb16_f7e2e6c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-07-19T22:33:19Z",
+      "side": 1,
+      "message": "Note: might need a `Merged-In: Icb77a3201f14a3c979900b2a01afeec3be4d8e8e` on either this or ag/24029531 depending on which one submits first",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "a1cd88e69d57676f3e7fd2ea52493aa868c75d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
