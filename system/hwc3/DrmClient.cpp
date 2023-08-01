@@ -41,13 +41,36 @@ HWC3::Error DrmClient::init() {
 
     auto version = drmGetVersion(mFd.get());
 
-    const std::string deviceName = version->name;
+    std::string deviceName = version->name;
     DEBUG_LOG("%s: /dev/dri/card0 is %s", __FUNCTION__, deviceName.c_str());
     if (deviceName.find("virtio") == std::string::npos) {
         ALOGE("%s: found unexpected DRM device when opening /dev/dri/card0: \"%s\". "
-              "Ranchu HWComposer is only expected to be used with \"virtio_gpu\".",
+              "Ranchu HWComposer is only expected to be used with \"virtio_gpu\". "
+              "Will attempt to open /dev/dri/card1 if it exists",
               __FUNCTION__, deviceName.c_str());
-        return HWC3::Error::NoResources;
+
+        mFd = ::android::base::unique_fd(open("/dev/dri/card1", O_RDWR | O_CLOEXEC));
+        if (mFd < 0) {
+            ALOGE("%s: failed to open drm device /dev/dri/card1: %s", __FUNCTION__, strerror(errno));
+            // Free the allocated version
+            drmFreeVersion(version);
+            return HWC3::Error::NoResources;
+        }
+
+        drmFreeVersion(version);
+
+        version = drmGetVersion(mFd.get());
+
+        deviceName = version->name;
+
+        ALOGE("%s: /dev/dri/card1 is %s", __FUNCTION__, deviceName.c_str());
+        if (deviceName.find("virtio") == std::string::npos) {
+            ALOGE("%s: found unexpected DRM device when opening /dev/dri/card1: \"%s\". "
+                  "Ranchu HWComposer is only expected to be used with \"virtio_gpu\".",
+                  __FUNCTION__, deviceName.c_str());
+            drmFreeVersion(version);
+            return HWC3::Error::NoResources;
+        }
     }
 
     drmFreeVersion(version);
