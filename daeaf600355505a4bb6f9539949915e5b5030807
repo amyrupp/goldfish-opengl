@@ -39,6 +39,30 @@
       },
       "revId": "daeaf600355505a4bb6f9539949915e5b5030807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c742ce7f_35e798d5",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2023-08-11T17:20:31Z",
+      "side": 1,
+      "message": "Sorry for the delay. Had to boot the simulator to verify the functionality of the new function, and there was some problem with the kernel.\n\nThat makes perfect sense. I added a new function to do that and called it from within init().\n\nPTAL.",
+      "parentUuid": "1415ab1d_a46df0c9",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 85
+      },
+      "revId": "daeaf600355505a4bb6f9539949915e5b5030807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
