@@ -39,6 +39,30 @@
       },
       "revId": "a428a33493c09ad509e2802d0df9840177139323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c605f3f_9fa6defb",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2023-09-14T21:56:25Z",
+      "side": 1,
+      "message": "Thank you Jason for catching that. Fix applied.",
+      "parentUuid": "ae1db977_2f267914",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "a428a33493c09ad509e2802d0df9840177139323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
