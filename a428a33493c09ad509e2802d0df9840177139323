@@ -87,6 +87,30 @@
       },
       "revId": "a428a33493c09ad509e2802d0df9840177139323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88253357_a92adef1",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2023-09-14T22:56:55Z",
+      "side": 1,
+      "message": "Sorry about that. Seems like I applied the edit but did not publish it.\nPTAL. Thanks Jason.",
+      "parentUuid": "5da8c030_dd3114ed",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "a428a33493c09ad509e2802d0df9840177139323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
