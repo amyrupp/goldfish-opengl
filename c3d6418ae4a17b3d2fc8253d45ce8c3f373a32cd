@@ -34,6 +34,24 @@
       "parentUuid": "064c2402_02d954a3",
       "revId": "c3d6418ae4a17b3d2fc8253d45ce8c3f373a32cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a5111_98283147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2023-11-16T02:54:43Z",
+      "side": 1,
+      "message": "Oh, i missed that. Interesting, a newline added fixes the merge conflicts. ;-)",
+      "parentUuid": "71049e6a_e6d63967",
+      "revId": "c3d6418ae4a17b3d2fc8253d45ce8c3f373a32cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
