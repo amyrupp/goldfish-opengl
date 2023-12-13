@@ -31,6 +31,7 @@
 
 #include "Common.h"
 #include "Device.h"
+#include "Time.h"
 
 namespace aidl::android::hardware::graphics::composer3::impl {
 namespace {
@@ -142,12 +143,12 @@ HWC3::Error Display::updateParameters(
     ALOGE("%s: failed to find config %" PRId32, __func__, *mActiveConfigId);
     return HWC3::Error::NoResources;
   }
-  it->second.setAttribute(DisplayAttribute::VSYNC_PERIOD,
-                          1000 * 1000 * 1000 / refreshRateHz);
-  it->second.setAttribute(DisplayAttribute::WIDTH, width);
-  it->second.setAttribute(DisplayAttribute::HEIGHT, height);
-  it->second.setAttribute(DisplayAttribute::DPI_X, dpiX);
-  it->second.setAttribute(DisplayAttribute::DPI_Y, dpiY);
+  DisplayConfig& config = it->second;
+  config.setAttribute(DisplayAttribute::VSYNC_PERIOD, HertzToPeriodNanos(refreshRateHz));
+  config.setAttribute(DisplayAttribute::WIDTH, static_cast<int32_t>(width));
+  config.setAttribute(DisplayAttribute::HEIGHT, static_cast<int32_t>(height));
+  config.setAttribute(DisplayAttribute::DPI_X, static_cast<int32_t>(dpiX));
+  config.setAttribute(DisplayAttribute::DPI_Y, static_cast<int32_t>(dpiY));
 
   if (edid.has_value()) {
     mEdid = *edid;
