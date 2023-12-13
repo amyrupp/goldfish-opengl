@@ -16,6 +16,24 @@
       "message": "Is it possible to make the implicit conversion a compiler error?",
       "revId": "fb5dd2ad7d1fd9321980452b5d47539c36481ef2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925302e3_6d7c7aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-12-13T22:16:44Z",
+      "side": 1,
+      "message": "Filed b/316204299. There appears to be quite a bit of existing warnings that are not being surfaced which may take some extra time to fix and shouldn\u0027t block this.",
+      "parentUuid": "b720ee34_4116f139",
+      "revId": "fb5dd2ad7d1fd9321980452b5d47539c36481ef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
