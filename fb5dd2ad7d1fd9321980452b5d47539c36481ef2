@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b720ee34_4116f139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2023-12-13T21:20:37Z",
+      "side": 1,
+      "message": "Is it possible to make the implicit conversion a compiler error?",
+      "revId": "fb5dd2ad7d1fd9321980452b5d47539c36481ef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
