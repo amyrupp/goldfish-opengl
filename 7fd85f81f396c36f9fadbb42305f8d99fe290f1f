@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797e8713_ddf28a81",
+        "filename": "system/hwc3/Time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2023-12-14T17:50:46Z",
+      "side": 1,
+      "message": "Change this to int64_t instead? See oag/2876234. I\u0027ll delete my change.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "7fd85f81f396c36f9fadbb42305f8d99fe290f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
