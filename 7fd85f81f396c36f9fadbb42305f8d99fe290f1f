@@ -22,6 +22,30 @@
       },
       "revId": "7fd85f81f396c36f9fadbb42305f8d99fe290f1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac03b608_d8e18169",
+        "filename": "system/hwc3/Time.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2023-12-14T18:09:11Z",
+      "side": 1,
+      "message": "Done. Originally had this since the `hwcomposer-\u003eonVsync()` callback wants an `int32_t`. Moved the cast over to the callsite in VsyncThread.cpp.",
+      "parentUuid": "797e8713_ddf28a81",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "7fd85f81f396c36f9fadbb42305f8d99fe290f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
