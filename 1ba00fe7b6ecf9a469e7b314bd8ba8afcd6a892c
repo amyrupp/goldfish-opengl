@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f76aedd_869ce435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-02-01T16:44:40Z",
+      "side": 1,
+      "message": "Possibly I missed something, but the idea is to disable the DMA code paths in the old gralloc to simplify code [since the plan is to migrate away from goldfish anyways]",
+      "revId": "1ba00fe7b6ecf9a469e7b314bd8ba8afcd6a892c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
