@@ -16,6 +16,29 @@
       "message": "Possibly I missed something, but the idea is to disable the DMA code paths in the old gralloc to simplify code [since the plan is to migrate away from goldfish anyways]",
       "revId": "1ba00fe7b6ecf9a469e7b314bd8ba8afcd6a892c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6b82de_3af5ded4",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2024-02-01T18:47:01Z",
+      "side": 1,
+      "message": "nit: tabs",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 2
+      },
+      "revId": "1ba00fe7b6ecf9a469e7b314bd8ba8afcd6a892c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
