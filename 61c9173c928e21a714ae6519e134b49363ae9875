@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33064a3_e6e9778f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2024-02-07T22:28:49Z",
+      "side": 1,
+      "message": "If you have a repro, Josh, can you try this:\n\n```\niff --git a/host/RenderControl.cpp b/host/RenderControl.cpp\nindex 698914c2c..85f795cfb 100644\n--- a/host/RenderControl.cpp\n+++ b/host/RenderControl.cpp\n@@ -473,10 +473,10 @@ static EGLint rcGetGLString(EGLenum name, void* buffer, EGLint bufferSize) {\n         feature_is_enabled(kFeature_GLPipeChecksum);\n     bool asyncSwapEnabled \u003d shouldEnableAsyncSwap();\n     bool virtioGpuNativeSyncEnabled \u003d shouldEnableVirtioGpuNativeSync();\n-    bool dma1Enabled \u003d\n-        feature_is_enabled(kFeature_GLDMA);\n-    bool dma2Enabled \u003d\n-        feature_is_enabled(kFeature_GLDMA2);\n+    //bool dma1Enabled \u003d\n+    //    feature_is_enabled(kFeature_GLDMA);\n+   // bool dma2Enabled \u003d\n+   //     feature_is_enabled(kFeature_GLDMA2);\n     bool directMemEnabled \u003d\n         feature_is_enabled(kFeature_GLDirectMem);\n     bool hostCompositionEnabled \u003d shouldEnableHostComposition();\n@@ -506,7 +506,7 @@ static EGLint rcGetGLString(EGLenum name, void* buffer, EGLint bufferSize) {\n     bool vulkanBatchedDescriptorSetUpdate \u003d shouldEnableBatchedDescriptorSetUpdate();\n     bool syncBufferDataEnabled \u003d true;\n     bool vulkanAsyncQsri \u003d shouldEnableVulkanAsyncQsri();\n-    bool readColorBufferDma \u003d directMemEnabled \u0026\u0026 hasSharedSlotsHostMemoryAllocatorEnabled;\n+//    bool readColorBufferDma \u003d directMemEnabled \u0026\u0026 hasSharedSlotsHostMemoryAllocatorEnabled;\n     bool hwcMultiConfigs \u003d feature_is_enabled(kFeature_HWCMultiConfigs);\n \n     if (isChecksumEnabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n@@ -526,15 +526,15 @@ static EGLint rcGetGLString(EGLenum name, void* buffer, EGLint bufferSize) {\n         }\n     }\n \n-    if (dma1Enabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n-        glStr +\u003d kDma1Str;\n-        glStr +\u003d \" \";\n-    }\n+//    if (dma1Enabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n+//        glStr +\u003d kDma1Str;\n+//        glStr +\u003d \" \";\n+//    }\n \n-    if (dma2Enabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n-        glStr +\u003d kDma2Str;\n-        glStr +\u003d \" \";\n-    }\n+//    if (dma2Enabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n+//        glStr +\u003d kDma2Str;\n+//        glStr +\u003d \" \";\n+//    }\n \n     if (directMemEnabled \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n         glStr +\u003d kDirectMemStr;\n@@ -641,10 +641,10 @@ static EGLint rcGetGLString(EGLenum name, void* buffer, EGLint bufferSize) {\n         glStr +\u003d \" \";\n     }\n \n-    if (readColorBufferDma \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n-        glStr +\u003d kReadColorBufferDma;\n-        glStr +\u003d \" \";\n-    }\n+//    if (readColorBufferDma \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n+//        glStr +\u003d kReadColorBufferDma;\n+//        glStr +\u003d \" \";\n+//    }\n \n     if (hwcMultiConfigs \u0026\u0026 name \u003d\u003d GL_EXTENSIONS) {\n         glStr +\u003d kHWCMultiConfigs;\n```\n\notherwise I am out of ideas and revert is fine until a more detail investigation can be done.",
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
