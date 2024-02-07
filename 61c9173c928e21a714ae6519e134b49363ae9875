@@ -34,6 +34,52 @@
       "parentUuid": "e33064a3_e6e9778f",
       "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c44e4e5_6b55357f",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-02-07T22:55:40Z",
+      "side": 1,
+      "message": "We want to keep this call.",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 21
+      },
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7823b063_4a47beee",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-02-07T22:55:40Z",
+      "side": 1,
+      "message": "and this one",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 17
+      },
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
