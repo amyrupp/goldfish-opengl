@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcba5da8_cbab3c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-02-07T23:53:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e54d322_b85b643f",
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c44e4e5_6b55357f",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d59549a_00cfbd96",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-02-07T23:53:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c44e4e5_6b55357f",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 21
+      },
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7823b063_4a47beee",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-02-07T22:55:40Z",
       "side": 1,
       "message": "and this one",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 17
+      },
+      "revId": "61c9173c928e21a714ae6519e134b49363ae9875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a665097_262df54e",
+        "filename": "system/hals/mapper3.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-02-07T23:53:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7823b063_4a47beee",
       "range": {
         "startLine": 568,
         "startChar": 0,
