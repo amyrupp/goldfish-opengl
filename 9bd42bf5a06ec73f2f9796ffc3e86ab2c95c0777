@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256a0a6b_d6705e38",
+        "filename": "system/hwc3/DrmConnector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-02-15T16:57:30Z",
+      "side": 1,
+      "message": "```\nerror: implicit conversion changes signedness: \u0027size_type\u0027 (aka \u0027unsigned long\u0027) to \u0027index_type\u0027 (aka \u0027long\u0027) [-Werror,-Wsign-conversion]\n  108 |     byte_view edid(mEdid-\u003edata(), mEdid-\u003esize());\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "9bd42bf5a06ec73f2f9796ffc3e86ab2c95c0777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
