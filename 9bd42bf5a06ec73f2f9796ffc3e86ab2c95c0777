@@ -22,6 +22,30 @@
       },
       "revId": "9bd42bf5a06ec73f2f9796ffc3e86ab2c95c0777",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d10d6a_a7eb9e71",
+        "filename": "system/hwc3/DrmConnector.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2024-02-15T18:15:53Z",
+      "side": 1,
+      "message": "The old external/libcxx dates from Jan 2019, and its std::span has a ptrdiff_t size (instead of the standardized size_t type). By using a conversion directly from std::vector to std::span, though, this disagreement won\u0027t matter.",
+      "parentUuid": "256a0a6b_d6705e38",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "9bd42bf5a06ec73f2f9796ffc3e86ab2c95c0777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
