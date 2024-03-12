@@ -34,6 +34,24 @@
       "parentUuid": "195f0e31_43103fb0",
       "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57270b0d_56f096e0",
+        "filename": "system/hwc3/DrmConnector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-03-12T19:51:30Z",
+      "side": 1,
+      "message": "Will try that if `span` doesn\u0027t work on the old branch.",
+      "parentUuid": "fdf9b192_abab1538",
+      "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
