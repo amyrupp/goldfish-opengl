@@ -16,6 +16,24 @@
       "message": "`std::basic_string_view\u003cuint8_t\u003e` is no longer valid per https://android-review.git.corp.google.com/c/device/generic/goldfish-opengl/+/2964223. However I am not sure whether the old downstream branch supports the new C++ 20\u0027s `span`.\n\nThere is a test macro `__cpp_lib_span`, but the API for `span` and `string_vew` are different,  so conditional compilation is not a good idea.",
       "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf9b192_abab1538",
+        "filename": "system/hwc3/DrmConnector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-03-12T19:48:06Z",
+      "side": 1,
+      "message": "Maybe just switch `EdidInfo::parse()` to `const std::vector\u003cuint8_t\u003e\u0026` and make a copy when extracting out the desciptor bytes into another `std::vector\u003cuint8_t\u003e`. This is only expected to run once on init/hotplug so not a big deal.",
+      "parentUuid": "195f0e31_43103fb0",
+      "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
