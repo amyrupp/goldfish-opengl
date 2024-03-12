@@ -52,6 +52,24 @@
       "parentUuid": "fdf9b192_abab1538",
       "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0618d9ce_368e6a85",
+        "filename": "system/hwc3/DrmConnector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-03-12T22:15:01Z",
+      "side": 1,
+      "message": "Done. It works on our udc branch as long as I add the `-std\u003dgnu20++` C++ flag.",
+      "parentUuid": "57270b0d_56f096e0",
+      "revId": "96bb8687371447bbaa197443aaed6bca124bf76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
