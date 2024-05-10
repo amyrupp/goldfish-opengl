@@ -71,7 +71,7 @@ std::unique_ptr<DrmSwapchain> DrmSwapchain::create(uint32_t width, uint32_t heig
         buffer_handle_t handle;
         uint32_t stride;
         if (::android::GraphicBufferAllocator::get().allocate(
-                width, height, ::android::PIXEL_FORMAT_RGBA_8888, layerCount, usage, &handle,
+                width, height, ::android::PIXEL_FORMAT_BGRA_8888, layerCount, usage, &handle,
                 &stride, "RanchuHwc") != ::android::OK) {
             ALOGE("%s: Failed to allocate drm ahb", __FUNCTION__);
             return nullptr;
