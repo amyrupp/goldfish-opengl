@@ -79,7 +79,9 @@ class GuestFrameComposer : public FrameComposer {
 
     // Composes the given layer into the given destination buffer.
     HWC3::Error composeLayerInto(AlternatingImageStorage& storage, Layer* layer,
-                                 std::uint8_t* dstBuffer, std::uint32_t dstBufferWidth,
+                                 std::uint8_t* dstBuffer,
+                                 std::uint32_t dstBufferDrmFormat,
+                                 std::uint32_t dstBufferWidth,
                                  std::uint32_t dstBufferHeight, std::uint32_t dstBufferStrideBytes,
                                  std::uint32_t dstBufferBytesPerPixel);
 

@@ -69,28 +69,77 @@ bool LayerNeedsAttenuation(const Layer& layer) {
 }
 
 struct BufferSpec;
-typedef int (*ConverterFunction)(const BufferSpec& src, const BufferSpec& dst, bool v_flip);
-int DoCopy(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
-int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
-int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
 
-ConverterFunction GetConverterForDrmFormat(uint32_t drmFormat) {
-    switch (drmFormat) {
-        case DRM_FORMAT_ABGR8888:
-        case DRM_FORMAT_XBGR8888:
-            return &DoCopy;
-        case DRM_FORMAT_RGB565:
-            return &ConvertFromRGB565;
-        case DRM_FORMAT_YVU420:
-            return &ConvertFromYV12;
+using ConverterFunction = int(*)(const BufferSpec& src, const BufferSpec& dst, bool v_flip);
+
+int CopyDrm8888Format(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+int FlipDrm8888FormatRAndBChannels(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+
+int ConvertDrmRGB565ToDrmABGR8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+int ConvertDrmRGB565ToDrmARGB8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+
+int ConvertDrmYVU420ToDrmABGR8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+int ConvertDrmYVU420ToDrmARGB8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip);
+
+ConverterFunction GetConverterForDrmFormat(uint32_t srcDrmFormat, uint32_t dstDrmFormat) {
+    switch (dstDrmFormat) {
+        case DRM_FORMAT_ARGB8888: {
+            switch (srcDrmFormat) {
+                case DRM_FORMAT_ARGB8888:
+                case DRM_FORMAT_XRGB8888:
+                    return &CopyDrm8888Format;
+                case DRM_FORMAT_ABGR8888:
+                case DRM_FORMAT_XBGR8888:
+                    return &FlipDrm8888FormatRAndBChannels;
+                case DRM_FORMAT_RGB565:
+                    return &ConvertDrmRGB565ToDrmARGB8888;
+                case DRM_FORMAT_YVU420:
+                    return &ConvertDrmYVU420ToDrmARGB8888;
+                default:
+                    DEBUG_LOG("Unsupported source drm format: %d(%s) for destination drm format: %d(%s), returning null converter",
+                              srcDrmFormat, GetDrmFormatString(srcDrmFormat), dstDrmFormat, GetDrmFormatString(dstDrmFormat));
+                    return nullptr;
+            }
+            break;
+        }
+        case DRM_FORMAT_ABGR8888: {
+            switch (srcDrmFormat) {
+                case DRM_FORMAT_ARGB8888:
+                case DRM_FORMAT_XRGB8888:
+                    return &FlipDrm8888FormatRAndBChannels;
+                case DRM_FORMAT_ABGR8888:
+                case DRM_FORMAT_XBGR8888:
+                    return &CopyDrm8888Format;
+                case DRM_FORMAT_RGB565:
+                    return &ConvertDrmRGB565ToDrmABGR8888;
+                case DRM_FORMAT_YVU420:
+                    return &ConvertDrmYVU420ToDrmABGR8888;
+                default:
+                    DEBUG_LOG("Unsupported source drm format: %d(%s) for destination drm format: %d(%s), returning null converter",
+                              srcDrmFormat, GetDrmFormatString(srcDrmFormat), dstDrmFormat, GetDrmFormatString(dstDrmFormat));
+                    return nullptr;
+            }
+            break;
+        }
+        default: {
+            DEBUG_LOG("Unsupported destination drm format: %d(%s), returning null converter", dstDrmFormat, GetDrmFormatString(dstDrmFormat));
+            return nullptr;
+        }
     }
-    DEBUG_LOG("Unsupported drm format: %d(%s), returning null converter", drmFormat,
-              GetDrmFormatString(drmFormat));
-    return nullptr;
 }
 
-bool IsDrmFormatSupported(uint32_t drmFormat) {
-    return GetConverterForDrmFormat(drmFormat) != nullptr;
+bool IsSupportedSourceDrmFormat(uint32_t drmFormat) {
+    switch (drmFormat) {
+        case DRM_FORMAT_ARGB8888:
+        case DRM_FORMAT_XRGB8888:
+        case DRM_FORMAT_ABGR8888:
+        case DRM_FORMAT_XBGR8888:
+        case DRM_FORMAT_RGB565:
+        case DRM_FORMAT_YVU420:
+            return true;
+        default:
+            return false;
+    }
 }
 
 // Libyuv's convert functions only allow the combination of any rotation
@@ -180,7 +229,27 @@ int DoFill(const BufferSpec& dst, const Color& color) {
     return 0;
 }
 
-int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
+int FlipDrm8888FormatRAndBChannels(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
+    ATRACE_CALL();
+
+    // Point to the upper left corner of the crop rectangle
+    uint8_t* srcBuffer = src.buffer + src.cropY * src.strideBytes + src.cropX * src.sampleBytes;
+    const int srcStrideBytes = static_cast<int>(src.strideBytes);
+    uint8_t* dstBuffer = dst.buffer + dst.cropY * dst.strideBytes + dst.cropX * dst.sampleBytes;
+    const int dstStrideBytes = static_cast<int>(dst.strideBytes);
+
+    int width = static_cast<int>(src.cropWidth);
+    int height = static_cast<int>(src.cropHeight);
+    if (vFlip) {
+        height = -height;
+    }
+
+    return libyuv::ABGRToARGB(srcBuffer, srcStrideBytes,  //
+                              dstBuffer, dstStrideBytes,  //
+                              width, height);
+}
+
+int ConvertDrmRGB565ToDrmABGR8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
     ATRACE_CALL();
 
     // Point to the upper left corner of the crop rectangle
@@ -200,7 +269,11 @@ int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst, bool vFlip) 
                                 width, height);
 }
 
-int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
+int ConvertDrmRGB565ToDrmARGB8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
+    // jasonjason todo
+}
+
+int ConvertDrmYVU420ToDrmABGR8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
     ATRACE_CALL();
 
     // The following calculation of plane offsets and alignments are based on
@@ -248,8 +321,12 @@ int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
                               dstBuffer, dstStrideBytes, width, height);
 }
 
+int ConvertDrmYVU420ToDrmARGB8888(const BufferSpec& src, const BufferSpec& dst, bool vFlip) {
+    // jasonjason todo
+}
+
 int DoConversion(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
-    ConverterFunction func = GetConverterForDrmFormat(src.drmFormat);
+    ConverterFunction func = GetConverterForDrmFormat(src.drmFormat, dst.drmFormat);
     if (!func) {
         // GetConverterForDrmFormat should've logged the issue for us.
         return -1;
@@ -257,7 +334,7 @@ int DoConversion(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
     return func(src, dst, v_flip);
 }
 
-int DoCopy(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
+int CopyDrm8888Format(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
     ATRACE_CALL();
 
     // Point to the upper left corner of the crop rectangle
@@ -704,6 +781,13 @@ HWC3::Error GuestFrameComposer::presentDisplay(
         return HWC3::Error::NoResources;
     }
 
+    std::optional<uint32_t> compositionResultBufferDrmFormatOpt =
+        compositionResultBufferOpt->GetDrmFormat();
+    if (!compositionResultBufferDrmFormatOpt) {
+        ALOGE("%s: display:%" PRIu32 " failed to query buffer format", __FUNCTION__, displayId);
+        return HWC3::Error::NoResources;
+    }
+
     std::optional<uint32_t> compositionResultBufferWidthOpt =
         compositionResultBufferOpt->GetWidth();
     if (!compositionResultBufferWidthOpt) {
@@ -739,6 +823,7 @@ HWC3::Error GuestFrameComposer::presentDisplay(
         return HWC3::Error::NoResources;
     }
 
+    uint32_t compositionResultBufferDrmFormat = *compositionResultBufferDrmFormatOpt;
     uint32_t compositionResultBufferWidth = *compositionResultBufferWidthOpt;
     uint32_t compositionResultBufferHeight = *compositionResultBufferHeightOpt;
     uint32_t compositionResultBufferStride = *compositionResultBufferStrideOpt;
@@ -805,6 +890,7 @@ HWC3::Error GuestFrameComposer::presentDisplay(
             HWC3::Error error = composeLayerInto(displayInfo.compositionIntermediateStorage,  //
                                                  layer,                                       //
                                                  compositionResultBufferData,                 //
+                                                 compositionResultBufferDrmFormat,            //
                                                  compositionResultBufferWidth,                //
                                                  compositionResultBufferHeight,               //
                                                  compositionResultBufferStride,               //
@@ -872,7 +958,7 @@ bool GuestFrameComposer::canComposeLayer(Layer* layer) {
     }
     uint32_t bufferFormat = *bufferFormatOpt;
 
-    if (!IsDrmFormatSupported(bufferFormat)) {
+    if (!IsSupportedSourceDrmFormat(bufferFormat)) {
         return false;
     }
 
@@ -883,6 +969,7 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
     AlternatingImageStorage& compositionIntermediateStorage,
     Layer* srcLayer,                     //
     std::uint8_t* dstBuffer,             //
+    std::uint32_t dstBufferDrmFormat,    //
     std::uint32_t dstBufferWidth,        //
     std::uint32_t dstBufferHeight,       //
     std::uint32_t dstBufferStrideBytes,  //
@@ -928,8 +1015,7 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
     // TODO(jemoreira): Remove the hardcoded fomat.
     bool needsFill = srcLayerCompositionType == Composition::SOLID_COLOR;
     bool needsConversion = srcLayerCompositionType == Composition::DEVICE &&
-                           srcLayerSpec.drmFormat != DRM_FORMAT_XBGR8888 &&
-                           srcLayerSpec.drmFormat != DRM_FORMAT_ABGR8888;
+                           srcLayerSpec.drmFormat != dstBufferDrmFormat;
     bool needsScaling = LayerNeedsScaling(*srcLayer);
     bool needsRotation = rotation != libyuv::kRotate0;
     bool needsTranspose = needsRotation && rotation != libyuv::kRotate180;
@@ -946,7 +1032,7 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
         static_cast<uint32_t>(srcLayerDisplayFrame.top),
         static_cast<uint32_t>(srcLayerDisplayFrame.right - srcLayerDisplayFrame.left),
         static_cast<uint32_t>(srcLayerDisplayFrame.bottom - srcLayerDisplayFrame.top),
-        DRM_FORMAT_XBGR8888, dstBufferStrideBytes, dstBufferBytesPerPixel);
+        dstBufferDrmFormat, dstBufferStrideBytes, dstBufferBytesPerPixel);
 
     // Add the destination layer to the bottom of the buffer stack
     std::vector<BufferSpec> dstBufferStack(1, dstLayerSpec);
@@ -1076,7 +1162,7 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
     }
 
     if (needsCopy) {
-        int retval = DoCopy(srcLayerSpec, dstBufferStack.back(), needsVFlip);
+        int retval = CopyDrm8888Format(srcLayerSpec, dstBufferStack.back(), needsVFlip);
         needsVFlip = false;
         if (retval) {
             ALOGE("Got error code %d from DoBlending function", retval);
