@@ -78,11 +78,15 @@ class GuestFrameComposer : public FrameComposer {
     // Returns true if the given layer's buffer has supported format.
     bool canComposeLayer(Layer* layer);
 
+    // Compositing from either a ClientTarget or a Layer.
+    using CompositionSource = std::variant<GrallocBuffer*, Layer*>;
+
     // Composes the given layer into the given destination buffer.
-    HWC3::Error composeLayerInto(AlternatingImageStorage& storage, Layer* layer,
-                                 std::uint8_t* dstBuffer, std::uint32_t dstBufferWidth,
-                                 std::uint32_t dstBufferHeight, std::uint32_t dstBufferStrideBytes,
-                                 std::uint32_t dstBufferBytesPerPixel);
+    HWC3::Error composeSourceInto(AlternatingImageStorage& storage, CompositionSource source,
+                                  std::uint8_t* dstBuffer, std::uint32_t dstBufferDrmFormat,
+                                  std::uint32_t dstBufferWidth, std::uint32_t dstBufferHeight,
+                                  std::uint32_t dstBufferStrideBytes,
+                                  std::uint32_t dstBufferBytesPerPixel);
 
     struct DisplayInfo {
         // Additional per display buffers for the composition result.
@@ -103,11 +107,12 @@ class GuestFrameComposer : public FrameComposer {
     // spamming logcat with DRM commit failures.
     bool mPresentDisabled = false;
 
-    HWC3::Error applyColorTransformToRGBA(const std::array<float, 16>& colorTransform,  //
-                                          std::uint8_t* buffer,                         //
-                                          std::uint32_t bufferWidth,                    //
-                                          std::uint32_t bufferHeight,                   //
-                                          std::uint32_t bufferStrideBytes);
+    HWC3::Error applyColorTransform(const std::array<float, 16>& colorTransform,  //
+                                    std::uint8_t* buffer,                         //
+                                    std::uint32_t bufferWidth,                    //
+                                    std::uint32_t bufferHeight,                   //
+                                    std::uint32_t bufferDrmFormat,                //
+                                    std::uint32_t bufferStrideBytes);
 };
 
 }  // namespace aidl::android::hardware::graphics::composer3::impl
