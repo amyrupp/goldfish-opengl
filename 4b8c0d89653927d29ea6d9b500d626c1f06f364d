@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d55e21_91c0a290",
+        "filename": "system/hals/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2024-05-14T05:53:12Z",
+      "side": 1,
+      "message": "Could you confirm if the fix doesn\u0027t exist, can it build pass in mk?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 93
+      },
+      "revId": "4b8c0d89653927d29ea6d9b500d626c1f06f364d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
