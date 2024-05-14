@@ -22,6 +22,30 @@
       },
       "revId": "4b8c0d89653927d29ea6d9b500d626c1f06f364d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663bdece_0ede7254",
+        "filename": "system/hals/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1311067
+      },
+      "writtenOn": "2024-05-14T06:06:02Z",
+      "side": 1,
+      "message": "No, soong will check all availability, and failed if the resource does not exist. I need to comment this line out otherwise build will break.",
+      "parentUuid": "c1d55e21_91c0a290",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 93
+      },
+      "revId": "4b8c0d89653927d29ea6d9b500d626c1f06f364d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
