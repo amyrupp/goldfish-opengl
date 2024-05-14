@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfb8ac8_37d1d296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2024-05-14T18:14:48Z",
+      "side": 1,
+      "message": "did we fix the original bug for the revert?",
+      "revId": "6659ee07d9c3bbaeff0e5d6ba1c0fbe54a3b6d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
