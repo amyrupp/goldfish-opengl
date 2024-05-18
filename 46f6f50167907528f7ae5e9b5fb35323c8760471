@@ -16,6 +16,24 @@
       "message": "Added 2 presubmit builds (aosp_x86_64-trunk_staging-userdebug and aosp_x86-trunk_staging-userdebug). Please merge after they are green.",
       "revId": "46f6f50167907528f7ae5e9b5fb35323c8760471",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097d3d96_c5a68876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311067
+      },
+      "writtenOn": "2024-05-18T05:39:54Z",
+      "side": 1,
+      "message": "I reran presumit and all builds and tests were passed.",
+      "parentUuid": "2986da5b_08664aef",
+      "revId": "46f6f50167907528f7ae5e9b5fb35323c8760471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
