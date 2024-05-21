@@ -53,6 +53,8 @@ bool IsInGem5DisplayFinderMode();
 bool IsInNoOpDisplayFinderMode();
 bool IsInDrmDisplayFinderMode();
 
+common::PixelFormat GetDisplayFramebufferFormat();
+
 namespace HWC3 {
 enum class Error : int32_t {
     None = 0,

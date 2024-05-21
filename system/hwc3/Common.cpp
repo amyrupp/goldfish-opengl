@@ -69,6 +69,18 @@ bool IsInDrmDisplayFinderMode() {
     return mode == "drm";
 }
 
+common::PixelFormat GetDisplayFramebufferFormat() {
+    const std::string format =
+        ::android::base::GetProperty("ro.vendor.hwcomposer.display_framebuffer_format", "");
+    if (format.empty()) {
+        return common::PixelFormat::RGBA_8888;
+    }
+    if (format == "bgra") {
+        return common::PixelFormat::BGRA_8888;
+    }
+    return common::PixelFormat::RGBA_8888;
+}
+
 std::string toString(HWC3::Error error) {
     switch (error) {
         case HWC3::Error::None:
