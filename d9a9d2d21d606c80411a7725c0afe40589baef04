@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77df5d8_3b4700e6",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1999272
+      },
+      "writtenOn": "2024-05-22T09:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e4bdd1_d4a6c8a4",
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9dd705_a363d405",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d28aba_1eb60656",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1999272
+      },
+      "writtenOn": "2024-05-22T09:32:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8e9dd705_a363d405",
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23003fa5_7a742dda",
@@ -84,6 +120,24 @@
           ]
         }
       ],
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcbc2e2_d1434de6",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1999272
+      },
+      "writtenOn": "2024-05-22T09:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23003fa5_7a742dda",
       "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
