@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b43ef7_229ce362",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-05-22T10:23:45Z",
+      "side": 1,
+      "message": "Maybe just remove this? IIUC, this will generate a warning for every single gralloc buffer allocated in the guest that is not `PixelFormat::YCBCR_420_888`.\n\nThis is not necessarily a problem (so it does not necessarily deserve a warning), it is just that the DRM format only *needs* to be populated for `PixelFormat::YCBCR_420_888` so that Vulkan can resolve the actual format.",
+      "range": {
+        "startLine": 404,
+        "startChar": 16,
+        "endLine": 407,
+        "endChar": 45
+      },
+      "revId": "444917f2e87a8dc2faf5950b5ce966e73209f00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
