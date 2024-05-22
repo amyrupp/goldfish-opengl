@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e4bdd1_d4a6c8a4",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2024-05-22T09:11:09Z",
+      "side": 1,
+      "message": "Please replace with a non-corp link, drc argument can be removed as well.",
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9dd705_a363d405",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2024-05-22T09:11:09Z",
+      "side": 1,
+      "message": "nit: long line",
+      "fixSuggestions": [
+        {
+          "fixId": "c0fb25f6_ee8a2396",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hals/allocator3.cpp",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "                ALOGW(\"Unknown DRM Format resolution. Proceeding with an \"\n                      \"invalid drm format. Later stages of the application \"\n                      \"should handle this.\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23003fa5_7a742dda",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2024-05-22T09:11:09Z",
+      "side": 1,
+      "message": "DRM_FORMAT_INVALID would be better here",
+      "fixSuggestions": [
+        {
+          "fixId": "8708838d_f9e6840e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hals/allocator3.cpp",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": "                return DRM_FORMAT_INVALID;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9a9d2d21d606c80411a7725c0afe40589baef04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
