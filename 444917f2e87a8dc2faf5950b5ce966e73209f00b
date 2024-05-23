@@ -22,6 +22,30 @@
       },
       "revId": "444917f2e87a8dc2faf5950b5ce966e73209f00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d216ed_d8b616e7",
+        "filename": "system/hals/allocator3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1999272
+      },
+      "writtenOn": "2024-05-23T10:29:59Z",
+      "side": 1,
+      "message": "I\u0027ll drop it to a verbose log to still see when it happens in case we need to trace.",
+      "parentUuid": "96b43ef7_229ce362",
+      "range": {
+        "startLine": 404,
+        "startChar": 16,
+        "endLine": 407,
+        "endChar": 45
+      },
+      "revId": "444917f2e87a8dc2faf5950b5ce966e73209f00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
