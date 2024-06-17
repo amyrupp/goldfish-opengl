@@ -783,6 +783,7 @@ HWC3::Error GuestFrameComposer::presentDisplay(
                 continue;
             }
 
+            /*
             HWC3::Error error = composeLayerInto(displayInfo.compositionIntermediateStorage,  //
                                                  layer,                                       //
                                                  compositionResultBufferData,                 //
@@ -795,6 +796,7 @@ HWC3::Error GuestFrameComposer::presentDisplay(
                       displayId, layerId);
                 return error;
             }
+            */
         }
     }
 
