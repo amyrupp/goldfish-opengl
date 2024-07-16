@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f161ff_0161ff63",
+        "filename": "system/hwc3/ComposerClient.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-07-16T23:00:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "39ab283c_ac3af746",
+      "range": {
+        "startLine": 1320,
+        "startChar": 51,
+        "endLine": 1320,
+        "endChar": 62
+      },
+      "revId": "68e66a52883189e2e0d84ec4e8cae1b0d65b95a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2a5be8_2f55af78",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "68e66a52883189e2e0d84ec4e8cae1b0d65b95a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521cade8_cc3fa3c3",
+        "filename": "system/hwc3/ComposerClient.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-07-16T23:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2a5be8_2f55af78",
+      "range": {
+        "startLine": 1329,
+        "startChar": 8,
+        "endLine": 1329,
+        "endChar": 64
+      },
       "revId": "68e66a52883189e2e0d84ec4e8cae1b0d65b95a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
