@@ -1326,9 +1326,10 @@ HWC3::Error ComposerClient::handleHotplug(bool connected, uint32_t id, uint32_t 
 
     if (connected) {
         const int32_t configId = static_cast<int32_t>(id);
-        const std::vector<DisplayConfig> configs = {DisplayConfig(
-            configId, static_cast<int>(width), static_cast<int>(height), static_cast<int>(dpiX),
-            static_cast<int>(dpiY), static_cast<int>(refreshRate))};
+        uint32_t vsyncPeriodNanos = 1'000'000'000 / refreshRate;
+        const std::vector<DisplayConfig> configs = {
+            DisplayConfig(configId, static_cast<int>(width), static_cast<int>(height),
+                          static_cast<int>(dpiX), static_cast<int>(dpiY), vsyncPeriodNanos)};
         {
             std::lock_guard<std::mutex> lock(mDisplaysMutex);
             createDisplayLocked(displayId, configId, configs);
