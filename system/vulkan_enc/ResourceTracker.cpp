@@ -15,9 +15,6 @@
 
 #include "ResourceTracker.h"
 
-#include "Resources.h"
-#include "CommandBufferStagingStream.h"
-
 #include "android/base/Optional.h"
 #include "android/base/threads/AndroidWorkPool.h"
 
@@ -31,9 +28,7 @@
 #include "../egl/goldfish_sync.h"
 
 typedef uint32_t zx_handle_t;
-typedef uint64_t zx_koid_t;
 #define ZX_HANDLE_INVALID         ((zx_handle_t)0)
-#define ZX_KOID_INVALID ((zx_koid_t)0)
 void zx_handle_close(zx_handle_t) { }
 void zx_event_create(int, zx_handle_t*) { }
 
@@ -62,10 +57,6 @@ void zx_event_create(int, zx_handle_t*) { }
 #include <zircon/syscalls/object.h>
 
 #include "services/service_connector.h"
-
-#ifndef FUCHSIA_NO_TRACE
-#include <lib/trace/event.h>
-#endif
 
 #define GET_STATUS_SAFE(result, member) \
     ((result).ok() ? ((result).Unwrap()->member) : ZX_OK)
@@ -228,54 +219,6 @@ DEFINE_RESOURCE_TRACKING_CLASS(CreateMapping, CREATE_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(UnwrapMapping, UNWRAP_MAPPING_IMPL_FOR_TYPE)
 DEFINE_RESOURCE_TRACKING_CLASS(DestroyMapping, DESTROY_MAPPING_IMPL_FOR_TYPE)
 
-static uint32_t* sSeqnoPtr = nullptr;
-
-// static
-uint32_t ResourceTracker::streamFeatureBits = 0;
-ResourceTracker::ThreadingCallbacks ResourceTracker::threadingCallbacks;
-
-struct StagingInfo {
-    Lock mLock;
-    std::vector<CommandBufferStagingStream*> streams;
-    std::vector<VkEncoder*> encoders;
-
-    ~StagingInfo() {
-        for (auto stream : streams) {
-            delete stream;
-        }
-
-        for (auto encoder : encoders) {
-            delete encoder;
-        }
-    }
-
-    void pushStaging(CommandBufferStagingStream* stream, VkEncoder* encoder) {
-        AutoLock lock(mLock);
-        stream->reset();
-        streams.push_back(stream);
-        encoders.push_back(encoder);
-    }
-
-    void popStaging(CommandBufferStagingStream** streamOut, VkEncoder** encoderOut) {
-        AutoLock lock(mLock);
-        CommandBufferStagingStream* stream;
-        VkEncoder* encoder;
-        if (streams.empty()) {
-            stream = new CommandBufferStagingStream;
-            encoder = new VkEncoder(stream);
-        } else {
-            stream = streams.back();
-            encoder = encoders.back();
-            streams.pop_back();
-            encoders.pop_back();
-        }
-        *streamOut = stream;
-        *encoderOut = encoder;
-    }
-};
-
-static StagingInfo sStaging;
-
 class ResourceTracker::Impl {
 public:
     Impl() = default;
@@ -333,11 +276,13 @@ public:
     };
 
     struct VkCommandBuffer_Info {
-        uint32_t placeholder;
+        VkEncoder* lastUsedEncoder = nullptr;
+        uint32_t sequenceNumber = 0;
     };
 
     struct VkQueue_Info {
-        uint32_t placeholder;
+        VkEncoder* lastUsedEncoder = nullptr;
+        uint32_t sequenceNumber = 0;
     };
 
     // custom guest-side structs for images/buffers because of AHardwareBuffer :((
@@ -374,23 +319,19 @@ public:
     struct VkSemaphore_Info {
         VkDevice device;
         zx_handle_t eventHandle = ZX_HANDLE_INVALID;
-        zx_koid_t eventKoid = ZX_KOID_INVALID;
         int syncFd = -1;
     };
 
     struct VkDescriptorUpdateTemplate_Info {
-        uint32_t templateEntryCount = 0;
-        VkDescriptorUpdateTemplateEntry* templateEntries;
+        std::vector<VkDescriptorUpdateTemplateEntry> templateEntries;
 
-        uint32_t imageInfoCount = 0;
-        uint32_t bufferInfoCount = 0;
-        uint32_t bufferViewCount = 0;
-        uint32_t* imageInfoIndices;
-        uint32_t* bufferInfoIndices;
-        uint32_t* bufferViewIndices;
-        VkDescriptorImageInfo* imageInfos;
-        VkDescriptorBufferInfo* bufferInfos;
-        VkBufferView* bufferViews;
+        // Flattened versions
+        std::vector<uint32_t> imageInfoEntryIndices;
+        std::vector<uint32_t> bufferInfoEntryIndices;
+        std::vector<uint32_t> bufferViewEntryIndices;
+        std::vector<VkDescriptorImageInfo> imageInfos;
+        std::vector<VkDescriptorBufferInfo> bufferInfos;
+        std::vector<VkBufferView> bufferViews;
     };
 
     struct VkFence_Info {
@@ -414,10 +355,6 @@ public:
 
     struct VkDescriptorSetLayout_Info {
         std::vector<VkDescriptorSetLayoutBinding> bindings;
-    };
-
-    struct VkCommandPool_Info {
-        uint32_t unused;
     };
 
 #define HANDLE_REGISTER_IMPL_IMPL(type) \
@@ -456,38 +393,30 @@ public:
         lock.unlock();
     }
 
-    void unregister_VkCommandPool(VkCommandPool pool) {
-        if (!pool) return;
-
-        clearCommandPool(pool);
-
-        AutoLock lock(mLock);
-        info_VkCommandPool.erase(pool);
-    }
-
     void unregister_VkCommandBuffer(VkCommandBuffer commandBuffer) {
-        resetCommandBufferStagingInfo(commandBuffer, true /* also reset primaries */);
-
-        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-        if (!cb) return;
-        if (cb->lastUsedEncoder) { cb->lastUsedEncoder->decRef(); }
-        eraseObjects(&cb->subObjects);
-        forAllObjects(cb->poolObjects, [cb](void* commandPool) {
-            struct goldfish_VkCommandPool* p = as_goldfish_VkCommandPool((VkCommandPool)commandPool);
-            eraseObject(&p->subObjects, (void*)cb);
-        });
-        eraseObjects(&cb->poolObjects);
-
         AutoLock lock(mLock);
+
+        auto it = info_VkCommandBuffer.find(commandBuffer);
+        if (it == info_VkCommandBuffer.end()) return;
+        auto& info = it->second;
+        if (info.lastUsedEncoder) {
+            info.lastUsedEncoder->decRef();
+        }
+        info.lastUsedEncoder = nullptr;
         info_VkCommandBuffer.erase(commandBuffer);
     }
 
     void unregister_VkQueue(VkQueue queue) {
-        struct goldfish_VkQueue* q = as_goldfish_VkQueue(queue);
-        if (!q) return;
-        if (q->lastUsedEncoder) { q->lastUsedEncoder->decRef(); }
-
         AutoLock lock(mLock);
+
+        auto it = info_VkQueue.find(queue);
+        if (it == info_VkQueue.end()) return;
+        auto& info = it->second;
+        auto lastUsedEncoder = info.lastUsedEncoder;
+        if (info.lastUsedEncoder) {
+            info.lastUsedEncoder->decRef();
+        }
+        info.lastUsedEncoder = nullptr;
         info_VkQueue.erase(queue);
     }
 
@@ -558,27 +487,7 @@ public:
     }
 
     void unregister_VkDescriptorUpdateTemplate(VkDescriptorUpdateTemplate templ) {
-
-        AutoLock lock(mLock);
-        auto it = info_VkDescriptorUpdateTemplate.find(templ);
-        if (it == info_VkDescriptorUpdateTemplate.end())
-            return;
-
-        auto& info = it->second;
-        if (info.templateEntryCount) delete [] info.templateEntries;
-        if (info.imageInfoCount) {
-            delete [] info.imageInfoIndices;
-            delete [] info.imageInfos;
-        }
-        if (info.bufferInfoCount) {
-            delete [] info.bufferInfoIndices;
-            delete [] info.bufferInfos;
-        }
-        if (info.bufferViewCount) {
-            delete [] info.bufferViewIndices;
-            delete [] info.bufferViews;
-        }
-        info_VkDescriptorUpdateTemplate.erase(it);
+        info_VkDescriptorUpdateTemplate.erase(templ);
     }
 
     void unregister_VkFence(VkFence fence) {
@@ -909,39 +818,29 @@ public:
             mSysmemAllocator =
                 std::make_unique<llcpp::fuchsia::sysmem::Allocator::SyncClient>(
                     std::move(sysmem_channel));
-            char name[ZX_MAX_NAME_LEN] = {};
-            zx_object_get_property(zx_process_self(), ZX_PROP_NAME, name, sizeof(name));
-            std::string client_name(name);
-            client_name += "-goldfish";
-            zx_info_handle_basic_t info;
-            zx_object_get_info(zx_process_self(), ZX_INFO_HANDLE_BASIC, &info, sizeof(info),
-                               nullptr, nullptr);
-            mSysmemAllocator->SetDebugClientInfo(fidl::unowned_str(client_name), info.koid);
         }
 #endif
 
         if (mFeatureInfo->hasVulkanNullOptionalStrings) {
-            ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT;
+            mStreamFeatureBits |= VULKAN_STREAM_FEATURE_NULL_OPTIONAL_STRINGS_BIT;
         }
         if (mFeatureInfo->hasVulkanIgnoredHandles) {
-            ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT;
+            mStreamFeatureBits |= VULKAN_STREAM_FEATURE_IGNORED_HANDLES_BIT;
         }
         if (mFeatureInfo->hasVulkanShaderFloat16Int8) {
-            ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_SHADER_FLOAT16_INT8_BIT;
+            mStreamFeatureBits |= VULKAN_STREAM_FEATURE_SHADER_FLOAT16_INT8_BIT;
         }
-        if (mFeatureInfo->hasVulkanQueueSubmitWithCommands) {
-            ResourceTracker::streamFeatureBits |= VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT;
-        }
+
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
-       if (mFeatureInfo->hasVirtioGpuNext) {
-           ALOGD("%s: has virtio-gpu-next; create hostmem rendernode\n", __func__);
-           mRendernodeFd = drmOpenRender(128 /* RENDERNODE_MINOR */);
-       }
+        if (mFeatureInfo->hasVirtioGpuNext) {
+            ALOGD("%s: has virtio-gpu-next; create hostmem rendernode\n", __func__);
+            mRendernodeFd = drmOpenRender(128 /* RENDERNODE_MINOR */);
+        }
 #endif
     }
 
     void setThreadingCallbacks(const ResourceTracker::ThreadingCallbacks& callbacks) {
-        ResourceTracker::threadingCallbacks = callbacks;
+        mThreadingCallbacks = callbacks;
     }
 
     bool hostSupportsVulkan() const {
@@ -955,7 +854,7 @@ public:
     }
 
     uint32_t getStreamFeatures() const {
-        return ResourceTracker::streamFeatureBits;
+        return mStreamFeatureBits;
     }
 
     bool supportsDeferredCommands() const {
@@ -1129,12 +1028,12 @@ public:
         // Only advertise a select set of extensions.
         if (mHostInstanceExtensions.empty()) {
             uint32_t hostPropCount = 0;
-            enc->vkEnumerateInstanceExtensionProperties(nullptr, &hostPropCount, nullptr, true /* do lock */);
+            enc->vkEnumerateInstanceExtensionProperties(nullptr, &hostPropCount, nullptr);
             mHostInstanceExtensions.resize(hostPropCount);
 
             VkResult hostRes =
                 enc->vkEnumerateInstanceExtensionProperties(
-                    nullptr, &hostPropCount, mHostInstanceExtensions.data(), true /* do lock */);
+                    nullptr, &hostPropCount, mHostInstanceExtensions.data());
 
             if (hostRes != VK_SUCCESS) {
                 return hostRes;
@@ -1212,10 +1111,9 @@ public:
             "VK_KHR_maintenance1",
             "VK_KHR_maintenance2",
             "VK_KHR_maintenance3",
-            "VK_KHR_bind_memory2",
-            "VK_KHR_dedicated_allocation",
             "VK_KHR_get_memory_requirements2",
-            "VK_KHR_image_format_list",
+            "VK_KHR_dedicated_allocation",
+            "VK_KHR_bind_memory2",
             "VK_KHR_sampler_ycbcr_conversion",
             "VK_KHR_shader_float16_int8",
             "VK_AMD_gpu_shader_half_float",
@@ -1236,12 +1134,12 @@ public:
 
         if (mHostDeviceExtensions.empty()) {
             uint32_t hostPropCount = 0;
-            enc->vkEnumerateDeviceExtensionProperties(physdev, nullptr, &hostPropCount, nullptr, true /* do lock */);
+            enc->vkEnumerateDeviceExtensionProperties(physdev, nullptr, &hostPropCount, nullptr);
             mHostDeviceExtensions.resize(hostPropCount);
 
             VkResult hostRes =
                 enc->vkEnumerateDeviceExtensionProperties(
-                    physdev, nullptr, &hostPropCount, mHostDeviceExtensions.data(), true /* do lock */);
+                    physdev, nullptr, &hostPropCount, mHostDeviceExtensions.data());
 
             if (hostRes != VK_SUCCESS) {
                 return hostRes;
@@ -1288,15 +1186,6 @@ public:
             filteredExts.push_back(anbExtProp);
         }
 
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
-        bool hostSupportsExternalFenceFd =
-            getHostDeviceExtensionIndex(
-                "VK_KHR_external_fence_fd") != -1;
-        if (!hostSupportsExternalFenceFd) {
-            filteredExts.push_back({ "VK_KHR_external_fence_fd", 1});
-        }
-#endif
-
 #ifndef VK_USE_PLATFORM_FUCHSIA
         if (hostSupportsExternalSemaphore &&
             !hostHasPosixExternalSemaphore) {
@@ -1312,7 +1201,7 @@ public:
             getHostDeviceExtensionIndex(
                 "VK_KHR_external_memory_fd") != -1;
         bool moltenVkExtAvailable =
-            getHostDeviceExtensionIndex(
+            getHostInstanceExtensionIndex(
                 "VK_MVK_moltenvk") != -1;
 
         bool hostHasExternalMemorySupport =
@@ -1416,7 +1305,7 @@ public:
 
             lock.unlock();
             VkResult countRes = enc->vkEnumeratePhysicalDevices(
-                instance, &hostPhysicalDeviceCount, nullptr, false /* no lock */);
+                instance, &hostPhysicalDeviceCount, nullptr);
             lock.lock();
 
             if (countRes != VK_SUCCESS) {
@@ -1429,7 +1318,7 @@ public:
 
             lock.unlock();
             VkResult enumRes = enc->vkEnumeratePhysicalDevices(
-                instance, &hostPhysicalDeviceCount, info.physicalDevices.data(), false /* no lock */);
+                instance, &hostPhysicalDeviceCount, info.physicalDevices.data());
             lock.lock();
 
             if (enumRes != VK_SUCCESS) {
@@ -1540,7 +1429,7 @@ public:
 
         uint32_t apiVersion;
         VkResult enumInstanceVersionRes =
-            enc->vkEnumerateInstanceVersion(&apiVersion, false /* no lock */);
+            enc->vkEnumerateInstanceVersion(&apiVersion);
 
         setInstanceInfo(
             *pInstance,
@@ -1565,8 +1454,8 @@ public:
 
         VkPhysicalDeviceProperties props;
         VkPhysicalDeviceMemoryProperties memProps;
-        enc->vkGetPhysicalDeviceProperties(physicalDevice, &props, false /* no lock */);
-        enc->vkGetPhysicalDeviceMemoryProperties(physicalDevice, &memProps, false /* no lock */);
+        enc->vkGetPhysicalDeviceProperties(physicalDevice, &props);
+        enc->vkGetPhysicalDeviceMemoryProperties(physicalDevice, &memProps);
 
         setDeviceInfo(
             *pDevice, physicalDevice, props, memProps,
@@ -1607,7 +1496,7 @@ public:
         const AHardwareBuffer* buffer,
         VkAndroidHardwareBufferPropertiesANDROID* pProperties) {
         auto grallocHelper =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper();
+            mThreadingCallbacks.hostConnectionGetFunc()->grallocHelper();
         return getAndroidHardwareBufferPropertiesANDROID(
             grallocHelper,
             &mHostVisibleMemoryVirtInfo,
@@ -1716,23 +1605,6 @@ public:
         return VK_SUCCESS;
     }
 
-    zx_koid_t getEventKoid(zx_handle_t eventHandle) {
-        if (eventHandle == ZX_HANDLE_INVALID) {
-            return ZX_KOID_INVALID;
-        }
-
-        zx_info_handle_basic_t info;
-        zx_status_t status =
-            zx_object_get_info(eventHandle, ZX_INFO_HANDLE_BASIC, &info,
-                               sizeof(info), nullptr, nullptr);
-        if (status != ZX_OK) {
-            ALOGE("Cannot get object info of handle %u: %d", eventHandle,
-                  status);
-            return ZX_KOID_INVALID;
-        }
-        return info.koid;
-    }
-
     VkResult on_vkImportSemaphoreZirconHandleFUCHSIA(
         void*, VkResult,
         VkDevice device,
@@ -1761,9 +1633,6 @@ public:
             zx_handle_close(info.eventHandle);
         }
         info.eventHandle = pInfo->handle;
-        if (info.eventHandle != ZX_HANDLE_INVALID) {
-            info.eventKoid = getEventKoid(info.eventHandle);
-        }
 
         return VK_SUCCESS;
     }
@@ -1807,34 +1676,34 @@ public:
         const VkBufferCollectionCreateInfoFUCHSIA* pInfo,
         const VkAllocationCallbacks*,
         VkBufferCollectionFUCHSIA* pCollection) {
-        fidl::ClientEnd<::llcpp::fuchsia::sysmem::BufferCollectionToken> token_client;
+        zx::channel token_client;
 
         if (pInfo->collectionToken) {
-            token_client = fidl::ClientEnd<::llcpp::fuchsia::sysmem::BufferCollectionToken>(
-                zx::channel(pInfo->collectionToken));
+            token_client = zx::channel(pInfo->collectionToken);
         } else {
-            auto endpoints =
-                fidl::CreateEndpoints<::llcpp::fuchsia::sysmem::BufferCollectionToken>();
-            if (!endpoints.is_ok()) {
-                ALOGE("zx_channel_create failed: %d", endpoints.status_value());
+            zx::channel token_server;
+            zx_status_t status =
+                zx::channel::create(0, &token_server, &token_client);
+            if (status != ZX_OK) {
+                ALOGE("zx_channel_create failed: %d", status);
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
 
             auto result = mSysmemAllocator->AllocateSharedCollection(
-                std::move(endpoints->server));
+                std::move(token_server));
             if (!result.ok()) {
                 ALOGE("AllocateSharedCollection failed: %d", result.status());
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
-            token_client = std::move(endpoints->client);
         }
 
-        auto endpoints = fidl::CreateEndpoints<::llcpp::fuchsia::sysmem::BufferCollection>();
-        if (!endpoints.is_ok()) {
-            ALOGE("zx_channel_create failed: %d", endpoints.status_value());
+        zx::channel collection_client, collection_server;
+        zx_status_t status =
+            zx::channel::create(0, &collection_client, &collection_server);
+        if (status != ZX_OK) {
+            ALOGE("zx_channel_create failed: %d", status);
             return VK_ERROR_INITIALIZATION_FAILED;
         }
-        auto [collection_client, collection_server] = std::move(endpoints.value());
 
         auto result = mSysmemAllocator->BindSharedCollection(
             std::move(token_client), std::move(collection_server));
@@ -1843,7 +1712,7 @@ public:
             return VK_ERROR_INITIALIZATION_FAILED;
         }
 
-        auto* sysmem_collection =
+        auto sysmem_collection =
             new llcpp::fuchsia::sysmem::BufferCollection::SyncClient(
                 std::move(collection_client));
         *pCollection = reinterpret_cast<VkBufferCollectionFUCHSIA>(sysmem_collection);
@@ -1964,21 +1833,17 @@ public:
             } else {
                 // If image format is predefined, check on host if the format,
                 // tiling and usage is supported.
-                VkPhysicalDevice physicalDevice;
-                {
-                    AutoLock lock(mLock);
-                    auto deviceIt = info_VkDevice.find(device);
-                    if (deviceIt == info_VkDevice.end()) {
-                        return VK_ERROR_INITIALIZATION_FAILED;
-                    }
-                    physicalDevice = deviceIt->second.physdev;
+                AutoLock lock(mLock);
+                auto deviceIt = info_VkDevice.find(device);
+                if (deviceIt == info_VkDevice.end()) {
+                    return VK_ERROR_INITIALIZATION_FAILED;
                 }
+                auto& deviceInfo = deviceIt->second;
 
                 VkImageFormatProperties format_properties;
                 auto result = enc->vkGetPhysicalDeviceImageFormatProperties(
-                    physicalDevice, pImageInfo->format, pImageInfo->imageType,
-                    pImageInfo->tiling, pImageInfo->usage, pImageInfo->flags,
-                    &format_properties, true /* do lock */);
+                    deviceInfo.physdev, pImageInfo->format, pImageInfo->imageType,
+                    pImageInfo->tiling, pImageInfo->usage, pImageInfo->flags, &format_properties);
                 if (result != VK_SUCCESS) {
                     ALOGE(
                         "%s: Image format (%u) type (%u) tiling (%u) "
@@ -1998,7 +1863,7 @@ public:
                 // Get row alignment from host GPU.
                 VkDeviceSize offset;
                 VkDeviceSize rowPitchAlignment;
-                enc->vkGetLinearImageLayoutGOOGLE(device, format, &offset, &rowPitchAlignment, true /* do lock */);
+                enc->vkGetLinearImageLayoutGOOGLE(device, format, &offset, &rowPitchAlignment);
 
                 ALOGD("vkGetLinearImageLayoutGOOGLE: format %d offset %lu rowPitchAlignment = %lu",
                     (int)format, offset, rowPitchAlignment);
@@ -2024,26 +1889,6 @@ public:
                     case VK_FORMAT_R8G8B8A8_USCALED:
                         image_constraints.pixel_format.type =
                             llcpp::fuchsia::sysmem::PixelFormatType::R8G8B8A8;
-                        break;
-                    case VK_FORMAT_R8_UNORM:
-                    case VK_FORMAT_R8_UINT:
-                    case VK_FORMAT_R8_USCALED:
-                    case VK_FORMAT_R8_SNORM:
-                    case VK_FORMAT_R8_SINT:
-                    case VK_FORMAT_R8_SSCALED:
-                    case VK_FORMAT_R8_SRGB:
-                        image_constraints.pixel_format.type =
-                            llcpp::fuchsia::sysmem::PixelFormatType::R8;
-                        break;
-                    case VK_FORMAT_R8G8_UNORM:
-                    case VK_FORMAT_R8G8_UINT:
-                    case VK_FORMAT_R8G8_USCALED:
-                    case VK_FORMAT_R8G8_SNORM:
-                    case VK_FORMAT_R8G8_SINT:
-                    case VK_FORMAT_R8G8_SSCALED:
-                    case VK_FORMAT_R8G8_SRGB:
-                        image_constraints.pixel_format.type =
-                            llcpp::fuchsia::sysmem::PixelFormatType::R8G8;
                         break;
                     default:
                         return VK_ERROR_FORMAT_NOT_SUPPORTED;
@@ -2071,10 +1916,6 @@ public:
             }
         }
 
-        constexpr uint32_t kVulkanPriority = 5;
-        const char* kName = "GoldfishSysmemShared";
-        collection->SetName(kVulkanPriority, fidl::unowned_str(kName, strlen(kName)));
-
         auto result = collection->SetConstraints(true, std::move(constraints));
         if (!result.ok()) {
             ALOGE("setBufferCollectionConstraints: SetConstraints failed: %d",
@@ -2101,10 +1942,6 @@ public:
         constraints.usage.vulkan =
             getBufferCollectionConstraintsVulkanBufferUsage(
                 pBufferConstraintsInfo);
-
-        constexpr uint32_t kVulkanPriority = 5;
-        const char* kName = "GoldfishBufferSysmemShared";
-        collection->SetName(kVulkanPriority, fidl::unowned_str(kName, strlen(kName)));
 
         auto result = collection->SetConstraints(true, std::move(constraints));
         if (!result.ok()) {
@@ -2244,7 +2081,7 @@ public:
                     device,
                     &allocInfoForHost,
                     nullptr,
-                    &hostMemAlloc.memory, true /* do lock */);
+                    &hostMemAlloc.memory);
             mLock.lock();
 
             if (host_res != VK_SUCCESS) {
@@ -2272,19 +2109,16 @@ public:
                 mLock.unlock();
                 directMapResult =
                     enc->vkMapMemoryIntoAddressSpaceGOOGLE(
-                            device, hostMemAlloc.memory, &directMappedAddr, true /* do lock */);
+                            device, hostMemAlloc.memory, &directMappedAddr);
                 mLock.lock();
             } else if (mFeatureInfo->hasVirtioGpuNext) {
 #if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
                 uint64_t hvaSizeId[3];
 
-                int rendernodeFdForMem = drmOpenRender(128 /* RENDERNODE_MINOR */);
-                ALOGE("%s: render fd = %d\n", __func__, rendernodeFdForMem);
-
                 mLock.unlock();
                 enc->vkGetMemoryHostAddressInfoGOOGLE(
                         device, hostMemAlloc.memory,
-                        &hvaSizeId[0], &hvaSizeId[1], &hvaSizeId[2], true /* do lock */);
+                        &hvaSizeId[0], &hvaSizeId[1], &hvaSizeId[2]);
                 ALOGD("%s: hvaOff, size: 0x%llx 0x%llx id: 0x%llx\n", __func__,
                         (unsigned long long)hvaSizeId[0],
                         (unsigned long long)hvaSizeId[1],
@@ -2298,7 +2132,7 @@ public:
                 drm_rc_blob.size = hvaSizeId[1];
 
                 int res = drmIoctl(
-                    rendernodeFdForMem, DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_BLOB, &drm_rc_blob);
+                    mRendernodeFd, DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_BLOB, &drm_rc_blob);
 
                 if (res) {
                     ALOGE("%s: Failed to resource create v2: sterror: %s errno: %d\n", __func__,
@@ -2310,7 +2144,7 @@ public:
                 memset(&map_info, 0, sizeof(map_info));
                 map_info.handle = drm_rc_blob.bo_handle;
 
-                res = drmIoctl(rendernodeFdForMem, DRM_IOCTL_VIRTGPU_MAP, &map_info);
+                res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_MAP, &map_info);
                 if (res) {
                     ALOGE("%s: Failed to virtgpu map: sterror: %s errno: %d\n", __func__,
                             strerror(errno), errno);
@@ -2318,21 +2152,16 @@ public:
                 }
 
                 directMappedAddr = (uint64_t)(uintptr_t)
-                    mmap64(0, hvaSizeId[1], PROT_WRITE, MAP_SHARED, rendernodeFdForMem, map_info.offset);
+                    mmap64(0, hvaSizeId[1], PROT_WRITE, MAP_SHARED, mRendernodeFd, map_info.offset);
 
                 if (!directMappedAddr) {
                     ALOGE("%s: mmap of virtio gpu resource failed\n", __func__);
                     abort();
                 }
 
-                hostMemAlloc.memoryAddr = directMappedAddr;
-                hostMemAlloc.memorySize = hvaSizeId[1];
-
                 // add the host's page offset
                 directMappedAddr += (uint64_t)(uintptr_t)(hvaSizeId[0]) & (PAGE_SIZE - 1);
 				directMapResult = VK_SUCCESS;
-
-                hostMemAlloc.fd = rendernodeFdForMem;
 #endif // VK_USE_PLATFORM_ANDROID_KHR
             }
 
@@ -2340,7 +2169,7 @@ public:
                 hostMemAlloc.initialized = true;
                 hostMemAlloc.initResult = directMapResult;
                 mLock.unlock();
-                enc->vkFreeMemory(device, hostMemAlloc.memory, nullptr, true /* do lock */);
+                enc->vkFreeMemory(device, hostMemAlloc.memory, nullptr);
                 mLock.lock();
                 return INVALID_HOST_MEM_BLOCK;
             }
@@ -2535,14 +2364,14 @@ public:
             ahw = importAhbInfoPtr->buffer;
             // We still need to acquire the AHardwareBuffer.
             importAndroidHardwareBuffer(
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper(),
+                mThreadingCallbacks.hostConnectionGetFunc()->grallocHelper(),
                 importAhbInfoPtr, nullptr);
         }
 
         if (ahw) {
             ALOGD("%s: Import AHardwareBuffer", __func__);
             importCbInfo.colorBuffer =
-                ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->grallocHelper()->
+                mThreadingCallbacks.hostConnectionGetFunc()->grallocHelper()->
                     getHostHandle(AHardwareBuffer_getNativeHandle(ahw));
             vk_append_struct(&structChainIter, &importCbInfo);
         }
@@ -2637,16 +2466,17 @@ public:
                     pBufferConstraintsInfo);
 
             if (hasDedicatedImage || hasDedicatedBuffer) {
-                auto token_ends =
-                    fidl::CreateEndpoints<::llcpp::fuchsia::sysmem::BufferCollectionToken>();
-                if (!token_ends.is_ok()) {
-                    ALOGE("zx_channel_create failed: %d", token_ends.status_value());
+                zx::channel token_server, token_client;
+                zx_status_t status =
+                    zx::channel::create(0, &token_server, &token_client);
+                if (status != ZX_OK) {
+                    ALOGE("zx_channel_create failed: %d", status);
                     abort();
                 }
 
                 {
                     auto result = mSysmemAllocator->AllocateSharedCollection(
-                        std::move(token_ends->server));
+                        std::move(token_server));
                     if (!result.ok()) {
                         ALOGE("AllocateSharedCollection failed: %d",
                               result.status());
@@ -2654,16 +2484,17 @@ public:
                     }
                 }
 
-                auto collection_ends =
-                    fidl::CreateEndpoints<::llcpp::fuchsia::sysmem::BufferCollection>();
-                if (!collection_ends.is_ok()) {
-                    ALOGE("zx_channel_create failed: %d", collection_ends.status_value());
+                zx::channel collection_server, collection_client;
+                status = zx::channel::create(0, &collection_server,
+                                             &collection_client);
+                if (status != ZX_OK) {
+                    ALOGE("zx_channel_create failed: %d", status);
                     abort();
                 }
 
                 {
                     auto result = mSysmemAllocator->BindSharedCollection(
-                        std::move(token_ends->client), std::move(collection_ends->server));
+                        std::move(token_client), std::move(collection_server));
                     if (!result.ok()) {
                         ALOGE("BindSharedCollection failed: %d",
                               result.status());
@@ -2672,7 +2503,7 @@ public:
                 }
 
                 llcpp::fuchsia::sysmem::BufferCollection::SyncClient collection(
-                    std::move(collection_ends->client));
+                    std::move(collection_client));
                 if (hasDedicatedImage) {
                     VkResult res = setBufferCollectionConstraints(
                         enc, device, &collection, pImageCreateInfo);
@@ -2720,8 +2551,8 @@ public:
                 collection.Close();
 
                 zx::vmo vmo_copy;
-                zx_status_t status = zx_handle_duplicate(vmo_handle, ZX_RIGHT_SAME_RIGHTS,
-                                                         vmo_copy.reset_and_get_address());
+                status = zx_handle_duplicate(vmo_handle, ZX_RIGHT_SAME_RIGHTS,
+                                             vmo_copy.reset_and_get_address());
                 if (status != ZX_OK) {
                     ALOGE("Failed to duplicate VMO: %d", status);
                     abort();
@@ -2748,25 +2579,6 @@ public:
                         case VK_FORMAT_R8G8B8A8_USCALED:
                             format = llcpp::fuchsia::hardware::goldfish::
                                 ColorBufferFormatType::RGBA;
-                            break;
-                        case VK_FORMAT_R8_UNORM:
-                        case VK_FORMAT_R8_UINT:
-                        case VK_FORMAT_R8_USCALED:
-                        case VK_FORMAT_R8_SNORM:
-                        case VK_FORMAT_R8_SINT:
-                        case VK_FORMAT_R8_SSCALED:
-                        case VK_FORMAT_R8_SRGB:
-                            format = llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::
-                                LUMINANCE;
-                            break;
-                        case VK_FORMAT_R8G8_UNORM:
-                        case VK_FORMAT_R8G8_UINT:
-                        case VK_FORMAT_R8G8_USCALED:
-                        case VK_FORMAT_R8G8_SNORM:
-                        case VK_FORMAT_R8G8_SINT:
-                        case VK_FORMAT_R8G8_SSCALED:
-                        case VK_FORMAT_R8G8_SRGB:
-                            format = llcpp::fuchsia::hardware::goldfish::ColorBufferFormatType::RG;
                             break;
                         default:
                             ALOGE("Unsupported format: %d",
@@ -2804,21 +2616,12 @@ public:
                 }
 
                 if (pBufferConstraintsInfo) {
-                    auto createParams =
-                        llcpp::fuchsia::hardware::goldfish::CreateBuffer2Params::Builder(
-                            std::make_unique<
-                                llcpp::fuchsia::hardware::goldfish::CreateBuffer2Params::Frame>())
-                            .set_size(std::make_unique<uint64_t>(
-                                pBufferConstraintsInfo->pBufferCreateInfo->size))
-                            .set_memory_property(std::make_unique<uint32_t>(
-                                llcpp::fuchsia::hardware::goldfish::MEMORY_PROPERTY_DEVICE_LOCAL))
-                            .build();
-
-                    auto result =
-                        mControlDevice->CreateBuffer2(std::move(vmo_copy), std::move(createParams));
-                    if (!result.ok() || result.Unwrap()->result.is_err()) {
-                        ALOGE("CreateBuffer2 failed: %d:%d", result.status(),
-                              GET_STATUS_SAFE(result, result.err()));
+                    auto result = mControlDevice->CreateBuffer(
+                        std::move(vmo_copy),
+                        pBufferConstraintsInfo->pBufferCreateInfo->size);
+                    if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+                        ALOGE("CreateBuffer failed: %d:%d", result.status(),
+                              GET_STATUS_SAFE(result, res));
                         abort();
                     }
                 }
@@ -2862,7 +2665,7 @@ public:
                 finalAllocInfo.memoryTypeIndex)) {
             input_result =
                 enc->vkAllocateMemory(
-                    device, &finalAllocInfo, pAllocator, pMemory, true /* do lock */);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
@@ -2890,7 +2693,7 @@ public:
 
 #ifdef VK_USE_PLATFORM_FUCHSIA
         if (vmo_handle != ZX_HANDLE_INVALID) {
-            input_result = enc->vkAllocateMemory(device, &finalAllocInfo, pAllocator, pMemory, true /* do lock */);
+            input_result = enc->vkAllocateMemory(device, &finalAllocInfo, pAllocator, pMemory);
 
             // Get VMO handle rights, and only use allowed rights to map the
             // host memory.
@@ -2932,7 +2735,7 @@ public:
         if (!directMappingSupported) {
             input_result =
                 enc->vkAllocateMemory(
-                    device, &finalAllocInfo, pAllocator, pMemory, true /* do lock */);
+                    device, &finalAllocInfo, pAllocator, pMemory);
 
             if (input_result != VK_SUCCESS) return input_result;
 
@@ -3035,7 +2838,7 @@ public:
         if (!info.directMapped) {
             lock.unlock();
             VkEncoder* enc = (VkEncoder*)context;
-            enc->vkFreeMemory(device, memory, pAllocateInfo, true /* do lock */);
+            enc->vkFreeMemory(device, memory, pAllocateInfo);
             return;
         }
 
@@ -3364,9 +3167,9 @@ public:
         VkMemoryRequirements memReqs;
 
         if (supportsCreateResourcesWithRequirements()) {
-            res = enc->vkCreateImageWithRequirementsGOOGLE(device, &localCreateInfo, pAllocator, pImage, &memReqs, true /* do lock */);
+            res = enc->vkCreateImageWithRequirementsGOOGLE(device, &localCreateInfo, pAllocator, pImage, &memReqs);
         } else {
-            res = enc->vkCreateImage(device, &localCreateInfo, pAllocator, pImage, true /* do lock */);
+            res = enc->vkCreateImage(device, &localCreateInfo, pAllocator, pImage);
         }
 
         if (res != VK_SUCCESS) return res;
@@ -3434,7 +3237,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
         VkResult res = enc->vkCreateSamplerYcbcrConversion(
-            device, &localCreateInfo, pAllocator, pYcbcrConversion, true /* do lock */);
+            device, &localCreateInfo, pAllocator, pYcbcrConversion);
 
         if (*pYcbcrConversion == VK_YCBCR_CONVERSION_DO_NOTHING) {
             ALOGE("FATAL: vkCreateSamplerYcbcrConversion returned a reserved value (VK_YCBCR_CONVERSION_DO_NOTHING)");
@@ -3450,7 +3253,7 @@ public:
         const VkAllocationCallbacks* pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
         if (ycbcrConversion != VK_YCBCR_CONVERSION_DO_NOTHING) {
-            enc->vkDestroySamplerYcbcrConversion(device, ycbcrConversion, pAllocator, true /* do lock */);
+            enc->vkDestroySamplerYcbcrConversion(device, ycbcrConversion, pAllocator);
         }
     }
 
@@ -3484,7 +3287,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
         VkResult res = enc->vkCreateSamplerYcbcrConversionKHR(
-            device, &localCreateInfo, pAllocator, pYcbcrConversion, true /* do lock */);
+            device, &localCreateInfo, pAllocator, pYcbcrConversion);
 
         if (*pYcbcrConversion == VK_YCBCR_CONVERSION_DO_NOTHING) {
             ALOGE("FATAL: vkCreateSamplerYcbcrConversionKHR returned a reserved value (VK_YCBCR_CONVERSION_DO_NOTHING)");
@@ -3500,7 +3303,7 @@ public:
         const VkAllocationCallbacks* pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
         if (ycbcrConversion != VK_YCBCR_CONVERSION_DO_NOTHING) {
-            enc->vkDestroySamplerYcbcrConversionKHR(device, ycbcrConversion, pAllocator, true /* do lock */);
+            enc->vkDestroySamplerYcbcrConversionKHR(device, ycbcrConversion, pAllocator);
         }
     }
 
@@ -3527,7 +3330,7 @@ public:
 #endif
 
         VkEncoder* enc = (VkEncoder*)context;
-        return enc->vkCreateSampler(device, &localCreateInfo, pAllocator, pSampler, true /* do lock */);
+        return enc->vkCreateSampler(device, &localCreateInfo, pAllocator, pSampler);
     }
 
     void on_vkGetPhysicalDeviceExternalFenceProperties(
@@ -3590,16 +3393,14 @@ public:
 #endif
 
         input_result = enc->vkCreateFence(
-            device, &finalCreateInfo, pAllocator, pFence, true /* do lock */);
+            device, &finalCreateInfo, pAllocator, pFence);
 
         if (input_result != VK_SUCCESS) return input_result;
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         if (exportSyncFd) {
-            if (!mFeatureInfo->hasVirtioGpuNativeSync) {
-                ALOGV("%s: ensure sync device\n", __func__);
-                ensureSyncDeviceFd();
-            }
+            ALOGV("%s: ensure sync device\n", __func__);
+            ensureSyncDeviceFd();
 
             ALOGV("%s: getting fence info\n", __func__);
             AutoLock lock(mLock);
@@ -3627,7 +3428,7 @@ public:
         VkFence fence,
         const VkAllocationCallbacks* pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkDestroyFence(device, fence, pAllocator, true /* do lock */);
+        enc->vkDestroyFence(device, fence, pAllocator);
     }
 
     VkResult on_vkResetFences(
@@ -3638,7 +3439,7 @@ public:
         const VkFence* pFences) {
 
         VkEncoder* enc = (VkEncoder*)context;
-        VkResult res = enc->vkResetFences(device, fenceCount, pFences, true /* do lock */);
+        VkResult res = enc->vkResetFences(device, fenceCount, pFences);
 
         if (res != VK_SUCCESS) return res;
 
@@ -3755,7 +3556,7 @@ public:
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
 
-        VkResult currentFenceStatus = enc->vkGetFenceStatus(device, pGetFdInfo->fence, true /* do lock */);
+        VkResult currentFenceStatus = enc->vkGetFenceStatus(device, pGetFdInfo->fence);
 
         if (VK_SUCCESS == currentFenceStatus) { // Fence already signaled
             ALOGV("%s: VK_SUCCESS: already signaled\n", __func__);
@@ -3790,52 +3591,11 @@ public:
                 return VK_ERROR_OUT_OF_HOST_MEMORY;
             }
 
-            if (mFeatureInfo->hasVirtioGpuNativeSync) {
-#if !defined(HOST_BUILD) && defined(VK_USE_PLATFORM_ANDROID_KHR)
-                uint64_t hostFenceHandle = get_host_u64_VkFence(pGetFdInfo->fence);
-                uint32_t hostFenceHandleLo = (uint32_t)hostFenceHandle;
-                uint32_t hostFenceHandleHi = (uint32_t)(hostFenceHandle >> 32);
-
-                uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
-                uint32_t hostDeviceHandleLo = (uint32_t)hostDeviceHandle;
-                uint32_t hostDeviceHandleHi = (uint32_t)(hostFenceHandle >> 32);
-
-                #define VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD 0xa000
-
-                uint32_t cmdDwords[5] = {
-                    VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD,
-                    hostDeviceHandleLo,
-                    hostDeviceHandleHi,
-                    hostFenceHandleLo,
-                    hostFenceHandleHi,
-                };
-
-                drm_virtgpu_execbuffer execbuffer = {
-                    .flags = VIRTGPU_EXECBUF_FENCE_FD_OUT,
-                    .size = 5 * sizeof(uint32_t),
-                    .command = (uint64_t)(cmdDwords),
-                    .bo_handles = 0,
-                    .num_bo_handles = 0,
-                    .fence_fd = -1,
-                };
-
-                int res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
-                if (res) {
-                    ALOGE("%s: Failed to virtgpu execbuffer: sterror: %s errno: %d\n", __func__,
-                            strerror(errno), errno);
-                    abort();
-                }
-
-                *pFd = execbuffer.fence_fd;
-#endif
-            } else {
-                goldfish_sync_queue_work(
-                    mSyncDeviceFd,
-                    get_host_u64_VkFence(pGetFdInfo->fence) /* the handle */,
-                    GOLDFISH_SYNC_VULKAN_SEMAPHORE_SYNC /* thread handle (doubling as type field) */,
-                    pFd);
-            }
-
+            goldfish_sync_queue_work(
+                mSyncDeviceFd,
+                get_host_u64_VkFence(pGetFdInfo->fence) /* the handle */,
+                GOLDFISH_SYNC_VULKAN_SEMAPHORE_SYNC /* thread handle (doubling as type field) */,
+                pFd);
             // relinquish ownership
             info.syncFd = -1;
             ALOGV("%s: got fd: %d\n", __func__, *pFd);
@@ -3877,12 +3637,10 @@ public:
             }
         }
 
-        lock.unlock();
-
         if (fencesExternal.empty()) {
             // No need for work pool, just wait with host driver.
             return enc->vkWaitForFences(
-                device, fenceCount, pFences, waitAll, timeout, true /* do lock */);
+                device, fenceCount, pFences, waitAll, timeout);
         } else {
             // Depending on wait any or wait all,
             // schedule a wait group with waitAny/waitAll
@@ -3902,10 +3660,10 @@ public:
                 tasks.push_back([this,
                                  fencesNonExternal /* copy of vector */,
                                  device, waitAll, timeout] {
-                    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
+                    auto hostConn = mThreadingCallbacks.hostConnectionGetFunc();
+                    auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
                     ALOGV("%s: vkWaitForFences to host\n", __func__);
-                    vkEncoder->vkWaitForFences(device, fencesNonExternal.size(), fencesNonExternal.data(), waitAll, timeout, true /* do lock */);
+                    vkEncoder->vkWaitForFences(device, fencesNonExternal.size(), fencesNonExternal.data(), waitAll, timeout);
                 });
             }
 
@@ -3929,7 +3687,7 @@ public:
         }
 #else
         return enc->vkWaitForFences(
-            device, fenceCount, pFences, waitAll, timeout, true /* do lock */);
+            device, fenceCount, pFences, waitAll, timeout);
 #endif
     }
 
@@ -3944,7 +3702,7 @@ public:
         VkEncoder* enc = (VkEncoder*)context;
 
         VkResult res = enc->vkCreateDescriptorPool(
-            device, pCreateInfo, pAllocator, pDescriptorPool, true /* do lock */);
+            device, pCreateInfo, pAllocator, pDescriptorPool);
 
         if (res != VK_SUCCESS) return res;
 
@@ -3966,7 +3724,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator, true /* do lock */);
+        enc->vkDestroyDescriptorPool(device, descriptorPool, pAllocator);
     }
 
     VkResult on_vkResetDescriptorPool(
@@ -3978,7 +3736,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        VkResult res = enc->vkResetDescriptorPool(device, descriptorPool, flags, true /* do lock */);
+        VkResult res = enc->vkResetDescriptorPool(device, descriptorPool, flags);
 
         if (res != VK_SUCCESS) return res;
 
@@ -3996,7 +3754,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
 
-        VkResult res = enc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets, true /* do lock */);
+        VkResult res = enc->vkAllocateDescriptorSets(device, pAllocateInfo, pDescriptorSets);
 
         if (res != VK_SUCCESS) return res;
 
@@ -4039,7 +3797,7 @@ public:
         return enc->vkFreeDescriptorSets(
             device, descriptorPool,
             (uint32_t)toActuallyFree.size(),
-            toActuallyFree.data(), true /* do lock */);
+            toActuallyFree.data());
     }
 
     VkResult on_vkCreateDescriptorSetLayout(
@@ -4053,7 +3811,7 @@ public:
         VkEncoder* enc = (VkEncoder*)context;
 
         VkResult res = enc->vkCreateDescriptorSetLayout(
-            device, pCreateInfo, pAllocator, pSetLayout, true /* do lock */);
+            device, pCreateInfo, pAllocator, pSetLayout);
 
         if (res != VK_SUCCESS) return res;
 
@@ -4097,14 +3855,14 @@ public:
 
         enc->vkUpdateDescriptorSets(
             device, descriptorWriteCount, writesWithSuppressedSamplers.data(),
-            descriptorCopyCount, pDescriptorCopies, true /* do lock */);
+            descriptorCopyCount, pDescriptorCopies);
     }
 
     void on_vkDestroyImage(
         void* context,
         VkDevice device, VkImage image, const VkAllocationCallbacks *pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkDestroyImage(device, image, pAllocator, true /* do lock */);
+        enc->vkDestroyImage(device, image, pAllocator);
     }
 
     void setMemoryRequirementsForSysmemBackedImage(
@@ -4146,7 +3904,7 @@ public:
         VkEncoder* enc = (VkEncoder*)context;
 
         enc->vkGetImageMemoryRequirements(
-            device, image, pMemoryRequirements, true /* do lock */);
+            device, image, pMemoryRequirements);
 
         lock.lock();
 
@@ -4162,7 +3920,7 @@ public:
         VkMemoryRequirements2 *pMemoryRequirements) {
         VkEncoder* enc = (VkEncoder*)context;
         enc->vkGetImageMemoryRequirements2(
-            device, pInfo, pMemoryRequirements, true /* do lock */);
+            device, pInfo, pMemoryRequirements);
         transformImageMemoryRequirements2ForGuest(
             pInfo->image, pMemoryRequirements);
     }
@@ -4172,7 +3930,7 @@ public:
         VkMemoryRequirements2 *pMemoryRequirements) {
         VkEncoder* enc = (VkEncoder*)context;
         enc->vkGetImageMemoryRequirements2KHR(
-            device, pInfo, pMemoryRequirements, true /* do lock */);
+            device, pInfo, pMemoryRequirements);
         transformImageMemoryRequirements2ForGuest(
             pInfo->image, pMemoryRequirements);
     }
@@ -4182,21 +3940,21 @@ public:
         VkDevice device, VkImage image, VkDeviceMemory memory,
         VkDeviceSize memoryOffset) {
         VkEncoder* enc = (VkEncoder*)context;
-        return enc->vkBindImageMemory(device, image, memory, memoryOffset, true /* do lock */);
+        return enc->vkBindImageMemory(device, image, memory, memoryOffset);
     }
 
     VkResult on_vkBindImageMemory2(
         void* context, VkResult,
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
-        return enc->vkBindImageMemory2(device, bindingCount, pBindInfos, true /* do lock */);
+        return enc->vkBindImageMemory2(device, bindingCount, pBindInfos);
     }
 
     VkResult on_vkBindImageMemory2KHR(
         void* context, VkResult,
         VkDevice device, uint32_t bindingCount, const VkBindImageMemoryInfo* pBindInfos) {
         VkEncoder* enc = (VkEncoder*)context;
-        return enc->vkBindImageMemory2KHR(device, bindingCount, pBindInfos, true /* do lock */);
+        return enc->vkBindImageMemory2KHR(device, bindingCount, pBindInfos);
     }
 
     VkResult on_vkCreateBuffer(
@@ -4241,22 +3999,13 @@ public:
             }
 
             if (vmo && vmo->is_valid()) {
-                auto createParams =
-                    llcpp::fuchsia::hardware::goldfish::CreateBuffer2Params::Builder(
-                        std::make_unique<
-                            llcpp::fuchsia::hardware::goldfish::CreateBuffer2Params::Frame>())
-                        .set_size(std::make_unique<uint64_t>(pCreateInfo->size))
-                        .set_memory_property(std::make_unique<uint32_t>(
-                            llcpp::fuchsia::hardware::goldfish::MEMORY_PROPERTY_DEVICE_LOCAL))
-                        .build();
-
-                auto result =
-                    mControlDevice->CreateBuffer2(std::move(*vmo), std::move(createParams));
+                auto result = mControlDevice->CreateBuffer(std::move(*vmo),
+                                                           pCreateInfo->size);
                 if (!result.ok() ||
-                    (result.Unwrap()->result.is_err() != ZX_OK &&
-                     result.Unwrap()->result.err() != ZX_ERR_ALREADY_EXISTS)) {
-                    ALOGE("CreateBuffer2 failed: %d:%d", result.status(),
-                          GET_STATUS_SAFE(result, result.err()));
+                    (result.Unwrap()->res != ZX_OK &&
+                     result.Unwrap()->res != ZX_ERR_ALREADY_EXISTS)) {
+                    ALOGE("CreateBuffer failed: %d:%d", result.status(),
+                          GET_STATUS_SAFE(result, res));
                 }
                 isSysmemBackedMemory = true;
             }
@@ -4267,9 +4016,9 @@ public:
         VkMemoryRequirements memReqs;
 
         if (supportsCreateResourcesWithRequirements()) {
-            res = enc->vkCreateBufferWithRequirementsGOOGLE(device, pCreateInfo, pAllocator, pBuffer, &memReqs, true /* do lock */);
+            res = enc->vkCreateBufferWithRequirementsGOOGLE(device, pCreateInfo, pAllocator, pBuffer, &memReqs);
         } else {
-            res = enc->vkCreateBuffer(device, pCreateInfo, pAllocator, pBuffer, true /* do lock */);
+            res = enc->vkCreateBuffer(device, pCreateInfo, pAllocator, pBuffer);
         }
 
         if (res != VK_SUCCESS) return res;
@@ -4314,7 +4063,7 @@ public:
         void* context,
         VkDevice device, VkBuffer buffer, const VkAllocationCallbacks *pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkDestroyBuffer(device, buffer, pAllocator, true /* do lock */);
+        enc->vkDestroyBuffer(device, buffer, pAllocator);
     }
 
     void on_vkGetBufferMemoryRequirements(
@@ -4336,7 +4085,7 @@ public:
 
         VkEncoder* enc = (VkEncoder*)context;
         enc->vkGetBufferMemoryRequirements(
-            device, buffer, pMemoryRequirements, true /* do lock */);
+            device, buffer, pMemoryRequirements);
 
         lock.lock();
 
@@ -4350,7 +4099,7 @@ public:
         void* context, VkDevice device, const VkBufferMemoryRequirementsInfo2* pInfo,
         VkMemoryRequirements2* pMemoryRequirements) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkGetBufferMemoryRequirements2(device, pInfo, pMemoryRequirements, true /* do lock */);
+        enc->vkGetBufferMemoryRequirements2(device, pInfo, pMemoryRequirements);
         transformBufferMemoryRequirements2ForGuest(
             pInfo->buffer, pMemoryRequirements);
     }
@@ -4359,7 +4108,7 @@ public:
         void* context, VkDevice device, const VkBufferMemoryRequirementsInfo2* pInfo,
         VkMemoryRequirements2* pMemoryRequirements) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkGetBufferMemoryRequirements2KHR(device, pInfo, pMemoryRequirements, true /* do lock */);
+        enc->vkGetBufferMemoryRequirements2KHR(device, pInfo, pMemoryRequirements);
         transformBufferMemoryRequirements2ForGuest(
             pInfo->buffer, pMemoryRequirements);
     }
@@ -4369,7 +4118,7 @@ public:
         VkDevice device, VkBuffer buffer, VkDeviceMemory memory, VkDeviceSize memoryOffset) {
         VkEncoder *enc = (VkEncoder *)context;
         return enc->vkBindBufferMemory(
-            device, buffer, memory, memoryOffset, true /* do lock */);
+            device, buffer, memory, memoryOffset);
     }
 
     VkResult on_vkBindBufferMemory2(
@@ -4377,7 +4126,7 @@ public:
         VkDevice device, uint32_t bindInfoCount, const VkBindBufferMemoryInfo *pBindInfos) {
         VkEncoder *enc = (VkEncoder *)context;
         return enc->vkBindBufferMemory2(
-            device, bindInfoCount, pBindInfos, true /* do lock */);
+            device, bindInfoCount, pBindInfos);
     }
 
     VkResult on_vkBindBufferMemory2KHR(
@@ -4385,7 +4134,7 @@ public:
         VkDevice device, uint32_t bindInfoCount, const VkBindBufferMemoryInfo *pBindInfos) {
         VkEncoder *enc = (VkEncoder *)context;
         return enc->vkBindBufferMemory2KHR(
-            device, bindInfoCount, pBindInfos, true /* do lock */);
+            device, bindInfoCount, pBindInfos);
     }
 
     void ensureSyncDeviceFd() {
@@ -4433,7 +4182,7 @@ public:
         }
 #endif
         input_result = enc->vkCreateSemaphore(
-            device, &finalCreateInfo, pAllocator, pSemaphore, true /* do lock */);
+            device, &finalCreateInfo, pAllocator, pSemaphore);
 
         zx_handle_t event_handle = ZX_HANDLE_INVALID;
 
@@ -4452,62 +4201,20 @@ public:
 
         info.device = device;
         info.eventHandle = event_handle;
-#ifdef VK_PLATFORM_FUCHSIA
-        info.eventKoid = getEventKoid(info.eventHandle);
-#endif
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
         if (exportSyncFd) {
-            if (mFeatureInfo->hasVirtioGpuNativeSync) {
-#if !defined(HOST_BUILD)
-                uint64_t hostFenceHandle = get_host_u64_VkSemaphore(*pSemaphore);
-                uint32_t hostFenceHandleLo = (uint32_t)hostFenceHandle;
-                uint32_t hostFenceHandleHi = (uint32_t)(hostFenceHandle >> 32);
 
-                uint64_t hostDeviceHandle = get_host_u64_VkDevice(device);
-                uint32_t hostDeviceHandleLo = (uint32_t)hostDeviceHandle;
-                uint32_t hostDeviceHandleHi = (uint32_t)(hostFenceHandle >> 32);
+            ensureSyncDeviceFd();
 
-                #define VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD 0xa000
-
-                uint32_t cmdDwords[5] = {
-                    VIRTIO_GPU_NATIVE_SYNC_VULKAN_CREATE_EXPORT_FD,
-                    hostDeviceHandleLo,
-                    hostDeviceHandleHi,
-                    hostFenceHandleLo,
-                    hostFenceHandleHi,
-                };
-
-                drm_virtgpu_execbuffer execbuffer = {
-                    .flags = VIRTGPU_EXECBUF_FENCE_FD_OUT,
-                    .size = 5 * sizeof(uint32_t),
-                    .command = (uint64_t)(cmdDwords),
-                    .bo_handles = 0,
-                    .num_bo_handles = 0,
-                    .fence_fd = -1,
-                };
-
-                int res = drmIoctl(mRendernodeFd, DRM_IOCTL_VIRTGPU_EXECBUFFER, &execbuffer);
-                if (res) {
-                    ALOGE("%s: Failed to virtgpu execbuffer: sterror: %s errno: %d\n", __func__,
-                            strerror(errno), errno);
-                    abort();
-                }
-
-                info.syncFd = execbuffer.fence_fd;
-#endif
-            } else {
-                ensureSyncDeviceFd();
-
-                if (exportSyncFd) {
-                    int syncFd = -1;
-                    goldfish_sync_queue_work(
-                            mSyncDeviceFd,
-                            get_host_u64_VkSemaphore(*pSemaphore) /* the handle */,
-                            GOLDFISH_SYNC_VULKAN_SEMAPHORE_SYNC /* thread handle (doubling as type field) */,
-                            &syncFd);
-                    info.syncFd = syncFd;
-                }
+            if (exportSyncFd) {
+                int syncFd = -1;
+                goldfish_sync_queue_work(
+                    mSyncDeviceFd,
+                    get_host_u64_VkSemaphore(*pSemaphore) /* the handle */,
+                    GOLDFISH_SYNC_VULKAN_SEMAPHORE_SYNC /* thread handle (doubling as type field) */,
+                    &syncFd);
+                info.syncFd = syncFd;
             }
         }
 #endif
@@ -4519,7 +4226,7 @@ public:
         void* context,
         VkDevice device, VkSemaphore semaphore, const VkAllocationCallbacks *pAllocator) {
         VkEncoder* enc = (VkEncoder*)context;
-        enc->vkDestroySemaphore(device, semaphore, pAllocator, true /* do lock */);
+        enc->vkDestroySemaphore(device, semaphore, pAllocator);
     }
 
     // https://www.khronos.org/registry/vulkan/specs/1.0-extensions/html/vkspec.html#vkGetSemaphoreFdKHR
@@ -4545,7 +4252,7 @@ public:
         } else {
             // opaque fd
             int hostFd = 0;
-            VkResult result = enc->vkGetSemaphoreFdKHR(device, pGetFdInfo, &hostFd, true /* do lock */);
+            VkResult result = enc->vkGetSemaphoreFdKHR(device, pGetFdInfo, &hostFd);
             if (result != VK_SUCCESS) {
                 return result;
             }
@@ -4598,7 +4305,7 @@ public:
             read(fd, &hostFd, sizeof(hostFd));
             VkImportSemaphoreFdInfoKHR tmpInfo = *pImportSemaphoreFdInfo;
             tmpInfo.fd = hostFd;
-            VkResult result = enc->vkImportSemaphoreFdKHR(device, &tmpInfo, true /* do lock */);
+            VkResult result = enc->vkImportSemaphoreFdKHR(device, &tmpInfo);
             close(fd);
             return result;
         }
@@ -4611,77 +4318,14 @@ public:
 #endif
     }
 
-    void flushCommandBufferPendingCommandsBottomUp(void* context, VkQueue queue, const std::vector<VkCommandBuffer>& workingSet) {
-        if (workingSet.empty()) return;
-
-        std::vector<VkCommandBuffer> nextLevel;
-        for (auto commandBuffer : workingSet) {
-            struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-            forAllObjects(cb->subObjects, [&nextLevel](void* secondary) {
-                nextLevel.push_back((VkCommandBuffer)secondary);
-            });
-        }
-
-        flushCommandBufferPendingCommandsBottomUp(context, queue, nextLevel);
-
-        // After this point, everyone at the previous level has been flushed
-        for (auto cmdbuf : workingSet) {
-            struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(cmdbuf);
-
-            // There's no pending commands here, skip. (case 1)
-            if (!cb->privateStream) continue;
-
-            unsigned char* writtenPtr = 0;
-            size_t written = 0;
-            ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
-
-            // There's no pending commands here, skip. (case 2, stream created but no new recordings)
-            if (!written) continue;
-
-            // There are pending commands to flush.
-            VkEncoder* enc = (VkEncoder*)context;
-            enc->vkQueueFlushCommandsGOOGLE(queue, cmdbuf, written, (const void*)writtenPtr, true /* do lock */);
-
-            // Reset this stream.
-            ((CommandBufferStagingStream*)cb->privateStream)->reset();
-        }
-    }
-
-    // Unlike resetCommandBufferStagingInfo, this does not always erase its
-    // superObjects pointers because the command buffer has merely been
-    // submitted, not reset.
-    // However, if the command buffer was recorded with ONE_TIME_SUBMIT_BIT,
-    // then it will also reset its primaries.
-    void resetCommandBufferPendingTopology(VkCommandBuffer commandBuffer) {
-        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-        resetCommandBufferStagingInfo(commandBuffer, cb->flags & VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT);
-    }
-
-    void flushStagingStreams(void* context, VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits) {
-        std::vector<VkCommandBuffer> toFlush;
-        for (uint32_t i = 0; i < submitCount; ++i) {
-            for (uint32_t j = 0; j < pSubmits[i].commandBufferCount; ++j) {
-                toFlush.push_back(pSubmits[i].pCommandBuffers[j]);
-            }
-        }
-        flushCommandBufferPendingCommandsBottomUp(context, queue, toFlush);
-        for (auto cb : toFlush) {
-            resetCommandBufferPendingTopology(cb);
-        }
-    }
-
     VkResult on_vkQueueSubmit(
         void* context, VkResult input_result,
         VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits, VkFence fence) {
-        AEMU_SCOPED_TRACE("on_vkQueueSubmit");
-
-        // Send command buffers to the host here
-        flushStagingStreams(context, queue, submitCount, pSubmits);
 
         std::vector<VkSemaphore> pre_signal_semaphores;
         std::vector<zx_handle_t> pre_signal_events;
         std::vector<int> pre_signal_sync_fds;
-        std::vector<std::pair<zx_handle_t, zx_koid_t>> post_wait_events;
+        std::vector<zx_handle_t> post_wait_events;
         std::vector<int> post_wait_sync_fds;
 
         VkEncoder* enc = (VkEncoder*)context;
@@ -4713,19 +4357,7 @@ public:
                     auto& semInfo = it->second;
 #ifdef VK_USE_PLATFORM_FUCHSIA
                     if (semInfo.eventHandle) {
-                        post_wait_events.push_back(
-                            {semInfo.eventHandle, semInfo.eventKoid});
-#ifndef FUCHSIA_NO_TRACE
-                        if (semInfo.eventKoid != ZX_KOID_INVALID) {
-                            // TODO(fxbug.dev/66098): Remove the "semaphore"
-                            // FLOW_END events once it is removed from clients
-                            // (for example, gfx Engine).
-                            TRACE_FLOW_END("gfx", "semaphore",
-                                           semInfo.eventKoid);
-                            TRACE_FLOW_BEGIN("gfx", "goldfish_post_wait_event",
-                                             semInfo.eventKoid);
-                        }
-#endif
+                        post_wait_events.push_back(semInfo.eventHandle);
                     }
 #endif
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
@@ -4740,10 +4372,10 @@ public:
 
         if (pre_signal_semaphores.empty()) {
             if (supportsAsyncQueueSubmit()) {
-                enc->vkQueueSubmitAsyncGOOGLE(queue, submitCount, pSubmits, fence, true /* do lock */);
+                enc->vkQueueSubmitAsyncGOOGLE(queue, submitCount, pSubmits, fence);
                 input_result = VK_SUCCESS;
             } else {
-                input_result = enc->vkQueueSubmit(queue, submitCount, pSubmits, fence, true /* do lock */);
+                input_result = enc->vkQueueSubmit(queue, submitCount, pSubmits, fence);
                 if (input_result != VK_SUCCESS) return input_result;
             }
         } else {
@@ -4778,21 +4410,20 @@ public:
                 .waitSemaphoreCount = 0,
                 .pWaitSemaphores = nullptr,
                 .pWaitDstStageMask = nullptr,
-                .signalSemaphoreCount =
-                    static_cast<uint32_t>(pre_signal_semaphores.size()),
+                .signalSemaphoreCount = static_cast<uint32_t>(pre_signal_semaphores.size()),
                 .pSignalSemaphores = pre_signal_semaphores.data()};
 
             if (supportsAsyncQueueSubmit()) {
-                enc->vkQueueSubmitAsyncGOOGLE(queue, 1, &submit_info, VK_NULL_HANDLE, true /* do lock */);
+                enc->vkQueueSubmitAsyncGOOGLE(queue, 1, &submit_info, VK_NULL_HANDLE);
             } else {
-                enc->vkQueueSubmit(queue, 1, &submit_info, VK_NULL_HANDLE, true /* do lock */);
+                enc->vkQueueSubmit(queue, 1, &submit_info, VK_NULL_HANDLE);
             }
 
             if (supportsAsyncQueueSubmit()) {
-                enc->vkQueueSubmitAsyncGOOGLE(queue, submitCount, pSubmits, fence, true /* do lock */);
+                enc->vkQueueSubmitAsyncGOOGLE(queue, submitCount, pSubmits, fence);
                 input_result = VK_SUCCESS;
             } else {
-                input_result = enc->vkQueueSubmit(queue, submitCount, pSubmits, fence, true /* do lock */);
+                input_result = enc->vkQueueSubmit(queue, submitCount, pSubmits, fence);
                 if (input_result != VK_SUCCESS) return input_result;
             }
         }
@@ -4817,22 +4448,15 @@ public:
 
             std::vector<WorkPool::Task> tasks;
 
-            tasks.push_back([queue, externalFenceFdToSignal,
+            tasks.push_back([this, queue, externalFenceFdToSignal,
                              post_wait_events /* copy of zx handles */,
                              post_wait_sync_fds /* copy of sync fds */] {
-                auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-                auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
-                auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue, true /* do lock */);
+                auto hostConn = mThreadingCallbacks.hostConnectionGetFunc();
+                auto vkEncoder = mThreadingCallbacks.vkEncoderGetFunc(hostConn);
+                auto waitIdleRes = vkEncoder->vkQueueWaitIdle(queue);
 #ifdef VK_USE_PLATFORM_FUCHSIA
-                AEMU_SCOPED_TRACE("on_vkQueueSubmit::SignalSemaphores");
                 (void)externalFenceFdToSignal;
-                for (auto& [event, koid] : post_wait_events) {
-#ifndef FUCHSIA_NO_TRACE
-                    if (koid != ZX_KOID_INVALID) {
-                        TRACE_FLOW_END("gfx", "goldfish_post_wait_event", koid);
-                        TRACE_FLOW_BEGIN("gfx", "event_signal", koid);
-                    }
-#endif
+                for (auto& event : post_wait_events) {
                     zx_object_signal(event, 0, ZX_EVENT_SIGNALED);
                 }
 #endif
@@ -4869,7 +4493,7 @@ public:
 
         if (toWait.empty()) {
             ALOGV("%s: No queue-specific work pool items\n", __func__);
-            return enc->vkQueueWaitIdle(queue, true /* do lock */);
+            return enc->vkQueueWaitIdle(queue);
         }
 
         for (auto handle : toWait) {
@@ -4879,7 +4503,7 @@ public:
         }
 
         // now done waiting, get the host's opinion
-        return enc->vkQueueWaitIdle(queue, true /* do lock */);
+        return enc->vkQueueWaitIdle(queue);
     }
 
     void unwrap_VkNativeBufferANDROID(
@@ -4907,7 +4531,7 @@ public:
         }
 
         *(uint32_t*)(nativeInfoOut->handle) =
-            ResourceTracker::threadingCallbacks.hostConnectionGetFunc()->
+            mThreadingCallbacks.hostConnectionGetFunc()->
                 grallocHelper()->getHostHandle(
                     (const native_handle_t*)nativeInfo->handle);
     }
@@ -5045,18 +4669,27 @@ public:
 
         auto& info = it->second;
 
+        size_t imageInfosNeeded = 0;
+        size_t bufferInfosNeeded = 0;
+        size_t bufferViewsNeeded = 0;
+
         for (uint32_t i = 0; i < pCreateInfo->descriptorUpdateEntryCount; ++i) {
             const auto& entry = pCreateInfo->pDescriptorUpdateEntries[i];
             uint32_t descCount = entry.descriptorCount;
             VkDescriptorType descType = entry.descriptorType;
-            ++info.templateEntryCount;
+
+            info.templateEntries.push_back(entry);
+
             for (uint32_t j = 0; j < descCount; ++j) {
                 if (isDescriptorTypeImageInfo(descType)) {
-                    ++info.imageInfoCount;
+                    ++imageInfosNeeded;
+                    info.imageInfoEntryIndices.push_back(i);
                 } else if (isDescriptorTypeBufferInfo(descType)) {
-                    ++info.bufferInfoCount;
+                    ++bufferInfosNeeded;
+                    info.bufferInfoEntryIndices.push_back(i);
                 } else if (isDescriptorTypeBufferView(descType)) {
-                    ++info.bufferViewCount;
+                    ++bufferViewsNeeded;
+                    info.bufferViewEntryIndices.push_back(i);
                 } else {
                     ALOGE("%s: FATAL: Unknown descriptor type %d\n", __func__, descType);
                     abort();
@@ -5064,51 +4697,10 @@ public:
             }
         }
 
-        if (info.templateEntryCount)
-            info.templateEntries = new VkDescriptorUpdateTemplateEntry[info.templateEntryCount];
-
-        if (info.imageInfoCount) {
-            info.imageInfoIndices = new uint32_t[info.imageInfoCount];
-            info.imageInfos = new VkDescriptorImageInfo[info.imageInfoCount];
-        }
-
-        if (info.bufferInfoCount) {
-            info.bufferInfoIndices = new uint32_t[info.bufferInfoCount];
-            info.bufferInfos = new VkDescriptorBufferInfo[info.bufferInfoCount];
-        }
-
-        if (info.bufferViewCount) {
-            info.bufferViewIndices = new uint32_t[info.bufferViewCount];
-            info.bufferViews = new VkBufferView[info.bufferViewCount];
-        }
-
-        uint32_t imageInfoIndex = 0;
-        uint32_t bufferInfoIndex = 0;
-        uint32_t bufferViewIndex = 0;
-
-        for (uint32_t i = 0; i < pCreateInfo->descriptorUpdateEntryCount; ++i) {
-            const auto& entry = pCreateInfo->pDescriptorUpdateEntries[i];
-            uint32_t descCount = entry.descriptorCount;
-            VkDescriptorType descType = entry.descriptorType;
-
-            info.templateEntries[i] = entry;
-
-            for (uint32_t j = 0; j < descCount; ++j) {
-                if (isDescriptorTypeImageInfo(descType)) {
-                    info.imageInfoIndices[imageInfoIndex] = i;
-                    ++imageInfoIndex;
-                } else if (isDescriptorTypeBufferInfo(descType)) {
-                    info.bufferInfoIndices[bufferInfoIndex] = i;
-                    ++bufferInfoIndex;
-                } else if (isDescriptorTypeBufferView(descType)) {
-                    info.bufferViewIndices[bufferViewIndex] = i;
-                    ++bufferViewIndex;
-                } else {
-                    ALOGE("%s: FATAL: Unknown descriptor type %d\n", __func__, descType);
-                    abort();
-                }
-            }
-        }
+        // To be filled in later (our flat structure)
+        info.imageInfos.resize(imageInfosNeeded);
+        info.bufferInfos.resize(bufferInfosNeeded);
+        info.bufferViews.resize(bufferViewsNeeded);
 
         return VK_SUCCESS;
     }
@@ -5157,7 +4749,6 @@ public:
         uint8_t* userBuffer = (uint8_t*)pData;
         if (!userBuffer) return;
 
-        // TODO: Make this thread safe
         AutoLock lock(mLock);
 
         auto it = info_VkDescriptorUpdateTemplate.find(descriptorUpdateTemplate);
@@ -5167,27 +4758,11 @@ public:
 
         auto& info = it->second;
 
-        uint32_t templateEntryCount = info.templateEntryCount;
-        VkDescriptorUpdateTemplateEntry* templateEntries = info.templateEntries;
-
-        uint32_t imageInfoCount = info.imageInfoCount;
-        uint32_t bufferInfoCount = info.bufferInfoCount;
-        uint32_t bufferViewCount = info.bufferViewCount;
-        uint32_t* imageInfoIndices = info.imageInfoIndices;
-        uint32_t* bufferInfoIndices = info.bufferInfoIndices;
-        uint32_t* bufferViewIndices = info.bufferViewIndices;
-        VkDescriptorImageInfo* imageInfos = info.imageInfos;
-        VkDescriptorBufferInfo* bufferInfos = info.bufferInfos;
-        VkBufferView* bufferViews = info.bufferViews;
-
-        lock.unlock();
-
         size_t currImageInfoOffset = 0;
         size_t currBufferInfoOffset = 0;
         size_t currBufferViewOffset = 0;
 
-        for (uint32_t i = 0; i < templateEntryCount; ++i) {
-            const auto& entry = templateEntries[i];
+        for (const auto& entry : info.templateEntries) {
             VkDescriptorType descType = entry.descriptorType;
 
             auto offset = entry.offset;
@@ -5198,7 +4773,7 @@ public:
             if (isDescriptorTypeImageInfo(descType)) {
                 if (!stride) stride = sizeof(VkDescriptorImageInfo);
                 for (uint32_t j = 0; j < descCount; ++j) {
-                    memcpy(((uint8_t*)imageInfos) + currImageInfoOffset,
+                    memcpy(((uint8_t*)info.imageInfos.data()) + currImageInfoOffset,
                            userBuffer + offset + j * stride,
                            sizeof(VkDescriptorImageInfo));
                     currImageInfoOffset += sizeof(VkDescriptorImageInfo);
@@ -5206,7 +4781,7 @@ public:
             } else if (isDescriptorTypeBufferInfo(descType)) {
                 if (!stride) stride = sizeof(VkDescriptorBufferInfo);
                 for (uint32_t j = 0; j < descCount; ++j) {
-                    memcpy(((uint8_t*)bufferInfos) + currBufferInfoOffset,
+                    memcpy(((uint8_t*)info.bufferInfos.data()) + currBufferInfoOffset,
                            userBuffer + offset + j * stride,
                            sizeof(VkDescriptorBufferInfo));
                     currBufferInfoOffset += sizeof(VkDescriptorBufferInfo);
@@ -5214,7 +4789,7 @@ public:
             } else if (isDescriptorTypeBufferView(descType)) {
                 if (!stride) stride = sizeof(VkBufferView);
                 for (uint32_t j = 0; j < descCount; ++j) {
-                    memcpy(((uint8_t*)bufferViews) + currBufferViewOffset,
+                    memcpy(((uint8_t*)info.bufferViews.data()) + currBufferViewOffset,
                            userBuffer + offset + j * stride,
                            sizeof(VkBufferView));
                     currBufferViewOffset += sizeof(VkBufferView);
@@ -5229,16 +4804,15 @@ public:
             device,
             descriptorSet,
             descriptorUpdateTemplate,
-            imageInfoCount,
-            bufferInfoCount,
-            bufferViewCount,
-            imageInfoIndices,
-            bufferInfoIndices,
-            bufferViewIndices,
-            imageInfos,
-            bufferInfos,
-            bufferViews,
-            true /* do lock */);
+            (uint32_t)info.imageInfos.size(),
+            (uint32_t)info.bufferInfos.size(),
+            (uint32_t)info.bufferViews.size(),
+            info.imageInfoEntryIndices.data(),
+            info.bufferInfoEntryIndices.data(),
+            info.bufferViewEntryIndices.data(),
+            info.imageInfos.data(),
+            info.bufferInfos.data(),
+            info.bufferViews.data());
     }
 
     VkResult on_vkGetPhysicalDeviceImageFormatProperties2_common(
@@ -5266,20 +4840,6 @@ public:
             VK_FORMAT_R8G8B8A8_SNORM,
             VK_FORMAT_R8G8B8A8_SSCALED,
             VK_FORMAT_R8G8B8A8_USCALED,
-            VK_FORMAT_R8_UNORM,
-            VK_FORMAT_R8_UINT,
-            VK_FORMAT_R8_USCALED,
-            VK_FORMAT_R8_SNORM,
-            VK_FORMAT_R8_SINT,
-            VK_FORMAT_R8_SSCALED,
-            VK_FORMAT_R8_SRGB,
-            VK_FORMAT_R8G8_UNORM,
-            VK_FORMAT_R8G8_UINT,
-            VK_FORMAT_R8G8_USCALED,
-            VK_FORMAT_R8G8_SNORM,
-            VK_FORMAT_R8G8_SINT,
-            VK_FORMAT_R8G8_SSCALED,
-            VK_FORMAT_R8G8_SRGB,
         };
 
         VkExternalImageFormatProperties* ext_img_properties =
@@ -5302,25 +4862,14 @@ public:
         if (isKhr) {
             hostRes = enc->vkGetPhysicalDeviceImageFormatProperties2KHR(
                 physicalDevice, pImageFormatInfo,
-                pImageFormatProperties, true /* do lock */);
+                pImageFormatProperties);
         } else {
             hostRes = enc->vkGetPhysicalDeviceImageFormatProperties2(
                 physicalDevice, pImageFormatInfo,
-                pImageFormatProperties, true /* do lock */);
+                pImageFormatProperties);
         }
 
         if (hostRes != VK_SUCCESS) return hostRes;
-
-#ifdef VK_USE_PLATFORM_FUCHSIA
-        if (ext_img_properties) {
-            ext_img_properties->externalMemoryProperties = {
-                .externalMemoryFeatures = VK_EXTERNAL_MEMORY_FEATURE_EXPORTABLE_BIT |
-                                          VK_EXTERNAL_MEMORY_FEATURE_IMPORTABLE_BIT,
-                .exportFromImportedHandleTypes = VK_EXTERNAL_MEMORY_HANDLE_TYPE_TEMP_ZIRCON_VMO_BIT_FUCHSIA,
-                .compatibleHandleTypes = VK_EXTERNAL_MEMORY_HANDLE_TYPE_TEMP_ZIRCON_VMO_BIT_FUCHSIA,
-            };
-        }
-#endif
 
         if (output_ahw_usage) {
             output_ahw_usage->androidHardwareBufferUsage =
@@ -5357,7 +4906,7 @@ public:
         auto& callbacks = mEncoderCleanupCallbacks[encoder];
         callbacks[object] = callback;
     }
-
+    
     void unregisterEncoderCleanupCallback(const VkEncoder* encoder, void* object) {
         AutoLock lock(mLock);
         mEncoderCleanupCallbacks[encoder].erase(object);
@@ -5378,28 +4927,45 @@ public:
     }
 
     uint32_t syncEncodersForCommandBuffer(VkCommandBuffer commandBuffer, VkEncoder* currentEncoder) {
-        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-        if (!cb) return 0;
+        AutoLock lock(mLock);
 
-        auto lastEncoder = cb->lastUsedEncoder;
+        auto it = info_VkCommandBuffer.find(commandBuffer);
+        if (it == info_VkCommandBuffer.end()) return 0;
 
-        if (lastEncoder == currentEncoder) return 0;
+        auto& info = it->second;
 
         currentEncoder->incRef();
 
-        cb->lastUsedEncoder = currentEncoder;
-
+        auto lastEncoder = info.lastUsedEncoder;
+        info.lastUsedEncoder = currentEncoder;
         if (!lastEncoder) return 0;
+        auto oldSeq = info.sequenceNumber;
+        bool lookupAgain = false;
 
-        auto oldSeq = cb->sequenceNumber;
-        cb->sequenceNumber += 2;
-        lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1, true /* do lock */);
-        lastEncoder->flush();
-        currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2, true /* do lock */);
+        if (lastEncoder != currentEncoder) {
+            info.sequenceNumber += 2;
+            lookupAgain = true;
+            lock.unlock();
+
+            lastEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, false, oldSeq + 1);
+            lastEncoder->flush();
+
+            currentEncoder->vkCommandBufferHostSyncGOOGLE(commandBuffer, true, oldSeq + 2);
+
+            lock.lock();
+        }
 
         if (lastEncoder->decRef()) {
-            cb->lastUsedEncoder = nullptr;
+            if (lookupAgain) {
+                auto it2 = info_VkCommandBuffer.find(commandBuffer);
+                if (it2 == info_VkCommandBuffer.end()) return 0;
+                auto& info2 = it2->second;
+                info2.lastUsedEncoder = nullptr;
+            } else {
+                info.lastUsedEncoder = nullptr;
+            }
         }
+
         return 0;
     }
 
@@ -5408,27 +4974,42 @@ public:
             return 0;
         }
 
-        struct goldfish_VkQueue* q = as_goldfish_VkQueue(queue);
-        if (!q) return 0;
+        AutoLock lock(mLock);
 
-        auto lastEncoder = q->lastUsedEncoder;
+        auto it = info_VkQueue.find(queue);
+        if (it == info_VkQueue.end()) return 0;
 
-        if (lastEncoder == currentEncoder) return 0;
+        auto& info = it->second;
 
         currentEncoder->incRef();
 
-        q->lastUsedEncoder = currentEncoder;
-
+        auto lastEncoder = info.lastUsedEncoder;
+        info.lastUsedEncoder = currentEncoder;
         if (!lastEncoder) return 0;
+        auto oldSeq = info.sequenceNumber;
+        bool lookupAgain = false;
 
-        auto oldSeq = q->sequenceNumber;
-        q->sequenceNumber += 2;
-        lastEncoder->vkQueueHostSyncGOOGLE(queue, false, oldSeq + 1, true /* do lock */);
-        lastEncoder->flush();
-        currentEncoder->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2, true /* do lock */);
+        if (lastEncoder != currentEncoder) {
+            info.sequenceNumber += 2;
+            lookupAgain = true;
+            lock.unlock();
+
+            lastEncoder->vkQueueHostSyncGOOGLE(queue, false, oldSeq + 1);
+            lastEncoder->flush();
+            currentEncoder->vkQueueHostSyncGOOGLE(queue, true, oldSeq + 2);
+
+            lock.lock();
+        }
 
         if (lastEncoder->decRef()) {
-            q->lastUsedEncoder = nullptr;
+            if (lookupAgain) {
+                auto it2 = info_VkQueue.find(queue);
+                if (it2 == info_VkQueue.end()) return 0;
+                auto& info2 = it2->second;
+                info2.lastUsedEncoder = nullptr;
+            } else {
+                info.lastUsedEncoder = nullptr;
+            }
         }
 
         return 0;
@@ -5439,21 +5020,14 @@ public:
         VkCommandBuffer commandBuffer,
         const VkCommandBufferBeginInfo* pBeginInfo) {
 
-        (void)context;
-
-        resetCommandBufferStagingInfo(commandBuffer, true /* also reset primaries */);
-
-        VkEncoder* enc = ResourceTracker::getCommandBufferEncoder(commandBuffer);
+        VkEncoder* enc = (VkEncoder*)context;
         (void)input_result;
 
-        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-        cb->flags = pBeginInfo->flags;
-
         if (!supportsDeferredCommands()) {
-            return enc->vkBeginCommandBuffer(commandBuffer, pBeginInfo, true /* do lock */);
+            return enc->vkBeginCommandBuffer(commandBuffer, pBeginInfo);
         }
 
-        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo, true /* do lock */);
+        enc->vkBeginCommandBufferAsyncGOOGLE(commandBuffer, pBeginInfo);
 
         return VK_SUCCESS;
     }
@@ -5466,10 +5040,10 @@ public:
         (void)input_result;
 
         if (!supportsDeferredCommands()) {
-            return enc->vkEndCommandBuffer(commandBuffer, true /* do lock */);
+            return enc->vkEndCommandBuffer(commandBuffer);
         }
 
-        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer, true /* do lock */);
+        enc->vkEndCommandBufferAsyncGOOGLE(commandBuffer);
 
         return VK_SUCCESS;
     }
@@ -5479,16 +5053,14 @@ public:
         VkCommandBuffer commandBuffer,
         VkCommandBufferResetFlags flags) {
 
-        resetCommandBufferStagingInfo(commandBuffer, true /* also reset primaries */);
-
         VkEncoder* enc = (VkEncoder*)context;
         (void)input_result;
 
         if (!supportsDeferredCommands()) {
-            return enc->vkResetCommandBuffer(commandBuffer, flags, true /* do lock */);
+            return enc->vkResetCommandBuffer(commandBuffer, flags);
         }
 
-        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags, true /* do lock */);
+        enc->vkResetCommandBufferAsyncGOOGLE(commandBuffer, flags);
         return VK_SUCCESS;
     }
 
@@ -5515,30 +5087,7 @@ public:
         }
 #endif
 
-        return enc->vkCreateImageView(device, &localCreateInfo, pAllocator, pView, true /* do lock */);
-    }
-
-    void on_vkCmdExecuteCommands(
-        void* context,
-        VkCommandBuffer commandBuffer,
-        uint32_t commandBufferCount,
-        const VkCommandBuffer* pCommandBuffers) {
-
-        VkEncoder* enc = (VkEncoder*)context;
-
-        if (!mFeatureInfo->hasVulkanQueueSubmitWithCommands) {
-            enc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers, true /* do lock */);
-            return;
-        }
-
-        struct goldfish_VkCommandBuffer* primary = as_goldfish_VkCommandBuffer(commandBuffer);
-        for (uint32_t i = 0; i < commandBufferCount; ++i) {
-            struct goldfish_VkCommandBuffer* secondary = as_goldfish_VkCommandBuffer(pCommandBuffers[i]);
-            appendObject(&secondary->superObjects, primary);
-            appendObject(&primary->subObjects, secondary);
-        }
-
-        enc->vkCmdExecuteCommands(commandBuffer, commandBufferCount, pCommandBuffers, true /* do lock */);
+        return enc->vkCreateImageView(device, &localCreateInfo, pAllocator, pView);
     }
 
     uint32_t getApiVersionFromInstance(VkInstance instance) const {
@@ -5586,73 +5135,12 @@ public:
                it->second.enabledExtensions.end();
     }
 
-    // Resets staging stream for this command buffer and primary command buffers
-    // where this command buffer has been recorded.
-    void resetCommandBufferStagingInfo(VkCommandBuffer commandBuffer, bool alsoResetPrimaries) {
-        struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-        if (!cb) {
-            return;
-        }
-        if (cb->privateEncoder) {
-            sStaging.pushStaging((CommandBufferStagingStream*)cb->privateStream, cb->privateEncoder);
-            cb->privateEncoder = nullptr;
-            cb->privateStream = nullptr;
-        }
-
-        if (alsoResetPrimaries) {
-            forAllObjects(cb->superObjects, [this, alsoResetPrimaries](void* obj) {
-                VkCommandBuffer superCommandBuffer = (VkCommandBuffer)obj;
-                struct goldfish_VkCommandBuffer* superCb = as_goldfish_VkCommandBuffer(superCommandBuffer);
-                this->resetCommandBufferStagingInfo(superCommandBuffer, alsoResetPrimaries);
-            });
-            eraseObjects(&cb->superObjects);
-        }
-
-        forAllObjects(cb->subObjects, [cb](void* obj) {
-            VkCommandBuffer subCommandBuffer = (VkCommandBuffer)obj;
-            struct goldfish_VkCommandBuffer* subCb = as_goldfish_VkCommandBuffer(subCommandBuffer);
-            // We don't do resetCommandBufferStagingInfo(subCommandBuffer)
-            // since the user still might have submittable stuff pending there.
-            eraseObject(&subCb->superObjects, (void*)cb);
-        });
-
-        eraseObjects(&cb->subObjects);
-    }
-
-    void resetCommandPoolStagingInfo(VkCommandPool commandPool) {
-        struct goldfish_VkCommandPool* p = as_goldfish_VkCommandPool(commandPool);
-
-        if (!p) return;
-
-        forAllObjects(p->subObjects, [this](void* commandBuffer) {
-            this->resetCommandBufferStagingInfo((VkCommandBuffer)commandBuffer, true /* also reset primaries */);
-        });
-    }
-
-    void addToCommandPool(VkCommandPool commandPool,
-                          uint32_t commandBufferCount,
-                          VkCommandBuffer* pCommandBuffers) {
-        for (uint32_t i = 0; i < commandBufferCount; ++i) {
-            struct goldfish_VkCommandPool* p = as_goldfish_VkCommandPool(commandPool);
-            struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(pCommandBuffers[i]);
-            appendObject(&p->subObjects, (void*)(pCommandBuffers[i]));
-            appendObject(&cb->poolObjects, (void*)commandPool);
-        }
-    }
-
-    void clearCommandPool(VkCommandPool commandPool) {
-        resetCommandPoolStagingInfo(commandPool);
-        struct goldfish_VkCommandPool* p = as_goldfish_VkCommandPool(commandPool);
-        forAllObjects(p->subObjects, [this](void* commandBuffer) {
-            this->unregister_VkCommandBuffer((VkCommandBuffer)commandBuffer);
-        });
-        eraseObjects(&p->subObjects);
-    }
-
 private:
     mutable Lock mLock;
     HostVisibleMemoryVirtualizationInfo mHostVisibleMemoryVirtInfo;
     std::unique_ptr<EmulatorFeatureInfo> mFeatureInfo;
+    ResourceTracker::ThreadingCallbacks mThreadingCallbacks;
+    uint32_t mStreamFeatureBits = 0;
     std::unique_ptr<GoldfishAddressSpaceBlockProvider> mGoldfishAddressSpaceBlockProvider;
 
     std::vector<VkExtensionProperties> mHostInstanceExtensions;
@@ -5766,65 +5254,6 @@ bool ResourceTracker::hasInstanceExtension(VkInstance instance, const std::strin
 }
 bool ResourceTracker::hasDeviceExtension(VkDevice device, const std::string &name) const {
     return mImpl->hasDeviceExtension(device, name);
-}
-void ResourceTracker::addToCommandPool(VkCommandPool commandPool,
-                      uint32_t commandBufferCount,
-                      VkCommandBuffer* pCommandBuffers) {
-    mImpl->addToCommandPool(commandPool, commandBufferCount, pCommandBuffers);
-}
-void ResourceTracker::resetCommandPoolStagingInfo(VkCommandPool commandPool) {
-    mImpl->resetCommandPoolStagingInfo(commandPool);
-}
-
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getCommandBufferEncoder(VkCommandBuffer commandBuffer) {
-    if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
-        auto enc = ResourceTracker::getThreadLocalEncoder();
-        ResourceTracker::get()->syncEncodersForCommandBuffer(commandBuffer, enc);
-        return enc;
-    }
-
-    struct goldfish_VkCommandBuffer* cb = as_goldfish_VkCommandBuffer(commandBuffer);
-    if (!cb->privateEncoder) {
-        sStaging.popStaging((CommandBufferStagingStream**)&cb->privateStream, &cb->privateEncoder);
-    }
-    uint8_t* writtenPtr; size_t written;
-    ((CommandBufferStagingStream*)cb->privateStream)->getWritten(&writtenPtr, &written);
-    return cb->privateEncoder;
-}
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getQueueEncoder(VkQueue queue) {
-    auto enc = ResourceTracker::getThreadLocalEncoder();
-    if (!(ResourceTracker::streamFeatureBits & VULKAN_STREAM_FEATURE_QUEUE_SUBMIT_WITH_COMMANDS_BIT)) {
-        ResourceTracker::get()->syncEncodersForQueue(queue, enc);
-    }
-    return enc;
-}
-
-// static
-__attribute__((always_inline)) VkEncoder* ResourceTracker::getThreadLocalEncoder() {
-    auto hostConn = ResourceTracker::threadingCallbacks.hostConnectionGetFunc();
-    auto vkEncoder = ResourceTracker::threadingCallbacks.vkEncoderGetFunc(hostConn);
-    return vkEncoder;
-}
-
-// static
-void ResourceTracker::setSeqnoPtr(uint32_t* seqnoptr) {
-    sSeqnoPtr = seqnoptr;
-}
-
-// static
-__attribute__((always_inline)) uint32_t ResourceTracker::nextSeqno() {
-    uint32_t res = __atomic_add_fetch(sSeqnoPtr, 1, __ATOMIC_SEQ_CST);
-    return res;
-}
-
-// static
-__attribute__((always_inline)) uint32_t ResourceTracker::getSeqno() {
-    uint32_t res = __atomic_load_n(sSeqnoPtr, __ATOMIC_SEQ_CST);
-    return res;
 }
 
 VkResult ResourceTracker::on_vkEnumerateInstanceExtensionProperties(
@@ -6571,15 +6000,6 @@ VkResult ResourceTracker::on_vkCreateImageView(
     VkImageView* pView) {
     return mImpl->on_vkCreateImageView(
         context, input_result, device, pCreateInfo, pAllocator, pView);
-}
-
-void ResourceTracker::on_vkCmdExecuteCommands(
-    void* context,
-    VkCommandBuffer commandBuffer,
-    uint32_t commandBufferCount,
-    const VkCommandBuffer* pCommandBuffers) {
-    mImpl->on_vkCmdExecuteCommands(
-        context, commandBuffer, commandBufferCount, pCommandBuffers);
 }
 
 void ResourceTracker::deviceMemoryTransform_tohost(
