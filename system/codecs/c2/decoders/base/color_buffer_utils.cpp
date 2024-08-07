@@ -19,7 +19,6 @@
 #include <android-base/strings.h>
 #include <log/log.h>
 #include <gralloc_cb_bp.h>
-#include <cb_handle_30.h>
 #include <xf86drm.h>
 
 #include <C2AllocatorGralloc.h>
@@ -126,7 +125,7 @@ uint64_t getClientUsage(const std::shared_ptr<C2BlockPool> &pool) {
       auto myc2Handle = myOutBlock->handle();
       native_handle_t *mygrallocHandle =
       android::UnwrapNativeCodec2GrallocHandle(myc2Handle);
-      cb_handle_30_t* mycb = (cb_handle_30_t*)(mygrallocHandle);
+      cb_handle_t* mycb = (cb_handle_t*)(mygrallocHandle);
       ALOGV("%s %s %d: client usage 0x%x", __FILE__, __func__, __LINE__, mycb->usage);
       return mycb->usage;
 }
