@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b3137b_f2b5d2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113708
+      },
+      "writtenOn": "2024-08-07T22:07:58Z",
+      "side": 1,
+      "message": "This check looks correct to me, unless I\u0027m completely losing my mind. Suspect the test setup is wrong somehow, or CF isn\u0027t being checked for properly.",
+      "revId": "4efae62e0cab038aa409207920fc559bf9db4511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
