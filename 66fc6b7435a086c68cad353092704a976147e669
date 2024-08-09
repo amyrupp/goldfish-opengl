@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae72b44_839fdec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-08-09T14:48:43Z",
+      "side": 1,
+      "message": "No, the breakage pointed is on CF and this change does not affect CF.",
+      "revId": "66fc6b7435a086c68cad353092704a976147e669",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
