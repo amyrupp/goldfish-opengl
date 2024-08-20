@@ -22,6 +22,9 @@ cc_library_shared {
     name: "gralloc.goldfish",
     vendor: true,
     relative_install_path: "hw",
+    defaults: [
+        "libgfxstream_guest_cc_defaults",
+    ],
     shared_libs: [
         "libcutils",
         "libdl",
@@ -39,9 +42,8 @@ cc_library_shared {
     cflags: [
         "-DVIRTIO_GPU",
         "-DLOG_TAG=\"gralloc_goldfish\"",
-        "-Wno-gnu-designator",
         "-Wno-missing-field-initializers",
-        "-Wno-unused-parameter",
+        "-Wno-gnu-designator"
     ],
     srcs: [
         "gralloc_old.cpp",
@@ -52,6 +54,9 @@ cc_library_shared {
     name: "gralloc.ranchu",
     vendor: true,
     relative_install_path: "hw",
+    defaults: [
+        "libgfxstream_guest_cc_defaults",
+    ],
     shared_libs: [
         "libcutils",
         "libdl",
@@ -69,8 +74,8 @@ cc_library_shared {
     cflags: [
         "-DVIRTIO_GPU",
         "-DLOG_TAG=\"gralloc_ranchu\"",
-        "-Wno-gnu-designator",
-        "-Wno-unused-parameter",
+        "-Wno-missing-field-initializers",
+        "-Wno-gnu-designator"
     ],
     srcs: [
         "gralloc_old.cpp",
