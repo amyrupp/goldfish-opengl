@@ -77,6 +77,8 @@ inline ndk::ScopedAStatus ToBinderStatus(HWC3::Error error) {
     return ndk::ScopedAStatus::ok();
 }
 
+constexpr int32_t HertzToPeriodNanos(uint32_t hertz) { return 1000 * 1000 * 1000 / hertz; }
+
 }  // namespace aidl::android::hardware::graphics::composer3::impl
 
 #endif
