@@ -89,7 +89,7 @@ HWC3::Error DrmClient::init() {
     }
 
     {
-        AutoWriteLock lock(mDisplaysMutex);
+        AutoWriteLock lock(mMutex);
         bool success = loadDrmDisplays();
         if (success) {
             DEBUG_LOG("%s: Successfully initialized DRM backend", __FUNCTION__);
@@ -113,7 +113,7 @@ HWC3::Error DrmClient::init() {
 HWC3::Error DrmClient::getDisplayConfigs(std::vector<DisplayConfig>* configs) const {
     DEBUG_LOG("%s", __FUNCTION__);
 
-    AutoReadLock lock(mDisplaysMutex);
+    AutoReadLock lock(mMutex);
 
     configs->clear();
 
@@ -136,11 +136,13 @@ HWC3::Error DrmClient::getDisplayConfigs(std::vector<DisplayConfig>* configs) co
 }
 
 HWC3::Error DrmClient::registerOnHotplugCallback(const HotplugCallback& cb) {
+    AutoWriteLock lock(mMutex);
     mHotplugCallback = cb;
     return HWC3::Error::None;
 }
 
 HWC3::Error DrmClient::unregisterOnHotplugCallback() {
+    AutoWriteLock lock(mMutex);
     mHotplugCallback.reset();
     return HWC3::Error::None;
 }
@@ -306,7 +308,7 @@ bool DrmClient::handleHotplug() {
     std::vector<HotplugToReport> hotplugs;
 
     {
-        AutoWriteLock lock(mDisplaysMutex);
+        AutoWriteLock lock(mMutex);
 
         for (auto& display : mDisplays) {
             auto change = display->checkAndHandleHotplug(mFd);
@@ -327,6 +329,7 @@ bool DrmClient::handleHotplug() {
     }
 
     for (const auto& hotplug : hotplugs) {
+        AutoReadLock lock(mMutex);
         if (mHotplugCallback) {
             (*mHotplugCallback)(hotplug.connected,  //
                                 hotplug.id,         //
@@ -351,12 +354,12 @@ std::tuple<HWC3::Error, ::android::base::unique_fd> DrmClient::flushToDisplay(
         return std::make_tuple(HWC3::Error::NoResources, ::android::base::unique_fd());
     }
 
-    AutoReadLock lock(mDisplaysMutex);
+    AutoReadLock lock(mMutex);
     return mDisplays[displayId]->flush(mFd, inSyncFd, buffer);
 }
 
 std::optional<std::vector<uint8_t>> DrmClient::getEdid(uint32_t displayId) {
-    AutoReadLock lock(mDisplaysMutex);
+    AutoReadLock lock(mMutex);
 
     if (displayId >= mDisplays.size()) {
         DEBUG_LOG("%s: invalid display:%" PRIu32, __FUNCTION__, displayId);

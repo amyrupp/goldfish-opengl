@@ -100,9 +100,9 @@ class DrmClient {
     // Drm device.
     ::android::base::unique_fd mFd;
 
-    mutable ::gfxstream::guest::ReadWriteLock mDisplaysMutex;
+    // Protect both mDisplays and mHotplugCallback.
+    mutable ::gfxstream::guest::ReadWriteLock mMutex;
     std::vector<std::unique_ptr<DrmDisplay>> mDisplays;
-
     std::optional<HotplugCallback> mHotplugCallback;
 
     std::unique_ptr<DrmEventListener> mDrmEventListener;
