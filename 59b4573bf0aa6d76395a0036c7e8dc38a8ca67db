@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f8c1610_cd73963f",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-09-09T23:27:12Z",
+      "side": 1,
+      "message": "I think it really depends on how SF actually uses it. If SF does something like:\n\nT0 create a mutex m\nT1 cb \u003d HWC::registerHotplugin([] { lock m; ...; unlock m; })\nT2 lock m\nT2 HWC::someOtherOperation that may lock DrmClient::mMutex\nT2 wait for cb to complete\nT2 unlock m\n\nm and DrmClient::mMutex may result in deadlock, in which case, offload the callback in a separate thread can fix the issue, and we need to also offload DrmClient::registerOnHotplugCallback and DrmClient::unregisterOnHotplugCallback to that thread to avoid locks(DrmClient::unregisterOnHotplugCallback should still block to give the caller a clear signal when the callback has been actually removed, so that the caller know when to release the resources used by the callback; unfortunately, this block can still result in a similar deadlock, as unregisterOnHotplugCallback should at least wait on any on-going callback, which could unfortunately still hold the evil lock m).\n\nNonetheless, the callback should be set by SF, and I am wondering if it\u0027s even allowed to hold a lock in the callback?",
+      "parentUuid": "b9ace7cd_b0b31a87",
+      "range": {
+        "startLine": 332,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "59b4573bf0aa6d76395a0036c7e8dc38a8ca67db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76ca6695_d4296d9b",
         "filename": "system/hwc3/DrmClient.h",
         "patchSetId": 1
