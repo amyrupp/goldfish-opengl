@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ca6695_d4296d9b",
+        "filename": "system/hwc3/DrmClient.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-09-09T23:00:22Z",
+      "side": 1,
+      "message": "@natsu@google.com We can use separate locks, but preventing deadlocks will add to maintenance burden. However, if we do like small locks, I can also change to use one single lock. WDYT?",
+      "revId": "59b4573bf0aa6d76395a0036c7e8dc38a8ca67db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
