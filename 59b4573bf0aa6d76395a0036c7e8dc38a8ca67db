@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f076bdee_3a518cf0",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2024-09-09T23:30:14Z",
+      "side": 1,
+      "message": "I think I need more AIDL threading model knowledge to understand what this comment is talking about.",
+      "parentUuid": "1f8c1610_cd73963f",
+      "range": {
+        "startLine": 332,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "59b4573bf0aa6d76395a0036c7e8dc38a8ca67db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76ca6695_d4296d9b",
         "filename": "system/hwc3/DrmClient.h",
         "patchSetId": 1
