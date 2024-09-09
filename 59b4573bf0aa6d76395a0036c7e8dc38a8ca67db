@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9ace7cd_b0b31a87",
+        "filename": "system/hwc3/DrmClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-09-09T23:04:55Z",
+      "side": 1,
+      "message": "IIUC, this callback calls into `ComposerClient::handleHotplug()` which then calls into the `IComposerCallback::onHotplug` callback from SurfaceFlinger. https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/main/graphics/composer/aidl/android/hardware/graphics/composer3/IComposerCallback.aidl#35 mentions that the client (SurfaceFlinger) may call back into HWC during the duration of the callback call. I wonder if we need to use a recursive mutex or offload the HWC-\u003eSF callback calls into a separate worker thread.",
+      "range": {
+        "startLine": 332,
+        "startChar": 8,
+        "endLine": 332,
+        "endChar": 34
+      },
+      "revId": "59b4573bf0aa6d76395a0036c7e8dc38a8ca67db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76ca6695_d4296d9b",
         "filename": "system/hwc3/DrmClient.h",
         "patchSetId": 1
