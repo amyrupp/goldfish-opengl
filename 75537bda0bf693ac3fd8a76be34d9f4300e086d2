@@ -16,6 +16,23 @@
       "message": "yahan@ bohu@ ping.",
       "revId": "75537bda0bf693ac3fd8a76be34d9f4300e086d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05962d94_7a433d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2024-09-20T18:19:11Z",
+      "side": 1,
+      "message": "Added 2 presubmit targets, waiting for results.",
+      "revId": "75537bda0bf693ac3fd8a76be34d9f4300e086d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
