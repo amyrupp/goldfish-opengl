@@ -41,9 +41,9 @@ cc_library_shared {
     ],
 
     static_libs: [
-        "mesa_platform_virtgpu",
-        "mesa_goldfish_address_space",
-        "mesa_util",
+        "libplatform_virtgpu",
+        "libGoldfishAddressSpace",
+        "libmesa_util_gfxstream",
     ],
 
     header_libs: [
