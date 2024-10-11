@@ -26,10 +26,10 @@ cc_library_static {
         "liblog",
     ],
     static_libs: [
-        "mesa_goldfish_address_space",
+        "libGoldfishAddressSpace",
     ],
     whole_static_libs: [
-        "mesa_goldfish_address_space",
+        "libGoldfishAddressSpace",
     ],
     export_include_dirs: [
         "include",

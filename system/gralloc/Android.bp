@@ -33,7 +33,7 @@ cc_library_shared {
         "libOpenglSystemCommon",
     ],
     static_libs: [
-        "mesa_goldfish_address_space",
+        "libGoldfishAddressSpace",
         "libqemupipe.ranchu",
     ],
     cflags: [
@@ -63,7 +63,7 @@ cc_library_shared {
         "libOpenglSystemCommon",
     ],
     static_libs: [
-        "mesa_goldfish_address_space",
+        "libGoldfishAddressSpace",
         "libqemupipe.ranchu",
     ],
     cflags: [
