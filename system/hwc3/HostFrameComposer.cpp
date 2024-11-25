@@ -600,7 +600,20 @@ HWC3::Error HostFrameComposer::presentDisplay(
             l->displayFrame = AsHwcRect(layer->getDisplayFrame());
             l->crop = AsHwcFrect(layer->getSourceCrop());
             l->blendMode = static_cast<int32_t>(layer->getBlendMode());
-            l->alpha = layer->getPlaneAlpha();
+	    float alpha = layer->getPlaneAlpha();
+	    float brightness = layer->getBrightness();
+	    // Apply brightness by modulating the layer's alpha.
+	    //
+	    // Due to limitations in the current Composer HAL, per-layer brightness control
+	    // is not supported. To achieve the desired visual effect as specified in the
+	    // design document (go/android-display-processing), we approximate brightness
+	    // by adjusting the alpha value of the layer.
+	    //
+	    // This approach provides a visually similar effect to adjusting brightness
+	    // while working within the constraints of the existing HAL.
+
+            float mixFactor = 0.5f;
+            l->alpha = (alpha * (1.0f - mixFactor)) + (brightness * mixFactor);
             l->color = AsHwcColor(layer->getColor());
             l->transform = AsHwcTransform(layer->getTransform());
             ALOGV(
