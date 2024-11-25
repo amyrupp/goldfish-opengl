@@ -35,6 +35,52 @@
 namespace aidl::android::hardware::graphics::composer3::impl {
 namespace {
 
+namespace {
+
+static constexpr const std::array<float, 16> kInvertColorMatrix = {
+    // clang-format off
+  -1.0f,  0.0f,  0.0f, 0.0f,
+   0.0f, -1.0f,  0.0f, 0.0f,
+   0.0f, -1.0f, -1.0f, 0.0f,
+   1.0f,  1.0f,  1.0f, 1.0f,
+    // clang-format on
+};
+
+// Returns a color matrix that can be used with libyuv by converting values
+// in -1 to 1 into -64 to 64 and transposing.
+std::array<std::int8_t, 16> ToLibyuvColorMatrix(const std::array<float, 16>& in) {
+    std::array<std::int8_t, 16> out;
+
+    for (int r = 0; r < 4; r++) {
+        for (int c = 0; c < 4; c++) {
+            int indexIn = (4 * r) + c;
+            int indexOut = (4 * c) + r;
+
+            float clampedValue = std::max(
+                -128.0f, std::min(127.0f, in[static_cast<size_t>(indexIn)] * 64.0f + 0.5f));
+            out[(size_t)indexOut] = static_cast<std::int8_t>(clampedValue);
+        }
+    }
+
+    return out;
+}
+
+std::uint8_t ToLibyuvColorChannel(float v) {
+    return static_cast<std::uint8_t>(std::min(255, static_cast<int>(v * 255.0f + 0.5f)));
+}
+
+std::uint32_t ToLibyuvColor(float r, float g, float b, float a) {
+    std::uint32_t out;
+    std::uint8_t* outChannels = reinterpret_cast<std::uint8_t*>(&out);
+    outChannels[0] = ToLibyuvColorChannel(r);
+    outChannels[1] = ToLibyuvColorChannel(g);
+    outChannels[2] = ToLibyuvColorChannel(b);
+    outChannels[3] = ToLibyuvColorChannel(a);
+    return out;
+}
+
+}  // namespace
+
 using ::android::hardware::graphics::common::V1_0::ColorTransform;
 
 uint32_t AlignToPower2(uint32_t val, uint8_t align_log) {
@@ -343,6 +389,23 @@ int DoAttenuation(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
                                  width, height);
 }
 
+int DoBrightnessShading(std::uint8_t* srcBuffer, std::uint32_t srcBufferWidth,
+                        std::uint32_t srcBufferHeight, std::uint32_t srcBufferStrideBytes,
+                        float layerBrightness) {
+    ATRACE_CALL();
+
+    const float layerBrightnessGammaCorrected = std::pow(layerBrightness, 1.0f / 2.2f);
+
+    const std::uint32_t shade =
+        ToLibyuvColor(layerBrightnessGammaCorrected, layerBrightnessGammaCorrected,
+                      layerBrightnessGammaCorrected, 1.0f);
+
+    libyuv::ARGBShade(srcBuffer, (int)srcBufferStrideBytes, srcBuffer, (int)srcBufferStrideBytes,
+                      (int)srcBufferWidth, (int)srcBufferHeight, shade);
+
+    return 0;
+}
+
 int DoBlending(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
     ATRACE_CALL();
 
@@ -483,14 +546,14 @@ HWC3::Error GuestFrameComposer::onDisplayCreate(Display* display) {
     displayInfo.swapchain = DrmSwapchain::create(static_cast<uint32_t>(displayWidth),
                                                  static_cast<uint32_t>(displayHeight),
                                                  ::android::GraphicBuffer::USAGE_HW_COMPOSER |
-                                                   ::android::GraphicBuffer::USAGE_SW_READ_OFTEN |
-                                                   ::android::GraphicBuffer::USAGE_SW_WRITE_OFTEN,
+                                                     ::android::GraphicBuffer::USAGE_SW_READ_OFTEN |
+                                                     ::android::GraphicBuffer::USAGE_SW_WRITE_OFTEN,
                                                  &mDrmClient);
 
     if (displayId == 0) {
         auto compositionResult = displayInfo.swapchain->getNextImage();
         auto [flushError, flushSyncFd] =
-                mDrmClient.flushToDisplay(displayId, compositionResult->getDrmBuffer(), -1);
+            mDrmClient.flushToDisplay(displayId, compositionResult->getDrmBuffer(), -1);
         if (flushError != HWC3::Error::None) {
             ALOGW(
                 "%s: Initial display flush failed. HWComposer assuming that we are "
@@ -515,8 +578,7 @@ HWC3::Error GuestFrameComposer::onDisplayDestroy(Display* display) {
 
     auto it = mDisplayInfos.find(displayId);
     if (it == mDisplayInfos.end()) {
-        ALOGE("%s: display:%" PRIu64 " missing display buffers?", __FUNCTION__,
-            displayId);
+        ALOGE("%s: display:%" PRIu64 " missing display buffers?", __FUNCTION__, displayId);
         return HWC3::Error::BadDisplay;
     }
     mDisplayInfos.erase(it);
@@ -667,14 +729,13 @@ HWC3::Error GuestFrameComposer::presentDisplay(
     compositionResult->wait();
 
     if (compositionResult->getBuffer() == nullptr) {
-        ALOGE("%s: display:%" PRIu32 " missing composition result buffer",
-            __FUNCTION__, displayId);
+        ALOGE("%s: display:%" PRIu32 " missing composition result buffer", __FUNCTION__, displayId);
         return HWC3::Error::NoResources;
     }
 
     if (compositionResult->getDrmBuffer() == nullptr) {
-        ALOGE("%s: display:%" PRIu32 " missing composition result drm buffer",
-            __FUNCTION__, displayId);
+        ALOGE("%s: display:%" PRIu32 " missing composition result drm buffer", __FUNCTION__,
+              displayId);
         return HWC3::Error::NoResources;
     }
 
@@ -811,19 +872,18 @@ HWC3::Error GuestFrameComposer::presentDisplay(
         }
     }
 
-    DEBUG_LOG("%s display:%" PRIu32 " flushing drm buffer", __FUNCTION__,
-                displayId);
+    DEBUG_LOG("%s display:%" PRIu32 " flushing drm buffer", __FUNCTION__, displayId);
 
-    auto [error, fence] = mDrmClient.flushToDisplay(displayId, compositionResult->getDrmBuffer(), -1);
+    auto [error, fence] =
+        mDrmClient.flushToDisplay(displayId, compositionResult->getDrmBuffer(), -1);
     if (error != HWC3::Error::None) {
-        ALOGE("%s: display:%" PRIu32 " failed to flush drm buffer" PRIu64,
-            __FUNCTION__, displayId);
+        ALOGE("%s: display:%" PRIu32 " failed to flush drm buffer" PRIu64, __FUNCTION__, displayId);
     }
 
     *outDisplayFence = std::move(fence);
     compositionResult->markAsInUse(outDisplayFence->ok()
-                                        ? ::android::base::unique_fd(dup(*outDisplayFence))
-                                        : ::android::base::unique_fd());
+                                       ? ::android::base::unique_fd(dup(*outDisplayFence))
+                                       : ::android::base::unique_fd());
     return error;
 }
 
@@ -1070,6 +1130,10 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
         dstBufferStack.pop_back();
     }
 
+    // Apply Brightness to the current layer
+    DoBrightnessShading(srcLayerSpec.buffer, srcLayerSpec.width, srcLayerSpec.height,
+                        srcLayerSpec.strideBytes, srcLayer->getBrightness());
+
     // Blending (if needed) should always be the last operation, so that it reads
     // and writes in the destination layer and not some temporary buffer.
     if (needsBlending) {
@@ -1084,28 +1148,6 @@ HWC3::Error GuestFrameComposer::composeLayerInto(
 
     return HWC3::Error::None;
 }
-
-namespace {
-
-// Returns a color matrix that can be used with libyuv by converting values
-// in -1 to 1 into -64 to 64 and transposing.
-std::array<std::int8_t, 16> ToLibyuvColorMatrix(const std::array<float, 16>& in) {
-    std::array<std::int8_t, 16> out;
-
-    for (size_t r = 0; r < 4; r++) {
-        for (size_t c = 0; c < 4; c++) {
-            size_t indexIn = (4 * r) + c;
-            size_t indexOut = (4 * c) + r;
-
-            out[indexOut] = static_cast<std::int8_t>(
-                std::max(-128, std::min(127, static_cast<int>(in[indexIn] * 64.0f + 0.5f))));
-        }
-    }
-
-    return out;
-}
-
-}  // namespace
 
 HWC3::Error GuestFrameComposer::applyColorTransformToRGBA(
     const std::array<float, 16>& transfromMatrix,  //
