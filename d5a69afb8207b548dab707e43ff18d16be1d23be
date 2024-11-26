@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5729e8f3_8ba868f2",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "implementation",
+      "range": {
+        "startLine": 608,
+        "startChar": 49,
+        "endLine": 608,
+        "endChar": 61
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a66ec9e_7709ac56",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "simulate",
+      "range": {
+        "startLine": 609,
+        "startChar": 36,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baeb1f74_b9ce1832",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "brightness is approximated",
+      "range": {
+        "startLine": 609,
+        "startChar": 70,
+        "endLine": 610,
+        "endChar": 89
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbd02a7_2c5d690d",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "this is AOSP, don\u0027t refer to internal docs",
+      "range": {
+        "startLine": 610,
+        "startChar": 31,
+        "endLine": 610,
+        "endChar": 62
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651e5026_ce7189d6",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "Maybe also mention at the end that this approach, while not ideal, is sufficient enough for a virtual device (TV Cuttlefish).",
+      "range": {
+        "startLine": 613,
+        "startChar": 14,
+        "endLine": 614,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "605b6f94_a600a20d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/HostFrameComposer.cpp",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "            // while working within the constraints of the existing HAL. This approach, while not\n            // ideal, is sufficient enough for a virtual device (TV Cuttlefish).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aeac518_a10b685f",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:53:32Z",
+      "side": 1,
+      "message": "The HAL is not the constraint. The underlying technology used to implement the HAL is the constraint. Can you refer to the actual limitation directly? Consult with Jason if necessary. I believe the limitation has something to do with Linux or device driver APIs?",
+      "range": {
+        "startLine": 614,
+        "startChar": 59,
+        "endLine": 614,
+        "endChar": 71
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
