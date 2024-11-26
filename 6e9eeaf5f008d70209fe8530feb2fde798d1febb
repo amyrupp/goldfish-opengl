@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1721d4cc_f50a838d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T18:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6fef4e_89fee5b1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 101
+      },
+      "revId": "6e9eeaf5f008d70209fe8530feb2fde798d1febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442c0cb6_2aa8c9cb",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "6e9eeaf5f008d70209fe8530feb2fde798d1febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78fa58e_c21814fd",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T18:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442c0cb6_2aa8c9cb",
+      "range": {
+        "startLine": 613,
+        "startChar": 84,
+        "endLine": 613,
+        "endChar": 94
+      },
       "revId": "6e9eeaf5f008d70209fe8530feb2fde798d1febb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
