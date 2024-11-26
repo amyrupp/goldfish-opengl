@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e98073_07ffb398",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bae4f6_dad1c38d",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38b1e50_c4002a98",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-26T15:55:51Z",
       "side": 1,
       "message": "by simulating a brightness adjustment with alpha. While not technically correct, it\u0027s good enough for virtual device emulation.",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b47702d_6ee9e861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d38b1e50_c4002a98",
       "range": {
         "startLine": 11,
         "startChar": 40,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efeb4bf1_99cee9ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cab8661_ad5abd6d",
+      "range": {
+        "startLine": 11,
+        "startChar": 45,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5729e8f3_8ba868f2",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26334b2e_c2bfbbed",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5729e8f3_8ba868f2",
+      "range": {
+        "startLine": 608,
+        "startChar": 49,
+        "endLine": 608,
+        "endChar": 61
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a66ec9e_7709ac56",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-11-26T15:53:32Z",
       "side": 1,
       "message": "simulate",
+      "range": {
+        "startLine": 609,
+        "startChar": 36,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011e3cb9_a1bb781b",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a66ec9e_7709ac56",
       "range": {
         "startLine": 609,
         "startChar": 36,
@@ -157,6 +277,54 @@
         "startChar": 31,
         "endLine": 610,
         "endChar": 62
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db60fa7_86d0f9f5",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbd02a7_2c5d690d",
+      "range": {
+        "startLine": 610,
+        "startChar": 31,
+        "endLine": 610,
+        "endChar": 62
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de8f611_dd8c52de",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baeb1f74_b9ce1832",
+      "range": {
+        "startLine": 609,
+        "startChar": 70,
+        "endLine": 610,
+        "endChar": 89
       },
       "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -221,6 +389,54 @@
         "startChar": 59,
         "endLine": 614,
         "endChar": 71
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83eaac55_e2485dea",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aeac518_a10b685f",
+      "range": {
+        "startLine": 614,
+        "startChar": 59,
+        "endLine": 614,
+        "endChar": 71
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8260153_7901aed2",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T17:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651e5026_ce7189d6",
+      "range": {
+        "startLine": 613,
+        "startChar": 14,
+        "endLine": 614,
+        "endChar": 72
       },
       "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
