@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6fef4e_89fee5b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T18:05:44Z",
+      "side": 1,
+      "message": "Fix line length of commit message, I think 80 chars max?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 101
+      },
+      "revId": "6e9eeaf5f008d70209fe8530feb2fde798d1febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442c0cb6_2aa8c9cb",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T18:05:44Z",
+      "side": 1,
+      "message": "per-layer brightness control.",
+      "range": {
+        "startLine": 613,
+        "startChar": 84,
+        "endLine": 613,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e9f06a9_aa49fa22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/HostFrameComposer.cpp",
+              "range": {
+                "startLine": 613,
+                "startChar": 0,
+                "endLine": 614,
+                "endChar": 0
+              },
+              "replacement": "            // Cuttlefish) because virtual displays based on Virtio GPU do not have per-layer\n            // brightness control.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e9eeaf5f008d70209fe8530feb2fde798d1febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
