@@ -1,0 +1,275 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af81ee42_7dceb9e6",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "follow Android coding standards of 4 spaces indents, don\u0027t put the \u0027-\u0027 one space before.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae474f1d_6110663b",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "follow Android coding standards for line length",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 112
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb6267a_66a551d7",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "line length too long?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 170
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6183a1_da6e974b",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "from what I can tell, this never fails, so why are you returning a value?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c75d4c_1a5a011d",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "each of these is formatted inconsistently, please follow Android coding standards",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08803754_223a98d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/GuestFrameComposer.cpp",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 400,
+                "endChar": 0
+              },
+              "replacement": "    const std::uint32_t shade \u003d ToLibyuvColor(layerBrightnessGammaCorrected,\n                                              layerBrightnessGammaCorrected,\n                                              layerBrightnessGammaCorrected,\n                                              1.0f);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eb1502_01a895da",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "use spaces instead of tabs",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 8
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddf5bfb_fbd688fe",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "why are you setting brightness to 0.2f here?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 4,
+        "endLine": 1135,
+        "endChar": 34
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7568dbf_2ce45c38",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "line length",
+      "range": {
+        "startLine": 1137,
+        "startChar": 4,
+        "endLine": 1137,
+        "endChar": 152
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634428cd_0b219785",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 1
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec6b7a0_adc36912",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "dead code, shouldn\u0027t be necessary?",
+      "range": {
+        "startLine": 1138,
+        "startChar": 4,
+        "endLine": 1140,
+        "endChar": 5
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690d72bf_4e5be5e1",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T14:53:23Z",
+      "side": 1,
+      "message": "don\u0027t you do brightness shading in the other file? I\u0027m confused why we\u0027re doing BOTH brightness shading and using alpha to modify brightness?",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 79
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
