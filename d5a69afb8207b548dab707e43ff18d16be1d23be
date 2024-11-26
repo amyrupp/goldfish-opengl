@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1bae4f6_dad1c38d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:55:51Z",
+      "side": 1,
+      "message": "implementation uses XYZ, which lacks",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38b1e50_c4002a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:55:51Z",
+      "side": 1,
+      "message": "by simulating a brightness adjustment with alpha. While not technically correct, it\u0027s good enough for virtual device emulation.",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cab8661_ad5abd6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2024-11-26T15:55:51Z",
+      "side": 1,
+      "message": "don\u0027t refer to internal docs in AOSP",
+      "range": {
+        "startLine": 11,
+        "startChar": 45,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "d5a69afb8207b548dab707e43ff18d16be1d23be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5729e8f3_8ba868f2",
         "filename": "system/hwc3/HostFrameComposer.cpp",
         "patchSetId": 3
