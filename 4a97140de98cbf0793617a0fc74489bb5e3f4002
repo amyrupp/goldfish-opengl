@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b89c0a_070ee142",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af81ee42_7dceb9e6",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae474f1d_6110663b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-26T14:53:23Z",
       "side": 1,
       "message": "follow Android coding standards for line length",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 112
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d8c1de_74d33225",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae474f1d_6110663b",
       "range": {
         "startLine": 60,
         "startChar": 6,
@@ -83,6 +131,54 @@
       "writtenOn": "2024-11-26T14:53:23Z",
       "side": 1,
       "message": "from what I can tell, this never fails, so why are you returning a value?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 3
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440334a5_37fec326",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6267a_66a551d7",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 170
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d019746_70848b36",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6183a1_da6e974b",
       "range": {
         "startLine": 392,
         "startChar": 0,
@@ -157,6 +253,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35377a10_6bfc4528",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c75d4c_1a5a011d",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 58
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa85e50c_4be8011d",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9eb1502_01a895da",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 8
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ddf5bfb_fbd688fe",
@@ -170,6 +314,30 @@
       "writtenOn": "2024-11-26T14:53:23Z",
       "side": 1,
       "message": "why are you setting brightness to 0.2f here?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 4,
+        "endLine": 1135,
+        "endChar": 34
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5101322c_6f77dcc9",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ddf5bfb_fbd688fe",
       "range": {
         "startLine": 1135,
         "startChar": 4,
@@ -203,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d32ade_1622ee7c",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7568dbf_2ce45c38",
+      "range": {
+        "startLine": 1137,
+        "startChar": 4,
+        "endLine": 1137,
+        "endChar": 152
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "634428cd_0b219785",
@@ -216,6 +408,30 @@
       "writtenOn": "2024-11-26T14:53:23Z",
       "side": 1,
       "message": "tabs",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 1
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e836e368_fa2a79fd",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634428cd_0b219785",
       "range": {
         "startLine": 1139,
         "startChar": 0,
@@ -249,6 +465,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9af7d0e_22bb0340",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec6b7a0_adc36912",
+      "range": {
+        "startLine": 1138,
+        "startChar": 4,
+        "endLine": 1140,
+        "endChar": 5
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "690d72bf_4e5be5e1",
@@ -262,6 +502,30 @@
       "writtenOn": "2024-11-26T14:53:23Z",
       "side": 1,
       "message": "don\u0027t you do brightness shading in the other file? I\u0027m confused why we\u0027re doing BOTH brightness shading and using alpha to modify brightness?",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 79
+      },
+      "revId": "4a97140de98cbf0793617a0fc74489bb5e3f4002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b07f6a9_e5066e59",
+        "filename": "system/hwc3/HostFrameComposer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-11-26T15:40:54Z",
+      "side": 1,
+      "message": "GuestFrameComposer is Software composition and HostFrameComposer is Hardware composition. In GuestFrameComposer, we are doing brightness shading but for HostFrameComposer, we are manipulating alpha.",
+      "parentUuid": "690d72bf_4e5be5e1",
       "range": {
         "startLine": 603,
         "startChar": 0,
