@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdaf4c68_77fe7961",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "This is already inside of an anonymous namespace, please delete.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b2769c7_d3980809",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/GuestFrameComposer.cpp",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "system/hwc3/GuestFrameComposer.cpp",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385f3131_42994f27",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "This appears to never be used. Please delete.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "941ac914_0a316dd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/GuestFrameComposer.cpp",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d700f8c_756b0c03",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "optional since this was an existing comment: might be better to update this to say \"converting row-major to column-major by transposing.\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f65683c_82f77b3f",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "Use `static_cast\u003cint\u003e` instead of c-style casts.",
+      "range": {
+        "startLine": 403,
+        "startChar": 33,
+        "endLine": 403,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a1347bc_7f2ededb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/hwc3/GuestFrameComposer.cpp",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "    libyuv::ARGBShade(srcBuffer, static_cast\u003cint\u003e(srcBufferStrideBytes), srcBuffer,\n                      static_cast\u003cint\u003e(srcBufferStrideBytes),\n                      static_cast\u003cint\u003e(srcBufferWidth), static_cast\u003cint\u003e(srcBufferHeight), shade);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da816b2_50f6382f",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "Return the error code from libyuv\n\n```suggestion\n    return libyuv::ARGBShade(srcBuffer, (int)srcBufferStrideBytes, srcBuffer, (int)srcBufferStrideBytes,\n                      (int)srcBufferWidth, (int)srcBufferHeight, shade);\n```",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 13
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20813786_08cf4704",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "Please add a new `bool needsBrightness` which checks if the layer brightness is not 1 (might need to use a \"near 1\" since its floating point) and update the below to use a \n\n```\nif (needsBrightess) {\n  DoBrightnessShading(...)\n}\n```",
+      "range": {
+        "startLine": 985,
+        "startChar": 57,
+        "endLine": 985,
+        "endChar": 58
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbbbab2_e4e5c8e7",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-11-27T17:21:09Z",
+      "side": 1,
+      "message": "Please check the error code returned from `DoBrightnessShading` and log an error similar to the other steps.",
+      "range": {
+        "startLine": 1134,
+        "startChar": 4,
+        "endLine": 1134,
+        "endChar": 23
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
