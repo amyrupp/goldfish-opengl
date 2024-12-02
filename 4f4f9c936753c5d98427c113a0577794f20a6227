@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93ed440_bc975b86",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdaf4c68_77fe7961",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385f3131_42994f27",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941f56d9_9b591c5d",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385f3131_42994f27",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
       "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -157,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ee5188_ce947e6d",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f65683c_82f77b3f",
+      "range": {
+        "startLine": 403,
+        "startChar": 33,
+        "endLine": 403,
+        "endChar": 38
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da816b2_50f6382f",
@@ -170,6 +242,30 @@
       "writtenOn": "2024-11-27T17:21:09Z",
       "side": 1,
       "message": "Return the error code from libyuv\n\n```suggestion\n    return libyuv::ARGBShade(srcBuffer, (int)srcBufferStrideBytes, srcBuffer, (int)srcBufferStrideBytes,\n                      (int)srcBufferWidth, (int)srcBufferHeight, shade);\n```",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 13
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d188c4a_678975e6",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da816b2_50f6382f",
       "range": {
         "startLine": 403,
         "startChar": 4,
@@ -203,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd4a0cd_b101266f",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20813786_08cf4704",
+      "range": {
+        "startLine": 985,
+        "startChar": 57,
+        "endLine": 985,
+        "endChar": 58
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bbbbab2_e4e5c8e7",
@@ -216,6 +336,30 @@
       "writtenOn": "2024-11-27T17:21:09Z",
       "side": 1,
       "message": "Please check the error code returned from `DoBrightnessShading` and log an error similar to the other steps.",
+      "range": {
+        "startLine": 1134,
+        "startChar": 4,
+        "endLine": 1134,
+        "endChar": 23
+      },
+      "revId": "4f4f9c936753c5d98427c113a0577794f20a6227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a7a905_44a2c0d6",
+        "filename": "system/hwc3/GuestFrameComposer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 3474253
+      },
+      "writtenOn": "2024-12-02T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bbbbab2_e4e5c8e7",
       "range": {
         "startLine": 1134,
         "startChar": 4,
