@@ -33,6 +33,24 @@
       "message": "I am not sure whether this will break any deqp test or not.",
       "revId": "e0d4777e45974bb17e2f2cf50e712ebded26f6f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f043b56_fe3358db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2024-12-05T16:16:02Z",
+      "side": 1,
+      "message": "I don\u0027t believe dEQP interacts with hwcomposer at all (*except for that display timing extension)",
+      "parentUuid": "1059e616_a454048a",
+      "revId": "e0d4777e45974bb17e2f2cf50e712ebded26f6f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
